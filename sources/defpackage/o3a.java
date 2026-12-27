@@ -1,29 +1,22 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class o3a extends ViewOutlineProvider {
-    public final byte a = 1;
-    public float b;
+import org.telegram.tgnet.tl.TL_iv;
+public final class o3a {
+    public final TL_iv.PageBlock a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
 
-    public o3a(int i) {
+    public o3a(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
+        this.a = pageBlock;
         this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), cn.O(this.b));
-                return;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                return;
-        }
-    }
-
-    public o3a(float f) {
-        this.b = f;
+    public o3a(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, false, false);
     }
 }

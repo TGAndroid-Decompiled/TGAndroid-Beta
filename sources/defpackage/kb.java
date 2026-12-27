@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 public abstract class kb {
-    public static final k93 w = ff2.V;
+    public static final d93 w = ye2.V;
     public final FrameLayout a;
     public FrameLayout b;
     public ViewGroup c;
@@ -28,14 +28,14 @@ public abstract class kb {
     public int i = -1;
     public int j = -1;
     public int k = -1;
-    public final rp n = new rp((int[]) null);
+    public final pp n = new pp((int[]) null);
     public final ArrayList o = new ArrayList();
     public final jb t = new jb(this, (byte) 0);
     public final boolean u = true;
 
     public kb(FrameLayout frameLayout) {
         this.a = frameLayout;
-        cn.g3(new b1(this, (byte) 7));
+        an.h3(new b1(this, (byte) 7));
     }
 
     public static Activity a(Context context) {
@@ -62,7 +62,7 @@ public abstract class kb {
             while (true) {
                 view2 = null;
                 if (view != null) {
-                    if (view.getParent() instanceof zx3) {
+                    if (view.getParent() instanceof vx3) {
                         view2 = view;
                         break;
                     } else if (!(view.getParent() instanceof View)) {
@@ -136,7 +136,7 @@ public abstract class kb {
             f = 0.0f;
         }
         e(0.0f, f, z);
-        if (!(this instanceof pc2)) {
+        if (!(this instanceof jc2)) {
             this.a.setTranslationY(0.0f);
         }
         f();

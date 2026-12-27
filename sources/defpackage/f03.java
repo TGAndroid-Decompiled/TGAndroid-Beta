@@ -1,31 +1,22 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
-public final class f03 extends ContentObserver {
-    public final wd a;
-    public final h03 b;
-
-    public f03(h03 h03Var) {
-        super(null);
-        this.b = h03Var;
-        this.a = new wd((byte) 26);
-    }
-
+import android.accounts.Account;
+import android.accounts.OperationCanceledException;
+import android.content.AbstractThreadedSyncAdapter;
+import android.content.ContentProviderClient;
+import android.content.SyncResult;
+import android.os.Bundle;
+import org.telegram.messenger.ContactsSyncAdapterService;
+public final class f03 extends AbstractThreadedSyncAdapter {
     @Override
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
+    public final void onPerformSync(Account account, Bundle bundle, String str, ContentProviderClient contentProviderClient, SyncResult syncResult) {
+        try {
+            f03 f03Var = ContactsSyncAdapterService.a;
+            if (a41.a) {
+                mk4.b("performSync: " + account.toString());
             }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
+        } catch (OperationCanceledException e) {
+            mk4.g(e, true);
         }
     }
 }

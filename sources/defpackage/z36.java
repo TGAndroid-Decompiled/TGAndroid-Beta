@@ -1,43 +1,34 @@
 package defpackage;
+public final class z36 {
+    public final int a;
+    public final int b;
 
-import java.math.RoundingMode;
-public abstract class z36 {
-    public static final int[] a;
+    public z36(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (obj != null && z36.class == obj.getClass()) {
+            z36 z36Var = (z36) obj;
+            if (this.a == z36Var.a && this.b == z36Var.b) {
+                return true;
+            }
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return ayb.j(sb, this.b, ")");
     }
 }

@@ -1,82 +1,137 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class a62 extends km4 {
-    public final byte U;
-    public final m42 V;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class a62 extends jo9 {
+    public final int r = mfe.w0;
+    public final Context s;
+    public final g62 w;
 
-    public a62(f82 f82Var, ew ewVar) {
-        super(0, 0, ewVar);
-        this.U = (byte) 2;
-        this.V = f82Var;
+    public a62(g62 g62Var, Context context) {
+        this.w = g62Var;
+        this.s = context;
     }
 
     @Override
-    public final int[] t(View view, Rect rect) {
-        switch (this.U) {
-            case 3:
-                int B = this.n - B();
-                int top = (view.getTop() + rect.top) - view.getScrollY();
-                int min = Math.min(0, top);
-                int max = Math.max(0, (rect.height() + top) - B);
-                if (min == 0) {
-                    min = Math.min(top, max);
+    public final int M(int i) {
+        if (i == 0 || i == R() - 1) {
+            return 1;
+        }
+        int i2 = i - 1;
+        int i3 = this.r;
+        HashMap hashMap = b03.r(i3).f0;
+        ArrayList arrayList = b03.r(i3).g0;
+        if (i2 < arrayList.size()) {
+            return ((ArrayList) hashMap.get(arrayList.get(i2))).size();
+        }
+        return 0;
+    }
+
+    @Override
+    public final Object O(int i, int i2) {
+        if (i == 0) {
+            return null;
+        }
+        int i3 = i - 1;
+        int i4 = this.r;
+        HashMap hashMap = b03.r(i4).f0;
+        ArrayList arrayList = b03.r(i4).g0;
+        if (i3 < arrayList.size()) {
+            ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i3));
+            if (i2 < arrayList2.size()) {
+                return arrayList2.get(i2);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == R() - 1) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final int R() {
+        return b03.r(this.r).g0.size() + 2;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, pp9 pp9Var) {
+        if (i != 0 && i != R() - 1) {
+            int i3 = this.r;
+            if (i2 < ((ArrayList) b03.r(i3).f0.get(b03.r(i3).g0.get(i - 1))).size()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, pp9 pp9Var) {
+        TLRPC.User user;
+        if (pp9Var.f == 0) {
+            f62 f62Var = (f62) pp9Var.a;
+            Object O = O(i, i2);
+            boolean z = true;
+            if (i == R() - 2 && i2 == M(i) - 1) {
+                z = false;
+            }
+            if (O instanceof yz2) {
+                yz2 yz2Var = (yz2) O;
+                user = yz2Var.m;
+                if (user == null) {
+                    f62Var.setCurrentId(yz2Var.a);
+                    f62Var.a(null, b03.m(0, yz2Var.i, yz2Var.j), new y52(yz2Var, (byte) 0), z);
+                    user = null;
                 }
-                return new int[]{0, min};
-            default:
-                return super.t(view, rect);
+            } else {
+                user = (TLRPC.User) O;
+            }
+            if (user != null) {
+                f62Var.a(user, null, new z52(user, (byte) 0), z);
+            }
+            boolean containsKey = this.w.Q.containsKey(w52.a(O));
+            wk2 wk2Var = f62Var.d;
+            if (wk2Var.getVisibility() != 0) {
+                wk2Var.setVisibility(0);
+            }
+            wk2Var.a(containsKey, false);
         }
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, so9 so9Var, int i) {
-        switch (this.U) {
-            case 0:
-                z52 z52Var = new z52(this, recyclerView.getContext());
-                z52Var.a = i;
-                v0(z52Var);
-                return;
-            case 1:
-                t62 t62Var = new t62(this, recyclerView.getContext());
-                t62Var.a = i;
-                v0(t62Var);
-                return;
-            case 2:
-                a82 a82Var = new a82(this, recyclerView.getContext());
-                a82Var.a = i;
-                v0(a82Var);
-                return;
-            case 3:
-                ja2 ja2Var = new ja2(this, recyclerView.getContext());
-                ja2Var.a = i;
-                v0(ja2Var);
-                return;
-            default:
-                ua2 ua2Var = new ua2(this, recyclerView.getContext());
-                ua2Var.a = i;
-                v0(ua2Var);
-                return;
-        }
+    public final void f() {
+        X(false);
+        this.w.g0();
     }
 
     @Override
-    public final void y0(so9 so9Var, int[] iArr) {
-        switch (this.U) {
-            case 2:
-                super.y0(so9Var, iArr);
-                iArr[1] = Math.max(iArr[1], ((f82) this.V).j0.getHeight());
-                return;
-            default:
-                super.y0(so9Var, iArr);
-                return;
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View f62Var;
+        Context context = this.s;
+        if (i != 0) {
+            if (i != 1) {
+                f62Var = new View(context);
+                f62Var.setTag(-33024);
+            } else {
+                f62Var = new View(context);
+                f62Var.setLayoutParams(new bp9(-1, an.M(56.0f)));
+                f62Var.setTag(-33024);
+            }
+        } else {
+            f62Var = new f62(context, this.w.c);
         }
-    }
-
-    public a62(m42 m42Var, int i, un9 un9Var, byte b) {
-        super(i, 0, un9Var);
-        this.U = b;
-        this.V = m42Var;
+        return new pp9(f62Var);
     }
 }

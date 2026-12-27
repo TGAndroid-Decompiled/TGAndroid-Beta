@@ -1,20 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class q64 implements View.OnFocusChangeListener {
-    public final n94 a;
+import android.content.Context;
+public final class q64 extends x84 {
+    public final j94 L;
 
-    public q64(n94 n94Var) {
-        this.a = n94Var;
+    public q64(j94 j94Var, Context context) {
+        super(j94Var, context, 2);
+        this.L = j94Var;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        if (z) {
-            String[] H0 = cn.H0();
-            n94 n94Var = this.a;
-            n94Var.a1 = H0;
-            i57.e0(n94Var.g1).P(n94Var.a1, false);
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.L.k0.invalidate();
         }
     }
 }

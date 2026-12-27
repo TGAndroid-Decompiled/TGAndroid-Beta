@@ -1,29 +1,62 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class oke extends pqd implements fxe {
-    public final lee Z(m68 m68Var, vdf vdfVar) {
-        lee pqdVar;
-        Parcel R = R();
-        int i = d8e.a;
-        R.writeStrongBinder(m68Var);
-        R.writeInt(1);
-        vdfVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            pqdVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
-            if (queryLocalInterface instanceof lee) {
-                pqdVar = (lee) queryLocalInterface;
-            } else {
-                pqdVar = new pqd(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
-            }
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
+public final class oke extends mke implements Choreographer$VsyncCallback {
+    public final Handler e;
+
+    public oke(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = ghe.r(null);
+    }
+
+    @Override
+    public final void a() {
+        this.b.registerDisplayListener(this, ghe.r(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
         }
-        T.recycle();
-        return pqdVar;
+    }
+
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        long j = -9223372036854775807L;
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            if (expectedPresentationTimeNanos != 0) {
+                j = expectedPresentationTimeNanos;
+            }
+            this.d = j;
+        } else {
+            this.d = -9223372036854775807L;
+        }
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new g8e(this, (byte) 13), 500L);
     }
 }

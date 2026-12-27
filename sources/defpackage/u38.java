@@ -2,7 +2,7 @@ package defpackage;
 
 import android.app.Notification;
 public abstract class u38 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAllowGeneratedReplies(z);
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addHistoricMessage(message);
     }
 }

@@ -1,13 +1,45 @@
 package defpackage;
+public final class pc8 implements fz3 {
+    public final byte a;
+    public final sd8 b;
+    public final boolean c;
 
-import android.content.Context;
-import android.graphics.PointF;
-import java.util.ArrayList;
-public final class pc8 extends ah7 {
-    public final xc8 R0;
+    public pc8(sd8 sd8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = sd8Var;
+        this.c = z;
+    }
 
-    public pc8(xc8 xc8Var, Context context, PointF pointF, ArrayList arrayList, so0 so0Var, boolean z, g30 g30Var) {
-        super(context, pointF, arrayList, so0Var, z, g30Var);
-        this.R0 = xc8Var;
+    @Override
+    public final void a(z8b z8bVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        boolean z2 = this.c;
+        sd8 sd8Var = this.b;
+        switch (b) {
+            case 0:
+                dd8 dd8Var = sd8Var.c1;
+                if (z8bVar == sd8Var.i1) {
+                    sd8Var.i1 = null;
+                    if (!z2) {
+                        dd8Var.setVisibility(8);
+                        rn8.e(sd8Var.l1).g();
+                        dd8Var.getAdapter().f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                lc8 lc8Var = sd8Var.Q0;
+                if (z8bVar == sd8Var.b1) {
+                    sd8Var.b1 = null;
+                    if (!z2) {
+                        lc8Var.setVisibility(8);
+                    }
+                    lc8Var.setMaskProvider(null);
+                    return;
+                }
+                return;
+        }
     }
 }

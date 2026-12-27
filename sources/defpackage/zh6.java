@@ -1,68 +1,96 @@
 package defpackage;
 
-import android.view.View;
-import java.util.List;
-public final class zh6 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public List k;
-    public boolean l;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public class zh6 extends lp9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
 
-    public final void a(View view) {
-        int a;
-        int size = this.k.size();
-        View view2 = null;
-        int i = Integer.MAX_VALUE;
-        for (int i2 = 0; i2 < size; i2++) {
-            View view3 = ((vo9) this.k.get(i2)).a;
-            ho9 ho9Var = (ho9) view3.getLayoutParams();
-            if (view3 != view && !ho9Var.a.j() && (a = (ho9Var.a() - this.d) * this.e) >= 0 && a < i) {
-                view2 = view3;
-                if (a == 0) {
-                    break;
-                }
-                i = a;
-            }
+    public zh6(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
+    }
+
+    @Override
+    public final PointF a(int i) {
+        ap9 ap9Var = this.c;
+        if (ap9Var instanceof xh6) {
+            return ((xh6) ap9Var).D0(i);
         }
-        if (view2 == null) {
-            this.d = -1;
-        } else {
-            this.d = ((ho9) view2.getLayoutParams()).a();
+        return null;
+    }
+
+    @Override
+    public final void d(int i, int i2, kp9 kp9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                lp9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                kp9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
+            }
+            kp9Var.d = this.a;
+            h();
         }
     }
 
-    public final boolean b(so9 so9Var) {
-        int i = this.d;
-        if (i >= 0 && i < so9Var.b()) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
     }
 
-    public final View c(cm2 cm2Var) {
-        List list = this.k;
-        if (list != null) {
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                View view = ((vo9) this.k.get(i)).a;
-                ho9 ho9Var = (ho9) view.getLayoutParams();
-                if (!ho9Var.a.j() && this.d == ho9Var.a()) {
-                    a(view);
-                    return view;
-                }
-            }
-            return null;
-        }
-        View view2 = cm2Var.k(this.d, Long.MAX_VALUE).a;
-        this.d += this.e;
-        return view2;
+    @Override
+    public final void g(android.view.View r8, defpackage.kp9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zh6.g(android.view.View, kp9):void");
+    }
+
+    @Override
+    public void e() {
+    }
+
+    public void i() {
+    }
+
+    public zh6(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

@@ -1,46 +1,78 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ur2 extends ey5 {
-    public final String b;
-    public final String c;
-    public final String d;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ur2 extends e11 {
+    public wde R1;
+    public boolean S1;
+    public final FrameLayout T1;
+    public final boolean U1;
+    public final boolean V1;
+    public int W1;
 
-    public ur2(String str, String str2, String str3) {
-        super("COMM");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ur2.class == obj.getClass()) {
-                ur2 ur2Var = (ur2) obj;
-                if (this.c.equals(ur2Var.c) && this.b.equals(ur2Var.b) && Objects.equals(this.d, ur2Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int k = yw2.k(yw2.k(527, 31, this.b), 31, this.c);
-        String str = this.d;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return k + i;
+    public ur2(android.content.Context r18, org.telegram.tgnet.TLRPC.Chat r19, long r20, defpackage.qhe r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ur2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, qhe):void");
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
+    public final no9 C0(oo9 oo9Var) {
+        wde wdeVar = new wde(this.m1, getContext(), this.a, 0, false, new hc2(this, (byte) 7), this.K0);
+        this.R1 = wdeVar;
+        wdeVar.r = false;
+        return wdeVar;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        int i;
+        if (this.V1) {
+            i = 2131751905;
+        } else {
+            i = 2131751900;
+        }
+        return qo6.M0(i, null);
+    }
+
+    public final void U0(qhe qheVar, boolean z, boolean z2) {
+        int i;
+        if (z2 && !z && !this.V1) {
+            Context context = getContext();
+            krd krdVar = this.K0;
+            String M0 = qo6.M0(2131751893, null);
+            if (this.U1) {
+                i = 2131751896;
+            } else {
+                i = 2131751895;
+            }
+            dl.M(context, krdVar, M0, qo6.M0(i, null), qo6.M0(2131754479, null), new pn7(this, qheVar, z, (byte) 16)).show();
+            return;
+        }
+        qheVar.a(Boolean.valueOf(z));
+        dismiss();
+    }
+
+    public final void V0(boolean z) {
+        boolean z2;
+        if (this.S1 != z) {
+            this.S1 = z;
+            oo9 oo9Var = this.m1;
+            View b1 = oo9Var.b1(this.W1 + 1);
+            if (b1 instanceof wj9) {
+                ((wj9) b1).a(!z);
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            View b12 = oo9Var.b1(this.W1 + 2);
+            if (b12 instanceof wj9) {
+                ((wj9) b12).a(z);
+            } else {
+                z2 = true;
+            }
+            if (z2) {
+                this.R1.O(true);
+            }
+        }
     }
 }

@@ -1,162 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class oza extends tn9 {
-    public final Context c;
-    public TLRPC.ChatFull d;
-    public ArrayList e;
-    public final a1b f;
+import org.telegram.messenger.MediaController;
+public final class oza extends nxa {
+    public final s1b p0;
 
-    public oza(a1b a1bVar, Context context) {
-        this.f = a1bVar;
-        this.c = context;
+    public oza(s1b s1bVar, Context context, krd krdVar) {
+        super(0, krdVar, context);
+        this.p0 = s1bVar;
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        TLRPC.ChatFull chatFull = this.d;
-        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
-            return 1;
-        }
-        TLRPC.ChatFull chatFull2 = this.d;
-        if (chatFull2 != null) {
-            return chatFull2.participants.participants.size();
-        }
-        return 0;
-    }
-
-    @Override
-    public final int d(int i) {
-        TLRPC.ChatFull chatFull = this.d;
-        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
-            return 20;
-        }
-        return 21;
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        TLRPC.ChatParticipant chatParticipant;
-        String str;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        a1b a1bVar = this.f;
-        e eVar = a1bVar.k1;
-        View view = vo9Var.a;
-        if (view instanceof vuc) {
-            vuc vucVar = (vuc) view;
-            boolean isEmpty = this.e.isEmpty();
-            TLRPC.ChatFull chatFull = this.d;
-            if (!isEmpty) {
-                chatParticipant = chatFull.participants.participants.get(((Integer) this.e.get(i)).intValue());
-            } else {
-                chatParticipant = chatFull.participants.participants.get(i);
+    public final boolean d(vh7 vh7Var) {
+        ArrayList arrayList;
+        long playlistTopicId;
+        s1b s1bVar = this.p0;
+        h1b[] h1bVarArr = s1bVar.i1;
+        if (!vh7.d5(vh7Var.k) && !vh7Var.s4()) {
+            if (!vh7Var.U3()) {
+                return false;
             }
-            if (chatParticipant != null) {
-                boolean z9 = true;
-                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
-                    String str2 = channelParticipant.rank;
-                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = uo6.M0(2131752356, "ChannelCreator");
-                        }
-                        z7 = true;
-                        z8 = true;
-                        z6 = false;
-                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = uo6.M0(2131752457, "ChannelAdmin");
-                        }
-                        if (channelParticipant.promoted_by == eVar.getUserConfig().e()) {
-                            z6 = true;
-                        } else {
-                            z6 = false;
-                        }
-                        z7 = true;
-                        z8 = false;
-                    } else {
-                        z6 = false;
-                        z7 = false;
-                        z8 = false;
-                    }
-                    boolean z10 = z8;
-                    z3 = z6;
-                    z = z7;
-                    z2 = z10;
-                    str = str2;
-                } else {
-                    String str3 = chatParticipant.rank;
-                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = uo6.M0(2131752356, "ChannelCreator");
-                        }
-                        str = str3;
-                        z = true;
-                        z2 = true;
-                        z3 = false;
-                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = uo6.M0(2131752457, "ChannelAdmin");
-                        }
-                        if (chatParticipant.inviter_id == eVar.getUserConfig().e()) {
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                        z3 = z4;
-                        str = str3;
-                        z = true;
-                        z2 = false;
-                    } else {
-                        str = str3;
-                        z = false;
-                        z2 = false;
-                        z3 = false;
-                    }
-                }
-                TLRPC.User b2 = eVar.getMessagesController().b2(Long.valueOf(chatParticipant.user_id));
-                if (lvc.D(b2) && fh2.h(eVar.getMessagesController().O0(Long.valueOf(-a1bVar.c1)))) {
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                vucVar.a(str, z, z2, z5, new n56(this, b2, str, z, z2, z3, (byte) 2));
-                if (i == this.d.participants.participants.size() - 1) {
-                    z9 = false;
-                }
-                vucVar.d(b2, null, null, z9);
-            }
+            MediaController x = MediaController.x();
+            ArrayList arrayList2 = h1bVarArr[4].a;
+            long j = s1bVar.V0;
+            playlistTopicId = s1bVar.getPlaylistTopicId();
+            return x.m0(arrayList2, vh7Var, j, true, null, playlistTopicId);
         }
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        a1b a1bVar = this.f;
-        if (i == 20) {
-            xj G = a1b.G(7, a1bVar.c1, a1bVar.u1, this.c);
-            G.setLayoutParams(new ho9(-1, -1));
-            return new vo9(G);
+        boolean Q = MediaController.x().Q(vh7Var);
+        MediaController x2 = MediaController.x();
+        if (Q) {
+            arrayList = h1bVarArr[4].a;
+        } else {
+            arrayList = null;
         }
-        vuc vucVar = new vuc(9, 0, a1bVar.u1, this.c, true, false);
-        vucVar.setLayoutParams(new ho9(-1, -2));
-        return new vo9(vucVar);
+        x2.q0(arrayList, false);
+        return Q;
     }
 }

@@ -1,13 +1,22 @@
 package defpackage;
+public final class k28 implements uv3, el2 {
+    public static final k28 a = new Object();
 
-import android.content.AsyncQueryHandler;
-import android.os.Message;
-public final class k28 extends AsyncQueryHandler {
     @Override
-    public final void handleMessage(Message message) {
-        try {
-            super.handleMessage(message);
-        } catch (Throwable unused) {
-        }
+    public final boolean a(Throwable th) {
+        return false;
+    }
+
+    @Override
+    public final z76 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override
+    public final void dispose() {
     }
 }

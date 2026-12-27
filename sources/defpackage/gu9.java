@@ -1,60 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.util.Log;
-public final class gu9 {
-    public final byte a;
+import android.graphics.PorterDuff;
+import android.view.View;
+public final class gu9 extends c8 {
+    public final int e0;
+    public long f0;
+    public eu9 g0;
 
-    public gu9(byte b) {
-        this.a = b;
+    public gu9(int i, krd krdVar, Context context) {
+        super(0, krdVar, context, false, false);
+        this.e0 = i;
+        setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
+        int i2 = ord.y8;
+        int i3 = ord.z8;
+        c(i2, i3);
+        h(ord.u0(i3, krdVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(an.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new ke(this, (byte) 16));
     }
 
-    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        switch (this.a) {
-            case 0:
-                String classAttribute = attributeSet.getClassAttribute();
-                if (classAttribute == null) {
-                    return null;
-                }
-                try {
-                    Drawable drawable = (Drawable) gu9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
-                    ku2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
-                    return drawable;
-                } catch (Exception e) {
-                    Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
-                    return null;
-                }
-            case 1:
-                try {
-                    return zo.c(context, context.getResources(), xmlResourceParser, attributeSet, theme);
-                } catch (Exception e2) {
-                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
-                    return null;
-                }
-            case 2:
-                try {
-                    Resources resources = context.getResources();
-                    op opVar = new op(context);
-                    opVar.inflate(resources, xmlResourceParser, attributeSet, theme);
-                    return opVar;
-                } catch (Exception e3) {
-                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
-                    return null;
-                }
-            default:
-                try {
-                    Resources resources2 = context.getResources();
-                    eyc eycVar = new eyc();
-                    eycVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
-                    return eycVar;
-                } catch (Exception e4) {
-                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
-                    return null;
-                }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = an.M(250.0f);
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

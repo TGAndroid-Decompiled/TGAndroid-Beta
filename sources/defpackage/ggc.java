@@ -1,26 +1,58 @@
 package defpackage;
-public enum ggc extends hgc {
-    public ggc() {
-        super("EndTagOpen", 8);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class ggc extends TLObject {
+    public static final int a = 0;
+    public hgc data;
+    private int flags;
+    public boolean instant;
+    public long pts;
+
+    @Override
+    public final String getName() {
+        return "videoMessageTrackEvent";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        boolean j = mn1Var.j();
-        cec cecVar = hgc.a;
-        if (j) {
-            rdcVar.l(this);
-            rdcVar.h("</");
-            rdcVar.c = cecVar;
-        } else if (mn1Var.o()) {
-            rdcVar.d(false);
-            rdcVar.c = hgc.r;
-        } else if (mn1Var.m('>')) {
-            rdcVar.m(this);
-            rdcVar.a(cecVar);
-        } else {
-            rdcVar.m(this);
-            rdcVar.a(hgc.j0);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject tLObject;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.instant = TLObject.hasFlag(readInt32, 1);
+        this.pts = inputSerializedData.readInt64(z);
+        int readInt322 = inputSerializedData.readInt32(z);
+        switch (readInt322) {
+            case -789430660:
+                tLObject = new TLObject();
+                break;
+            case -324598041:
+                tLObject = new TLObject();
+                break;
+            case 395493234:
+                tLObject = new TLObject();
+                break;
+            case 606318265:
+                tLObject = new TLObject();
+                break;
+            case 1444392330:
+                tLObject = new TLObject();
+                break;
+            default:
+                tLObject = null;
+                break;
         }
+        this.data = (hgc) TLObject.TLdeserialize("VideoMessageTrackEventData", tLObject, inputSerializedData, readInt322, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1083010565);
+        int flag = TLObject.setFlag(this.flags, 1, this.instant);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.pts);
+        this.data.serializeToStream(outputSerializedData);
     }
 }

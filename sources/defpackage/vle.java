@@ -1,17 +1,32 @@
 package defpackage;
-public final class vle implements k68 {
-    public static final vle a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class vle implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+    public final float c;
+
+    public vle(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                return;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                return;
         }
-        throw new ClassCastException();
     }
 }

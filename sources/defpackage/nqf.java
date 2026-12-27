@@ -1,7 +1,5 @@
 package defpackage;
-
-import java.io.Closeable;
-public abstract class nqf implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+public abstract class nqf {
+    public static final Object a = new Object();
+    public static volatile n60 b;
 }

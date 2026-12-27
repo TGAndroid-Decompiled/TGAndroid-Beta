@@ -1,21 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class u2d {
-    public static ipd a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        ipd h = ipd.h(null, rootWindowInsets);
-        fpd fpdVar = h.a;
-        fpdVar.r(h);
-        fpdVar.d(view.getRootView());
-        return h;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u2d extends TLMethod {
+    public String path;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.help_DeepLinkInfo.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    @Override
+    public final String getName() {
+        return "help.getDeepLinkInfo";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1072547679);
+        outputSerializedData.writeString(this.path);
     }
 }

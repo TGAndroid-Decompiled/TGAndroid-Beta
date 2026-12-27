@@ -1,36 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class uw6 extends yg0 {
-    public final z6c K;
-    public final ww6 L;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uw6 implements RequestDelegate {
+    public final byte a;
+    public final jx6 b;
 
-    public uw6(ww6 ww6Var, Context context, z6c z6cVar) {
-        super(context);
-        this.L = ww6Var;
-        this.K = z6cVar;
+    public uw6(jx6 jx6Var, byte b) {
+        this.a = b;
+        this.b = jx6Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        ww6 ww6Var = this.L;
-        ipb ipbVar = ww6Var.R;
-        if (ww6Var.r != null) {
-            float M2 = cn.M(1.0f);
-            ipbVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            ipbVar.a = false;
-            ipbVar.b = false;
-            ipbVar.v = true;
-            ipbVar.o = false;
-            ipbVar.J = this.K;
-            TL_stories.StoryItem storyItem = ww6Var.r;
-            ipbVar.d = storyItem;
-            lpb.h(storyItem.dialogId, canvas, this.a, ipbVar);
-            return;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        jx6 jx6Var = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new dt6(jx6Var, tL_error, (byte) 10));
+                return;
+            default:
+                an.h3(new tw6(jx6Var, tL_error, tLObject, (byte) 1));
+                return;
         }
-        super.onDraw(canvas);
     }
 }

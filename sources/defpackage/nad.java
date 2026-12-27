@@ -1,20 +1,28 @@
 package defpackage;
-public final class nad {
-    public final short a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
 
-    public nad(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = bArr;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nad extends TLMethod {
+    public TLRPC.InputDocument id;
+    public boolean unsave;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.saveGif";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(846868683);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
     }
 }

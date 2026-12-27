@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class g0c {
-    public static final int a = Runtime.getRuntime().availableProcessors();
+
+import android.graphics.RectF;
+public final class g0c {
+    public final RectF a;
+    public final float b;
+
+    public g0c(RectF rectF, float f) {
+        this.a = rectF;
+        this.b = f;
+    }
 }

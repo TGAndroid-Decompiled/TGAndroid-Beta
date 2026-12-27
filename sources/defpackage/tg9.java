@@ -1,58 +1,46 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class tg9 implements cxc {
-    public final byte a;
-    public final bh9 b;
-    public final String c;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class tg9 implements a38 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final ee5 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    public tg9(bh9 bh9Var, String str, byte b) {
-        this.a = b;
-        this.b = bh9Var;
-        this.c = str;
+    public tg9(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, ee5 ee5Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = ee5Var;
+        e38.f(i).a(this, e38.a2);
+        hk4.I(i);
+        if (!hk4.M(document, null, true, true).exists()) {
+            hk4.I(i).a0(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
+    }
+
+    public final void a() {
+        if (!this.e && !this.f) {
+            hk4.I(this.a);
+            if (hk4.M(this.b, null, true, true).exists()) {
+                this.f = true;
+                e38.f(this.a).n(this, e38.a2);
+                hk4.I(this.a);
+                Utilities.e.b(new g49(this, hk4.M(this.b, null, true, true), (byte) 28));
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        String str = this.c;
-        bh9 bh9Var = this.b;
-        kf9 kf9Var = (kf9) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(bh9Var.d, str)) {
-                    if (bh9Var.x0 == null) {
-                        z = true;
-                    }
-                    bh9Var.x0 = kf9Var;
-                    if (!bh9Var.z0) {
-                        if (z) {
-                            bh9Var.w0.a(kf9Var);
-                            bh9Var.invalidate();
-                            return;
-                        }
-                        bh9Var.i1(kf9Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (TextUtils.equals(bh9Var.e, str)) {
-                    bh9Var.y0 = kf9Var;
-                    if (bh9Var.z0 && bh9Var.A0 && bh9Var.E0) {
-                        bh9Var.E0 = false;
-                        bh9Var.D0 = System.currentTimeMillis() + 60000;
-                        bh9Var.F2 = -1;
-                    }
-                    if (bh9Var.z0) {
-                        bh9Var.i1(kf9Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.a2) {
+            a();
         }
     }
 }

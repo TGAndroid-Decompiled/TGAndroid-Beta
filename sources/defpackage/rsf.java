@@ -1,28 +1,55 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class rsf {
-    public static boolean a(cta ctaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof v4e) {
-            collection = ((v4e) collection).zza();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class rsf extends c4 {
+    public static final Parcelable.Creator<rsf> CREATOR = new gsf((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
+
+    public rsf(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > ctaVar.size()) {
-            Iterator<E> it = ctaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
+        if (obj instanceof rsf) {
+            rsf rsfVar = (rsf) obj;
+            if (this.a == rsfVar.a && this.b == rsfVar.b && this.c == rsfVar.c) {
+                return true;
             }
-            return z;
         }
-        for (Object obj : collection) {
-            z |= ctaVar.remove(obj);
-        }
-        return z;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return qz6.q(sb, this.c, "]");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        g6h.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        g6h.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        g6h.s(parcel, r);
     }
 }

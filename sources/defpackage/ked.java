@@ -1,37 +1,34 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class ked implements Runnable {
-    public final byte a = 1;
-    public final WalletEngine2 b;
-    public final cxc c;
-    public final String d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ked extends TLMethod {
+    public boolean dark;
+    private int flags;
+    public TLRPC.InputPeer peer;
+    public boolean ton;
 
-    public ked(WalletEngine2 walletEngine2, cxc cxcVar, String str) {
-        this.b = walletEngine2;
-        this.c = cxcVar;
-        this.d = str;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_payments_starsRevenueStats.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        cxc cxcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, cxcVar);
-                return;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(cxcVar, str);
-                return;
-        }
+    public final String getName() {
+        return "payments.getStarsRevenueStats";
     }
 
-    public ked(WalletEngine2 walletEngine2, String str, cxc cxcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = cxcVar;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-652215594);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.ton);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

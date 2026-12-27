@@ -1,56 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.view.WindowManager;
-public final class hid implements SensorEventListener {
-    public final float[] a = new float[3];
-    public final float[] b = new float[3];
-    public int c;
-    public final WindowManager d;
-    public final SensorManager e;
-    public final Sensor f;
-    public boolean h;
-    public gid n;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hid extends TLMethod {
+    public int id;
+    public TLRPC.InputPeer peer;
 
-    public hid(Context context) {
-        this.d = (WindowManager) context.getSystemService("window");
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.e = sensorManager;
-        this.f = sensorManager.getDefaultSensor(1);
-    }
-
-    public static float a(int i, int i2) {
-        float f = i;
-        float M = cn.M(16.0f) << 1;
-        float f2 = (f + M) / f;
-        float f3 = i2;
-        return Math.max(f2, (M + f3) / f3);
-    }
-
-    public final void b(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            Sensor sensor = this.f;
-            if (sensor != null) {
-                SensorManager sensorManager = this.e;
-                if (z) {
-                    sensorManager.registerListener(this, sensor, 1);
-                } else {
-                    sensorManager.unregisterListener(this);
-                }
-            }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1070138683 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
+        return (b3c) TLObject.TLdeserialize("exportedStoryLink", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hid.onSensorChanged(android.hardware.SensorEvent):void");
+    public final String getName() {
+        return "stories.exportStoryLink";
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2072899360);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

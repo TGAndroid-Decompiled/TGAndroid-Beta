@@ -1,28 +1,21 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class wpe implements IInterface {
-    public final IBinder a;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
+public final class wpe implements EglBase14.Context {
+    public final EGLContext a;
 
-    public wpe(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+    public wpe(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
     @Override
-    public final IBinder asBinder() {
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override
+    public final EGLContext getRawContext() {
         return this.a;
     }
 }

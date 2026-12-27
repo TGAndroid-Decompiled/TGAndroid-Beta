@@ -1,20 +1,24 @@
 package defpackage;
-public final class hdc extends g76 {
-    public final StringBuilder e;
 
-    public hdc() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class hdc extends x9c {
+    public TLRPC.TL_messages_stickerSet stickerset;
+
+    @Override
+    public final String getName() {
+        return "updateNewStickerSet";
     }
 
     @Override
-    public final g76 s() {
-        g76.t(this.e);
-        return this;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stickerset = TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1753886890);
+        this.stickerset.serializeToStream(outputSerializedData);
     }
 }

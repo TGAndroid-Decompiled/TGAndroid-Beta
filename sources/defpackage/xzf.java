@@ -1,35 +1,68 @@
 package defpackage;
-public final class xzf extends y5g {
-    private static final xzf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-
-    static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(xzf.class, y5gVar);
+public abstract class xzf {
+    public static boolean a(String str, String str2) {
+        char charAt;
+        char charAt2;
+        char c;
+        int length = str.length();
+        if (str != str2) {
+            if (length == str2.length()) {
+                for (int i = 0; i < length; i++) {
+                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
+                    }
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
-            }
-            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    public static boolean b(char c) {
+        if (c >= 'A' && c <= 'Z') {
+            return true;
         }
-        return (byte) 1;
+        return false;
+    }
+
+    public static String c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            if (b(str.charAt(i))) {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (b(c)) {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
+    }
+
+    public static String d(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
     }
 }

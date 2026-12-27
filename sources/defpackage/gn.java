@@ -1,94 +1,95 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class gn {
-    public final View a;
-    public final Runnable b;
-    public int c;
-    public int d;
-    public boolean e;
-    public final short f;
-    public final k93 g;
-    public boolean h;
-    public long i;
-    public int j;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.PhotoViewer;
+public final class gn extends ImageReceiver {
+    public final byte Q1;
+    public final Object R1;
 
-    public gn(View view, long j, k93 k93Var) {
-        this.f = (short) 200;
-        k93 k93Var2 = k93.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = k93Var;
-        this.e = true;
+    public gn(Object obj, byte b) {
+        super(null);
+        this.Q1 = b;
+        this.R1 = obj;
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z && j > 0 && !this.e) {
-            if (this.d != i) {
-                this.h = true;
-                this.d = i;
-                this.j = this.c;
-                this.i = elapsedRealtime;
-            }
-        } else {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
-        }
-        if (this.h) {
-            float a = igf.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                k93 k93Var = this.g;
-                if (k93Var == null) {
-                    this.c = mr2.f(a, i2, i3);
-                } else {
-                    this.c = mr2.f(k93Var.getInterpolation(a), i2, i3);
+    @Override
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        Runnable runnable;
+        byte b = this.Q1;
+        Object obj = this.R1;
+        switch (b) {
+            case 0:
+                pn pnVar = (pn) obj;
+                pnVar.j();
+                boolean g0 = super.g0(drawable, str, i, z, i2);
+                if (pnVar.m && B()) {
+                    pnVar.m = false;
+                    an.h3(new b1(pnVar, (byte) 17));
                 }
-            }
-            if (a >= 1.0f) {
-                this.h = false;
-            } else {
-                View view = this.a;
+                return g0;
+            case 1:
+                boolean g02 = super.g0(drawable, str, i, z, i2);
+                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
+                duration.addUpdateListener(new f0(this, (byte) 21));
+                duration.start();
+                return g02;
+            case 2:
+            default:
+                return super.g0(drawable, str, i, z, i2);
+            case 3:
+                if (drawable != null && i != 1) {
+                    g19.u(((wp6) ((ee0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), d93.k, 250L);
+                }
+                return super.g0(drawable, str, i, z, i2);
+            case 4:
+                fn8 fn8Var = (fn8) obj;
+                boolean g03 = super.g0(drawable, str, i, z, i2);
+                if (i == 1 && (runnable = fn8Var.M0) != null) {
+                    runnable.run();
+                    fn8Var.M0 = null;
+                }
+                return g03;
+            case 5:
+                boolean g04 = super.g0(drawable, str, i, z, i2);
+                ((PhotoViewer) obj).v1();
+                return g04;
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        byte b = this.Q1;
+        Object obj = this.R1;
+        switch (b) {
+            case 0:
+                ((pn) obj).j();
+                super.invalidate();
+                return;
+            case 2:
+                View view = ((xb2) obj).b;
                 if (view != null) {
                     view.invalidate();
+                    return;
                 }
-                Runnable runnable = this.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-            }
+                return;
+            case 6:
+                super.invalidate();
+                uze uzeVar = ((tze) obj).d0;
+                int i = uze.M1;
+                uzeVar.h0();
+                return;
+            default:
+                super.invalidate();
+                return;
         }
-        return this.c;
     }
 
-    public gn(View view) {
-        this.f = (short) 200;
-        this.g = k93.f;
-        this.a = view;
-        this.e = true;
-    }
-
-    public gn(View view, long j, k93 k93Var, int i) {
-        this.f = (short) 200;
-        k93 k93Var2 = k93.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = k93Var;
-        this.e = true;
-    }
-
-    public gn(Runnable runnable, long j, k93 k93Var) {
-        this.f = (short) 200;
-        k93 k93Var2 = k93.f;
-        this.b = runnable;
-        this.f = (int) j;
-        this.g = k93Var;
-        this.e = true;
+    public gn(Object obj, View view, byte b) {
+        super(view);
+        this.Q1 = b;
+        this.R1 = obj;
     }
 }

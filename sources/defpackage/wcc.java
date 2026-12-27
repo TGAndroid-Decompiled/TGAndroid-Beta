@@ -1,67 +1,63 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class wcc implements View.OnClickListener {
-    public final aj7 a;
-    public final wx1 b;
-    public final un9 c;
-    public final LinearLayout d;
-    public final d76 e;
-    public final d76 f;
-    public final adc h;
+public final class wcc extends x9c {
+    public String chat_data;
+    private int flags;
+    public int msg_id;
+    public TLRPC.Peer peer;
+    public int pts;
+    public int pts_count;
+    public String public_data;
+    public long public_data_hash;
 
-    public wcc(adc adcVar, aj7 aj7Var, wx1 wx1Var, un9 un9Var, LinearLayout linearLayout, d76 d76Var, d76 d76Var2) {
-        this.h = adcVar;
-        this.a = aj7Var;
-        this.b = wx1Var;
-        this.c = un9Var;
-        this.d = linearLayout;
-        this.e = d76Var;
-        this.f = d76Var2;
+    @Override
+    public final String getName() {
+        return "updateMessageWidgetData";
     }
 
     @Override
-    public final void onClick(View view) {
-        aj7 aj7Var = this.a;
-        ArrayList arrayList = aj7Var.b;
-        ArrayList arrayList2 = aj7Var.c;
-        if (!arrayList2.isEmpty()) {
-            int size = arrayList2.size();
-            adc adcVar = this.h;
-            wx1 wx1Var = this.b;
-            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-                TLObject tLObject = (TLObject) arrayList2.get(0);
-                if (tLObject == null) {
-                    return;
-                }
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-                }
-                wx1Var.presentFragment(new ProfileActivity(bundle, null));
-                adcVar.b(false);
-                return;
-            }
-            if (xwa.Y0 > 0 && wx1Var.q1.getKeyboardHeight() < cn.M(20.0f)) {
-                u51 t = new b61(n41.a(adcVar.getContext()), adcVar.a).t(cn.W2(uo6.M0(2131748127, null)), null);
-                wx1Var.G1 = t;
-                t.j = 4000;
-                t.j();
-                xwa.Q(xwa.Y0 - 1);
-            }
-            un9 un9Var = this.c;
-            un9Var.requestLayout();
-            this.d.requestLayout();
-            un9Var.getAdapter().f();
-            this.e.N(this.f);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.public_data = inputSerializedData.readString(z);
+            this.public_data_hash = inputSerializedData.readInt64(z);
         }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.chat_data = inputSerializedData.readString(z);
+        }
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1146062627);
+        int i = this.flags;
+        if (this.chat_data != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.public_data);
+            outputSerializedData.writeInt64(this.public_data_hash);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.chat_data);
+        }
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

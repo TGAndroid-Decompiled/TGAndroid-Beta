@@ -1,8 +1,40 @@
 package defpackage;
-public abstract class o4e {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static defpackage.g6b a(defpackage.sf4 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o4e.a(sf4, boolean):g6b");
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
+public final class o4e {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public sh8 b;
+    public final ScheduledThreadPoolExecutor c;
+
+    public o4e(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
+    }
+
+    public final synchronized c2e a() {
+        c2e c2eVar;
+        String U = this.b.U();
+        Pattern pattern = c2e.d;
+        c2eVar = null;
+        if (!TextUtils.isEmpty(U)) {
+            String[] split = U.split("!", -1);
+            if (split.length == 2) {
+                c2eVar = new c2e(split[0], split[1]);
+            }
+        }
+        return c2eVar;
+    }
+
+    public final synchronized void b() {
+        this.b = sh8.F(this.a, this.c);
+    }
+
+    public final synchronized void c(c2e c2eVar) {
+        this.b.Y(c2eVar.c);
     }
 }

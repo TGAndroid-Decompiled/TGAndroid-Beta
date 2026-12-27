@@ -1,11 +1,17 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class lk5 extends e49 {
-    public final ul5 I;
+import org.telegram.tgnet.RequestDelegate;
+public final class lk5 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public lk5(ul5 ul5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.I = ul5Var;
+    public lk5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lk5.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

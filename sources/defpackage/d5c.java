@@ -1,28 +1,23 @@
 package defpackage;
 
-import android.view.Menu;
-public final class d5c implements ec6, dc6 {
-    public final o04 a;
-    public final Menu b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class d5c extends b5c {
+    public String slug;
 
-    public d5c(o04 o04Var, Menu menu) {
-        this.a = o04Var;
-        this.b = menu;
+    @Override
+    public final String getName() {
+        return "inputStarGiftAuctionSlug";
     }
 
     @Override
-    public final void a(String str) {
-        o04 o04Var = this.a;
-        o04Var.b = str;
-        o04Var.b(this.b);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
     }
 
     @Override
-    public final void j(Exception exc) {
-        rk4.d("mlkit: failed to detect language in selection");
-        rk4.g(exc, true);
-        o04 o04Var = this.a;
-        o04Var.b = null;
-        o04Var.b(this.b);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2058715912);
+        outputSerializedData.writeString(this.slug);
     }
 }

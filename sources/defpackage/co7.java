@@ -1,74 +1,94 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.tlgen.TLMethod_messages_editChatDefaultBannedRights;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
-public final class co7 implements vwc {
-    public final byte a = 0;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class co7 implements Runnable {
+    public final byte a;
     public final boolean b;
-    public final long c;
-    public final r28 d;
+    public final boolean c;
+    public final Object d;
     public final Object e;
     public final Object f;
+    public final Object h;
 
-    public co7(cq7 cq7Var, long j, e eVar, TLMethod_messages_editChatDefaultBannedRights tLMethod_messages_editChatDefaultBannedRights, boolean z) {
-        this.d = cq7Var;
-        this.c = j;
-        this.e = eVar;
-        this.f = tLMethod_messages_editChatDefaultBannedRights;
+    public co7(kq7 kq7Var, TLRPC.TL_error tL_error, e eVar, gyc gycVar, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = kq7Var;
+        this.f = tL_error;
+        this.d = eVar;
+        this.h = gycVar;
         this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.d;
         Object obj3 = this.f;
-        boolean z = this.b;
         Object obj4 = this.e;
-        r28 r28Var = this.d;
         switch (b) {
             case 0:
-                cq7 cq7Var = (cq7) r28Var;
-                e eVar = (e) obj4;
-                TLMethod_messages_editChatDefaultBannedRights tLMethod_messages_editChatDefaultBannedRights = (TLMethod_messages_editChatDefaultBannedRights) obj3;
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    cq7Var.getClass();
-                    cn.h3(new xk7(cq7Var, this.c, (byte) 20), 1000L);
-                    return;
+                dl.c0(((kq7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (gyc) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
+                return;
+            case 1:
+                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
+                e eVar = (e) obj2;
+                e eVar2 = (e) obj;
+                Drawable drawable = ActionBarLayout.z1;
+                if (z2) {
+                    actionBarLayout.h = true;
+                    actionBarLayout.N = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                    actionBarLayout.e0 = false;
+                    actionBarLayout.s.setScaleX(1.0f);
+                    actionBarLayout.s.setScaleY(1.0f);
+                } else {
+                    actionBarLayout.V(eVar, z);
+                    actionBarLayout.s.setTranslationX(0.0f);
                 }
-                el.c0(cq7Var.currentAccount, tL_error, eVar, tLMethod_messages_editChatDefaultBannedRights, Boolean.valueOf(z));
+                if (eVar != null) {
+                    eVar.onTransitionAnimationEnd(false, false);
+                }
+                eVar2.onTransitionAnimationEnd(true, false);
+                eVar2.onBecomeFullyVisible();
+                return;
+            case 2:
+                ((c58) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
                 return;
             default:
-                kgd kgdVar = (kgd) r28Var;
-                String str = (String) obj4;
-                c cVar = (c) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str2 = (String) obj2;
-                if (str2 != null) {
-                    kgdVar.h0.setLoading(false);
-                    b61.b0(kgdVar).f0(str2, false);
-                    return;
-                }
-                wallettransaction.peer = c.i(kgdVar.f, kgdVar.h, kgdVar.n);
-                wallettransaction.comment = str;
-                wallettransaction.comment_encrypted = z;
-                wallettransaction.date = kgdVar.getConnectionsManager().getCurrentTime();
-                cn.x1(kgdVar.L);
-                ycd.V0(kgdVar.getParentActivity(), kgdVar.getCurrentAccount(), wallettransaction, new cgd(kgdVar, cVar, this.c, (byte) 1), new agd(kgdVar, (byte) 4), kgdVar.v0(), null, kgdVar.getResourceProvider());
-                cn.h3(new yfd(kgdVar, (byte) 3), 1000L);
+                ((TwoStepVerificationActivity) obj4).t0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
                 return;
         }
     }
 
-    public co7(kgd kgdVar, String str, boolean z, c cVar, long j) {
-        this.d = kgdVar;
-        this.e = str;
+    public co7(a38 a38Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.e = a38Var;
+        this.f = obj;
+        this.d = obj2;
         this.b = z;
-        this.f = cVar;
-        this.c = j;
+        this.c = z2;
+        this.h = obj3;
+    }
+
+    public co7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
+        this.a = (byte) 1;
+        this.e = actionBarLayout;
+        this.b = z;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = z2;
+        this.d = eVar;
+        this.h = eVar2;
     }
 }

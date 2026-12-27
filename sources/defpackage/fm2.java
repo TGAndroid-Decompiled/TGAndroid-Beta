@@ -1,23 +1,50 @@
 package defpackage;
-public abstract class fm2 implements tn6 {
-    public final long a = on6.h.getAndIncrement();
-    public final qc3 b;
-    public final byte c;
-    public final gx4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final rkb r;
 
-    public fm2(kc3 kc3Var, qc3 qc3Var, int i, gx4 gx4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new rkb(kc3Var);
-        this.b = qc3Var;
-        this.c = i;
-        this.d = gx4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class fm2 {
+    public final c8h a;
+
+    public fm2(c8h c8hVar) {
+        g4h.h(c8hVar);
+        this.a = c8hVar;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof fm2)) {
+            return false;
+        }
+        try {
+            c8h c8hVar = this.a;
+            c8h c8hVar2 = ((fm2) obj).a;
+            iyg iygVar = (iyg) c8hVar;
+            Parcel R = iygVar.R();
+            qsf.c(R, c8hVar2);
+            Parcel Q = iygVar.Q(R, 17);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            yaf.j(e);
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        try {
+            iyg iygVar = (iyg) this.a;
+            Parcel Q = iygVar.Q(iygVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            yaf.j(e);
+            return 0;
+        }
     }
 }

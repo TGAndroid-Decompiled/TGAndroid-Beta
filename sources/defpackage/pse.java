@@ -1,17 +1,28 @@
 package defpackage;
-public enum pse implements gff {
-    CLASSIFICATION_UNKNOWN(0),
-    CLASSIFICATION_NONE(1),
-    CLASSIFICATION_ALL(2);
-    
-    public final byte a;
 
-    pse(int i) {
-        this.a = i;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class pse implements Runnable {
+    public final byte a;
+    public final AudioManager b;
+
+    public pse(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
     }
 
     @Override
-    public final String toString() {
-        return "<" + pse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.lambda$onDestroy$95(audioManager);
+                return;
+            default:
+                VoipAudioManager.a(audioManager);
+                return;
+        }
     }
 }

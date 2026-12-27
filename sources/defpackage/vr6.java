@@ -1,42 +1,46 @@
 package defpackage;
-public final class vr6 implements Runnable {
-    public final byte a = 1;
-    public final bv6 b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
 
-    public vr6(bv6 bv6Var, int i, boolean z, boolean z2) {
-        this.b = bv6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class vr6 implements Runnable {
+    public final byte a;
+    public final jt6 b;
+
+    public vr6(jt6 jt6Var, byte b) {
+        this.a = b;
+        this.b = jt6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        bv6 bv6Var = this.b;
+        jt6 jt6Var = this.b;
         switch (b) {
             case 0:
-                bv6Var.c2(z3, z2, z);
+                jt6Var.R.m();
+                return;
+            case 1:
+                jt6Var.S = null;
+                jt6Var.T = null;
+                jt6Var.o(true);
+                jt6Var.e.m(null, null, jt6Var.f, null);
+                bl1 bl1Var = jt6Var.n;
+                qj9 qj9Var = jt6Var.O;
+                bl1Var.setAnimation(qj9Var);
+                qj9Var.I(0);
+                jt6Var.Q = true;
+                return;
+            case 2:
+                jt6Var.Q = true;
                 return;
             default:
-                boolean z4 = bv6Var.N;
-                bv6Var.N = z3;
-                bv6Var.c2(z2, z, true);
-                bv6Var.N = z4;
+                EditTextBoldCursor editTextBoldCursor = jt6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    an.J3(editTextBoldCursor);
+                    return;
+                }
                 return;
         }
-    }
-
-    public vr6(bv6 bv6Var, boolean z, boolean z2, boolean z3) {
-        this.b = bv6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
     }
 }

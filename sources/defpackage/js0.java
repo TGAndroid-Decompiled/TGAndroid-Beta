@@ -1,97 +1,61 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.net.Uri;
-import android.os.Environment;
-import android.text.TextUtils;
-import android.util.Pair;
-import java.io.File;
-import org.json.JSONObject;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class js0 {
-    public Long a;
-    public final String b;
-    public final String c;
-    public File d;
-    public final String e;
-    public long f;
-    public long g;
-    public boolean h;
-    public boolean i;
-    public long j;
-    public boolean k;
-    public boolean l;
-    public final Runnable m = new h00(this, (byte) 24);
-    public final ks0 n;
+public final class js0 implements jhe {
+    public final byte a;
 
-    public js0(ks0 ks0Var, String str, String str2) {
-        String n;
-        this.n = ks0Var;
-        this.b = str;
-        this.c = str2;
-        TLRPC.User b2 = cq7.w1(ks0Var.b).b2(Long.valueOf(ks0Var.c));
-        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(lvc.r(b2));
-        if (TextUtils.isEmpty(str2)) {
-            n = "Downloading file...";
-        } else {
-            n = jz6.n("Downloading ", str2, "...");
-        }
-        request.setDescription(n);
-        request.setNotificationVisibility(0);
-        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
-        this.a = Long.valueOf(ks0Var.d.enqueue(request));
+    public js0(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        ks0 ks0Var = this.n;
-        ks0Var.getClass();
-        this.i = true;
-        Long l = this.a;
-        if (l != null) {
-            ks0Var.d.remove(l.longValue());
-            this.a = null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                return;
+            case 1:
+                ArrayList arrayList = (ArrayList) obj;
+                wde wdeVar = (wde) obj2;
+                ArrayList n = l9e.n();
+                int size = n.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj3 = n.get(i);
+                    i++;
+                    int i2 = zt0.b;
+                    lce M = lce.M(zt0.class);
+                    M.H = (d9e) obj3;
+                    arrayList.add(M);
+                }
+                return;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                return;
+            case 3:
+                ClickableSpan clickableSpan = (ClickableSpan) obj;
+                TextView textView = (TextView) obj2;
+                return;
+            default:
+                Boolean bool2 = (Boolean) obj;
+                HashSet<Long> hashSet = (HashSet) obj2;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.convertToConferenceCall(bool2.booleanValue(), hashSet);
+                    return;
+                }
+                return;
         }
-        ks0Var.e.remove(this);
-        ks0Var.e();
     }
 
-    public final Pair b() {
-        if (this.h) {
-            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
-        }
-        if (this.a != null && !this.i) {
-            if (System.currentTimeMillis() - this.j < 150) {
-                return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-            }
-            d();
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-        }
-        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
-    }
-
-    public final boolean c() {
-        if (!this.h && this.a != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.js0.d():void");
-    }
-
-    public js0(ks0 ks0Var, JSONObject jSONObject) {
-        this.n = ks0Var;
-        this.b = jSONObject.optString("url");
-        this.c = jSONObject.optString("file_name");
-        this.g = jSONObject.optLong("size");
-        this.h = jSONObject.optBoolean("done");
-        this.e = jSONObject.optString("mime");
-        String optString = jSONObject.optString("path");
-        if (TextUtils.isEmpty(optString)) {
-            return;
-        }
-        this.d = new File(optString);
+    public js0(Object obj, byte b) {
+        this.a = b;
     }
 }

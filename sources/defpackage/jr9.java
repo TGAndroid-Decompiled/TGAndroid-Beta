@@ -1,12 +1,19 @@
 package defpackage;
+public final class jr9 extends q13 {
+    public sx7 a;
+    public Object b;
+    public final kr9 c;
+    public int d;
 
-import java.util.ArrayList;
-public final class jr9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+    public jr9(kr9 kr9Var, q13 q13Var) {
+        super(q13Var);
+        this.c = kr9Var;
+    }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((jr9) obj).b);
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

@@ -1,16 +1,26 @@
 package defpackage;
-public abstract class jz7 {
-    public static final iz7 a;
-    public static final iz7 b;
 
-    static {
-        gd9 gd9Var = gd9.c;
-        iz7 iz7Var = null;
-        try {
-            iz7Var = (iz7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
+public final class jz7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final o03 a;
+
+    public jz7(o03 o03Var) {
+        this.a = o03Var;
+    }
+
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        boolean z;
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        int i = 5;
+        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
+            z = false;
+        } else {
+            z = true;
         }
-        a = iz7Var;
-        b = new Object();
+        if (z) {
+            i = 10;
+        }
+        this.a.i(i);
     }
 }

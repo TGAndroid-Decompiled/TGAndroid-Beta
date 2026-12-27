@@ -1,49 +1,60 @@
 package defpackage;
+public final class u18 extends lh3 {
+    public final w18 F;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class u18 {
-    public static final u18[] g = new u18[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public s18 f;
-    public final x05 b = new x05(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
-
-    public u18(int i) {
-        this.a = i;
+    public u18(w18 w18Var) {
+        this.F = w18Var;
     }
 
-    public static u18 b(int i) {
-        u18[] u18VarArr = g;
-        if (u18VarArr[i] == null) {
-            u18VarArr[i] = new u18(i);
+    @Override
+    public final long K(long j, long j2, long j3) {
+        long j4;
+        long j5 = 0;
+        if (j > 0) {
+            j4 = 150;
+        } else {
+            j4 = 0;
         }
-        return u18VarArr[i];
+        if (j2 > 0 || j3 > 0) {
+            j5 = 150;
+        }
+        return j4 + j5;
     }
 
-    public final File a() {
-        return new File(a.h(), bxb.j(new StringBuilder("news_translations_"), this.a, ".dat"));
+    @Override
+    public final long L() {
+        return 150L;
     }
 
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
+    @Override
+    public final void M() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
         }
-        if (runnable != null) {
-            this.e.add(runnable);
+    }
+
+    @Override
+    public final void O() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
         }
-        if (this.d) {
-            return;
+    }
+
+    @Override
+    public final void P(pp9 pp9Var) {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
         }
-        this.d = true;
-        Utilities.e.b(new s18(this, (byte) 1));
+    }
+
+    @Override
+    public final void Q() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 }

@@ -1,17 +1,26 @@
 package defpackage;
-public final class hje implements k68 {
-    public static final hje a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+import org.telegram.messenger.video.VideoAds;
+public final class hje implements Runnable {
+    public final byte a;
+    public final VideoAds b;
+
+    public hje(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
+            case 0:
+                VideoAds.k(videoAds);
+                return;
+            default:
+                VideoAds.n(videoAds);
+                return;
         }
-        throw new ClassCastException();
     }
 }

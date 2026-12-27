@@ -1,276 +1,124 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.StickersActivity;
-public final class bk2 extends bi6 {
-    public final byte I;
-    public final Object J;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+public final class bk2 extends uqg {
+    public int a;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public final hk2 m;
+    public final SparseIntArray b = new SparseIntArray();
+    public final SparseIntArray c = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList l = new ArrayList();
 
-    public bk2(ViewGroup viewGroup, byte b) {
-        super(0, false);
-        this.I = b;
-        this.J = viewGroup;
+    public bk2(hk2 hk2Var) {
+        this.m = hk2Var;
     }
 
-    @Override
-    public final void R(cm2 cm2Var, so9 so9Var, v4 v4Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 2:
-                super.R(cm2Var, so9Var, v4Var);
-                if (!((nq4) obj).isEnabled()) {
-                    v4Var.p(false);
-                    return;
-                }
-                return;
-            case 9:
-                super.R(cm2Var, so9Var, v4Var);
-                if (((n4d) obj).c0) {
-                    v4Var.p(false);
-                    return;
-                }
-                return;
-            default:
-                super.R(cm2Var, so9Var, v4Var);
-                return;
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
     }
 
     @Override
-    public final int V0(so9 so9Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 7:
-                if (((ptc) obj).l3) {
-                    return cn.q.y;
-                }
-                return super.V0(so9Var);
-            case 8:
-                if (((mkc) obj).l3) {
-                    return cn.q.y;
-                }
-                return super.V0(so9Var);
-            default:
-                return super.V0(so9Var);
+    public final boolean a(int i, int i2) {
+        if (b(i, i2) && this.m.G0 != i2) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void j1(boolean z) {
-        int i;
-        switch (this.I) {
-            case 3:
-                super.j1(z);
-                we7 we7Var = ((xe7) this.J).b;
-                if (z) {
-                    i = -1;
-                } else {
-                    i = 1;
-                }
-                we7Var.setTranslationY(cn.M(6.0f) * i);
-                return;
-            default:
-                super.j1(z);
-                return;
+    public final boolean b(int i, int i2) {
+        int i3 = this.h;
+        hk2 hk2Var = this.m;
+        if (i >= i3 && i < this.i && i2 >= hk2Var.a1 && i2 < hk2Var.b1) {
+            return ((TLObject) this.k.get(i - i3)).equals(hk2Var.J.get(i2 - hk2Var.a1));
         }
+        int i4 = this.f;
+        if (i >= i4 && i < this.g && i2 >= hk2Var.X0 && i2 < hk2Var.Y0) {
+            return ((TLObject) this.l.get(i - i4)).equals(hk2Var.K.get(i2 - hk2Var.X0));
+        }
+        int i5 = this.d;
+        if (i >= i5 && i < this.e && i2 >= hk2Var.H0 && i2 < hk2Var.I0) {
+            return ((TLObject) this.j.get(i - i5)).equals(hk2Var.I.get(i2 - hk2Var.H0));
+        }
+        if (this.b.get(i) == this.c.get(i2)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int l0(int i, cm2 cm2Var, so9 so9Var) {
-        float f;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        byte b = this.I;
-        Object obj = this.J;
-        boolean z4 = false;
-        switch (b) {
-            case 1:
-                if (((ap4) obj).N.h()) {
-                    i = 0;
-                }
-                return super.l0(i, cm2Var, so9Var);
-            case 4:
-                bl9 bl9Var = (bl9) obj;
-                ew ewVar = bl9Var.b;
-                if (i < 0 && bl9Var.F0 != 0.0f) {
-                    float pullingLeftProgress = bl9Var.getPullingLeftProgress();
-                    bl9Var.F0 += i;
-                    float pullingLeftProgress2 = bl9Var.getPullingLeftProgress();
-                    if (pullingLeftProgress > 1.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (pullingLeftProgress2 > 1.0f) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    if (z2 != z3) {
-                        try {
-                            ewVar.performHapticFeedback(3);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    float f2 = bl9Var.F0;
-                    if (f2 < 0.0f) {
-                        i = (int) f2;
-                        bl9Var.F0 = 0.0f;
-                    } else {
-                        i = 0;
-                    }
-                    xfa xfaVar = bl9Var.W;
-                    if (xfaVar != null) {
-                        xfaVar.invalidate();
-                    }
-                    ewVar.invalidate();
-                }
-                int l0 = super.l0(i, cm2Var, so9Var);
-                if (i > 0 && l0 == 0 && ewVar.getScrollState() == 1 && bl9Var.n()) {
-                    ValueAnimator valueAnimator = bl9Var.C0;
-                    if (valueAnimator != null) {
-                        valueAnimator.removeAllListeners();
-                        bl9Var.C0.cancel();
-                    }
-                    int i2 = (bl9Var.getPullingLeftProgress() > 1.0f ? 1 : (bl9Var.getPullingLeftProgress() == 1.0f ? 0 : -1));
-                    if (i2 > 0) {
-                        f = 0.05f;
-                    } else {
-                        f = 0.6f;
-                    }
-                    bl9Var.F0 = (i * f) + bl9Var.F0;
-                    float pullingLeftProgress3 = bl9Var.getPullingLeftProgress();
-                    if (i2 > 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (pullingLeftProgress3 > 1.0f) {
-                        z4 = true;
-                    }
-                    if (z != z4) {
-                        try {
-                            ewVar.performHapticFeedback(3);
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    xfa xfaVar2 = bl9Var.W;
-                    if (xfaVar2 != null) {
-                        xfaVar2.invalidate();
-                    }
-                    ewVar.invalidate();
-                }
-                return l0;
-            default:
-                return super.l0(i, cm2Var, so9Var);
-        }
+    public final int c() {
+        return this.m.g1;
     }
 
     @Override
-    public final int n0(int i, cm2 cm2Var, so9 so9Var) {
-        byte b = this.I;
-        Object obj = this.J;
-        switch (b) {
-            case 0:
-                ok2 ok2Var = (ok2) obj;
-                if (!ok2Var.U && ok2Var.R == 0 && ok2Var.I.size() == 0) {
-                    return 0;
-                }
-                return super.n0(i, cm2Var, so9Var);
-            case 5:
-                s2b s2bVar = (s2b) obj;
-                if (i > 0 && s2bVar.R != null) {
-                    int i2 = 0;
-                    while (i2 < i) {
-                        int min = Math.min(i - i2, Math.max(1, Math.round((s2bVar.getHeight() - s2bVar.b0) * 0.5f)));
-                        float p = s2bVar.p();
-                        if (!Float.isInfinite(p)) {
-                            min = Math.min(min, Math.max(0, Math.round(p - s2bVar.b0)));
-                        }
-                        if (min != 0) {
-                            int n0 = super.n0(min, cm2Var, so9Var);
-                            i2 += n0;
-                            if (n0 < min) {
-                                return i2;
-                            }
-                        } else {
-                            return i2;
-                        }
-                    }
-                    return i2;
-                }
-                return super.n0(i, cm2Var, so9Var);
-            default:
-                return super.n0(i, cm2Var, so9Var);
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        hk2 hk2Var = this.m;
+        f(1, hk2Var.y0, sparseIntArray);
+        f(2, hk2Var.C0, sparseIntArray);
+        f(3, hk2Var.D0, sparseIntArray);
+        f(4, hk2Var.F0, sparseIntArray);
+        f(5, hk2Var.G0, sparseIntArray);
+        f(6, hk2Var.J0, sparseIntArray);
+        f(7, hk2Var.K0, sparseIntArray);
+        f(8, hk2Var.v0, sparseIntArray);
+        f(9, hk2Var.w0, sparseIntArray);
+        f(10, hk2Var.x0, sparseIntArray);
+        f(11, hk2Var.e1, sparseIntArray);
+        f(12, hk2Var.f1, sparseIntArray);
+        f(13, hk2Var.V, sparseIntArray);
+        f(14, hk2Var.W, sparseIntArray);
+        f(15, hk2Var.X, sparseIntArray);
+        f(16, hk2Var.h0, sparseIntArray);
+        f(17, hk2Var.g0, sparseIntArray);
+        f(18, hk2Var.i0, sparseIntArray);
+        f(19, hk2Var.k0, sparseIntArray);
+        f(20, hk2Var.p0, sparseIntArray);
+        f(21, hk2Var.l0, sparseIntArray);
+        f(22, hk2Var.m0, sparseIntArray);
+        int i = 23;
+        f(23, hk2Var.n0, sparseIntArray);
+        if (hk2Var.x) {
+            i = 24;
+            f(24, hk2Var.o0, sparseIntArray);
         }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, so9 so9Var, int i) {
-        switch (this.I) {
-            case 1:
-                so4 so4Var = new so4(this, recyclerView.getContext());
-                so4Var.a = i;
-                v0(so4Var);
-                return;
-            case 9:
-                i4d i4dVar = new i4d(this, recyclerView.getContext());
-                i4dVar.a = i;
-                v0(i4dVar);
-                return;
-            default:
-                super.u0(recyclerView, so9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.I) {
-            case 1:
-                return true;
-            case 2:
-            case 3:
-            case 6:
-                return false;
-            case 4:
-            case 5:
-            default:
-                return super.x0();
-        }
-    }
-
-    @Override
-    public final void y0(so9 so9Var, int[] iArr) {
-        switch (this.I) {
-            case 6:
-                iArr[1] = ((StickersActivity) this.J).a.getHeight();
-                return;
-            default:
-                super.y0(so9Var, iArr);
-                return;
-        }
-    }
-
-    public bk2(byte b, Object obj, boolean z) {
-        this.I = b;
-        this.J = obj;
-    }
-
-    public bk2(Object obj, byte b) {
-        super(1, false);
-        this.I = b;
-        this.J = obj;
-    }
-
-    public bk2(ptc ptcVar, int i) {
-        super(i, false);
-        this.I = (byte) 7;
-        this.J = ptcVar;
+        f(i + 1, hk2Var.j0, sparseIntArray);
+        f(i + 2, hk2Var.E0, sparseIntArray);
+        f(i + 3, hk2Var.W0, sparseIntArray);
+        f(i + 4, hk2Var.Z0, sparseIntArray);
+        f(i + 5, hk2Var.c1, sparseIntArray);
+        f(i + 6, hk2Var.Q0, sparseIntArray);
+        f(i + 7, hk2Var.R0, sparseIntArray);
+        f(i + 8, hk2Var.S0, sparseIntArray);
+        f(i + 9, hk2Var.T0, sparseIntArray);
+        f(i + 10, hk2Var.V0, sparseIntArray);
+        f(i + 11, hk2Var.U0, sparseIntArray);
+        f(i + 12, hk2Var.d1, sparseIntArray);
+        f(i + 13, hk2Var.i1, sparseIntArray);
+        f(i + 14, hk2Var.j1, sparseIntArray);
+        f(i + 15, hk2Var.k1, sparseIntArray);
+        f(i + 16, hk2Var.l1, sparseIntArray);
+        f(i + 17, hk2Var.m1, sparseIntArray);
+        f(i + 18, hk2Var.q0, sparseIntArray);
+        f(i + 19, hk2Var.r0, sparseIntArray);
+        f(i + 20, hk2Var.s0, sparseIntArray);
+        f(i + 21, hk2Var.t0, sparseIntArray);
+        f(i + 22, hk2Var.u0, sparseIntArray);
     }
 }

@@ -1,17 +1,36 @@
 package defpackage;
-public final class qte implements k68 {
-    public static final qte a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+import android.animation.ValueAnimator;
+public final class qte implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final tte b;
+
+    public qte(tte tteVar, byte b) {
+        this.a = b;
+        this.b = tteVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tte tteVar = this.b;
+        switch (b) {
+            case 0:
+                tteVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tteVar.invalidate();
+                return;
+            case 1:
+                tteVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                tteVar.invalidate();
+                return;
+            case 2:
+                tteVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                tteVar.invalidate();
+                return;
+            default:
+                tteVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                tteVar.invalidate();
+                return;
         }
-        throw new ClassCastException();
     }
 }

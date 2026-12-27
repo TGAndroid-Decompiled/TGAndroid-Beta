@@ -1,232 +1,63 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
-public final class af implements z6c {
-    public final byte a;
-    public final Object b;
+import android.graphics.drawable.GradientDrawable;
+import java.util.HashSet;
+public final class af extends Drawable implements hrd {
+    public final tj9 a;
+    public final GradientDrawable b;
+    public final int c;
+    public final int d;
+    public final krd e;
 
-    public af(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public af(tj9 tj9Var, int i, int i2, int i3, krd krdVar) {
+        this.a = tj9Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = krdVar;
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadius(an.M(128.0f));
     }
 
     @Override
-    public final boolean a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return d7c.I.o();
-            case 3:
-                return ((ck8) obj).W;
-            case 4:
-                return ((u9c) obj).f.a.a();
+    public final void draw(Canvas canvas) {
+        tj9 tj9Var = this.a;
+        int width = tj9Var.getWidth();
+        int i = this.c;
+        GradientDrawable gradientDrawable = this.b;
+        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((tj9Var.getHeight() - i) / 2.0f), (int) ((tj9Var.getWidth() + i) / 2.0f), (int) ((tj9Var.getHeight() + i) / 2.0f));
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = this.d;
+        if (i >= 0) {
+            this.b.setColor(ord.u0(i, this.e));
+            invalidateSelf();
         }
     }
 
     @Override
-    public final ColorFilter b() {
-        byte b = this.a;
-        return d7c.p3;
-    }
-
-    @Override
-    public final Paint c(String str) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            default:
-                return d7c.W0(str);
-            case 3:
-                return d7c.W0(str);
-            case 4:
-                return ((u9c) this.b).f.a.c(str);
-        }
-    }
-
-    @Override
-    public final mqa d() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            default:
-                return d7c.X;
-            case 4:
-                z8c z8cVar = ((u9c) this.b).f.a;
-                if (z8cVar != null) {
-                    return z8cVar.c;
-                }
-                return d7c.X;
-        }
-    }
-
-    @Override
-    public final boolean e() {
-        byte b = this.a;
-        return xwa.B0;
-    }
-
-    @Override
-    public final int f(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((ef) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((wx1) obj).getThemedColor(i);
-            case 3:
-                return h(i);
-            case 4:
-                return ((u9c) obj).f.a.h(i);
-            default:
-                return ((jtc) obj).I(i);
-        }
-    }
-
-    @Override
-    public final boolean g() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                return false;
-            case 4:
-                return ((u9c) this.b).f.a.g();
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            case 3:
-                ck8 ck8Var = (ck8) obj;
-                if (str.equals("drawableMsgIn")) {
-                    return ck8Var.x;
-                }
-                if (str.equals("drawableMsgInSelected")) {
-                    return ck8Var.y;
-                }
-                z6c z6cVar = ck8Var.s;
-                if (z6cVar != null) {
-                    return z6cVar.getDrawable(str);
-                }
-                return d7c.R0(str);
-            case 4:
-                y9c y9cVar = ((u9c) obj).f;
-                if (str.equals("drawableMsgOut")) {
-                    return y9cVar.W;
-                }
-                if (str.equals("drawableMsgOutSelected")) {
-                    return y9cVar.X;
-                }
-                if (str.equals("drawableMsgOutMedia")) {
-                    return y9cVar.Y;
-                }
-                if (str.equals("drawableMsgOutMediaSelected")) {
-                    return y9cVar.Z;
-                }
-                z8c z8cVar = y9cVar.a;
-                if (z8cVar != null) {
-                    return z8cVar.getDrawable(str);
-                }
-                return d7c.R0(str);
-            default:
-                return null;
-        }
-    }
-
-    @Override
-    public final int h(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((ef) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((wx1) obj).getThemedColor(i);
-            case 3:
-                ck8 ck8Var = (ck8) obj;
-                SparseIntArray sparseIntArray = ck8Var.w;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                z6c z6cVar = ck8Var.s;
-                if (z6cVar != null) {
-                    return z6cVar.h(i);
-                }
-                return d7c.v0(null, i, false);
-            case 4:
-                return ((u9c) obj).f.a.h(i);
-            default:
-                return ((jtc) obj).I(i);
-        }
-    }
-
-    @Override
-    public final void i(int i, int i2) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int j(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((ef) obj).f(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((wx1) obj).getThemedColor(i);
-            case 3:
-                return h(i);
-            case 4:
-                return ((u9c) obj).f.a.j(i);
-            default:
-                return ((jtc) obj).I(i);
-        }
-    }
-
-    private final void k(int i, int i2) {
-    }
-
-    private final void l(int i, int i2) {
-    }
-
-    private final void m(int i, int i2) {
-    }
-
-    private final void n(int i, int i2) {
-    }
-
-    private final void o(int i, int i2) {
-    }
-
-    private final void p(int i, int i2) {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

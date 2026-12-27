@@ -1,77 +1,132 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yca implements Runnable {
-    public final byte a = 1;
-    public final gda b;
-    public final String c;
-    public final ArrayList d;
-    public final ArrayList e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+public abstract class yca extends HorizontalScrollView {
+    public boolean a;
+    public LinearLayout b;
+    public ValueAnimator c;
+    public boolean d;
+    public int e;
+    public ValueAnimator f;
 
-    public yca(gda gdaVar, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.b = gdaVar;
-        this.c = str;
-        this.d = arrayList;
-        this.e = arrayList2;
+    public yca(Context context) {
+        super(context);
+        this.e = -1;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        String str = this.c;
-        gda gdaVar = this.b;
-        switch (b) {
-            case 0:
-                int i = gdaVar.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    String D = mk4.D(((qh7) arrayList2.get(i2)).I0());
-                    if (D != null && D.toLowerCase().contains(str)) {
-                        qh7 qh7Var = new qh7(i, ((qh7) arrayList2.get(i2)).k, false, false);
-                        qh7Var.z0 = ((qh7) arrayList2.get(i2)).z0;
-                        qh7Var.Y5(gdaVar.O, true);
-                        arrayList3.add(qh7Var);
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    String D2 = mk4.D(((qh7) arrayList.get(i3)).I0());
-                    if (D2 != null && D2.toLowerCase().contains(str)) {
-                        qh7 qh7Var2 = new qh7(i, ((qh7) arrayList.get(i3)).k, false, false);
-                        qh7Var2.z0 = ((qh7) arrayList.get(i3)).z0;
-                        qh7Var2.Y5(gdaVar.O, true);
-                        arrayList4.add(qh7Var2);
-                    }
-                }
-                cn.g3(new yca(gdaVar, str, arrayList3, arrayList4));
+    public final void a(int i) {
+        if (this.e != i) {
+            this.e = i;
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            if (getScrollX() == i) {
                 return;
-            default:
-                plb plbVar = gdaVar.a;
-                if (str.equals(gdaVar.P)) {
-                    if (gdaVar.r == 0) {
-                        gdaVar.R.b(0);
-                    }
-                    gdaVar.e(arrayList2, arrayList, true);
-                    if (gdaVar.r == 0) {
-                        plbVar.e(false, true);
-                        tj6 tj6Var = plbVar.e;
-                        plbVar.d.setText(uo6.M0(2131745362, null));
-                        tj6Var.setVisibility(0);
-                        tj6Var.setText(uo6.M0(2131745369, null));
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new d79(this, (byte) 25));
+            this.f.setInterpolator(d93.h);
+            this.f.setDuration(250L);
+            this.f.addListener(new e59(this, (byte) 14));
+            this.f.start();
         }
     }
 
-    public yca(gda gdaVar, ArrayList arrayList, String str, ArrayList arrayList2) {
-        this.b = gdaVar;
-        this.d = arrayList;
-        this.c = str;
-        this.e = arrayList2;
+    public final void b(int i, int i2) {
+        int measuredWidth;
+        if (getChildCount() > 0) {
+            int M = an.M(50.0f);
+            if (i < getScrollX() + M) {
+                measuredWidth = i - M;
+            } else {
+                if (i2 > (getMeasuredWidth() - M) + getScrollX()) {
+                    measuredWidth = (i2 - getMeasuredWidth()) + M;
+                } else {
+                    return;
+                }
+            }
+            a(x0h.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
+        }
+    }
+
+    public final void c() {
+        boolean z;
+        boolean z2;
+        pn pnVar;
+        gn gnVar;
+        qj9 qj9Var;
+        ValueAnimator valueAnimator;
+        int childCount = this.b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.b.getChildAt(i);
+            if (childAt instanceof r54) {
+                r54 r54Var = (r54) childAt;
+                if (childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning())) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (!r54Var.H && z && (qj9Var = r54Var.e) != null && !qj9Var.m0 && !z2) {
+                    r54Var.e.P(true, 0.0f);
+                    r54Var.e.start();
+                }
+                if (r54Var.H != z) {
+                    r54Var.H = z;
+                    if (z) {
+                        r54Var.invalidate();
+                        b29 b29Var = r54Var.f;
+                        if (b29Var != null) {
+                            b29Var.invalidate();
+                        }
+                        b29 b29Var2 = r54Var.f;
+                        if (b29Var2 != null && (pnVar = r54Var.x) != null && (gnVar = pnVar.k) != null) {
+                            b29Var2.setImageReceiver(gnVar);
+                        }
+                        vg0 vg0Var = r54Var.d;
+                        if (vg0Var != null) {
+                            vg0Var.invalidate();
+                        }
+                    } else {
+                        r54Var.b();
+                    }
+                    r54Var.c();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        c();
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
+            requestDisallowInterceptTouchEvent(false);
+        }
+        c();
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
+            motionEvent.getAction();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

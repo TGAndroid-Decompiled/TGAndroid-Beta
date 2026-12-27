@@ -1,76 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import androidx.core.widget.NestedScrollView;
-public final class jn2 extends NestedScrollView {
-    public boolean c0;
-    public final nn2 d0;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public final class jn2 {
+    public static final zp j = new zp("ClearcutLogger.API", new f46((byte) 10), new Object());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final bjg f;
+    public final aj4 g;
+    public final bbh h;
+    public final hjh i;
 
-    public jn2(nn2 nn2Var, Activity activity) {
-        super(activity);
-        this.d0 = nn2Var;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        nn2 nn2Var = this.d0;
-        int scrollY = (int) ((getScrollY() + (nn2Var.p1 - nn2Var.u0)) - getTranslationY());
-        Drawable drawable = nn2Var.k1;
-        drawable.setBounds(0, scrollY, getMeasuredWidth(), cn.M(19.0f) + nn2Var.m1.getMeasuredHeight() + scrollY + nn2Var.u0);
-        drawable.draw(canvas);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            nn2 nn2Var = this.d0;
-            if (nn2Var.p1 != 0 && motionEvent.getY() < nn2Var.p1) {
-                nn2Var.dismiss();
-                return true;
-            }
+    public jn2(Context context) {
+        ?? vb5Var = new vb5(context, j, (wp) null, new zn2((byte) 14));
+        bbh bbhVar = bbh.c;
+        hjh hjhVar = new hjh(context);
+        this.e = -1;
+        bjg bjgVar = bjg.DEFAULT;
+        this.f = bjgVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d0.z0();
-    }
-
-    @Override
-    public final void onMeasure(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jn2.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.d0.z0();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d0.L && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c0) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d0.z0();
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = vb5Var;
+        this.h = bbhVar;
+        this.f = bjgVar;
+        this.i = hjhVar;
     }
 }

@@ -1,20 +1,37 @@
 package defpackage;
 
-import java.util.AbstractCollection;
 import java.util.Iterator;
-public final class k76 extends bw4 {
-    public final AbstractCollection a;
-    public final rz8 b;
+import java.util.NoSuchElementException;
+public final class k76 implements Iterator {
+    public static final k76 a;
+    public static final k76[] b;
 
-    public k76(AbstractCollection abstractCollection, rz8 rz8Var) {
-        this.a = abstractCollection;
-        this.b = rz8Var;
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new k76[]{r0};
+    }
+
+    public static k76 valueOf(String str) {
+        return (k76) Enum.valueOf(k76.class, str);
+    }
+
+    public static k76[] values() {
+        return (k76[]) b.clone();
     }
 
     @Override
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        return new l76(it, this.b);
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final void remove() {
+        i4h.p("no calls to next() since the last call to remove()", false);
     }
 }

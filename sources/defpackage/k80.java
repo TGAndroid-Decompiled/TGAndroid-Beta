@@ -1,17 +1,14 @@
 package defpackage;
-public final class k80 implements k68 {
+public final class k80 implements t68 {
     public static final k80 a = new Object();
-    public static final hj4 b = hj4.c("arch");
-    public static final hj4 c = hj4.c("libraryName");
-    public static final hj4 d = hj4.c("buildId");
+    public static final cj4 b = cj4.c("key");
+    public static final cj4 c = cj4.c("value");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        x33 x33Var = (x33) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, ((ab0) x33Var).a);
-        ab0 ab0Var = (ab0) x33Var;
-        l68Var.a(c, ab0Var.b);
-        l68Var.a(d, ab0Var.c);
+        t33 t33Var = (t33) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((za0) t33Var).a);
+        u68Var.a(c, ((za0) t33Var).b);
     }
 }

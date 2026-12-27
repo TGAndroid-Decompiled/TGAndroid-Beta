@@ -1,247 +1,120 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.KeyEvent;
-import android.view.Menu;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.util.SparseIntArray;
 import android.view.MenuItem;
-import android.view.MotionEvent;
-import android.view.SearchEvent;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
-import java.util.ArrayList;
-import java.util.List;
-public final class xq implements Window.Callback {
-    public final Window.Callback a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public final cr e;
+public abstract class xq {
+    public Object a;
+    public Object b;
 
-    public xq(cr crVar, Window.Callback callback) {
-        this.e = crVar;
-        if (callback != null) {
-            this.a = callback;
-        } else {
-            to6.k("Window callback may not be null");
-            throw null;
+    public xq() {
+        this.a = new SparseIntArray();
+        this.b = new SparseIntArray();
+    }
+
+    public final void c() {
+        tl tlVar = (tl) this.a;
+        if (tlVar != null) {
+            try {
+                ((ar) this.b).e.unregisterReceiver(tlVar);
+            } catch (IllegalArgumentException unused) {
+            }
+            this.a = null;
         }
     }
 
-    public final void a(Window.Callback callback) {
-        try {
-            this.b = true;
-            callback.onContentChanged();
-        } finally {
-            this.b = false;
+    public abstract IntentFilter d();
+
+    public abstract int e();
+
+    public final MenuItem f(MenuItem menuItem) {
+        if (menuItem instanceof wzb) {
+            wzb wzbVar = (wzb) menuItem;
+            x4b x4bVar = (x4b) this.b;
+            if (x4bVar == null) {
+                x4bVar = new x4b(0);
+                this.b = x4bVar;
+            }
+            MenuItem menuItem2 = (MenuItem) x4bVar.get(wzbVar);
+            if (menuItem2 == null) {
+                pf7 pf7Var = new pf7((Context) this.a, wzbVar);
+                ((x4b) this.b).put(wzbVar, pf7Var);
+                return pf7Var;
+            }
+            return menuItem2;
         }
+        return menuItem;
     }
 
-    public final boolean b(int i, Menu menu) {
-        return this.a.onMenuOpened(i, menu);
-    }
-
-    public final void c(int i, Menu menu) {
-        this.a.onPanelClosed(i, menu);
-    }
-
-    public final void d(List list, Menu menu, int i) {
-        hod.a(this.a, list, menu, i);
-    }
-
-    @Override
-    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
-        return this.a.dispatchGenericMotionEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        boolean z = this.c;
-        Window.Callback callback = this.a;
-        if (z) {
-            return callback.dispatchKeyEvent(keyEvent);
-        }
-        if (!this.e.i(keyEvent) && !callback.dispatchKeyEvent(keyEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean dispatchKeyShortcutEvent(android.view.KeyEvent r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xq.dispatchKeyShortcutEvent(android.view.KeyEvent):boolean");
-    }
-
-    @Override
-    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTrackballEvent(motionEvent);
-    }
-
-    @Override
-    public final void onActionModeFinished(ActionMode actionMode) {
-        this.a.onActionModeFinished(actionMode);
-    }
-
-    @Override
-    public final void onActionModeStarted(ActionMode actionMode) {
-        this.a.onActionModeStarted(actionMode);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        this.a.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onContentChanged() {
-        if (this.b) {
-            this.a.onContentChanged();
-        }
-    }
-
-    @Override
-    public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof bf7)) {
-            return false;
-        }
-        return this.a.onCreatePanelMenu(i, menu);
-    }
-
-    @Override
-    public final View onCreatePanelView(int i) {
-        return this.a.onCreatePanelView(i);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.a.onDetachedFromWindow();
-    }
-
-    @Override
-    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        return this.a.onMenuItemSelected(i, menuItem);
-    }
-
-    @Override
-    public final boolean onMenuOpened(int i, Menu menu) {
-        lod q;
-        b(i, menu);
-        if (i == 108 && (q = this.e.q()) != null) {
-            ArrayList arrayList = q.m;
-            if (true != q.l) {
-                q.l = true;
-                if (arrayList.size() > 0) {
-                    arrayList.get(0).getClass();
-                    qac.n();
-                    return false;
-                }
+    public final int g(int i, int i2) {
+        int i3 = i(i);
+        int i4 = 0;
+        int i5 = 0;
+        for (int i6 = 0; i6 < i; i6++) {
+            int i7 = i(i6);
+            i4 += i7;
+            if (i4 == i2) {
+                i5++;
+                i4 = 0;
+            } else if (i4 > i2) {
+                i5++;
+                i4 = i7;
             }
         }
-        return true;
+        if (i4 + i3 > i2) {
+            return i5 + 1;
+        }
+        return i5;
     }
 
-    @Override
-    public final void onPanelClosed(int i, Menu menu) {
-        if (this.d) {
-            this.a.onPanelClosed(i, menu);
+    public int h(int i, int i2) {
+        int i3 = i(i);
+        if (i3 != i2) {
+            int i4 = 0;
+            for (int i5 = 0; i5 < i; i5++) {
+                int i6 = i(i5);
+                i4 += i6;
+                if (i4 == i2) {
+                    i4 = 0;
+                } else if (i4 > i2) {
+                    i4 = i6;
+                }
+            }
+            if (i3 + i4 <= i2) {
+                return i4;
+            }
+        }
+        return 0;
+    }
+
+    public abstract int i(int i);
+
+    public final void j() {
+        ((SparseIntArray) this.a).clear();
+    }
+
+    public abstract void k();
+
+    public final void l() {
+        c();
+        IntentFilter d = d();
+        if (d.countActions() == 0) {
             return;
         }
-        c(i, menu);
-        cr crVar = this.e;
-        if (i == 108) {
-            lod q = crVar.q();
-            if (q != null) {
-                ArrayList arrayList = q.m;
-                if (q.l) {
-                    q.l = false;
-                    if (arrayList.size() > 0) {
-                        arrayList.get(0).getClass();
-                        qac.n();
-                    }
-                }
-            }
-        } else if (i == 0) {
-            br p = crVar.p(i);
-            if (p.m) {
-                crVar.h(p, false);
-            }
+        tl tlVar = (tl) this.a;
+        if (tlVar == null) {
+            tlVar = new tl(this, (byte) 1);
+            this.a = tlVar;
         }
+        ((ar) this.b).e.registerReceiver(tlVar, d);
     }
 
-    @Override
-    public final void onPointerCaptureChanged(boolean z) {
-        iod.a(this.a, z);
+    public xq(Context context) {
+        this.a = context;
     }
 
-    @Override
-    public final boolean onPreparePanel(int i, View view, Menu menu) {
-        bf7 bf7Var;
-        if (menu instanceof bf7) {
-            bf7Var = (bf7) menu;
-        } else {
-            bf7Var = null;
-        }
-        if (i == 0 && bf7Var == null) {
-            return false;
-        }
-        if (bf7Var != null) {
-            bf7Var.x = true;
-        }
-        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (bf7Var != null) {
-            bf7Var.x = false;
-        }
-        return onPreparePanel;
-    }
-
-    @Override
-    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        bf7 bf7Var = this.e.p(0).h;
-        if (bf7Var != null) {
-            d(list, bf7Var, i);
-        } else {
-            d(list, menu, i);
-        }
-    }
-
-    @Override
-    public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return god.a(this.a, searchEvent);
-    }
-
-    @Override
-    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
-        this.a.onWindowAttributesChanged(layoutParams);
-    }
-
-    @Override
-    public final void onWindowFocusChanged(boolean z) {
-        this.a.onWindowFocusChanged(z);
-    }
-
-    @Override
-    public final android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xq.onWindowStartingActionMode(android.view.ActionMode$Callback, int):android.view.ActionMode");
-    }
-
-    @Override
-    public final boolean onSearchRequested() {
-        return this.a.onSearchRequested();
-    }
-
-    @Override
-    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
-        return null;
+    public xq(ar arVar) {
+        this.b = arVar;
     }
 }

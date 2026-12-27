@@ -1,119 +1,48 @@
 package defpackage;
 
-import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-public final class voc extends TLObject {
-    public TLRPC.TL_textWithEntities a;
-    public ArrayList b = new ArrayList();
-    public TLRPC.TL_textWithEntities c;
+public final class voc extends uoc {
+    private int flags;
+    public ArrayList<toc> gasless_messages;
+    public ArrayList<toc> messages;
+    public String sale_address;
 
-    public static voc a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        voc vocVar = new voc();
-        vocVar.a = poll.question;
-        for (int i = 0; i < poll.answers.size(); i++) {
-            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = pollAnswer.option;
-            vocVar.b.add(tL_pollAnswer);
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            vocVar.c = tL_textWithEntities;
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_textWithEntities.text = pollResults2.solution;
-            tL_textWithEntities.entities = pollResults2.solution_entities;
-        }
-        return vocVar;
-    }
-
-    public static boolean b(qh7 qh7Var, voc vocVar) {
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
-        TLRPC.Poll poll;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        TLRPC.MessageMedia q1 = qh7.q1(qh7Var);
-        if (!(q1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) q1).poll) == null) {
-            return true;
-        }
-        if (poll.question != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (vocVar.a != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z != z2) {
-            return false;
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && pollResults.solution != null) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (vocVar.c != null) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        if (z3 == z4 && poll.answers.size() == vocVar.b.size()) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "payments.starGiftOnchainFixedSalePayload";
     }
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if ((readInt32 & 1) != 0) {
-            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((readInt32 & 2) != 0) {
-            this.b = Vector.deserialize(inputSerializedData, new qac((byte) 9), z);
-        }
-        if ((readInt32 & 4) != 0) {
-            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.sale_address = inputSerializedData.readString(z);
+        this.messages = Vector.deserialize(inputSerializedData, new fjc((byte) 25), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.gasless_messages = Vector.deserialize(inputSerializedData, new fjc((byte) 25), z);
         }
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        int i;
-        outputSerializedData.writeInt32(613759672);
-        if (this.a != null) {
-            i = 1;
+        boolean z;
+        outputSerializedData.writeInt32(-2097560905);
+        int i = this.flags;
+        if (this.gasless_messages != null) {
+            z = true;
         } else {
-            i = 0;
+            z = false;
         }
-        ArrayList arrayList = this.b;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            i |= 2;
-        }
-        if (this.c != null) {
-            i |= 4;
-        }
-        outputSerializedData.writeInt32(i);
-        if ((i & 1) != 0) {
-            this.a.serializeToStream(outputSerializedData);
-        }
-        if ((i & 2) != 0) {
-            Vector.serialize(outputSerializedData, this.b);
-        }
-        if ((i & 4) != 0) {
-            this.c.serializeToStream(outputSerializedData);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.sale_address);
+        Vector.serialize(outputSerializedData, this.messages);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.gasless_messages);
         }
     }
 }

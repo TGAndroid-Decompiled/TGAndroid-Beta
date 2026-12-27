@@ -1,87 +1,38 @@
 package defpackage;
+public final class cbe {
+    public static cbe d;
+    public long a;
+    public long b;
+    public boolean c;
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-public final class cbe extends ysf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
-
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 2));
+    public final void a(double d2, double d3, long j) {
+        float f;
+        float f2;
+        double d4;
+        double d5 = (0.01720197f * (((float) (j - 946728000000L)) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(f2 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * f2) * 3.4906598739326E-4d) + (Math.sin(d5) * 0.03341960161924362d) + d5 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d5) * 0.0053d) + ((float) Math.round((f - 9.0E-4f) - d4)) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d6 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d6))) / (Math.cos(asin) * Math.cos(d6));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else if (sin3 <= -1.0d) {
+            this.c = false;
+            this.a = -1L;
+            this.b = -1L;
+        } else {
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round < j && this.a > j) {
+                this.c = false;
+            } else {
+                this.c = true;
             }
-            try {
-                c = unsafe.objectFieldOffset(jbe.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(jbe.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(jbe.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(dbe.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(dbe.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                qac.k(e2);
-            }
-        } catch (PrivilegedActionException e3) {
-            qac.h("Could not initialize intrinsics", e3.getCause());
         }
-    }
-
-    @Override
-    public final vae a(age ageVar) {
-        vae vaeVar;
-        vae vaeVar2 = vae.d;
-        do {
-            vaeVar = ageVar.b;
-            if (vaeVar2 == vaeVar) {
-                break;
-            }
-        } while (!e(ageVar, vaeVar, vaeVar2));
-        return vaeVar;
-    }
-
-    @Override
-    public final dbe b(age ageVar) {
-        dbe dbeVar;
-        dbe dbeVar2 = dbe.c;
-        do {
-            dbeVar = ageVar.c;
-            if (dbeVar2 == dbeVar) {
-                break;
-            }
-        } while (!g(ageVar, dbeVar, dbeVar2));
-        return dbeVar;
-    }
-
-    @Override
-    public final void c(dbe dbeVar, dbe dbeVar2) {
-        a.putObject(dbeVar, f, dbeVar2);
-    }
-
-    @Override
-    public final void d(dbe dbeVar, Thread thread) {
-        a.putObject(dbeVar, e, thread);
-    }
-
-    @Override
-    public final boolean e(age ageVar, vae vaeVar, vae vaeVar2) {
-        return atf.a(a, ageVar, b, vaeVar, vaeVar2);
-    }
-
-    @Override
-    public final boolean f(jbe jbeVar, Object obj, Object obj2) {
-        return atf.a(a, jbeVar, d, obj, obj2);
-    }
-
-    @Override
-    public final boolean g(jbe jbeVar, dbe dbeVar, dbe dbeVar2) {
-        return atf.a(a, jbeVar, c, dbeVar, dbeVar2);
     }
 }

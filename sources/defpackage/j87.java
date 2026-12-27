@@ -1,71 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-public abstract class j87 extends vo9 {
-    public e97 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final r87 y;
+import android.os.Bundle;
+public final class j87 {
+    public final Bundle a;
+    public f97 b;
 
-    public j87(r87 r87Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = r87Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = r87Var.H;
-        Drawable a = fee.a(context, 2131232009);
-        if (vgf.h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        imageButton.setImageDrawable(a);
-        if (vgf.h(context)) {
-            color = context.getColor(2131099757);
-            color2 = context.getColor(2131099755);
-        } else {
-            color = context.getColor(2131099756);
-            color2 = context.getColor(2131099754);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
-    }
-
-    public final void t(e97 e97Var) {
-        boolean z;
-        this.v = e97Var;
-        int i = e97Var.p;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new h6(this, (byte) 10));
-        e97 e97Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(e97Var2);
-        mediaRouteVolumeSlider.setMax(e97Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.O);
-    }
-
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
+    public j87(f97 f97Var, boolean z) {
+        if (f97Var != null) {
+            Bundle bundle = new Bundle();
+            this.a = bundle;
+            this.b = f97Var;
+            bundle.putBundle("selector", f97Var.a);
+            bundle.putBoolean("activeScan", z);
             return;
         }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.R;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
+        po6.j("selector must not be null");
+        throw null;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            f97 b = f97.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = f97.c;
+            }
         }
+    }
+
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof j87) {
+            j87 j87Var = (j87) obj;
+            a();
+            f97 f97Var = this.b;
+            j87Var.a();
+            if (f97Var.equals(j87Var.b) && b() == j87Var.b()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ b();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        f97 f97Var = this.b;
+        f97Var.a();
+        sb.append(!f97Var.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

@@ -1,72 +1,73 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class pe9 extends c4 {
-    public static final Parcelable.Creator<pe9> CREATOR;
-    public final te9 a;
-    public final v1f b;
-    public final ArrayList c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class pe9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final qe9 b;
 
-    static {
-        v9e.y(2, ube.a, ube.b);
-        CREATOR = new jwd((byte) 27);
-    }
-
-    public pe9(String str, byte[] bArr, ArrayList arrayList) {
-        v1f v1fVar = v1f.c;
-        v1f o = v1f.o(bArr.length, bArr);
-        rjf.h(str);
-        try {
-            this.a = te9.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (se9 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof pe9) {
-            pe9 pe9Var = (pe9) obj;
-            ArrayList arrayList = pe9Var.c;
-            if (this.a.equals(pe9Var.a) && lif.a(this.b, pe9Var.b)) {
-                ArrayList arrayList2 = this.c;
-                if (arrayList2 == null) {
-                    if (arrayList == null) {
-                        return true;
-                    }
-                    return false;
-                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = zfe.b(this.b.p());
-        return y50.k(bxb.m("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    public pe9(qe9 qe9Var, byte b) {
+        this.a = b;
+        this.b = qe9Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        this.a.getClass();
-        nlf.l(parcel, 2, "public-key");
-        nlf.c(parcel, 3, this.b.p());
-        nlf.p(parcel, 4, this.c);
-        nlf.s(parcel, r);
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        qe9 qe9Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = qe9Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qe9Var.s = null;
+                    qe9Var.getClass();
+                    return;
+                }
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = qe9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    qe9Var.s = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qe9 qe9Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = qe9Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    qe9Var.h = null;
+                }
+                e38.e().k(102, 512);
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = qe9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    qe9Var.s = null;
+                    if (qe9Var.x) {
+                        qe9Var.setLayerType(0, null);
+                    }
+                }
+                e38.e().k(102, 512);
+                return;
+            default:
+                AnimatorSet animatorSet3 = qe9Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    qe9Var.s = null;
+                    an.h3(new d99(this, (byte) 8));
+                }
+                e38.e().k(102, 512);
+                return;
+        }
     }
 }

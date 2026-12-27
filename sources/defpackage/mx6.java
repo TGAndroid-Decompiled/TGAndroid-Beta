@@ -1,177 +1,198 @@
 package defpackage;
+public final class mx6 {
+    public final t63 a;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class mx6 extends tn9 {
-    public final Context c;
-    public final nx6 d;
-
-    public mx6(nx6 nx6Var, Context context) {
-        this.d = nx6Var;
-        this.c = context;
+    public mx6(faf fafVar, haf hafVar, h19 h19Var) {
+        this.a = new t63(fafVar, hafVar, h19Var, (byte) 21);
     }
 
-    @Override
-    public final void A(vo9 vo9Var) {
-        View view = vo9Var.a;
-        if (view instanceof ww6) {
-            ((ww6) view).a();
+    public static int a(t63 t63Var, Object obj, Object obj2) {
+        int i;
+        int size;
+        int h;
+        int size2;
+        int h2;
+        faf fafVar = (faf) t63Var.b;
+        int i2 = dj4.c;
+        int i3 = 1;
+        int g = gp2.g(1);
+        gaf gafVar = jaf.d;
+        if (fafVar == gafVar) {
+            g <<= 1;
         }
-    }
-
-    @Override
-    public final boolean D(vo9 vo9Var) {
-        int b = vo9Var.b();
-        nx6 nx6Var = this.d;
-        if (nx6Var.U != b && nx6Var.y != b) {
-            if (b < nx6Var.H || b >= nx6Var.I) {
-                if ((b < nx6Var.L || b >= nx6Var.M) && b != nx6Var.R) {
-                    if (b >= nx6Var.Y && b < nx6Var.Z) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.b0;
-    }
-
-    @Override
-    public final int d(int i) {
-        nx6 nx6Var = this.d;
-        if (i == nx6Var.r) {
-            return 0;
-        }
-        if (i != nx6Var.s && i != nx6Var.P && i != nx6Var.W && i != nx6Var.T) {
-            if (i == nx6Var.w) {
-                return 2;
-            }
-            if (i == nx6Var.y) {
-                return 3;
-            }
-            if (i != nx6Var.x && i != nx6Var.N && i != nx6Var.Q && i != nx6Var.V && i != nx6Var.X) {
-                if (i < nx6Var.H || i >= nx6Var.I) {
-                    if (i >= nx6Var.L && i < nx6Var.M) {
-                        return 5;
-                    }
-                    if (i == nx6Var.J) {
-                        return 6;
-                    }
-                    if (i == nx6Var.O) {
-                        return 7;
-                    }
-                    if (i == nx6Var.R) {
-                        return 8;
-                    }
-                    if (i == nx6Var.S) {
-                        return 9;
-                    }
-                    if (i != nx6Var.U) {
-                        if (i < nx6Var.Y || i >= nx6Var.Z) {
-                            if (i == nx6Var.K) {
-                                return 11;
-                            }
-                            return 1;
-                        }
-                        return 10;
-                    }
-                    return 10;
-                }
-                return 5;
-            }
-            return 4;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(defpackage.vo9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mx6.t(vo9, int):void");
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        ni6 ni6Var;
-        z6c z6cVar;
-        z6c z6cVar2;
-        int i2;
-        nx6 nx6Var = this.d;
-        Context context = this.c;
-        switch (i) {
+        switch (fafVar.ordinal()) {
+            case 0:
+                ((Double) obj).getClass();
+                i = 8;
+                break;
             case 1:
-                ni6Var = new tr5(context, 23);
+                ((Float) obj).getClass();
+                i = 4;
                 break;
             case 2:
-                ni6 ni6Var2 = new ni6(this.c, nx6Var, null, true, nx6Var.h);
-                ni6Var2.setPermanent(true);
-                ni6Var2.setDelegate(new lx6(this, ni6Var2));
-                ni6Var = ni6Var2;
+                i = gp2.i(((Long) obj).longValue());
                 break;
             case 3:
-                z6cVar = ((e) nx6Var).resourceProvider;
-                ni6Var = new e73(64, z6cVar, context);
+                i = gp2.i(((Long) obj).longValue());
                 break;
             case 4:
-                ni6Var = new qua(context, (hd9) null);
+                i = gp2.i(((Integer) obj).intValue());
                 break;
             case 5:
-                ni6Var = new kx6(nx6Var, context);
+                ((Long) obj).getClass();
+                i = 8;
                 break;
             case 6:
-                nt4 nt4Var = new nt4(context, null);
-                nt4Var.setIsSingleCell(true);
-                nt4Var.setViewType(9);
-                nt4Var.x = false;
-                ni6Var = nt4Var;
+                ((Integer) obj).getClass();
+                i = 4;
                 break;
             case 7:
-                ni6Var = new qua(context, (hd9) null);
+                ((Boolean) obj).getClass();
+                i = 1;
                 break;
             case 8:
-                u5c u5cVar = new u5c(context);
-                u5cVar.b(uo6.M0(2131751498, null), false);
-                f8c.X(u5cVar.getTextView(), d7c.j7, null);
-                ni6Var = u5cVar;
-                break;
+                if (obj instanceof k81) {
+                    size = ((k81) obj).size();
+                    h = gp2.h(size);
+                    i = size + h;
+                    break;
+                } else {
+                    i = gp2.f((String) obj);
+                    break;
+                }
             case 9:
-                ni6Var = new m4c(context);
+                i = ((c45) ((p3) obj)).a(null);
                 break;
             case 10:
-                ni6Var = new ww6(8, 6, null, this.c, false);
+                size = ((c45) ((p3) obj)).a(null);
+                h = gp2.h(size);
+                i = size + h;
                 break;
             case 11:
-                z6cVar2 = ((e) nx6Var).resourceProvider;
-                ni6Var = new m4c(context, z6cVar2);
+                if (obj instanceof k81) {
+                    size = ((k81) obj).size();
+                    h = gp2.h(size);
+                } else {
+                    size = ((byte[]) obj).length;
+                    h = gp2.h(size);
+                }
+                i = size + h;
+                break;
+            case 12:
+                i = gp2.h(((Integer) obj).intValue());
+                break;
+            case 13:
+                i = gp2.i(((Integer) obj).intValue());
+                break;
+            case 14:
+                ((Integer) obj).getClass();
+                i = 4;
+                break;
+            case 15:
+                ((Long) obj).getClass();
+                i = 8;
+                break;
+            case 16:
+                int intValue = ((Integer) obj).intValue();
+                i = gp2.h((intValue << 1) ^ (intValue >> 31));
+                break;
+            case 17:
+                long longValue = ((Long) obj).longValue();
+                i = gp2.i((longValue << 1) ^ (longValue >> 63));
                 break;
             default:
-                FrameLayout b6Var = new b6(context, (byte) 20);
-                b6Var.addView(new gx6(context), eff.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
-                TextView textView = new TextView(context);
-                f8c.X(textView, d7c.a9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                if (nx6Var.h) {
-                    i2 = 2131746436;
-                } else {
-                    i2 = 2131746437;
-                }
-                textView.setText(uo6.M0(i2, null));
-                b6Var.addView(textView, eff.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
-                b6Var.setTag(-33024);
-                ni6Var = b6Var;
-                break;
+                ar4.i("There is no way to get here, but the compiler thinks otherwise.");
+                return 0;
         }
-        return jz6.h(ni6Var, ni6Var, -1, -2);
+        int i4 = i + g;
+        haf hafVar = (haf) t63Var.c;
+        int g2 = gp2.g(2);
+        if (hafVar == gafVar) {
+            g2 <<= 1;
+        }
+        switch (hafVar.ordinal()) {
+            case 0:
+                ((Double) obj2).getClass();
+                i3 = 8;
+                break;
+            case 1:
+                ((Float) obj2).getClass();
+                i3 = 4;
+                break;
+            case 2:
+                i3 = gp2.i(((Long) obj2).longValue());
+                break;
+            case 3:
+                i3 = gp2.i(((Long) obj2).longValue());
+                break;
+            case 4:
+                i3 = gp2.i(((Integer) obj2).intValue());
+                break;
+            case 5:
+                ((Long) obj2).getClass();
+                i3 = 8;
+                break;
+            case 6:
+                ((Integer) obj2).getClass();
+                i3 = 4;
+                break;
+            case 7:
+                ((Boolean) obj2).getClass();
+                break;
+            case 8:
+                if (obj2 instanceof k81) {
+                    size2 = ((k81) obj2).size();
+                    h2 = gp2.h(size2);
+                    i3 = h2 + size2;
+                    break;
+                } else {
+                    i3 = gp2.f((String) obj2);
+                    break;
+                }
+            case 9:
+                i3 = ((c45) ((p3) obj2)).a(null);
+                break;
+            case 10:
+                size2 = ((c45) ((p3) obj2)).a(null);
+                h2 = gp2.h(size2);
+                i3 = h2 + size2;
+                break;
+            case 11:
+                if (obj2 instanceof k81) {
+                    size2 = ((k81) obj2).size();
+                    h2 = gp2.h(size2);
+                } else {
+                    size2 = ((byte[]) obj2).length;
+                    h2 = gp2.h(size2);
+                }
+                i3 = h2 + size2;
+                break;
+            case 12:
+                i3 = gp2.h(((Integer) obj2).intValue());
+                break;
+            case 13:
+                i3 = gp2.i(((Integer) obj2).intValue());
+                break;
+            case 14:
+                ((Integer) obj2).getClass();
+                i3 = 4;
+                break;
+            case 15:
+                ((Long) obj2).getClass();
+                i3 = 8;
+                break;
+            case 16:
+                int intValue2 = ((Integer) obj2).intValue();
+                i3 = gp2.h((intValue2 << 1) ^ (intValue2 >> 31));
+                break;
+            case 17:
+                long longValue2 = ((Long) obj2).longValue();
+                i3 = gp2.i((longValue2 << 1) ^ (longValue2 >> 63));
+                break;
+            default:
+                ar4.i("There is no way to get here, but the compiler thinks otherwise.");
+                return 0;
+        }
+        return i3 + g2 + i4;
     }
 }

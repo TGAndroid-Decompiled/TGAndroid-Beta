@@ -1,33 +1,38 @@
 package defpackage;
-public final class cnc implements Runnable {
-    public final byte a;
-    public final vwc b;
-    public final String c;
 
-    public cnc(vwc vwcVar, String str, byte b) {
-        this.a = b;
-        this.b = vwcVar;
-        this.c = str;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class cnc extends zmc {
+    public ArrayList<TLRPC.Chat> chats;
+    public int count;
+    public ArrayList<TLRPC.savedDialog> dialogs;
+    public ArrayList<TLRPC.Message> messages;
+    public ArrayList<TLRPC.User> users;
+
+    @Override
+    public final String getName() {
+        return "messages.savedDialogsSlice";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        vwc vwcVar = this.b;
-        switch (b) {
-            case 0:
-                vwcVar.a(str, Boolean.FALSE);
-                return;
-            case 1:
-                vwcVar.a(null, str);
-                return;
-            case 2:
-                vwcVar.a(null, str);
-                return;
-            default:
-                vwcVar.a(null, str);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.dialogs = Vector.deserialize(inputSerializedData, new fjc((byte) 15), z);
+        this.messages = Vector.deserialize(inputSerializedData, new ald((byte) 14), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1153080793);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.dialogs);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

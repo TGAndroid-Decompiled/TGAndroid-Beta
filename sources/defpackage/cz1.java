@@ -1,29 +1,43 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class cz1 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final ChatActivityEnterView b;
+public final class cz1 implements ft0, ve, m04, m8 {
+    public final ChatActivityEnterView a;
 
-    public cz1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public cz1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                float f = ChatActivityEnterView.s9;
-                chatActivityEnterView.P0 = null;
-                return;
-            default:
-                float f2 = ChatActivityEnterView.s9;
-                chatActivityEnterView.P0 = null;
-                return;
+    public final void h() {
+        float f = ChatActivityEnterView.s9;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.I0.f();
+        t12 t12Var = chatActivityEnterView.R3;
+        if (t12Var != null) {
+            t12Var.K0(chatActivityEnterView.I0.getTextToUse());
+        }
+    }
+
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView;
+        k02 k02Var;
+        float f = ChatActivityEnterView.s9;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (k02Var = (chatActivityEnterView = this.a).R0) != null && k02Var.isShowing()) {
+            chatActivityEnterView.R0.dismiss();
+        }
+    }
+
+    @Override
+    public final void o(df dfVar, int i) {
+        float f = ChatActivityEnterView.s9;
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.V();
+        p02 p02Var = chatActivityEnterView.I0;
+        if (p02Var != null) {
+            p02Var.setText("");
         }
     }
 }

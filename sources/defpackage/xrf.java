@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class xrf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                pod.j(bxb.i(i2, "at index "));
-                return;
-            }
+public final class xrf implements t68 {
+    public static final xrf a = new Object();
+
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

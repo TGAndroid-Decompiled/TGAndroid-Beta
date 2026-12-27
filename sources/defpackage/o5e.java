@@ -1,37 +1,24 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class o5e extends g2e {
-    public final transient u5e h;
-    public final transient r5e n;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class o5e {
+    public static final int a = 0;
 
-    public o5e(u5e u5eVar, r5e r5eVar) {
-        super((byte) 0);
-        this.h = u5eVar;
-        this.n = r5eVar;
-    }
-
-    @Override
-    public final int c(Object[] objArr) {
-        return this.n.c(objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
     }
 }

@@ -1,32 +1,10 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class dq9 extends x06 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public dq9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        tjf.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
+public final class dq9 {
+    public static String a(u15 u15Var) {
+        String obj = u15Var.getClass().getGenericInterfaces()[0].toString();
+        if (obj.startsWith("kotlin.jvm.functions.")) {
+            return obj.substring(21);
+        }
         return obj;
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
     }
 }

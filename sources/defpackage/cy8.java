@@ -1,48 +1,29 @@
 package defpackage;
-public final class cy8 implements Runnable {
-    public final byte a;
-    public final ky8 b;
 
-    public cy8(ky8 ky8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = ky8Var;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class cy8 extends vx8 {
+    public final TLRPC.MessageMedia b;
+
+    public cy8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.p0(an.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
+        }
+        int min = Math.min(2, (int) Math.ceil(an.p));
+        int i = r4f.i;
+        imageReceiver.Z(oz5.p(r4f.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ky8 ky8Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new cy8(ky8Var, (byte) 3));
-                dg2 dg2Var = ky8Var.P;
-                if (dg2Var != null) {
-                    dg2Var.setVisibility(0);
-                    dg2 dg2Var2 = ky8Var.P;
-                    dg2Var2.j6 = null;
-                    dg2Var2.invalidate();
-                }
-                ow1 ow1Var = ky8Var.i0;
-                if (ow1Var != null) {
-                    cn.g3(ow1Var);
-                    ky8Var.i0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                ky8Var.b(false);
-                return;
-            case 2:
-                ky8Var.b(false);
-                return;
-            default:
-                ky8Var.c();
-                return;
-        }
-    }
-
-    public cy8(ky8 ky8Var, byte b) {
-        this.a = b;
-        this.b = ky8Var;
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

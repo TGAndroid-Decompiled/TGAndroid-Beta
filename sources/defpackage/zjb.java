@@ -1,35 +1,79 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
-public final class zjb {
-    public boolean a;
-    public String b;
-    public long c;
-    public sn1 d;
-    public sn1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+import java.util.ArrayList;
+public final class zjb implements Runnable {
+    public final byte a;
+    public final elb b;
+    public final ArrayList c;
 
-    public zjb(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public zjb(elb elbVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = elbVar;
+        this.c = arrayList;
     }
 
-    public final void a(int i, int i2, int i3, uwc uwcVar) {
-        if (!this.k) {
-            this.k = true;
-            TLMethod_stats_loadAsyncGraph tLMethod_stats_loadAsyncGraph = new TLMethod_stats_loadAsyncGraph();
-            tLMethod_stats_loadAsyncGraph.token = this.f;
-            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tLMethod_stats_loadAsyncGraph, new g3b(this, uwcVar, (byte) 7), null, null, 0, i3, 1, true), i2);
+    @Override
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        elb elbVar = this.b;
+        switch (b) {
+            case 0:
+                fpb fpbVar = elbVar.G0;
+                fpbVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!fpbVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!fpbVar.q(0, arrayList, z)) {
+                    elbVar.u0();
+                    elbVar.z0();
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList2 = elbVar.z0;
+                ArrayList arrayList3 = elbVar.y0;
+                elbVar.D0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        vh7 vh7Var = (vh7) arrayList.get(i3);
+                        int i4 = elbVar.w0.get(vh7Var.i1(), -1);
+                        if (i4 >= 0 && ((clb) arrayList3.get(i4)).b() == vh7Var.i1()) {
+                            ((clb) arrayList3.get(i4)).b = vh7Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            clb clbVar = (clb) arrayList3.get(i);
+                            if (clbVar.b == null) {
+                                elbVar.v0 = clbVar.b();
+                            } else {
+                                arrayList2.add(clbVar);
+                                i++;
+                            }
+                        }
+                    }
+                    elbVar.z0();
+                    elbVar.W.setItemAnimator(null);
+                    elbVar.F0.e();
+                    return;
+                }
+                return;
         }
     }
 }

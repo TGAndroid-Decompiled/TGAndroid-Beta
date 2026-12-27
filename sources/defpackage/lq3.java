@@ -1,70 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class lq3 extends m4c {
-    public long H;
-    public int I;
-    public int J;
-    public final pq3 K;
-    public boolean x;
-    public float y;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lq3 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final boolean d;
+    public final Object e;
 
-    public lq3(pq3 pq3Var, Context context) {
-        super(context);
-        this.K = pq3Var;
+    public lq3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
     @Override
-    public final void a() {
-        pq3 pq3Var = this.K;
-        Drawable drawable = pq3Var.S;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = pq3Var.S;
-            int i = this.I;
-            drawable2.setBounds(i, this.J, bounds.width() + i, bounds.height() + this.J);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                an.h3(new mq3((rq3) obj2, this.b, (sad) obj, this.d, tLObject, (byte) 0));
+                return;
+            case 1:
+                an.h3(new mq3((tq3) obj2, this.b, (sad) obj, this.d, tLObject, (byte) 1));
+                return;
+            case 2:
+                an.h3(new mq3((wpa) obj2, tLObject, (ipa) obj, this.d, this.b));
+                return;
+            case 3:
+                an.h3(new mq3((jgb) obj2, (int[]) obj, tLObject, this.b, this.d));
+                return;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                return;
         }
     }
 
-    @Override
-    public final void b() {
-        pq3 pq3Var = this.K;
-        Drawable drawable = pq3Var.S;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * cn.M(3.0f));
-            int i = bounds.left;
-            this.I = i;
-            int i2 = bounds.top;
-            this.J = i2;
-            pq3Var.S.setBounds(i + M, cn.M(1.0f) + i2, bounds.width() + this.I + M, bounds.height() + cn.M(1.0f) + this.J);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.H;
-            if (j > 17) {
-                j = 17;
-            }
-            this.H = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (!z) {
-                float f2 = (((float) j) / 664.0f) + f;
-                this.y = f2;
-                if (f2 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            } else {
-                float f3 = f - (((float) j) / 664.0f);
-                this.y = f3;
-                if (f3 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            }
-            getTextView().invalidate();
-        }
+    public lq3(wpa wpaVar, ipa ipaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = wpaVar;
+        this.c = ipaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public lq3(jgb jgbVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = jgbVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public lq3(wde wdeVar, int i, sad sadVar, boolean z, byte b) {
+        this.a = b;
+        this.e = wdeVar;
+        this.b = i;
+        this.c = sadVar;
+        this.d = z;
     }
 }

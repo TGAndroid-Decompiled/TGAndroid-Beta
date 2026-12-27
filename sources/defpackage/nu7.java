@@ -1,27 +1,20 @@
 package defpackage;
-public final class nu7 implements Runnable {
-    public final byte a;
-    public final pu7 b;
 
-    public nu7(pu7 pu7Var, byte b) {
-        this.a = b;
-        this.b = pu7Var;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nu7 extends c4 {
+    public static final Parcelable.Creator<nu7> CREATOR = new bdf((byte) 1);
+    public final PendingIntent a;
+
+    public nu7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pu7 pu7Var = this.b;
-        switch (b) {
-            case 0:
-                pu7Var.A();
-                return;
-            case 1:
-                pu7Var.a();
-                return;
-            default:
-                pu7Var.p(true);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 1, this.a, i);
+        g6h.s(parcel, r);
     }
 }

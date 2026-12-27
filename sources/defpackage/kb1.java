@@ -1,19 +1,24 @@
 package defpackage;
+public final class kb1 implements Runnable {
+    public final byte a;
+    public final gc1 b;
 
-import java.util.ArrayList;
-public final class kb1 {
-    public qh7 a;
-    public ArrayList b;
-    public int c;
-    public boolean f;
-    public int h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float d = 1.0f;
-    public float e = 1.0f;
-    public boolean g = true;
+    public kb1(gc1 gc1Var, byte b) {
+        this.a = b;
+        this.b = gc1Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gc1 gc1Var = this.b;
+        switch (b) {
+            case 0:
+                gc1Var.t0(false);
+                return;
+            default:
+                gc1Var.k0();
+                return;
+        }
+    }
 }

@@ -1,37 +1,17 @@
 package defpackage;
+public final class a8g implements t68 {
+    public static final a8g a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-public abstract class a8g {
-    public static final pr6 a = new pr6("MediaSessionUtils", null);
-
-    public static ArrayList a(mke mkeVar) {
-        try {
-            Parcel T = mkeVar.T(mkeVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(h28.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", mke.class.getSimpleName()};
-            pr6 pr6Var = a;
-            Log.e(pr6Var.a, pr6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    static {
+        ayb.w(ayb.o(ijf.class, new hif(1)));
     }
 
-    public static int[] b(mke mkeVar) {
-        try {
-            Parcel T = mkeVar.T(mkeVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", mke.class.getSimpleName()};
-            pr6 pr6Var = a;
-            Log.e(pr6Var.a, pr6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public interface g7g {
-    v7g zzb(Class cls);
+public final class g7g implements t68 {
+    public static final g7g a = new Object();
 
-    boolean zzc(Class cls);
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

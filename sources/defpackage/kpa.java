@@ -1,38 +1,19 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class kpa extends lo9 {
-    public final k02 a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kpa implements RequestDelegate {
+    public final y8d a;
+    public final npa b;
 
-    public kpa(k02 k02Var) {
-        this.a = k02Var;
+    public kpa(npa npaVar, y8d y8dVar) {
+        this.b = npaVar;
+        this.a = y8dVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        float f;
-        k02 k02Var = this.a;
-        View view = k02Var.v;
-        if (k02Var.x.H0() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = k02Var.y;
-        if (bool != null && z == bool.booleanValue()) {
-            return;
-        }
-        view.animate().cancel();
-        ViewPropertyAnimator animate = view.animate();
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animate.alpha(f).setDuration(150L).start();
-        k02Var.y = Boolean.valueOf(z);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        an.h3(new l69(this, tLObject, this.a, tL_error, (byte) 17));
     }
 }

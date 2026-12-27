@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class ib6 extends ya8 {
-    private Path r3;
-    public final fs8 s3;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ib6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final rb6 b;
 
-    public ib6(fs8 fs8Var, Context context) {
-        super(context);
-        this.s3 = fs8Var;
-        this.r3 = new Path();
+    public ib6(rb6 rb6Var, byte b) {
+        this.a = b;
+        this.b = rb6Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        fs8 fs8Var = this.s3;
-        barView = fs8Var.getBarView();
-        RectF rectF = cn.P;
-        rectF.set(cn.Y1(fs8Var.s1, barView.getLeft() - getLeft(), 0), cn.Y1(fs8Var.s1, barView.getTop() - getTop(), 0), cn.Y1(fs8Var.s1, barView.getRight() - getLeft(), getWidth()), cn.Y1(fs8Var.s1, barView.getBottom() - getTop(), getHeight()));
-        this.r3.rewind();
-        this.r3.addRoundRect(rectF, cn.M(32.0f), cn.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.r3);
-        super.draw(canvas);
-        canvas.restore();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rb6 rb6Var = this.b;
+        switch (b) {
+            case 0:
+                rb6Var.O1.setTranslationY(0.0f);
+                return;
+            default:
+                rb6Var.R1 = false;
+                rb6Var.O1.setTranslationY(0.0f);
+                rb6Var.e0();
+                return;
+        }
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
-
-import java.util.HashMap;
-public abstract class r0g {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class r0g implements t68 {
+    public static final r0g a = new Object();
 
     static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i < 10) {
-                b.put(strArr[i], Integer.valueOf(i));
-                i++;
-            } else {
-                return;
-            }
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

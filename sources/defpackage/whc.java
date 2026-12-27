@@ -1,25 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class whc implements Runnable {
-    public final byte a;
-    public final gic b;
-    public final long c;
-    public final ArrayList d;
-    public final boolean e;
-    public final long f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class whc extends TLObject {
+    public static final int a = 0;
+    public byte[] tmp_password;
+    public int valid_until;
 
-    public whc(gic gicVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
-        this.a = b;
-        this.b = gicVar;
-        this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
+    @Override
+    public final String getName() {
+        return "account.tmpPassword";
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.whc.run():void");
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.tmp_password = inputSerializedData.readByteArray(z);
+        this.valid_until = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-614138572);
+        outputSerializedData.writeByteArray(this.tmp_password);
+        outputSerializedData.writeInt32(this.valid_until);
     }
 }

@@ -1,18 +1,13 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class i8e {
-    public static final int a = 0;
-
-    static {
-        i8e.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+import android.graphics.Canvas;
+public final class i8e extends x8b {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getPaddingLeft(), getPaddingTop());
+        b9b.a(canvas, getLayout());
+        canvas.restore();
     }
 }

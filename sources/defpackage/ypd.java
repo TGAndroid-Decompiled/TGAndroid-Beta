@@ -1,12 +1,8 @@
 package defpackage;
 
-import android.content.Intent;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ypd {
-    public final Intent a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
+import android.text.Layout;
+public interface ypd extends xpd {
+    Layout getStaticTextLayout();
 
-    public ypd(Intent intent) {
-        this.a = intent;
-    }
+    CharSequence getText();
 }

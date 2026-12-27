@@ -1,20 +1,26 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-public final class h3d {
-    public final fo2 a = new fo2((byte) 28);
-    public final LinkedHashMap b = new LinkedHashMap();
-    public final LinkedHashSet c = new LinkedHashSet();
-    public volatile boolean d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class h3d extends TLMethod {
+    public String lang_pack;
 
-    public static void a(AutoCloseable autoCloseable) {
-        if (autoCloseable != null) {
-            try {
-                bxb.u(autoCloseable);
-            } catch (Exception e) {
-                qac.k(e);
-            }
-        }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 16));
+    }
+
+    @Override
+    public final String getName() {
+        return "langpack.getLanguages";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1120311183);
+        outputSerializedData.writeString(this.lang_pack);
     }
 }

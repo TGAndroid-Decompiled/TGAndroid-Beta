@@ -1,88 +1,47 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public abstract class li0 {
-    protected final int currentAccount;
-    private k5 parentAccountInstance;
+import java.util.Arrays;
+public final class li0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public li0(int i) {
-        this.parentAccountInstance = k5.a(i);
-        this.currentAccount = i;
+    public li0(java.lang.String r5, char[] r6, byte[] r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.li0.<init>(java.lang.String, char[], byte[], boolean):void");
     }
 
-    public final k5 getAccountInstance() {
-        return this.parentAccountInstance;
+    public final boolean equals(Object obj) {
+        if (obj instanceof li0) {
+            li0 li0Var = (li0) obj;
+            if (this.h == li0Var.h && Arrays.equals(this.b, li0Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public final ht getAppGlobalConfig() {
-        return getMessagesController().r4;
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (this.h) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
     }
 
-    public final vm8 getColorPalette() {
-        return vm8.e(this.parentAccountInstance.a);
+    public final String toString() {
+        return this.a;
     }
 
-    public final ConnectionsManager getConnectionsManager() {
-        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
-    }
-
-    public final h03 getContactsController() {
-        return h03.r(this.parentAccountInstance.a);
-    }
-
-    public final gx3 getDownloadController() {
-        return gx3.q(this.parentAccountInstance.a);
-    }
-
-    public final mk4 getFileLoader() {
-        return mk4.I(this.parentAccountInstance.a);
-    }
-
-    public final ol4 getFileRefController() {
-        return ol4.n(this.parentAccountInstance.a);
-    }
-
-    public final pq6 getLocationController() {
-        return pq6.f(this.parentAccountInstance.a);
-    }
-
-    public final i57 getMediaDataController() {
-        return i57.e0(this.parentAccountInstance.a);
-    }
-
-    public final qd7 getMemberRequestsController() {
-        return qd7.a(this.parentAccountInstance.a);
-    }
-
-    public final cq7 getMessagesController() {
-        return cq7.w1(this.parentAccountInstance.a);
-    }
-
-    public final qs7 getMessagesStorage() {
-        return qs7.a0(this.parentAccountInstance.a);
-    }
-
-    public final v28 getNotificationCenter() {
-        return v28.f(this.parentAccountInstance.a);
-    }
-
-    public final t48 getNotificationsController() {
-        return t48.n(this.parentAccountInstance.a);
-    }
-
-    public final bfa getSecretChatHelper() {
-        return bfa.i(this.parentAccountInstance.a);
-    }
-
-    public final epa getSendMessagesHelper() {
-        return epa.B(this.parentAccountInstance.a);
-    }
-
-    public final qkb getStatsController() {
-        return qkb.c(this.parentAccountInstance.a);
-    }
-
-    public final yuc getUserConfig() {
-        return yuc.h(this.parentAccountInstance.a);
+    public li0(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.li0.<init>(java.lang.String, char[]):void");
     }
 }

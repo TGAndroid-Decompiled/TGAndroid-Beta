@@ -1,168 +1,80 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class st0 extends o4d {
-    public final byte c0;
-    public Object d0;
-    public final FrameLayout e0;
+public final class st0 extends i1b {
+    public final yt0 u3;
 
-    public st0(FrameLayout frameLayout, Context context, z6c z6cVar, Object obj, byte b) {
-        super(context, z6cVar);
-        this.c0 = b;
-        this.e0 = frameLayout;
-        this.d0 = obj;
-    }
-
-    @Override
-    public final void A(int i) {
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                cya cyaVar = (cya) frameLayout;
-                String currentLang = cyaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    cyaVar.L.Y0();
-                    return;
-                }
-                return;
-            case 1:
-                ((dya) frameLayout).o();
-                e eVar = (e) this.d0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).c0();
-                    return;
-                }
-                return;
-            default:
-                ((gya) frameLayout).b.f0.get(i, -1);
-                ((fya) this.d0).d.V0(1.0f);
-                return;
-        }
-    }
-
-    @Override
-    public final void d() {
-        switch (this.c0) {
-            case 1:
-                dya dyaVar = (dya) this.e0;
-                n4d n4dVar = dyaVar.n;
-                if (dyaVar.b() && n4dVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = dyaVar.O;
-                    if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(uo6.M0(2131749976, null)));
-                        nr2 nr2Var = new nr2(2131232591, 0);
-                        nr2Var.K = 0.8f;
-                        spannableStringBuilder.setSpan(nr2Var, 0, 1, 33);
-                        dyaVar.O = spannableStringBuilder;
-                    }
-                    n4dVar.a(-1, spannableStringBuilder);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final boolean f(MotionEvent motionEvent) {
-        boolean z;
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                z = ((cya) frameLayout).L.r1;
-                break;
-            case 1:
-                z = ((dya) frameLayout).h();
-                break;
-            default:
-                return super.f(motionEvent);
-        }
-        return !z;
-    }
-
-    @Override
-    public final void w(boolean z) {
-        byte b = this.c0;
-        FrameLayout frameLayout = this.e0;
-        switch (b) {
-            case 0:
-                cya cyaVar = (cya) frameLayout;
-                String currentLang = cyaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    cyaVar.L.Y0();
-                    return;
-                }
-                return;
-            case 1:
-                dya dyaVar = (dya) frameLayout;
-                dyaVar.o();
-                e eVar = (e) this.d0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).c0();
-                    View fragmentView = eVar.getFragmentView();
-                    if (fragmentView != null) {
-                        fragmentView.invalidate();
-                    }
-                }
-                dyaVar.s();
-                return;
-            default:
-                ((fya) this.d0).d.V0(((gya) frameLayout).b.getAnimatingIndicatorProgress());
-                return;
-        }
-    }
-
-    @Override
-    public final void y(int i) {
-        switch (this.c0) {
-            case 0:
-                cya cyaVar = (cya) this.e0;
-                String currentLang = cyaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.d0, currentLang)) {
-                    this.d0 = currentLang;
-                    cyaVar.L.Y0();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void z(int i, boolean z) {
-        switch (this.c0) {
-            case 2:
-                int i2 = ((gya) this.e0).b.f0.get(i, -1);
-                a1b a1bVar = ((fya) this.d0).d;
-                if (i2 <= 0) {
-                    a1bVar.d1(8, z);
-                    return;
-                } else {
-                    a1bVar.d1(a1bVar.z1(i2).a, z);
-                    return;
-                }
-            default:
-                super.z(i, z);
-                return;
-        }
-    }
-
-    public st0(cya cyaVar, Context context) {
+    public st0(yt0 yt0Var, Context context) {
         super(context, null);
-        this.c0 = (byte) 0;
-        this.e0 = cyaVar;
+        this.u3 = yt0Var;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        float f;
+        int i2;
+        float f2;
+        super.dispatchDraw(canvas);
+        yt0 yt0Var = this.u3;
+        xh5 xh5Var = yt0Var.h;
+        vt0 vt0Var = yt0Var.I;
+        int i3 = 0;
+        if (yt0Var.n.b() > 0) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        vt0Var.setVisibility(i);
+        if (xh5Var != null && xh5Var.g()) {
+            zh5 zh5Var = xh5Var.c;
+            int c = zh5Var.c(0);
+            if (c < 1) {
+                i2 = 0;
+            } else {
+                i2 = ((((zh5Var.q(c) ? 1 : 0) + (((zh5Var.k ? 1 : 0) + zh5Var.l) + (zh5Var.j ? 1 : 0))) + c) - 1) / c;
+            }
+            float a = (i2 * zh5Var.F) + zh5Var.a(0);
+            float f3 = 0.0f;
+            if (i2 > 0) {
+                f2 = zh5Var.D;
+            } else {
+                f2 = 0.0f;
+            }
+            float f4 = a - f2;
+            int c2 = zh5Var.c(1);
+            if (c2 >= 1) {
+                i3 = ((((zh5Var.q(c2) ? 1 : 0) + (((zh5Var.k ? 1 : 0) + zh5Var.l) + (zh5Var.j ? 1 : 0))) + c2) - 1) / c2;
+            }
+            float a2 = (i3 * zh5Var.F) + zh5Var.a(1);
+            if (i3 > 0) {
+                f3 = zh5Var.D;
+            }
+            f = ((((a2 - f3) - f4) * zh5Var.G) + f4) - getPaddingTop();
+        } else {
+            int i4 = 0;
+            while (i3 < getChildCount()) {
+                int bottom = getChildAt(i3).getBottom() - getPaddingTop();
+                if (bottom > i4) {
+                    i4 = bottom;
+                }
+                i3++;
+            }
+            f = i4;
+        }
+        vt0Var.setTranslationY(f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        yt0 yt0Var = this.u3;
+        xh5 xh5Var = yt0Var.h;
+        if (xh5Var != null && getMeasuredWidth() > 0 && View.MeasureSpec.getSize(i) != getMeasuredWidth()) {
+            xh5Var.c();
+        }
+        yt0Var.d(View.MeasureSpec.getSize(i));
+        super.onMeasure(i, i2);
     }
 }

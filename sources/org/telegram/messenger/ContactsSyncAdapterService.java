@@ -5,17 +5,17 @@ import android.content.AbstractThreadedSyncAdapter;
 import android.content.Intent;
 import android.os.IBinder;
 public class ContactsSyncAdapterService extends Service {
-    public static l03 a;
+    public static f03 a;
 
     @Override
     public final IBinder onBind(Intent intent) {
-        l03 l03Var = a;
-        l03 l03Var2 = l03Var;
-        if (l03Var == null) {
+        f03 f03Var = a;
+        f03 f03Var2 = f03Var;
+        if (f03Var == null) {
             ?? abstractThreadedSyncAdapter = new AbstractThreadedSyncAdapter(this, true);
             a = abstractThreadedSyncAdapter;
-            l03Var2 = abstractThreadedSyncAdapter;
+            f03Var2 = abstractThreadedSyncAdapter;
         }
-        return l03Var2.getSyncAdapterBinder();
+        return f03Var2.getSyncAdapterBinder();
     }
 }

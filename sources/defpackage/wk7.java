@@ -1,41 +1,52 @@
 package defpackage;
 
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.NotificationsSettingsActivity;
 public final class wk7 implements Runnable {
     public final byte a;
-    public final cq7 b;
-    public final TL_update.TL_updatePeerBlocked c;
+    public final a38 b;
+    public final Cloneable c;
+    public final Cloneable d;
+    public final Cloneable e;
+    public final Cloneable f;
+    public final Cloneable h;
+    public final Cloneable n;
+    public final Cloneable r;
+    public final Object s;
+    public final Cloneable w;
 
-    public wk7(cq7 cq7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
-        this.a = b;
-        this.b = cq7Var;
-        this.c = tL_updatePeerBlocked;
+    public wk7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, rz2 rz2Var) {
+        this.a = (byte) 2;
+        this.b = notificationsSettingsActivity;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.w = arrayList3;
+        this.e = arrayList4;
+        this.f = arrayList5;
+        this.h = arrayList6;
+        this.n = arrayList7;
+        this.r = arrayList8;
+        this.s = rz2Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
-        cq7 cq7Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new wk7(cq7Var, tL_updatePeerBlocked, (byte) 1));
-                return;
-            default:
-                long F1 = qh7.F1(tL_updatePeerBlocked.peer_id);
-                boolean z = tL_updatePeerBlocked.blocked;
-                LongSparseIntArray longSparseIntArray = cq7Var.C0;
-                if (z) {
-                    if (longSparseIntArray.indexOfKey(F1) < 0) {
-                        longSparseIntArray.put(F1, 1);
-                    }
-                } else {
-                    longSparseIntArray.delete(F1);
-                }
-                cq7Var.getNotificationCenter().k(46, new Object[0]);
-                cq7Var.S1().m0(F1, tL_updatePeerBlocked.blocked_my_stories_from, false);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk7.run():void");
+    }
+
+    public wk7(kq7 kq7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, fv6 fv6Var, fv6 fv6Var2, fv6 fv6Var3, fv6 fv6Var4, fv6 fv6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
+        this.a = b;
+        this.b = kq7Var;
+        this.c = longSparseIntArray;
+        this.d = longSparseIntArray2;
+        this.e = sparseIntArray;
+        this.f = fv6Var;
+        this.h = fv6Var2;
+        this.n = fv6Var3;
+        this.r = fv6Var4;
+        this.s = fv6Var5;
+        this.w = longSparseIntArray3;
     }
 }

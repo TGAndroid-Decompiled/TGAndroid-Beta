@@ -1,3 +1,14 @@
 package defpackage;
-public final class g2c extends ga3 {
+
+import org.telegram.tgnet.OutputSerializedData;
+public final class g2c extends e2c {
+    @Override
+    public final String getName() {
+        return "chatReactionsNone";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-352570692);
+    }
 }

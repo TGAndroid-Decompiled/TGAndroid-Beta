@@ -1,85 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class pn8 extends j5b {
-    public int a0;
-    public boolean b0;
-    public final rn8 c0;
+import android.app.Activity;
+public final class pn8 implements qhe {
+    public final byte a;
+    public final String[] b;
+    public final Activity c;
+    public final qhe d;
 
-    public pn8(rn8 rn8Var, Context context) {
-        super(context, null);
-        this.c0 = rn8Var;
+    public pn8(String[] strArr, Activity activity, qhe qheVar, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = qheVar;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pn8.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        pn8 pn8Var;
-        int i3;
-        float f;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = cn.M(20.0f);
-        int i4 = 0;
-        rn8 rn8Var = this.c0;
-        if (M >= 0) {
-            if (!cn.E) {
-                size2 -= rn8Var.S.getEmojiPadding();
-                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
-            }
-        } else {
-            this.b0 = true;
-            rn8Var.S.k();
-            this.b0 = false;
-        }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                e14 e14Var = rn8Var.S;
-                if (e14Var != null && e14Var.n(childAt)) {
-                    if (!cn.E && !cn.S1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (cn.S1()) {
-                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                        if (cn.S1()) {
-                            f = 200.0f;
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        qhe qheVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        int[] iArr = (int[]) obj;
+        switch (b) {
+            case 0:
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
                         } else {
-                            f = 320.0f;
+                            i++;
                         }
-                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(f), this.getPaddingTop() + (size2 - cn.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - cn.m), 1073741824));
                     }
-                } else {
-                    pn8Var = this;
-                    i3 = i;
-                    pn8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = pn8Var;
-                    i = i3;
                 }
-            }
-            pn8Var = this;
-            i3 = i;
-            i4++;
-            this = pn8Var;
-            i = i3;
+                qheVar.a(Boolean.valueOf(z));
+                return;
+            default:
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length2) {
+                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                            i2++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                qheVar.a(Boolean.valueOf(z));
+                return;
         }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.b0) {
-            return;
-        }
-        super.requestLayout();
     }
 }

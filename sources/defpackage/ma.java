@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ma extends f6f {
+public final class ma extends uqg {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ma extends f6f {
                 }
                 return naVar.equals(naVar2);
             default:
-                wjc wjcVar = (wjc) this.b.get(i);
-                wjc wjcVar2 = (wjc) this.c.get(i2);
-                if (wjcVar.a != wjcVar2.a || !Objects.equals(wjcVar.b, wjcVar2.b)) {
+                k4e k4eVar = (k4e) this.b.get(i);
+                k4e k4eVar2 = (k4e) this.c.get(i2);
+                if (k4eVar.a != k4eVar2.a || !Objects.equals(k4eVar.b, k4eVar2.b)) {
                     return false;
                 }
                 return true;

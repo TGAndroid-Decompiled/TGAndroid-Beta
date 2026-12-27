@@ -1,14 +1,20 @@
 package defpackage;
-public final class ji3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
 
-    public ji3(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+import android.graphics.Insets;
+import android.view.WindowInsetsAnimation;
+import android.view.animation.Interpolator;
+public abstract class ji3 {
+    public static WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
+        return new WindowInsetsAnimation.Bounds(insets, insets2);
+    }
+
+    public static WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
+        return new WindowInsetsAnimation(i, interpolator, j);
+    }
+
+    public static void c() {
+    }
+
+    public static void d() {
     }
 }

@@ -1,60 +1,13 @@
 package defpackage;
 
-import java.util.Date;
-import java.util.HashMap;
-public final class t96 implements ma4 {
-    public static final q96 e = new q96((byte) 0);
-    public static final r96 f = new lxc() {
-        @Override
-        public final void a(Object obj, Object obj2) {
-            switch (r1) {
-                case 0:
-                    ((mxc) obj2).b((String) obj);
-                    return;
-                default:
-                    ((mxc) obj2).c(((Boolean) obj).booleanValue());
-                    return;
-            }
-        }
-    };
-    public static final r96 h = new lxc() {
-        @Override
-        public final void a(Object obj, Object obj2) {
-            switch (r1) {
-                case 0:
-                    ((mxc) obj2).b((String) obj);
-                    return;
-                default:
-                    ((mxc) obj2).c(((Boolean) obj).booleanValue());
-                    return;
-            }
-        }
-    };
-    public static final s96 n = new Object();
-    public final HashMap a;
-    public final HashMap b;
-    public final q96 c;
-    public boolean d;
-
-    public t96() {
-        HashMap hashMap = new HashMap();
-        this.a = hashMap;
-        HashMap hashMap2 = new HashMap();
-        this.b = hashMap2;
-        this.c = e;
-        this.d = false;
-        hashMap2.put(String.class, f);
-        hashMap.remove(String.class);
-        hashMap2.put(Boolean.class, h);
-        hashMap.remove(Boolean.class);
-        hashMap2.put(Date.class, n);
-        hashMap.remove(Date.class);
+import java.util.regex.Pattern;
+public abstract class t96 {
+    static {
+        Pattern.compile("\\\\.");
+        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
     }
 
-    @Override
-    public final ma4 c(Class cls, k68 k68Var) {
-        this.a.put(cls, k68Var);
-        this.b.remove(cls);
-        return this;
+    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t96.a(java.lang.Object, java.lang.Object):boolean");
     }
 }

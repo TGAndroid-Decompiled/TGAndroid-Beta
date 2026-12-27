@@ -1,102 +1,119 @@
 package defpackage;
-public final class upa implements nz {
-    public final long a;
-    public final boolean b;
-    public final boolean c;
-    public final gx4 d;
-    public final gx4 e;
-    public boolean f;
-    public boolean g;
-    public final wpa h;
 
-    public upa(wpa wpaVar, long j) {
-        boolean z;
-        boolean z2;
-        this.h = wpaVar;
-        this.a = j;
-        boolean z3 = false;
-        if (!wpaVar.y && !wpaVar.b.contains(1)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.b = z;
-        if (!wpaVar.z && !wpaVar.b.contains(2)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        this.c = z2;
-        tjf.q((z || z2) ? true : z3);
-        fx4 fx4Var = new fx4();
-        fx4Var.s = lt7.n("audio/raw");
-        this.d = new gx4(fx4Var);
-        fx4 fx4Var2 = new fx4();
-        fx4Var2.s = lt7.n("audio/raw");
-        fx4Var2.O = 44100;
-        fx4Var2.M = 2;
-        fx4Var2.P = 2;
-        this.e = new gx4(fx4Var2);
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class upa {
+    public int A;
+    public int B;
+    public int C;
+    public Object D;
+    public rh7 E;
+    public boolean F;
+    public boolean G;
+    public TL_stories.StoryItem H;
+    public TL_stories.StoryItem I;
+    public gx1 J;
+    public hna K;
+    public boolean L;
+    public boolean M;
+    public ArrayList N;
+    public String O;
+    public int P;
+    public long Q;
+    public long R;
+    public long S;
+    public long T;
+    public boolean U;
+    public kk7 V;
+    public boolean W;
+    public long X;
+    public long Y;
+    public long Z;
+    public String a;
+    public r7c a0;
+    public String b;
+    public ArrayList b0;
+    public TLRPC.MessageMedia c;
+    public TLRPC.TL_photo d;
+    public sje e;
+    public TLRPC.User f;
+    public TLRPC.TL_document g;
+    public TLRPC.TL_game h;
+    public TLRPC.TL_messageMediaPoll i;
+    public gz8 j;
+    public int k;
+    public TLRPC.TL_messageMediaToDo l;
+    public TLRPC.TL_messageMediaInvoice m;
+    public TLRPC.TL_messageMediaWebPage n;
+    public TLRPC.PhotoSize o;
+    public long p;
+    public String q;
+    public vh7 r;
+    public vh7 s;
+    public TLRPC.WebPage t;
+    public boolean u;
+    public vh7 v;
+    public ArrayList w;
+    public TLRPC.ReplyMarkup x;
+    public HashMap y;
+    public boolean z;
+
+    public static upa a(long j, String str) {
+        return c(str, null, null, null, null, null, null, null, null, null, j, null, null, null, null, true, null, null, null, null, false, 0, 0, 0, null, null, false, false);
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.upa.a():void");
+    public static upa b(String str, long j, vh7 vh7Var, vh7 vh7Var2, TLRPC.WebPage webPage, boolean z, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, rh7 rh7Var, boolean z3) {
+        return c(str, null, null, null, null, null, null, null, null, null, j, null, vh7Var, vh7Var2, webPage, z, null, arrayList, replyMarkup, hashMap, z2, i, i2, 0, null, rh7Var, z3, false);
     }
 
-    @Override
-    public final int b(z50 z50Var) {
-        boolean z;
-        boolean z2 = true;
-        if (this.b && !this.f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!this.c || this.g) {
-            z2 = false;
-        }
-        if (z) {
-            if (z2) {
-                z50Var.a = 0;
-                return 2;
-            }
-        } else if (!z2) {
-            z50Var.a = 99;
-            return 2;
-        }
-        z50Var.a = 50;
-        return 2;
+    public static upa c(String str, String str2, TLRPC.MessageMedia messageMedia, TLRPC.TL_photo tL_photo, sje sjeVar, TLRPC.User user, TLRPC.TL_document tL_document, TLRPC.TL_game tL_game, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, String str3, vh7 vh7Var, vh7 vh7Var2, TLRPC.WebPage webPage, boolean z, vh7 vh7Var3, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, int i3, Object obj, rh7 rh7Var, boolean z3, boolean z4) {
+        ?? obj2 = new Object();
+        obj2.a = str;
+        obj2.b = str2;
+        obj2.c = messageMedia;
+        obj2.d = tL_photo;
+        obj2.e = sjeVar;
+        obj2.f = user;
+        obj2.g = tL_document;
+        obj2.h = tL_game;
+        obj2.i = tL_messageMediaPoll;
+        obj2.m = tL_messageMediaInvoice;
+        obj2.p = j;
+        obj2.q = str3;
+        obj2.r = vh7Var;
+        obj2.s = vh7Var2;
+        obj2.t = webPage;
+        obj2.u = z;
+        obj2.v = vh7Var3;
+        obj2.w = arrayList;
+        obj2.x = replyMarkup;
+        obj2.y = hashMap;
+        obj2.z = z2;
+        obj2.A = i;
+        obj2.B = i2;
+        obj2.C = i3;
+        obj2.D = obj;
+        obj2.E = rh7Var;
+        obj2.F = z3;
+        obj2.G = z4;
+        return obj2;
     }
 
-    @Override
-    public final b16 e() {
-        return eq9.h;
+    public static upa d(TLRPC.MessageMedia messageMedia, long j, vh7 vh7Var, vh7 vh7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i) {
+        return c(null, null, messageMedia, null, null, null, null, null, null, null, j, null, vh7Var, vh7Var2, null, true, null, null, replyMarkup, hashMap, z, i, 0, 0, null, null, false, false);
     }
 
-    @Override
-    public final void start() {
-        int i;
-        long j = this.a;
-        wpa wpaVar = this.h;
-        wpaVar.f(j);
-        boolean z = this.c;
-        boolean z2 = this.b;
-        if (z2 && z) {
-            i = 2;
-        } else {
-            i = 1;
-        }
-        wpaVar.c(i);
-        if (z2) {
-            wpaVar.g(2, this.d);
-        }
-        if (z) {
-            wpaVar.g(2, wpa.B);
-        }
-        a();
+    public static upa e(TLRPC.TL_document tL_document, sje sjeVar, String str, long j, vh7 vh7Var, vh7 vh7Var2, String str2, ArrayList arrayList, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, boolean z2) {
+        return c(null, str2, null, null, sjeVar, null, tL_document, null, null, null, j, str, vh7Var, vh7Var2, null, true, null, arrayList, null, hashMap, z, i, i2, i3, obj, null, false, z2);
     }
 
-    @Override
-    public final void release() {
+    public static upa f(TLRPC.TL_document tL_document, sje sjeVar, String str, long j, vh7 vh7Var, vh7 vh7Var2, String str2, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, rh7 rh7Var, boolean z2) {
+        return c(null, str2, null, null, sjeVar, null, tL_document, null, null, null, j, str, vh7Var, vh7Var2, null, true, null, arrayList, replyMarkup, hashMap, z, i, i2, i3, obj, rh7Var, z2, false);
+    }
+
+    public static upa g(TLRPC.User user, long j, vh7 vh7Var, vh7 vh7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2) {
+        return c(null, null, null, null, null, user, null, null, null, null, j, null, vh7Var, vh7Var2, null, true, null, null, replyMarkup, hashMap, z, i, i2, 0, null, null, false, false);
     }
 }

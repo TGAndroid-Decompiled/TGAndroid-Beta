@@ -1,78 +1,90 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class s19 extends un9 {
-    public final Paint i3;
-    private Path j3;
-    public final v19 k3;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+public final class s19 extends poe {
+    public long A0;
+    public boolean B0;
+    public final r19 C0;
+    public final w19 D0;
 
-    public s19(v19 v19Var, Context context) {
-        super(context, null);
-        this.k3 = v19Var;
-        Paint paint = new Paint(1);
-        this.i3 = paint;
-        paint.setColor(d7c.v0(null, d7c.b5, false));
-        this.j3 = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        this.j3.rewind();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.j3.addRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), Path.Direction.CW);
-        int v0 = d7c.v0(null, d7c.b5, false);
-        Paint paint = this.i3;
-        paint.setColor(v0);
-        canvas.drawPath(this.j3, paint);
-        canvas.save();
-        canvas.clipPath(this.j3);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.k3.n.u0 >= 1.0f) {
-            return false;
+    public s19(w19 w19Var, Context context) {
+        super(context);
+        this.D0 = w19Var;
+        try {
+            Field declaredField = poe.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            r19 r19Var = new r19(this, getContext());
+            this.C0 = r19Var;
+            declaredField.set(this, r19Var);
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
-        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final boolean A(MotionEvent motionEvent) {
+        r19 r19Var;
+        if (motionEvent.getAction() == 0) {
+            this.A0 = System.currentTimeMillis();
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.A0 <= ViewConfiguration.getTapTimeout() && (r19Var = this.C0) != null && r19Var.isFinished()) {
+                this.B0 = true;
+                int i = (motionEvent.getX() > (getWidth() * 0.45f) ? 1 : (motionEvent.getX() == (getWidth() * 0.45f) ? 0 : -1));
+                w19 w19Var = this.D0;
+                int i2 = w19Var.z1;
+                if (i > 0) {
+                    if (i2 + 1 < w19Var.m1.size()) {
+                        x(w19Var.z1 + 1, true);
+                    }
+                } else {
+                    int i3 = i2 - 1;
+                    if (i3 >= 0) {
+                        x(i3, true);
+                    }
+                }
+                this.B0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.A0 = -1L;
+        }
+        return false;
     }
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.k3.n.u0 >= 1.0f) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
             return false;
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.k3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 < arrayList.size()) {
-                premiumPreviewFragment.Q.a((x19) arrayList.get(i5), false);
-                premiumPreviewFragment.Q.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-                ((x19) arrayList.get(i5)).h = i6;
-                i6 += premiumPreviewFragment.Q.getMeasuredHeight();
-                i5++;
-            } else {
-                premiumPreviewFragment.S = i6;
-                return;
-            }
+    public final void onMeasure(int i, int i2) {
+        int M = an.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
         }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.D0.E1, 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.D0.u1) {
+            boolean A = A(motionEvent);
+            if (!super.onTouchEvent(motionEvent) && !A) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 }

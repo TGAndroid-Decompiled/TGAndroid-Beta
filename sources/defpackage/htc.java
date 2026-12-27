@@ -1,19 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class htc extends View {
-    public int a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class htc extends TLMethod {
+    public TL_account.inputPasskeyCredentialPublicKey credential;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1738457409 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (m6c) TLObject.TLdeserialize("passkey", tLObject, inputSerializedData, i, z);
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
-            return;
-        }
-        this.a = i;
-        requestLayout();
+    @Override
+    public final String getName() {
+        return "account.registerPasskey";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1437867990);
+        this.credential.serializeToStream(outputSerializedData);
     }
 }

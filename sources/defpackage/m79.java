@@ -1,28 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
 import org.telegram.ui.ProfileActivity;
-public final class m79 implements yh2 {
-    public final eq3 a;
-    public final n79 b;
+public final class m79 extends Paint {
+    public final byte a;
+    public final Object b;
 
-    public m79(n79 n79Var, eq3 eq3Var) {
-        this.b = n79Var;
-        this.a = eq3Var;
+    public m79(Object obj, byte b) {
+        super(1);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        ProfileActivity profileActivity = this.b.b;
-        profileActivity.Q1 = true;
-        this.a.removeSelfFromStack();
-        v28 notificationCenter = profileActivity.getNotificationCenter();
-        int i2 = v28.s;
-        notificationCenter.n(profileActivity, i2);
-        profileActivity.getNotificationCenter().k(i2, new Object[0]);
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
+                return;
+            default:
+                super.setAlpha(i);
+                z5a z5aVar = (z5a) obj;
+                z5aVar.a.setAlpha(Math.round(i * 0.2f));
+                z5aVar.invalidate();
+                return;
+        }
     }
 }

@@ -1,85 +1,49 @@
 package defpackage;
-public final class xc3 extends bzb implements o15 {
-    public final byte a;
-    public boolean b;
-    public final Object c;
 
-    public xc3(Object obj, v13 v13Var, byte b) {
-        super(2, v13Var);
+import java.io.File;
+public final class xc3 extends b0c implements k15 {
+    public final byte a;
+    public byte b;
+    public Object c;
+    public Object d;
+    public final Object e;
+
+    public xc3(Object obj, p13 p13Var, byte b) {
+        super(2, p13Var);
         this.a = b;
-        this.c = obj;
+        this.e = obj;
     }
 
     @Override
-    public final v13 create(Object obj, v13 v13Var) {
+    public final p13 create(Object obj, p13 p13Var) {
         byte b = this.a;
-        Object obj2 = this.c;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                return new xc3((rd3) obj2, v13Var, (byte) 0);
+                xc3 xc3Var = new xc3((ld3) obj2, p13Var, (byte) 0);
+                xc3Var.c = obj;
+                return xc3Var;
             default:
-                return new xc3((a86) obj2, v13Var, (byte) 1);
+                xc3 xc3Var2 = new xc3((File) obj2, p13Var, (byte) 1);
+                xc3Var2.c = obj;
+                return xc3Var2;
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        etc etcVar = etc.a;
+        rde rdeVar = rde.a;
         switch (b) {
             case 0:
-                return ((xc3) create((hv4) obj, (v13) obj2)).invokeSuspend(etcVar);
+                return ((xc3) create((dv4) obj, (p13) obj2)).invokeSuspend(rdeVar);
             default:
-                return ((xc3) create((q23) obj, (v13) obj2)).invokeSuspend(etcVar);
+                return ((xc3) create((s59) obj, (p13) obj2)).invokeSuspend(rdeVar);
         }
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        r23 r23Var = r23.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        blf.b(obj);
-                    } else {
-                        qac.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    blf.b(obj);
-                    this.b = true;
-                    if (((rd3) obj2).e(this) == r23Var) {
-                        return r23Var;
-                    }
-                }
-                return etc.a;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        blf.b(obj);
-                    } else {
-                        qac.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    blf.b(obj);
-                    gv4 data = ((a86) obj2).c.a.getData();
-                    this.b = true;
-                    obj = gaf.b(data, this);
-                    if (obj == r23Var) {
-                        return r23Var;
-                    }
-                }
-                cx7 cx7Var = (cx7) obj;
-                if (cx7Var != null) {
-                    return cx7Var.a();
-                }
-                return x94.a;
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xc3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

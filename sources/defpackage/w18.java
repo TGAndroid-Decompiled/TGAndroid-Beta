@@ -1,309 +1,598 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.lang.Character;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_feed;
-import org.telegram.tlgen.TLMethod_feed_translatePosts;
-public final class w18 {
-    public final int a;
-    public final pz7 b;
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public final HashSet f = new HashSet();
-    public final ArrayList g = new ArrayList();
-    public final HashSet h = new HashSet();
-    public final ArrayList i = new ArrayList();
-    public p18 j;
-    public int k;
-    public boolean l;
+public final class w18 extends yde implements a38 {
+    public v18 I;
+    public int K;
+    public final bl3 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean x;
+    public final ArrayList r = new ArrayList();
+    public final HashSet s = new HashSet();
+    public final HashSet w = new HashSet();
+    public final ArrayList y = new ArrayList();
+    public final HashSet H = new HashSet();
+    public final HashSet J = new HashSet();
+    public int L = -1;
 
-    public w18(int i, pz7 pz7Var) {
-        this.a = i;
-        this.b = pz7Var;
-        u18.b(i).c(null);
+    public w18(bl3 bl3Var) {
+        this.e = bl3Var;
     }
 
-    public static String a(TLRPC.Message message, String str) {
-        return g(message) + "_" + message.edit_date + ">" + str;
+    public static di4 m0(String str) {
+        di4 di4Var = new di4("settings_".concat(str), str);
+        di4Var.d = true;
+        return di4Var;
     }
 
-    public static boolean d(TLRPC.Message message) {
-        if (message != null && message.id > 0 && !TextUtils.isEmpty(message.message)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.fragmentView = super.createView(context);
+        this.a.z1();
+        this.a.setSectionsDrawBackground(true);
+        za zaVar = this.a;
+        u18 u18Var = new u18(this);
+        u18Var.m = false;
+        u18Var.C = true;
+        u18Var.o(d93.h);
+        u18Var.n(350L);
+        zaVar.setItemAnimator(u18Var);
+        return this.fragmentView;
     }
 
-    public static boolean f(int i) {
-        if (g18.e(i).d && yuc.h(i).p()) {
-            return true;
-        }
-        return false;
-    }
-
-    public static String g(TLRPC.Message message) {
-        return qh7.E0(message) + "_" + message.id;
-    }
-
-    public static String i(String str) {
-        if (str == null) {
-            return "";
-        }
-        String lowerCase = str.toLowerCase();
-        int indexOf = lowerCase.indexOf(45);
-        if (indexOf < 0) {
-            indexOf = lowerCase.indexOf(95);
-        }
-        if (indexOf > 0) {
-            return lowerCase.substring(0, indexOf);
-        }
-        return lowerCase;
-    }
-
-    public static String l(int i) {
-        String str = g18.e(i).e;
-        if (!TextUtils.isEmpty(str)) {
-            return i(str);
-        }
-        String j = yoc.j();
-        if (j == null) {
-            return "en";
-        }
-        return i(j);
-    }
-
-    public final void b(TLRPC.Message message, Runnable runnable) {
-        String g = g(message);
-        HashMap hashMap = this.c;
-        if (hashMap.containsKey(g)) {
-            runnable.run();
-            return;
-        }
-        HashMap hashMap2 = this.d;
-        ArrayList arrayList = (ArrayList) hashMap2.get(g);
-        if (arrayList != null) {
-            arrayList.add(runnable);
-            return;
-        }
-        String str = message.originalLanguage;
-        if (str != null) {
-            hashMap.put(g, i(str));
-            runnable.run();
-            return;
-        }
-        fx0 fx0Var = new fx0(this, message, l(this.a), g, (byte) 13);
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(runnable);
-        hashMap2.put(g, arrayList2);
-        try {
-            yef.b(message.message, new o18(fx0Var), new o18(fx0Var), false);
-        } catch (Exception unused) {
-            fx0Var.a("");
-        }
-    }
-
-    public final void c() {
-        int length;
-        w18 w18Var = this;
-        w18Var.j = null;
-        int i = 0;
-        w18Var.k = 0;
-        int i2 = w18Var.a;
-        String l = l(i2);
-        ArrayList arrayList = w18Var.i;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        arrayList.clear();
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        int size = arrayList2.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList2.get(i4);
-            i4++;
-            TLRPC.Message message = (TLRPC.Message) obj;
-            String str = message.message;
-            if (str == null) {
-                length = 0;
-            } else {
-                length = str.length();
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.W3) {
+            za zaVar = this.a;
+            if (zaVar != null) {
+                zaVar.j3.O(true);
             }
-            if (!arrayList4.isEmpty() && (arrayList4.size() >= 20 || i3 + length > 32000)) {
-                arrayList3.add(arrayList4);
-                arrayList4 = new ArrayList();
-                i3 = 0;
-            }
-            arrayList4.add(message);
-            i3 += length;
-        }
-        if (!arrayList4.isEmpty()) {
-            arrayList3.add(arrayList4);
-        }
-        int size2 = arrayList3.size();
-        int i5 = 0;
-        while (i5 < size2) {
-            int i6 = i5 + 1;
-            ArrayList arrayList5 = (ArrayList) arrayList3.get(i5);
-            r18 r18Var = new r18(l, arrayList5);
-            TLMethod_feed_translatePosts tLMethod_feed_translatePosts = new TLMethod_feed_translatePosts();
-            int size3 = arrayList5.size();
-            int i7 = i;
-            while (i7 < size3) {
-                Object obj2 = arrayList5.get(i7);
-                i7++;
-                TLRPC.Message message2 = (TLRPC.Message) obj2;
-                w18Var.e.add(a(message2, l));
-                TL_feed.TL_inputFeedPost tL_inputFeedPost = new TL_feed.TL_inputFeedPost();
-                tL_inputFeedPost.peer = cq7.w1(i2).n1(qh7.E0(message2));
-                tL_inputFeedPost.msg_id = message2.id;
-                tLMethod_feed_translatePosts.posts.add(tL_inputFeedPost);
-                i2 = i2;
-            }
-            tLMethod_feed_translatePosts.to_lang = l;
-            w18Var.g.add(r18Var);
-            r18Var.d = ConnectionsManager.getInstance(i2).sendRequest(tLMethod_feed_translatePosts, new vw0((Object) w18Var, (Object) r18Var, (Object) arrayList5, l, (byte) 12));
-            i = 0;
-            w18Var = this;
-            i5 = i6;
-        }
-    }
-
-    public final boolean e(TLRPC.Message message, String str) {
-        if (message.translatedText == null || !str.equals(message.translatedToLanguage) || TextUtils.isEmpty(message.translatedText.text)) {
-            u18 b = u18.b(this.a);
-            v18 v18Var = (v18) b.b.get(a(message, str));
-            if (v18Var == null) {
-                return false;
-            }
-            message.translatedText = v18Var.b;
-            message.translatedToLanguage = str;
-            if (!TextUtils.isEmpty(v18Var.a)) {
-                String g = g(message);
-                HashMap hashMap = this.c;
-                if (hashMap.get(g) == null) {
-                    hashMap.put(g(message), v18Var.a);
+        } else if (i == e38.R) {
+            if (!this.h) {
+                HashSet hashSet = this.H;
+                hashSet.clear();
+                HashSet hashSet2 = new HashSet(p18.e(this.currentAccount).b);
+                ArrayList arrayList = this.y;
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    qp7 qp7Var = (qp7) obj;
+                    if (hashSet2.isEmpty() || hashSet2.contains(Integer.valueOf(qp7Var.a))) {
+                        hashSet.add(Integer.valueOf(qp7Var.a));
+                    }
                 }
             }
+            if (!this.n) {
+                HashSet hashSet3 = this.J;
+                hashSet3.clear();
+                HashSet g = p18.g(this.currentAccount);
+                if (g != null) {
+                    hashSet3.addAll(g);
+                } else {
+                    hashSet3.addAll(p18.c(this.currentAccount));
+                }
+            }
+            za zaVar2 = this.a;
+            if (zaVar2 != null) {
+                zaVar2.j3.O(true);
+            }
         }
+    }
+
+    @Override
+    public final oo9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final void h0(ArrayList arrayList, wde wdeVar) {
+        boolean z;
+        String str;
+        int i = 0;
+        arrayList.add(lce.G(13, 0));
+        if (this.x) {
+            ArrayList arrayList2 = this.r;
+            if (!arrayList2.isEmpty()) {
+                arrayList.add(lce.v(qo6.M0(2131747849, null)));
+                di4 m0 = m0("interests");
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
+                    String valueOf = String.valueOf(interestCategory.id);
+                    bi4 bi4Var = new bi4(interestCategory.title, valueOf, interestCategory.emoji);
+                    bi4Var.d = interestCategory.emoji_document_id;
+                    m0.i.add(bi4Var);
+                    if (this.s.contains(Integer.valueOf(interestCategory.id))) {
+                        m0.j.add(valueOf);
+                    }
+                }
+                m0.k = new s18(this, (byte) 2);
+                arrayList.add(ci4.i(m0));
+                arrayList.add(lce.E(qo6.M0(2131747848, null)));
+            }
+        }
+        boolean L3 = getMessagesController().L3();
+        if (L3 && p18.e(this.currentAccount).d) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (L3) {
+            if (this.I == null) {
+                v18 v18Var = new v18(this, getParentActivity(), getResourceProvider());
+                this.I = v18Var;
+                TextView[] textViewArr = {v18Var.c, v18Var.d};
+                for (int i3 = 0; i3 < 2; i3++) {
+                    TextView textView = textViewArr[i3];
+                    textView.setTextSize(1, 15.0f);
+                    textView.setTypeface(an.o());
+                }
+                this.I.setPadding(an.M(20.0f), an.M(15.0f), an.M(21.0f), an.M(4.0f));
+                this.I.setLayoutParams(new ViewGroup.LayoutParams(-1, -2));
+            }
+            String l = e28.l(this.currentAccount);
+            String H0 = a8e.H0(l);
+            v18 v18Var2 = this.I;
+            String concat = qo6.M0(2131747842, null).concat(" ");
+            if (H0 == null) {
+                str = l;
+            } else {
+                str = H0;
+            }
+            v18Var2.a(concat, str, null, new pw6(this, (byte) 6), false, null, null);
+            this.I.updateColors();
+            arrayList.add(lce.j(10, this.I));
+            lce i4 = lce.i(2, qo6.M0(2131747843, null));
+            i4.N(z);
+            arrayList.add(i4);
+            arrayList.add(lce.G(11, an.M(14.0f)));
+        }
+        if (z) {
+            arrayList.add(lce.v(qo6.M0(2131747826, null)));
+            di4 m02 = m0("languages");
+            y08.p0(m02, this.currentAccount, this.J);
+            m02.k = new s18(this, (byte) 3);
+            arrayList.add(ci4.i(m02));
+            arrayList.add(lce.G(12, an.M(14.0f)));
+        }
+        lce i5 = lce.i(1, qo6.M0(2131747851, null));
+        i5.N(p18.e(this.currentAccount).a);
+        arrayList.add(i5);
+        arrayList.add(lce.E(qo6.M0(2131747850, null)));
+        ArrayList arrayList3 = this.y;
+        if (!arrayList3.isEmpty()) {
+            arrayList.add(lce.v(qo6.M0(2131747856, null)));
+            di4 m03 = m0("folders");
+            int size2 = arrayList3.size();
+            while (i < size2) {
+                Object obj2 = arrayList3.get(i);
+                i++;
+                qp7 qp7Var = (qp7) obj2;
+                m03.i.add(new bi4(qp7Var.b, String.valueOf(qp7Var.a), null));
+                if (this.H.contains(Integer.valueOf(qp7Var.a))) {
+                    m03.j.add(String.valueOf(qp7Var.a));
+                }
+            }
+            m03.k = new s18(this, (byte) 4);
+            arrayList.add(ci4.i(m03));
+            arrayList.add(lce.E(qo6.M0(2131747855, null)));
+        }
+        if (this.K > 0) {
+            String M0 = qo6.M0(2131747854, null);
+            String valueOf2 = String.valueOf(this.K);
+            lce lceVar = new lce(43);
+            lceVar.d = 3;
+            lceVar.m = M0;
+            lceVar.n = valueOf2;
+            arrayList.add(lceVar);
+            arrayList.add(lce.E(qo6.M0(2131747852, null)));
+        }
+    }
+
+    @Override
+    public final CharSequence i0() {
+        return qo6.M0(2131747857, null);
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
         return true;
     }
 
-    public final void h(TLRPC.Message message, String str, String str2, String str3) {
-        boolean z;
-        String i = i(str3);
-        int i2 = 0;
-        if (i.isEmpty() || "und".equals(i)) {
-            String str4 = message.message;
-            int i3 = 0;
-            int i4 = 0;
-            for (int i5 = 0; i5 < str4.length(); i5++) {
-                char charAt = str4.charAt(i5);
-                if (Character.isLetter(charAt)) {
-                    if (Character.UnicodeScript.of(charAt) == Character.UnicodeScript.LATIN) {
-                        i4++;
-                    } else {
-                        i3++;
-                    }
-                }
-            }
-            if (!"ru".equals(str) && !"uk".equals(str) && !"ar".equals(str) && !"fa".equals(str) && !"zh".equals(str) && !"ja".equals(str) && !"ko".equals(str)) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int i6 = i4 + i3;
-            if (i6 >= 8 && (!z ? i4 > i6 * 0.5f : i3 > i6 * 0.5f)) {
-                String str5 = message.message;
-                int i7 = 0;
-                int i8 = 0;
-                int i9 = 0;
-                for (int i10 = 0; i10 < str5.length(); i10++) {
-                    char charAt2 = str5.charAt(i10);
-                    if (Character.isLetter(charAt2)) {
-                        Character.UnicodeScript of = Character.UnicodeScript.of(charAt2);
-                        if (of == Character.UnicodeScript.CYRILLIC) {
-                            i7++;
-                        } else if (of == Character.UnicodeScript.ARABIC) {
-                            i8++;
-                        } else if (of == Character.UnicodeScript.HAN) {
-                            i9++;
-                        }
-                    }
-                }
-                int max = Math.max(i7, Math.max(i8, i9));
-                i = max == 0 ? "?" : max == i7 ? "ru" : max == i8 ? "ar" : "zh";
-            }
+    @Override
+    public final void j0(lce lceVar, View view) {
+        int i = lceVar.d;
+        if (i == 3) {
+            presentFragment(new e18(new s18(this, (byte) 5)));
+            return;
         }
-        this.c.put(str2, i);
-        ArrayList arrayList = (ArrayList) this.d.remove(str2);
-        if (arrayList != null) {
-            int size = arrayList.size();
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((Runnable) obj).run();
+        if (i == 1) {
+            int i2 = this.currentAccount;
+            boolean z = !p18.e(i2).a;
+            if (!kq7.w1(i2).d4.getBoolean("news_src_archive_answered", false)) {
+                kq7.w1(i2).d4.edit().putBoolean("news_src_archive_answered", true).apply();
             }
+            p18 e = p18.e(i2);
+            e.a = z;
+            e.q(i2);
+            this.h = true;
+        } else if (i == 2) {
+            boolean z2 = p18.e(this.currentAccount).d;
+            boolean z3 = !z2;
+            if (!z2 && p18.g(this.currentAccount) == null) {
+                HashSet hashSet = this.J;
+                hashSet.clear();
+                hashSet.addAll(p18.c(this.currentAccount));
+                p18.o(this.currentAccount, hashSet);
+            }
+            int i3 = this.currentAccount;
+            if (!kq7.w1(i3).d4.getBoolean("news_tr_answered", false)) {
+                kq7.w1(i3).d4.edit().putBoolean("news_tr_answered", true).apply();
+            }
+            p18 e2 = p18.e(i3);
+            e2.d = z3;
+            e2.q(i3);
+            this.n = true;
+        } else {
+            return;
         }
+        this.f = true;
+        this.a.j3.O(true);
     }
 
-    public final String j(TLRPC.Message message) {
-        String str;
-        if (message != null) {
-            String str2 = (String) this.c.get(g(message));
-            if (TextUtils.isEmpty(str2) && (str = message.originalLanguage) != null) {
-                str2 = i(str);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                return str2;
-            }
-        }
-        return null;
-    }
-
-    public final int k(TLRPC.Message message) {
-        HashSet g;
-        if (d(message)) {
-            int i = this.a;
-            if (f(i)) {
-                String l = l(i);
-                String g2 = g(message);
-                boolean e = e(message, l);
-                HashMap hashMap = this.c;
-                String str = (String) hashMap.get(g2);
-                if (TextUtils.isEmpty(str) || (g = g18.g(i)) == null || !g.contains(str)) {
-                    if (e) {
-                        if (this.h.contains(g2)) {
-                            return 3;
-                        }
-                        return 2;
-                    }
-                    String str2 = (String) hashMap.get(g2);
-                    if (str2 != null && m(str2, l) && !this.f.contains(a(message, l)) && !this.l) {
-                        return 1;
-                    }
-                    return 0;
-                }
-                return 0;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final boolean m(String str, String str2) {
-        if (str != null && !str.isEmpty() && !"und".equals(str) && !str.equals(str2)) {
-            HashSet g = g18.g(this.a);
-            if (g == null || !g.contains(str)) {
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final boolean k0(lce lceVar, View view) {
         return false;
+    }
+
+    public final void l0() {
+        this.f = true;
+        this.a.j3.O(true);
+    }
+
+    public final void n0(HashSet hashSet) {
+        HashSet hashSet2 = this.J;
+        hashSet2.clear();
+        hashSet2.addAll(hashSet);
+        p18.o(this.currentAccount, hashSet2);
+        this.n = true;
+        l0();
+    }
+
+    public final void o0(String str) {
+        if (str.equals(e28.l(this.currentAccount))) {
+            return;
+        }
+        boolean equals = "more".equals(str);
+        HashSet hashSet = this.J;
+        if (equals) {
+            l2h.b(this, fi4.S, e28.l(this.currentAccount), new HashSet(hashSet), null, new s18(this, (byte) 0));
+            return;
+        }
+        if (!hashSet.remove(str)) {
+            hashSet.add(str);
+        }
+        p18.o(this.currentAccount, hashSet);
+        this.n = true;
+        l0();
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        ArrayList d = p18.d(this.currentAccount);
+        ArrayList arrayList = this.y;
+        arrayList.addAll(d);
+        if (arrayList.isEmpty()) {
+            ArrayList V0 = getMessagesController().V0();
+            int size = V0.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = V0.get(i);
+                i++;
+                qp7 qp7Var = (qp7) obj;
+                if (p18.i(qp7Var)) {
+                    arrayList.add(qp7Var);
+                }
+            }
+        }
+        HashSet hashSet = new HashSet(p18.e(this.currentAccount).b);
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList.get(i2);
+            i2++;
+            qp7 qp7Var2 = (qp7) obj2;
+            if (hashSet.isEmpty() || hashSet.contains(Integer.valueOf(qp7Var2.a))) {
+                this.H.add(Integer.valueOf(qp7Var2.a));
+            }
+        }
+        HashSet g = p18.g(this.currentAccount);
+        HashSet hashSet2 = this.J;
+        if (g != null) {
+            hashSet2.addAll(g);
+        } else {
+            hashSet2.addAll(p18.c(this.currentAccount));
+        }
+        ?? tLMethod = new TLMethod();
+        tLMethod.offset = "";
+        tLMethod.limit = 1;
+        getConnectionsManager().sendRequest(tLMethod, new RequestDelegate(this) {
+            public final w18 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                byte b = r2;
+                final w18 w18Var = this.b;
+                switch (b) {
+                    case 0:
+                        an.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                TLObject tLObject2 = tLObject;
+                                w18 w18Var2 = w18Var;
+                                switch (b2) {
+                                    case 0:
+                                        w18Var2.q0(tLObject2);
+                                        return;
+                                    default:
+                                        w18Var2.r0(tLObject2);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    default:
+                        an.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                TLObject tLObject2 = tLObject;
+                                w18 w18Var2 = w18Var;
+                                switch (b2) {
+                                    case 0:
+                                        w18Var2.q0(tLObject2);
+                                        return;
+                                    default:
+                                        w18Var2.r0(tLObject2);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                }
+            }
+        });
+        TL_feed.TL_interestCategories f = p18.f(this.currentAccount);
+        if (f != null) {
+            u0(f);
+        }
+        int i3 = this.currentAccount;
+        ConnectionsManager.getInstance(i3).sendRequest(new asc((byte) 16), new vy0(i3, (byte) 3));
+        getConnectionsManager().sendRequest(new TLMethod<>(), new RequestDelegate(this) {
+            public final w18 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                byte b = r2;
+                final w18 w18Var = this.b;
+                switch (b) {
+                    case 0:
+                        an.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                TLObject tLObject2 = tLObject;
+                                w18 w18Var2 = w18Var;
+                                switch (b2) {
+                                    case 0:
+                                        w18Var2.q0(tLObject2);
+                                        return;
+                                    default:
+                                        w18Var2.r0(tLObject2);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    default:
+                        an.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                TLObject tLObject2 = tLObject;
+                                w18 w18Var2 = w18Var;
+                                switch (b2) {
+                                    case 0:
+                                        w18Var2.q0(tLObject2);
+                                        return;
+                                    default:
+                                        w18Var2.r0(tLObject2);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                }
+            }
+        });
+        getNotificationCenter().a(this, e38.R);
+        getNotificationCenter().a(this, e38.W3);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        boolean z;
+        boolean z2;
+        bl3 bl3Var;
+        getNotificationCenter().n(this, e38.R);
+        getNotificationCenter().n(this, e38.W3);
+        super.onFragmentDestroy();
+        boolean z3 = this.x;
+        HashSet hashSet = this.s;
+        if (z3 && !hashSet.isEmpty() && !hashSet.equals(this.w)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        boolean z4 = this.h;
+        boolean z5 = this.f;
+        if (!z5 && !z) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z5 && (bl3Var = this.e) != null) {
+            y08 y08Var = (y08) bl3Var.b;
+            y08Var.s0 = null;
+            u08[] u08VarArr = y08Var.b;
+            y08Var.g2(u08VarArr[0]);
+            y08Var.g2(u08VarArr[1]);
+            y08Var.v0();
+        }
+        int i = this.currentAccount;
+        int[] iArr = {1};
+        t18 t18Var = new t18(new boolean[]{false}, iArr, z2, this.e, z4);
+        if (z) {
+            iArr[0] = 2;
+            j2d j2dVar = new j2d();
+            j2dVar.category_ids.addAll(hashSet);
+            ConnectionsManager.getInstance(i).sendRequest(j2dVar, new wo7(i, j2dVar, t18Var, (byte) 11));
+        }
+        if (z4) {
+            iArr[0] = iArr[0] + 1;
+            p18.l(i, t18Var);
+        }
+        if (this.n) {
+            iArr[0] = iArr[0] + 1;
+            p18.k(i, t18Var);
+        }
+        t18Var.a(Boolean.TRUE);
+    }
+
+    @Override
+    public final void onResume() {
+        long j;
+        super.onResume();
+        int i = this.L;
+        this.L = -1;
+        if (i >= 0 && i != this.K) {
+            xr7 xr7Var = new xr7(this, i, (byte) 4);
+            if (i == 0) {
+                j = 320;
+            } else {
+                j = 0;
+            }
+            an.i3(xr7Var, j);
+        }
+    }
+
+    public final void p0(String str) {
+        int parseInt = Integer.parseInt(str);
+        Integer valueOf = Integer.valueOf(parseInt);
+        HashSet hashSet = this.H;
+        if (hashSet.contains(valueOf) && hashSet.size() == 1) {
+            return;
+        }
+        if (!hashSet.remove(Integer.valueOf(parseInt))) {
+            hashSet.add(Integer.valueOf(parseInt));
+        }
+        HashSet hashSet2 = new HashSet();
+        ArrayList arrayList = this.y;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            hashSet2.add(Integer.valueOf(((qp7) obj).a));
+        }
+        p18.n(this.currentAccount, hashSet2, hashSet);
+        this.h = true;
+        l0();
+    }
+
+    public final void q0(TLObject tLObject) {
+        za zaVar;
+        if (tLObject instanceof TL_feed.TL_interestCategories) {
+            TL_feed.TL_interestCategories tL_interestCategories = (TL_feed.TL_interestCategories) tLObject;
+            int i = this.currentAccount;
+            p18 e = p18.e(i);
+            e.i = true;
+            e.h = tL_interestCategories;
+            e.r(i);
+            if (u0(tL_interestCategories) && (zaVar = this.a) != null) {
+                zaVar.j3.O(true);
+            }
+        }
+    }
+
+    public final void r0(TLObject tLObject) {
+        if (tLObject instanceof xjc) {
+            int i = ((xjc) tLObject).count;
+            if (i == 0) {
+                int i2 = this.currentAccount;
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = p18.e(i2).g;
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+            }
+            if (i != this.K) {
+                this.K = i;
+                za zaVar = this.a;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                }
+            }
+        }
+    }
+
+    public final void s0() {
+        l2h.b(this, this.I.b, e28.l(this.currentAccount), null, new s18(this, (byte) 1), null);
+    }
+
+    public final void t0(String str) {
+        int i = this.currentAccount;
+        p18 e = p18.e(i);
+        e.e = str;
+        e.q(i);
+        this.n = true;
+        l0();
+    }
+
+    public final boolean u0(org.telegram.tgnet.tl.TL_feed.TL_interestCategories r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w18.u0(org.telegram.tgnet.tl.TL_feed$TL_interestCategories):boolean");
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

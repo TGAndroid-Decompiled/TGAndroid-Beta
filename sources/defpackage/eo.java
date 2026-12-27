@@ -1,18 +1,10 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 public final class eo {
-    public BitmapShader a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public int e;
-    public boolean f;
+    public final byte a;
+    public final Object b;
 
-    public eo(Bitmap bitmap) {
-        this.b = bitmap;
-        this.c = bitmap.getWidth();
-        this.d = bitmap.getHeight();
+    public eo(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

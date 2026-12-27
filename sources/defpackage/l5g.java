@@ -1,55 +1,17 @@
 package defpackage;
+public final class l5g implements t68 {
+    public static final l5g a = new Object();
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-public final class l5g implements hee {
-    public final WeakReference a;
-    public final x3g b = new x3g(this);
-
-    public l5g(lyf lyfVar) {
-        this.a = new WeakReference(lyfVar);
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
     @Override
-    public final void c(Runnable runnable, Executor executor) {
-        this.b.c(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        lyf lyfVar = (lyf) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && lyfVar != null) {
-            lyfVar.a = null;
-            lyfVar.b = null;
-            lyfVar.c.i(null);
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return cancel;
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof pke;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        throw new ClassCastException();
     }
 }

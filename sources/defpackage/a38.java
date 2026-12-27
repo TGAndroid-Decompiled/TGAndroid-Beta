@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class a38 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
-    }
+public interface a38 {
+    void didReceivedNotification(int i, int i2, Object... objArr);
 }

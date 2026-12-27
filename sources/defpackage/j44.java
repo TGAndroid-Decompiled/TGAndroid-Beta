@@ -1,10 +1,17 @@
 package defpackage;
 
-import androidx.emoji2.text.EmojiCompatInitializer;
-public final class j44 implements jg6 {
-    public final cg6 a;
+import android.text.Editable;
+public final class j44 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile j44 b;
+    public static Class c;
 
-    public j44(EmojiCompatInitializer emojiCompatInitializer, cg6 cg6Var) {
-        this.a = cg6Var;
+    @Override
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new n7b(cls, charSequence);
+        }
+        return super.newEditable(charSequence);
     }
 }

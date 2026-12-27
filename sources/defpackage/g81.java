@@ -1,80 +1,57 @@
 package defpackage;
 
-import android.net.Uri;
-public final class g81 extends mi0 {
-    public final f81 a;
-    public Uri b;
-    public byte[] c;
-    public int d;
-    public int e;
-    public boolean f;
-
-    public g81(byte[] bArr) {
-        super(false);
-        f81 f81Var = new f81(bArr);
-        this.a = f81Var;
-        tjf.f(bArr.length > 0);
-    }
-
-    @Override
-    public final void close() {
-        if (this.f) {
-            this.f = false;
-            transferEnded();
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+public abstract class g81 {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
         }
-        this.b = null;
-        this.c = null;
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
+        }
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
+        }
+        return copyOf;
     }
 
-    @Override
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    @Override
-    public final long open(qc3 qc3Var) {
-        transferInitializing(qc3Var);
-        Uri uri = qc3Var.a;
-        long j = qc3Var.f;
-        this.b = uri;
-        byte[] bArr = this.a.a;
-        this.c = bArr;
-        long j2 = qc3Var.e;
-        if (j2 <= bArr.length) {
-            int i = (int) j2;
-            this.d = i;
-            int length = bArr.length - i;
-            this.e = length;
-            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
-            if (i2 != 0) {
-                this.e = (int) Math.min(length, j);
+    public static byte[] b(InputStream inputStream) {
+        int i;
+        inputStream.getClass();
+        ArrayDeque arrayDeque = new ArrayDeque(20);
+        int i2 = 128;
+        int i3 = 0;
+        while (i3 < 2147483639) {
+            int min = Math.min(i2, 2147483639 - i3);
+            byte[] bArr = new byte[min];
+            arrayDeque.add(bArr);
+            int i4 = 0;
+            while (i4 < min) {
+                int read = inputStream.read(bArr, i4, min - i4);
+                if (read == -1) {
+                    return a(arrayDeque, i3);
+                }
+                i4 += read;
+                i3 += read;
             }
-            this.f = true;
-            transferStarted(qc3Var);
-            if (i2 != 0) {
-                return j;
+            if (i2 < 4096) {
+                i = 4;
+            } else {
+                i = 2;
             }
-            return this.e;
+            i2 = wxg.e(i2 * i);
         }
-        throw new nc3(2008);
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+        if (inputStream.read() == -1) {
+            return a(arrayDeque, 2147483639);
         }
-        int i3 = this.e;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.c;
-        bArr2.getClass();
-        System.arraycopy(bArr2, this.d, bArr, i, min);
-        this.d += min;
-        this.e -= min;
-        bytesTransferred(min);
-        return min;
+        throw new OutOfMemoryError("input is too large to fit in a byte array");
     }
 }

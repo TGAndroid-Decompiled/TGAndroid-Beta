@@ -1,33 +1,24 @@
 package defpackage;
-public final class r5a implements Runnable {
-    public final byte a;
-    public final f6a b;
-    public final Exception c;
 
-    public r5a(f6a f6aVar, Exception exc, byte b) {
-        this.a = b;
-        this.b = f6aVar;
-        this.c = exc;
-    }
+import android.opengl.GLES20;
+public class r5a extends jf0 {
+    public final int d;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        f6a f6aVar = this.b;
+    public r5a(String str, byte b) {
+        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
         switch (b) {
-            case 0:
-                f6aVar.l(exc);
-                return;
             case 1:
-                f6aVar.l(exc);
-                return;
-            case 2:
-                f6aVar.l(exc);
+                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
+                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
                 return;
             default:
-                f6aVar.l(exc);
+                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
                 return;
         }
+    }
+
+    public r5a() {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", v5a.M);
+        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
     }
 }

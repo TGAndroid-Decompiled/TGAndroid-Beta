@@ -1,32 +1,53 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-public final class txc implements cxc {
-    public final byte a;
-    public final OutputSerializedData b;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class txc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public TLRPC.TL_textWithEntities custom_description;
+    public boolean enabled;
+    private int flags;
+    public TLRPC.InputPeer peer;
 
-    public txc(OutputSerializedData outputSerializedData, byte b) {
-        this.a = b;
-        this.b = outputSerializedData;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        OutputSerializedData outputSerializedData = this.b;
-        switch (b) {
-            case 0:
-                outputSerializedData.writeInt64(((Long) obj).longValue());
-                return;
-            case 1:
-                outputSerializedData.writeInt32(((Integer) obj).intValue());
-                return;
-            case 2:
-                outputSerializedData.writeByteArray((byte[]) obj);
-                return;
-            default:
-                outputSerializedData.writeString((String) obj);
-                return;
+    public final String getName() {
+        return "bots.setCustomVerification";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-191600809);
+        int flag = TLObject.setFlag(this.flags, 2, this.enabled);
+        this.flags = flag;
+        boolean z2 = false;
+        if (this.bot != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        if (this.custom_description != null) {
+            z2 = true;
+        }
+        int flag3 = TLObject.setFlag(flag2, 4, z2);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.bot.serializeToStream(outputSerializedData);
+        }
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.custom_description.serializeToStream(outputSerializedData);
         }
     }
 }

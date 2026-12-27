@@ -7,38 +7,38 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 public final class ra extends FrameLayout {
-    public final q4b a;
+    public final i5b a;
     public final ImageView b;
 
-    public ra(Context context, z6c z6cVar) {
+    public ra(Context context, krd krdVar) {
         super(context);
         int i;
-        q4b q4bVar = new q4b(context);
-        this.a = q4bVar;
-        q4bVar.setTextSize(16);
-        if (uo6.a0) {
+        i5b i5bVar = new i5b(context);
+        this.a = i5bVar;
+        i5bVar.setTextSize(16);
+        if (qo6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        q4bVar.setGravity(i);
-        int i2 = d7c.F6;
-        f8c.W(q4bVar, i2, z6cVar);
-        q4bVar.setTag(Integer.valueOf(i2));
-        addView(q4bVar);
+        i5bVar.setGravity(i);
+        int i2 = ord.F6;
+        qsd.W(i5bVar, i2, krdVar);
+        i5bVar.setTag(Integer.valueOf(i2));
+        addView(i5bVar);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         addView(imageView);
-        q4bVar.l(uo6.M0(2131753558, null), false);
+        i5bVar.l(qo6.M0(2131753558, null), false);
         Drawable drawable = getResources().getDrawable(2131232590);
         Drawable drawable2 = getResources().getDrawable(2131232591);
-        int i3 = d7c.H6;
+        int i3 = ord.H6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        f8c.x(this, drawable, i3, z6cVar, mode);
-        f8c.x(this, drawable2, d7c.e7, z6cVar, mode);
-        imageView.setImageDrawable(new qr2(drawable, drawable2));
-        f8c.h(d7c.b5, z6cVar, this);
+        qsd.x(this, drawable, i3, krdVar, mode);
+        qsd.x(this, drawable2, ord.e7, krdVar, mode);
+        imageView.setImageDrawable(new kr2(drawable, drawable2));
+        qsd.h(ord.b5, krdVar, this);
     }
 
     @Override
@@ -46,28 +46,28 @@ public final class ra extends FrameLayout {
         int M;
         int measuredWidth;
         int i5 = i3 - i;
-        q4b q4bVar = this.a;
-        int textHeight = ((i4 - i2) - q4bVar.getTextHeight()) / 2;
-        boolean z2 = uo6.a0;
+        i5b i5bVar = this.a;
+        int textHeight = ((i4 - i2) - i5bVar.getTextHeight()) / 2;
+        boolean z2 = qo6.a0;
         float f = 23.0f;
         ImageView imageView = this.b;
         if (z2) {
-            int measuredWidth2 = getMeasuredWidth() - q4bVar.getMeasuredWidth();
+            int measuredWidth2 = getMeasuredWidth() - i5bVar.getMeasuredWidth();
             if (imageView.getVisibility() == 0) {
                 f = 68.0f;
             }
-            M = measuredWidth2 - cn.M(f);
+            M = measuredWidth2 - an.M(f);
         } else {
             if (imageView.getVisibility() == 0) {
                 f = 68.0f;
             }
-            M = cn.M(f);
+            M = an.M(f);
         }
-        q4bVar.layout(M, textHeight, q4bVar.getMeasuredWidth() + M, q4bVar.getMeasuredHeight() + textHeight);
-        if (!uo6.a0) {
-            measuredWidth = cn.M(24.0f);
+        i5bVar.layout(M, textHeight, i5bVar.getMeasuredWidth() + M, i5bVar.getMeasuredHeight() + textHeight);
+        if (!qo6.a0) {
+            measuredWidth = an.M(24.0f);
         } else {
-            measuredWidth = (i5 - imageView.getMeasuredWidth()) - cn.M(24.0f);
+            measuredWidth = (i5 - imageView.getMeasuredWidth()) - an.M(24.0f);
         }
         imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
     }
@@ -75,8 +75,8 @@ public final class ra extends FrameLayout {
     @Override
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        this.a.measure(k09.g(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(20.0f), 1073741824));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824));
-        setMeasuredDimension(size, cn.M(50.0f));
+        this.a.measure(g19.g(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), 1073741824));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
+        setMeasuredDimension(size, an.M(50.0f));
     }
 }

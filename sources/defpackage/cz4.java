@@ -1,6 +1,3 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface cz4 {
-    boolean a(ArrayList arrayList, ArrayList arrayList2);
+public final class cz4 extends bz4 {
 }

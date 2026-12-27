@@ -1,10 +1,19 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public interface jx7 extends AutoCloseable {
-    void g(at7 at7Var);
+import java.util.LinkedHashMap;
+public final class jx7 extends x63 {
+    public jx7(x63 x63Var) {
+        super((byte) 0);
+        x63Var.getClass();
+        ((LinkedHashMap) this.a).putAll((LinkedHashMap) x63Var.a);
+    }
 
-    void h(int i, ByteBuffer byteBuffer, v31 v31Var);
+    @Override
+    public final Object b(w63 w63Var) {
+        return ((LinkedHashMap) this.a).get(w63Var);
+    }
 
-    int k(gx4 gx4Var);
+    public jx7() {
+        this(v63.b);
+    }
 }

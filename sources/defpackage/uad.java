@@ -1,25 +1,54 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class uad implements yp {
-    public final byte a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class uad extends TLMethod {
+    public boolean emojis;
+    public String emoticon;
+    private int flags;
+    public long hash;
+    public ArrayList<String> lang_code;
+    public int limit;
+    public int offset;
+    public String q;
 
-    public uad(q20 q20Var) {
-        this.a = q20Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof uad) && lif.a(Integer.valueOf(this.a), Integer.valueOf(((uad) obj).a)) && lif.a(1, 1) && lif.a(null, null)) {
-            Boolean bool = Boolean.TRUE;
-            if (lif.a(bool, bool)) {
-                return true;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2100698480) {
+            if (i != 1611711796) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
             }
-            return false;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.stickers = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return false;
+        return (emc) TLObject.TLdeserialize("messages.FoundStickers", tLObject, inputSerializedData, i, z);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
+    @Override
+    public final String getName() {
+        return "messages.searchStickers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(699516522);
+        int flag = TLObject.setFlag(this.flags, 1, this.emojis);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeString(this.emoticon);
+        Vector.serializeString(outputSerializedData, this.lang_code);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

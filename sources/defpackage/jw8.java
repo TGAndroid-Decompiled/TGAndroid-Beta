@@ -1,32 +1,58 @@
 package defpackage;
 
-import android.media.metrics.LogSessionId;
-import android.os.Build;
+import java.util.Locale;
 public final class jw8 {
-    public static final jw8 c;
-    public final String a;
-    public final iw8 b;
+    public static final jw8 d = new jw8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
     static {
-        new jw8("");
-        c = new jw8("preload");
+        String str = ghe.a;
+        e = "0";
+        f = "1";
     }
 
-    public jw8(String str) {
-        iw8 iw8Var;
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 31) {
-            iw8Var = new iw8();
+    public jw8(float f2, float f3) {
+        boolean z;
+        if (f2 > 0.0f) {
+            z = true;
         } else {
-            iw8Var = null;
+            z = false;
         }
-        this.b = iw8Var;
+        i4h.f(z);
+        i4h.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
     }
 
-    public final synchronized LogSessionId a() {
-        iw8 iw8Var;
-        iw8Var = this.b;
-        iw8Var.getClass();
-        return iw8Var.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && jw8.class == obj.getClass()) {
+            jw8 jw8Var = (jw8) obj;
+            if (this.a == jw8Var.a && this.b == jw8Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = ghe.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public jw8(float f2) {
+        this(f2, 1.0f);
     }
 }

@@ -1,45 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class b59 {
-    public final String a;
-    public final dv8 b;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class b59 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a;
+    public boolean b;
+    public final sqe c;
 
-    public b59(JSONObject jSONObject) {
-        jSONObject.optString("basePlanId");
-        jSONObject.optString("offerId").getClass();
-        this.a = jSONObject.getString("offerIdToken");
-        this.b = new dv8(jSONObject.getJSONArray("pricingPhases"));
-        JSONObject optJSONObject = jSONObject.optJSONObject("installmentPlanDetails");
-        if (optJSONObject != null) {
-            optJSONObject.getInt("commitmentPaymentsCount");
-            optJSONObject.optInt("subsequentCommitmentPaymentsCount");
-        }
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("transitionPlanDetails");
-        if (optJSONObject2 != null) {
-            optJSONObject2.getString("productId");
-            optJSONObject2.optString("title");
-            optJSONObject2.optString("name");
-            optJSONObject2.optString("description");
-            optJSONObject2.optString("basePlanId");
-            JSONObject optJSONObject3 = optJSONObject2.optJSONObject("pricingPhase");
-            if (optJSONObject3 != null) {
-                optJSONObject3.optString("billingPeriod");
-                optJSONObject3.optString("priceCurrencyCode");
-                optJSONObject3.optString("formattedPrice");
-                optJSONObject3.optLong("priceAmountMicros");
-                optJSONObject3.optInt("recurrenceMode");
-                optJSONObject3.optInt("billingCycleCount");
+    public b59(sqe sqeVar) {
+        this.c = sqeVar;
+    }
+
+    @Override
+    public final boolean onDown(MotionEvent motionEvent) {
+        this.a = true;
+        return super.onDown(motionEvent);
+    }
+
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float x = motionEvent.getX() - motionEvent2.getX();
+        float y = motionEvent.getY() - motionEvent2.getY();
+        if (Math.abs(x) > an.d1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
+            this.a = false;
+            gv gvVar = new gv(this, x, (byte) 4);
+            sqe sqeVar = this.c;
+            ValueAnimator valueAnimator = sqeVar.b0;
+            if (valueAnimator != null) {
+                this.b = true;
+                an.i3(gvVar, (valueAnimator.getDuration() - sqeVar.b0.getCurrentPlayTime()) + 50);
+            } else {
+                gvVar.run();
             }
         }
-        ArrayList arrayList = new ArrayList();
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        if (optJSONArray != null) {
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                arrayList.add(optJSONArray.getString(i));
-            }
-        }
+        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

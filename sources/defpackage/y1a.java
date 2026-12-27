@@ -1,3 +1,3 @@
 package defpackage;
-public interface y1a {
+public final class y1a extends e2a {
 }

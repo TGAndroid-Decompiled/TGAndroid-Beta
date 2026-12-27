@@ -1,13 +1,15 @@
 package defpackage;
-public enum nt9 {
-    b(2131745700, "BY_PRICE"),
-    c(2131745700, "BY_PRICE_DESC"),
-    d(2131745704, "BY_DATE"),
-    e(2131745702, "BY_NUMBER");
-    
-    public final int a;
+public final class nt9 implements qhe {
+    public final byte a;
+    public final uu9 b;
 
-    nt9(int i, String str) {
-        this.a = r2;
+    public nt9(uu9 uu9Var, byte b) {
+        this.a = b;
+        this.b = uu9Var;
+    }
+
+    @Override
+    public final void a(java.lang.Object r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt9.a(java.lang.Object):void");
     }
 }

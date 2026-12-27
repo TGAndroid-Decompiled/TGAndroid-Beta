@@ -1,37 +1,43 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_help_getAppConfig;
-public final class zo7 extends da1 {
-    public final cq7 e;
+public final class zo7 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final boolean f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public zo7(cq7 cq7Var) {
-        this.e = cq7Var;
+    public zo7(kq7 kq7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, bq1 bq1Var) {
+        this.h = kq7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = bq1Var;
     }
 
     @Override
-    public final void e(int i, Object obj, vwc vwcVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new xo7(i, (e) vwcVar, (byte) 0));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zo7.run():void");
     }
 
-    @Override
-    public final void f(int i, Object obj, long j, ca1 ca1Var) {
-        Integer num = (Integer) obj;
-        TLMethod_help_getAppConfig tLMethod_help_getAppConfig = new TLMethod_help_getAppConfig();
-        tLMethod_help_getAppConfig.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tLMethod_help_getAppConfig, new yo7(ca1Var, (byte) 0));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        qs7.a0(i).a.b(new l53(i, (TLRPC.TL_help_appConfig) obj2, (byte) 26));
-    }
-
-    @Override
-    public final boolean j(Object obj) {
-        Integer num = (Integer) obj;
-        return false;
+    public zo7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

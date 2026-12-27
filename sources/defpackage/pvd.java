@@ -1,83 +1,39 @@
 package defpackage;
+public final class pvd implements uaa {
+    public final uaa a;
+    public final long b;
 
-import java.util.ListIterator;
-public final class pvd extends wtc implements ListIterator {
-    public final int b;
-    public int c;
-    public final svd d;
+    public pvd(uaa uaaVar, long j) {
+        this.a = uaaVar;
+        this.b = j;
+    }
 
-    public pvd(svd svdVar, int i) {
-        super((byte) 2);
-        int size = svdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = svdVar;
-            return;
+    @Override
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final void b() {
+        this.a.b();
+    }
+
+    @Override
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override
+    public final int n(long j) {
+        return this.a.n(j - this.b);
+    }
+
+    @Override
+    public final int u(ti4 ti4Var, te3 te3Var, int i) {
+        int u = this.a.u(ti4Var, te3Var, i);
+        if (u == -4) {
+            te3Var.e += this.b;
         }
-        fv3.g(qrf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        bf5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        bf5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        return u;
     }
 }

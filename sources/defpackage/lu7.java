@@ -1,35 +1,37 @@
 package defpackage;
-public final class lu7 {
-    public final float[] a;
-    public final float[] b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j = new float[3];
 
-    public lu7(float f, float f2, float f3, float[] fArr, float[] fArr2) {
-        boolean z;
-        this.a = fArr;
-        this.b = fArr2;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        if (f2 > f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.g = new float[fArr.length];
-        this.h = new float[fArr.length];
-        this.i = new float[fArr.length];
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class lu7 extends FutureTask {
+    public final oz a;
+
+    public lu7(oz ozVar, ku7 ku7Var) {
+        super(ku7Var);
+        this.a = ozVar;
     }
 
-    public final void a(int[] r43, int[] r44, float r45, defpackage.mu7 r46, boolean r47) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lu7.a(int[], int[], float, mu7, boolean):void");
+    @Override
+    public final void done() {
+        oz ozVar = this.a;
+        AtomicBoolean atomicBoolean = ozVar.d;
+        try {
+            Object obj = get();
+            if (!atomicBoolean.get()) {
+                ozVar.b(obj);
+            }
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (!atomicBoolean.get()) {
+                ozVar.b(null);
+            }
+        } catch (ExecutionException e2) {
+            zwd.h("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            zwd.h("An error occurred while executing doInBackground()", th);
+        }
     }
 }

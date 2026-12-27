@@ -1,11 +1,6 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class ex5 implements gx5 {
-    public IBinder a;
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+import android.os.IInterface;
+public interface ex5 extends IInterface {
+    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
 }

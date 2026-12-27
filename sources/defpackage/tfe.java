@@ -1,17 +1,15 @@
 package defpackage;
-public final class tfe implements k68 {
-    public static final tfe a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
-    }
+import android.graphics.RectF;
+public final class tfe {
+    public final eod a;
+    public eod b;
+    public final boolean c;
+    public final RectF d = new RectF();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public tfe(CharSequence charSequence, String str, boolean z) {
+        this.a = new eod(str, 12.0f, null);
+        this.b = new eod(charSequence, 12.0f, an.o());
+        this.c = z;
     }
 }

@@ -1,19 +1,45 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
 public final class vae {
-    public static final vae d = new vae();
-    public final Runnable a;
-    public final Executor b;
-    public vae c;
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-    public vae() {
-        this.a = null;
-        this.b = null;
+    public vae(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
+        } else {
+            str = xr1.o(i, "/");
+        }
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
     }
 
-    public vae(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    public final void a() {
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
+        } else {
+            i = i2 + this.c;
+        }
+        this.d = i;
+        this.e = this.a + this.d;
+    }
+
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
+            return;
+        }
+        dld.b("generateNewId() must be called before retrieving ids.");
+    }
+
+    public vae(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

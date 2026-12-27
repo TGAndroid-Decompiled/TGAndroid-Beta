@@ -1,8 +1,6 @@
 package defpackage;
+public interface ps {
+    void s(int i);
 
-import android.graphics.Typeface;
-public abstract class ps {
-    public static Typeface a(Typeface typeface, int i, boolean z) {
-        return Typeface.create(typeface, i, z);
-    }
+    void y(int i);
 }

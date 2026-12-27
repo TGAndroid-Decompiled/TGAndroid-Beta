@@ -1,211 +1,161 @@
 package defpackage;
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.MathContext;
-import org.telegram.tgnet.tl.TL_stars;
-public final class jl {
-    public final kl a;
-    public final long b;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
+public final class jl implements mf4 {
+    public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
+    public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
+    public static final byte[] u;
+    public static final byte[] v;
+    public final byte[] a;
+    public final int b;
+    public final fv3 c;
+    public boolean d;
+    public long e;
+    public int f;
+    public int g;
+    public long h;
+    public int i;
+    public int j;
+    public long k;
+    public of4 l;
+    public z5e m;
+    public z5e n;
+    public aha o;
+    public boolean p;
+    public long q;
+    public boolean r;
 
-    public jl(long j, kl klVar) {
-        this.a = klVar;
-        this.b = j;
+    static {
+        String str = ghe.a;
+        Charset charset = StandardCharsets.UTF_8;
+        u = "#!AMR\n".getBytes(charset);
+        v = "#!AMR-WB\n".getBytes(charset);
     }
 
-    public static jl h(long j, kl klVar) {
-        if (klVar == null) {
-            return null;
-        }
-        return new jl(j * 1000000000, klVar);
+    public jl(int i) {
+        this.b = (i & 2) != 0 ? i | 1 : i;
+        this.a = new byte[1];
+        this.i = -1;
+        fv3 fv3Var = new fv3();
+        this.c = fv3Var;
+        this.n = fv3Var;
     }
 
-    public static jl i(String str, kl klVar) {
-        try {
-            BigDecimal multiply = new BigDecimal(str).multiply(BigDecimal.valueOf(1000000000L));
-            if (multiply.compareTo(BigDecimal.valueOf(Long.MAX_VALUE)) > 0) {
-                return null;
+    @Override
+    public final int b(defpackage.nf4 r28, defpackage.q41 r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl.b(nf4, q41):int");
+    }
+
+    @Override
+    public final boolean c(nf4 nf4Var) {
+        return h((pg3) nf4Var);
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        long n0;
+        this.e = 0L;
+        this.f = 0;
+        this.g = 0;
+        this.q = j2;
+        aha ahaVar = this.o;
+        if (ahaVar instanceof r16) {
+            r16 r16Var = (r16) ahaVar;
+            re reVar = r16Var.b;
+            if (reVar.b == 0) {
+                n0 = -9223372036854775807L;
+            } else {
+                n0 = reVar.n0(ghe.c(r16Var.a, j));
             }
-            return j(multiply.longValue(), klVar);
-        } catch (NumberFormatException unused) {
-            return null;
-        }
-    }
-
-    public static jl j(long j, kl klVar) {
-        if (klVar == null) {
-            return null;
-        }
-        return new jl(j, klVar);
-    }
-
-    public static jl k(double d, kl klVar) {
-        kl klVar2 = kl.b;
-        if (klVar == klVar2) {
-            return new jl((long) ((d / cq7.w1(yuc.w0).r4.k.i) * 1.0E9d), klVar2).o(2);
-        }
-        kl klVar3 = kl.a;
-        if (klVar == klVar3) {
-            return new jl((long) (((d * 100000.0d) / cq7.w1(yuc.w0).r4.G3.i) * 1.0E9d), klVar3).o(0);
-        }
-        return h(0L, klVar);
-    }
-
-    public static jl m(TL_stars.StarsAmount starsAmount) {
-        if (starsAmount instanceof TL_stars.TL_starsAmount) {
-            return j((starsAmount.amount * 1000000000) + starsAmount.nanos, kl.a);
-        }
-        if (starsAmount instanceof TL_stars.TL_starsTonAmount) {
-            return j(starsAmount.amount, kl.b);
-        }
-        return null;
-    }
-
-    public static jl n(TL_stars.StarsAmount starsAmount) {
-        jl m = m(starsAmount);
-        if (m != null) {
-            return m;
-        }
-        return j(0L, kl.a);
-    }
-
-    public final long a() {
-        return this.b / 1000000000;
-    }
-
-    public final String b() {
-        BigDecimal stripTrailingZeros;
-        BigDecimal divide = new BigDecimal(this.b).divide(BigDecimal.valueOf(1000000000L), MathContext.UNLIMITED);
-        if (divide.signum() == 0) {
-            stripTrailingZeros = new BigDecimal(BigInteger.ZERO, 0);
+            this.k = n0;
+            if (Math.abs(this.q - n0) < 20000) {
+                return;
+            }
+            this.p = true;
+            this.n = this.c;
+        } else if (j != 0 && (ahaVar instanceof zx2)) {
+            zx2 zx2Var = (zx2) ahaVar;
+            this.k = ((Math.max(0L, j - zx2Var.b) << 3) * 1000000) / zx2Var.e;
         } else {
-            stripTrailingZeros = divide.stripTrailingZeros();
+            this.k = 0L;
         }
-        return stripTrailingZeros.toPlainString();
     }
 
-    public final double c() {
-        return this.b / 1.0E9d;
+    @Override
+    public final List e() {
+        vv4 vv4Var = t06.b;
+        return tq9.e;
     }
 
-    public final String d() {
-        StringBuilder sb = new StringBuilder(uo6.E(a(), ','));
-        long j = this.b % 1000000000;
-        if (j == 0) {
-            return sb.toString();
-        }
-        sb.append('.');
-        String l = Long.toString(j);
-        int length = 9 - l.length();
-        for (int i = 0; i < length; i++) {
-            sb.append('0');
-        }
-        int length2 = l.length();
-        while (length2 > 0 && l.charAt(length2 - 1) == '0') {
-            length2--;
-        }
-        sb.append((CharSequence) l, 0, length2);
-        return sb.toString();
+    @Override
+    public final void f(of4 of4Var) {
+        this.l = of4Var;
+        z5e E0 = of4Var.E0(0, 1);
+        this.m = E0;
+        this.n = E0;
+        of4Var.S();
     }
 
-    public final jl e(kl klVar) {
-        if (this.a == klVar) {
-            return this;
-        }
-        return k(f(), klVar);
-    }
-
-    public final boolean equals(Object obj) {
-        jl jlVar;
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof jl) && (this == (jlVar = (jl) obj) || (this.a == jlVar.a && this.b == jlVar.b))) {
-            return true;
-        }
-        return false;
-    }
-
-    public final double f() {
-        kl klVar = this.a;
-        if (klVar == kl.a) {
-            return ((c() / 1000.0d) * cq7.w1(yuc.w0).r4.G3.i) / 100.0d;
-        }
-        if (klVar == kl.b) {
-            return c() * cq7.w1(yuc.w0).r4.k.i;
-        }
-        return 0.0d;
-    }
-
-    public final String g() {
-        int i = ((this.b % 1000000000) > 0L ? 1 : ((this.b % 1000000000) == 0L ? 0 : -1));
-        kl klVar = this.a;
-        if (i == 0) {
-            int ordinal = klVar.ordinal();
-            if (ordinal != 0) {
-                if (ordinal == 1) {
-                    return uo6.H(' ', "TonCount", (int) a());
+    public final int g(pg3 pg3Var) {
+        String str;
+        boolean z;
+        pg3Var.f = 0;
+        byte[] bArr = this.a;
+        pg3Var.e(bArr, 0, 1, false);
+        byte b = bArr[0];
+        if ((b & 131) <= 0) {
+            int i = (b >> 3) & 15;
+            if (i >= 0 && i <= 15 && (!(z = this.d) ? i < 12 || i > 14 : i < 10 || i > 13)) {
+                if (z) {
+                    return t[i];
                 }
-                return "";
+                return s[i];
             }
-            return uo6.H(' ', "StarsCount", (int) a());
-        }
-        int ordinal2 = klVar.ordinal();
-        if (ordinal2 != 0) {
-            if (ordinal2 != 1) {
-                return "";
+            StringBuilder sb = new StringBuilder("Illegal AMR ");
+            if (this.d) {
+                str = "WB";
+            } else {
+                str = "NB";
             }
-            return uo6.a0(null, null, 2131743497, b());
+            sb.append(str);
+            sb.append(" frame type ");
+            sb.append(i);
+            throw we8.a(sb.toString(), null);
         }
-        return uo6.a0(null, null, 2131744566, b());
+        throw we8.a("Invalid padding bits for frame header " + ((int) b), null);
     }
 
-    public final boolean l() {
-        if (this.b == 0) {
+    public final boolean h(pg3 pg3Var) {
+        pg3Var.f = 0;
+        byte[] bArr = u;
+        byte[] bArr2 = new byte[bArr.length];
+        pg3Var.e(bArr2, 0, bArr.length, false);
+        if (Arrays.equals(bArr2, bArr)) {
+            this.d = false;
+            pg3Var.j(bArr.length, false);
             return true;
         }
-        return false;
+        pg3Var.f = 0;
+        byte[] bArr3 = v;
+        byte[] bArr4 = new byte[bArr3.length];
+        pg3Var.e(bArr4, 0, bArr3.length, false);
+        if (!Arrays.equals(bArr4, bArr3)) {
+            return false;
+        }
+        this.d = true;
+        pg3Var.j(bArr3.length, false);
+        return true;
     }
 
-    public final jl o(int i) {
-        long j = 9 - i;
-        if (j <= 0) {
-            return this;
-        }
-        long j2 = 1;
-        for (int i2 = 0; i2 < j; i2++) {
-            j2 *= 10;
-        }
-        return j((this.b / j2) * j2, this.a);
+    @Override
+    public final mf4 a() {
+        return this;
     }
 
-    public final jl p() {
-        jl o = o(2);
-        if (o.b == this.b) {
-            return this;
-        }
-        long j = 1;
-        for (int i = 0; i < 7; i++) {
-            j *= 10;
-        }
-        return j(o.b + j, this.a);
-    }
-
-    public final TL_stars.StarsAmount q() {
-        kl klVar = kl.a;
-        long j = this.b;
-        kl klVar2 = this.a;
-        if (klVar2 == klVar) {
-            TL_stars.TL_starsAmount tL_starsAmount = new TL_stars.TL_starsAmount();
-            tL_starsAmount.amount = j / 1000000000;
-            tL_starsAmount.nanos = (int) (j % 1000000000);
-            return tL_starsAmount;
-        } else if (klVar2 == kl.b) {
-            TL_stars.TL_starsTonAmount tL_starsTonAmount = new TL_stars.TL_starsTonAmount();
-            tL_starsTonAmount.amount = j;
-            return tL_starsTonAmount;
-        } else {
-            return null;
-        }
+    @Override
+    public final void release() {
     }
 }

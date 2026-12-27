@@ -1,71 +1,57 @@
 package defpackage;
 
-import android.view.View;
-public final class a4b implements dk6, il3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
+import org.telegram.tgnet.tl.TL_account;
+public final class a4b implements qhe {
+    public final c4b a;
+    public final qhe b;
+    public final long c;
+    public final boolean d;
 
-    public a4b(View view) {
-        this.a = view;
+    public a4b(c4b c4bVar, qhe qheVar, long j, boolean z) {
+        this.a = c4bVar;
+        this.b = qheVar;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final void a() {
-        View view = this.a;
-        if (!b4b.g(view)) {
-            if (view instanceof c4b) {
-                ((c4b) view).X();
-            } else {
-                view.setVisibility(8);
-            }
-            c(1.0f, 1.0f);
-        }
-    }
-
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
+    public final void a(Object obj) {
+        long j;
+        v8c v8cVar;
+        c4b c4bVar = this.a;
+        qhe qheVar = this.b;
+        long j2 = this.c;
+        boolean z = this.d;
+        int i = 2;
+        if (!((Boolean) obj).booleanValue()) {
+            c4bVar.l(2, qheVar);
             return;
         }
-        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
-        View view = this.a;
-        if (i == 0) {
-            this.e = view.getAlpha();
+        TL_account.simBindState simbindstate = c4bVar.c;
+        if (!c4bVar.a && !c4bVar.p() && (simbindstate == null || ((v8cVar = simbindstate.prompt) != v8c.simBindPromptBind && v8cVar != v8c.simBindPromptPermission))) {
+            c4bVar.l(0, qheVar);
+            return;
         }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(cn.V1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof a4b) && ((a4b) obj).a == this.a) {
-            return true;
+        if (simbindstate != null && simbindstate.last_seq >= j2) {
+            i = 1;
+        } else if (!z) {
+            StringBuilder o = g19.o(j2, "verify: report ", " not taken, last_seq ");
+            if (simbindstate != null) {
+                j = simbindstate.last_seq;
+            } else {
+                j = 0;
+            }
+            o.append(j);
+            c4bVar.v(o.toString());
+            long d = c4bVar.d("recovery", true);
+            if (d == 0) {
+                c4bVar.l(2, qheVar);
+                return;
+            }
+            c4bVar.K = d;
+            c4bVar.L = new a4b(c4bVar, qheVar, d, true);
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override
-    public final int getWidth() {
-        return b4b.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        c4bVar.l(i, qheVar);
     }
 }

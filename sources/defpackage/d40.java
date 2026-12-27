@@ -1,65 +1,36 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class d40 extends FrameLayout {
-    public final byte a;
-    public final a50 b;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class d40 extends tj9 {
+    public final c40 H;
+    public final c40 I;
+    public long J;
+    public final float K;
+    public final y40 L;
+    public float r;
+    public float s;
+    public int w;
+    public long x;
+    public long y;
 
-    public d40(a50 a50Var, Activity activity, byte b) {
+    public d40(y40 y40Var, Activity activity, float f) {
         super(activity);
-        this.a = b;
-        this.b = a50Var;
+        this.L = y40Var;
+        this.K = f;
+        this.w = 0;
+        this.H = new c40(this, (byte) 0);
+        this.I = new c40(this, (byte) 1);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
-        byte b = this.a;
-        a50 a50Var = this.b;
-        switch (b) {
-            case 0:
-                View[] viewArr = a50Var.f2;
-                int E = k09.E(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (E * i5) + cn.M((i5 * 48) + 4);
-                    int M2 = cn.M(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
-                }
-                return;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                t7 t7Var = a50Var.N1;
-                if (t7Var != null && (textView = a50Var.S1) != null) {
-                    int left = (textView.getLeft() - cn.M(4.0f)) - t7Var.getMeasuredWidth();
-                    t7Var.layout(left, t7Var.getTop(), t7Var.getMeasuredWidth() + left, t7Var.getBottom());
-                    return;
-                }
-                return;
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.addAction(16);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                a50 a50Var = this.b;
-                if (a50Var.a2.getTag() != null) {
-                    a50Var.M0(false, true);
-                }
-                return true;
-            case 2:
-                return true;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public final boolean onTouchEvent(android.view.MotionEvent r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d40.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

@@ -1,58 +1,11 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class bxe extends xve {
-    public final transient ryd s;
-    public final transient Object[] w;
-    public final transient int x;
-
-    public bxe(ryd rydVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = rydVar;
-        this.w = objArr;
-        this.x = i;
-    }
-
-    public final bve A() {
-        return new vwe(this);
-    }
-
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class bxe extends ShapeDrawable.ShaderFactory {
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        bve bveVar = this.n;
-        if (bveVar == null) {
-            bveVar = A();
-            this.n = bveVar;
-        }
-        return bveVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        bve bveVar = this.n;
-        if (bveVar == null) {
-            bveVar = A();
-            this.n = bveVar;
-        }
-        return bveVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.x;
+    public final Shader resize(int i, int i2) {
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
     }
 }

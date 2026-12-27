@@ -1,60 +1,37 @@
 package defpackage;
-
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class s3g extends wtf implements ScheduledFuture, bl6, Future {
-    public final y2g b;
-    public final ScheduledFuture c;
-
-    public s3g(y2g y2gVar, ScheduledFuture scheduledFuture) {
-        this.b = y2gVar;
-        this.c = scheduledFuture;
-    }
-
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
+public abstract class s3g {
+    public static u31 a(int i, s31 s31Var, int i2) {
+        int i3 = i2 & 2;
+        s31 s31Var2 = s31.a;
+        if (i3 != 0) {
+            s31Var = s31Var2;
         }
-        return cancel;
-    }
-
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof q2g;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        if (i != -2) {
+            if (i != -1) {
+                if (i != 0) {
+                    if (i != Integer.MAX_VALUE) {
+                        if (s31Var == s31Var2) {
+                            return new u31(i);
+                        }
+                        return new gx2(i, s31Var);
+                    }
+                    return new u31(Integer.MAX_VALUE);
+                } else if (s31Var == s31Var2) {
+                    return new u31(0);
+                } else {
+                    return new gx2(1, s31Var);
+                }
+            } else if (s31Var == s31Var2) {
+                return new gx2(1, s31.b);
+            } else {
+                po6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+                return null;
+            }
+        } else if (s31Var == s31Var2) {
+            wh1.p.getClass();
+            return new u31(vh1.b);
+        } else {
+            return new gx2(1, s31Var);
+        }
     }
 }

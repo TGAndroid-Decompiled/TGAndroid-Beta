@@ -1,59 +1,75 @@
 package defpackage;
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-public abstract class og7 {
-    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
-        tL_message.voiceTranscription = message.voiceTranscription;
-        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
-        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
-        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
-        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
-        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
-        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
-        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
-        tL_message.voiceTranscriptionExpanded = message.voiceTranscriptionExpanded;
-        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
-        tL_message.originalLanguage = message.originalLanguage;
-        tL_message.videoSpeechLanguage = message.videoSpeechLanguage;
-        tL_message.translatedToLanguage = message.translatedToLanguage;
-        tL_message.translatedPoll = message.translatedPoll;
-        tL_message.translatedText = message.translatedText;
-        tL_message.translatedRichMessage = message.translatedRichMessage;
-        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
-        tL_message.errorNewPriceStars = message.errorNewPriceStars;
-        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
-        tL_message.summarizedOpen = message.summarizedOpen;
-        tL_message.summaryText = message.summaryText;
-        tL_message.translatedSummaryText = message.translatedSummaryText;
-        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class og7 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public wf2 m;
+
+    public final void a() {
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float f = bounds.left - centerX;
+        float f2 = bounds.top - centerY;
+        this.g = (float) Math.ceil(Math.sqrt(kl4.z(i2, centerY, f2, f * (i - centerX))));
     }
 
-    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
+    public final float b() {
+        float f = this.d;
+        if (f > 0.0f && f < 1.0f) {
+            if (this.e) {
+                return d93.h.getInterpolation(f);
+            }
+            return 1.0f - d93.h.getInterpolation(1.0f - f);
         }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new ng7(message).readParams(nativeByteBuffer, true);
-        } else {
-            hr4.g(bxb.i(readInt32, "can't read params version = "));
-        }
+        return f;
     }
 
-    public static NativeByteBuffer c(TLRPC.Message message) {
-        TLRPC.MessageAction messageAction = message.action;
-        if ((!(messageAction instanceof TLRPC.TL_messageActionGramTransfer) || !((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.voiceTranscriptionExpanded && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.videoSpeechLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
-            return null;
-        }
-        ng7 ng7Var = new ng7(message);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(ng7Var.getObjectSize());
-            ng7Var.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    @Override
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.og7.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

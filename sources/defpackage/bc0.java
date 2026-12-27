@@ -1,32 +1,34 @@
 package defpackage;
-public final class bc0 {
-    public dc0 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+public final class bc0 extends l43 {
+    public final String a;
+    public final String b;
 
-    public final cc0 a() {
-        dc0 dc0Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (dc0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new cc0(dc0Var, str, str2, this.d);
+    public bc0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" rolloutVariant");
+        if (obj instanceof l43) {
+            bc0 bc0Var = (bc0) ((l43) obj);
+            if (this.a.equals(bc0Var.a) && this.b.equals(bc0Var.b)) {
+                return true;
+            }
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
-        }
-        if (this.c == null) {
-            sb.append(" parameterValue");
-        }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
-        }
-        qac.g(yw2.o("Missing required properties:", sb));
-        return null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        sb.append(this.a);
+        sb.append(", variantId=");
+        return w50.k(sb, this.b, "}");
     }
 }

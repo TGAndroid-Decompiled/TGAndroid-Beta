@@ -1,8 +1,29 @@
 package defpackage;
 
-import android.media.MediaRouter;
+import android.media.MediaRoute2Info;
+import java.util.Set;
 public abstract class m97 {
-    public static MediaRouter.VolumeCallback a(k97 k97Var) {
-        return new l97(k97Var);
+    public static void a(MediaRoute2Info.Builder builder, h87 h87Var) {
+        if (h87Var.a.getBoolean("isVisibilityPublic", true)) {
+            builder.setVisibilityPublic();
+        } else {
+            builder.setVisibilityRestricted(h87Var.a());
+        }
+    }
+
+    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getDeduplicationIds();
+    }
+
+    public static int c(MediaRoute2Info mediaRoute2Info) {
+        return mediaRoute2Info.getType();
+    }
+
+    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
+        builder.setDeduplicationIds(set);
+    }
+
+    public static void e(MediaRoute2Info.Builder builder, int i) {
+        builder.setType(i);
     }
 }

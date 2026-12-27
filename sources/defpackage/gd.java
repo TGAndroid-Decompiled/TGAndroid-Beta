@@ -3,27 +3,27 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_agent;
-public final class gd extends xrc {
+public final class gd extends kce {
     public static final int b = 0;
 
     static {
-        xrc.h(new xrc());
+        kce.h(new kce());
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
         hd hdVar = (hd) view;
-        TL_agent.agentProvider agentprovider = (TL_agent.agentProvider) yrcVar.H;
-        boolean z2 = yrcVar.e;
+        TL_agent.agentProvider agentprovider = (TL_agent.agentProvider) lceVar.H;
+        boolean z2 = lceVar.e;
         boolean z3 = true;
-        if (yrcVar.A != 1) {
+        if (lceVar.A != 1) {
             z3 = false;
         }
         hdVar.a(agentprovider, null, false, z2, z3, z);
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new hd(i, z6cVar, context);
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new hd(i, krdVar, context);
     }
 }

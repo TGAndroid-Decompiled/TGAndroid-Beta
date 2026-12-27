@@ -1,8 +1,10 @@
 package defpackage;
-public abstract class w7e {
-    public static final int a = 0;
 
-    static {
-        w7e.class.getClassLoader();
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class w7e extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (an.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
     }
 }

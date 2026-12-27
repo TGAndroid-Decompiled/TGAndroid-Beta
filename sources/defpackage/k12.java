@@ -1,93 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class k12 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final ChatActivityEnterView f;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class k12 implements bl, ve {
+    public final String a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public k12(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
-        this.f = chatActivityEnterView;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public k12(n12 n12Var, View view, Object obj, String str, Object obj2, t17 t17Var, boolean z) {
+        this.c = n12Var;
+        this.d = view;
+        this.e = obj;
+        this.a = str;
+        this.f = obj2;
+        this.h = t17Var;
+        this.b = z;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        float f;
-        int i;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        boolean z = this.a;
-        if (z) {
-            float f2 = ChatActivityEnterView.s9;
-            chatActivityEnterView.j0();
-        }
-        qpa qpaVar = chatActivityEnterView.t0;
-        if (qpaVar != null) {
-            if (z) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            qpaVar.setVisibility(i);
-            chatActivityEnterView.t0.setAlpha(this.d);
-            chatActivityEnterView.t0.setTranslationX(this.e);
-            f = chatActivityEnterView.t0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.U0.setTranslationX(f);
-        chatActivityEnterView.K = f;
-        chatActivityEnterView.I2();
-        chatActivityEnterView.requestLayout();
+    public final void D(int i, int i2, boolean z) {
+        boolean z2 = this.b;
+        ((n12) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (t17) this.h, z2);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        if (!this.a) {
-            ChatActivityEnterView chatActivityEnterView = this.f;
-            qpa qpaVar = chatActivityEnterView.t0;
-            if (qpaVar != null) {
-                qpaVar.setVisibility(8);
-            }
-            chatActivityEnterView.U0.setTranslationX(0.0f);
-            chatActivityEnterView.K = 0.0f;
-            chatActivityEnterView.I2();
+    public final void o(df dfVar, int i) {
+        hk2 hk2Var = (hk2) this.c;
+        TLObject tLObject = (TLObject) this.e;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
+        hk2Var.getClass();
+        long j = ((TLRPC.User) this.d).id;
+        int i2 = 1;
+        if (hk2Var.h1 == 1) {
+            i2 = 0;
         }
+        hk2Var.F0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        float f;
-        boolean z = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        if (z) {
-            float f2 = ChatActivityEnterView.s9;
-            chatActivityEnterView.j0();
-            chatActivityEnterView.t0.setVisibility(0);
-        }
-        qpa qpaVar = chatActivityEnterView.t0;
-        if (qpaVar != null) {
-            qpaVar.setAlpha(this.b);
-            chatActivityEnterView.t0.setTranslationX(this.c);
-            f = chatActivityEnterView.t0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.U0.setTranslationX(f);
-        chatActivityEnterView.K = f;
-        chatActivityEnterView.I2();
-        cs0 cs0Var = chatActivityEnterView.p0;
-        if (cs0Var != null && cs0Var.getTag() == null) {
-            chatActivityEnterView.F0.clear();
-        }
+    public k12(hk2 hk2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.c = hk2Var;
+        this.d = user;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.h = tL_chatBannedRights;
+        this.a = str;
+        this.b = z;
     }
 }

@@ -1,24 +1,19 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class l21 {
-    public final byte a;
-    public final byte[] b;
+    public final m21 a;
+    public final String b;
     public final int c;
-    public final long d;
-    public final int e;
-    public final HashMap f;
+    public final int d;
+    public e21 e;
+    public e21 f;
+    public int g;
+    public long h;
+    public boolean i;
 
-    public l21(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-        this.f = hashMap;
-    }
-
-    public l21(long j, byte[] bArr, int i, int i2) {
-        this(i, bArr, i2, j, 0, null);
+    public l21(m21 m21Var, String str, int i, int i2) {
+        this.a = m21Var;
+        this.b = str;
+        this.c = i;
+        this.d = i2;
     }
 }

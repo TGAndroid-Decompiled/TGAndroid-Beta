@@ -1,31 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class ned implements Runnable {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final FutureTask c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ned extends TLMethod {
+    private int flags;
+    public boolean missing_balance;
+    public String offset;
+    public TLRPC.InputPeer peer;
 
-    public ned(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.StarsStatus.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.W(atomicBoolean, futureTask);
-                return;
-            default:
-                WalletEngine2.G(atomicBoolean, futureTask);
-                return;
-        }
+    public final String getName() {
+        return "payments.getStarsSubscriptions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(52761285);
+        int flag = TLObject.setFlag(this.flags, 1, this.missing_balance);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
     }
 }

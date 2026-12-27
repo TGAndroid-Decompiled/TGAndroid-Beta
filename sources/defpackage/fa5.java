@@ -1,4 +1,15 @@
 package defpackage;
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
 public interface fa5 {
-    int i();
+    int a();
+
+    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
+
+    int f();
+
+    int g();
+
+    boolean i();
 }

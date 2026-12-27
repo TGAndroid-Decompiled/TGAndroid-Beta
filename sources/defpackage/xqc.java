@@ -1,45 +1,29 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class xqc implements in9 {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class xqc extends TLObject {
+    public ArrayList<Integer> dcs;
+    public String token;
 
-    public xqc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final String getName() {
+        return "wallet.secretPhraseParts";
     }
 
     @Override
-    public final void d(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((TwoStepVerificationActivity) obj).r0(i);
-                return;
-            case 1:
-                ((WallpapersListActivity) obj).L0(i);
-                return;
-            default:
-                tid tidVar = (tid) obj;
-                String M0 = uo6.M0(2131753692, null);
-                StringBuilder l = y50.l(M0, " ");
-                String[] strArr = WallpapersListActivity.n0;
-                l.append(uo6.M0(WallpapersListActivity.o0[i], strArr[i]));
-                SpannableString spannableString = new SpannableString(l.toString());
-                spannableString.setSpan(new ForegroundColorSpan(d7c.v0(null, d7c.v8, false)), M0.length(), spannableString.length(), 33);
-                WallpapersListActivity wallpapersListActivity = tidVar.I;
-                wallpapersListActivity.N.setSearchFieldCaption(spannableString);
-                wallpapersListActivity.N.setSearchFieldHint(null);
-                wallpapersListActivity.N.P("", true);
-                tidVar.n = strArr[i];
-                tidVar.E("", true);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.token = inputSerializedData.readString(z);
+        this.dcs = Vector.deserializeInt(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-422514943);
+        outputSerializedData.writeString(this.token);
+        Vector.serializeInt(outputSerializedData, this.dcs);
     }
 }

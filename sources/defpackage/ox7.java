@@ -1,61 +1,153 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ox7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class ox7 extends FrameLayout {
+    public final FrameLayout a;
+    public final View b;
+    public final ImageView c;
+    public final ar0 d;
+    public boolean e;
+    public ValueAnimator f;
+    public boolean h;
+    public float n;
+    public ValueAnimator r;
 
-    public ox7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[131];
-        this.d = bArr;
-        bArr[2] = 1;
+    public ox7(Context context, xn0 xn0Var) {
+        super(context);
+        m6h.a(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        lxb lxbVar = new lxb();
+        lxbVar.a = xn0Var;
+        lxbVar.a();
+        lxbVar.g.setColor(-14670806);
+        lxbVar.invalidateSelf();
+        lxbVar.f = an.M(1.0f);
+        frameLayout.setBackground(lxbVar);
+        addView(frameLayout, tzg.e(40, 40, 17));
+        View view = new View(context);
+        this.b = view;
+        view.setBackground(ord.I(an.M(40.0f), -13522392));
+        frameLayout.addView(view, tzg.e(38, 38, 17));
+        view.setAlpha(0.0f);
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
+        ar0 ar0Var = new ar0(context);
+        this.d = ar0Var;
+        addView(ar0Var, tzg.e(42, 42, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setScaleX(0.75f);
+        imageView.setScaleY(0.75f);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, tzg.e(40, 40, 17));
+        b(false, false);
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.b) {
+    public final void a(boolean z, boolean z2) {
+        int i;
+        if (this.e == z && z2) {
             return;
         }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.d;
-        int length = bArr2.length;
-        int i4 = this.e + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.d = bArr2;
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
         }
-        System.arraycopy(bArr, i, bArr2, this.e, i3);
-        this.e += i3;
+        boolean z3 = true;
+        float f = 1.0f;
+        ar0 ar0Var = this.d;
+        if (!z2) {
+            if (z) {
+                f = 0.0f;
+            }
+            ar0Var.setAlpha(f);
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
+            }
+            ar0Var.setVisibility(i);
+        } else {
+            ar0Var.setVisibility(0);
+            float alpha = ar0Var.getAlpha();
+            if (z) {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new nx7(this, (byte) 0));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(d93.h);
+            this.f.start();
+        }
+        if (!this.h && z) {
+            z3 = false;
+        }
+        c(z3, z2);
     }
 
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
+    public final void b(boolean z, boolean z2) {
+        boolean z3;
+        this.h = z;
+        int i = 2131232446;
+        ImageView imageView = this.c;
+        if (!z2) {
+            if (z) {
+                i = 2131232442;
+            }
+            an.Q3(imageView, i);
+        } else {
+            if (z) {
+                i = 2131232442;
+            }
+            imageView.setImageResource(i);
         }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
+        if (!z && this.e) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        c(z3, z2);
     }
 
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        boolean z = true;
-        tjf.q(!this.b);
-        if (i != this.a) {
-            z = false;
+    public final void c(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
         }
-        this.b = z;
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.n = f;
+            View view = this.b;
+            view.setAlpha(1.0f - f);
+            view.setScaleX(1.0f - this.n);
+            view.setScaleY(1.0f - this.n);
+            this.c.setColorFilter(new PorterDuffColorFilter(gr2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
+            return;
+        }
+        float f2 = this.n;
         if (z) {
-            this.e = 3;
-            this.c = false;
+            f = 1.0f;
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.r = ofFloat;
+        ofFloat.addUpdateListener(new nx7(this, (byte) 1));
+        this.r.setInterpolator(d93.h);
+        this.r.setDuration(420L);
+        this.r.start();
     }
 }

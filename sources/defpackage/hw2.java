@@ -1,47 +1,29 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-import java.util.Comparator;
-public final class hw2 extends x98 implements Serializable {
-    public final Comparator[] a;
+import org.telegram.messenger.voip.ConferenceCall;
+public final class hw2 implements Runnable {
+    public final byte a;
+    public final ConferenceCall b;
 
-    public hw2(e81 e81Var, e81 e81Var2) {
-        this.a = new Comparator[]{e81Var, e81Var2};
+    public hw2(ConferenceCall conferenceCall, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int i = 0;
-        while (true) {
-            Comparator[] comparatorArr = this.a;
-            if (i >= comparatorArr.length) {
-                return 0;
-            }
-            int compare = comparatorArr[i].compare(obj, obj2);
-            if (compare != 0) {
-                return compare;
-            }
-            i++;
+    public final void run() {
+        byte b = this.a;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                ConferenceCall.e(conferenceCall);
+                return;
+            case 1:
+                ConferenceCall.c(conferenceCall);
+                return;
+            default:
+                ConferenceCall.a(conferenceCall);
+                return;
         }
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof hw2) {
-            return Arrays.equals(this.a, ((hw2) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return y50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

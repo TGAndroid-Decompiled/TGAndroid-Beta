@@ -1,41 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum odc implements Parcelable {
-    PRESENT("present"),
-    SUPPORTED("supported"),
-    NOT_SUPPORTED("not-supported");
-    
-    public static final Parcelable.Creator<odc> CREATOR = new u0e((byte) 8);
-    public final String a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class odc extends x9c {
+    public TLRPC.Peer peer;
+    public TLRPC.PeerSettings settings;
 
-    odc(String str) {
-        this.a = str;
-    }
-
-    public static odc a(String str) {
-        odc[] values;
-        for (odc odcVar : values()) {
-            if (str.equals(odcVar.a)) {
-                return odcVar;
-            }
-        }
-        throw new Exception(jz6.n("TokenBindingStatus ", str, " not supported"));
+    @Override
+    public final String getName() {
+        return "updatePeerSettings";
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.settings = TLRPC.PeerSettings.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1786671974);
+        this.peer.serializeToStream(outputSerializedData);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

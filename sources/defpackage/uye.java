@@ -1,17 +1,20 @@
 package defpackage;
-public final class uye implements k68 {
-    public static final uye a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+import android.content.Context;
+import android.view.MotionEvent;
+public final class uye extends es3 {
+    public final vye P;
+
+    public uye(vye vyeVar, Context context) {
+        super(context);
+        this.P = vyeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.P.y && super.onTouchEvent(motionEvent)) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

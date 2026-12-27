@@ -1,13 +1,6 @@
 package defpackage;
-public abstract class qde {
-    public boolean a() {
-        return false;
-    }
-
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
+public final class qde extends RuntimeException {
+    public qde() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

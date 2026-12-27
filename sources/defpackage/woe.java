@@ -1,17 +1,30 @@
 package defpackage;
-public final class woe implements k68 {
-    public static final woe a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)));
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class woe extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final fpe d;
+
+    public woe(fpe fpeVar, View view, float f) {
+        this.d = fpeVar;
+        this.b = view;
+        this.c = f;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
         }
-        throw new ClassCastException();
     }
 }

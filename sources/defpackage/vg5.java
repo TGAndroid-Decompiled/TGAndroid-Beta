@@ -1,46 +1,68 @@
 package defpackage;
-public final class vg5 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final xg5 c;
-    public final jy7 d;
 
-    public vg5(boolean[] zArr, xg5 xg5Var, jy7 jy7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = xg5Var;
-        this.d = jy7Var;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class vg5 {
+    public final long a;
+    public final List b;
+    public final long c;
+
+    public vg5(JSONObject jSONObject) {
+        boolean z;
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() != 0 && jSONArray.length() <= 255 && optLong >= 0) {
+            ArrayList arrayList = new ArrayList();
+            long j = 0;
+            int i = 0;
+            while (i < jSONArray.length()) {
+                ug5 ug5Var = new ug5(jSONArray.getJSONObject(i));
+                long j2 = ug5Var.e;
+                long j3 = j + j2;
+                if ((j2 ^ j) < 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z | ((j ^ j3) >= 0)) {
+                    arrayList.add(ug5Var);
+                    i++;
+                    j = j3;
+                } else {
+                    throw new ArithmeticException();
+                }
+            }
+            this.c = j;
+            this.b = DesugarCollections.unmodifiableList(arrayList);
+            return;
+        }
+        throw new JSONException("Invalid transaction");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        jy7 jy7Var = this.d;
-        xg5 xg5Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (xg5Var.m) {
-                        cn.h3(this, 1000L);
-                        return;
-                    } else {
-                        jy7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    if (xg5Var.m) {
-                        cn.h3(this, 1000L);
-                        return;
-                    } else {
-                        jy7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
+    public final String[] a() {
+        String str;
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            ug5 ug5Var = (ug5) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = ug5Var.a;
+            strArr[i2 + 1] = Long.toString(ug5Var.e);
+            strArr[i2 + 2] = ug5Var.b;
+            strArr[i2 + 3] = ug5Var.c;
+            int i3 = i2 + 4;
+            if (ug5Var.f) {
+                str = "1";
+            } else {
+                str = "0";
+            }
+            strArr[i3] = str;
         }
+        return strArr;
     }
 }

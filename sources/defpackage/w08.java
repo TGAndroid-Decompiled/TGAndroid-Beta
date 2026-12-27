@@ -1,29 +1,27 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
-import android.widget.LinearLayout;
-public final class w08 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final LinearLayout a;
-    public final int[] b;
-    public final int c;
-    public final int d;
-    public final ValueAnimator[] e;
-    public final float[] f;
-    public final d76 h;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
+public final class w08 extends k79 implements v66 {
+    private final Path b;
+    public final Matrix c;
 
-    public w08(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, d76 d76Var) {
-        this.a = linearLayout;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = valueAnimatorArr;
-        this.f = fArr;
-        this.h = d76Var;
+    public w08(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
     @Override
-    public final void onGlobalLayout() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w08.onGlobalLayout():void");
+    public final void e(t66 t66Var) {
+        if (getAlpha() > 0.0f && (getBackground() instanceof eo0)) {
+            float scaleX = getScaleX();
+            float scaleY = getScaleY();
+            Matrix matrix = this.c;
+            matrix.setScale(scaleX, scaleY);
+            ((eo0) getBackground()).m().transform(matrix, this.b);
+            t66Var.a(this.b);
+        }
     }
 }

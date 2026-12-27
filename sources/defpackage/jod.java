@@ -1,47 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
-public final class jod extends w4d {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jod extends AnimatorListenerAdapter {
     public final byte a;
-    public final lod b;
+    public final int b;
+    public final lod c;
 
-    public jod(lod lodVar, byte b) {
+    public jod(lod lodVar, int i, byte b) {
         this.a = b;
-        this.b = lodVar;
+        this.c = lodVar;
+        this.b = i;
     }
 
     @Override
-    public final void c() {
-        View view;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        lod lodVar = this.b;
+        int i = this.b;
+        lod lodVar = this.c;
         switch (b) {
             case 0:
-                if (lodVar.o && (view = lodVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    lodVar.d.setTranslationY(0.0f);
-                }
-                lodVar.d.setVisibility(8);
-                lodVar.d.setTransitioning(false);
-                lodVar.s = null;
-                la7 la7Var = lodVar.k;
-                if (la7Var != null) {
-                    la7Var.u(lodVar.j);
-                    lodVar.j = null;
-                    lodVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = lodVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = b3d.a;
-                    r2d.c(actionBarOverlayLayout);
-                    return;
-                }
+                lodVar.r = 0;
+                lodVar.setBackgroundColor(i);
+                lodVar.invalidate();
                 return;
             default:
-                lodVar.s = null;
-                lodVar.d.requestLayout();
+                lodVar.setBackgroundColor(i);
+                lodVar.r = 0;
+                lodVar.invalidate();
                 return;
         }
     }

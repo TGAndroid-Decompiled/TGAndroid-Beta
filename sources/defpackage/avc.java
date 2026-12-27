@@ -1,46 +1,46 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.UserInfoActivity;
-public final class avc implements cxc {
-    public final byte a;
-    public final UserInfoActivity b;
+public final class avc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public boolean deleted;
+    private int flags;
+    public TL_account.TL_inputBusinessBotRecipients recipients;
+    public TL_account.TL_businessBotRights rights;
 
-    public avc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.N = (TL_account.TL_birthday) obj;
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.j3.O(true);
-                }
-                userInfoActivity.m0(true);
-                return;
-            default:
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (userInfoActivity.O != chat) {
-                    userInfoActivity.O = chat;
-                    if (chat != null) {
-                        yw2.v(null, 2131751156, b61.b0(userInfoActivity), 2131623990, 36);
-                    }
-                    userInfoActivity.m0(true);
-                    za zaVar2 = userInfoActivity.y;
-                    if (zaVar2 != null) {
-                        zaVar2.j3.O(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final String getName() {
+        return "account.updateConnectedBot";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1721797758);
+        int flag = TLObject.setFlag(this.flags, 2, this.deleted);
+        this.flags = flag;
+        if (this.rights != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.rights.serializeToStream(outputSerializedData);
+        }
+        this.bot.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

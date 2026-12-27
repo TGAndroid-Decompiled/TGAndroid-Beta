@@ -1,177 +1,197 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class lm4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public int e;
-    public t3c[] f;
-    public RectF[] h;
-    public float n;
-    public zi8 r;
-    public int s;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lm4 implements View.OnClickListener {
+    public final byte a;
+    public final um4 b;
 
-    public lm4(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
-    }
-
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        t3c[] t3cVarArr = this.f;
-        int length = t3cVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            t3c t3cVar = t3cVarArr[i3];
-            int i4 = i2;
-            t3cVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += t3cVar.j() + cn.M(24.0f);
-            i3++;
-            i2 = i4;
-        }
+    public lm4(um4 um4Var, byte b) {
+        this.a = b;
+        this.b = um4Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.f == null) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        float f2 = 4.0f;
-        int M = cn.M(4.0f) + hd9.x(24.0f, this.f.length, cn.M(4.0f));
-        int i = 0;
-        while (true) {
-            t3c[] t3cVarArr = this.f;
-            if (i >= t3cVarArr.length) {
-                break;
-            }
-            M = (int) (t3cVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - cn.M(36.0f)) / 2.0f;
-        float M3 = (cn.M(36.0f) + height) / 2.0f;
-        float f3 = (width - M) / 2.0f;
-        float M4 = cn.M(16.0f) + f3;
-        RectF rectF = cn.P;
-        rectF.set(f3, M2, M + f3, M3);
-        canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), this.a);
-        float M5 = f3 + cn.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - cn.M(16.0f), M2, this.f[i2].j() + M5 + cn.M(16.0f), M3);
-            M5 += this.f[i2].j() + cn.M(24.0f);
-            i2++;
-            f2 = f2;
-        }
-        cn.M(f2);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + cn.M(f);
-        float M7 = this.h[j2].left + cn.M(f);
-        float f4 = this.n;
-        float V1 = cn.V1(M6, M7, (float) (f4 - Math.floor(f4)));
-        float M8 = this.h[j].right - cn.M(f);
-        float M9 = this.h[j2].right - cn.M(f);
-        float f5 = this.n;
-        float V12 = cn.V1(M8, M9, (float) (f5 - Math.floor(f5)));
-        RectF rectF2 = cn.P;
-        rectF2.set(V1, (height - cn.M(28.0f)) / 2.0f, V12, (cn.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, cn.M(15.0f), cn.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, cn.M(15.0f), cn.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        eu1 eu1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i < rectFArr.length) {
-                if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                    break;
+    public final void onClick(View view) {
+        byte b = this.a;
+        um4 um4Var = this.b;
+        switch (b) {
+            case 0:
+                String str = um4Var.s;
+                if (str != null) {
+                    an.g(str);
+                    x51.b0(um4Var.r).i(qo6.M0(2131748560, null)).j();
+                    return;
                 }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
+                return;
+            case 1:
+                um4 um4Var2 = this.b;
+                FrameLayout frameLayout = um4Var2.a;
+                if (frameLayout.getBackground() instanceof RippleDrawable) {
+                    frameLayout.getBackground().setState(new int[]{16842919, 16842910});
+                    um4Var2.postDelayed(new g24(um4Var2, (byte) 27), 180L);
+                }
+                float[] fArr = um4Var2.H;
+                if (um4Var2.y == null && um4Var2.s != null) {
+                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(um4Var2.getContext(), null);
+                    c8 c8Var = new c8(um4Var2.getContext(), true, false);
+                    c8Var.k(qo6.M0(2131751187, null), 2131232131, null);
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var, tzg.o(-1, 48));
+                    c8Var.setOnClickListener(new lm4(um4Var2, (byte) 4));
+                    c8 c8Var2 = new c8(um4Var2.getContext(), false, false);
+                    c8Var2.k(qo6.M0(2131750352, null), 2131232335, null);
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var2, tzg.o(-1, 48));
+                    c8Var2.setOnClickListener(new lm4(um4Var2, (byte) 5));
+                    c8 c8Var3 = new c8(um4Var2.getContext(), false, true);
+                    c8Var3.k(qo6.M0(2131751457, null), 2131232123, null);
+                    int i = ord.j7;
+                    c8Var3.c(i, i);
+                    c8Var3.i(0.12f, i);
+                    c8Var3.setOnClickListener(new lm4(um4Var2, (byte) 6));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var3, tzg.o(-1, 48));
+                    FrameLayout overlayContainerView = um4Var2.r.getParentLayout().getOverlayContainerView();
+                    if (overlayContainerView != null) {
+                        om4.a(frameLayout, overlayContainerView, fArr);
+                        float f = fArr[1];
+                        ya1 ya1Var = new ya1(um4Var2, um4Var2.getContext(), overlayContainerView, (byte) 6);
+                        jb jbVar = new jb(ya1Var, (byte) 3);
+                        overlayContainerView.getViewTreeObserver().addOnPreDrawListener(jbVar);
+                        overlayContainerView.addView(ya1Var, tzg.c(-1.0f, -1));
+                        float f2 = 0.0f;
+                        ya1Var.setAlpha(0.0f);
+                        ya1Var.animate().alpha(1.0f).setDuration(150L);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredWidth(), 0), View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredHeight(), 0));
+                        o8 o8Var = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                        um4Var2.y = o8Var;
+                        o8Var.setOnDismissListener(new mm4(um4Var2, ya1Var, overlayContainerView, jbVar, (byte) 0));
+                        um4Var2.y.setOutsideTouchable(true);
+                        um4Var2.y.setFocusable(true);
+                        um4Var2.y.setBackgroundDrawable(new ColorDrawable(0));
+                        um4Var2.y.setAnimationStyle(2131755192);
+                        um4Var2.y.setInputMethodMode(2);
+                        um4Var2.y.setSoftInputMode(0);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new ux3(um4Var2, (byte) 22));
+                        if (an.S1()) {
+                            f += overlayContainerView.getPaddingTop();
+                            f2 = 0.0f - overlayContainerView.getPaddingLeft();
+                        }
+                        um4Var2.y.showAtLocation(overlayContainerView, 0, (int) (overlayContainerView.getX() + ((overlayContainerView.getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) - an.M(16.0f)) + f2), (int) (overlayContainerView.getY() + f + frameLayout.getMeasuredHeight()));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                String str2 = um4Var.s;
+                if (str2 != null) {
+                    an.g(str2);
+                    x51.b0(um4Var.r).i(qo6.M0(2131748560, null)).j();
+                    return;
+                }
+                return;
+            case 3:
+                if (um4Var.s != null) {
+                    try {
+                        Intent intent = new Intent("android.intent.action.SEND");
+                        intent.setType("text/plain");
+                        intent.putExtra("android.intent.extra.TEXT", um4Var.s);
+                        um4Var.r.startActivityForResult(Intent.createChooser(intent, qo6.M0(2131748752, null)), 500);
+                        return;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            case 4:
+                um4 um4Var3 = this.b;
+                o8 o8Var2 = um4Var3.y;
+                if (o8Var2 != null) {
+                    o8Var2.d(true);
+                }
+                wm4 wm4Var = um4Var3.I.c;
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = wm4Var.d;
+                if (tL_exportedChatlistInvite != null && tL_exportedChatlistInvite.url != null) {
+                    EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(um4Var3.getContext());
+                    editTextBoldCursor.setBackgroundDrawable(ord.R(um4Var3.getContext()));
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(um4Var3.getContext());
+                    int i2 = ord.B5;
+                    df dfVar = alertDialog$Builder.a;
+                    dfVar.M = i2;
+                    dfVar.V = qo6.M0(2131750687, null);
+                    alertDialog$Builder.g(qo6.M0(2131752532, null), new pm4(editTextBoldCursor, (byte) 0));
+                    LinearLayout linearLayout = new LinearLayout(um4Var3.getContext());
+                    linearLayout.setOrientation(1);
+                    alertDialog$Builder.n(linearLayout);
+                    editTextBoldCursor.setTextSize(1, 16.0f);
+                    int i3 = ord.d5;
+                    qsd.X(editTextBoldCursor, i3, null);
+                    editTextBoldCursor.setMaxLines(1);
+                    editTextBoldCursor.setLines(1);
+                    editTextBoldCursor.setInputType(16385);
+                    editTextBoldCursor.setGravity(51);
+                    editTextBoldCursor.setSingleLine(true);
+                    editTextBoldCursor.setImeOptions(6);
+                    editTextBoldCursor.setHint(wm4Var.c.b);
+                    qsd.D(editTextBoldCursor, ord.n5, null);
+                    qsd.l(editTextBoldCursor, 30, i3, null);
+                    editTextBoldCursor.setCursorSize(an.M(20.0f));
+                    editTextBoldCursor.setCursorWidth(1.5f);
+                    editTextBoldCursor.setPadding(0, an.M(4.0f), 0, 0);
+                    linearLayout.addView(editTextBoldCursor, tzg.t(-1, 36, 51, 24, 6, 24, 0));
+                    editTextBoldCursor.setOnEditorActionListener(new qm4(alertDialog$Builder, (byte) 0));
+                    editTextBoldCursor.addTextChangedListener(new tm4(editTextBoldCursor, (byte) 0));
+                    if (!TextUtils.isEmpty(tL_exportedChatlistInvite.title)) {
+                        editTextBoldCursor.setText(tL_exportedChatlistInvite.title);
+                        editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    }
+                    alertDialog$Builder.j(qo6.M0(2131745508, null), new wy2(um4Var3, editTextBoldCursor, alertDialog$Builder, false, (byte) 11));
+                    dfVar.setOnShowListener(new rm4(editTextBoldCursor, (byte) 0));
+                    dfVar.setOnDismissListener(new sm4(editTextBoldCursor, (byte) 0));
+                    dfVar.show();
+                    dfVar.p(ord.v0(null, i3, false));
+                    editTextBoldCursor.requestFocus();
+                    return;
+                }
+                return;
+            case 5:
+                o8 o8Var3 = um4Var.y;
+                if (o8Var3 != null) {
+                    o8Var3.d(true);
+                }
+                if (um4Var.s != null) {
+                    zf9 zf9Var = new zf9(um4Var.getContext(), qo6.M0(2131748812, null), um4Var.s, qo6.M0(2131746070, null), false);
+                    zf9Var.z0();
+                    zf9Var.show();
+                    return;
+                }
+                return;
+            default:
+                o8 o8Var4 = um4Var.y;
+                if (o8Var4 != null) {
+                    o8Var4.d(true);
+                }
+                ?? tLMethod = new TLMethod();
+                ?? tLObject = new TLObject();
+                tLMethod.chatlist = tLObject;
+                wm4 wm4Var2 = um4Var.I.c;
+                tLObject.filter_id = wm4Var2.c.a;
+                tLMethod.slug = wm4Var2.m0();
+                df dfVar2 = new df(3, null, um4Var.getContext());
+                dfVar2.r(180L);
+                wm4Var2.getConnectionsManager().sendRequest(tLMethod, new l34(um4Var, dfVar2, (byte) 2));
+                return;
         }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            zi8 zi8Var = this.r;
-            if (zi8Var != null && (eu1Var = zi8Var.b.M) != null) {
-                eu1Var.E(i);
-            }
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
-        }
-        if (motionEvent.getAction() == 0 && i >= 0) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
-    }
-
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
-        }
-        this.n = f;
-    }
-
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
-    }
-
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new t3c[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new t3c(charSequenceArr[i], 14.0f, cn.o());
-            this.h[i] = new RectF();
-        }
-        invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
     }
 }

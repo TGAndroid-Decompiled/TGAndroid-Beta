@@ -1,179 +1,118 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class k50 extends tn9 {
-    public final byte c;
-    public final Context d;
+import android.os.Handler;
+import android.os.Looper;
+import java.io.File;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class k50 {
+    public final y50 b;
+    public volatile boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public final Handler a = new Handler(Looper.getMainLooper());
+    public final Object c = new Object();
+    public final HashMap d = new HashMap();
+    public final HashSet e = new HashSet();
+    public int f = 1;
 
-    public k50(Context context, byte b) {
-        this.c = b;
-        this.d = context;
+    public k50(Context context, File file, e17 e17Var) {
+        s50 s50Var = new s50(context, (byte) 0);
+        s50Var.c = file;
+        u50 u50Var = (u50) dpf.a.a();
+        if (u50Var != null) {
+            s50Var.d = u50Var;
+            s50Var.a = false;
+            s50Var.e = new sl2(this, e17Var, (byte) 6);
+            s50Var.f = new sa7(this, e17Var, false, (byte) 5);
+            s50Var.g = new Object();
+            this.b = new y50(s50Var);
+            return;
+        }
+        po6.j("Noise suppression mode is required");
+        throw null;
     }
 
-    @Override
-    public final boolean D(vo9 vo9Var) {
-        switch (this.c) {
-            case 0:
-                if (vo9Var.b() != 1) {
-                    return false;
+    public final boolean a() {
+        y50 y50Var = this.b;
+        y50Var.getClass();
+        y50.s();
+        c50 c50Var = null;
+        byte[] bArr = null;
+        c50Var = null;
+        c50Var = null;
+        c50Var = null;
+        c50Var = null;
+        if (y50Var.G == 5 && y50Var.z != null && y50Var.r == 0 && y50Var.s == y50Var.k()) {
+            y50Var.r();
+            v50 v50Var = y50Var.z;
+            long k = y50Var.k();
+            long length = v50Var.b.length();
+            y50Var.a(v50Var, length);
+            synchronized (y50Var.l) {
+                if (v50Var.d && !v50Var.e) {
+                    v50Var.e = true;
+                    y50Var.k.execute(new n50(y50Var, v50Var, length, k, (byte) 2));
+                    File file = v50Var.b;
+                    byte[] bArr2 = y50Var.B;
+                    if (bArr2 != null) {
+                        bArr = (byte[]) bArr2.clone();
+                    }
+                    y50Var.C = new c50(file, k, bArr);
+                    y50Var.u(8);
+                    y50Var.c();
+                    y50Var.v();
+                    y50Var.m("detached_preview");
+                    c50Var = y50Var.C;
                 }
-                return true;
-            default:
-                int b = vo9Var.b();
-                if (b != 1 && b != 2 && b != 3 && b != 4 && b != 7) {
-                    return false;
-                }
-                return true;
+            }
         }
+        if (c50Var == null) {
+            return false;
+        }
+        this.b.q();
+        this.i = true;
+        return true;
     }
 
-    @Override
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                return 3;
-            default:
-                return 6;
+    public final boolean b() {
+        y50 y50Var = this.b;
+        y50Var.getClass();
+        y50.s();
+        if (y50Var.e().a == 5) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final int d(int i) {
-        switch (this.c) {
-            case 0:
-                if (i == 0) {
-                    return 0;
-                }
-                if (i == 1) {
-                    return 1;
-                }
-                return 2;
-            default:
-                if (i != 0 && i != 6) {
-                    if (i == 7) {
-                        return 1;
-                    }
-                    if (i != 5 && i != 8) {
-                        return 2;
-                    }
-                    return 3;
-                }
-                return 0;
+    public final boolean c(long j, File file) {
+        y50 y50Var = this.b;
+        y50Var.getClass();
+        y50.s();
+        if (y50Var.G != 1 || j <= 0 || !file.isFile() || !y50Var.g()) {
+            return false;
         }
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        int i2;
-        String M0;
-        String M02;
-        String M03;
-        switch (this.c) {
-            case 0:
-                int i3 = vo9Var.f;
-                View view = vo9Var.a;
-                if (i3 == 0) {
-                    ((tr5) view).setText(uo6.M0(2131753877, null));
-                    return;
-                } else if (i3 == 1) {
-                    u5c u5cVar = (u5c) view;
-                    String M04 = uo6.M0(2131753875, null);
-                    if (((w50) n4e.a.a()) == w50.b) {
-                        i2 = 2131753873;
-                    } else {
-                        i2 = 2131753874;
-                    }
-                    u5cVar.c(M04, uo6.M0(i2, null), false, false);
-                    return;
-                } else {
-                    ((m4c) view).setText(uo6.M0(2131753876, null));
-                    return;
-                }
-            default:
-                int i4 = vo9Var.f;
-                View view2 = vo9Var.a;
-                if (i4 == 0) {
-                    tr5 tr5Var = (tr5) view2;
-                    if (i == 0) {
-                        M03 = uo6.M0(2131745549, null);
-                    } else {
-                        M03 = uo6.M0(2131745553, null);
-                    }
-                    tr5Var.setText(M03);
-                    return;
-                } else if (i4 == 1) {
-                    ((a4c) view2).f(uo6.M0(2131745552, null), n4e.f.a(), false);
-                    return;
-                } else if (i4 == 2) {
-                    u5c u5cVar2 = (u5c) view2;
-                    if (i == 1) {
-                        u5cVar2.c(uo6.M0(2131745547, null), bxb.j(new StringBuilder(), ((d6a) n4e.b.a()).a, "p"), false, true);
-                        return;
-                    } else if (i == 2) {
-                        String M05 = uo6.M0(2131745557, null);
-                        z5a z5aVar = (z5a) n4e.c.a();
-                        if (z5aVar == z5a.a) {
-                            M02 = uo6.M0(2131745556, null);
-                        } else if (z5aVar == z5a.b) {
-                            M02 = uo6.M0(2131745554, null);
-                        } else {
-                            M02 = uo6.M0(2131745555, null);
-                        }
-                        u5cVar2.c(M05, M02, false, true);
-                        return;
-                    } else if (i == 3) {
-                        u5cVar2.c(uo6.M0(2131745550, null), bxb.j(new StringBuilder(), ((a6a) n4e.d.a()).a, " FPS"), false, true);
-                        return;
-                    } else {
-                        u5cVar2.c(uo6.M0(2131745558, null), g6a.g0(n4e.e.a()), false, false);
-                        return;
-                    }
-                } else {
-                    m4c m4cVar = (m4c) view2;
-                    if (i == 5) {
-                        M0 = uo6.M0(2131745548, null);
-                    } else {
-                        M0 = uo6.M0(2131745551, null);
-                    }
-                    m4cVar.setText(M0);
-                    return;
-                }
+        g50 g50Var = y50Var.h;
+        g50Var.b("restore requested: file=" + file.getName() + ", durationMs=" + j);
+        synchronized (y50Var.m) {
+            y50Var.m.add(file);
         }
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View m4cVar;
-        View m4cVar2;
-        switch (this.c) {
-            case 0:
-                Context context = this.d;
-                if (i == 0) {
-                    m4cVar = new tr5(context);
-                } else if (i == 1) {
-                    m4cVar = new u5c(context);
-                } else {
-                    m4cVar = new m4c(context);
-                }
-                m4cVar.setLayoutParams(new ho9(-1, -2));
-                return new vo9(m4cVar);
-            default:
-                Context context2 = this.d;
-                if (i == 0) {
-                    m4cVar2 = new tr5(context2);
-                } else if (i == 1) {
-                    m4cVar2 = new a4c(context2);
-                } else if (i == 2) {
-                    u5c u5cVar = new u5c(context2);
-                    u5cVar.setCanDisable(true);
-                    m4cVar2 = u5cVar;
-                } else {
-                    m4cVar2 = new m4c(context2);
-                }
-                m4cVar2.setLayoutParams(new ho9(-1, -2));
-                return new vo9(m4cVar2);
+        long j2 = y50Var.t;
+        y50Var.t = 1 + j2;
+        v50 v50Var = new v50(j2, file);
+        v50Var.c = file.length();
+        synchronized (y50Var.l) {
+            y50Var.z = v50Var;
+            y50Var.k.execute(new l50(y50Var, v50Var, file, (byte) 0));
         }
+        long j3 = (j * 48000) / 1000;
+        y50Var.p = j3;
+        y50Var.r = 0L;
+        y50Var.s = y50.t(j3);
+        y50Var.u(4);
+        y50Var.p();
+        return true;
     }
 }

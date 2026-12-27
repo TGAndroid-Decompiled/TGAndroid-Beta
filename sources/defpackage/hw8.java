@@ -1,44 +1,71 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
-public final class hw8 implements Handler.Callback {
-    public final z63 a;
-    public final ob5 b;
-    public cb3 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = swc.r(this);
-    public final st c = new st((byte) 1);
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+public final class hw8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = 255;
+    public float h = 300.0f;
 
-    public hw8(cb3 cb3Var, ob5 ob5Var, z63 z63Var) {
-        this.f = cb3Var;
-        this.b = ob5Var;
-        this.a = z63Var;
+    public hw8(int i) {
+        this.b = an.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.d = f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
+        }
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            fw8 fw8Var = (fw8) message.obj;
-            long j = fw8Var.a;
-            long j2 = fw8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            } else if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
-        }
-        return true;
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw8.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.b;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

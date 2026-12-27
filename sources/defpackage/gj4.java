@@ -1,36 +1,109 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class gj4 extends c4 {
-    public static final Parcelable.Creator<gj4> CREATOR = new a7g((byte) 11);
-    public final String a;
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+public final class gj4 extends ji0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public gj4(String str) {
-        rjf.h(str);
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gj4)) {
-            return false;
+    @Override
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new hc3(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
+            }
         }
-        return this.a.equals(((gj4) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return y50.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.s(parcel, r);
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(kc3 kc3Var) {
+        Uri uri = kc3Var.a;
+        long j = kc3Var.e;
+        this.b = uri;
+        transferInitializing(kc3Var);
+        int i = 2006;
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = kc3Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
+                }
+                this.c = j2;
+                if (j2 >= 0) {
+                    this.d = true;
+                    transferStarted(kc3Var);
+                    return this.c;
+                }
+                throw new hc3(null, null, 2008);
+            } catch (IOException e) {
+                throw new hc3(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new hc3(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2005 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder m = ayb.m("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            m.append(fragment);
+            throw new hc3(m.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new hc3(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new hc3(e4, 2000);
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = ghe.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new hc3(e, 2000);
+        }
     }
 }

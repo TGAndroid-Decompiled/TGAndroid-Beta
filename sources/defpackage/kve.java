@@ -1,17 +1,37 @@
 package defpackage;
-public final class kve implements k68 {
+
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class kve implements xn2, SuccessContinuation, itg, OnFailureListener {
     public static final kve a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+    @Override
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    }
+
+    @Override
+    public final long t() {
+        return System.currentTimeMillis();
+    }
+
+    @Override
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = p7a.h;
+        if (bundle != null && bundle.containsKey("google.messenger")) {
+            return Tasks.forResult(null);
         }
-        throw new ClassCastException();
+        return Tasks.forResult(bundle);
     }
 }

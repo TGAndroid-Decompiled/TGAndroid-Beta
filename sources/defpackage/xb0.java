@@ -1,42 +1,70 @@
 package defpackage;
-public final class xb0 extends n43 {
-    public final String a;
+public final class xb0 extends j43 {
+    public final Double a;
     public final int b;
-    public final int c;
-    public final boolean d;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
 
-    public xb0(int i, int i2, String str, boolean z) {
-        this.a = str;
+    public xb0(Double d, int i, boolean z, int i2, long j, long j2) {
+        this.a = d;
         this.b = i;
-        this.c = i2;
-        this.d = z;
+        this.c = z;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof n43) {
-            xb0 xb0Var = (xb0) ((n43) obj);
-            if (this.a.equals(xb0Var.a) && this.b == xb0Var.b && this.c == xb0Var.c && this.d == xb0Var.d) {
-                return true;
+        if (obj instanceof j43) {
+            j43 j43Var = (j43) obj;
+            Double d = this.a;
+            if (d != null ? d.equals(((xb0) j43Var).a) : ((xb0) j43Var).a == null) {
+                xb0 xb0Var = (xb0) j43Var;
+                if (this.b == xb0Var.b && this.c == xb0Var.c && this.d == xb0Var.d && this.e == xb0Var.e && this.f == xb0Var.f) {
+                    return true;
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
+        int hashCode;
         int i;
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        if (this.d) {
+        Double d = this.a;
+        if (d == null) {
+            hashCode = 0;
+        } else {
+            hashCode = d.hashCode();
+        }
+        int i2 = (((hashCode ^ 1000003) * 1000003) ^ this.b) * 1000003;
+        if (this.c) {
             i = 1231;
         } else {
             i = 1237;
         }
-        return hashCode ^ i;
+        long j = this.e;
+        long j2 = this.f;
+        return ((((((i2 ^ i) * 1000003) ^ this.d) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("Device{batteryLevel=");
+        sb.append(this.a);
+        sb.append(", batteryVelocity=");
+        sb.append(this.b);
+        sb.append(", proximityOn=");
+        sb.append(this.c);
+        sb.append(", orientation=");
+        sb.append(this.d);
+        sb.append(", ramUsed=");
+        sb.append(this.e);
+        sb.append(", diskUsed=");
+        return qz6.q(sb, this.f, "}");
     }
 }

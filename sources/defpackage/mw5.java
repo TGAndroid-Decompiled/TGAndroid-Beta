@@ -1,25 +1,11 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-public final class mw5 implements nw5 {
-    public IBinder a;
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+public interface mw5 extends IInterface {
+    void N(PlaybackStateCompat playbackStateCompat);
 
-    public final void a(int i, Bundle bundle) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            hcf.a(obtain, bundle);
-            this.a.transact(3001, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
+    void g(int i);
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void i(int i);
 }

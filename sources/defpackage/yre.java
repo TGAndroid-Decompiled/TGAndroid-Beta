@@ -1,17 +1,30 @@
 package defpackage;
-public final class yre implements k68 {
-    public static final yre a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)));
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class yre implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final TLRPC.GroupCallParticipant c;
+
+    public yre(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = groupCallParticipant;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
+                return;
         }
-        throw new ClassCastException();
     }
 }

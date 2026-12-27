@@ -1,27 +1,29 @@
 package defpackage;
-public final class bl0 {
-    public int a;
-    public int b;
-    public String c;
 
-    public static g1 a() {
-        ?? obj = new Object();
-        obj.b = 0;
-        obj.c = "";
-        return obj;
+import java.util.Arrays;
+public final class bl0 extends zx5 {
+    public final byte[] b;
+
+    public bl0(String str, byte[] bArr) {
+        super(str);
+        this.b = bArr;
     }
 
-    public final String toString() {
-        q2e q2eVar;
-        int i = this.a;
-        int i2 = f8e.a;
-        z9e z9eVar = q2e.c;
-        Integer valueOf = Integer.valueOf(i);
-        if (!z9eVar.containsKey(valueOf)) {
-            q2eVar = q2e.RESPONSE_CODE_UNSPECIFIED;
-        } else {
-            q2eVar = (q2e) z9eVar.get(valueOf);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && bl0.class == obj.getClass()) {
+                bl0 bl0Var = (bl0) obj;
+                if (this.a.equals(bl0Var.a) && Arrays.equals(this.b, bl0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return jz6.o("Response Code: ", q2eVar.toString(), ", Debug Message: ", this.c);
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + sw2.k(527, 31, this.a);
     }
 }

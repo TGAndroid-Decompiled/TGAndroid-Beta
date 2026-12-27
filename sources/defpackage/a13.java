@@ -1,55 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class a13 implements View.OnClickListener {
-    public final byte a;
-    public final n13 b;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class a13 extends o8 {
+    public final d13 p;
 
-    public a13(n13 n13Var, byte b) {
-        this.a = b;
-        this.b = n13Var;
+    public a13(d13 d13Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = d13Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        n13 n13Var = this.b;
-        switch (b) {
-            case 0:
-                n13Var.K = false;
-                n13Var.z.invalidate();
-                n13Var.b();
-                return;
-            case 1:
-                Activity activity = n13Var.w;
-                if (activity instanceof LaunchActivity) {
-                    LaunchActivity launchActivity = (LaunchActivity) activity;
-                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
-                        launchActivity.O().getLastFragment().dismissCurrentDialog();
-                    }
-                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.x0(5)));
-                }
-                n13Var.K = false;
-                n13Var.z.invalidate();
-                n13Var.b();
-                return;
-            case 2:
-                l13 l13Var = n13Var.l;
-                if (l13Var != null) {
-                    l13Var.R();
-                }
-                n13Var.d();
-                return;
-            default:
-                l13 l13Var2 = n13Var.l;
-                if (l13Var2 != null) {
-                    l13Var2.u();
-                }
-                n13Var.d();
-                return;
+    public final void dismiss() {
+        d(true);
+        h13 h13Var = this.p.a;
+        h13Var.k = null;
+        h13Var.K = false;
+        if (h13Var.R) {
+            h13Var.b();
+        }
+        View view = h13Var.h;
+        if (view != null) {
+            if (view instanceof fmb) {
+                ((fmb) view).setScaled(false);
+            } else if (view instanceof cmb) {
+                ((cmb) view).setScaled(false);
+            } else if (view instanceof l13) {
+                ((l13) view).setScaled(false);
+            }
+            h13Var.h = null;
         }
     }
 }

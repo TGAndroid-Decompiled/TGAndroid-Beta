@@ -1,120 +1,61 @@
 package defpackage;
+public final class ma9 {
+    public double A;
+    public double B;
+    public double C;
+    public double D;
+    public double E;
+    public boolean F;
+    public double G;
+    public double H;
+    public double I;
+    public boolean K;
+    public double L;
+    public double M;
+    public boolean N;
+    public final long a;
+    public int b;
+    public final lc6 c;
+    public final byte d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public double j;
+    public double k;
+    public double l;
+    public double m;
+    public double n;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public double w;
+    public boolean x;
+    public double y;
+    public double z;
+    public double o = Double.NaN;
+    public double J = 1.0d;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class ma9 extends g76 {
-    public final dya e;
-    public final pa9 f;
-
-    public ma9(pa9 pa9Var, dya dyaVar) {
-        this.f = pa9Var;
-        this.e = dyaVar;
-    }
-
-    public static TL_stars.SavedStarGift v(vo9 vo9Var) {
-        View view = vo9Var.a;
-        if (view instanceof u85) {
-            return ((u85) view).getSavedGift();
-        }
-        return null;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, vo9 vo9Var) {
-        super.a(recyclerView, vo9Var);
-        vo9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, vo9 vo9Var) {
-        if (u(v(vo9Var))) {
-            return g76.m(15, 0);
-        }
-        return g76.m(0, 0);
-    }
-
-    @Override
-    public final boolean k() {
-        return this.f.h;
-    }
-
-    @Override
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2) {
-        wa9 wa9Var;
-        pa9 pa9Var = this.f;
-        za zaVar = pa9Var.f;
-        if (pa9Var.e != null && pa9Var.h && u(v(vo9Var)) && u(v(vo9Var2))) {
-            int b = vo9Var.b();
-            int b2 = vo9Var2.b();
-            int indexOf = pa9Var.e.l.indexOf(v(vo9Var));
-            int indexOf2 = pa9Var.e.l.indexOf(v(vo9Var2));
-            if (indexOf >= 0 && indexOf2 >= 0) {
-                boolean z = pa9Var.d;
-                qfb qfbVar = pa9Var.e;
-                dya dyaVar = this.e;
-                if (z) {
-                    qfbVar.o(indexOf, indexOf2);
-                    dyaVar.e.o(pa9Var.e.d);
-                } else {
-                    if (qfbVar.q == null) {
-                        qfbVar.q = qfbVar.i();
-                    }
-                    qfbVar.o(indexOf, indexOf2);
-                }
-                zaVar.j3.j(b, b2);
-                zaVar.j3.T();
-                if (pa9Var.d) {
-                    HashMap hashMap = ta9.d0;
-                    dyaVar.f(true);
-                }
-                e eVar = dyaVar.a;
-                if ((eVar instanceof ProfileActivity) && (wa9Var = ((ProfileActivity) eVar).z0) != null) {
-                    wa9Var.c();
-                }
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void q(vo9 vo9Var, int i) {
-        if (i != 0) {
-            za zaVar = this.f.f;
-            if (zaVar != null) {
-                zaVar.P0(false);
-            }
-            if (vo9Var != null) {
-                vo9Var.a.setPressed(true);
+    public ma9(long j, int i, double d, double d2) {
+        this.a = j;
+        this.b = i;
+        int i2 = i % 3;
+        byte b = 1;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                b = 0;
+            } else {
+                b = 2;
             }
         }
-    }
-
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        pa9 pa9Var = this.f;
-        if (pa9Var.h) {
-            if (pa9Var.e == this.e.d) {
-                if (savedStarGift == null || !savedStarGift.pinned_to_top) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void r(vo9 vo9Var) {
+        this.d = b;
+        this.c = na9.y[b];
+        this.e = d;
+        this.f = d2;
     }
 }

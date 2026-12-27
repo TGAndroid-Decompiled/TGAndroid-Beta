@@ -1,115 +1,126 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-public final class tr extends zl2 {
-    public boolean H;
-    public final sr r;
-    public Drawable s;
-    public ColorStateList w;
-    public PorterDuff.Mode x;
-    public boolean y;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.AlphaAnimation;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ExternalActionActivity;
+public final class tr implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final byte a;
+    public final Object b;
 
-    public tr(sr srVar) {
-        super(srVar, (byte) 1);
-        this.w = null;
-        this.x = null;
-        this.y = false;
-        this.H = false;
-        this.r = srVar;
+    public tr(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void V(AttributeSet attributeSet, int i) {
-        super.V(attributeSet, 2130968924);
-        sr srVar = this.r;
-        Context context = srVar.getContext();
-        int[] iArr = qi9.g;
-        xg8 R = xg8.R(context, attributeSet, iArr, 2130968924);
-        TypedArray typedArray = (TypedArray) R.c;
-        b3d.k(srVar, srVar.getContext(), iArr, attributeSet, (TypedArray) R.c, 2130968924);
-        Drawable H = R.H(0);
-        if (H != null) {
-            srVar.setThumb(H);
-        }
-        Drawable G = R.G(1);
-        Drawable drawable = this.s;
-        if (drawable != null) {
-            drawable.setCallback(null);
-        }
-        this.s = G;
-        if (G != null) {
-            G.setCallback(srVar);
-            G.setLayoutDirection(srVar.getLayoutDirection());
-            if (G.isStateful()) {
-                G.setState(srVar.getDrawableState());
-            }
-            i0();
-        }
-        srVar.invalidate();
-        if (typedArray.hasValue(3)) {
-            this.x = xx3.b(typedArray.getInt(3, -1), this.x);
-            this.H = true;
-        }
-        if (typedArray.hasValue(2)) {
-            this.w = R.D(2);
-            this.y = true;
-        }
-        R.X();
-        i0();
-    }
-
-    public final void i0() {
-        Drawable drawable = this.s;
-        if (drawable != null) {
-            if (this.y || this.H) {
-                Drawable mutate = drawable.mutate();
-                this.s = mutate;
-                if (this.y) {
-                    mutate.setTintList(this.w);
+    public final void onGlobalLayout() {
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                es esVar = (es) obj;
+                if (!esVar.getInternalPopup().a()) {
+                    esVar.f.m(vr.b(esVar), vr.a(esVar));
                 }
-                if (this.H) {
-                    this.s.setTintMode(this.x);
+                ViewTreeObserver viewTreeObserver = esVar.getViewTreeObserver();
+                if (viewTreeObserver != null) {
+                    ur.a(viewTreeObserver, this);
+                    return;
                 }
-                if (this.s.isStateful()) {
-                    this.s.setState(this.r.getDrawableState());
+                return;
+            case 1:
+                bs bsVar = (bs) obj;
+                es esVar2 = bsVar.a0;
+                WeakHashMap weakHashMap = sne.a;
+                if (esVar2.isAttachedToWindow() && esVar2.getGlobalVisibleRect(bsVar.Y)) {
+                    bsVar.r();
+                    bsVar.f();
+                    return;
                 }
-            }
-        }
-    }
-
-    public final void j0(Canvas canvas) {
-        sr srVar;
-        int i;
-        if (this.s != null) {
-            int max = this.r.getMax();
-            int i2 = 1;
-            if (max > 1) {
-                int intrinsicWidth = this.s.getIntrinsicWidth();
-                int intrinsicHeight = this.s.getIntrinsicHeight();
-                if (intrinsicWidth >= 0) {
-                    i = intrinsicWidth / 2;
-                } else {
-                    i = 1;
+                bsVar.dismiss();
+                return;
+            case 2:
+                eg1 eg1Var = (eg1) obj;
+                ArrayList arrayList = eg1Var.n;
+                if (eg1Var.a() && arrayList.size() > 0 && !((dg1) arrayList.get(0)).a.R) {
+                    View view = eg1Var.I;
+                    if (view != null && view.isShown()) {
+                        int size = arrayList.size();
+                        while (i < size) {
+                            Object obj2 = arrayList.get(i);
+                            i++;
+                            ((dg1) obj2).a.f();
+                        }
+                        return;
+                    }
+                    eg1Var.dismiss();
+                    return;
                 }
-                if (intrinsicHeight >= 0) {
-                    i2 = intrinsicHeight / 2;
+                return;
+            case 3:
+                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj;
+                externalActionActivity.f();
+                ActionBarLayout actionBarLayout = externalActionActivity.c;
+                if (actionBarLayout != null) {
+                    actionBarLayout.getView().getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                    return;
                 }
-                this.s.setBounds(-i, -i2, i, i2);
-                float width = ((srVar.getWidth() - srVar.getPaddingLeft()) - srVar.getPaddingRight()) / max;
-                int save = canvas.save();
-                canvas.translate(srVar.getPaddingLeft(), srVar.getHeight() / 2);
-                for (int i3 = 0; i3 <= max; i3++) {
-                    this.s.draw(canvas);
-                    canvas.translate(width, 0.0f);
+                return;
+            case 4:
+                e87 e87Var = (e87) obj;
+                e87Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+                HashSet hashSet = e87Var.b0;
+                if (hashSet != null && hashSet.size() != 0) {
+                    u77 u77Var = new u77(e87Var, (byte) 0);
+                    int firstVisiblePosition = e87Var.Y.getFirstVisiblePosition();
+                    boolean z = false;
+                    while (i < e87Var.Y.getChildCount()) {
+                        View childAt = e87Var.Y.getChildAt(i);
+                        if (e87Var.b0.contains((l97) e87Var.Z.getItem(firstVisiblePosition + i))) {
+                            AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
+                            alphaAnimation.setDuration(e87Var.C0);
+                            alphaAnimation.setFillEnabled(true);
+                            alphaAnimation.setFillAfter(true);
+                            if (!z) {
+                                alphaAnimation.setAnimationListener(u77Var);
+                                z = true;
+                            }
+                            childAt.clearAnimation();
+                            childAt.startAnimation(alphaAnimation);
+                        }
+                        i++;
+                    }
+                    return;
                 }
-                canvas.restoreToCount(save);
-            }
+                e87Var.j(true);
+                return;
+            case 5:
+                lb8 lb8Var = (lb8) obj;
+                lb8Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                int currentItem = lb8Var.e.getCurrentItem();
+                lb8Var.h = currentItem;
+                lb8Var.d(currentItem, 0);
+                return;
+            default:
+                x9b x9bVar = (x9b) obj;
+                zf7 zf7Var = x9bVar.n;
+                if (x9bVar.a() && !zf7Var.R) {
+                    View view2 = x9bVar.y;
+                    if (view2 != null && view2.isShown()) {
+                        zf7Var.f();
+                        return;
+                    } else {
+                        x9bVar.dismiss();
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

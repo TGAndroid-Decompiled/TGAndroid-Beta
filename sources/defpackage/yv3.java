@@ -1,4 +1,3 @@
 package defpackage;
-public interface yv3 {
-    void dispose();
+public final class yv3 extends en0 {
 }

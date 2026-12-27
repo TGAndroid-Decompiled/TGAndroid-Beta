@@ -1,50 +1,39 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class czd extends myd {
-    public static final czd w = new czd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public czd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+public enum czd extends u0e {
+    public czd() {
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final Object get(int i) {
-        oxf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.r;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.s;
-    }
-
-    @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        zyd zydVar = u0e.V;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        if (d != 65535) {
+                            eydVar.f(d);
+                            eydVar.c = zydVar;
+                            return;
+                        }
+                        eydVar.l(this);
+                        eydVar.c = u0e.a;
+                        return;
+                    }
+                    eydVar.f(d);
+                    eydVar.c = u0e.f;
+                    return;
+                }
+                eydVar.f(d);
+                eydVar.c = u0e.Y;
+                return;
+            }
+            eydVar.f(d);
+            return;
+        }
+        eydVar.m(this);
+        eydVar.f((char) 65533);
+        eydVar.c = zydVar;
     }
 }

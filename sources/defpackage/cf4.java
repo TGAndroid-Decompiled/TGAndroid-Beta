@@ -1,3 +1,3 @@
 package defpackage;
-public interface cf4 {
+public final class cf4 {
 }

@@ -1,23 +1,26 @@
 package defpackage;
+public final class ds2 implements Runnable {
+    public final byte a;
+    public final is2 b;
 
-import android.view.View;
-import java.io.Serializable;
-public final class ds2 implements axc, os7 {
-    public final hs2 a;
-
-    @Override
-    public final void a(String str) {
-        hs2 hs2Var = this.a;
-        hs2Var.getMessagesController().O0(Long.valueOf(-hs2Var.b));
-        hs2Var.showDialog(new as2(hs2Var.getParentActivity(), null, hs2Var.b, new uw1(hs2Var, str, (byte) 11)));
+    public ds2(is2 is2Var, byte b) {
+        this.a = b;
+        this.b = is2Var;
     }
 
     @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.i0((yrc) obj);
+    public final void run() {
+        byte b = this.a;
+        is2 is2Var = this.b;
+        switch (b) {
+            case 0:
+                is2Var.j0();
+                return;
+            default:
+                e38 notificationCenter = is2Var.getNotificationCenter();
+                int i = kq7.A5;
+                notificationCenter.k(2, 8192);
+                return;
+        }
     }
 }

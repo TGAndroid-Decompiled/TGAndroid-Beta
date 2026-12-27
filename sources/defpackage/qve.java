@@ -1,17 +1,15 @@
 package defpackage;
-public final class qve implements k68 {
-    public static final qve a = new Object();
+public final class qve extends u85 {
+    public final jk2 H;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    public qve(jk2 jk2Var, jk2 jk2Var2) {
+        super(jk2Var, 1.0f);
+        this.H = jk2Var2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.H.invalidate();
     }
 }

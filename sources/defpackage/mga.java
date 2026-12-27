@@ -1,22 +1,21 @@
 package defpackage;
-public final class mga extends kf0 implements nga {
-    @Override
-    public final long a() {
-        return -1L;
-    }
 
-    @Override
-    public final long b() {
-        return 0L;
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mga extends TLObject {
+    public final nga a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    @Override
-    public final long d(long j) {
-        return 0L;
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
+    public mga(nga ngaVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = ngaVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

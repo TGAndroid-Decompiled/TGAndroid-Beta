@@ -1,13 +1,14 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.os.IBinder;
-public final class x38 {
-    public final ComponentName a;
-    public final IBinder b;
+import android.app.Notification;
+import android.app.Person;
+import android.os.Parcelable;
+public abstract class x38 {
+    public static Parcelable a(Person person) {
+        return person;
+    }
 
-    public x38(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
+        return new Notification.MessagingStyle.Message(charSequence, j, person);
     }
 }

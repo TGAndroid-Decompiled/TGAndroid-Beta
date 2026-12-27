@@ -1,21 +1,26 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public final class w8d extends View {
-    public i6b a;
-    public boolean b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class w8d extends TLMethod {
+    public TLRPC.InputPeer peer;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        i6b i6bVar;
-        if (!this.b && (i6bVar = this.a) != null) {
-            i6bVar.b(canvas, this);
-        }
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override
+    public final String getName() {
+        return "messages.hidePeerSettingsBar";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1336717624);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

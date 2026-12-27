@@ -1,54 +1,32 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
-public final class ha3 implements Runnable {
-    public final byte a;
-    public final ka3 b;
+import android.os.Bundle;
+import android.text.Spanned;
+public abstract class ha3 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public ha3(ka3 ka3Var, byte b) {
-        this.a = b;
-        this.b = ka3Var;
+    static {
+        String str = ghe.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    @Override
-    public final void run() {
-        View view;
-        byte b = this.a;
-        ka3 ka3Var = this.b;
-        switch (b) {
-            case 0:
-                if (ka3Var.b == null && (view = ka3Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        ka3Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = ka3Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || ka3Var.e) {
-                        try {
-                            ka3Var.performHapticFeedback(3, 2);
-                            ka3Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        ka3Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        ka3Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (ka3Var.f) {
-                            ka3Var.postDelayed(ka3Var.h, 50L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ka3Var.n = false;
-                ka3Var.f = true;
-                ka3Var.h.run();
-                return;
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
+        return bundle2;
     }
 }

@@ -1,10 +1,24 @@
 package defpackage;
-public final class fn2 extends Exception {
-    public fn2(java.lang.String r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fn2.<init>(java.lang.String, java.lang.String):void");
+public final class fn2 implements d6b {
+    public final dn2 a;
+    public final hn2 b;
+
+    public fn2(hn2 hn2Var, dn2 dn2Var) {
+        this.b = hn2Var;
+        this.a = dn2Var;
     }
 
-    public fn2(String str) {
-        this("android.credentials.ClearCredentialStateException.TYPE_UNKNOWN", str);
+    @Override
+    public final void m(int i) {
+        hn2 hn2Var = this.b;
+        hn2Var.s1 = i;
+        hn2Var.A0(true);
+    }
+
+    @Override
+    public final void p() {
+        int measuredHeight = this.b.m1.getMeasuredHeight();
+        dn2 dn2Var = this.a;
+        dn2Var.z(0 - dn2Var.getScrollX(), measuredHeight - dn2Var.getScrollY(), false);
     }
 }

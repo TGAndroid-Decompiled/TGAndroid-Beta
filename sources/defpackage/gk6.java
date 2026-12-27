@@ -1,7 +1,8 @@
 package defpackage;
-public abstract class gk6 extends hn0 {
-    @Override
-    public void a(hde hdeVar) {
-        hdeVar.k(this);
+public final class gk6 extends yq6 {
+    public final byte d;
+
+    public gk6(int i) {
+        this.d = i;
     }
 }

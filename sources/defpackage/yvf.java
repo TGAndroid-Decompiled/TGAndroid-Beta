@@ -1,47 +1,4 @@
 package defpackage;
 public abstract class yvf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                to6.k(bxb.i(i2, "negative size: "));
-                return;
-            }
-            a = zwf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = zwf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = zwf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return zwf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return zwf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        to6.k(bxb.i(i2, "negative size: "));
-        return null;
-    }
+    public static final ig4[] a = {new ig4("app_client", 4), new ig4("carrier_auth", 1), new ig4("wear3_oem_companion", 1), new ig4("wear_consent", 2), new ig4("wear_consent_recordoptin", 1), new ig4("wear_consent_supervised", 1), new ig4("wear_fast_pair_account_key_sync", 1), new ig4("wear_get_related_configs", 1), new ig4("wear_get_node_id", 1), new ig4("wear_retry_connection", 1), new ig4("wear_set_cloud_sync_setting_by_node", 1), new ig4("wear_update_config", 1), new ig4("wear_update_connection_retry_strategy", 1), new ig4("wearable_services", 1)};
 }

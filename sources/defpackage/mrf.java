@@ -1,21 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-public abstract class mrf {
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            krd krdVar = (krd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", krdVar.a);
-            bundle.putLong("event_timestamp", krdVar.b);
-            arrayList2.add(bundle);
+import java.io.Serializable;
+import java.util.Comparator;
+public final class mrf extends jxf implements Serializable {
+    public final Comparator a;
+
+    public mrf(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return arrayList2;
+        if (obj instanceof mrf) {
+            return this.a.equals(((mrf) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

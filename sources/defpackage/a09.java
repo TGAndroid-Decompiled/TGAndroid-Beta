@@ -1,31 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public final class a09 extends ac6 implements y05 {
-    public final byte b;
-    public final Context c;
-    public final Object d;
+import android.animation.ValueAnimator;
+public final class a09 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final d09 b;
 
-    public a09(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public a09(d09 d09Var, byte b) {
+        this.a = b;
+        this.b = d09Var;
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d09 d09Var = this.b;
         switch (b) {
             case 0:
-                return x4f.a(context, ((String) ((lf6) obj).a).concat(".preferences_pb"));
+                d09Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d09Var.c(true);
+                return;
             default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
+                d09Var.getClass();
+                d09Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d09Var.c(true);
+                return;
         }
     }
 }

@@ -1,40 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-public final class ppc extends ida {
-    public final aqc f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ppc extends TLObject {
+    public ArrayList<TL_stories.TL_myBoost> my_boosts = new ArrayList<>();
+    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 
-    public ppc(aqc aqcVar, Context context, z6c z6cVar) {
-        super(context, 14.0f, z6cVar);
-        this.f = aqcVar;
+    @Override
+    public final String getName() {
+        return "premium.myBoosts";
     }
 
     @Override
-    public final void a(String str) {
-        qnb qnbVar = this.f.w;
-        pnb pnbVar = qnbVar.W;
-        int i = qnbVar.c;
-        if (qnbVar.R != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(qnbVar.R, true);
-            qnbVar.R = 0;
-        }
-        if (qnbVar.S != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(qnbVar.S, true);
-            qnbVar.S = 0;
-        }
-        if (TextUtils.isEmpty(str)) {
-            qnbVar.V = null;
-            qnbVar.J.clear();
-            qnbVar.M.clear();
-            qnbVar.I.clear();
-            qnbVar.e.b(false);
-            qnbVar.f();
-        } else {
-            qnbVar.V = str.toLowerCase();
-        }
-        cn.r(pnbVar);
-        cn.h3(pnbVar, 300L);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.my_boosts = Vector.deserialize(inputSerializedData, new npc((byte) 1), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1696454430);
+        Vector.serialize(outputSerializedData, this.my_boosts);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,17 +1,21 @@
 package defpackage;
-public final class lne implements k68 {
-    public static final lne a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class lne {
+    public static w9f a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        w9f h = w9f.h(null, rootWindowInsets);
+        t9f t9fVar = h.a;
+        t9fVar.r(h);
+        t9fVar.d(view.getRootView());
+        return h;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

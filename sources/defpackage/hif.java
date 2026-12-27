@@ -1,17 +1,48 @@
 package defpackage;
-public final class hif implements k68 {
-    public static final hif a = new Object();
+public final class hif implements ijf {
+    public final byte a;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+    public hif(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final Class annotationType() {
+        return ijf.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ijf) {
+                ijf ijfVar = (ijf) obj;
+                if (this.a == ijfVar.zza() && ajf.a.equals(ijfVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (ajf.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ajf.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final ajf zzb() {
+        return ajf.a;
     }
 }

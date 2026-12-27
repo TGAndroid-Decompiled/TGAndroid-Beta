@@ -1,36 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class eia extends AnimatorListenerAdapter {
-    public final byte a;
-    public final gia b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class eia extends rh5 {
+    public final byte Q;
+    public final pja R;
 
-    public eia(gia giaVar, byte b) {
-        this.a = b;
-        this.b = giaVar;
+    public eia(pja pjaVar, byte b) {
+        super(40);
+        this.Q = b;
+        this.R = pjaVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gia giaVar = this.b;
-        switch (b) {
+    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
+        switch (this.Q) {
             case 0:
-                super.onAnimationEnd(animator);
-                giaVar.K = null;
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                giaVar.K = null;
-                return;
+                try {
+                    a34 a34Var = new a34((byte) 3, recyclerView.getContext(), this);
+                    a34Var.a = i;
+                    v0(a34Var);
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
             default:
-                super.onAnimationEnd(animator);
-                giaVar.P = 0.0f;
-                giaVar.K = null;
-                giaVar.O = false;
-                giaVar.d(true, false);
-                return;
+                try {
+                    a34 a34Var2 = new a34((byte) 5, recyclerView.getContext(), this);
+                    a34Var2.a = i;
+                    v0(a34Var2);
+                    return;
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                    return;
+                }
         }
     }
 }

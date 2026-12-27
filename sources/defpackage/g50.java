@@ -1,13 +1,22 @@
 package defpackage;
-public final class g50 extends Exception {
-    public final d50 a;
 
-    public g50(String str, d50 d50Var) {
-        super(str + " " + d50Var);
-        this.a = d50Var;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
+public final class g50 {
+    public static final AtomicLong d = new AtomicLong(1);
+    public final long a = d.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+    public final t50 c;
+
+    public g50(t50 t50Var) {
+        this.c = t50Var;
     }
 
-    public g50(d50 d50Var) {
-        this("Unhandled input format:", d50Var);
+    public final void a(String str, Throwable th) {
+        this.c.f("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+    }
+
+    public final void b(String str) {
+        this.c.a("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
     }
 }

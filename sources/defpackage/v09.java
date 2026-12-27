@@ -1,23 +1,18 @@
 package defpackage;
+public final class v09 implements lc3 {
+    public final lc3 a;
 
-import android.content.Context;
-import android.widget.Scroller;
-public final class v09 extends Scroller {
-    public final w09 a;
-
-    public v09(w09 w09Var, Context context) {
-        super(context);
-        this.a = w09Var;
+    public v09(lc3 lc3Var) {
+        this.a = lc3Var;
     }
 
     @Override
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        int i6;
-        if (this.a.B0) {
-            i6 = 3;
-        } else {
-            i6 = 1;
-        }
-        super.startScroll(i, i2, i3, i4, i5 * i6);
+    public final Object a(k15 k15Var, q13 q13Var) {
+        return this.a.a(new u09(k15Var, null, (byte) 0), q13Var);
+    }
+
+    @Override
+    public final cv4 getData() {
+        return this.a.getData();
     }
 }

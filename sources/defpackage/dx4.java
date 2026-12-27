@@ -1,31 +1,17 @@
 package defpackage;
+public final class dx4 extends om9 {
+    public static final dx4 c;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public class dx4 extends CharacterStyle implements UpdateAppearance {
-    public int a;
-    public int b;
-    public float c;
-    public final z6c d;
-
-    public dx4(int i, z6c z6cVar) {
-        this.c = 1.0f;
-        this.b = i;
-        this.d = z6cVar;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(om9.b);
     }
 
-    @Override
-    public void updateDrawState(TextPaint textPaint) {
-        this.a = d7c.q1(this.c, d7c.u0(this.b, this.d));
-        int color = textPaint.getColor();
-        int i = this.a;
-        if (color != i) {
-            textPaint.setColor(i);
+    public static dx4 a() {
+        if (om9.a) {
+            return new Exception();
         }
-    }
-
-    public dx4(int i) {
-        this(i, null);
+        return c;
     }
 }

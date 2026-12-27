@@ -1,29 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tk5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ul5 b;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class tk5 extends o8 {
+    public final pl5 p;
 
-    public tk5(ul5 ul5Var, byte b) {
-        this.a = b;
-        this.b = ul5Var;
+    public tk5(pl5 pl5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = pl5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ul5 ul5Var = this.b;
-        switch (b) {
-            case 0:
-                ul5Var.N1.setVisibility(4);
-                ul5Var.O1.setVisibility(4);
-                ul5Var.M1.setVisibility(4);
-                return;
-            default:
-                ul5Var.Z1 = null;
-                return;
+    public final void dismiss() {
+        d(true);
+        pl5 pl5Var = this.p;
+        if (pl5Var.T4 != this) {
+            return;
         }
+        pl5Var.T4 = null;
+        AnimatorSet animatorSet = pl5Var.S4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            pl5Var.S4 = null;
+        }
+        pl5Var.Q1.X = true;
+        pl5Var.S4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(pl5Var.K4, sp.b, 0));
+        pl5Var.S4.playTogether(arrayList);
+        pl5Var.S4.setDuration(220L);
+        pl5Var.S4.addListener(new jo4(this, (byte) 8));
+        pl5Var.S4.start();
     }
 }

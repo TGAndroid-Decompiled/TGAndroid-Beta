@@ -1,65 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class qk extends csc {
-    public final byte e;
-    public Object f;
+import android.content.Context;
+public final class qk extends c68 {
+    public final int[] C0;
 
-    public qk(Object obj, byte b) {
-        super("@stickers", (v5c) null);
-        this.e = b;
-        this.f = obj;
+    public qk(Context context, krd krdVar, int[] iArr) {
+        super(context, krdVar);
+        this.C0 = iArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 1:
-                up5 up5Var = ((sp5) this.f).d;
-                i = ((e) up5Var).currentAccount;
-                cq7.w1(i).N3("stickers", up5Var, 1, null);
-                return;
-            case 2:
-                ((hg8) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                return;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                cq7.w1(StickersActivity.i0(stickersActivity)).N3("stickers", stickersActivity, 3, null);
-                return;
-            case 4:
-                jnb jnbVar = (jnb) this.f;
-                cq7.w1(jnbVar.a).N3(getURL(), jnbVar.E1, 1, null);
-                jnbVar.dismiss();
-                return;
-            default:
-                cn.g(getURL());
-                b61.b0((l71) this.f).k(false).j();
-                return;
+    public final CharSequence d(int i) {
+        int i2 = this.C0[i];
+        if (i2 == 0) {
+            return qo6.M0(2131747941, null);
         }
-    }
-
-    public qk(byte b, Object obj, String str) {
-        super(str, (v5c) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    public qk(String str, v5c v5cVar) {
-        super(str, v5cVar);
-        this.e = (byte) 5;
-    }
-
-    public qk(String str, e eVar) {
-        super(str, (v5c) null);
-        this.e = (byte) 0;
-        this.f = eVar;
+        if (i2 < 60) {
+            return qo6.G(i2, "Minutes", new Object[0]);
+        }
+        if (i2 < 1440) {
+            return qo6.G(i2 / 60, "Hours", new Object[0]);
+        }
+        if (i2 < 10080) {
+            return qo6.G(i2 / 1440, "Days", new Object[0]);
+        }
+        if (i2 < 44640) {
+            return qo6.G(i2 / 10080, "Weeks", new Object[0]);
+        }
+        if (i2 < 525600) {
+            return qo6.G(i2 / 44640, "Months", new Object[0]);
+        }
+        return qo6.G(i2 / 525600, "Years", new Object[0]);
     }
 }

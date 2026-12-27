@@ -1,59 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-public final class dj2 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+public final class dj2 implements ResultCallback {
+    public final vsd a;
+    public final bo1 b;
 
-    public dj2(a50 a50Var, long j, boolean z, TLRPC.Document document, Runnable runnable) {
-        this.e = a50Var;
-        this.c = j;
-        this.d = z;
-        this.f = document;
-        this.b = runnable;
+    public dj2(vsd vsdVar, bo1 bo1Var) {
+        this.a = vsdVar;
+        this.b = bo1Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj2.run():void");
+    public final void onComplete(Object obj) {
+        bo1 bo1Var;
+        b64 b64Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            bo1Var = this.b;
+            if (hasNext) {
+                b64Var = (b64) it.next();
+            } else {
+                bo1Var.onComplete(null);
+                return;
+            }
+        } while (!this.a.equals(b64Var.c));
+        b64Var.l();
+        bo1Var.onComplete(b64Var);
     }
 
-    public dj2(mj2 mj2Var, TLObject tLObject, long j, boolean z, String str, wd wdVar) {
-        this.e = mj2Var;
-        this.f = tLObject;
-        this.c = j;
-        this.d = z;
-        this.b = str;
+    @Override
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
     }
 
-    public dj2(lf5 lf5Var, long j, String str, boolean z, cxc cxcVar) {
-        this.e = lf5Var;
-        this.c = j;
-        this.b = str;
-        this.d = z;
-        this.f = cxcVar;
-    }
-
-    public dj2(qs7 qs7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = qs7Var;
-        this.d = z;
-        this.c = j;
-        this.f = numArr;
-        this.b = countDownLatch;
-    }
-
-    public dj2(Context context, String str, long j, boolean z, j31 j31Var) {
-        this.e = context;
-        this.b = str;
-        this.c = j;
-        this.d = z;
-        this.f = j31Var;
+    @Override
+    public final void onError(Throwable th) {
     }
 }

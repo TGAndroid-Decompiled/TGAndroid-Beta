@@ -1,200 +1,126 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class aa2 implements o84 {
-    public final ta2 a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class aa2 implements n42 {
+    public final e a;
+    public final qhe b;
+    public final z61 c;
 
-    public aa2(ta2 ta2Var) {
-        this.a = ta2Var;
+    public aa2(z61 z61Var, qhe qheVar, e eVar) {
+        this.a = eVar;
+        this.b = qheVar;
+        this.c = z61Var;
     }
 
     @Override
-    public final boolean A() {
+    public final boolean I() {
         return false;
     }
 
     @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ta2 ta2Var = this.a;
-        ta2Var.w1 = z;
-        ta2Var.d.B2.requestLayout();
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        EditTextBoldCursor editField;
-        ay8 ay8Var = this.a.v1;
-        if (ay8Var == null || (editField = ay8Var.getEditField()) == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        EditTextBoldCursor editField;
-        ay8 ay8Var = this.a.v1;
-        if (ay8Var == null || (editField = ay8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = s24.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        ta2 ta2Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ta2Var.c, ta2Var.getContext());
-        String M0 = uo6.M0(2131751991, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        efVar.X = uo6.M0(2131751992, null);
-        alertDialog$Builder.j(uo6.M0(2131752022, null), new ye1(this, (byte) 20));
-        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        EditTextBoldCursor editField;
-        co coVar;
-        ay8 ay8Var = this.a.v1;
-        if (ay8Var == null || (editField = ay8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                coVar = new co(document, editField.getPaint().getFontMetricsInt());
-            } else {
-                coVar = new co(j, editField.getPaint().getFontMetricsInt());
+    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        z61 z61Var = this.c;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = z61Var.s1;
+        qhe qheVar = this.b;
+        if (i == 15) {
+            e eVar = this.a;
+            dl.d0(eVar.getContext(), eVar.getResourceProvider(), null, null, new z92(qheVar, (byte) 0), null);
+        } else if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            if (selectedPhotosOrder.size() > 0) {
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(0));
+                ?? obj2 = new Object();
+                String str = null;
+                if (obj instanceof t17) {
+                    t17 t17Var = (t17) obj;
+                    String str2 = t17Var.h;
+                    if (str2 != null) {
+                        obj2.c = str2;
+                    } else {
+                        obj2.c = t17Var.I;
+                    }
+                    obj2.e = t17Var.c;
+                    obj2.f = t17Var.g;
+                    obj2.k = t17Var.s;
+                    obj2.p = t17Var.d();
+                    obj2.z = t17Var.m;
+                    obj2.q = true;
+                    obj2.o = t17Var.b;
+                    CharSequence charSequence = t17Var.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = t17Var.n;
+                    obj2.j = t17Var.r;
+                    obj2.h = t17Var.x;
+                    obj2.v = t17Var.S;
+                    obj2.y = t17Var;
+                } else if (obj instanceof x17) {
+                    x17 x17Var = (x17) obj;
+                    String str3 = x17Var.h;
+                    if (str3 != null) {
+                        obj2.c = str3;
+                    } else {
+                        obj2.l = x17Var;
+                    }
+                    obj2.e = x17Var.c;
+                    obj2.f = x17Var.g;
+                    obj2.k = x17Var.s;
+                    CharSequence charSequence2 = x17Var.I;
+                    if (charSequence2 != null) {
+                        str = charSequence2.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = x17Var.n;
+                    obj2.j = x17Var.r;
+                    obj2.h = x17Var.x;
+                    TLRPC.BotInlineResult botInlineResult = x17Var.N;
+                    if (botInlineResult != null && x17Var.H) {
+                        obj2.m = botInlineResult;
+                        obj2.n = x17Var.O;
+                    }
+                    System.currentTimeMillis();
+                }
+                qheVar.a(new zx8(obj2));
             }
-            coVar.cacheType = 3;
-            spannableString.setSpan(coVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            rk4.g(e, true);
         }
+        z61Var.V(true);
     }
 
     @Override
-    public final boolean z() {
-        return this.a.w1;
+    public final boolean K0() {
+        return false;
     }
 
     @Override
-    public final void p() {
+    public final void s(o1 o1Var) {
+        e38.f(this.a.getCurrentAccount()).d(o1Var);
     }
 
     @Override
-    public final void t() {
+    public final void N() {
     }
 
     @Override
-    public final void v() {
+    public final void m0() {
     }
 
     @Override
-    public final void g(aqc aqcVar) {
+    public final void E0(TLRPC.User user) {
     }
 
     @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    public final void z0(Object obj) {
     }
 
     @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, mh7 mh7Var, boolean z, int i) {
+    public final void A0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

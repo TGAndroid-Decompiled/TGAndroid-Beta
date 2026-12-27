@@ -1,52 +1,26 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class hx9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final io b = new io(new ov9(this, (byte) 2), 420, k93.h, 0);
-    public int d = 255;
+import android.text.Editable;
+public interface hx9 {
+    void G(ix9 ix9Var, int i, int i2);
 
-    public hx9(int i) {
-        a(i);
-    }
+    void I1(ix9 ix9Var);
 
-    public final void a(int i) {
-        this.a.setColor(i);
-    }
+    boolean M(ix9 ix9Var);
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float e = this.b.e(this.c);
-        if (e <= 0.0f) {
-            return;
-        }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * e));
-        paint.setShadowLayer(cn.M(12.0f) * e, 0.0f, cn.M(3.0f), d7c.q1(e, 805306368));
-        Rect bounds = getBounds();
-        float M = cn.M(8.0f) * e;
-        float M2 = cn.M(0.0f) * e;
-        float M3 = cn.M(12.0f) * e;
-        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (cn.M(6.0f) * e) + (bounds.bottom - M2), M3, M3, paint);
-    }
+    boolean Q1(boolean z);
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
+    void a1(CharSequence charSequence);
 
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
+    void e(ix9 ix9Var);
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
+    boolean p();
+
+    void v(int i, int i2);
+
+    boolean w0(ix9 ix9Var);
+
+    void x0();
+
+    void z1(Editable editable);
 }

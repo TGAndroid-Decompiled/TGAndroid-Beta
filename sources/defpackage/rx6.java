@@ -1,149 +1,74 @@
 package defpackage;
 
-import java.nio.charset.Charset;
+import java.security.MessageDigest;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class rx6 extends LinkedHashMap {
-    public static final rx6 b;
-    public boolean a = true;
+public final class rx6 implements Runnable {
+    public final byte a;
+    public final ux6 b;
+    public final sx6 c;
+    public final byte[] d;
 
-    static {
-        rx6 rx6Var = new rx6();
-        b = rx6Var;
-        rx6Var.a = false;
+    public rx6(ux6 ux6Var, sx6 sx6Var, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = ux6Var;
+        this.c = sx6Var;
+        this.d = bArr;
     }
 
-    public final void b() {
-        if (this.a) {
-            return;
+    private final void a() {
+        byte[] bArr;
+        ux6 ux6Var = this.b;
+        sx6 sx6Var = this.c;
+        byte[] bArr2 = this.d;
+        synchronized (ux6Var) {
+            if (!sx6Var.e) {
+                return;
+            }
+            byte[] bArr3 = (byte[]) ux6Var.p.get(Long.valueOf(sx6Var.c));
+            try {
+                bArr = MessageDigest.getInstance("SHA-256").digest(bArr2);
+            } catch (Exception unused) {
+                bArr = new byte[0];
+            }
+            if (!Arrays.equals(bArr3, bArr)) {
+                ux6Var.k = false;
+                ux6Var.d(sx6Var, "RETRY_CDN_HASH");
+                return;
+            }
+            ux6Var.m(sx6Var, bArr2);
         }
-        pod.b();
     }
 
-    public final rx6 c() {
-        if (isEmpty()) {
-            return new rx6();
+    private final void b() {
+        ux6 ux6Var = this.b;
+        sx6 sx6Var = this.c;
+        byte[] bArr = this.d;
+        synchronized (ux6Var) {
+            if (sx6Var.e) {
+                ux6Var.i(sx6Var, bArr, false);
+            }
         }
-        ?? linkedHashMap = new LinkedHashMap(this);
-        linkedHashMap.a = true;
-        return linkedHashMap;
     }
 
     @Override
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            default:
+                ux6 ux6Var = this.b;
+                sx6 sx6Var = this.c;
+                byte[] bArr = this.d;
+                synchronized (ux6Var) {
+                    if (sx6Var.e) {
+                        ux6Var.i(sx6Var, bArr, true);
                     }
-                    return true;
                 }
-                return false;
-            }
-            return true;
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            Object key = entry.getKey();
-            int i2 = 1;
-            if (key instanceof byte[]) {
-                byte[] bArr = (byte[]) key;
-                int length = bArr.length;
-                Charset charset = i46.a;
-                hashCode = length;
-                for (byte b2 : bArr) {
-                    hashCode = (hashCode * 31) + b2;
-                }
-                if (hashCode == 0) {
-                    hashCode = 1;
-                }
-            } else {
-                hashCode = key.hashCode();
-            }
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr2 = (byte[]) value;
-                int length2 = bArr2.length;
-                Charset charset2 = i46.a;
-                int i3 = length2;
-                for (byte b3 : bArr2) {
-                    i3 = (i3 * 31) + b3;
-                }
-                if (i3 != 0) {
-                    i2 = i3;
-                }
-            } else {
-                i2 = value.hashCode();
-            }
-            i += hashCode ^ i2;
-        }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = i46.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = i46.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
     }
 }

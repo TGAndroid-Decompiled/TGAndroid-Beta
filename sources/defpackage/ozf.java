@@ -1,38 +1,69 @@
 package defpackage;
-public final class ozf extends y5g {
-    private static final ozf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
 
-    static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(ozf.class, y5gVar);
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class ozf extends sb5 {
+    public final x4b F;
+    public final x4b G;
+    public final x4b H;
+
+    public ozf(tl4 tl4Var, yb5 yb5Var, zb5 zb5Var, Context context, Looper looper) {
+        super(23, tl4Var, yb5Var, zb5Var, context, looper);
+        this.F = new x4b(0);
+        this.G = new x4b(0);
+        this.H = new x4b(0);
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
-            }
-            return new v7g(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", ntf.w, "zzg", "zzh", "zzi", f6g.r, "zzj"});
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return (byte) 1;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        if (queryLocalInterface instanceof teh) {
+            return (teh) queryLocalInterface;
+        }
+        return new ebf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
+    }
+
+    @Override
+    public final ig4[] f() {
+        return exf.a;
+    }
+
+    @Override
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
+        }
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

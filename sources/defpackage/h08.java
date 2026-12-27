@@ -1,52 +1,43 @@
 package defpackage;
+public final class h08 implements Runnable {
+    public final byte a;
+    public final y08 b;
+    public final z08 c;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class h08 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final float c;
-    public float d;
-    public final float e;
-
-    public h08(float f, float f2, int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new RectF();
-        paint.setColor(i);
-        this.c = f;
-        this.e = f2;
+    public h08(y08 y08Var, z08 z08Var, byte b) {
+        this.a = b;
+        this.b = y08Var;
+        this.c = z08Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float M = cn.M(4.0f) / this.e;
-        int q1 = d7c.q1(this.d, 318767104);
-        Paint paint = this.a;
-        paint.setShadowLayer(M, 0.0f, 0.0f, q1);
-        float f = this.d;
-        float f2 = this.c;
-        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void run() {
+        byte b = this.a;
+        z08 z08Var = this.c;
+        y08 y08Var = this.b;
+        switch (b) {
+            case 0:
+                y08Var.F0(z08Var.g);
+                return;
+            case 1:
+                y08Var.F0(z08Var.h);
+                return;
+            case 2:
+                y08Var.F0(z08Var.d);
+                return;
+            default:
+                y08Var.getClass();
+                if (!z08Var.j) {
+                    z08Var.j = true;
+                    for (int i = 0; i < 2; i++) {
+                        t08 t08Var = y08Var.b[i].h;
+                        if (t08Var != null) {
+                            t08Var.j3.O(true);
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

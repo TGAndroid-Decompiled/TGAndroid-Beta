@@ -1,185 +1,162 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class gl9 extends e implements r28 {
-    public un9 a;
-    public cl9 b;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public qqa h;
-    public el9 n;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class gl9 extends cb4 {
+    public final byte n;
+    public RectF r;
 
-    public gl9() {
-        super(null);
-        this.d = -1;
-    }
-
-    public static int j0(gl9 gl9Var) {
-        return gl9Var.currentAccount;
-    }
-
-    public static int k0(gl9 gl9Var) {
-        return gl9Var.currentAccount;
+    public gl9(k7a k7aVar, Context context) {
+        super(k7aVar, context);
+        this.n = (byte) 1;
+        this.r = new RectF();
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(uo6.M0(2131745951, null));
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new y39(this, (byte) 7));
-        FrameLayout frameLayout = new FrameLayout(context);
-        un9 un9Var = new un9(context, null);
-        this.a = un9Var;
-        un9Var.z1();
-        this.a.setSectionsDrawBackground(true);
-        ((rh3) this.a.getItemAnimator()).m = false;
-        this.a.setLayoutManager(new bi6());
-        un9 un9Var2 = this.a;
-        cl9 cl9Var = new cl9(this, context);
-        this.b = cl9Var;
-        un9Var2.setAdapter(cl9Var);
-        this.a.setOnItemClickListener(new nf9(this, (byte) 3));
-        frameLayout.addView(this.a, eff.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        this.b.f();
-        o0();
-        return frameLayout;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == v28.e5) {
-                this.b.f();
-            } else if (i == v28.o5) {
-                o0();
-                this.b.f();
-            }
+    public final int a(float f, float f2) {
+        float measuredWidth;
+        float measuredWidth2;
+        float measuredWidth3;
+        switch (this.n) {
+            case 0:
+                float M = an.M(19.5f);
+                float M2 = an.M(1.0f) + M;
+                float f3 = M2 * 2.0f;
+                float x = xr1.x(getMeasuredHeight(), f3, 2.0f, M2);
+                if (f > M2 - M && f2 > x - M && f < M2 + M && f2 < x + M) {
+                    return 1;
+                }
+                if (f > ((getMeasuredWidth() - f3) + M2) - M && f2 > x - M && f < (getMeasuredWidth() - f3) + M2 + M && f2 < x + M) {
+                    return 2;
+                }
+                if (Math.pow(f2 - measuredWidth, 2.0d) + Math.pow(f - measuredWidth, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                    return 3;
+                }
+                return 0;
+            case 1:
+                float M3 = an.M(19.5f);
+                float M4 = an.M(1.0f) + M3;
+                float f4 = M4 * 2.0f;
+                float x2 = xr1.x(getMeasuredHeight(), f4, 2.0f, M4);
+                if (f > M4 - M3 && f2 > x2 - M3 && f < M4 + M3 && f2 < x2 + M3) {
+                    return 1;
+                }
+                if (f > ((getMeasuredWidth() - f4) + M4) - M3 && f2 > x2 - M3 && f < (getMeasuredWidth() - f4) + M4 + M3 && f2 < x2 + M3) {
+                    return 2;
+                }
+                if (Math.pow(f2 - measuredWidth2, 2.0d) + Math.pow(f - measuredWidth2, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                    return 3;
+                }
+                return 0;
+            default:
+                float M5 = an.M(19.5f);
+                float M6 = an.M(1.0f) + M5;
+                float f5 = M6 * 2.0f;
+                float x3 = xr1.x(getMeasuredHeight(), f5, 2.0f, M6);
+                if (f > M6 - M5 && f2 > x3 - M5 && f < M6 + M5 && f2 < x3 + M5) {
+                    return 1;
+                }
+                if (f > ((getMeasuredWidth() - f5) + M6) - M5 && f2 > x3 - M5 && f < (getMeasuredWidth() - f5) + M6 + M5 && f2 < x3 + M5) {
+                    return 2;
+                }
+                if (Math.pow(f2 - measuredWidth3, 2.0d) + Math.pow(f - measuredWidth3, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                    return 3;
+                }
+                return 0;
         }
     }
 
     @Override
-    public final un9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return jmf.a(new m30(this, (byte) 16), d7c.X5, d7c.A6, d7c.t6, d7c.c6, d7c.U6, d7c.v6, d7c.j7, d7c.Z5, d7c.a6, d7c.I6, d7c.J6, d7c.K6, d7c.L6);
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void n0(View view) {
-        int i;
-        int i2;
-        Point point;
-        if (view instanceof rd0) {
-            rd0 rd0Var = (rd0) view;
-            if (rd0Var.n && !getUserConfig().p()) {
-                showDialog(new a19((e) this, 4, true));
-                return;
-            }
-            i57.e0(this.currentAccount).e2(rd0Var.f.reaction);
-            this.a.getAdapter().m(0, this.a.getAdapter().b());
-        } else if (view instanceof fl9) {
-            fl9 fl9Var = (fl9) view;
-            if (this.n == null) {
-                oia[] oiaVarArr = new oia[1];
-                pn pnVar = fl9Var.a;
-                if (pnVar != null) {
-                    pnVar.f();
-                    fl9Var.b();
-                    Rect rect = cn.Q;
-                    rect.set(pnVar.getBounds());
-                    i2 = (-(fl9Var.getHeight() - rect.centerY())) - cn.M(16.0f);
-                    i = rect.centerX() - ((cn.q.x - cn.M(12.0f)) - ((int) Math.min(cn.M(324.0f), point.x * 0.95f)));
-                } else {
-                    i = 0;
-                    i2 = 0;
-                }
-                dl9 dl9Var = new dl9(this, this, getParentActivity(), Integer.valueOf(i), fl9Var, oiaVarArr);
-                String T = getMediaDataController().T();
-                if (T != null && T.startsWith("animated_")) {
-                    try {
-                        dl9Var.setSelected(Long.valueOf(Long.parseLong(T.substring(9))));
-                    } catch (Exception unused) {
+    public final void onDraw(Canvas canvas) {
+        byte b = this.n;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = this.r;
+                super.onDraw(canvas);
+                int saveCount = canvas.getSaveCount();
+                float showAlpha = getShowAlpha();
+                if (showAlpha > 0.0f) {
+                    if (showAlpha < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
                     }
+                    float O = an.O(5.66f);
+                    float M = an.M(1.0f) + O + an.M(15.0f);
+                    float measuredWidth = (getMeasuredWidth() / 2) - M;
+                    float f = (2.0f * measuredWidth) + M;
+                    rectF.set(M, M, f, f);
+                    Paint paint3 = this.a;
+                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
+                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
+                    float f2 = measuredWidth + M;
+                    canvas.drawCircle(M, f2, O, paint);
+                    canvas.drawCircle(M, f2, O - an.M(1.0f), paint2);
+                    canvas.drawCircle(f, f2, O, paint);
+                    canvas.drawCircle(f, f2, O - an.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount);
+                    return;
                 }
-                ArrayList arrayList = getMediaDataController().h;
-                ArrayList arrayList2 = new ArrayList(20);
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ?? obj = new Object();
-                    obj.f = ((TLRPC.TL_availableReaction) arrayList.get(i3)).reaction;
-                    arrayList2.add(obj);
+                return;
+            case 1:
+                RectF rectF2 = this.r;
+                super.onDraw(canvas);
+                int saveCount2 = canvas.getSaveCount();
+                float showAlpha2 = getShowAlpha();
+                if (showAlpha2 > 0.0f) {
+                    if (showAlpha2 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
+                    }
+                    float O2 = an.O(5.66f);
+                    float M2 = an.M(1.0f) + O2 + an.M(15.0f);
+                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M2;
+                    float f3 = (2.0f * measuredWidth2) + M2;
+                    rectF2.set(M2, M2, f3, f3);
+                    Paint paint4 = this.a;
+                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
+                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
+                    float f4 = measuredWidth2 + M2;
+                    canvas.drawCircle(M2, f4, O2, paint);
+                    canvas.drawCircle(M2, f4, O2 - an.M(1.0f), paint2);
+                    canvas.drawCircle(f3, f4, O2, paint);
+                    canvas.drawCircle(f3, f4, O2 - an.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount2);
+                    return;
                 }
-                dl9Var.setRecentReactions(arrayList2);
-                dl9Var.setSaveState(3);
-                dl9Var.x(pnVar, fl9Var);
-                el9 el9Var = new el9(this, dl9Var);
-                this.n = el9Var;
-                oiaVarArr[0] = el9Var;
-                el9Var.showAsDropDown(fl9Var, 0, i2, 53);
-                oiaVarArr[0].a();
-            }
+                return;
+            default:
+                RectF rectF3 = this.r;
+                super.onDraw(canvas);
+                int saveCount3 = canvas.getSaveCount();
+                float showAlpha3 = getShowAlpha();
+                if (showAlpha3 > 0.0f) {
+                    if (showAlpha3 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
+                    }
+                    float O3 = an.O(5.66f);
+                    float M3 = an.M(1.0f) + O3 + an.M(15.0f);
+                    float measuredWidth3 = (getMeasuredWidth() / 2) - M3;
+                    float f5 = (2.0f * measuredWidth3) + M3;
+                    rectF3.set(M3, M3, f5, f5);
+                    Paint paint5 = this.a;
+                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
+                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
+                    float f6 = measuredWidth3 + M3;
+                    canvas.drawCircle(M3, f6, O3, paint);
+                    canvas.drawCircle(M3, f6, O3 - an.M(1.0f), paint2);
+                    canvas.drawCircle(f5, f6, O3, paint);
+                    canvas.drawCircle(f5, f6, O3 - an.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount3);
+                    return;
+                }
+                return;
         }
     }
 
-    public final void o0() {
-        this.f = 2;
-        this.c = true;
-        if (yuc.h(this.currentAccount).p()) {
-            this.d = -1;
-            int i = this.f;
-            this.f = i + 1;
-            this.e = i;
-            return;
-        }
-        this.e = -1;
-        this.d = this.f;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        qqa qqaVar = this.h;
-        if (qqaVar != null) {
-            qqaVar.a();
-            this.h = null;
-        }
-        v28 notificationCenter = getNotificationCenter();
-        notificationCenter.getClass();
-        qqa qqaVar2 = new qqa(notificationCenter, this);
-        qqaVar2.b(v28.e5);
-        qqaVar2.b(v28.o5);
-        this.h = qqaVar2;
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        qqa qqaVar = this.h;
-        if (qqaVar != null) {
-            qqaVar.a();
-            this.h = null;
-        }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public gl9(db4 db4Var, Context context, byte b) {
+        super(db4Var, context);
+        this.n = b;
     }
 }

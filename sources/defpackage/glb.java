@@ -1,7 +1,7 @@
 package defpackage;
-public final class glb {
-    public String a;
-    public boolean b;
-    public long c;
-    public String d;
+public final class glb extends i5b {
+    @Override
+    public final boolean k(CharSequence charSequence) {
+        return l(p24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+    }
 }

@@ -1,37 +1,40 @@
 package defpackage;
-public final class fuf extends y5g {
-    private static final fuf zzb;
-    private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
 
-    static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(fuf.class, y5gVar);
+import java.util.Iterator;
+public final class fuf extends vrf {
+    public final transient puf c;
+    public final transient iuf d;
+
+    public fuf(puf pufVar, iuf iufVar) {
+        this.c = pufVar;
+        this.d = iufVar;
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
-            }
-            return new v7g(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+    public final int c(Object[] objArr) {
+        return this.d.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.c.get(obj) != null) {
+            return true;
         }
-        return (byte) 1;
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override
+    public final crf k() {
+        return this.d;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.h;
     }
 }

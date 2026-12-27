@@ -1,34 +1,41 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class bf8 extends af8 {
-    public final cf8 n0;
+import org.telegram.ui.PasscodeActivity;
+public final class bf8 implements Runnable {
+    public final byte a;
+    public final PasscodeActivity b;
+    public final boolean c;
 
-    public bf8(cf8 cf8Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = cf8Var;
+    public bf8(PasscodeActivity passcodeActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
     @Override
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.getMediaDataController().p();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    xi6 xi6Var = passcodeActivity.Y;
+                    if (xi6Var != null) {
+                        an.h3(xi6Var);
+                        passcodeActivity.Y = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                e38.e().k(53, new Object[0]);
+                return;
+            default:
+                passcodeActivity.x.e(true, z);
+                an.r(passcodeActivity.X);
+                return;
         }
-        zx3 zx3Var = launchActivity.B0;
-        zx3Var.setScaleX(cn.V1(1.0f, 1.25f, f));
-        zx3Var.setScaleY(cn.V1(1.0f, 1.25f, f));
-    }
-
-    @Override
-    public final void j() {
-        cf8.a(this.n0);
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
-        }
-        zx3 zx3Var = launchActivity.B0;
-        zx3Var.setScaleX(1.0f);
-        zx3Var.setScaleY(1.0f);
     }
 }

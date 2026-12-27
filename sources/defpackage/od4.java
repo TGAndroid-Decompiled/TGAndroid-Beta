@@ -1,25 +1,45 @@
 package defpackage;
-public final class od4 implements fl6 {
-    public final byte a;
-    public final yd4 b;
 
-    public od4(yd4 yd4Var, byte b) {
-        this.a = b;
-        this.b = yd4Var;
+import android.media.MediaFormat;
+public final class od4 implements zje, hx8 {
+    public zje a;
+    public od4 b;
+
+    @Override
+    public final void a(long j, long j2, cx4 cx4Var, MediaFormat mediaFormat) {
+        zje zjeVar = this.a;
+        if (zjeVar != null) {
+            zjeVar.a(j, j2, cx4Var, mediaFormat);
+        }
+    }
+
+    public final void b() {
+        od4 od4Var = this.b;
+        if (od4Var != null) {
+            od4Var.b();
+        }
+    }
+
+    public final void c() {
+        od4 od4Var = this.b;
+        if (od4Var != null) {
+            od4Var.c();
+        }
     }
 
     @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        yd4 yd4Var = this.b;
-        cw8 cw8Var = (cw8) obj;
-        switch (b) {
-            case 2:
-                cw8Var.L(yd4Var.P);
+    public final void d(int i, Object obj) {
+        if (i != 7) {
+            if (i != 8) {
+                if (i != 10000 || obj == null) {
+                    return;
+                }
+                zwd.f();
                 return;
-            default:
-                cw8Var.D(yd4Var.R);
-                return;
+            }
+            this.b = (od4) obj;
+            return;
         }
+        this.a = (zje) obj;
     }
 }

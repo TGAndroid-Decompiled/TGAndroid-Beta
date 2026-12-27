@@ -18,7 +18,7 @@ import androidx.core.widget.NestedScrollView;
 import java.lang.ref.WeakReference;
 public final class fe {
     public final Context a;
-    public final ff b;
+    public final ef b;
     public final Window c;
     public CharSequence d;
     public AlertController$RecycleListView e;
@@ -45,14 +45,14 @@ public final class fe {
     public int t = -1;
     public final h6 A = new h6(this, (byte) 1);
 
-    public fe(Context context, ff ffVar, Window window) {
+    public fe(Context context, ef efVar, Window window) {
         this.a = context;
-        this.b = ffVar;
+        this.b = efVar;
         this.c = window;
         de deVar = new de();
-        deVar.b = new WeakReference(ffVar);
+        deVar.b = new WeakReference(efVar);
         this.z = deVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, qi9.e, 2130968614, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, lj9.e, 2130968614, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);
@@ -62,7 +62,7 @@ public final class fe {
         this.y = obtainStyledAttributes.getBoolean(6, true);
         obtainStyledAttributes.getDimensionPixelSize(1, 0);
         obtainStyledAttributes.recycle();
-        ffVar.c().c(1);
+        efVar.c().c(1);
     }
 
     public static boolean a(View view) {

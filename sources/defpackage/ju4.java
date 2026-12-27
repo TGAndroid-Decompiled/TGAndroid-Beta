@@ -1,60 +1,114 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class ju4 extends FrameLayout {
-    public final byte a;
-    public final qu4 b;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.a;
+public final class ju4 {
+    public static ju4 b;
+    public static ju4 c;
+    public final SharedPreferences a;
 
-    public ju4(qu4 qu4Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = qu4Var;
+    public ju4(String str, int i, int i2) {
+        this.a = a.b.getSharedPreferences(w50.h(i, i2, str, "_"), 0);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.dispatchDraw(canvas);
-                qu4 qu4Var = this.b;
-                lga lgaVar = qu4Var.K;
-                if (lgaVar != null && lgaVar.a()) {
-                    qu4Var.K.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    qu4Var.K.draw(canvas);
-                    return;
+    public static ju4 c(boolean z) {
+        if (z) {
+            ju4 ju4Var = c;
+            if (ju4Var == null) {
+                Point point = an.q;
+                ju4 ju4Var2 = new ju4("pip_round_", point.x, point.y);
+                c = ju4Var2;
+                return ju4Var2;
+            }
+            return ju4Var;
+        }
+        ju4 ju4Var3 = b;
+        if (ju4Var3 == null) {
+            Point point2 = an.q;
+            ju4 ju4Var4 = new ju4("pip_floating_", point2.x, point2.y);
+            b = ju4Var4;
+            return ju4Var4;
+        }
+        return ju4Var3;
+    }
+
+    public final void a(long j) {
+        HashMap b2 = b();
+        Integer num = (Integer) b2.get(Long.valueOf(j));
+        Long valueOf = Long.valueOf(j);
+        int i = 1;
+        if (num != null) {
+            i = 1 + num.intValue();
+        }
+        b2.put(valueOf, Integer.valueOf(i));
+        f(b2);
+    }
+
+    public final HashMap b() {
+        String[] split;
+        HashMap hashMap = new HashMap();
+        String string = this.a.getString("market_search_collections", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split(",")) {
+                int indexOf = str.indexOf(58);
+                if (indexOf > 0) {
+                    try {
+                        hashMap.put(Long.valueOf(Long.parseLong(str.substring(0, indexOf))), Integer.valueOf(Integer.parseInt(str.substring(indexOf + 1))));
+                    } catch (NumberFormatException unused) {
+                    }
                 }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+            }
+        }
+        return hashMap;
+    }
+
+    public final ArrayList d() {
+        String[] split;
+        ArrayList arrayList = new ArrayList();
+        String string = this.a.getString("market_search_recent", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split("\n")) {
+                if (!TextUtils.isEmpty(str)) {
+                    arrayList.add(str);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final void e(String str) {
+        ArrayList d = d();
+        boolean z = false;
+        for (int size = d.size() - 1; size >= 0; size--) {
+            if (((String) d.get(size)).equalsIgnoreCase(str)) {
+                d.remove(size);
+                z = true;
+            }
+        }
+        if (z) {
+            this.a.edit().putString("market_search_recent", TextUtils.join("\n", d)).apply();
         }
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ju4.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    public final void f(HashMap hashMap) {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(entry.getKey());
+            sb.append(':');
+            sb.append(entry.getValue());
+        }
+        this.a.edit().putString("market_search_collections", sb.toString()).apply();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                qu4 qu4Var = this.b;
-                hzc hzcVar = qu4Var.J;
-                if (hzcVar.j) {
-                    hzcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    hzcVar.draw(canvas);
-                }
-                canvas.save();
-                canvas.translate(getLeft(), getTop());
-                qu4Var.b.z0(canvas, getRight() - getLeft(), getBottom() - getTop());
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public ju4(int i) {
+        this.a = kq7.w1(i).d4;
     }
 }

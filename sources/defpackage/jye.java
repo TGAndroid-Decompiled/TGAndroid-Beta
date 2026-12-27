@@ -1,17 +1,32 @@
 package defpackage;
-public final class jye implements k68 {
-    public static final jye a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jye extends AnimatorListenerAdapter {
+    public final t42 a;
+    public final vye b;
+    public final kye c;
+
+    public jye(kye kyeVar, t42 t42Var, vye vyeVar) {
+        this.c = kyeVar;
+        this.a = t42Var;
+        this.b = vyeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            an.x1(this.b);
         }
-        throw new ClassCastException();
     }
 }

@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class icd extends hq3 {
-    public final ShapeDrawable K;
-    public final ycd L;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class icd extends TLMethod {
+    public ArrayList<Integer> order = new ArrayList<>();
 
-    public icd(ycd ycdVar, Context context) {
-        super(context);
-        this.L = ycdVar;
-        this.K = d7c.Z(cn.M(22.0f), ycdVar.getThemedColor(d7c.X5));
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.K;
-            shapeDrawable.getPaint().setColor(this.L.getThemedColor(d7c.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
+    public final String getName() {
+        return "messages.updateDialogFiltersOrder";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-983318044);
+        Vector.serializeInt(outputSerializedData, this.order);
     }
 }

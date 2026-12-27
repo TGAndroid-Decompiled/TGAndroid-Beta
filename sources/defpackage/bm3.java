@@ -1,60 +1,90 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
-public final class bm3 {
-    public int a;
-    public int b;
-    public t3c c;
-    public int d;
-    public boolean e;
-    public int f;
-    public int g;
+import android.text.StaticLayout;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class bm3 extends ai0 {
+    public boolean H;
+    public int I;
+    public boolean J;
+    public int K;
+    public TLRPC.RecentMeUrl e;
+    public ImageReceiver f;
+    public je0 h;
+    public int n;
+    public StaticLayout r;
+    public int s;
+    public int w;
+    public int x;
+    public StaticLayout y;
 
-    public static bm3 b(am3 am3Var, ip7 ip7Var) {
-        ?? obj = new Object();
-        obj.a = ip7Var.a;
-        obj.b = ip7Var.m;
-        String str = ip7Var.b;
-        if (str == null) {
-            str = "";
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
-        t3c t3cVar = new t3c(spannableStringBuilder, 10.0f, cn.o());
-        t3cVar.q(am3Var);
-        obj.c = t3cVar;
-        obj.c.p(qh7.O5(s24.m(spannableStringBuilder, t3cVar.a.getFontMetricsInt(), false, null, 0), ip7Var.c, obj.c.a.getFontMetricsInt(), false));
-        obj.c.n(26);
-        int M = cn.M(9.32f);
-        t3c t3cVar2 = obj.c;
-        obj.g = M + ((int) t3cVar2.c);
-        t3cVar2.h();
-        int[] iArr = d7c.l8;
-        int i = iArr[ip7Var.m % iArr.length];
-        obj.f = i;
-        obj.e = true;
-        obj.d = d7c.v0(null, i, false);
-        return obj;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.H();
     }
 
-    public final void a(Canvas canvas) {
-        float f;
-        if (this.e) {
-            this.d = d7c.v0(null, this.f, false);
-        }
-        Paint paint = d7c.x0;
-        int i = this.d;
-        if (d7c.I.o()) {
-            f = 0.2f;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.J) {
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), ord.r0);
         } else {
-            f = 0.1f;
+            canvas2 = canvas;
         }
-        paint.setColor(d7c.q1(f, i));
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, this.g, cn.M(14.66f));
-        canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), d7c.x0);
-        this.c.c(cn.M(4.66f), cn.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
+        if (this.r != null) {
+            canvas2.save();
+            canvas2.translate(this.n, an.M(13.0f));
+            this.r.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.y != null) {
+            canvas2.save();
+            canvas2.translate(this.x, this.w);
+            try {
+                this.y.draw(canvas2);
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+            canvas2.restore();
+        }
+        if (this.H) {
+            ai0.o(this.s, an.M(16.5f), ord.c1);
+            ai0.o(this.s, an.M(16.5f), ord.g1);
+            ord.c1.draw(canvas2);
+            ord.g1.draw(canvas2);
+        }
+        this.f.g(canvas2);
+    }
+
+    @Override
+    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bm3.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(72.0f));
+    }
+
+    public void setDialogSelected(boolean z) {
+        if (this.J != z) {
+            invalidate();
+        }
+        this.J = z;
+    }
+
+    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
+        this.e = recentMeUrl;
+        requestLayout();
     }
 }

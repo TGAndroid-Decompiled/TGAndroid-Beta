@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class c09 {
+public interface c09 {
+    void a(float f, float f2);
 }

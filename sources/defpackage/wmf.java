@@ -1,17 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class wmf {
-    public static oyb a(oyb oybVar) {
-        if (!(oybVar instanceof qyb)) {
-            if (oybVar instanceof pyb) {
-                return oybVar;
-            }
-            if (oybVar instanceof Serializable) {
-                return new pyb(oybVar);
-            }
-            return new qyb(oybVar);
+import java.util.Set;
+public abstract class wmf extends ykf implements Set {
+    public transient bmf f;
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        return oybVar;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

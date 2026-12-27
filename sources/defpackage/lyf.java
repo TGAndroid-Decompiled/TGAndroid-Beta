@@ -1,41 +1,59 @@
 package defpackage;
-public final class lyf {
-    public Object a;
-    public l5g b;
-    public i7g c;
-    public boolean d;
 
-    public final void a(Object obj) {
-        this.d = true;
-        l5g l5gVar = this.b;
-        if (l5gVar != null) {
-            x3g x3gVar = l5gVar.b;
-            x3gVar.getClass();
-            if (obj == null) {
-                obj = dwf.h;
-            }
-            if (dwf.f.d(x3gVar, null, obj)) {
-                dwf.d(x3gVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+public final class lyf implements wyf {
+    public static final gf6 b = new gf6(lyf.class, (byte) 3);
+    public final Object a;
+
+    public lyf(Object obj) {
+        this.a = obj;
     }
 
-    public final void finalize() {
-        i7g i7gVar;
-        l5g l5gVar = this.b;
-        if (l5gVar != null) {
-            x3g x3gVar = l5gVar.b;
-            if (!x3gVar.isDone()) {
-                if (dwf.f.d(x3gVar, null, new gxe(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    dwf.d(x3gVar);
-                }
+    @Override
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor != null) {
+            try {
+                executor.execute(runnable);
+                return;
+            } catch (Exception e) {
+                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", qz6.o("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+                return;
             }
         }
-        if (!this.d && (i7gVar = this.c) != null) {
-            i7gVar.i(null);
-        }
+        yaf.i("Executor was null.");
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        String obj2 = this.a.toString();
+        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

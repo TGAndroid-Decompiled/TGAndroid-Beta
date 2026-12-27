@@ -1,146 +1,54 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicLong;
-public class x3e {
-    public final byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class x3e implements co9 {
+    public final a4e a;
 
-    public x3e(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 6:
-                x3e x3eVar = new x3e((byte) 3);
-                this.c = x3eVar;
-                this.d = x3eVar;
-                this.b = str;
-                return;
-            case 11:
-                x3e x3eVar2 = new x3e((byte) 5);
-                this.c = x3eVar2;
-                this.d = x3eVar2;
-                this.b = str;
-                return;
-            default:
-                x3e x3eVar3 = new x3e((byte) 1);
-                this.c = x3eVar3;
-                this.d = x3eVar3;
-                this.b = str;
-                return;
+    public x3e(a4e a4eVar) {
+        this.a = a4eVar;
+    }
+
+    @Override
+    public final void e(int i, View view) {
+        a4e a4eVar = this.a;
+        ArrayList arrayList = a4eVar.d;
+        if (((z3e) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -a4eVar.c);
+            bundle.putBoolean("for_select", true);
+            u3e u3eVar = new u3e(bundle);
+            u3eVar.E0 = a4eVar.e;
+            u3eVar.w = new v3e(this);
+            a4eVar.presentFragment(u3eVar);
         }
-    }
-
-    public final void a(int i, String str, String str2) {
-        ((HashMap) this.b).put(str, str2);
-        ((HashMap) this.c).put(str2, str);
-        ((HashMap) this.d).put(str, Integer.valueOf(i));
-    }
-
-    public final void b(Object obj, String str) {
-        x3e x3eVar = new x3e((byte) 1);
-        ((x3e) this.d).d = x3eVar;
-        this.d = x3eVar;
-        x3eVar.c = obj;
-        x3eVar.b = str;
-    }
-
-    public final String toString() {
-        String str = "";
-        switch (this.a) {
-            case 2:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                x3e x3eVar = (x3e) ((x3e) this.c).d;
-                while (x3eVar != null) {
-                    Object obj = x3eVar.c;
-                    sb.append(str);
-                    String str2 = (String) x3eVar.b;
-                    if (str2 != null) {
-                        sb.append(str2);
-                        sb.append('=');
-                    }
-                    if (obj != null && obj.getClass().isArray()) {
-                        String deepToString = Arrays.deepToString(new Object[]{obj});
-                        sb.append((CharSequence) deepToString, 1, deepToString.length() - 1);
-                    } else {
-                        sb.append(obj);
-                    }
-                    x3eVar = (x3e) x3eVar.d;
-                    str = ", ";
-                }
-                sb.append('}');
-                return sb.toString();
-            case 6:
-                StringBuilder sb2 = new StringBuilder(32);
-                sb2.append((String) this.b);
-                sb2.append('{');
-                x3e x3eVar2 = (x3e) ((x3e) this.c).d;
-                while (x3eVar2 != null) {
-                    Object obj2 = x3eVar2.c;
-                    sb2.append(str);
-                    String str3 = (String) x3eVar2.b;
-                    if (str3 != null) {
-                        sb2.append(str3);
-                        sb2.append('=');
-                    }
-                    if (obj2 != null && obj2.getClass().isArray()) {
-                        String deepToString2 = Arrays.deepToString(new Object[]{obj2});
-                        sb2.append((CharSequence) deepToString2, 1, deepToString2.length() - 1);
-                    } else {
-                        sb2.append(obj2);
-                    }
-                    x3eVar2 = (x3e) x3eVar2.d;
-                    str = ", ";
-                }
-                sb2.append('}');
-                return sb2.toString();
-            case 11:
-                StringBuilder sb3 = new StringBuilder(32);
-                sb3.append((String) this.b);
-                sb3.append('{');
-                x3e x3eVar3 = (x3e) ((x3e) this.c).d;
-                while (x3eVar3 != null) {
-                    Object obj3 = x3eVar3.c;
-                    sb3.append(str);
-                    String str4 = (String) x3eVar3.b;
-                    if (str4 != null) {
-                        sb3.append(str4);
-                        sb3.append('=');
-                    }
-                    if (obj3 != null && obj3.getClass().isArray()) {
-                        String deepToString3 = Arrays.deepToString(new Object[]{obj3});
-                        sb3.append((CharSequence) deepToString3, 1, deepToString3.length() - 1);
-                    } else {
-                        sb3.append(obj3);
-                    }
-                    x3eVar3 = (x3e) x3eVar3.d;
-                    str = ", ";
-                }
-                sb3.append('}');
-                return sb3.toString();
-            default:
-                return super.toString();
+        if (((z3e) arrayList.get(i)).a == 2) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((z3e) arrayList.get(i)).c;
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", a4eVar.c);
+            bundle2.putLong("topic_id", tL_forumTopic.id);
+            bundle2.putBoolean("exception", false);
+            nc9 nc9Var = new nc9(bundle2, null);
+            nc9Var.s = new w3e(this, tL_forumTopic);
+            a4eVar.presentFragment(nc9Var);
         }
-    }
-
-    public x3e() {
-        this.a = (byte) 4;
-        this.b = new HashMap();
-        this.c = new HashMap();
-        this.d = new HashMap();
-    }
-
-    public x3e(lq9 lq9Var) {
-        this.a = (byte) 0;
-        this.d = lq9Var;
-        this.c = new AtomicLong((tg1.b.nextLong() & 65535) * 10000);
-    }
-
-    public x3e(byte b) {
-        this.a = b;
+        if (((z3e) arrayList.get(i)).a == 4) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(a4eVar.getParentActivity());
+            String M0 = qo6.M0(2131747478, null);
+            df dfVar = alertDialog$Builder.a;
+            dfVar.V = M0;
+            dfVar.X = qo6.M0(2131747479, null);
+            alertDialog$Builder.j(qo6.M0(2131751521, null), new v3e(this));
+            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+            a4eVar.showDialog(dfVar);
+            TextView textView = (TextView) dfVar.d(-1);
+            if (textView != null) {
+                qsd.X(textView, ord.k7, null);
+            }
+        }
     }
 }

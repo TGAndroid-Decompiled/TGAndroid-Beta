@@ -1,10 +1,10 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class fp9 implements Serializable {
-    public Object a;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class fp9 {
+    public void a(RecyclerView recyclerView, int i) {
+    }
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public void b(RecyclerView recyclerView, int i, int i2) {
     }
 }

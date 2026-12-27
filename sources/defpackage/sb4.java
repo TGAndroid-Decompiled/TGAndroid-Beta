@@ -1,39 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
-public class sb4 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class sb4 implements hyb, rf9 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public sb4(Executor executor) {
+        this.c = executor;
     }
 
-    @Override
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog == null) {
-            setShowsDialog(false);
-            AlertDialog alertDialog2 = this.c;
-            if (alertDialog2 == null) {
-                Activity activity = getActivity();
-                rjf.h(activity);
-                AlertDialog create = new AlertDialog.Builder(activity).create();
-                this.c = create;
-                return create;
+    public final void a(ar4 ar4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(ob3.class)) {
+                this.a.put(ob3.class, new ConcurrentHashMap());
             }
-            return alertDialog2;
+            ((ConcurrentHashMap) this.a.get(ob3.class)).put(ar4Var, executor);
         }
-        return alertDialog;
     }
 }

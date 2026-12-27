@@ -1,17 +1,20 @@
 package defpackage;
-public final class gne implements k68 {
-    public static final gne a = new Object();
+public final class gne {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+    public gne(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gne.a(android.view.View, java.lang.Object):void");
     }
 }

@@ -1,24 +1,50 @@
 package defpackage;
-public enum ruf implements b9e {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
+public final class ruf implements l2g {
+    public static final ruf b = new ruf((byte) 0);
     public final byte a;
 
-    ruf(int i) {
-        this.a = i;
+    public ruf(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return uuf.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final c6g zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!uuf.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (c6g) uuf.d(cls.asSubclass(uuf.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

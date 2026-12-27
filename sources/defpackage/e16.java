@@ -1,36 +1,40 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class e16 extends wtc {
-    public int b;
-    public Object c;
-    public final wtc d;
-
-    public e16(wtc wtcVar) {
-        super((byte) 0);
-        this.d = wtcVar;
+import java.util.Collection;
+public final class e16 extends m06 {
+    @Override
+    public final n06 a(Object obj) {
+        f(obj);
+        return this;
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.b <= 0 && !this.d.hasNext()) {
-            return false;
-        }
-        return true;
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
     }
 
-    @Override
-    public final Object next() {
+    public final void g(Collection collection) {
+        collection.getClass();
+        d(collection);
+    }
+
+    public final f16 h() {
         int i = this.b;
-        if (i <= 0) {
-            g68 g68Var = (g68) this.d.next();
-            this.c = g68Var.a;
-            i = g68Var.a();
-            this.b = i;
+        if (i != 0) {
+            Object[] objArr = this.a;
+            if (i != 1) {
+                f16 p = f16.p(i, objArr);
+                this.b = p.size();
+                this.c = true;
+                return p;
+            }
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            int i2 = f16.c;
+            return new t5b(obj);
         }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
+        int i3 = f16.c;
+        return ar9.s;
     }
 }

@@ -1,12 +1,29 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class ybf {
-    public static void a() {
-        SharedPreferences.Editor edit = cq7.g1().edit();
-        for (us5 us5Var : us5.values()) {
-            edit.remove(us5Var.a);
+    public static final int a = 0;
+
+    static {
+        ybf.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        edit.apply();
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(ayb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

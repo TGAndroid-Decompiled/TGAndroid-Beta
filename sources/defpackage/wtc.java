@@ -1,38 +1,41 @@
 package defpackage;
 
-import java.util.Iterator;
-public abstract class wtc implements Iterator {
-    public final byte a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wtc extends TLMethod {
+    public TLRPC.InputDocument after_id;
+    private int flags;
+    public TLRPC.InputDocument id;
+    public boolean unsave;
 
     @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            case 5:
-                throw new UnsupportedOperationException();
-            case 6:
-                throw new UnsupportedOperationException();
-            case 7:
-                throw new UnsupportedOperationException();
-            case 8:
-                throw new UnsupportedOperationException();
-            case 9:
-                throw new UnsupportedOperationException();
-            case 10:
-                throw new UnsupportedOperationException();
-            case 11:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "account.saveMusic";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1301859671);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
+        this.flags = flag;
+        if (this.after_id == null) {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.after_id.serializeToStream(outputSerializedData);
         }
     }
 }

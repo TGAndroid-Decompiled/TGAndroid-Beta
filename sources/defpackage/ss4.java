@@ -1,58 +1,78 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ss4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
+import java.util.List;
+public final class ss4 implements mf4 {
+    public of4 f;
+    public z5e g;
+    public mt7 i;
+    public vs4 j;
+    public int k;
+    public int l;
+    public rs4 m;
+    public int n;
+    public long o;
+    public final byte[] a = new byte[42];
+    public final te8 b = new te8(0, new byte[32768]);
+    public final boolean c = false;
+    public final boolean d = false;
+    public final q41 e = new Object();
+    public byte h = 0;
 
-    public final boolean a() {
-        if (this.d > 15 && this.h == 0) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int b(defpackage.nf4 r32, defpackage.q41 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ss4.b(nf4, q41):int");
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
+    @Override
+    public final boolean c(nf4 nf4Var) {
+        pg3 pg3Var = (pg3) nf4Var;
+        jug.a(pg3Var, false, false);
+        te8 te8Var = new te8(4);
+        pg3Var.e(te8Var.a, 0, 4, false);
+        if (te8Var.C() != 1716281667) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        long j3 = 0;
+        if (j == 0) {
+            this.h = (byte) 0;
         } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            int i2 = (Math.abs(j4 - this.b) > 1000000L ? 1 : (Math.abs(j4 - this.b) == 1000000L ? 0 : -1));
-            boolean[] zArr = this.g;
-            if (i2 <= 0) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
-                }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
+            rs4 rs4Var = this.m;
+            if (rs4Var != null) {
+                rs4Var.d(j2);
             }
         }
-        this.d++;
-        this.c = j;
+        if (j2 != 0) {
+            j3 = -1;
+        }
+        this.o = j3;
+        this.n = 0;
+        this.b.K(0);
     }
 
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
+    @Override
+    public final List e() {
+        vv4 vv4Var = t06.b;
+        return tq9.e;
+    }
+
+    @Override
+    public final void f(of4 of4Var) {
+        this.f = of4Var;
+        this.g = of4Var.E0(0, 1);
+        of4Var.S();
+    }
+
+    @Override
+    public final mf4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

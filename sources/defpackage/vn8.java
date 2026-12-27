@@ -1,31 +1,12 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class vn8 extends FrameLayout {
-    public final byte a;
-    public RectF b;
-
-    public vn8(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), d7c.c2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, cn.M(4.0f), cn.M(4.0f), d7c.c2);
-                return;
-        }
-    }
+public final class vn8 {
+    public final te8 a = new te8();
+    public final int[] b = new int[256];
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
 }

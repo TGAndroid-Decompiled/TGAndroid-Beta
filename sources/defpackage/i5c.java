@@ -1,15 +1,26 @@
 package defpackage;
 
-import android.graphics.Path;
-public class i5c extends Path {
-    private Path a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class i5c extends h5c {
+    public long access_hash;
+    public long id;
 
-    public i5c(Path path) {
-        this.a = path;
+    @Override
+    public final String getName() {
+        return "inputTheme";
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        this.access_hash = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1012306921);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeInt64(this.access_hash);
     }
 }

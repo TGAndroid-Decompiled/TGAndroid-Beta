@@ -1,29 +1,17 @@
 package defpackage;
-public final class ed8 implements Runnable {
-    public final byte a;
-    public final hd8 b;
+public final class ed8 extends ka6 {
+    public final qub m;
 
-    public ed8(hd8 hd8Var, byte b) {
-        this.a = b;
-        this.b = hd8Var;
+    public ed8(qub qubVar, kvb kvbVar, ee5 ee5Var) {
+        super(kvbVar, false, ee5Var);
+        this.m = qubVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hd8 hd8Var = this.b;
-        switch (b) {
-            case 0:
-                hd8Var.c = null;
-                dv8 dv8Var = hd8Var.a;
-                if (dv8Var != null) {
-                    dv8Var.k2();
-                    return;
-                }
-                return;
-            default:
-                hd8Var.b();
-                return;
+    public final void b(boolean z) {
+        super.b(z);
+        if (z) {
+            this.m.J0(false);
         }
     }
 }

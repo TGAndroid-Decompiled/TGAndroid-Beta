@@ -1,40 +1,21 @@
 package defpackage;
-public final class olc {
-    public static final olc d = new olc(new y22());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
 
-    static {
-        String str = swc.a;
-        e = "1";
-        f = "2";
-        g = "3";
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class olc extends mlc {
+    @Override
+    public final String getName() {
+        return "messages.dhConfigNotModified";
     }
 
-    public olc(y22 y22Var) {
-        this.a = y22Var.a;
-        this.b = y22Var.b;
-        this.c = y22Var.c;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.random = inputSerializedData.readByteArray(z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && olc.class == obj.getClass()) {
-            olc olcVar = (olc) obj;
-            if (this.a == olcVar.a && this.b == olcVar.b && this.c == olcVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1058912715);
+        outputSerializedData.writeByteArray(this.random);
     }
 }

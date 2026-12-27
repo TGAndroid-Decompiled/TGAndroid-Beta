@@ -1,30 +1,47 @@
 package defpackage;
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
-public final class lkd implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lkd extends TLMethod {
+    public byte[] data_gasless;
+    public byte[] data_normal;
+    private int flags;
+    public String gaslessMessageBodyHash;
+    public String normalMessageBodyHash;
+    public long random_id;
+    public TLRPC.InputUser user_id;
 
-    public lkd(byte[] bArr) {
-        this.a = bArr;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
+    public final String getName() {
+        return "wallet.sendTransfer";
     }
 
     @Override
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override
-    public final int getType() {
-        return 1;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-639247902);
+        int i = this.flags;
+        if (this.data_gasless != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeByteArray(this.data_normal);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data_gasless);
+        }
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

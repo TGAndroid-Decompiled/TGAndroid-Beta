@@ -1,50 +1,18 @@
 package defpackage;
+public interface m41 {
+    boolean a();
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class m41 extends FrameLayout {
-    public final n41 a;
+    void b(float f);
 
-    public m41(n41 n41Var, Context context) {
-        super(context);
-        this.a = n41Var;
-    }
+    void c(q51 q51Var);
 
-    @Override
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
-    }
+    boolean d();
 
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
+    int e(int i);
 
-    @Override
-    public final void removeView(View view) {
-        n41 n41Var = this.a;
-        super.removeView(view);
-        try {
-            n41Var.dismiss();
-        } catch (Exception unused) {
-        }
-        u51.h(n41Var.a);
-    }
+    boolean f(int i);
 
-    public void setTouchable(boolean z) {
-        n41 n41Var = this.a;
-        WindowManager.LayoutParams layoutParams = n41Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (!z) {
-            layoutParams.flags = i | 16;
-        } else {
-            layoutParams.flags = i & (-17);
-        }
-        n41Var.getWindow().setAttributes(layoutParams);
-    }
+    void g(q51 q51Var);
+
+    int h(int i);
 }

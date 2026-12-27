@@ -1,55 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sm5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class sm5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final um5 b;
+    public final wm5 b;
 
-    public sm5(um5 um5Var, byte b) {
+    public sm5(wm5 wm5Var, byte b) {
         this.a = b;
-        this.b = um5Var;
+        this.b = wm5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
-        um5 um5Var = this.b;
+        wm5 wm5Var = this.b;
         switch (b) {
             case 0:
-                um5Var.I = false;
-                um5Var.invalidate();
-                return;
-            case 1:
-                tm5 tm5Var = um5Var.e0;
-                if (!um5Var.c0) {
-                    f = 1.0f;
-                }
-                um5Var.d0 = f;
-                tm5Var.setAlpha(f);
-                if (um5Var.c0) {
-                    i = 8;
-                }
-                tm5Var.setVisibility(i);
-                um5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                um5Var.K0 = null;
-                qm5 qm5Var = um5Var.a;
-                qm5Var.setRotationY(0.0f);
-                if (!um5Var.L0) {
-                    qm5Var.d.a();
+                wm5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wm5Var.i();
+                um5 um5Var = wm5Var.a;
+                if (um5Var.getParent() != null) {
+                    wm5Var.n.updateViewLayout(um5Var, wm5Var.s);
                     return;
                 }
                 return;
-            case 3:
-                um5Var.I = false;
-                return;
             default:
-                um5Var.I = false;
+                wm5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                um5 um5Var2 = wm5Var.a;
+                if (um5Var2.getParent() != null) {
+                    wm5Var.n.updateViewLayout(um5Var2, wm5Var.s);
+                    return;
+                }
                 return;
         }
     }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface dnf {
+public final class dnf extends ebf {
 }

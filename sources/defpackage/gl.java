@@ -1,9 +1,10 @@
 package defpackage;
-public final class gl extends xu9 {
-    public final float c;
+public final class gl {
+    public final byte[] a;
+    public final int b;
 
-    public gl(float f, float f2, float f3) {
-        super(f, f2);
-        this.c = f3;
+    public gl(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
     }
 }

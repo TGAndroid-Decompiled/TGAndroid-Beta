@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class r7g {
-    public static final int a = 0;
+public final class r7g implements t68 {
+    public static final r7g a = new Object();
 
     static {
-        try {
-            q7g q7gVar = (q7g) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

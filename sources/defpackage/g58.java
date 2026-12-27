@@ -1,60 +1,31 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-public final class g58 implements Runnable {
-    public final NotificationsSettingsActivity a;
-    public final byte b;
-    public final boolean c;
-    public final g48 d;
-    public final int e;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.tl.TL_stars;
+public final class g58 implements ToDoubleFunction {
+    public final byte a;
 
-    public g58(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, g48 g48Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
-        this.c = z;
-        this.d = g48Var;
-        this.e = i2;
+    public g58(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void run() {
-        int i;
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
-            }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b != 4 && b != 5) {
-            t48 notificationsController = notificationsSettingsActivity.getNotificationsController();
-            if (!z) {
-                i = 0;
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            notificationsController.U(b, i);
-        } else {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((t9c) obj).rating;
+            case 1:
+                return ((t9c) obj).rating;
+            case 2:
+                return ((t9c) obj).rating;
+            case 3:
+                return iab.V0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return iab.V0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return iab.V0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((lme) obj).a;
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
     }
 }

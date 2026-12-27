@@ -1,7 +1,9 @@
 package defpackage;
+public final class s36 extends a6f {
+    public final int b;
 
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public abstract class s36 extends FrameLayout {
-    public abstract void setImageReceiver(ImageReceiver imageReceiver);
+    public s36(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
+    }
 }

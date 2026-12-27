@@ -1,77 +1,46 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
-public abstract class b2e {
-    public static final Object a = new Object();
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class b2e extends FrameLayout implements hrd {
+    public boolean a;
+    public vg0 b;
+    public TextView c;
+    public TextView d;
 
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th == null) {
-            replace = null;
-        } else {
-            synchronized (a) {
-                Throwable th2 = th;
-                while (true) {
-                    if (th2 != null) {
-                        if (th2 instanceof UnknownHostException) {
-                            replace = "UnknownHostException (no network)";
-                            break;
-                        }
-                        th2 = th2.getCause();
-                    } else {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
-                        break;
-                    }
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.W8));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(an.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ord.h0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        vg0 vg0Var = this.b;
+        if (vg0Var != null) {
+            try {
+                if (vg0Var.getImageReceiver() != null && (vg0Var.getImageReceiver().s() instanceof ix4)) {
+                    ((ix4) vg0Var.getImageReceiver().s()).a(ord.v0(null, ord.W8, false));
+                    vg0Var.invalidate();
                 }
+            } catch (Exception e) {
+                mk4.g(e, true);
             }
-        }
-        if (!TextUtils.isEmpty(replace)) {
-            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
-        }
-        return str;
-    }
-
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
-        }
-    }
-
-    public static void c(String str, String str2, Exception exc) {
-        synchronized (a) {
-            Log.d(str, a(str2, exc));
-        }
-    }
-
-    public static void d(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
-        }
-    }
-
-    public static void e(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
-        }
-    }
-
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
-        }
-    }
-
-    public static void g(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void h(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
         }
     }
 }

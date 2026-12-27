@@ -1,24 +1,17 @@
 package defpackage;
-public final class iwf implements r98 {
-    public final byte a;
-    public final ng4[] b;
+public final class iwf implements t68 {
+    public static final iwf a = new Object();
 
-    public iwf(ng4[] ng4VarArr, byte b) {
-        this.a = b;
-        this.b = ng4VarArr;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
     }
 
     @Override
-    public final ng4[] a() {
-        byte b = this.a;
-        ng4[] ng4VarArr = this.b;
-        switch (b) {
-            case 0:
-                ng4[] ng4VarArr2 = s98.a;
-                return ng4VarArr;
-            default:
-                ng4[] ng4VarArr3 = s98.a;
-                return ng4VarArr;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

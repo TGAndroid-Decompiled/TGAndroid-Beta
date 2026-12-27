@@ -1,72 +1,72 @@
 package defpackage;
-public final class fi2 implements Runnable {
-    public final byte a;
-    public final hi2 b;
 
-    public fi2(hi2 hi2Var, byte b) {
-        this.a = b;
-        this.b = hi2Var;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.util.ArrayList;
+public final class fi2 implements rsd {
+    public boolean a = false;
+    public final ti2 b;
+
+    public fi2(ti2 ti2Var) {
+        this.b = ti2Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        int i;
-        byte b;
-        byte b2 = this.a;
-        hi2 hi2Var = this.b;
-        switch (b2) {
-            case 0:
-                hi2Var.c(true);
-                return;
-            default:
-                hi2Var.e = hi2Var.b();
-                byte b3 = hi2Var.f;
-                byte b4 = hi2Var.h;
-                wx1 wx1Var = hi2Var.a;
-                if (hi2Var.b == null) {
-                    if (wx1Var.getUserConfig().e() == wx1Var.a()) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        i = 3;
-                    } else {
-                        i = 0;
-                    }
-                    ?? bl9Var = new bl9(i, wx1Var.getCurrentAccount(), wx1Var.getResourceProvider(), hi2Var.getContext(), hi2Var.a);
-                    bl9Var.q1 = 1.0f;
-                    bl9Var.setWillNotDraw(false);
-                    hi2Var.b = bl9Var;
-                    int M = cn.M(4.0f);
-                    if (uo6.a0) {
-                        b = 0;
-                    } else {
-                        b = b4;
-                    }
-                    int i2 = M + b;
-                    int M2 = cn.M(4.0f);
-                    int M3 = cn.M(4.0f);
-                    if (!uo6.a0) {
-                        b4 = 0;
-                    }
-                    bl9Var.setPadding(i2, M2, M3 + b4, cn.M(b3));
-                    hi2Var.b.setDelegate(new bw6(hi2Var));
-                    hi2Var.b.setClipChildren(false);
-                    hi2Var.b.setClipToPadding(false);
-                    hi2Var.addView(hi2Var.b, eff.e(-2, b3 + 70, 5));
+    public final void a(float f) {
+        ArrayList arrayList;
+        ti2 ti2Var = this.b;
+        ri2 ri2Var = ti2Var.p1;
+        if (f == 0.0f && !this.a) {
+            if (ri2Var != null && (arrayList = ri2Var.d) != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((si2) obj).c = ti2Var.F1 ? 1 : 0;
                 }
-                hi2Var.c(false);
-                if (hi2Var.b.isEnabled()) {
-                    hi2Var.y = true;
-                    hi2Var.b.m(hi2Var.e, wx1Var.x8, true);
-                    hi2Var.b.p(false);
-                    return;
+            }
+            if (!ti2Var.H1) {
+                for (int i2 = 0; i2 < ri2Var.b(); i2++) {
+                    ((si2) ri2Var.d.get(i2)).getClass();
                 }
-                hi2Var.y = false;
-                hi2Var.b.setTransitionProgress(1.0f);
-                return;
+            }
+            this.a = true;
         }
+        qj9 qj9Var = ti2Var.x1;
+        int i3 = ord.xi;
+        int u0 = ord.u0(i3, ti2Var.K0);
+        ti2Var.c2 = u0;
+        qj9Var.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+        ti2Var.u0(ord.u0(ord.U6, ti2Var.K0));
+        if (ti2Var.H1) {
+            for (int i4 = 0; i4 < ri2Var.b(); i4++) {
+                ((si2) ri2Var.d.get(i4)).getClass();
+            }
+        }
+        if (f == 1.0f && this.a) {
+            ti2Var.H1 = false;
+            this.a = false;
+        }
+        ti2Var.P0();
+        pga pgaVar = ti2Var.R1;
+        if (pgaVar != null) {
+            int M = an.M(0.0f);
+            int u02 = ord.u0(ord.X5, ti2Var.K0);
+            int p = gr2.p(ord.u0(i3, ti2Var.K0), 76);
+            pgaVar.setBackground(ord.h0(M, M, M, M, u02, p, p));
+        }
+        ip ipVar = ti2Var.S1;
+        if (ipVar != null) {
+            ipVar.setTextColor(ord.u0(i3, ti2Var.K0));
+        }
+        int u03 = ord.u0(ord.b5, ti2Var.K0);
+        ti2Var.d2 = u03;
+        ti2Var.p0(u03);
+    }
+
+    @Override
+    public final void b() {
+        this.b.D0();
     }
 }

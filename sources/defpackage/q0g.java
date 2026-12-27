@@ -1,17 +1,17 @@
 package defpackage;
-public final class q0g {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public long f;
+public final class q0g implements t68 {
+    public static final q0g a = new Object();
 
-    public q0g(ryf ryfVar) {
-        this.a = ryfVar.a;
-        this.b = ryfVar.b;
-        this.c = ryfVar.c;
-        this.d = ryfVar.d;
-        this.e = ryfVar.e;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

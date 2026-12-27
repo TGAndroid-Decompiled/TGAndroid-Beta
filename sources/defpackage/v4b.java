@@ -1,20 +1,25 @@
 package defpackage;
-public final class v4b extends w13 {
-    public ix7 a;
-    public boolean b;
-    public Object c;
-    public final x4b d;
-    public int e;
 
-    public v4b(x4b x4bVar, v13 v13Var) {
-        super(v13Var);
-        this.d = x4bVar;
-    }
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class v4b {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final Drawable b;
+    public final Drawable c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, this);
+    public v4b(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
+        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
+        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
     }
 }

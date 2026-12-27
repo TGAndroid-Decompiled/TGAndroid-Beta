@@ -1,98 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class i2c extends FrameLayout {
-    public final l2c a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class i2c extends TLObject {
+    public static final int a = 0;
+    public int date;
+    private int flags;
+    public TLRPC.Peer peer;
+    public long requested_by;
+    public boolean visible;
 
-    public i2c(l2c l2cVar, View view, boolean z) {
-        super(l2cVar.getContext());
-        this.d = false;
-        this.e = true;
-        this.a = l2cVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(cn.M(12.66f), cn.M(9.33f), cn.M(12.66f), cn.M(9.33f));
-        }
-        addView(view, eff.c(-1.0f, -1));
+    @Override
+    public final String getName() {
+        return "communityPeerRequest";
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        Path path;
-        float f4;
-        Path path2;
-        Path path3;
-        boolean z = this.b;
-        l2c l2cVar = this.a;
-        if (!z && !this.c) {
-            float f5 = l2cVar.h;
-            float f6 = l2cVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, l2cVar.e);
-        } else {
-            canvas2 = canvas;
-            float M = cn.M(10.0f);
-            float[] fArr = l2cVar.c;
-            float f7 = l2cVar.h;
-            boolean z2 = this.b;
-            if (z2 && this.d) {
-                f = M;
-            } else {
-                f = 0.0f;
-            }
-            fArr[1] = f;
-            fArr[0] = f;
-            if (z2 && this.e) {
-                f2 = M;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            boolean z3 = this.c;
-            if (z3 && this.e) {
-                f3 = M;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (!z3 || !this.d) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = l2cVar.b;
-            path.rewind();
-            RectF rectF = cn.P;
-            float width = getWidth() - f7;
-            float height = getHeight();
-            if (this.c) {
-                f4 = -1.0f;
-            } else {
-                f4 = 1.0f;
-            }
-            rectF.set(f7, f7, width, (f4 * f7) + height);
-            if (!this.e) {
-                rectF.right += l2cVar.f;
-            }
-            path2 = l2cVar.b;
-            path2.addRoundRect(rectF, l2cVar.c, Path.Direction.CW);
-            path3 = l2cVar.b;
-            canvas2.drawPath(path3, l2cVar.e);
-        }
-        super.onDraw(canvas2);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.visible = TLObject.hasFlag(readInt32, 1);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requested_by = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2078997125);
+        int flag = TLObject.setFlag(this.flags, 1, this.visible);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.requested_by);
+        outputSerializedData.writeInt32(this.date);
     }
 }

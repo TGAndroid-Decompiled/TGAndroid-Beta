@@ -1,17 +1,29 @@
 package defpackage;
-public final class l6f implements k68 {
-    public static final l6f a = new Object();
+
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+public abstract class l6f {
+    public static final n6f a;
 
     static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+        tee teeVar;
+        try {
+            teeVar = new tee((WebViewProviderFactoryBoundaryInterface) g11.a(WebViewProviderFactoryBoundaryInterface.class, ibh.a()), (byte) 2);
+        } catch (ClassNotFoundException unused) {
+            teeVar = new Object();
+        } catch (IllegalAccessException e) {
+            e = e;
+            zwd.j(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            zwd.j(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            zwd.j(e);
+            return;
         }
-        throw new ClassCastException();
+        a = teeVar;
     }
 }

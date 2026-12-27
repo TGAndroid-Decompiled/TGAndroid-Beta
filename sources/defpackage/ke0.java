@@ -1,201 +1,448 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public abstract class ke0 extends FrameLayout {
-    public final je0 H;
-    public rn a;
-    public rn b;
-    public yg0 c;
-    public yg0 d;
-    public gd5 e;
-    public gd5 f;
-    public final TextView h;
-    public final TLRPC.TL_emojiList n;
-    public final int r;
-    public int s;
-    public int w;
-    public float x;
-    public boolean y;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.a;
+public abstract class ke0 extends View implements ha9 {
+    public final GradientDrawable[] H;
+    public final boolean[] I;
+    public final float[] J;
+    public float K;
+    public float[] L;
+    public long M;
+    public float N;
+    public int O;
+    public float P;
+    public int Q;
+    public float R;
+    public int S;
+    public la9 T;
+    public final TextPaint U;
+    public float V;
+    public int W;
+    public final RectF a;
+    public String a0;
+    public byte b;
+    public final Rect c;
+    public final Rect d;
+    public final RectF e;
+    public final GradientDrawable f;
+    public final GradientDrawable h;
+    public final float[] n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    Path x;
+    public final RectF y;
 
     public ke0(Context context) {
         super(context);
-        int i = yuc.w0;
-        this.r = i;
-        this.s = 0;
-        this.w = 0;
-        this.x = 1.0f;
-        this.H = new je0((k92) this);
-        TLRPC.TL_emojiList a = a(i);
-        this.n = a;
-        this.c = new yg0(context);
-        this.d = new yg0(context);
-        addView(this.c, eff.e(50, 50, 1));
-        addView(this.d, eff.e(50, 50, 1));
-        if (!a.document_id.isEmpty()) {
-            rn rnVar = new rn(4, i, a.document_id.get(0).longValue());
-            this.a = rnVar;
-            this.c.setAnimatedEmojiDrawable(rnVar);
-            b();
+        GradientDrawable.Orientation orientation;
+        this.a = new RectF();
+        this.b = (byte) 1;
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new RectF();
+        this.n = new float[]{0.0f, 1.0f};
+        this.x = new Path();
+        this.y = new RectF();
+        this.H = new GradientDrawable[2];
+        this.I = new boolean[2];
+        this.J = new float[2];
+        this.K = 0.0f;
+        this.L = null;
+        this.O = -1;
+        this.S = 1;
+        this.W = -1;
+        Paint paint = new Paint(1);
+        this.s = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.w = paint2;
+        paint2.setColor(-1);
+        GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{1107296256, 0});
+        this.f = gradientDrawable;
+        gradientDrawable.setShape(0);
+        GradientDrawable gradientDrawable2 = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{1107296256, 0});
+        this.h = gradientDrawable2;
+        gradientDrawable2.setShape(0);
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                orientation = GradientDrawable.Orientation.LEFT_RIGHT;
+            } else {
+                orientation = GradientDrawable.Orientation.RIGHT_LEFT;
+            }
+            this.H[i] = new GradientDrawable(orientation, new int[]{838860800, 0});
+            this.H[i].setShape(0);
         }
-        int[] iArr = ie0.i0[this.s];
-        int i2 = iArr[0];
-        int i3 = iArr[1];
-        int i4 = iArr[2];
-        int i5 = iArr[3];
-        gd5 gd5Var = new gd5();
-        this.e = gd5Var;
-        gd5Var.d(i2, i3, i4, i5);
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setTextSize(1, 12.0f);
-        f8c.X(textView, d7c.D7, null);
-        textView.setTypeface(cn.o());
-        textView.setGravity(17);
-        textView.setText(uo6.M0(2131743246, null));
-        addView(textView, eff.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        Paint paint3 = new Paint(1);
+        this.r = paint3;
+        paint3.setColor(-16777216);
+        paint3.setAlpha(66);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setDuration(250L);
+        ofFloat.setInterpolator(d93.j);
+        ofFloat.addUpdateListener(new f0(this, (byte) 13));
+        ofFloat.addListener(new g0(this, (byte) 20));
+        TextPaint textPaint = new TextPaint(1);
+        this.U = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTypeface(Typeface.SANS_SERIF);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(an.O(15.0f));
     }
 
-    public static TLRPC.TL_emojiList a(int i) {
-        TLRPC.TL_emojiList tL_emojiList = i57.e0(i).Q1;
-        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
-            return tL_emojiList;
+    private String getCurrentTitle() {
+        if (this.W != this.T.getCurrentItem()) {
+            this.a0 = ((String) this.T.getAdapter().d(this.T.getCurrentItem())).toString();
+            this.W = this.T.getCurrentItem();
         }
-        ArrayList u0 = i57.e0(i).u0(5);
-        TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
-        if (u0.isEmpty()) {
-            ArrayList arrayList = i57.e0(i).w0[1];
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
-                TLRPC.Document document = stickerSetCovered.cover;
-                if (document != null) {
-                    tL_emojiList2.document_id.add(Long.valueOf(document.id));
-                } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
-                    if (!tL_stickerSetFullCovered.documents.isEmpty()) {
-                        tL_emojiList2.document_id.add(Long.valueOf(tL_stickerSetFullCovered.documents.get(0).id));
+        return this.a0;
+    }
+
+    @Override
+    public final void a() {
+        Arrays.fill(this.I, false);
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void b(boolean z) {
+        this.I[!z ? 1 : 0] = true;
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void d() {
+        invalidate();
+    }
+
+    public la9 getProfileGalleryView() {
+        return this.T;
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        float[] fArr;
+        float f;
+        float[] fArr2;
+        Paint paint;
+        boolean z;
+        float f2;
+        float f3;
+        int i;
+        boolean z2;
+        boolean z3;
+        float[] fArr3;
+        Paint paint2;
+        Paint paint3;
+        int i2;
+        float f4;
+        float f5;
+        Paint paint4;
+        int i3 = 0;
+        while (true) {
+            fArr = this.J;
+            f = 0.0f;
+            if (i3 >= 2) {
+                break;
+            }
+            float f6 = fArr[i3];
+            if (f6 > 0.0f) {
+                GradientDrawable[] gradientDrawableArr = this.H;
+                gradientDrawableArr[i3].setAlpha((int) (f6 * 255.0f));
+                gradientDrawableArr[i3].draw(canvas);
+            }
+            i3++;
+        }
+        this.f.draw(canvas);
+        Rect rect = this.c;
+        Paint paint5 = this.r;
+        canvas.drawRect(rect, paint5);
+        int realCount = this.T.getRealCount();
+        this.Q = this.T.getRealPosition();
+        float[] fArr4 = this.L;
+        if (fArr4 == null || fArr4.length != realCount) {
+            float[] fArr5 = new float[realCount];
+            this.L = fArr5;
+            Arrays.fill(fArr5, 0.0f);
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.M;
+        j = (j < 0 || j > 20) ? 17L : 17L;
+        this.M = elapsedRealtime;
+        float f7 = 1.0f;
+        if (realCount > 1 && realCount <= 20) {
+            byte b = this.b;
+            if (b == 0) {
+                this.K = 0.0f;
+                this.b = (byte) 3;
+                b = 3;
+            } else if (b == 1) {
+                this.K = 0.0f;
+                this.b = (byte) 2;
+                b = 2;
+            }
+            f2 = 180.0f;
+            Paint paint6 = this.w;
+            f3 = 8.0f;
+            Paint paint7 = this.s;
+            if (b == 2) {
+                paint7.setAlpha((int) (this.K * 85.0f));
+                paint6.setAlpha((int) (this.K * 255.0f));
+            }
+            z = true;
+            int E = g19.E((realCount - 1) << 1, getMeasuredWidth() - an.M(10.0f), realCount);
+            int M = an.M(8.0f);
+            int i4 = 0;
+            z2 = false;
+            while (i4 < realCount) {
+                int M2 = (E * i4) + an.M((i4 << 1) + 5);
+                int i5 = this.O;
+                float f8 = f;
+                RectF rectF = this.e;
+                if (i4 == i5 && Math.abs(this.N - f7) > 1.0E-4f) {
+                    float f9 = this.N;
+                    canvas.save();
+                    float f10 = f7;
+                    float f11 = M2;
+                    fArr3 = fArr;
+                    float f12 = M;
+                    paint3 = paint6;
+                    float f13 = M2 + E;
+                    paint2 = paint5;
+                    canvas.clipRect((E * f9) + f11, f12, f13, an.M(2.0f) + M);
+                    rectF.set(f11, f12, f13, an.M(2.0f) + M);
+                    paint7.setAlpha((int) (this.K * 85.0f));
+                    canvas.drawRoundRect(rectF, an.M(f10), an.M(f10), paint7);
+                    canvas.restore();
+                    f4 = f9;
+                    i2 = 80;
+                    z2 = true;
+                } else {
+                    fArr3 = fArr;
+                    paint2 = paint5;
+                    paint3 = paint6;
+                    float f14 = f7;
+                    i2 = 85;
+                    if (i4 == this.Q) {
+                        if (this.T.I()) {
+                            float currentItemProgress = this.T.getCurrentItemProgress();
+                            this.P = currentItemProgress;
+                            if ((currentItemProgress <= f8 && this.T.J()) || this.R > f8) {
+                                float f15 = this.R;
+                                int i6 = this.S;
+                                f5 = currentItemProgress;
+                                float f16 = (((float) (i6 * j)) / 500.0f) + f15;
+                                this.R = f16;
+                                if (f16 > f14) {
+                                    this.R = f14;
+                                    this.S = i6 * (-1);
+                                } else if (f16 <= f8) {
+                                    this.R = f8;
+                                    this.S = i6 * (-1);
+                                }
+                            } else {
+                                f5 = currentItemProgress;
+                            }
+                            rectF.set(M2, M, M2 + E, an.M(2.0f) + M);
+                            paint7.setAlpha((int) (((this.R * 48.0f) + 85.0f) * this.K));
+                            canvas.drawRoundRect(rectF, an.M(1.0f), an.M(1.0f), paint7);
+                            f4 = f5;
+                            z2 = true;
+                            i2 = 80;
+                        } else {
+                            this.P = f14;
+                        }
                     }
+                    f4 = 1.0f;
+                }
+                float f17 = M2;
+                rectF.set(f17, M, (E * f4) + f17, an.M(2.0f) + M);
+                if (i4 != this.Q) {
+                    if (this.b == 3) {
+                        paint7.setAlpha((int) (an.Y1(d93.j.getInterpolation(this.L[i4]), i2, 255) * this.K));
+                    }
+                } else {
+                    this.L[i4] = 0.75f;
+                }
+                float M3 = an.M(1.0f);
+                float M4 = an.M(1.0f);
+                if (i4 == this.Q) {
+                    paint4 = paint3;
+                } else {
+                    paint4 = paint7;
+                }
+                canvas.drawRoundRect(rectF, M3, M4, paint4);
+                i4++;
+                fArr = fArr3;
+                paint6 = paint3;
+                paint5 = paint2;
+                f = 0.0f;
+                f7 = 1.0f;
+            }
+            fArr2 = fArr;
+            paint = paint5;
+            byte b2 = this.b;
+            if (b2 == 2) {
+                float f18 = this.K;
+                if (f18 < 1.0f) {
+                    float f19 = (((float) j) / 180.0f) + f18;
+                    this.K = f19;
+                    if (f19 > 1.0f) {
+                        this.K = 1.0f;
+                    }
+                    z2 = true;
+                } else {
+                    this.b = (byte) 3;
+                }
+            } else if (b2 == 3) {
+                int i7 = 0;
+                while (true) {
+                    float[] fArr6 = this.L;
+                    if (i7 >= fArr6.length) {
+                        break;
+                    }
+                    if (i7 != this.Q) {
+                        float f20 = fArr6[i7];
+                        if (f20 > 0.0f) {
+                            float f21 = f20 - (((float) j) / 500.0f);
+                            fArr6[i7] = f21;
+                            if (f21 <= 0.0f) {
+                                fArr6[i7] = 0.0f;
+                                if (i7 == this.O) {
+                                    this.O = -1;
+                                }
+                            }
+                            z2 = true;
+                            i7++;
+                        }
+                    }
+                    if (i7 == this.O) {
+                        this.O = -1;
+                    }
+                    i7++;
                 }
             }
+            i = 20;
         } else {
-            for (int i3 = 0; i3 < u0.size(); i3++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i3);
-                if (!tL_messages_stickerSet.documents.isEmpty()) {
-                    tL_emojiList2.document_id.add(Long.valueOf(tL_messages_stickerSet.documents.get(Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size())).id));
+            fArr2 = fArr;
+            paint = paint5;
+            z = true;
+            f2 = 180.0f;
+            f3 = 8.0f;
+            i = 20;
+            z2 = false;
+        }
+        if (realCount > i || this.V != 0.0f) {
+            String currentTitle = getCurrentTitle();
+            TextPaint textPaint = this.U;
+            float measureText = textPaint.measureText(currentTitle);
+            float measuredWidth = getMeasuredWidth() - an.M(f3);
+            RectF rectF2 = this.a;
+            rectF2.right = measuredWidth;
+            rectF2.left = measuredWidth - (an.O(16.0f) + measureText);
+            float M5 = an.M(f3);
+            rectF2.top = M5;
+            rectF2.bottom = M5 + an.M(26.0f);
+            float O = an.O(12.0f);
+            canvas.save();
+            if (realCount > 20) {
+                z3 = z;
+            } else {
+                z3 = false;
+            }
+            float f22 = this.V;
+            if (z3) {
+                if (f22 != 1.0f) {
+                    f22 += ((float) j) / 150.0f;
+                    this.V = f22;
+                }
+            } else if (f22 != 0.0f) {
+                f22 -= ((float) j) / 150.0f;
+                this.V = f22;
+            }
+            if (f22 >= 1.0f) {
+                this.V = 1.0f;
+            } else if (f22 <= 0.0f) {
+                this.V = 0.0f;
+            } else {
+                invalidate();
+            }
+            float f23 = this.V;
+            canvas.scale(f23, f23, rectF2.centerX(), rectF2.centerY());
+            canvas.drawRoundRect(rectF2, O, O, paint);
+            canvas.drawText(getCurrentTitle(), rectF2.centerX(), an.O(18.5f) + rectF2.top, textPaint);
+            canvas.restore();
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (this.I[i8]) {
+                float f24 = fArr2[i8];
+                if (f24 < 1.0f) {
+                    float f25 = (((float) j) / f2) + f24;
+                    fArr2[i8] = f25;
+                    if (f25 > 1.0f) {
+                        fArr2[i8] = 1.0f;
+                    }
+                    z2 = z;
+                }
+            } else {
+                float f26 = fArr2[i8];
+                if (f26 > 0.0f) {
+                    float f27 = f26 - (((float) j) / f2);
+                    fArr2[i8] = f27;
+                    if (f27 < 0.0f) {
+                        fArr2[i8] = 0.0f;
+                    }
+                    z2 = z;
                 }
             }
         }
-        return tL_emojiList2;
-    }
-
-    public final void b() {
-        if (this.y) {
-            return;
+        if (z2) {
+            postInvalidateOnAnimation();
         }
-        int i = this.w + 1;
-        TLRPC.TL_emojiList tL_emojiList = this.n;
-        if (i > tL_emojiList.document_id.size() - 1) {
-            this.y = true;
-            return;
-        }
-        rn rnVar = new rn(4, this.r, tL_emojiList.document_id.get(i).longValue());
-        this.b = rnVar;
-        rnVar.m = true;
-        rnVar.t();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        yg0 yg0Var;
-        gd5 gd5Var = this.e;
-        if (gd5Var != null) {
-            gd5Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        gd5 gd5Var2 = this.f;
-        if (gd5Var2 != null) {
-            gd5Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        }
-        float f = this.x;
-        if (f == 1.0f) {
-            this.e.c.setAlpha(255);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.c.setAlpha(1.0f);
-            this.c.setScaleX(1.0f);
-            this.c.setScaleY(1.0f);
-            this.d.setAlpha(0.0f);
-        } else {
-            float interpolation = k93.f.getInterpolation(f);
-            this.e.c.setAlpha(255);
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
-            this.f.c.setAlpha((int) (255.0f * interpolation));
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.f.c);
-            this.x += 0.064f;
-            float f2 = 1.0f - interpolation;
-            this.c.setAlpha(f2);
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
-            this.c.setPivotY(0.0f);
-            this.d.setAlpha(interpolation);
-            this.d.setScaleX(interpolation);
-            this.d.setScaleY(interpolation);
-            this.d.setPivotY(yg0Var.getMeasuredHeight());
-            if (this.x > 1.0f) {
-                this.x = 1.0f;
-                this.e = this.f;
-                yg0 yg0Var2 = this.c;
-                this.c = this.d;
-                this.d = yg0Var2;
-            }
-            invalidate();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public rn getAnimatedEmoji() {
-        return this.a;
-    }
-
-    public de0 getBackgroundGradient() {
-        ?? obj = new Object();
-        int[] iArr = ie0.i0[this.s];
-        obj.c = iArr[0];
-        obj.d = iArr[1];
-        obj.e = iArr[2];
-        obj.f = iArr[3];
-        return obj;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cn.h3(this.H, 1000L);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cn.r(this.H);
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
+    public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        int top = this.h.getTop();
-        int i3 = (int) (top * 0.7f);
-        int i4 = (int) ((top - i3) * 0.7f);
-        ViewGroup.LayoutParams layoutParams = this.c.getLayoutParams();
-        this.c.getLayoutParams().height = i3;
-        layoutParams.width = i3;
-        ViewGroup.LayoutParams layoutParams2 = this.d.getLayoutParams();
-        this.d.getLayoutParams().height = i3;
-        layoutParams2.width = i3;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).topMargin = i4;
-        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = i4;
+        this.x.reset();
+        RectF rectF = this.y;
+        rectF.set(0.0f, 0.0f, getMeasuredHeight(), getMeasuredWidth());
+        this.x.addRoundRect(rectF, new float[]{an.M(13.0f), an.M(13.0f), an.M(13.0f), an.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        Rect rect = this.c;
+        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
+        Rect rect2 = this.d;
+        rect2.set(0, (int) (i2 - (an.M(72.0f) * 0.5f)), i, i2);
+        this.f.setBounds(0, rect.bottom, i, an.M(16.0f) + currentActionBarHeight);
+        this.h.setBounds(0, (i2 - an.M(72.0f)) - an.M(24.0f), i, rect2.top);
+        GradientDrawable[] gradientDrawableArr = this.H;
+        int i5 = i / 5;
+        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
+        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
+    }
+
+    public void setProfileGalleryView(la9 la9Var) {
+        this.T = la9Var;
+    }
+
+    @Override
+    public void c() {
     }
 }

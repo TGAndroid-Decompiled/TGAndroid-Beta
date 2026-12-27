@@ -1,506 +1,219 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.provider.Settings;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.SharedPreferences;
+import android.util.Base64;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class e4b extends FrameLayout {
-    public int H;
-    public final Paint I;
-    public final Paint J;
-    public final Paint K;
-    public boolean L;
-    public boolean M;
-    public boolean N;
-    public float O;
-    public boolean P;
-    public long Q;
-    public Runnable R;
-    public cxc S;
-    public boolean T;
-    public long U;
-    public float V;
-    public float W;
-    public float a;
-    public float a0;
-    public iz8 b;
-    public float b0;
-    public final ap8 c;
-    public boolean c0;
-    public kf7 d;
-    public final rp d0;
-    public t7 e;
-    public final RectF e0;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final RectF f0;
-    public final RectF g0;
-    public ho0 h;
-    public final RectF h0;
-    public final RectF i0;
-    public final float[] j0;
-    private final Path k0;
-    private final Path l0;
-    public final ArrayList m0;
-    public kf7 n;
-    public float n0;
-    public float o0;
-    public float p0;
-    public int q0;
-    public final WeakHashMap r;
-    public int r0;
-    public boolean s;
-    public final int[] s0;
-    public final float[] t0;
-    public final RectF u0;
-    public boolean w;
-    public boolean x;
-    public int y;
+import java.util.HashSet;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class e4b {
+    public static final String[] j = {"AUTH_KEY_UNREGISTERED", "SESSION_REVOKED", "USER_DEACTIVATED", "BAD_REQUEST", "UNAUTHORIZED", "INTERNAL"};
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public TL_account.inputSimBindDiagnosticEvent i;
 
-    public e4b(Context context) {
-        super(context);
-        this.a = 1.0f;
-        this.c = new ap8(this, (byte) 20);
-        this.r = new WeakHashMap();
-        this.I = new Paint(1);
-        this.J = new Paint(1);
-        Paint paint = new Paint();
-        this.K = paint;
-        this.d0 = new rp((int[]) null);
-        this.e0 = new RectF();
-        this.f0 = new RectF();
-        this.g0 = new RectF();
-        this.h0 = new RectF();
-        this.i0 = new RectF();
-        this.j0 = new float[8];
-        this.k0 = new Path();
-        this.l0 = new Path();
-        this.m0 = new ArrayList();
-        this.s0 = new int[2];
-        this.t0 = new float[2];
-        this.u0 = new RectF();
-        setWillNotDraw(false);
-        setClipChildren(false);
-        setVisibility(8);
-        paint.setColor(-16777216);
+    public e4b(int i) {
+        this.a = i;
     }
 
-    private float getAnimatorDurationScale() {
-        if (Build.VERSION.SDK_INT >= 33) {
-            return ValueAnimator.getDurationScale();
-        }
-        try {
-            return Settings.Global.getFloat(getContext().getContentResolver(), "animator_duration_scale", 1.0f);
-        } catch (Exception unused) {
-            return 1.0f;
-        }
-    }
-
-    private int getRawContentBottom() {
-        int i;
-        int i2 = (int) this.e0.bottom;
-        if (this.d.d()) {
-            i = cn.M(6.0f);
-        } else {
-            i = 0;
-        }
-        return this.d.getMenuExtraBelow() + i2 + i;
-    }
-
-    private int getRawContentTop() {
-        int menuShiftY = this.d.getMenuShiftY() + ((int) this.e0.top);
-        return Math.max(Math.min(menuShiftY, 0), menuShiftY - this.d.getMenuRise());
-    }
-
-    public static void i(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f5 >= 1.0f) {
-            canvas.save();
-        } else {
-            canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
-        }
-    }
-
-    public static float j(float f, float f2, float f3) {
-        float l = Utilities.l((f3 - f) / (f2 - f));
-        return bxb.B(l, 2.0f, 3.0f, l * l);
-    }
-
-    public static double k(double d, double d2, double d3) {
-        if (d <= 0.0d) {
-            return 0.0d;
-        }
-        double d4 = 6.283185307179586d / d3;
-        double d5 = 1.0d - (d2 * d2);
-        double sqrt = Math.sqrt(d5) * d4;
-        double d6 = sqrt * d;
-        return 1.0d - (((Math.sin(d6) * (d2 / Math.sqrt(d5))) + Math.cos(d6)) * Math.exp(((-d2) * d4) * d));
-    }
-
-    private void setAnimating(boolean z) {
-        if (this.c0 == z) {
-            return;
-        }
-        this.c0 = z;
-        rp rpVar = this.d0;
-        if (z) {
-            rpVar.d();
-        } else {
-            rpVar.e();
-        }
-    }
-
-    public final void a(boolean z) {
-        if (!this.L) {
-            if (!this.c0) {
-                return;
-            }
-        } else {
-            this.L = false;
-            if (z && isAttachedToWindow() && isLaidOut()) {
-                l();
-                return;
-            }
-        }
-        e();
-    }
-
-    public final void b(View view) {
-        RectF rectF = this.u0;
-        boolean c = r4d.c(view, this, rectF);
-        float[] fArr = this.t0;
-        if (c) {
-            fArr[0] = rectF.left;
-            fArr[1] = rectF.top;
-            return;
-        }
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-    }
-
-    public final void c(int i) {
-        View rootView = getRootView();
-        WeakHashMap weakHashMap = b3d.a;
-        ipd a = u2d.a(this);
-        if (rootView != null && a != null) {
-            fpd fpdVar = a.a;
-            int[] iArr = this.s0;
-            getLocationInWindow(iArr);
-            int i2 = fpdVar.f(1).b;
-            int i3 = fpdVar.f(10).d;
-            this.q0 = cn.M(8.0f) + Math.max(0, i2 - iArr[1]);
-            this.r0 = Math.min(i, (rootView.getHeight() - i3) - iArr[1]) - cn.M(16.0f);
-            return;
-        }
-        this.q0 = cn.M(8.0f);
-        this.r0 = (i - cn.M(16.0f)) - cn.n;
-    }
-
-    public final void d() {
+    public static String h(TLRPC.TL_error tL_error) {
+        String str;
         boolean z;
-        kf7 kf7Var = this.d;
-        if (kf7Var == null) {
-            return;
+        if (tL_error != null && (str = tL_error.text) != null) {
+            int i = 0;
+            if (!str.matches("FLOOD_WAIT_[0-9]{1,9}") && !str.matches("(SIM_BIND|PHONE_CODE)_[A-Z0-9_]{1,25}")) {
+                z = false;
+            } else {
+                z = true;
+            }
+            while (!z) {
+                if (i < 6) {
+                    z = j[i].equals(str);
+                    i++;
+                } else {
+                    return "other";
+                }
+            }
+            return "error:".concat(str);
         }
-        t7 t7Var = this.e;
-        RectF rectF = this.e0;
-        boolean c = kf7Var.c(t7Var, rectF);
-        this.M = c;
-        if (c && this.d.l(this.e)) {
-            z = true;
+        return null;
+    }
+
+    public final void a(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
+        if (!this.g && f()) {
+            d(inputsimbinddiagnosticevent);
+            l();
+        }
+    }
+
+    public final void b() {
+        this.b.clear();
+        this.h = false;
+        this.c = true;
+        i().edit().remove("queue").remove("flush").apply();
+    }
+
+    public final void c() {
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.b;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            long j2 = currentTimeMillis - ((d4b) arrayList.get(size)).a;
+            if (j2 > 2592000000L || j2 < -2592000000L) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    public final void d(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
+        String str;
+        e();
+        c();
+        d4b d4bVar = new d4b(System.currentTimeMillis(), inputsimbinddiagnosticevent);
+        ArrayList arrayList = this.b;
+        arrayList.add(d4bVar);
+        while (arrayList.size() > 20) {
+            arrayList.remove(0);
+        }
+        String str2 = inputsimbinddiagnosticevent.trigger;
+        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
+            this.h = true;
+        }
+        j();
+        StringBuilder sb = new StringBuilder("queued ");
+        sb.append(inputsimbinddiagnosticevent.trigger);
+        String str3 = "";
+        if (inputsimbinddiagnosticevent.ui_event == null) {
+            str = "";
         } else {
-            z = false;
+            str = "/" + inputsimbinddiagnosticevent.ui_event;
         }
-        this.N = z;
-        b(this.d.getMenuHostView());
-        float[] fArr = this.t0;
-        rectF.offset(fArr[0], fArr[1]);
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4b.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (this.L && keyEvent.getAction() == 1 && keyEvent.getRepeatCount() == 0 && (keyEvent.getKeyCode() == 82 || keyEvent.getKeyCode() == 4)) {
-            a(true);
-            return true;
+        sb.append(str);
+        if (inputsimbinddiagnosticevent.reason != null) {
+            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
         }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4b.dispatchTouchEvent(android.view.MotionEvent):boolean");
+        sb.append(str3);
+        sb.append(", pending ");
+        sb.append(arrayList.size());
+        g(sb.toString());
     }
 
     public final void e() {
-        ArrayList arrayList;
-        ho0 ho0Var = this.h;
-        if (ho0Var != null) {
-            ho0Var.a.setEmpty();
+        ArrayList arrayList = this.b;
+        if (!this.c) {
+            this.c = true;
+            this.h = i().getBoolean("flush", false);
+            SerializedData serializedData = null;
+            String string = i().getString("queue", null);
+            if (string == null) {
+                return;
+            }
+            try {
+                SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
+                try {
+                    int readInt32 = serializedData2.readInt32(true);
+                    for (int i = 0; i < readInt32; i++) {
+                        long readInt64 = serializedData2.readInt64(true);
+                        TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
+                        if (TLdeserialize != null) {
+                            arrayList.add(new d4b(readInt64, TLdeserialize));
+                        }
+                    }
+                    serializedData2.cleanup();
+                } catch (Throwable th) {
+                    th = th;
+                    serializedData = serializedData2;
+                    try {
+                        mk4.g(th, true);
+                        arrayList.clear();
+                        c();
+                    } finally {
+                        if (serializedData != null) {
+                            serializedData.cleanup();
+                        }
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+            }
+            c();
         }
-        setAnimating(false);
-        this.L = false;
-        this.x = false;
-        this.b0 = 0.0f;
-        this.a0 = 0.0f;
-        this.W = 0.0f;
-        clearFocus();
-        setVisibility(8);
+    }
+
+    public final boolean f() {
+        return kq7.w1(this.a).r4.B.f;
+    }
+
+    public final void g(String str) {
+        if (a41.a) {
+            mk4.b("simbind" + this.a + " diag: " + str);
+        }
+    }
+
+    public final SharedPreferences i() {
+        return xr1.l(new StringBuilder("simbind_diag"), this.a, a.b, 0);
+    }
+
+    public final void j() {
+        ArrayList arrayList = this.b;
         int i = 0;
-        while (true) {
-            arrayList = this.m0;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            d4b d4bVar = (d4b) arrayList.get(i);
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = d4bVar.a;
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(d4bVar.b);
-            Drawable drawable = d4bVar.c;
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundDrawable(drawable);
-            if (drawable != null) {
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(d4bVar.d);
-            }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(d4bVar.e, d4bVar.f, d4bVar.g, d4bVar.h);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setEdgeRowsInset(0);
+        if (arrayList.isEmpty()) {
+            this.h = false;
+            i().edit().remove("queue").remove("flush").apply();
+            return;
+        }
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(arrayList.size());
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
             i++;
+            d4b d4bVar = (d4b) obj;
+            serializedData.writeInt64(d4bVar.a);
+            d4bVar.b.serializeToStream(serializedData);
         }
-        arrayList.clear();
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null && actionBarPopupWindow$ActionBarPopupWindowLayout2.getSwipeBack() != null) {
-            this.f.getSwipeBack().setForegroundOnGlass(false);
-        }
-        t7 t7Var = this.e;
-        kf7 kf7Var = this.d;
-        this.e = null;
-        this.d = null;
-        if (kf7Var != null) {
-            kf7Var.b(null, null);
-        }
-        if (t7Var != null) {
-            t7Var.getIconView().setAlpha(1.0f);
-            q7 q7Var = t7Var.U;
-            if (q7Var != null) {
-                q7Var.q();
-            }
-        }
-        if (this.T) {
-            this.T = false;
-            cxc cxcVar = this.S;
-            if (cxcVar != null) {
-                cxcVar.a(Boolean.FALSE);
-            }
-        }
-        Runnable runnable = this.R;
-        if (runnable != null) {
-            this.R = null;
-            runnable.run();
-        }
+        i().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
+        serializedData.cleanup();
     }
 
-    public final boolean f(t7 t7Var) {
-        if (this.e == t7Var) {
-            if (this.L || this.c0) {
-                return true;
-            }
+    public final boolean k(kta ktaVar) {
+        c();
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
             return false;
         }
-        return false;
-    }
-
-    public final boolean g(kf7 kf7Var) {
-        if (this.d == kf7Var && this.e == null) {
-            if (this.L || this.c0) {
-                return true;
-            }
-            return false;
+        ?? tLMethod = new TLMethod();
+        tLMethod.events = new ArrayList<>();
+        HashSet hashSet = new HashSet();
+        for (int i = 0; i < arrayList.size() && i < 20; i++) {
+            tLMethod.events.add(((d4b) arrayList.get(i)).b);
+            hashSet.add(((d4b) arrayList.get(i)).b.event_id);
         }
-        return false;
-    }
-
-    public float getGlassAlpha() {
-        if (this.h == null) {
-            return 1.0f;
-        }
-        return this.O;
-    }
-
-    public t7 getItem() {
-        return this.e;
-    }
-
-    public final void h(defpackage.kf7 r11, defpackage.t7 r12, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4b.h(kf7, t7, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout):void");
+        this.d = true;
+        g("upload " + tLMethod.events.size());
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod, new ui8(this, hashSet, ktaVar, (byte) 18), 2);
+        return true;
     }
 
     public final void l() {
-        this.V = Math.max(this.W, this.a0);
-        this.n0 = this.a0;
-        this.p0 = 0.0f;
-        this.U = 0L;
-        setAnimating(true);
-        invalidate();
-    }
-
-    public final float m(zn0 zn0Var, boolean z) {
-        float f;
-        zn0 zn0Var2;
-        if (zn0Var == this.c) {
-            kf7 kf7Var = this.d;
-            if (kf7Var != null) {
-                zn0Var2 = kf7Var.getMenuGlassColorProvider();
-            } else {
-                zn0Var2 = null;
-            }
-            zn0Var = zn0Var2;
-        }
-        if (zn0Var instanceof mo0) {
-            mo0 mo0Var = (mo0) zn0Var;
-            if (z) {
-                return mo0Var.f;
-            }
-            return mo0Var.h;
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.6666667f;
-        }
-        return cn.O(f);
-    }
-
-    public final void n(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.m0;
-            if (i2 < arrayList.size()) {
-                if (((d4b) arrayList.get(i2)).a == actionBarPopupWindow$ActionBarPopupWindowLayout) {
-                    break;
+        int currentTime;
+        if (!this.d && !this.g && f()) {
+            e();
+            ArrayList arrayList = this.b;
+            if (!arrayList.isEmpty() && (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) >= this.f && currentTime >= this.e) {
+                if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((d4b) arrayList.get(0)).a >= 86400000) {
+                    k(null);
                 }
-                i2++;
-            } else {
-                arrayList.add(new d4b(actionBarPopupWindow$ActionBarPopupWindowLayout));
-                break;
             }
         }
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(null);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundDrawable(null);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setPadding(0, 0, 0, 0);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setEdgeRowsInset(i);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (!this.L && !this.c0) {
-            return;
-        }
-        e();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
-        float f;
-        float M;
-        float f2;
-        if (this.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = this.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == this) {
-            d();
-            int measuredWidth = this.f.getMeasuredWidth();
-            int measuredHeight = this.f.getMeasuredHeight();
-            boolean z2 = this.s;
-            RectF rectF = this.e0;
-            if (z2) {
-                if (!this.d.d()) {
-                    f2 = rectF.centerX() - (measuredWidth / 2.0f);
-                } else {
-                    if (uo6.a0) {
-                        f = rectF.right + cn.M(6.0f);
-                        M = measuredWidth;
-                    } else {
-                        f = rectF.left;
-                        M = cn.M(6.0f);
-                    }
-                    f2 = f - M;
-                }
-                int max = (int) Math.max(cn.M(8.0f), Math.min(jz6.z(8.0f, getWidth(), measuredWidth), f2));
-                int rawContentBottom = getRawContentBottom();
-                if (rawContentBottom - measuredHeight < this.q0) {
-                    rawContentBottom = Math.min(Math.max(rawContentBottom, this.r0), this.q0 + measuredHeight);
-                }
-                this.f.layout(max, rawContentBottom - measuredHeight, measuredWidth + max, rawContentBottom);
-            } else if (this.w) {
-                if (!this.x) {
-                    this.x = true;
-                    int rawContentTop = getRawContentTop();
-                    if (rawContentTop + measuredHeight > this.r0) {
-                        rawContentTop = Math.max(Math.min(rawContentTop, this.q0), this.r0 - measuredHeight);
-                    }
-                    this.H = rawContentTop;
-                    this.y = (int) Math.max(cn.M(8.0f), Math.min(jz6.z(8.0f, getWidth(), measuredWidth), rectF.centerX() - (measuredWidth / 2.0f)));
-                }
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
-                int i5 = this.y;
-                int i6 = this.H;
-                actionBarPopupWindow$ActionBarPopupWindowLayout2.layout(i5, i6, measuredWidth + i5, measuredHeight + i6);
-            } else {
-                int menuShiftX = this.d.getMenuShiftX() + ((int) rectF.right);
-                int rawContentTop2 = getRawContentTop();
-                if (rawContentTop2 + measuredHeight > this.r0) {
-                    rawContentTop2 = Math.max(Math.min(rawContentTop2, this.q0), this.r0 - measuredHeight);
-                }
-                int max2 = Math.max(cn.M(8.0f), menuShiftX - measuredWidth);
-                this.f.layout(max2, rawContentTop2, measuredWidth + max2, measuredHeight + rawContentTop2);
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout;
-        int min;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        if (this.d != null && (actionBarPopupWindow$ActionBarPopupWindowLayout = this.f) != null && actionBarPopupWindow$ActionBarPopupWindowLayout.getParent() == this) {
-            d();
-            c(size2);
-            boolean z = this.s;
-            int i3 = this.r0;
-            if (z) {
-                min = Math.max(i3, getRawContentBottom()) - this.q0;
-            } else {
-                min = i3 - Math.min(getRawContentTop(), this.q0);
-            }
-            int menuMaxHeight = this.d.getMenuMaxHeight();
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = this.f;
-            int g = k09.g(16.0f, size, Integer.MIN_VALUE);
-            int M = cn.M(48.0f);
-            if (menuMaxHeight > 0) {
-                min = Math.min(menuMaxHeight, min);
-            }
-            actionBarPopupWindow$ActionBarPopupWindowLayout2.measure(g, View.MeasureSpec.makeMeasureSpec(Math.max(M, min), Integer.MIN_VALUE));
-        }
-    }
-
-    public void setOnClosed(Runnable runnable) {
-        this.R = runnable;
-    }
-
-    public void setOnShownChanged(cxc cxcVar) {
-        this.S = cxcVar;
     }
 }

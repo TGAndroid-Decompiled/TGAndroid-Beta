@@ -1,34 +1,95 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class gtd {
-    public final iq a;
-    public final ng4 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class gtd extends FrameLayout {
+    public LinearGradient a;
+    public int b;
+    public final Paint c;
+    public final Paint d;
+    public final gra e;
+    public final boolean f;
+    public final jud h;
 
-    public gtd(iq iqVar, ng4 ng4Var) {
-        this.a = iqVar;
-        this.b = ng4Var;
+    public gtd(jud judVar, Context context, boolean z) {
+        super(context);
+        this.h = judVar;
+        this.f = z;
+        Paint paint = new Paint(3);
+        this.c = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        Paint paint2 = new Paint(3);
+        this.d = paint2;
+        ColorMatrix colorMatrix = new ColorMatrix();
+        an.i(colorMatrix, 0.4f);
+        an.p2(colorMatrix, 0.65f);
+        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        this.e = new gra(judVar.a);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof gtd) {
-            gtd gtdVar = (gtd) obj;
-            if (lif.a(this.a, gtdVar.a) && lif.a(this.b, gtdVar.b)) {
-                return true;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.f) {
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            jud judVar = this.h;
+            ztd ztdVar = judVar.C0;
+            gra graVar = this.e;
+            ord.H1(this, ztdVar, graVar);
+            ztd ztdVar2 = judVar.C0;
+            float f = 1.0f;
+            if (ztdVar2 != null && (ztdVar2.getBackground() instanceof zu7) && judVar.q1 < 0.0f) {
+                f = 0.33f;
             }
-            return false;
+            Paint paint = this.d;
+            graVar.a(paint, f);
+            canvas2.drawRect(rectF, paint);
+            if (judVar.R1) {
+                float f2 = judVar.s1;
+                if (f2 > 0.0f) {
+                    canvas2.drawColor(gr2.p(-16777216, (int) (f2 * 255.0f * judVar.t1)));
+                }
+            }
+            canvas2.save();
+            LinearGradient linearGradient = this.a;
+            Paint paint2 = this.c;
+            if (linearGradient == null || this.b != getHeight()) {
+                int height = getHeight();
+                this.b = height;
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.a = linearGradient2;
+                paint2.setShader(linearGradient2);
+            }
+            canvas2.drawRect(rectF, paint2);
+            canvas2.restore();
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        return false;
+        super.dispatchDraw(canvas2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        at4 at4Var = new at4(this);
-        at4Var.b(this.a, "key");
-        at4Var.b(this.b, "feature");
-        return at4Var.toString();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getMeasuredWidth() > an.M(420.0f)) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(an.M(420.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), 1073741824));
+            }
+        }
     }
 }

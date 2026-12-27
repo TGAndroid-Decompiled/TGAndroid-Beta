@@ -1,3 +1,4 @@
 package defpackage;
-public final class g1c extends ga3 {
+public abstract class g1c {
+    public static final int a = Runtime.getRuntime().availableProcessors();
 }

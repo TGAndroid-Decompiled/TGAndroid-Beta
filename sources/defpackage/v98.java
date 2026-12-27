@@ -1,79 +1,139 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class v98 extends wvb {
-    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
-    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
-    public boolean n;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class v98 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public static boolean e(yd8 yd8Var, byte[] bArr) {
-        if (yd8Var.a() < bArr.length) {
-            return false;
-        }
-        int i = yd8Var.b;
-        byte[] bArr2 = new byte[bArr.length];
-        yd8Var.k(0, bArr.length, bArr2);
-        yd8Var.N(i);
-        return Arrays.equals(bArr2, bArr);
+    public v98(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    @Override
-    public final long b(yd8 yd8Var) {
-        byte[] bArr = yd8Var.a;
-        byte b = 0;
-        byte b2 = bArr[0];
-        if (bArr.length > 1) {
-            b = bArr[1];
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
         }
-        return (this.i * sif.b(b2, b)) / 1000000;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
     }
 
-    @Override
-    public final boolean c(yd8 yd8Var, long j, t7b t7bVar) {
-        if (e(yd8Var, o)) {
-            byte[] copyOf = Arrays.copyOf(yd8Var.a, yd8Var.c);
-            int i = copyOf[9] & 255;
-            ArrayList a = sif.a(copyOf);
-            if (((gx4) t7bVar.b) == null) {
-                fx4 fx4Var = new fx4();
-                fx4Var.r = lt7.n("audio/ogg");
-                fx4Var.s = lt7.n("audio/opus");
-                fx4Var.M = i;
-                fx4Var.O = 48000;
-                fx4Var.v = a;
-                t7bVar.b = new gx4(fx4Var);
-                return true;
-            }
+    public static defpackage.v98 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v98.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):v98");
+    }
+
+    public static v98 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
         } else {
-            boolean e = e(yd8Var, p);
-            gx4 gx4Var = (gx4) t7bVar.b;
-            if (e) {
-                gx4Var.getClass();
-                if (!this.n) {
-                    this.n = true;
-                    yd8Var.O(8);
-                    ct7 a2 = oad.a(x06.r((String[]) iqf.b(yd8Var, false, false).b));
-                    if (a2 != null) {
-                        fx4 a3 = ((gx4) t7bVar.b).a();
-                        a3.l = a2.b(((gx4) t7bVar.b).m);
-                        t7bVar.b = new gx4(a3);
-                        return true;
-                    }
-                }
-            } else {
-                gx4Var.getClass();
-                return false;
-            }
+            j4 = j;
         }
-        return true;
+        return new v98(i, 2131232882, true, 0, j4, j2, 0L, j3, 0, str, 2131742462);
     }
 
-    @Override
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = false;
+    public static SpannableStringBuilder f(int i, long j) {
+        return wib.j1(true, qo6.a0(null, null, i, "⭐️ " + c.u(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
+        byte b = this.a;
+        long j = this.e;
+        long j2 = this.f;
+        switch (b) {
+            case 0:
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742503, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742492, j2);
+            case 2:
+                return f(2131742502, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742496, j2);
+                }
+                return qo6.M0(2131742497, null);
+            case 4:
+                return qo6.M0(2131742495, null);
+            case 5:
+                return qo6.M0(2131742498, null);
+            case 6:
+                return qo6.M0(2131742501, null);
+            case 7:
+                return qo6.M0(2131742500, null);
+            case 8:
+                return qo6.M0(2131742499, null);
+            case 9:
+                return f(2131742494, j2);
+            default:
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return qo6.M0(2131742489, null);
+            case 1:
+                return qo6.M0(2131742486, null);
+            case 2:
+                return qo6.M0(2131742491, null);
+            case 3:
+                return qo6.M0(2131742488, null);
+            case 4:
+                return qo6.M0(2131742487, null);
+            case 5:
+                return qo6.M0(2131742498, null);
+            case 6:
+                return qo6.M0(2131742501, null);
+            case 7:
+                return qo6.M0(2131742500, null);
+            case 8:
+                return qo6.M0(2131742499, null);
+            case 9:
+                return qo6.M0(2131742490, null);
+            default:
+                return "";
         }
     }
 }

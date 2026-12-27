@@ -1,30 +1,30 @@
 package defpackage;
-public enum f3f implements gff {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
 
-    f3f(int i) {
-        this.a = i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
+public final class f3f extends View {
+    public int a;
+    public final WallpapersListActivity b;
+
+    public f3f(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
     @Override
-    public final String toString() {
-        return "<" + f3f.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(an.M(25.0f), an.M(31.0f), an.M(18.0f), wallpapersListActivity.s);
+        if (this.a == ord.v0(null, ord.X5, false)) {
+            canvas.drawCircle(an.M(25.0f), an.M(31.0f), an.M(18.0f), wallpapersListActivity.w);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(an.M(50.0f), an.M(62.0f));
     }
 }

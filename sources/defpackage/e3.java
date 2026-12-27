@@ -23,7 +23,7 @@ public class e3 extends AbstractMap {
         this.d = map;
     }
 
-    public final t06 b(Map.Entry entry) {
+    public final p06 b(Map.Entry entry) {
         m3 m3Var;
         Object key = entry.getKey();
         z2 z2Var = (z2) this.e;
@@ -33,7 +33,7 @@ public class e3 extends AbstractMap {
         } else {
             m3Var = new m3(z2Var, key, list, (m3) null);
         }
-        return new t06(key, m3Var);
+        return new p06(key, m3Var);
     }
 
     @Override
@@ -55,13 +55,13 @@ public class e3 extends AbstractMap {
                 }
                 return;
             case 1:
-                cu2 cu2Var = (cu2) map;
-                cu2 cu2Var2 = ((y8g) serializable).c;
-                if (cu2Var == cu2Var2) {
-                    for (Collection collection : cu2Var2.values()) {
+                wt2 wt2Var = (wt2) map;
+                wt2 wt2Var2 = ((oth) serializable).c;
+                if (wt2Var == wt2Var2) {
+                    for (Collection collection : wt2Var2.values()) {
                         collection.clear();
                     }
-                    cu2Var2.clear();
+                    wt2Var2.clear();
                     return;
                 }
                 d3 d3Var2 = new d3(this, (byte) 0);
@@ -71,15 +71,15 @@ public class e3 extends AbstractMap {
                 }
                 return;
             default:
-                cu2 cu2Var3 = (cu2) map;
-                vyd vydVar = (vyd) serializable;
-                cu2 cu2Var4 = vydVar.c;
-                if (cu2Var3 == cu2Var4) {
-                    for (Collection collection2 : cu2Var4.values()) {
+                wt2 wt2Var3 = (wt2) map;
+                ljf ljfVar = (ljf) serializable;
+                wt2 wt2Var4 = ljfVar.c;
+                if (wt2Var3 == wt2Var4) {
+                    for (Collection collection2 : wt2Var4.values()) {
                         collection2.clear();
                     }
-                    cu2Var4.clear();
-                    vydVar.d = 0;
+                    wt2Var4.clear();
+                    ljfVar.d = 0;
                     return;
                 }
                 d3 d3Var3 = new d3(this, (char) 0);
@@ -104,18 +104,18 @@ public class e3 extends AbstractMap {
                     return false;
                 }
             case 1:
-                cu2 cu2Var = (cu2) map;
-                cu2Var.getClass();
+                wt2 wt2Var = (wt2) map;
+                wt2Var.getClass();
                 try {
-                    return cu2Var.containsKey(obj);
+                    return wt2Var.containsKey(obj);
                 } catch (ClassCastException | NullPointerException unused2) {
                     return false;
                 }
             default:
-                cu2 cu2Var2 = (cu2) map;
-                cu2Var2.getClass();
+                wt2 wt2Var2 = (wt2) map;
+                wt2Var2.getClass();
                 try {
-                    return cu2Var2.containsKey(obj);
+                    return wt2Var2.containsKey(obj);
                 } catch (ClassCastException | NullPointerException unused3) {
                     return false;
                 }
@@ -134,21 +134,21 @@ public class e3 extends AbstractMap {
                 }
                 return c3Var;
             case 1:
-                brf brfVar = (brf) this.b;
-                if (brfVar == null) {
-                    brf brfVar2 = new brf(this);
-                    this.b = brfVar2;
-                    return brfVar2;
+                qbh qbhVar = (qbh) this.b;
+                if (qbhVar == null) {
+                    qbh qbhVar2 = new qbh(this);
+                    this.b = qbhVar2;
+                    return qbhVar2;
                 }
-                return brfVar;
+                return qbhVar;
             default:
-                z7g z7gVar = (z7g) this.b;
-                if (z7gVar == null) {
-                    z7g z7gVar2 = new z7g(this);
-                    this.b = z7gVar2;
-                    return z7gVar2;
+                psh pshVar = (psh) this.b;
+                if (pshVar == null) {
+                    psh pshVar2 = new psh(this);
+                    this.b = pshVar2;
+                    return pshVar2;
                 }
-                return z7gVar;
+                return pshVar;
         }
     }
 
@@ -161,12 +161,12 @@ public class e3 extends AbstractMap {
                 }
                 return true;
             case 1:
-                if (this != obj && !((cu2) this.d).equals(obj)) {
+                if (this != obj && !((wt2) this.d).equals(obj)) {
                     return false;
                 }
                 return true;
             default:
-                if (this != obj && !((cu2) this.d).equals(obj)) {
+                if (this != obj && !((wt2) this.d).equals(obj)) {
                     return false;
                 }
                 return true;
@@ -205,10 +205,10 @@ public class e3 extends AbstractMap {
                 }
                 return m3Var;
             case 1:
-                cu2 cu2Var = (cu2) map;
-                cu2Var.getClass();
+                wt2 wt2Var = (wt2) map;
+                wt2Var.getClass();
                 try {
-                    obj3 = cu2Var.get(obj);
+                    obj3 = wt2Var.get(obj);
                 } catch (ClassCastException | NullPointerException unused2) {
                     obj3 = null;
                 }
@@ -216,19 +216,19 @@ public class e3 extends AbstractMap {
                 if (collection2 == null) {
                     return null;
                 }
-                y8g y8gVar = (y8g) serializable;
+                oth othVar = (oth) serializable;
                 List list2 = (List) collection2;
                 if (list2 instanceof RandomAccess) {
-                    m3Var2 = new m3(y8gVar, obj, list2, (m3) null);
+                    m3Var2 = new m3(othVar, obj, list2, (m3) null);
                 } else {
-                    m3Var2 = new m3(y8gVar, obj, list2, (m3) null);
+                    m3Var2 = new m3(othVar, obj, list2, (m3) null);
                 }
                 return m3Var2;
             default:
-                cu2 cu2Var2 = (cu2) map;
-                cu2Var2.getClass();
+                wt2 wt2Var2 = (wt2) map;
+                wt2Var2.getClass();
                 try {
-                    obj4 = cu2Var2.get(obj);
+                    obj4 = wt2Var2.get(obj);
                 } catch (ClassCastException | NullPointerException unused3) {
                     obj4 = null;
                 }
@@ -236,12 +236,12 @@ public class e3 extends AbstractMap {
                 if (collection3 == null) {
                     return null;
                 }
-                vyd vydVar = (vyd) serializable;
+                ljf ljfVar = (ljf) serializable;
                 List list3 = (List) collection3;
                 if (list3 instanceof RandomAccess) {
-                    m3Var3 = new m3(vydVar, obj, list3, (m3) null);
+                    m3Var3 = new m3(ljfVar, obj, list3, (m3) null);
                 } else {
-                    m3Var3 = new m3(vydVar, obj, list3, (m3) null);
+                    m3Var3 = new m3(ljfVar, obj, list3, (m3) null);
                 }
                 return m3Var3;
         }
@@ -253,9 +253,9 @@ public class e3 extends AbstractMap {
             case 0:
                 return this.d.hashCode();
             case 1:
-                return ((cu2) this.d).hashCode();
+                return ((wt2) this.d).hashCode();
             default:
-                return ((cu2) this.d).hashCode();
+                return ((wt2) this.d).hashCode();
         }
     }
 
@@ -267,23 +267,23 @@ public class e3 extends AbstractMap {
             case 0:
                 return ((z2) serializable).j();
             case 1:
-                y8g y8gVar = (y8g) serializable;
-                brf brfVar = y8gVar.a;
-                if (brfVar == null) {
-                    brf brfVar2 = new brf(y8gVar, y8gVar.c);
-                    y8gVar.a = brfVar2;
-                    return brfVar2;
+                oth othVar = (oth) serializable;
+                qbh qbhVar = othVar.a;
+                if (qbhVar == null) {
+                    qbh qbhVar2 = new qbh(othVar, othVar.c);
+                    othVar.a = qbhVar2;
+                    return qbhVar2;
                 }
-                return brfVar;
+                return qbhVar;
             default:
-                vyd vydVar = (vyd) serializable;
-                swd swdVar = vydVar.a;
-                if (swdVar == null) {
-                    swd swdVar2 = new swd(vydVar, vydVar.c);
-                    vydVar.a = swdVar2;
-                    return swdVar2;
+                ljf ljfVar = (ljf) serializable;
+                ihf ihfVar = ljfVar.a;
+                if (ihfVar == null) {
+                    ihf ihfVar2 = new ihf(ljfVar, ljfVar.c);
+                    ljfVar.a = ihfVar2;
+                    return ihfVar2;
                 }
-                return swdVar;
+                return ihfVar;
         }
     }
 
@@ -305,7 +305,7 @@ public class e3 extends AbstractMap {
                 collection.clear();
                 return m;
             case 1:
-                Collection collection2 = (Collection) ((cu2) map).remove(obj);
+                Collection collection2 = (Collection) ((wt2) map).remove(obj);
                 if (collection2 == null) {
                     return null;
                 }
@@ -315,14 +315,14 @@ public class e3 extends AbstractMap {
                 collection2.clear();
                 return arrayList;
             default:
-                vyd vydVar = (vyd) serializable;
-                Collection collection3 = (Collection) ((cu2) map).remove(obj);
+                ljf ljfVar = (ljf) serializable;
+                Collection collection3 = (Collection) ((wt2) map).remove(obj);
                 if (collection3 == null) {
                     return null;
                 }
                 ArrayList arrayList2 = new ArrayList(3);
                 arrayList2.addAll(collection3);
-                vydVar.d -= collection3.size();
+                ljfVar.d -= collection3.size();
                 collection3.clear();
                 return arrayList2;
         }
@@ -334,9 +334,9 @@ public class e3 extends AbstractMap {
             case 0:
                 return this.d.size();
             case 1:
-                return ((cu2) this.d).size();
+                return ((wt2) this.d).size();
             default:
-                return ((cu2) this.d).size();
+                return ((wt2) this.d).size();
         }
     }
 
@@ -346,9 +346,9 @@ public class e3 extends AbstractMap {
             case 0:
                 return this.d.toString();
             case 1:
-                return ((cu2) this.d).toString();
+                return ((wt2) this.d).toString();
             default:
-                return ((cu2) this.d).toString();
+                return ((wt2) this.d).toString();
         }
     }
 

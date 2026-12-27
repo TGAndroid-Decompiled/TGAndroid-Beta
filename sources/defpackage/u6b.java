@@ -1,69 +1,65 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class u6b implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+import java.util.Iterator;
+import java.util.Map;
+public final class u6b implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final s6b d;
 
-    public u6b(Object obj) {
-        this.a = obj;
+    public u6b(s6b s6bVar) {
+        this.d = s6bVar;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof urc)) {
-            return;
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it == null) {
+            Iterator it2 = this.d.b.entrySet().iterator();
+            this.c = it2;
+            return it2;
         }
-        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+        return it;
     }
 
     @Override
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() > 0 && (obj instanceof urc)) {
-            return;
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        s6b s6bVar = this.d;
+        if (i < s6bVar.a.size() || (!s6bVar.b.isEmpty() && a().hasNext())) {
+            return true;
         }
-        if (Build.VERSION.SDK_INT < 28) {
-            if (i > i2) {
-                i = 0;
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        s6b s6bVar = this.d;
+        if (i < s6bVar.a.size()) {
+            return (Map.Entry) s6bVar.a.get(this.a);
+        }
+        return (Map.Entry) a().next();
+    }
+
+    @Override
+    public final void remove() {
+        if (this.b) {
+            this.b = false;
+            int i = s6b.f;
+            s6b s6bVar = this.d;
+            s6bVar.c();
+            if (this.a < s6bVar.a.size()) {
+                int i2 = this.a;
+                this.a = i2 - 1;
+                s6bVar.i(i2);
+                return;
             }
-            if (i3 > i4) {
-                i5 = i;
-                i6 = 0;
-                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-            }
-        }
-        i5 = i;
-        i6 = i3;
-        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-    }
-
-    @Override
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof urc)) {
+            a().remove();
             return;
         }
-        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+        dld.b("remove() was called before next()");
     }
 }

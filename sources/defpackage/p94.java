@@ -1,31 +1,37 @@
 package defpackage;
-public final class p94 implements r16 {
-    public final boolean a;
 
-    public p94(boolean z) {
-        this.a = z;
-    }
+import java.io.Serializable;
+public final class p94 implements c23, Serializable {
+    public static final p94 a = new Object();
 
     @Override
-    public final b28 b() {
+    public final a23 get(b23 b23Var) {
+        b23Var.getClass();
         return null;
     }
 
+    public final int hashCode() {
+        return 0;
+    }
+
     @Override
-    public final boolean isActive() {
-        return this.a;
+    public final c23 minusKey(b23 b23Var) {
+        b23Var.getClass();
+        return this;
+    }
+
+    @Override
+    public final c23 plus(c23 c23Var) {
+        c23Var.getClass();
+        return c23Var;
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Empty{");
-        if (this.a) {
-            str = "Active";
-        } else {
-            str = "New";
-        }
-        sb.append(str);
-        sb.append('}');
-        return sb.toString();
+        return "EmptyCoroutineContext";
+    }
+
+    @Override
+    public final Object fold(Object obj, k15 k15Var) {
+        return obj;
     }
 }

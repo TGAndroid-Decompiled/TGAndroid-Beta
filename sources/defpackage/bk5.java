@@ -3,58 +3,41 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.os.Build;
-import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.LaunchActivity;
-public final class bk5 extends FrameLayout {
+public final class bk5 extends TextView {
     public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final ul5 e;
+    public final Paint b;
 
-    public bk5(ul5 ul5Var, LaunchActivity launchActivity) {
+    public bk5(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.e = ul5Var;
         this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(-16711936);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        ul5 ul5Var = this.e;
-        ck5 ck5Var = ul5Var.x1;
-        float y = ck5Var.getY() + ck5Var.getMeasuredHeight();
-        gg4 gg4Var = ul5Var.p5;
         RectF rectF = this.a;
-        rectF.set(0.0f, y - gg4Var.f, getMeasuredWidth(), getMeasuredHeight());
-        RectF rectF2 = this.b;
-        rectF2.set(0.0f, ck5Var.getY() + ck5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        float y2 = ck5Var.getY() + ck5Var.getMeasuredHeight();
-        RectF rectF3 = this.c;
-        rectF3.set(0.0f, (ck5Var.getY() + ck5Var.getMeasuredHeight()) - gg4Var.f, getMeasuredWidth(), y2);
-        int i = Build.VERSION.SDK_INT;
-        Paint paint = this.d;
-        if (i >= 29 && ul5Var.F4 != null && canvas.isHardwareAccelerated()) {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF, paint);
-            canvas.save();
-            canvas.clipRect(rectF);
-            canvas.translate(-getX(), -getY());
-            float f = ul5Var.G4;
-            canvas.scale(f, f);
-            canvas.drawRenderNode(ul5Var.F4);
-            canvas.restore();
-            paint.setColor(234881023);
-            canvas.drawRect(rectF2, paint);
-        } else {
-            paint.setColor(-14933463);
-            canvas.drawRect(rectF3, paint);
-            paint.setColor(mr2.l(234881023, -14933463));
-            canvas.drawRect(rectF2, paint);
-        }
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), this.b);
         super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        paint.setColor(-16711936);
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, an.M(8.0f), an.M(8.0f), paint);
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
     }
 }

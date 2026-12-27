@@ -1,74 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class gz7 extends AnimatedPhoneNumberEditText {
-    public final byte g2;
-    public final hz7 h2;
+import android.util.SparseArray;
+public enum gz7 {
+    UNKNOWN_MOBILE_SUBTYPE(0),
+    GPRS(1),
+    EDGE(2),
+    UMTS(3),
+    CDMA(4),
+    EVDO_0(5),
+    EVDO_A(6),
+    RTT(7),
+    HSDPA(8),
+    HSUPA(9),
+    HSPA(10),
+    IDEN(11),
+    EVDO_B(12),
+    LTE_CA(13),
+    TD_SCDMA(14),
+    IWLAN(15),
+    LTE_CA(16),
+    TD_SCDMA(17),
+    IWLAN(18),
+    LTE_CA(19),
+    COMBINED(100);
+    
+    public static final SparseArray a;
 
-    public gz7(hz7 hz7Var, Context context, byte b) {
-        super(context);
-        this.g2 = b;
-        this.h2 = hz7Var;
+    static {
+        gz7 gz7Var;
+        gz7 gz7Var2;
+        gz7 gz7Var3;
+        gz7 gz7Var4;
+        gz7 gz7Var5;
+        gz7 gz7Var6;
+        gz7 gz7Var7;
+        gz7 gz7Var8;
+        gz7 gz7Var9;
+        gz7 gz7Var10;
+        gz7 gz7Var11;
+        gz7 gz7Var12;
+        gz7 gz7Var13;
+        gz7 gz7Var14;
+        gz7 gz7Var15;
+        gz7 gz7Var16;
+        gz7 gz7Var17;
+        gz7 gz7Var18;
+        gz7 gz7Var19;
+        gz7 gz7Var20;
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, gz7Var);
+        sparseArray.put(1, gz7Var2);
+        sparseArray.put(2, gz7Var3);
+        sparseArray.put(3, gz7Var4);
+        sparseArray.put(4, gz7Var5);
+        sparseArray.put(5, gz7Var6);
+        sparseArray.put(6, gz7Var7);
+        sparseArray.put(7, gz7Var8);
+        sparseArray.put(8, gz7Var9);
+        sparseArray.put(9, gz7Var10);
+        sparseArray.put(10, gz7Var11);
+        sparseArray.put(11, gz7Var12);
+        sparseArray.put(12, gz7Var13);
+        sparseArray.put(13, gz7Var14);
+        sparseArray.put(14, gz7Var15);
+        sparseArray.put(15, gz7Var16);
+        sparseArray.put(16, gz7Var17);
+        sparseArray.put(17, gz7Var18);
+        sparseArray.put(18, gz7Var19);
+        sparseArray.put(19, gz7Var20);
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.g2) {
-            case 1:
-                this.Q1.setColor(d7c.v0(null, d7c.B6, false));
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.g2;
-        float f = 1.0f;
-        hz7 hz7Var = this.h2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                da8 da8Var = hz7Var.r1;
-                if (!z && !hz7Var.I1.isFocused()) {
-                    f = 0.0f;
-                }
-                da8Var.b(f, f, true);
-                return;
-            default:
-                super.onFocusChanged(z, i, rect);
-                da8 da8Var2 = hz7Var.r1;
-                if (!z && !hz7Var.G1.isFocused()) {
-                    f = 0.0f;
-                }
-                da8Var2.b(f, f, true);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.g2) {
-            case 1:
-                if (i == 67) {
-                    hz7 hz7Var = this.h2;
-                    if (hz7Var.I1.length() == 0) {
-                        hz7Var.G1.requestFocus();
-                        gz7 gz7Var = hz7Var.G1;
-                        gz7Var.setSelection(gz7Var.length());
-                        hz7Var.G1.dispatchKeyEvent(keyEvent);
-                    }
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
-        }
+    gz7(int i) {
     }
 }

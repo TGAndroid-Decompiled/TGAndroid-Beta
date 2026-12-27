@@ -1,45 +1,31 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class cxe extends c4 {
-    public static final Parcelable.Creator<cxe> CREATOR = new xpe((byte) 19);
-    public final kjf[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+import android.content.Context;
+import android.view.View;
+public final class cxe extends cye {
+    public final pxe q0;
 
-    public cxe(kjf[] kjfVarArr, String str, boolean z, Account account) {
-        this.a = kjfVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof cxe) {
-            cxe cxeVar = (cxe) obj;
-            if (lif.a(this.b, cxeVar.b) && lif.a(Boolean.valueOf(this.c), Boolean.valueOf(cxeVar.c)) && lif.a(this.d, cxeVar.d) && Arrays.equals(this.a, cxeVar.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+    public cxe(pxe pxeVar, Context context) {
+        super(context);
+        this.q0 = pxeVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.o(parcel, 1, this.a, i);
-        nlf.l(parcel, 2, this.b);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        nlf.k(parcel, 4, this.d, i);
-        nlf.s(parcel, r);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        pxe pxeVar = this.q0;
+        if (pxeVar.r > 0 && getMeasuredHeight() > pxeVar.r) {
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            int paddingBottom = getPaddingBottom() + getPaddingTop();
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, pxeVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+        }
+    }
+
+    @Override
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        pxe pxeVar = this.q0;
+        pxeVar.n1(pxeVar.I0);
+        pxeVar.o1(fArr);
     }
 }

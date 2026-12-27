@@ -1,38 +1,43 @@
 package defpackage;
 
-import android.util.Property;
-public abstract class tp extends Property {
-    public final byte a;
-
-    public tp(String str, byte b) {
-        super(Float.class, str);
-        this.a = b;
-        switch (b) {
-            case 1:
-                super(Integer.class, str);
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void a(Object obj, Float f) {
-        c(obj, f.floatValue());
-    }
-
-    public abstract void b(int i, Object obj);
-
-    public abstract void c(Object obj, float f);
+import android.animation.TypeEvaluator;
+public final class tp implements TypeEvaluator {
+    public hi8[] a;
 
     @Override
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                c(obj, ((Float) obj2).floatValue());
-                return;
-            default:
-                b(((Integer) obj2).intValue(), obj);
-                return;
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        hi8[] hi8VarArr = (hi8[]) obj;
+        hi8[] hi8VarArr2 = (hi8[]) obj2;
+        if (m3h.a(hi8VarArr, hi8VarArr2)) {
+            if (!m3h.a(this.a, hi8VarArr)) {
+                this.a = m3h.e(hi8VarArr);
+            }
+            int i = 0;
+            while (true) {
+                int length = hi8VarArr.length;
+                hi8[] hi8VarArr3 = this.a;
+                if (i < length) {
+                    hi8 hi8Var = hi8VarArr3[i];
+                    hi8 hi8Var2 = hi8VarArr[i];
+                    hi8 hi8Var3 = hi8VarArr2[i];
+                    hi8Var.getClass();
+                    hi8Var.a = hi8Var2.a;
+                    int i2 = 0;
+                    while (true) {
+                        float[] fArr = hi8Var2.b;
+                        if (i2 < fArr.length) {
+                            hi8Var.b[i2] = (hi8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                            i2++;
+                        }
+                    }
+                    i++;
+                } else {
+                    return hi8VarArr3;
+                }
+            }
+        } else {
+            po6.j("Can't interpolate between two incompatible pathData");
+            return null;
         }
     }
 }

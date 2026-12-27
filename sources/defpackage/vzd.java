@@ -1,29 +1,48 @@
 package defpackage;
-public final class vzd extends au2 {
-    public final byte f;
-    public final cu2 h;
-
-    public vzd(cu2 cu2Var, byte b) {
-        super(cu2Var, (char) 0);
-        this.f = b;
-        this.h = cu2Var;
+public enum vzd extends u0e {
+    public vzd() {
+        super("CommentEnd", 48);
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        cu2 cu2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = cu2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new t0e(cu2Var, i);
-            default:
-                Object[] objArr2 = cu2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    public final void c(eyd eydVar, in1 in1Var) {
+        uxd uxdVar = eydVar.n;
+        char d = in1Var.d();
+        tzd tzdVar = u0e.n0;
+        if (d != 0) {
+            if (d != '!') {
+                if (d != '-') {
+                    pyd pydVar = u0e.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            eydVar.m(this);
+                            StringBuilder sb = uxdVar.e;
+                            sb.append("--");
+                            sb.append(d);
+                            eydVar.c = tzdVar;
+                            return;
+                        }
+                        eydVar.l(this);
+                        eydVar.i();
+                        eydVar.c = pydVar;
+                        return;
+                    }
+                    eydVar.i();
+                    eydVar.c = pydVar;
+                    return;
+                }
+                eydVar.m(this);
+                uxdVar.e.append('-');
+                return;
+            }
+            eydVar.m(this);
+            eydVar.c = u0e.q0;
+            return;
         }
+        eydVar.m(this);
+        StringBuilder sb2 = uxdVar.e;
+        sb2.append("--");
+        sb2.append((char) 65533);
+        eydVar.c = tzdVar;
     }
 }

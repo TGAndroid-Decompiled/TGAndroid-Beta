@@ -1,251 +1,221 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.DialogInterface;
+import android.os.StatFs;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class lu0 extends View {
-    public final ho0 a;
-    public final TextPaint b;
-    public final TextPaint c;
-    public final RectF d;
-    public final RectF e;
-    public StaticLayout f;
-    public StaticLayout h;
-    public float n;
-    public float r;
-    public float s;
-    public final mu0 w;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
+public final class lu0 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public lu0(mu0 mu0Var, Context context, zi0 zi0Var) {
-        super(context);
-        this.w = mu0Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.c = textPaint2;
-        this.d = new RectF();
-        this.e = new RectF();
-        this.s = 1.0f;
-        ho0 c = zi0Var.c.c(this, null, false);
-        this.a = c;
-        c.s(cn.M(23.0f));
-        textPaint.setTypeface(cn.o());
-        textPaint.setTextSize(cn.M(16.0f));
-        textPaint2.setTextSize(cn.M(13.0f));
-        setOnClickListener(new j1(this, (byte) 23));
-    }
-
-    public static void a(Canvas canvas, View view, RectF rectF, float f, float f2, float f3) {
-        if (view != null && !rectF.isEmpty() && f2 > 0.0f) {
-            canvas.saveLayerAlpha((rectF.left + f) - rectF.width(), (rectF.top + 0.0f) - rectF.height(), rectF.width() + rectF.right + f, rectF.height() + rectF.bottom + 0.0f, (int) (f2 * 255.0f));
-            canvas.translate(rectF.left + f, rectF.top + 0.0f);
-            canvas.scale(f3, f3, rectF.width() / 2.0f, rectF.height() / 2.0f);
-            view.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void b() {
-        v3b v3bVar;
-        v3b v3bVar2;
-        v3b v3bVar3;
-        mu0 mu0Var = this.w;
-        v3bVar = ((e) mu0Var).simpleActionBar;
-        View backButton = v3bVar.getBackButton();
-        if (backButton != null && this.f != null) {
-            v3bVar2 = ((e) mu0Var).simpleActionBar;
-            if (v3bVar2.getHeight() != 0) {
-                v3bVar3 = ((e) mu0Var).simpleActionBar;
-                float height = (backButton.getHeight() / 2.0f) + backButton.getY() + v3bVar3.getTop();
-                float max = (Math.max(this.n, this.r) + cn.M(36.0f)) / 2.0f;
-                float height2 = backButton.getHeight() / 2.0f;
-                float f = height + height2;
-                this.d.set((getWidth() / 2.0f) - max, height - height2, (getWidth() / 2.0f) + max, f);
-                invalidate();
-            }
-        }
-    }
-
-    public final void c() {
-        String r;
-        String p;
-        String i;
-        mu0 mu0Var = this.w;
-        TLRPC.User b2 = mu0Var.getMessagesController().b2(Long.valueOf(mu0Var.a));
-        int themedColor = mu0Var.getThemedColor(d7c.A6);
-        TextPaint textPaint = this.b;
-        textPaint.setColor(themedColor);
-        int themedColor2 = mu0Var.getThemedColor(d7c.s6);
-        TextPaint textPaint2 = this.c;
-        textPaint2.setColor(themedColor2);
-        if (b2 == null) {
-            r = "";
-            p = null;
-        } else {
-            r = lvc.r(b2);
-            p = lvc.p(b2);
-        }
-        if (TextUtils.isEmpty(p)) {
-            i = uo6.M0(2131753111, null);
-        } else {
-            i = y50.i("@", p);
-        }
-        float d = y50.d(156.0f, getWidth(), cn.M(40.0f));
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
-        CharSequence ellipsize2 = TextUtils.ellipsize(i, textPaint2, d, truncateAt);
-        this.n = textPaint.measureText(ellipsize, 0, ellipsize.length());
-        this.r = textPaint2.measureText(ellipsize2, 0, ellipsize2.length());
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.f = new StaticLayout(ellipsize, textPaint, ((int) Math.ceil(this.n)) + 1, alignment, 1.0f, 0.0f, false);
-        this.h = new StaticLayout(ellipsize2, textPaint2, ((int) Math.ceil(this.r)) + 1, alignment, 1.0f, 0.0f, false);
-        b();
+    public lu0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        TextPaint textPaint;
-        float f4;
-        RectF rectF;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Canvas canvas2 = canvas;
-        if (this.f != null) {
-            RectF rectF2 = this.d;
-            if (!rectF2.isEmpty()) {
-                mu0 mu0Var = this.w;
-                fr frVar = mu0Var.s;
-                RectF rectF3 = this.e;
-                if (frVar != null) {
-                    if (mu0Var.w) {
-                        float f9 = mu0Var.x;
-                        float interpolation = k93.g.getInterpolation(Math.min(1.0f, 1.15f * f9));
-                        RectF rectF4 = (RectF) frVar.a;
-                        rectF3.set(cn.V1(rectF4.left, rectF2.left, interpolation), cn.V1(rectF4.top, rectF2.top, interpolation), cn.V1(rectF4.right, rectF2.right, interpolation), cn.V1(rectF4.bottom, rectF2.bottom, interpolation));
-                        f = f9;
-                        f2 = interpolation;
-                    } else {
-                        return;
-                    }
-                } else {
-                    rectF3.set(rectF2);
-                    f = 1.0f;
-                    f2 = 1.0f;
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ku0) obj).c();
+                return;
+            case 1:
+                ((mu0) obj).a();
+                return;
+            case 2:
+                ((nu0) obj).a();
+                return;
+            case 3:
+                qv0 qv0Var = (qv0) obj;
+                if (qv0Var.isAttachedToWindow() && !qv0Var.c.canScrollVertically(1)) {
+                    qv0Var.a();
+                    return;
                 }
-                int M = cn.M(6.0f);
-                ho0 ho0Var = this.a;
-                ho0Var.s(rectF3.height() / 2.0f);
-                ho0Var.setBounds(((int) rectF3.left) - M, ((int) rectF3.top) - M, ((int) rectF3.right) + M, ((int) rectF3.bottom) + M);
-                ho0Var.draw(canvas2);
-                float centerY = rectF3.centerY() - ((this.h.getHeight() + this.f.getHeight()) / 2.0f);
-                float centerX = rectF3.centerX() - (this.n / 2.0f);
-                float centerX2 = rectF3.centerX() - (this.r / 2.0f);
-                canvas2.save();
-                canvas2.clipRect(rectF3);
-                TextPaint textPaint2 = this.c;
-                TextPaint textPaint3 = this.b;
-                if (frVar != null) {
-                    RectF rectF5 = (RectF) frVar.c;
-                    float min = 1.0f - Math.min(1.0f, 1.6f * f);
-                    float f10 = rectF3.left - ((RectF) frVar.a).left;
-                    if (min > 0.0f) {
-                        f3 = 2.0f;
-                        textPaint = textPaint3;
-                        rectF = rectF5;
-                        f4 = 0.0f;
-                        a(canvas, ((ot1) frVar.f).e, (RectF) frVar.b, f10, min, cn.V1(1.0f, 0.6f, 1.0f - min));
-                        a(canvas, ((ot1) frVar.f).getSubtitleTextView(), (RectF) frVar.d, f10, min, 1.0f);
-                    } else {
-                        textPaint = textPaint3;
-                        f4 = 0.0f;
-                        f3 = 2.0f;
-                        rectF = rectF5;
-                    }
-                    q4b titleTextView = ((ot1) frVar.f).getTitleTextView();
-                    float textSize = titleTextView.getTextPaint().getTextSize();
-                    if (textSize > f4) {
-                        f5 = textPaint.getTextSize() / textSize;
-                    } else {
-                        f5 = 1.0f;
-                    }
-                    float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
-                    float centerY2 = rectF.centerY();
-                    float height = (this.f.getHeight() / f3) + centerY;
-                    float V1 = cn.V1(textWidth, rectF3.centerX(), f2);
-                    float V12 = cn.V1(centerY2, height, f2);
-                    float f11 = 1.0f;
-                    float min2 = Math.min(1.0f, 2.4f * f);
-                    if (min2 < 1.0f) {
-                        f7 = V12;
-                        f8 = f;
-                        f6 = f5;
-                        canvas2 = canvas;
-                        canvas2.saveLayerAlpha(rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, (int) ((1.0f - min2) * 255.0f));
-                        float V13 = cn.V1(1.0f, f6, f2);
-                        canvas2.translate(V1, f7);
-                        canvas2.scale(V13, V13);
-                        canvas2.translate(-((titleTextView.getTextWidth() / f3) + titleTextView.getPaddingLeft()), (-rectF.height()) / f3);
-                        titleTextView.draw(canvas2);
-                        canvas2.restore();
-                        f11 = 1.0f;
-                    } else {
-                        f6 = f5;
-                        f7 = V12;
-                        f8 = f;
-                        canvas2 = canvas;
-                    }
-                    this.s = cn.V1(f11 / f6, f11, f2);
-                    centerX = V1 - (this.n / f3);
-                    centerY = f7 - (this.f.getHeight() / f3);
-                    textPaint.setAlpha((int) (min2 * 255.0f));
-                    textPaint2.setAlpha((int) (Math.max(0.0f, (f8 - 0.25f) / 0.75f) * 255.0f));
-                } else {
-                    f3 = 2.0f;
-                    textPaint3.setAlpha(255);
-                    textPaint2.setAlpha(255);
+                return;
+            case 4:
+                ((o04) obj).requestFocus();
+                return;
+            case 5:
+                g31.u(((yx0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
+            case 6:
+                ((mz0) obj).invalidate();
+                return;
+            case 7:
+                ((pp) obj).e();
+                return;
+            case 8:
+                d01 d01Var = (d01) ((dp) obj).c;
+                DialogInterface.OnDismissListener onDismissListener = d01Var.J0;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(d01Var);
                 }
-                canvas2.save();
-                canvas2.translate(centerX, centerY);
-                float f12 = this.s;
-                canvas2.scale(f12, f12, this.n / f3, this.f.getHeight() / f3);
-                this.f.draw(canvas2);
-                canvas2.restore();
-                this.s = 1.0f;
-                canvas2.save();
-                canvas2.translate(centerX2, centerY + this.f.getHeight());
-                this.h.draw(canvas2);
-                canvas2.restore();
-                canvas2.restore();
-            }
+                try {
+                    d01Var.C();
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
+            case 9:
+                try {
+                    ((wz0) obj).b.C();
+                    return;
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                    return;
+                }
+            case 10:
+                u01 u01Var = (u01) obj;
+                if (u01Var.mo22d() != null) {
+                    u01Var.mo22d().setDrawingFromOverlay(true);
+                    return;
+                }
+                return;
+            case 11:
+                ((x01) obj).f();
+                return;
+            case 12:
+                z21 z21Var = (z21) obj;
+                z21Var.d.C();
+                z21Var.a.quitSafely();
+                return;
+            case 13:
+                q51 q51Var = ((h41) obj).b;
+                u41 u41Var = q51Var.e;
+                u41Var.transitionRunningEnter = false;
+                u41Var.onEnterTransitionEnd();
+                if (q51Var.v) {
+                    q51Var.i(true);
+                    return;
+                }
+                return;
+            case 14:
+                an.g(((TL_account.TL_businessChatLink) obj).link);
+                x51.b0(LaunchActivity.R()).k(false).j();
+                return;
+            case 15:
+                a91 a91Var = (a91) obj;
+                a91Var.d.clear();
+                a91Var.getMessagesController().n4.h(a91Var.e, a91Var.d);
+                a91Var.h0();
+                a91Var.finishFragment();
+                return;
+            case 16:
+                hc2 hc2Var = (hc2) obj;
+                ArrayList g1 = an.g1();
+                File file = (File) g1.get(0);
+                file.getAbsolutePath();
+                if (!TextUtils.isEmpty(pxa.c0)) {
+                    int size = g1.size();
+                    for (int i = 0; i < size; i++) {
+                        File file2 = (File) g1.get(i);
+                        if (file2.getAbsolutePath().startsWith(pxa.c0) && file2.canWrite()) {
+                            file = file2;
+                        }
+                    }
+                }
+                try {
+                    StatFs statFs = new StatFs(file.getPath());
+                    an.h3(new ts0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), hc2Var));
+                    return;
+                } catch (Exception e3) {
+                    mk4.g(e3, true);
+                    return;
+                }
+            case 17:
+                ((n91) obj).dismiss();
+                return;
+            case 18:
+                ((gc1) ((u8) obj).b).t0(true);
+                return;
+            case 19:
+                ((CameraController) obj).lambda$initCamera$1();
+                return;
+            case 20:
+                jd1 jd1Var = (jd1) ((o1) obj).b;
+                try {
+                    CameraView cameraView = jd1Var.d;
+                    cameraView.focusToPoint(cameraView.getWidth() / 2, jd1Var.d.getHeight() / 2, false);
+                } catch (Exception unused) {
+                }
+                CameraView cameraView2 = jd1Var.d;
+                if (cameraView2 != null) {
+                    jd1Var.p0(cameraView2.getTextureView().getBitmap());
+                    return;
+                }
+                return;
+            case 21:
+                ae1 ae1Var = (ae1) obj;
+                if (il6.e(512)) {
+                    ae1Var.invalidateSelf();
+                    return;
+                }
+                return;
+            case 22:
+                ((ie1) obj).c.d0 = false;
+                return;
+            case 23:
+                ((me1) obj).invalidateSelf();
+                return;
+            case 24:
+                Runnable runnable = ((ef1) obj).d;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 25:
+                ff1 ff1Var = (ff1) obj;
+                ff1Var.h = null;
+                ff1Var.g = null;
+                ((Runnable) ff1Var.f).run();
+                return;
+            case 26:
+                uh1 uh1Var = (uh1) obj;
+                String str = uh1Var.r;
+                if (str == null || str.length() > 0) {
+                    uh1Var.n = true;
+                    if (uh1Var.w.size() > 0) {
+                        z = false;
+                    }
+                    uh1Var.l0(z);
+                    uh1Var.n = false;
+                    return;
+                }
+                return;
+            case 27:
+                mi1 mi1Var = (mi1) obj;
+                if (mi1Var.W != -1) {
+                    mi1Var.Y.getNotificationCenter().j(mi1Var.W);
+                    mi1Var.W = -1;
+                }
+                if (a41.a) {
+                    mk4.b("admin logs chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
+            case 28:
+                ui1 ui1Var = ((ti1) obj).f;
+                ui1Var.getNotificationCenter().j(ui1Var.O0);
+                return;
+            default:
+                i20 i20Var = (i20) obj;
+                Runnable runnable2 = (Runnable) i20Var.w;
+                i20Var.w = null;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i != i3) {
-            c();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.e.contains(motionEvent.getX(), motionEvent.getY()) && motionEvent.getAction() == 0) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

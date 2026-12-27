@@ -1,52 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-public final class yfa extends View {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
+public final class yfa extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ft8 b;
 
-    public yfa(Context context) {
-        super(context);
-        Path path = new Path();
-        this.a = path;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new RectF();
-        path.moveTo(41.0f, 2.15f);
-        path.quadTo(50.0f, -1.3f, 59.0f, 2.15f);
-        path.lineTo(93.7f, 15.5f);
-        path.quadTo(100.0f, 17.9f, 100.0f, 25.0f);
-        path.lineTo(100.0f, 60.0f);
-        path.cubicTo(100.0f, 82.0f, 66.0f, 112.3f, 50.0f, 112.3f);
-        path.cubicTo(34.0f, 112.3f, 0.0f, 82.0f, 0.0f, 60.0f);
-        path.lineTo(0.0f, 25.0f);
-        path.quadTo(0.0f, 17.9f, 6.3f, 15.5f);
-        path.close();
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, 112.6f, -157382, -103875, Shader.TileMode.CLAMP));
-        paint2.setColor(-1);
+    public yfa(ft8 ft8Var, byte b) {
+        this.a = b;
+        this.b = ft8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.scale(getWidth() / 100.0f, getHeight() / 112.6f);
-        canvas.drawPath(this.a, this.b);
-        RectF rectF = this.d;
-        rectF.set(43.9f, 22.8f, 56.1f, 65.3f);
-        Paint paint = this.c;
-        canvas.drawRoundRect(rectF, 6.1f, 6.1f, paint);
-        canvas.drawCircle(50.0f, 79.1f, 5.8f, paint);
-        canvas.restore();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ft8 ft8Var = this.b;
+        switch (b) {
+            case 0:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ft8Var.b;
+                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
+                ct8 ct8Var = secretMediaViewer.c0;
+                ct8Var.o0 = false;
+                if (ct8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) ct8Var.r0.getLayoutParams()).topMargin = ct8Var.p0;
+                    ct8Var.p0 = -1;
+                    ct8Var.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                ((SecretMediaViewer) ft8Var.b).b0.setTranslationY(0.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ct8 ct8Var = ((SecretMediaViewer) this.b.b).c0;
+                Method method = ct8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(ct8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

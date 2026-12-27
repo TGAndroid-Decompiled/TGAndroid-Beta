@@ -1,60 +1,34 @@
 package defpackage;
 
-import android.view.View;
-public final class t9b implements View.OnClickListener {
-    public final byte a;
-    public final ndb b;
-    public final int c;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class t9b implements TextWatcher {
+    public boolean a;
+    public final int b;
+    public final EditTextBoldCursor c;
+    public final wa8 d;
+    public final int[] e;
+    public final TextView f;
 
-    public t9b(ndb ndbVar, int i, byte b) {
-        this.a = b;
-        this.b = ndbVar;
-        this.c = i;
+    public t9b(int i, EditTextBoldCursor editTextBoldCursor, wa8 wa8Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = wa8Var;
+        this.e = iArr;
+        this.f = textView;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = -1;
-        int i2 = this.c;
-        ndb ndbVar = this.b;
-        switch (b) {
-            case 0:
-                ndbVar.T2 = i2;
-                ubb ubbVar = ndbVar.T1;
-                int currentPosition = ubbVar.getCurrentPosition();
-                if (i2 > ndbVar.v1()) {
-                    i = 1;
-                }
-                ubbVar.E(currentPosition + i);
-                return;
-            case 1:
-                ndbVar.T2 = i2;
-                ubb ubbVar2 = ndbVar.T1;
-                int currentPosition2 = ubbVar2.getCurrentPosition();
-                if (i2 > ndbVar.v1()) {
-                    i = 1;
-                }
-                ubbVar2.E(currentPosition2 + i);
-                return;
-            case 2:
-                ndbVar.T2 = i2;
-                ubb ubbVar3 = ndbVar.T1;
-                int currentPosition3 = ubbVar3.getCurrentPosition();
-                if (i2 > ndbVar.v1()) {
-                    i = 1;
-                }
-                ubbVar3.E(currentPosition3 + i);
-                return;
-            default:
-                ndbVar.T2 = i2;
-                ubb ubbVar4 = ndbVar.T1;
-                int currentPosition4 = ubbVar4.getCurrentPosition();
-                if (i2 > ndbVar.v1()) {
-                    i = 1;
-                }
-                ubbVar4.E(currentPosition4 + i);
-                return;
-        }
+    public final void afterTextChanged(android.text.Editable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t9b.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

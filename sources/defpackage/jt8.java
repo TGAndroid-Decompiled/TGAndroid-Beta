@@ -1,96 +1,111 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
-public final class jt8 extends FrameLayout {
-    public final acc a;
-    public final d81 b;
-    public final e04 c;
-    public a1d d;
-    public long e;
-    public float f;
-    public o35 h;
-    public cxc n;
-    public Runnable r;
+import android.media.MediaExtractor;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.camera.Size;
+import org.telegram.ui.Components.AnimatedFileNative;
+import org.telegram.ui.PhotoViewer;
+public final class jt8 implements Runnable {
+    public final String a;
+    public final long b;
+    public final int c;
+    public final PhotoViewer d;
 
-    public jt8(Context context, z6c z6cVar, so0 so0Var) {
-        super(context);
-        this.e = -1L;
-        this.f = 1.39f;
-        a aVar = new a(context, z6cVar);
-        aVar.setBackButtonImage(2131231249);
-        aVar.setTitle(uo6.M0(2131751128, null));
-        aVar.M(-1, false);
-        aVar.L(587202559, false);
-        aVar.setActionBarMenuOnItemClick(new y46(this, (byte) 22));
-        addView(aVar, eff.e(-1, -2, 55));
-        acc accVar = new acc(context, null, null, z6cVar, so0Var);
-        this.a = accVar;
-        accVar.b1 = true;
-        addView(accVar, eff.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
-        d81 d81Var = new d81(z6cVar, context, true);
-        this.b = d81Var;
-        d81Var.i(uo6.M0(2131751129, null), false, true);
-        d81Var.f();
-        addView(d81Var, eff.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
-        e04 e04Var = new e04(context, uo6.M0(2131751130, null));
-        this.c = e04Var;
-        e04Var.setOnClickListener(new o75(this, context, z6cVar, (byte) 16));
-        addView(e04Var, eff.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
-        accVar.setDelegate(new at4(this));
+    public jt8(PhotoViewer photoViewer, String str, long j, int i) {
+        this.d = photoViewer;
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
-    public final void a(l17 l17Var, a1d a1dVar, z6c z6cVar) {
-        int i;
-        d81 d81Var = this.b;
-        d81Var.a = z6cVar;
-        d81Var.I = false;
-        d81Var.updateColors();
-        int i2 = l17Var.F;
-        if (i2 > 0 && (i = l17Var.G) > 0) {
-            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
-        } else {
-            this.f = 1.39f;
+    @Override
+    public final void run() {
+        boolean z;
+        boolean z2;
+        if (this.d.H8 == this) {
+            int B = MediaController.B(this.a);
+            int[] iArr = new int[11];
+            AnimatedFileNative.d(this.a, iArr, this.b);
+            boolean z3 = false;
+            if (iArr[10] != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            PhotoViewer photoViewer = this.d;
+            if (iArr[0] != 0 && (!z || iArr[9] != 0)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            photoViewer.u8 = z2;
+            PhotoViewer photoViewer2 = this.d;
+            if (B == -1) {
+                B = iArr[3];
+            }
+            photoViewer2.q8 = B;
+            photoViewer2.r8 = B;
+            if (this.d.u8) {
+                PhotoViewer photoViewer3 = this.d;
+                int i = iArr[1];
+                photoViewer3.m8 = i;
+                photoViewer3.o8 = i;
+                PhotoViewer photoViewer4 = this.d;
+                int i2 = iArr[2];
+                photoViewer4.n8 = i2;
+                photoViewer4.p8 = i2;
+                PhotoViewer photoViewer5 = this.d;
+                int max = Math.max(photoViewer5.m8, this.d.n8);
+                if (max > 1280) {
+                    photoViewer5.j8 = 4;
+                } else if (max > 854) {
+                    photoViewer5.j8 = 3;
+                } else if (max > 640) {
+                    photoViewer5.j8 = 2;
+                } else {
+                    photoViewer5.j8 = 1;
+                }
+                PhotoViewer photoViewer6 = this.d;
+                int i3 = this.c;
+                if (i3 == -1) {
+                    i3 = photoViewer6.F1();
+                }
+                photoViewer6.i8 = i3;
+                PhotoViewer photoViewer7 = this.d;
+                if (photoViewer7.q8 != 0 && photoViewer7.g2 != 1) {
+                    Size h = photoViewer7.h();
+                    if (h.getWidth() == photoViewer7.m8 && h.getHeight() == photoViewer7.n8) {
+                        MediaController.q(h.getWidth(), h.getHeight(), photoViewer7.r8, false);
+                    } else {
+                        MediaController.q(h.getWidth(), h.getHeight(), MediaController.O(photoViewer7.n8, photoViewer7.m8, photoViewer7.r8, h.getHeight(), h.getWidth()), false);
+                    }
+                }
+                PhotoViewer photoViewer8 = this.d;
+                String str = this.a;
+                MediaExtractor mediaExtractor = new MediaExtractor();
+                try {
+                    try {
+                        mediaExtractor.setDataSource(str);
+                        int r = MediaController.r(mediaExtractor, false);
+                        if (r >= 0) {
+                            if (mediaExtractor.getTrackFormat(r).getString("mime").equals("video/avc")) {
+                                z3 = true;
+                            }
+                        }
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                    }
+                    mediaExtractor.release();
+                    photoViewer8.v8 = z3;
+                } catch (Throwable th) {
+                    mediaExtractor.release();
+                    throw th;
+                }
+            }
+            if (this.d.H8 != this) {
+                return;
+            }
+            an.h3(new m98(this, this, iArr, (byte) 17));
         }
-        this.d = a1dVar;
-        long j = l17Var.d;
-        if (j >= 0) {
-            this.e = j;
-            a1dVar.p0(j, false);
-        } else {
-            this.e = a1dVar.S();
-        }
-        String path = a1dVar.J.getPath();
-        long U = a1dVar.U();
-        yd4 yd4Var = a1dVar.d;
-        yd4Var.B1();
-        this.a.u(false, path, U, yd4Var.b0);
-        long U2 = a1dVar.U();
-        float max = 2.8f / ((float) Math.max(60L, U2));
-        float max2 = (1.0f - max) * (((float) this.e) / ((float) Math.max(1L, a1dVar.U())));
-        acc accVar = this.a;
-        accVar.setVideoLeft(max2);
-        accVar.setVideoRight(max2 + max);
-        accVar.d1 = 0L;
-        accVar.e1 = U2;
-        tbc tbcVar = accVar.h;
-        if (tbcVar != null) {
-            tbcVar.a(true);
-        }
-        accVar.p();
-    }
-
-    public long getTime() {
-        return this.e;
-    }
-
-    public void setOnClose(Runnable runnable) {
-        this.r = runnable;
-    }
-
-    public void setOnGalleryImage(cxc cxcVar) {
-        this.n = cxcVar;
     }
 }

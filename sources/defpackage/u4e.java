@@ -1,14 +1,33 @@
 package defpackage;
-public abstract class u4e {
-    public static final Object a = new Object();
+public final class u4e implements Runnable {
+    public final byte a;
+    public final m5e b;
 
-    public static final Object a(w6b w6bVar, int i) {
-        Object obj;
-        w6bVar.getClass();
-        int a2 = kx3.a(w6bVar.c, i, w6bVar.a);
-        if (a2 >= 0 && (obj = w6bVar.b[a2]) != a) {
-            return obj;
+    public u4e(m5e m5eVar, byte b) {
+        this.a = b;
+        this.b = m5eVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        m5e m5eVar = this.b;
+        switch (b) {
+            case 0:
+                if (m5eVar.i()) {
+                    m5eVar.j();
+                    return;
+                }
+                return;
+            default:
+                c5e c5eVar = m5eVar.N;
+                c5eVar.I1(true);
+                a5e a5eVar = m5eVar.y;
+                a5eVar.I1(true);
+                m5eVar.Q.a(true, true);
+                an.a4(a5eVar);
+                an.a4(c5eVar);
+                return;
         }
-        return null;
     }
 }

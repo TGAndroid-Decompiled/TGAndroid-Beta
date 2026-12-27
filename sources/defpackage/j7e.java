@@ -1,48 +1,22 @@
 package defpackage;
-public final class j7e implements o9e {
-    public final short a;
+public final class j7e implements zb6, yb6 {
+    public final String a;
+    public final String b;
+    public final jhe c;
 
-    public j7e(int i) {
-        this.a = i;
+    public j7e(jhe jheVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = jheVar;
     }
 
     @Override
-    public final Class annotationType() {
-        return o9e.class;
+    public final void a(String str) {
+        a8e.z0(this.a, str, this.b, this.c);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof o9e) {
-                o9e o9eVar = (o9e) obj;
-                if (this.a == o9eVar.zza() && i9e.a.equals(o9eVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (i9e.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + i9e.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final i9e zzb() {
-        return i9e.a;
+    public final void n(Exception exc) {
+        a8e.z0(this.a, "en", this.b, this.c);
     }
 }

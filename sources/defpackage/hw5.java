@@ -1,10 +1,25 @@
 package defpackage;
-public final class hw5 {
-    public final double a;
-    public final double b;
 
-    public hw5(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+public final class hw5 implements iw5 {
+    public IBinder a;
+
+    public final void a(int i, Bundle bundle) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            wwg.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

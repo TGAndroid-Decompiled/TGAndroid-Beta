@@ -1,17 +1,36 @@
 package defpackage;
-public final class rne implements k68 {
-    public static final rne a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
-    }
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class rne {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
+                }
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                zwd.f();
+            }
         }
-        throw new ClassCastException();
+        return null;
     }
 }

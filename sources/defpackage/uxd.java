@@ -1,37 +1,20 @@
 package defpackage;
+public final class uxd extends b76 {
+    public final StringBuilder e;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class uxd extends vb5 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof wwd) {
-            return (wwd) queryLocalInterface;
-        }
-        return new wwd(iBinder);
+    public uxd() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
     }
 
     @Override
-    public final int i() {
-        return 12600000;
+    public final b76 s() {
+        b76.t(this.e);
+        return this;
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final String toString() {
+        return "<!--" + this.e.toString() + "-->";
     }
 }

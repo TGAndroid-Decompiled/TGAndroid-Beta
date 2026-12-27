@@ -1,24 +1,26 @@
 package defpackage;
-public final class wvc implements Runnable {
-    public final byte a;
-    public final ewc b;
 
-    public wvc(ewc ewcVar, byte b) {
-        this.a = b;
-        this.b = ewcVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_agent;
+public final class wvc extends TLMethod {
+    public String model;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_agent.settings.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ewc ewcVar = this.b;
-        switch (b) {
-            case 0:
-                ewcVar.S1.O(true);
-                return;
-            default:
-                ewcVar.S1.O(false);
-                return;
-        }
+    public final String getName() {
+        return "agent.setModel";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(561927239);
+        outputSerializedData.writeString(this.model);
     }
 }

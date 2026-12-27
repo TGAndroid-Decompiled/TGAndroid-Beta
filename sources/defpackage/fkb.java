@@ -1,35 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class fkb implements yh2 {
-    public final TLRPC.TL_chatChannelParticipant a;
-    public final boolean b;
-    public final boolean[] c;
+import android.content.Context;
+public final class fkb extends oo9 {
+    public int i3;
+    public final elb j3;
 
-    public fkb(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
-        this.a = tL_chatChannelParticipant;
-        this.b = z;
-        this.c = zArr;
+    public fkb(elb elbVar, Context context) {
+        super(context, null);
+        this.j3 = elbVar;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
-        if (i == 0) {
-            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-            channelParticipant.admin_rights = null;
-            channelParticipant.rank = "";
-            return;
+    public final void onMeasure(int i, int i2) {
+        kkb kkbVar;
+        super.onMeasure(i, i2);
+        if (this.i3 != getMeasuredHeight() && (kkbVar = this.j3.a0) != null) {
+            kkbVar.f();
         }
-        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
-        channelParticipant2.admin_rights = tL_chatAdminRights;
-        channelParticipant2.rank = str;
-        if (this.b) {
-            this.c[0] = true;
-        }
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
+        this.i3 = getMeasuredHeight();
     }
 }

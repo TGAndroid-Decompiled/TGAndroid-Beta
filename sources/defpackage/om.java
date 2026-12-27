@@ -1,18 +1,29 @@
 package defpackage;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class om implements View.OnLayoutChangeListener {
-    public final un9 a;
-    public final Runnable b;
+public final class om extends AnimatorListenerAdapter {
+    public final byte a;
+    public final View b;
 
-    public om(un9 un9Var, Runnable runnable) {
-        this.a = un9Var;
-        this.b = runnable;
+    public om(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setTranslationX(0.0f);
+                return;
+            case 1:
+                an.F2(this.b);
+                return;
+            default:
+                an.F2(this.b);
+                return;
+        }
     }
 }

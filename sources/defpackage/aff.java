@@ -1,34 +1,3 @@
 package defpackage;
-public final class aff extends jte {
-    private static final aff zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        aff affVar = new aff();
-        zzb = affVar;
-        jte.k(aff.class, affVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
-                }
-                return new aff();
-            }
-            return new a2f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", fie.h, "zzf"});
-        }
-        return (byte) 1;
-    }
+public final class aff extends ebf {
 }

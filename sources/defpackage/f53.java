@@ -1,45 +1,23 @@
 package defpackage;
-
-import android.os.Looper;
-public final class f53 extends a25 implements y05 {
+public final class f53 implements Runnable {
     public final byte a;
+    public final int b;
+    public final Object c;
 
-    public f53(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
-        super(i, obj, cls, str, str2, i2);
+    public f53(int i, Object obj, byte b) {
         this.a = b;
+        this.b = i;
+        this.c = obj;
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.a;
-        boolean z = false;
-        etc etcVar = etc.a;
-        switch (b) {
-            case 0:
-                ((g53) this.receiver).getClass();
-                String name = Thread.currentThread().getName();
-                name.getClass();
-                if (fwb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                ((g53) this.receiver).getClass();
-                String name2 = Thread.currentThread().getName();
-                name2.getClass();
-                if (fwb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
-            case 2:
-                ((g53) this.receiver).getClass();
-                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
-            case 3:
-                ((i78) this.receiver).c();
-                return etcVar;
-            default:
-                ((i78) this.receiver).c();
-                return etcVar;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f53.run():void");
+    }
+
+    public f53(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

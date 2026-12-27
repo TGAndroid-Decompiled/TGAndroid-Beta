@@ -1,3 +1,6 @@
 package defpackage;
-public final class c2b extends d2b {
+
+import java.util.LinkedHashSet;
+public abstract class c2b {
+    public static final LinkedHashSet a = new LinkedHashSet();
 }

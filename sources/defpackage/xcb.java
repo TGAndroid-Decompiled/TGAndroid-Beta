@@ -1,40 +1,22 @@
 package defpackage;
+public final class xcb {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final ddb g;
+    public final p89 h;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
-public final class xcb extends ucb {
-    public final boolean c;
-    public final ImageReceiver d;
-
-    public xcb(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        eib.m1(imageReceiver, stargiftattributemodel.document, 160);
-    }
-
-    @Override
-    public final void a() {
-        if (this.c) {
-            this.d.J();
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        if (this.d.x() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public xcb(yg0 yg0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = yg0Var.getImageReceiver();
+    public xcb(int i, float f, float f2, int i2, int i3, float f3, ddb ddbVar, p89 p89Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = ddbVar;
+        this.h = p89Var;
     }
 }

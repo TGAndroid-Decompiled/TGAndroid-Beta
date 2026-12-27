@@ -1,42 +1,30 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-public final class n7d implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
-    public final VoIPService a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class n7d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public long poll_hash;
 
-    public n7d(VoIPService voIPService) {
-        this.a = voIPService;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        this.a.lambda$createGroupInstance$77(z, z2);
+    public final String getName() {
+        return "messages.getPollResults";
     }
 
     @Override
-    public final void onMediaStateUpdated(int i, int i2) {
-        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
-    }
-
-    @Override
-    public final void onSignalBarsUpdated(int i) {
-        this.a.onSignalBarCountChanged(i);
-    }
-
-    @Override
-    public final void onSignalingData(byte[] bArr) {
-        this.a.onSignalingData(bArr);
-    }
-
-    @Override
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.onConnectionStateChanged(i, z);
-    }
-
-    @Override
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-308026565);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.poll_hash);
     }
 }

@@ -1,22 +1,59 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.TextView;
-public final class qk1 extends ak8 {
-    public final rk1 K;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class qk1 extends no9 {
+    public final int c;
+    public final krd d;
+    public final sk1 e;
 
-    public qk1(rk1 rk1Var, Context context, int i, long j, z6c z6cVar) {
-        super(i, j, z6cVar, context);
-        this.K = rk1Var;
+    public qk1(sk1 sk1Var, int i, krd krdVar) {
+        this.e = sk1Var;
+        this.c = i;
+        this.d = krdVar;
     }
 
     @Override
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        rk1 rk1Var = this.K;
-        TextView textView = rk1Var.d;
-        if (textView != null) {
-            textView.setTextColor(rk1Var.b.h.getTextColor());
+    public final boolean D(pp9 pp9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.e.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.pp9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk1.t(pp9, int):void");
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new pp9(new wud(this.c, 3, this.d, context));
+    }
+
+    @Override
+    public final void y(pp9 pp9Var) {
+        TLRPC.WallPaper wallPaper;
+        sk1 sk1Var = this.e;
+        ArrayList arrayList = sk1Var.c;
+        int b = pp9Var.b();
+        View view = pp9Var.a;
+        if (b >= 0 && b < arrayList.size()) {
+            si2 si2Var = (si2) arrayList.get(b);
+            wud wudVar = (wud) view;
+            wudVar.h(si2Var.d, false);
+            if (si2Var.a.b) {
+                wallPaper = null;
+            } else {
+                wallPaper = sk1Var.w;
+            }
+            wudVar.setFallbackWallpaper(wallPaper);
         }
     }
 }

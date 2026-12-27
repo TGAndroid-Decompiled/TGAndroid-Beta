@@ -1,32 +1,46 @@
 package defpackage;
 
-import android.os.Build;
-import java.lang.reflect.Field;
-public abstract class pif {
-    public static Boolean a;
-    public static int b;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class pif extends sb5 {
+    public final Context F;
 
-    public static boolean a() {
-        Boolean bool;
-        int intValue;
-        Boolean bool2 = a;
-        if (bool2 != null) {
-            return bool2.booleanValue();
+    public pif(tl4 tl4Var, yb5 yb5Var, zb5 zb5Var, Context context, Looper looper) {
+        super(45, tl4Var, yb5Var, zb5Var, context, looper);
+        this.F = context;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        try {
-            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
-            declaredField.setAccessible(true);
-            intValue = ((Integer) declaredField.get(null)).intValue();
-        } catch (Exception unused) {
-            bool = Boolean.FALSE;
-            a = bool;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        if (queryLocalInterface instanceof bog) {
+            return (bog) queryLocalInterface;
         }
-        if (intValue < 100000) {
-            return false;
-        }
-        b = intValue - 90000;
-        bool = Boolean.TRUE;
-        a = bool;
-        return bool.booleanValue();
+        return new bog(iBinder);
+    }
+
+    @Override
+    public final int i() {
+        return 12200000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

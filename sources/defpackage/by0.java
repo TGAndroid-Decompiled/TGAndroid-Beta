@@ -1,32 +1,15 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.webkit.JsPromptResult;
-import android.widget.TextView;
-public final class by0 implements TextView.OnEditorActionListener {
-    public final boolean[] a;
-    public final JsPromptResult b;
-    public final r04 c;
-    public final ef d;
+import android.webkit.DownloadListener;
+public final class by0 implements DownloadListener {
+    public final cy0 a;
 
-    public by0(boolean[] zArr, JsPromptResult jsPromptResult, r04 r04Var, ef efVar) {
-        this.a = zArr;
-        this.b = jsPromptResult;
-        this.c = r04Var;
-        this.d = efVar;
+    public by0(cy0 cy0Var) {
+        this.a = cy0Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
-        }
-        boolean[] zArr = this.a;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            this.b.confirm(this.c.getText().toString());
-            this.d.dismiss();
-        }
-        return true;
+    public final void onDownloadStart(java.lang.String r12, java.lang.String r13, java.lang.String r14, java.lang.String r15, long r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.by0.onDownloadStart(java.lang.String, java.lang.String, java.lang.String, java.lang.String, long):void");
     }
 }

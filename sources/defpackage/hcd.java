@@ -1,12 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class hcd {
-    public final TL_wallet.nftItem a;
-    public final ycd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hcd extends TLMethod {
+    public TLRPC.DialogFilter filter;
+    private int flags;
+    public int id;
 
-    public hcd(ycd ycdVar, TL_wallet.nftItem nftitem) {
-        this.b = ycdVar;
-        this.a = nftitem;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.updateDialogFilter";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(450142282);
+        int i = this.flags;
+        if (this.filter != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.filter.serializeToStream(outputSerializedData);
+        }
     }
 }

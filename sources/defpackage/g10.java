@@ -1,204 +1,110 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.MotionEvent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class g10 extends r04 {
-    public final byte i2;
-    public final Object j2;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
+public final class g10 extends LinearLayout implements a38 {
+    public final vg0 a;
+    public final ip b;
+    public final ip c;
+    public final ip d;
+    public final hr2[] e;
+    public boolean f;
 
-    public g10(Context context, z6c z6cVar, Drawable drawable) {
-        super(context, z6cVar);
-        this.i2 = (byte) 0;
-        this.j2 = drawable;
+    public g10(Context context, krd krdVar) {
+        super(context);
+        this.e = new hr2[1];
+        setOrientation(0);
+        ip ipVar = new ip(context, false, false, false);
+        this.c = ipVar;
+        int i = ord.A6;
+        qsd.U(ipVar, i, krdVar);
+        ipVar.setTextSize(an.M(15.0f));
+        ipVar.setPadding(an.M(12.0f), 0, an.M(12.0f), 0);
+        ipVar.setEllipsizeByGradient(true);
+        ip ipVar2 = new ip(context, false, false, false);
+        this.d = ipVar2;
+        qsd.U(ipVar2, ord.s6, krdVar);
+        ipVar2.setTextSize(an.M(15.0f));
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        ip ipVar3 = new ip(context, false, false, false);
+        this.b = ipVar3;
+        ipVar3.setTextSize(an.M(15.0f));
+        ipVar3.setPadding(an.M(20.0f), 0, 0, 0);
+        qsd.U(ipVar3, i, krdVar);
+        ipVar3.setTypeface(an.o());
+        ipVar3.setGravity(17);
+        addView(ipVar3, tzg.p(66, -2, 0.0f, 16));
+        addView(vg0Var, tzg.p(32, 32, 0.0f, 16));
+        addView(ipVar, tzg.p(0, -2, 1.0f, 16));
+        addView(ipVar2, tzg.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+    }
+
+    public final void a(int i, boolean z, boolean z2) {
+        ip ipVar = this.b;
+        if (z && i <= 3) {
+            if (i == 1) {
+                ipVar.c(p24.p("🥇", ipVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+                return;
+            } else if (i == 2) {
+                ipVar.c(p24.p("🥈", ipVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+                return;
+            } else if (i == 3) {
+                ipVar.c(p24.p("🥉", ipVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+                return;
+            } else {
+                return;
+            }
+        }
+        if (i >= 10000) {
+            ipVar.setTextSize(an.M(12.0f));
+        } else if (i >= 1000) {
+            ipVar.setTextSize(an.M(14.0f));
+        } else {
+            ipVar.setTextSize(an.M(15.0f));
+        }
+        ipVar.c(Integer.toString(i), z2, true);
+    }
+
+    public final void b(TLRPC.User user) {
+        je0 je0Var = new je0((krd) null);
+        je0Var.q(user);
+        vg0 vg0Var = this.a;
+        vg0Var.g(user, je0Var);
+        vg0Var.setRoundRadius(an.M(16.0f));
+        this.c.setText(zfe.r(user));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        this.b.invalidate();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        switch (this.i2) {
-            case 0:
-                super.dispatchDraw(canvas);
-                Drawable drawable = (Drawable) this.j2;
-                drawable.setBounds(0, cn.M(8.0f), cn.M(20.0f), cn.M(28.0f));
-                drawable.draw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawLine(an.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - an.M(16.0f), getMeasuredHeight(), ord.h0);
         }
     }
 
     @Override
-    public final int e() {
-        switch (this.i2) {
-            case 1:
-            case 2:
-                return 3;
-            default:
-                return super.e();
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        e38.e().b(this, e38.r4);
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.i2) {
-            case 3:
-                if (!yu5.b) {
-                    super.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        e38.e().n(this, e38.r4);
     }
 
     @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        switch (this.i2) {
-            case 1:
-                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-                editorInfo.imeOptions &= -1073741825;
-                return onCreateInputConnection;
-            case 2:
-                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
-                if (((ay8) this.j2).s) {
-                    editorInfo.imeOptions &= -1073741825;
-                }
-                return onCreateInputConnection2;
-            default:
-                return super.onCreateInputConnection(editorInfo);
-        }
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.i2;
-        Object obj = this.j2;
-        switch (b) {
-            case 2:
-                super.onFocusChanged(z, i, rect);
-                ((ay8) obj).j(z);
-                return;
-            case 3:
-                if (z) {
-                    ((oha) obj).J.o();
-                    cn.h3(new lia(this, (byte) 0), 200L);
-                }
-                super.onFocusChanged(z, i, rect);
-                return;
-            default:
-                super.onFocusChanged(z, i, rect);
-                return;
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.i2) {
-            case 1:
-                super.onSizeChanged(i, i2, i3, i4);
-                postOnAnimation(new nr1(this, (byte) 1));
-                return;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTextContextMenuItem(int i) {
-        ClipData primaryClip;
-        switch (this.i2) {
-            case 2:
-                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && cn.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
-                    CharSequence text = primaryClip.getItemAt(0).getText();
-                    ArrayList arrayList = new ArrayList();
-                    StringBuilder sb = new StringBuilder();
-                    for (int i2 = 0; i2 < text.length(); i2++) {
-                        char charAt = text.charAt(i2);
-                        if (charAt == '\n') {
-                            arrayList.add(sb.toString());
-                            sb.setLength(0);
-                        } else {
-                            sb.append(charAt);
-                        }
-                    }
-                    if (!TextUtils.isEmpty(sb)) {
-                        arrayList.add(sb);
-                    }
-                    if (((ay8) this.j2).m(arrayList)) {
-                        return true;
-                    }
-                }
-                return super.onTextContextMenuItem(i);
-            default:
-                return super.onTextContextMenuItem(i);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        Object obj = this.j2;
-        switch (b) {
-            case 2:
-                if (!isEnabled()) {
-                    return false;
-                }
-                if (motionEvent.getAction() == 1) {
-                    ((ay8) obj).l(this);
-                }
-                return super.onTouchEvent(motionEvent);
-            case 3:
-                if (motionEvent.getAction() == 1 && ((oha) obj).J.s()) {
-                    cn.h3(new lia(this, (byte) 1), 200L);
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
-        switch (this.i2) {
-            case 2:
-                ActionMode startActionMode = super.startActionMode(callback, i);
-                ((ay8) this.j2).h(this, startActionMode);
-                return startActionMode;
-            default:
-                return super.startActionMode(callback, i);
-        }
-    }
-
-    public g10(FrameLayout frameLayout, Context context, z6c z6cVar, byte b) {
-        super(context, z6cVar);
-        this.i2 = b;
-        this.j2 = frameLayout;
-    }
-
-    @Override
-    public final ActionMode startActionMode(ActionMode.Callback callback) {
-        switch (this.i2) {
-            case 2:
-                ActionMode startActionMode = super.startActionMode(callback);
-                ((ay8) this.j2).h(this, startActionMode);
-                return startActionMode;
-            default:
-                return super.startActionMode(callback);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(52.0f), 1073741824));
     }
 }

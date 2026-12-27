@@ -1,57 +1,41 @@
 package defpackage;
-
-import android.os.Build;
 public final class kd0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+    public final String a;
+    public final long b;
+    public final int c;
 
-    public kd0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str != null) {
-            this.b = i2;
-            this.c = j;
-            this.d = j2;
-            this.e = z;
-            this.f = i3;
-            if (str2 != null) {
-                if (str3 != null) {
-                    return;
-                }
-                pod.j("Null modelClass");
-                throw null;
-            }
-            pod.j("Null manufacturer");
-            throw null;
-        }
-        pod.j("Null model");
-        throw null;
+    public kd0(String str, long j, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
             if (obj instanceof kd0) {
                 kd0 kd0Var = (kd0) obj;
-                if (this.a == kd0Var.a) {
-                    String str = Build.MODEL;
-                    if (str.equals(str) && this.b == kd0Var.b && this.c == kd0Var.c && this.d == kd0Var.d && this.e == kd0Var.e && this.f == kd0Var.f) {
-                        String str2 = Build.MANUFACTURER;
-                        if (str2.equals(str2)) {
-                            String str3 = Build.PRODUCT;
-                            if (str3.equals(str3)) {
-                                return true;
-                            }
-                            return false;
-                        }
+                String str = kd0Var.a;
+                String str2 = this.a;
+                if (str2 == null) {
+                    if (str != null) {
                         return false;
                     }
+                } else if (!str2.equals(str)) {
                     return false;
+                }
+                if (this.b == kd0Var.b) {
+                    int i = kd0Var.c;
+                    int i2 = this.c;
+                    if (i2 == 0) {
+                        if (i == 0) {
+                            return true;
+                        }
+                        return false;
+                    } else if (g19.c(i2, i)) {
+                        return true;
+                    } else {
+                        return false;
+                    }
                 }
                 return false;
             }
@@ -61,36 +45,46 @@ public final class kd0 {
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.c;
-        long j2 = this.d;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.e) {
-            i = 1231;
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = str.hashCode();
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        long j = this.b;
+        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        int i3 = this.c;
+        if (i3 != 0) {
+            i = g19.F(i3);
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        String str;
+        StringBuilder sb = new StringBuilder("TokenResult{token=");
         sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
+        sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return y50.k(sb, Build.PRODUCT, "}");
+        sb.append(", responseCode=");
+        int i = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    str = "null";
+                } else {
+                    str = "AUTH_ERROR";
+                }
+            } else {
+                str = "BAD_CONFIG";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append("}");
+        return sb.toString();
     }
 }

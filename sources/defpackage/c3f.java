@@ -1,17 +1,23 @@
 package defpackage;
-public final class c3f implements k68 {
-    public static final c3f a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
+public final class c3f implements z2f {
+    public final WallpapersListActivity a;
+
+    public c3f(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        jud judVar = new jud(new h3f(file, file, ""), bitmap, false);
+        judVar.p1(0L);
+        this.a.presentFragment(judVar, z);
+    }
+
+    @Override
+    public final void a() {
     }
 }

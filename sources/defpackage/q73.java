@@ -1,73 +1,72 @@
 package defpackage;
 
-import android.content.Intent;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
 import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.Set;
-import java.util.concurrent.Executor;
-public abstract class q73 {
-    public static final l73 a = new Object();
-    public static final Set b;
-    public static final boolean c;
-    public static final int d = 0;
+import android.os.OutcomeReceiver;
+import android.util.Log;
+public final class q73 implements OutcomeReceiver {
+    public final byte a = 1;
+    public final a73 b;
 
-    static {
-        Set set;
-        Integer[] numArr = {7, 20};
-        int length = numArr.length;
-        if (length != 0) {
-            if (length != 1) {
-                set = new LinkedHashSet(fy6.b(numArr.length));
-                for (Integer num : numArr) {
-                    set.add(num);
-                }
-            } else {
-                set = Collections.singleton(numArr[0]);
-                set.getClass();
-            }
-        } else {
-            set = z94.a;
-        }
-        b = set;
-        c = true;
+    public q73(a73 a73Var, r73 r73Var) {
+        this.b = a73Var;
     }
 
-    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
-        resultReceiver.getClass();
-        intent.putExtra("TYPE", str);
-        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
-        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
-        intent.setFlags(65536);
+    public final void onError(Throwable th) {
+        byte b = this.a;
+        a73 a73Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((kb5) a73Var).v(zlg.a(createCredentialException.getMessage(), type));
+                return;
+            default:
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                a73Var.v(zlg.b(getCredentialException.getMessage(), type2));
+                return;
+        }
     }
 
-    public static boolean b(Bundle bundle, o15 o15Var, Executor executor, g73 g73Var, CancellationSignal cancellationSignal) {
-        executor.getClass();
-        g73Var.getClass();
-        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
-            return false;
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        a73 a73Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((kb5) a73Var).onResult(qng.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                return;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                a73Var.onResult(new u45(oog.a(type, data2)));
+                return;
         }
-        Object invoke = o15Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (!d83.a(cancellationSignal)) {
-            executor.execute(new yz2(g73Var, invoke, (byte) 18));
-            return true;
-        }
-        return true;
     }
 
-    public static ResultReceiver c(ResultReceiver resultReceiver) {
-        Parcel obtain = Parcel.obtain();
-        obtain.getClass();
-        resultReceiver.getClass();
-        resultReceiver.writeToParcel(obtain, 0);
-        obtain.setDataPosition(0);
-        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
-        obtain.recycle();
-        return resultReceiver2;
+    public q73(kb5 kb5Var, l63 l63Var, r73 r73Var) {
+        this.b = kb5Var;
     }
 }

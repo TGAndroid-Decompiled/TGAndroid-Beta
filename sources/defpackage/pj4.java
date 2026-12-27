@@ -1,30 +1,14 @@
 package defpackage;
-public final class pj4 implements Runnable {
-    public final byte a;
-    public final wj4 b;
-    public final vj4 c;
+public final class pj4 {
+    public long a;
+    public long b;
 
-    public pj4(wj4 wj4Var, vj4 vj4Var, byte b) {
-        this.a = b;
-        this.b = wj4Var;
-        this.c = vj4Var;
+    public pj4(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        vj4 vj4Var = this.c;
-        wj4 wj4Var = this.b;
-        switch (b) {
-            case 0:
-                wj4Var.k(vj4Var, null);
-                vj4Var.f.freeResources();
-                return;
-            default:
-                vj4Var.l = null;
-                wj4Var.I0.remove(vj4Var);
-                vj4Var.k = true;
-                return;
-        }
+    public final String toString() {
+        return "Range{start=" + this.a + ", end=" + this.b + '}';
     }
 }

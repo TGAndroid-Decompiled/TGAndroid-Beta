@@ -1,31 +1,17 @@
 package defpackage;
+public final class k6g implements t68 {
+    public static final k6g a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class k6g extends c4 {
-    public static final Parcelable.Creator<k6g> CREATOR = new a7g((byte) 4);
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof k6g)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.FALSE});
-    }
-
-    public final String toString() {
-        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    static {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(0);
-        nlf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

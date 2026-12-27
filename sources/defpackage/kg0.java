@@ -1,100 +1,59 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.ComponentCallbacks2;
-import android.content.res.Configuration;
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class kg0 implements Application.ActivityLifecycleCallbacks, ComponentCallbacks2 {
-    public static final kg0 e = new kg0();
-    public final AtomicBoolean a = new AtomicBoolean();
-    public final AtomicBoolean b = new AtomicBoolean();
-    public final ArrayList c = new ArrayList();
-    public boolean d = false;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
+public final class kg0 implements Runnable {
+    public final byte a = 0;
+    public final pg0 b;
+    public final Runnable[] c;
+    public final z36 d;
+    public final int e;
+    public final k0g[] f;
 
-    public static void b(Application application) {
-        kg0 kg0Var = e;
-        synchronized (kg0Var) {
-            if (!kg0Var.d) {
-                application.registerActivityLifecycleCallbacks(kg0Var);
-                application.registerComponentCallbacks(kg0Var);
-                kg0Var.d = true;
-            }
+    public kg0(pg0 pg0Var, z36 z36Var, Runnable[] runnableArr, int i, k0g[] k0gVarArr) {
+        this.b = pg0Var;
+        this.d = z36Var;
+        this.c = runnableArr;
+        this.e = i;
+        this.f = k0gVarArr;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                pg0 pg0Var = this.b;
+                z36 z36Var = this.d;
+                Runnable[] runnableArr = this.c;
+                int i = this.e;
+                k0g[] k0gVarArr = this.f;
+                try {
+                    GradientDrawable.Orientation orientation = pg0Var.getOrientation();
+                    int[] iArr = pg0Var.a;
+                    int i2 = z36Var.a;
+                    int i3 = z36Var.b;
+                    Rect d = pg0.d(orientation, i2, i3);
+                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
+                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
+                    an.h3(new og(pg0Var, runnableArr, createBitmap, z36Var, i, k0gVarArr, (byte) 2));
+                    return;
+                } catch (Throwable th) {
+                    an.h3(new kg0(pg0Var, runnableArr, z36Var, i, k0gVarArr));
+                    throw th;
+                }
+            default:
+                this.b.e(this.c, null, this.d, this.e, this.f);
+                return;
         }
     }
 
-    public final void a(jg0 jg0Var) {
-        synchronized (e) {
-            this.c.add(jg0Var);
-        }
-    }
-
-    public final void c(boolean z) {
-        synchronized (e) {
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((jg0) obj).a(z);
-            }
-        }
-    }
-
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        boolean compareAndSet = this.a.compareAndSet(true, false);
-        this.b.set(true);
-        if (compareAndSet) {
-            c(false);
-        }
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        boolean compareAndSet = this.a.compareAndSet(true, false);
-        this.b.set(true);
-        if (compareAndSet) {
-            c(false);
-        }
-    }
-
-    @Override
-    public final void onTrimMemory(int i) {
-        if (i == 20 && this.a.compareAndSet(false, true)) {
-            this.b.set(true);
-            c(true);
-        }
-    }
-
-    @Override
-    public final void onLowMemory() {
-    }
-
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    public kg0(pg0 pg0Var, Runnable[] runnableArr, z36 z36Var, int i, k0g[] k0gVarArr) {
+        this.b = pg0Var;
+        this.c = runnableArr;
+        this.d = z36Var;
+        this.e = i;
+        this.f = k0gVarArr;
     }
 }

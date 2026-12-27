@@ -1,47 +1,28 @@
 package defpackage;
-public final class vs1 extends o8 {
-    public final bl9 p;
-    public final wx1 q;
 
-    public vs1(wx1 wx1Var, ki1 ki1Var, bl9 bl9Var) {
-        super(ki1Var, -2, -2);
-        this.q = wx1Var;
-        this.p = bl9Var;
+import org.telegram.ui.ActionBar.e;
+public final class vs1 implements a38 {
+    public final int a;
+    public final n27 b;
+    public final rx1 c;
+    public final rx1 d;
+
+    public vs1(rx1 rx1Var, int i, n27 n27Var, rx1 rx1Var2) {
+        this.d = rx1Var;
+        this.a = i;
+        this.b = n27Var;
+        this.c = rx1Var2;
     }
 
     @Override
-    public final void d(boolean z) {
-        super.d(z);
-        bl9 bl9Var = this.p;
-        if (bl9Var != null) {
-            bl9Var.a(z);
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        d(true);
-        wx1 wx1Var = this.q;
-        if (wx1Var.o9 == this) {
-            u51 u51Var = u51.x;
-            u51 u51Var2 = wx1Var.G1;
-            if (u51Var == u51Var2 && u51Var2 != null) {
-                u51Var2.b();
-                wx1Var.G1 = null;
-            }
-            wx1Var.o9 = null;
-            wx1Var.t9 = null;
-            wx1Var.s9 = null;
-            wx1Var.G0.R = true;
-            if (wx1Var.p9) {
-                wx1Var.E6(false, true, 0.0f);
-            } else {
-                wx1Var.p9 = true;
-            }
-            ju1 ju1Var = wx1Var.e0;
-            if (ju1Var != null && ju1Var.getEditField() != null) {
-                wx1Var.e0.getEditField().setAllowDrawCursor(true);
-            }
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        int i4 = e38.C;
+        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
+            this.b.run();
+            an.i3(new us1(this.c, i, i2, objArr, (byte) 0), 50L);
+            i3 = ((e) this.d).currentAccount;
+            e38.f(i3).n(this, i4);
         }
     }
 }

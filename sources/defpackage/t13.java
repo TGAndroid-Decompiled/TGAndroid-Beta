@@ -1,17 +1,28 @@
 package defpackage;
-public final class t13 implements q23 {
-    public final i23 a;
 
-    public t13(i23 i23Var) {
-        this.a = i23Var;
-    }
+import androidx.car.app.messaging.model.ConversationItem;
+import androidx.car.app.model.CarIcon;
+import androidx.car.app.model.CarText;
+import java.util.ArrayList;
+import java.util.List;
+public final class t13 {
+    public final String a;
+    public final CarText b;
+    public final sn8 c;
+    public final CarIcon d;
+    public final boolean e;
+    public List f;
+    public final s13 g;
+    public final ArrayList h;
 
-    @Override
-    public final i23 c() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "CoroutineScope(coroutineContext=" + this.a + ')';
+    public t13(ConversationItem conversationItem) {
+        this.a = conversationItem.getId();
+        this.b = conversationItem.getTitle();
+        this.c = conversationItem.getSelf();
+        this.d = conversationItem.getIcon();
+        this.e = conversationItem.isGroupConversation();
+        this.g = conversationItem.getConversationCallbackDelegate();
+        this.f = conversationItem.getMessages();
+        this.h = new ArrayList(conversationItem.getActions());
     }
 }

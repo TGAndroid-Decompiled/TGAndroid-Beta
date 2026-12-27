@@ -1,15 +1,8 @@
 package defpackage;
-public final class rv3 implements Runnable {
-    public final boolean a;
-    public final hz5 b;
+public abstract class rv3 {
+    public static final di3 a = di3.d;
 
-    public rv3(int i, hz5 hz5Var) {
-        this.a = i;
-        this.b = hz5Var;
-    }
-
-    @Override
-    public final void run() {
-        this.b.run();
+    static {
+        int i = zce.c;
     }
 }

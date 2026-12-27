@@ -9,28 +9,28 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.tl.TL_agent;
-import org.telegram.tlgen.TLMethod_agent_connect;
-public final class nc extends az7 implements r28 {
+public final class nc extends lz7 implements a38 {
     public final qc V1;
-    public final j59 W1;
+    public final d69 W1;
     public final boolean X1;
     public final mc Y1;
-    public final ptc Z1;
-    public final ptc a2;
+    public final cee Z1;
+    public final cee a2;
     public final FrameLayout b2;
     public final FrameLayout c2;
     public final FrameLayout d2;
     public final TextView e2;
-    public final t04 f2;
+    public final q04 f2;
     public final TextView g2;
     public final FrameLayout h2;
-    public final d81 i2;
+    public final z71 i2;
     public TL_agent.agentProvider j2;
     public boolean k2;
 
-    public nc(android.app.Activity r25, int r26, defpackage.j59 r27, defpackage.z6c r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc.<init>(android.app.Activity, int, j59, z6c):void");
+    public nc(android.app.Activity r25, int r26, defpackage.d69 r27, defpackage.krd r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc.<init>(android.app.Activity, int, d69, krd):void");
     }
 
     public final void V0() {
@@ -38,19 +38,19 @@ public final class nc extends az7 implements r28 {
             String trim = this.f2.getText().toString().trim();
             if (!TextUtils.isEmpty(trim)) {
                 this.k2 = true;
-                String M0 = uo6.M0(2131754281, null);
-                d81 d81Var = this.i2;
-                d81Var.i(M0, true, true);
-                d81Var.setLoading(true);
+                String M0 = qo6.M0(2131754281, null);
+                z71 z71Var = this.i2;
+                z71Var.i(M0, true, true);
+                z71Var.setLoading(true);
                 Z0();
                 String str = this.j2.id;
                 x0 x0Var = new x0(this, str, (byte) 1);
                 qc qcVar = this.V1;
                 qcVar.getClass();
-                TLMethod_agent_connect tLMethod_agent_connect = new TLMethod_agent_connect();
-                tLMethod_agent_connect.provider = str;
-                tLMethod_agent_connect.key = trim;
-                ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_connect, new oc((byte) 0), new cj2(qcVar, x0Var, (byte) 1));
+                ?? tLMethod = new TLMethod();
+                tLMethod.provider = str;
+                tLMethod.key = trim;
+                ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod, new oc((byte) 0), new vi2(qcVar, x0Var, (byte) 1));
             }
         }
     }
@@ -63,21 +63,21 @@ public final class nc extends az7 implements r28 {
             ImageView imageView = new ImageView(activity);
             imageView.setImageResource(2131231249);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setColorFilter(new PorterDuffColorFilter(d7c.u0(d7c.A6, this.K0), PorterDuff.Mode.SRC_IN));
-            imageView.setBackground(d7c.d0(d7c.u0(d7c.c6, this.K0), 1, -1));
+            imageView.setColorFilter(new PorterDuffColorFilter(ord.u0(ord.A6, this.K0), PorterDuff.Mode.SRC_IN));
+            imageView.setBackground(ord.d0(ord.u0(ord.c6, this.K0), 1, -1));
             imageView.setOnClickListener(icVar);
-            slf.a(imageView);
-            if (uo6.a0) {
+            m6h.a(imageView);
+            if (qo6.a0) {
                 i = 5;
             } else {
                 i = 3;
             }
-            frameLayout.addView(imageView, eff.d(48, 48.0f, i | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+            frameLayout.addView(imageView, tzg.d(48, 48.0f, i | 16, 6.0f, 0.0f, 6.0f, 0.0f));
         }
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 20.0f);
-        textView.setTypeface(cn.o());
-        textView.setTextColor(d7c.u0(d7c.A6, this.K0));
+        textView.setTypeface(an.o());
+        textView.setTextColor(ord.u0(ord.A6, this.K0));
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setText(str);
@@ -86,19 +86,19 @@ public final class nc extends az7 implements r28 {
         } else {
             f = 22.0f;
         }
-        frameLayout.addView(textView, eff.d(-1, -2.0f, 23, f, 0.0f, 22.0f, 0.0f));
-        frameLayout.setMinimumHeight(cn.M(56.0f));
+        frameLayout.addView(textView, tzg.d(-1, -2.0f, 23, f, 0.0f, 22.0f, 0.0f));
+        frameLayout.setMinimumHeight(an.M(56.0f));
         return frameLayout;
     }
 
-    public final ptc X0(Activity activity, vwc vwcVar, l0 l0Var) {
-        ptc ptcVar = new ptc(activity, this.a, 0, true, vwcVar, l0Var, null, this.K0);
-        ptcVar.j3.r = false;
-        ptcVar.z1();
-        ptcVar.setNestedScrollingEnabled(false);
-        ptcVar.setOverScrollMode(2);
-        ptcVar.setItemAnimator(null);
-        return ptcVar;
+    public final cee X0(Activity activity, jhe jheVar, l0 l0Var) {
+        cee ceeVar = new cee(activity, this.a, 0, true, jheVar, l0Var, null, this.K0);
+        ceeVar.j3.r = false;
+        ceeVar.z1();
+        ceeVar.setNestedScrollingEnabled(false);
+        ceeVar.setOverScrollMode(2);
+        ceeVar.setItemAnimator(null);
+        return ceeVar;
     }
 
     public final void Y0(boolean z) {
@@ -109,7 +109,7 @@ public final class nc extends az7 implements r28 {
         } else {
             f = 0.0f;
         }
-        k09.t(animate, f, 220L);
+        g19.t(animate, f, 220L);
     }
 
     public final void Z0() {
@@ -124,15 +124,15 @@ public final class nc extends az7 implements r28 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.g4) {
+        if (i == e38.g4) {
             this.Z1.j3.O(false);
         }
     }
 
     @Override
     public final void dismiss() {
-        v28.f(this.a).n(this, v28.g4);
-        cn.x1(this.f2.d);
+        e38.f(this.a).n(this, e38.g4);
+        an.x1(this.f2.d);
         super.dismiss();
     }
 
@@ -143,7 +143,7 @@ public final class nc extends az7 implements r28 {
             if (this.k2) {
                 return;
             }
-            cn.x1(this.f2.d);
+            an.x1(this.f2.d);
             mcVar.b(0, true);
             return;
         }
@@ -153,6 +153,6 @@ public final class nc extends az7 implements r28 {
     @Override
     public final void show() {
         super.show();
-        v28.f(this.a).b(this, v28.g4);
+        e38.f(this.a).b(this, e38.g4);
     }
 }

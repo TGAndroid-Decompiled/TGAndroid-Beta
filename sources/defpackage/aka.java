@@ -1,28 +1,10 @@
 package defpackage;
 
 import android.view.View;
-public final class aka implements View.OnClickListener {
-    public final byte a;
-    public final fka b;
-
-    public aka(fka fkaVar, byte b) {
-        this.a = b;
-        this.b = fkaVar;
-    }
-
+import android.widget.FrameLayout;
+public final class aka extends FrameLayout {
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        fka fkaVar = this.b;
-        switch (b) {
-            case 0:
-                fkaVar.Y1.clear();
-                fkaVar.S1.d.b(true);
-                fkaVar.e1(true, false);
-                return;
-            default:
-                fkaVar.Z0(false);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(240.0f), 1073741824));
     }
 }

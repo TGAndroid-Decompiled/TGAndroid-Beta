@@ -1,42 +1,43 @@
 package defpackage;
 
-import java.util.Locale;
-public enum tdc extends hgc {
-    public tdc() {
-        super("RcdataLessthanSign", 10);
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class tdc extends x9c {
+    public long channel_id;
+    private int flags;
+    public ArrayList<Integer> messages;
+    public boolean pinned;
+    public int pts;
+    public int pts_count;
+
+    @Override
+    public final String getName() {
+        return "updatePinnedChannelMessages";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        String str;
-        if (mn1Var.m('/')) {
-            rdcVar.e();
-            rdcVar.a(hgc.w);
-            return;
-        }
-        if (mn1Var.o() && rdcVar.o != null) {
-            String str2 = "</" + rdcVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str2.toLowerCase(locale);
-            String upperCase = str2.toUpperCase(locale);
-            if (mn1Var.p(lowerCase) <= -1 && mn1Var.p(upperCase) <= -1) {
-                mdc d = rdcVar.d(false);
-                String str3 = rdcVar.o;
-                d.e = str3;
-                if (str3 != null) {
-                    str = str3.toLowerCase(locale);
-                } else {
-                    str = "";
-                }
-                d.f = str;
-                rdcVar.i = d;
-                rdcVar.k();
-                mn1Var.q();
-                rdcVar.c = hgc.a;
-                return;
-            }
-        }
-        rdcVar.h("<");
-        rdcVar.c = hgc.c;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 1);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.messages = Vector.deserializeInt(inputSerializedData, z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1538885128);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.channel_id);
+        Vector.serializeInt(outputSerializedData, this.messages);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

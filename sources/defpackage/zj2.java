@@ -1,30 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zj2 implements yh2 {
-    public final TLObject a;
-    public final ok2 b;
+import android.app.Activity;
+public final class zj2 extends a95 {
+    public final hk2 l1;
 
-    public zj2(ok2 ok2Var, TLObject tLObject) {
-        this.b = ok2Var;
-        this.a = tLObject;
+    public zj2(hk2 hk2Var, Activity activity, hk2 hk2Var2) {
+        super(activity, hk2Var2);
+        this.l1 = hk2Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.E0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.M0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
-        }
+    public final void A0() {
+        hk2 hk2Var = this.l1;
+        hk2Var.getMessagesController().Q(hk2Var.getParentActivity(), hk2Var.n, hk2Var, new ue1(this, (byte) 28));
     }
 }

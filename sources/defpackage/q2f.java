@@ -1,14 +1,18 @@
 package defpackage;
-public abstract class q2f {
-    public static final t13 a(i23 i23Var) {
-        if (i23Var.get(zt7.b) == null) {
-            i23Var = i23Var.plus(new g86());
-        }
-        return new t13(i23Var);
-    }
 
-    public static final Object b(o15 o15Var, v13 v13Var) {
-        nba nbaVar = new nba(v13Var, v13Var.getContext());
-        return ppf.a(nbaVar, nbaVar, o15Var);
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class q2f {
+    public final ru5 a;
+    public final String b;
+    public String c;
+    public final ArrayList d = new ArrayList();
+    public TLRPC.Document e;
+    public Object f;
+    public boolean g;
+
+    public q2f(ru5 ru5Var, String str) {
+        this.a = ru5Var;
+        this.b = str;
     }
 }

@@ -1,82 +1,91 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Random;
+import android.util.Log;
+import java.util.Map;
 public final class k2b {
-    public final Random a;
-    public final int[] b;
-    public final int[] c;
+    public final rta a;
+    public final nsa b;
+    public final msa c;
+    public final rvd d;
+    public final lc3 e;
+    public final k59 f;
+    public final c23 g;
+    public csa h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    public k2b(int[] iArr, Random random) {
-        this.b = iArr;
-        this.a = random;
-        this.c = new int[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            this.c[iArr[i]] = i;
+    public k2b(rta rtaVar, nsa nsaVar, msa msaVar, rvd rvdVar, lc3 lc3Var, k59 k59Var, c23 c23Var) {
+        rtaVar.getClass();
+        nsaVar.getClass();
+        msaVar.getClass();
+        rvdVar.getClass();
+        lc3Var.getClass();
+        k59Var.getClass();
+        c23Var.getClass();
+        this.a = rtaVar;
+        this.b = nsaVar;
+        this.c = msaVar;
+        this.d = rvdVar;
+        this.e = lc3Var;
+        this.f = k59Var;
+        this.g = c23Var;
+        this.k = "";
+        i2g.b(fng.a(c23Var), new g2b(this, null, (byte) 0));
+    }
+
+    public final void a() {
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+            return;
         }
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        i2g.b(fng.a(this.g), new g2b(this, null, (byte) 1));
     }
 
-    public final k2b a() {
-        return new k2b(new Random(this.a.nextLong()));
-    }
-
-    public final k2b b(int i, int i2) {
-        int[] iArr;
-        Random random;
-        int[] iArr2 = new int[i2];
-        int[] iArr3 = new int[i2];
-        int i3 = 0;
-        while (true) {
-            iArr = this.b;
-            random = this.a;
-            if (i3 >= i2) {
-                break;
+    public final void b() {
+        this.i = true;
+        csa csaVar = this.h;
+        if (csaVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+        } else if (csaVar != null) {
+            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+            if (!d(csaVar) && !c(csaVar)) {
+                return;
             }
-            iArr2[i3] = random.nextInt(iArr.length + 1);
-            int i4 = i3 + 1;
-            int nextInt = random.nextInt(i4);
-            iArr3[i3] = iArr3[nextInt];
-            iArr3[nextInt] = i3 + i;
-            i3 = i4;
+            i2g.b(fng.a(this.g), new ur4(this, csaVar, null, (byte) 1));
+        } else {
+            i46.f("localSessionData");
+            throw null;
         }
-        Arrays.sort(iArr2);
-        int[] iArr4 = new int[iArr.length + i2];
-        int i5 = 0;
-        int i6 = 0;
-        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
-            if (i5 < i2 && i6 == iArr2[i5]) {
-                iArr4[i7] = iArr3[i5];
-                i5++;
-            } else {
-                int i8 = i6 + 1;
-                int i9 = iArr[i6];
-                iArr4[i7] = i9;
-                if (i9 >= i) {
-                    iArr4[i7] = i9 + i2;
-                }
-                i6 = i8;
+    }
+
+    public final boolean c(csa csaVar) {
+        Map map = csaVar.c;
+        boolean z = true;
+        k59 k59Var = this.f;
+        if (map != null) {
+            k59Var.getClass();
+            i59 i59Var = (i59) map.get(k59Var.a());
+            if (i59Var != null && i59Var.a == k59Var.c && i46.a(i59Var.b, (String) k59Var.d.getValue())) {
+                z = false;
             }
+            if (z) {
+                Log.d("FirebaseSessions", "Process " + k59Var.a() + " is stale");
+            }
+            return z;
         }
-        return new k2b(iArr4, new Random(random.nextLong()));
+        Log.d("FirebaseSessions", "No process data for " + k59Var.a());
+        return true;
     }
 
-    public final int c() {
-        return this.b.length;
+    public final boolean d(defpackage.csa r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k2b.d(csa):boolean");
     }
 
-    public final int d(int i) {
-        int i2 = this.c[i] - 1;
-        if (i2 < 0) {
-            return -1;
-        }
-        return this.b[i2];
-    }
-
-    public k2b() {
-        this(new Random());
-    }
-
-    public k2b(Random random) {
-        this(new int[0], random);
+    public final java.lang.Object e(java.lang.String r6, defpackage.h2b r7, defpackage.p13 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k2b.e(java.lang.String, h2b, p13):java.lang.Object");
     }
 }

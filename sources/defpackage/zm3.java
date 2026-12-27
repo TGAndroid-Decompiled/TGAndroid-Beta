@@ -1,25 +1,15 @@
 package defpackage;
+public final class zm3 implements Runnable {
+    public final byte a;
+    public final zp3 b;
 
-import j$.util.Objects;
-public final class zm3 extends na {
-    public final long c;
-
-    public zm3(long j) {
-        super(0, false);
-        this.c = j;
+    public zm3(zp3 zp3Var, byte b) {
+        this.a = b;
+        this.b = zp3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof zm3) && this.c == ((zm3) obj).c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zm3.run():void");
     }
 }

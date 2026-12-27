@@ -1,34 +1,55 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class sj0 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
+import java.nio.ByteBuffer;
+public final class sj0 extends te3 {
+    public long r;
+    public int s;
+    public byte w;
 
-    public sj0(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+    @Override
+    public final void clear() {
+        super.clear();
+        this.s = 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final boolean e(te3 te3Var) {
+        ByteBuffer byteBuffer;
+        i4h.f(!te3Var.getFlag(1073741824));
+        i4h.f(!te3Var.hasSupplementalData());
+        i4h.f(!te3Var.isEndOfStream());
+        if (f()) {
+            if (this.s < this.w) {
+                ByteBuffer byteBuffer2 = te3Var.c;
+                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                        return false;
+                    }
+                }
+            } else {
+                return false;
+            }
         }
-        if (!(obj instanceof sj0)) {
-            return false;
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = te3Var.e;
+            if (te3Var.isKeyFrame()) {
+                setFlags(1);
+            }
         }
-        sj0 sj0Var = (sj0) obj;
-        if (this.c == sj0Var.c && this.d == sj0Var.d && Objects.equals(this.a, sj0Var.a) && Objects.equals(this.b, sj0Var.b)) {
+        ByteBuffer byteBuffer3 = te3Var.c;
+        if (byteBuffer3 != null) {
+            b(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = te3Var.e;
+        return true;
+    }
+
+    public final boolean f() {
+        if (this.s > 0) {
             return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
     }
 }

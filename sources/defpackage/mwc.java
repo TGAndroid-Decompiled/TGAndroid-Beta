@@ -1,21 +1,33 @@
 package defpackage;
-public final class mwc implements Runnable {
-    public final byte a;
-    public final nwc b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
 
-    public mwc(nwc nwcVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = nwcVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mwc extends TLMethod {
+    public String first_name;
+    private int flags;
+    public String last_name;
+    public boolean no_joined_notifications;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.auth_Authorization.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mwc.run():void");
+    public final String getName() {
+        return "auth.firebasePnvSignUp";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2017422166);
+        int flag = TLObject.setFlag(this.flags, 1, this.no_joined_notifications);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
     }
 }

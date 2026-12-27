@@ -1,16 +1,14 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class r3f implements IInterface {
-    public final IBinder a;
-
-    public r3f(IBinder iBinder) {
-        this.a = iBinder;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class r3f extends FrameLayout implements hrd {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.U6));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void updateColors() {
     }
 }

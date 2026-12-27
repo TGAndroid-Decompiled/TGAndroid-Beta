@@ -1,31 +1,17 @@
 package defpackage;
+public final class vvf implements t68 {
+    public static final vvf a = new Object();
 
-import android.content.Context;
-public final class vvf implements cvf {
-    public final kf6 a;
-    public final luf b;
-
-    public vvf(Context context, luf lufVar) {
-        this.b = lufVar;
-        r81 r81Var = r81.e;
-        fpc.b(context);
-        dpc c = fpc.a().c(r81Var);
-        if (r81.d.contains(new pa4("json"))) {
-            new kf6(new opf(c, (byte) 4));
-        }
-        this.a = new kf6(new opf(c, (byte) 5));
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
     @Override
-    public final void a(tz tzVar) {
-        jc0 jc0Var;
-        this.b.getClass();
-        epc epcVar = (epc) this.a.get();
-        if (tzVar.b) {
-            jc0Var = jc0.a(tzVar.l());
-        } else {
-            jc0Var = new jc0(null, tzVar.l(), v29.b, null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        epcVar.a(jc0Var, new qac((byte) 10));
+        throw new ClassCastException();
     }
 }

@@ -1,42 +1,38 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class jee extends vb5 {
+import java.util.Iterator;
+public abstract class jee implements Iterator {
+    public final byte a;
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            case 5:
+                throw new UnsupportedOperationException();
+            case 6:
+                throw new UnsupportedOperationException();
+            case 7:
+                throw new UnsupportedOperationException();
+            case 8:
+                throw new UnsupportedOperationException();
+            case 9:
+                throw new UnsupportedOperationException();
+            case 10:
+                throw new UnsupportedOperationException();
+            case 11:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof kke) {
-            return (kke) queryLocalInterface;
-        }
-        return new kke(iBinder);
-    }
-
-    @Override
-    public final ng4[] f() {
-        return zbe.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

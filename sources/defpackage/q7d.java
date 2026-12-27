@@ -1,33 +1,41 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
-public final class q7d implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final HashSet c;
-    public final String d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class q7d extends TLMethod {
+    public long hash;
 
-    public q7d(VoIPService voIPService, HashSet hashSet, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -963811691) {
+            if (i != 1603398491) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.quick_replies = new ArrayList<>();
+            tLObject2.messages = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (qmc) TLObject.TLdeserialize("messages.QuickReplies", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
-                return;
-        }
+    public final String getName() {
+        return "messages.getQuickReplies";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-729550168);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

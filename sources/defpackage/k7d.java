@@ -1,44 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class k7d implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+import org.telegram.tgnet.Vector;
+public final class k7d extends TLMethod {
+    public ArrayList<h4c> peers = new ArrayList<>();
 
-    public k7d(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 2;
-        this.b = voIPService;
-        this.d = tLObject;
-        this.c = tL_error;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_peerDialogs.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.d;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
-                return;
-            case 1:
-                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
-                return;
-            default:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
-                return;
-        }
+    public final String getName() {
+        return "messages.getPeerDialogs";
     }
 
-    public k7d(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
-        this.d = tLObject;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-462373635);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

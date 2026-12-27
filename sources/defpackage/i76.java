@@ -1,18 +1,15 @@
 package defpackage;
+public final class i76 extends u2 {
+    public static final i76 e = new i76(new Object[0]);
+    public final Object[] d;
 
-import androidx.recyclerview.widget.RecyclerView;
-public abstract class i76 extends g76 {
-    public byte e;
+    public i76(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
+    }
 
     @Override
-    public final int f(RecyclerView recyclerView, vo9 vo9Var) {
-        byte b;
-        cnb cnbVar = (cnb) this;
-        if (vo9Var.f == 3) {
-            b = 0;
-        } else {
-            b = cnbVar.e;
-        }
-        return g76.m(b, 0);
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

@@ -1,47 +1,65 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class pp6 extends d6 {
-    public final bq6 a;
+public final class pp6 implements i0b {
+    public final xp6 a;
 
-    public pp6(bq6 bq6Var) {
-        this.a = bq6Var;
+    public pp6(xp6 xp6Var) {
+        this.a = xp6Var;
     }
 
     @Override
-    public final void b(int i) {
-        bq6 bq6Var = this.a;
-        if (i == -1) {
-            bq6Var.finishFragment();
-            return;
+    public final void c0() {
+        int X;
+        boolean z;
+        xp6 xp6Var = this.a;
+        qp6 qp6Var = xp6Var.U0;
+        if (qp6Var == null) {
+            X = 0;
+        } else {
+            X = qp6Var.X(8);
         }
-        int i2 = 1;
-        if (i == 1) {
-            try {
-                TLRPC.GeoPoint geoPoint = bq6Var.M0.k.media.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                bq6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                rk4.g(e, true);
-            }
-        } else if (i == 5) {
-            bq6Var.K0(false);
-        } else if (i == 6) {
-            bq6Var.J0(null);
-        } else if ((i == 2 || i == 3 || i == 4) && bq6Var.I != null) {
-            bq6Var.L0();
-            pc5 pc5Var = bq6Var.I;
-            if (i != 3) {
-                if (i == 4) {
-                    i2 = 2;
-                } else {
-                    i2 = 0;
-                }
-            }
-            pc5Var.j(i2);
+        xp6Var.V0.setText(qo6.G(X, "LocationStories", new Object[0]));
+        np6 np6Var = xp6Var.T;
+        if (X > 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (np6Var.d0 != z) {
+            np6Var.d0 = z;
+            np6Var.f();
+            xp6Var.U.C0(0, an.M(200.0f), null);
+        }
+    }
+
+    @Override
+    public final oo9 d() {
+        return this.a.U;
+    }
+
+    @Override
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override
+    public final boolean f0() {
+        return false;
+    }
+
+    @Override
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean v() {
+        return true;
+    }
+
+    @Override
+    public final void M() {
     }
 }

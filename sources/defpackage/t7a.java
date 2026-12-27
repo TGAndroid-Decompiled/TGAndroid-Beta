@@ -1,35 +1,32 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class t7a implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final ef b;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+public final class t7a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final x7a a;
 
-    public t7a(ef efVar, byte b) {
-        this.a = b;
-        this.b = efVar;
+    public t7a(x7a x7aVar) {
+        this.a = x7aVar;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        ef efVar = this.b;
-        switch (b) {
-            case 0:
-                cn.x1(textView);
-                View d = efVar.d(-1);
-                if (d != null) {
-                    d.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                efVar.d(-1).callOnClick();
-                return true;
+    public final void run(long j, int[] iArr) {
+        x7a x7aVar = this.a;
+        if (x7aVar.S == null) {
+            return;
         }
+        ggd ggdVar = new ggd();
+        ggdVar.call = x7aVar.f;
+        ggdVar.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = qz6.f(iArr[i], i, 1, ggdVar.sources);
+        }
+        ConnectionsManager.getInstance(x7aVar.e).sendRequest(ggdVar, new zl7(x7aVar, iArr, j, (byte) 15));
+    }
+
+    @Override
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

@@ -1,40 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class aeb implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+public final class aeb extends AnimatorListenerAdapter {
     public final byte a;
-    public final beb b;
+    public final ceb b;
 
-    public aeb(beb bebVar, byte b) {
+    public aeb(ceb cebVar, byte b) {
         this.a = b;
-        this.b = bebVar;
+        this.b = cebVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = 0;
-        beb bebVar = this.b;
+        ceb cebVar = this.b;
         switch (b) {
             case 0:
-                bebVar.r = false;
-                bebVar.invalidate();
-                bebVar.a();
-                bebVar.c();
+                cebVar.o0 = false;
                 return;
             case 1:
-                bebVar.invalidate();
+                cebVar.o0 = false;
+                return;
+            case 2:
+                cebVar.T.setVisibility(4);
+                return;
+            case 3:
+                cebVar.D0 = cebVar.C0;
+                cebVar.d(cebVar.f0);
                 return;
             default:
-                bebVar.setMessageCell(null);
-                ArrayList arrayList = bebVar.N;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((vi9) obj).y(true);
-                }
-                arrayList.clear();
+                cebVar.E0 = 1.0f;
+                FrameLayout frameLayout = cebVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(cebVar.E0);
+                cebVar.invalidate();
                 return;
         }
     }

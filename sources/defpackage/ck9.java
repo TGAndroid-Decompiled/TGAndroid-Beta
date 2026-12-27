@@ -1,75 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-public final class ck9 extends zn9 {
-    public final int c;
-    public final Context d;
-    public final z6c e;
-    public final boolean f;
-    public final jk9 h;
+import java.io.InputStream;
+public final class ck9 extends f81 {
+    public final long d;
 
-    public ck9(jk9 jk9Var, int i, Context context, z6c z6cVar, boolean z) {
-        this.h = jk9Var;
-        this.c = i;
-        this.d = context;
-        this.e = z6cVar;
-        this.f = z;
+    public ck9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long f() {
+        return this.d - this.b;
     }
 
     @Override
-    public final int b() {
-        int i;
-        jk9 jk9Var = this.h;
-        int size = jk9Var.n.size();
-        if (!jk9Var.L.isEmpty() && !cq7.w1(this.c).S3()) {
-            i = 1;
-        } else {
-            i = 0;
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
-        return size + i;
+        return super.read(bArr, i, i2);
     }
 
     @Override
-    public final int d(int i) {
-        if (i < this.h.n.size()) {
-            return 0;
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
         }
-        return 1;
+        return super.skip(j);
     }
 
     @Override
-    public final void t(vo9 vo9Var, int i) {
-        if (vo9Var.f == 0) {
-            ((yj9) vo9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
         }
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        FrameLayout yj9Var;
-        if (i != 0) {
-            jk9 jk9Var = this.h;
-            mg7 mg7Var = jk9Var.N;
-            if (mg7Var != null) {
-                if (mg7Var.getParent() != null) {
-                    ((ViewGroup) jk9Var.N.getParent()).removeView(jk9Var.N);
-                }
-            } else {
-                jk9Var.e();
-            }
-            Context context = this.d;
-            yj9Var = new FrameLayout(context);
-            View view = new View(context);
-            f8c.i(view, f8c.K(0.06f, d7c.y8), this.e);
-            yj9Var.addView(view, eff.c(8.0f, -1));
-            yj9Var.addView(jk9Var.N, eff.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
-        } else {
-            yj9Var = new yj9(0, this.c, this.e, this.d, true, this.f);
-        }
-        return new vo9(yj9Var);
+        return super.read();
     }
 }

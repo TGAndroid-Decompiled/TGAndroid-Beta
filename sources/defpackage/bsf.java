@@ -1,26 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class bsf implements trf {
-    public final ArrayList a;
+import java.util.ListIterator;
+public final class bsf extends jee implements ListIterator {
+    public final int b;
+    public int c;
+    public final vtf d;
 
-    public bsf(Context context, orf orfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        orfVar.getClass();
-        arrayList.add(new xsf(context, orfVar));
+    public bsf(vtf vtfVar, int i) {
+        super((byte) 10);
+        int size = vtfVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = vtfVar;
+            return;
+        }
+        bv3.d(gdh.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void a(t7b t7bVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((trf) obj).a(t7bVar);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ye5.p();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ye5.p();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,62 +1,49 @@
 package defpackage;
+public final class ogb implements Runnable {
+    public final byte a;
+    public final qgb b;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ogb implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean[] b;
-    public final vwc c;
-    public final d81 d;
-    public final EditTextBoldCursor e;
-    public final h01[] f;
-
-    public ogb(boolean[] zArr, vwc vwcVar, d81 d81Var, EditTextBoldCursor editTextBoldCursor, h01[] h01VarArr) {
-        this.b = zArr;
-        this.c = vwcVar;
-        this.d = d81Var;
-        this.e = editTextBoldCursor;
-        this.f = h01VarArr;
+    public ogb(qgb qgbVar, byte b) {
+        this.a = b;
+        this.b = qgbVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        long j = 0;
-        h01[] h01VarArr = this.f;
-        EditTextBoldCursor editTextBoldCursor = this.e;
-        d81 d81Var = this.d;
-        vwc vwcVar = this.c;
-        boolean[] zArr = this.b;
+        qgb qgbVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    String obj = editTextBoldCursor.getText().toString();
-                    zArr[0] = true;
-                    d81Var.setLoading(true);
-                    if (!TextUtils.isEmpty(obj)) {
-                        j = Long.parseLong(obj);
-                    }
-                    vwcVar.a(Long.valueOf(j), new qgb(editTextBoldCursor, h01VarArr, (byte) 2));
-                    return;
-                }
+                qgbVar.b();
+                return;
+            case 1:
+                qgbVar.a();
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    d81Var.setLoading(true);
-                    vwcVar.a(0L, new pxa(zArr, editTextBoldCursor, h01VarArr, (byte) 21));
-                    return;
+                q51 q51Var = qgbVar.d;
+                sgb sgbVar = qgbVar.q;
+                ogb ogbVar = qgbVar.p;
+                vh7 vh7Var = qgbVar.b;
+                if (!qgbVar.l) {
+                    qgbVar.l = true;
+                    vh7Var.f((int) qgbVar.k, qgbVar.c(), true);
+                    long j = sgbVar.g;
+                    int i = sgbVar.a;
+                    sgbVar.g = j + qgbVar.k;
+                    e38.f(i).k(228, new Object[0]);
+                    qgbVar.k = 0L;
+                    e38.f(i).k(106, Long.valueOf(vh7.E0(vh7Var.k)), Integer.valueOf(vh7Var.i1()), vh7Var.k.reactions);
                 }
+                if (!qgbVar.m) {
+                    qgbVar.m = true;
+                    qgbVar.f.b = 5000L;
+                    an.r(ogbVar);
+                    an.i3(ogbVar, 5000L);
+                    q51Var.k(true);
+                    q51Var.w = ogbVar;
+                }
+                qgbVar.e.b.setText(qgbVar.d());
                 return;
         }
-    }
-
-    public ogb(boolean[] zArr, vwc vwcVar, EditTextBoldCursor editTextBoldCursor, d81 d81Var, h01[] h01VarArr) {
-        this.b = zArr;
-        this.c = vwcVar;
-        this.e = editTextBoldCursor;
-        this.d = d81Var;
-        this.f = h01VarArr;
     }
 }

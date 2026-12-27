@@ -1,17 +1,12 @@
 package defpackage;
-public final class mn6 {
-    public final byte a;
-    public final int b;
 
-    public mn6(int i, long j) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.f(z);
-        this.a = i;
-        this.b = (int) j;
-    }
+import java.io.IOException;
+public interface mn6 {
+    void G(pn6 pn6Var, long j, long j2);
+
+    nn6 N0(pn6 pn6Var, long j, long j2, IOException iOException, int i);
+
+    void p(pn6 pn6Var, long j, long j2, boolean z);
+
+    void w0(pn6 pn6Var, long j, long j2, int i);
 }

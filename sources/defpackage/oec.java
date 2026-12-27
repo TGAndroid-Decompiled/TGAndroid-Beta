@@ -1,35 +1,27 @@
 package defpackage;
-public enum oec extends hgc {
-    public oec() {
-        super("ScriptDataDoubleEscapedDash", 29);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class oec extends x9c {
+    public int max_id;
+    public TLRPC.Peer peer;
+
+    @Override
+    public final String getName() {
+        return "updateReadStories";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        mec mecVar = hgc.V;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != 65535) {
-                        rdcVar.f(d);
-                        rdcVar.c = mecVar;
-                        return;
-                    }
-                    rdcVar.l(this);
-                    rdcVar.c = hgc.a;
-                    return;
-                }
-                rdcVar.f(d);
-                rdcVar.c = hgc.Y;
-                return;
-            }
-            rdcVar.f(d);
-            rdcVar.c = hgc.X;
-            return;
-        }
-        rdcVar.m(this);
-        rdcVar.f((char) 65533);
-        rdcVar.c = mecVar;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.max_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-145845461);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

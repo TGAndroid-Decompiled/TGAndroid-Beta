@@ -1,17 +1,26 @@
 package defpackage;
-public final class ygd implements cxc {
-    public final ahd a;
-    public final boolean b;
-    public final long c;
 
-    public ygd(ahd ahdVar, boolean z, long j) {
-        this.a = ahdVar;
-        this.b = z;
-        this.c = j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ygd extends TLMethod {
+    public TLRPC.InputGroupCall call;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj) {
-        this.a.r0(this.c, (String) obj, this.b);
+    public final String getName() {
+        return "phone.startScheduledGroupCall";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1451287362);
+        this.call.serializeToStream(outputSerializedData);
     }
 }

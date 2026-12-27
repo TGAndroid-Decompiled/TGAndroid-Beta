@@ -1,568 +1,591 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
-import android.graphics.Color;
+import android.graphics.DrawFilter;
+import android.graphics.Matrix;
+import android.graphics.NinePatch;
+import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgress2;
-import org.telegram.ui.LaunchActivity;
-public final class g28 extends w71 {
-    public final RadialProgress2 g0;
-    public TextPaint h0;
-    public StaticLayout i0;
-    public float j0;
-    public StaticLayout k0;
-    public Drawable l0;
-    private Path m0;
-
-    public g28(og2 og2Var, int i, z6c z6cVar) {
-        super(og2Var, i, z6cVar);
-        this.g0 = new RadialProgress2(og2Var, null);
-    }
+import android.graphics.Picture;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.RenderNode;
+import android.graphics.fonts.Font;
+import android.graphics.text.MeasuredText;
+import android.os.Build;
+public final class g28 extends Canvas {
+    public Canvas a;
 
     @Override
-    public final boolean A() {
-        return X(37);
-    }
-
-    @Override
-    public final boolean B() {
-        return Y();
-    }
-
-    @Override
-    public final boolean E(float f, float f2) {
-        if (this.g0.i.q == 4) {
-            if ((X(21) || X(22)) && this.s.contains(f, f2)) {
-                return true;
-            }
-            return false;
+    public final boolean clipOutPath(Path path) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutPath(path);
         }
         return false;
     }
 
     @Override
-    public final boolean F(qh7 qh7Var) {
-        return true;
-    }
-
-    @Override
-    public final boolean G() {
-        return X(22);
-    }
-
-    @Override
-    public final void I(qh7 qh7Var, ao1 ao1Var) {
-        fk7 fk7Var;
-        jl jlVar;
-        if (ao1Var != null) {
-            int i = qh7Var.D;
-            gc2 gc2Var = this.a;
-            if (i == 37) {
-                gc2Var.playSoundEffect(0);
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    new ot2(T, ((TLRPC.TL_messageActionChangeCommunity) qh7Var.k.action).community_id, null, null).show();
-                    return;
-                }
-                return;
-            }
-            boolean Y = Y();
-            int i2 = this.c;
-            if (Y && ((TLRPC.TL_messageActionSuggestedPostApproval) qh7Var.k.action).balance_too_low) {
-                gc2Var.playSoundEffect(0);
-                TLRPC.Message message = this.i.k;
-                if (message != null) {
-                    TLRPC.SuggestedPost suggestedPost = message.suggested_post;
-                    if (suggestedPost != null) {
-                        fk7Var = fk7.b(suggestedPost);
-                    } else {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionSuggestedPostApproval) {
-                            TLRPC.TL_messageActionSuggestedPostApproval tL_messageActionSuggestedPostApproval = (TLRPC.TL_messageActionSuggestedPostApproval) messageAction;
-                            fk7Var = new fk7(jl.m(tL_messageActionSuggestedPostApproval.price), tL_messageActionSuggestedPostApproval.schedule_date);
-                        }
-                    }
-                    jlVar = fk7Var.a;
-                    if (jlVar == null && jlVar.a == kl.a) {
-                        new thb(gc2Var.getContext(), this.d, fk7Var.a.a(), 13, nx4.h(i2, qh7.E0(this.i.k)), null, qh7.E0(this.i.k)).show();
-                        return;
-                    }
-                }
-                fk7Var = null;
-                jlVar = fk7Var.a;
-                if (jlVar == null) {
-                }
-            } else if (cq7.w1(i2).t4.get(qh7Var.k.local_id) == null) {
-                if (this.O) {
-                    ao1Var.r(gc2Var);
-                } else {
-                    ao1Var.t0(gc2Var);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean L() {
-        return !Y();
-    }
-
-    @Override
-    public final void P(defpackage.qh7 r29, boolean r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g28.P(qh7, boolean):void");
-    }
-
-    @Override
-    public final boolean S() {
-        if (this.g0.i.q == 3) {
-            return true;
+    public final boolean clipOutRect(float f, float f2, float f3, float f4) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(f, f2, f3, f4);
         }
         return false;
     }
 
     @Override
-    public final void T(qh7 qh7Var) {
-        if (qh7Var.D == 37) {
-            this.o = cn.M(52.0f);
-        }
+    public final boolean clipPath(Path path) {
+        return this.a.clipPath(path);
     }
 
     @Override
-    public final boolean U(Drawable drawable) {
-        if (drawable != this.l0 && !super.U(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void V(Canvas canvas, float f, float f2) {
-        canvas.save();
-        canvas.translate((this.n - this.H.d.getWidth()) / 2.0f, 0.0f);
-        v71 v71Var = this.H;
-        v71Var.a = ((this.n - v71Var.d.getWidth()) / 2.0f) + f;
-        this.H.b = f2;
-        TextPaint textPaint = this.g;
-        int color = textPaint.getColor();
-        v71 v71Var2 = this.H;
-        AtomicReference atomicReference = v71Var2.g;
-        StaticLayout staticLayout = v71Var2.d;
-        ArrayList arrayList = v71Var2.f;
-        gc2 gc2Var = this.a;
-        z7b.g(gc2Var, false, color, 0, atomicReference, 1, staticLayout, arrayList, canvas, false);
-        v71 v71Var3 = this.H;
-        co.drawAnimatedEmojis(canvas, v71Var3.d, v71Var3.h, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, gc2Var.L(textPaint.getColor()));
-        canvas.restore();
-    }
-
-    public final float W(qh7 qh7Var) {
-        cq7 w1;
-        String str;
-        if (qh7Var != null) {
-            try {
-                if (qh7Var.D == 22 && (str = (w1 = cq7.w1(this.c)).O2) != null && TextUtils.equals(qh7Var.k.action.wallpaper.uploadingImage, str)) {
-                    return w1.P2.r;
-                }
-                return 1.0f;
-            } catch (Exception e) {
-                rk4.g(e, true);
-                return 1.0f;
-            }
-        }
-        return 1.0f;
-    }
-
-    public final boolean X(int i) {
-        qh7 qh7Var = this.i;
-        if (qh7Var != null && qh7Var.D == i) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean Y() {
-        TLRPC.Message message;
-        qh7 qh7Var = this.i;
-        if (qh7Var != null && (message = qh7Var.k) != null && (message.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) {
-            return true;
-        }
+    public final boolean clipRect(float f, float f2, float f3, float f4) {
         return false;
     }
 
     @Override
-    public final int a(int i, CharSequence charSequence) {
-        int a;
-        qh7 qh7Var = this.i;
-        if (charSequence != null && qh7Var != null && qh7Var.D == 22 && qh7.E0(qh7Var.k) >= 0 && (a = ss5.a(charSequence, this.g)) < i && a > i / 5.0f) {
-            return a;
-        }
-        return i;
+    public final void concat(Matrix matrix) {
+        this.a.concat(matrix);
     }
 
     @Override
-    public final void l(CharSequence charSequence) {
-        CharSequence W2;
-        long E0;
-        CharSequence charSequence2;
-        CharSequence charSequence3;
-        boolean z;
-        boolean z2;
-        CharSequence a0;
-        CharSequence M0;
-        ArrayList<TLRPC.VideoSize> arrayList;
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.VideoSize> arrayList2;
-        CharSequence charSequence4;
-        qh7 qh7Var = this.i;
-        boolean Y = Y();
-        int i = this.c;
-        CharSequence charSequence5 = null;
-        if (Y) {
-            TLRPC.Message message = qh7Var.k;
-            if (((TLRPC.TL_messageActionSuggestedPostApproval) message.action).balance_too_low && !fh2.z(i, 24, qh7.E0(message))) {
-                charSequence5 = uo6.M0(2131744604, null);
-            }
-            if (charSequence instanceof Spannable) {
-                charSequence4 = ih2.i0(charSequence, (TextPaint) this.a.Q("paintChatActionText3"));
-            } else {
-                charSequence4 = charSequence;
-            }
-            n(null, null, charSequence4, false, charSequence5, 11, null, this.n, false);
-            return;
-        }
-        int i2 = qh7Var.D;
-        boolean z3 = false;
-        long j = 0;
-        if (i2 == 37) {
-            TLRPC.Message message2 = qh7Var.k;
-            TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message2.action;
-            long n = im3.n(message2.peer_id);
-            boolean U = fh2.U(i, -n);
-            if (n > 0) {
-                z3 = true;
-            }
-            String r = im3.r(i, im3.n(qh7Var.k.from_id));
-            String r2 = im3.r(i, -tL_messageActionChangeCommunity.community_id);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) xt2.a(qh7Var, r2, r, U, z3));
-            n(null, null, spannableStringBuilder, false, uo6.M0(2131749270, null), 11, null, this.n, true);
-        } else if (i2 == 21) {
-            TLRPC.TL_messageActionSuggestProfilePhoto tL_messageActionSuggestProfilePhoto = (TLRPC.TL_messageActionSuggestProfilePhoto) qh7Var.k.action;
-            cq7 w1 = cq7.w1(i);
-            if (!qh7Var.a4()) {
-                j = qh7.E0(qh7Var.k);
-            }
-            TLRPC.User b2 = w1.b2(Long.valueOf(j));
-            if (!tL_messageActionSuggestProfilePhoto.video && ((photo = tL_messageActionSuggestProfilePhoto.photo) == null || (arrayList2 = photo.video_sizes) == null || arrayList2.isEmpty())) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            if (b2.id == yuc.h(i).n) {
-                TLRPC.User b22 = cq7.w1(i).b2(Long.valueOf(qh7.E0(qh7Var.k)));
-                if (z2) {
-                    a0 = uo6.a0(null, null, 2131754537, b22.first_name);
-                } else {
-                    a0 = uo6.a0(null, null, 2131754541, b22.first_name);
-                }
-            } else {
-                String str = b2.first_name;
-                if (z2) {
-                    a0 = uo6.a0(null, null, 2131754535, str);
-                } else {
-                    a0 = uo6.a0(null, null, 2131754539, str);
-                }
-            }
-            CharSequence charSequence6 = a0;
-            if (!tL_messageActionSuggestProfilePhoto.video && ((arrayList = tL_messageActionSuggestProfilePhoto.photo.video_sizes) == null || arrayList.isEmpty())) {
-                M0 = uo6.M0(2131742993, null);
-            } else {
-                M0 = uo6.M0(2131742985, null);
-            }
-            n(null, null, charSequence6, false, M0, 11, null, this.n, true);
-        } else if (i2 == 22) {
-            cq7 w12 = cq7.w1(i);
-            if (qh7Var.a4()) {
-                E0 = 0;
-            } else {
-                E0 = qh7.E0(qh7Var.k);
-            }
-            TLRPC.User b23 = w12.b2(Long.valueOf(E0));
-            if (qh7.E0(qh7Var.k) < 0) {
-                charSequence2 = qh7Var.v;
-            } else if (!qh7Var.a4() && qh7Var.k5() && qh7Var.e3()) {
-                CharSequence charSequence7 = qh7Var.v;
-                charSequence5 = uo6.M0(2131745850, null);
-                charSequence3 = charSequence7;
-                z = false;
-                n(null, null, charSequence3, false, charSequence5, 11, null, this.n, z);
-            } else if (b23 != null && b23.id == yuc.h(i).n) {
-                charSequence2 = qh7Var.v;
-            } else {
-                charSequence2 = qh7Var.v;
-                charSequence5 = uo6.M0(2131742984, null);
-            }
-            charSequence3 = charSequence2;
-            z = true;
-            n(null, null, charSequence3, false, charSequence5, 11, null, this.n, z);
-        } else if (qh7Var.K4()) {
-            TLRPC.User b24 = cq7.w1(i).b2(Long.valueOf(qh7Var.k.media.user_id));
-            if (b24.self) {
-                W2 = cn.W2(uo6.a0(null, null, 2131743888, cq7.w1(i).b2(Long.valueOf(qh7.E0(qh7Var.k))).first_name));
-            } else {
-                W2 = cn.W2(uo6.a0(null, null, 2131744064, b24.first_name));
-            }
-            n(null, null, W2, false, uo6.M0(2131744065, null), 11, null, this.n, true);
+    public final void disableZ() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.disableZ();
         }
     }
 
     @Override
-    public final boolean m() {
-        return Y();
+    public final void drawARGB(int i, int i2, int i3, int i4) {
+        this.a.drawARGB(i, i2, i3, i4);
     }
 
     @Override
-    public final boolean p(Canvas canvas, qh7 qh7Var, float f, float f2) {
-        float b;
-        float f3;
-        boolean z;
-        int i;
-        float b2;
-        int i2;
-        int i3;
-        RadialProgress2 radialProgress2 = this.g0;
-        lz6 lz6Var = radialProgress2.j;
-        lz6 lz6Var2 = radialProgress2.i;
-        if (qh7Var.D != 22) {
-            return false;
-        }
-        if (radialProgress2.c) {
-            b = lz6Var.b();
-        } else {
-            b = lz6Var2.b();
-        }
-        if (b == 1.0f && lz6Var2.q == 4) {
-            if (this.H != null) {
-                V(canvas, f, f2);
-            }
-            return true;
-        }
-        if (this.i0 == null) {
-            TextPaint textPaint = new TextPaint();
-            this.h0 = textPaint;
-            textPaint.setTextSize(cn.M(13.0f));
-            ?? spannableStringBuilder = new SpannableStringBuilder(uo6.M0(2131754551, null));
-            int indexOf = spannableStringBuilder.toString().indexOf("...");
-            if (indexOf < 0) {
-                indexOf = spannableStringBuilder.toString().indexOf("…");
-                i2 = 1;
-            } else {
-                i2 = 3;
-            }
-            f3 = 1.0f;
-            if (indexOf >= 0) {
-                SpannableString spannableString = new SpannableString("…");
-                quc qucVar = new quc();
-                qucVar.r = true;
-                z = true;
-                qucVar.a = this.a;
-                qucVar.n = false;
-                spannableString.setSpan(qucVar, 0, spannableString.length(), 33);
-                spannableStringBuilder.replace(indexOf, i2 + indexOf, spannableString);
-            } else {
-                z = true;
-            }
-            TextPaint textPaint2 = this.h0;
-            v71 v71Var = this.H;
-            if (v71Var == null) {
-                i3 = z;
-            } else {
-                i3 = v71Var.c;
-            }
-            this.i0 = new StaticLayout(spannableStringBuilder, textPaint2, i3, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        } else {
-            f3 = 1.0f;
-            z = true;
-        }
-        float W = W(qh7Var);
-        StaticLayout staticLayout = this.k0;
-        TextPaint textPaint3 = this.g;
-        if (staticLayout == null || this.j0 != W) {
-            this.j0 = W;
-            String j = bxb.j(new StringBuilder(), (int) (W * 100.0f), "%");
-            v71 v71Var2 = this.H;
-            if (v71Var2 == null) {
-                i = z;
-            } else {
-                i = v71Var2.c;
-            }
-            this.k0 = new StaticLayout(j, textPaint3, i, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        }
-        this.h0.setColor(textPaint3.getColor());
-        if (lz6Var2.q == 4) {
-            if (radialProgress2.c) {
-                b2 = lz6Var.b();
-            } else {
-                b2 = lz6Var2.b();
-            }
-            int color = textPaint3.getColor();
-            float f4 = f3 - b2;
-            this.h0.setAlpha((int) (Color.alpha(color) * f4));
-            textPaint3.setAlpha((int) (Color.alpha(color) * b2));
-            textPaint3.linkColor = textPaint3.getColor();
-            if (this.H != null) {
-                float f5 = (b2 * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f5, f5, this.n / 2.0f, this.H.d.getHeight() / 2.0f);
-                V(canvas, f, f2);
-                canvas.restore();
-            }
-            textPaint3.setAlpha((int) (Color.alpha(color) * f4));
-            textPaint3.linkColor = textPaint3.getColor();
-            float f6 = (f4 * 0.2f) + 0.8f;
-            canvas.save();
-            canvas.scale(f6, f6, this.n / 2.0f, this.i0.getHeight() / 2.0f);
-            canvas.translate((this.n - this.i0.getWidth()) / 2.0f, 0.0f);
-            this.i0.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(0.0f, cn.M(4.0f) + this.i0.getHeight());
-            canvas.scale(f6, f6, this.n / 2.0f, this.k0.getHeight() / 2.0f);
-            canvas.translate((this.n - this.k0.getWidth()) / 2.0f, 0.0f);
-            this.k0.draw(canvas);
-            canvas.restore();
-            textPaint3.setColor(color);
-            textPaint3.linkColor = color;
-            return z;
-        }
-        canvas.save();
-        canvas.translate((this.n - this.i0.getWidth()) / 2.0f, 0.0f);
-        this.i0.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate((this.n - this.k0.getWidth()) / 2.0f, cn.M(4.0f) + this.i0.getHeight());
-        this.k0.draw(canvas);
-        canvas.restore();
-        return z;
+    public final void drawArc(RectF rectF, float f, float f2, boolean z, Paint paint) {
+        this.a.drawArc(rectF, f, f2, z, paint);
     }
 
     @Override
-    public final void q(Canvas canvas, qh7 qh7Var) {
-        if (this.l0 != null) {
-            canvas.save();
-            canvas.translate(this.u, this.v);
-            Path path = this.m0;
-            if (path == null) {
-                this.m0 = new Path();
-            } else {
-                path.rewind();
-            }
-            Path path2 = this.m0;
-            float f = this.w / 2.0f;
-            path2.addCircle(f, this.x / 2.0f, f, Path.Direction.CW);
-            canvas.clipPath(this.m0);
-            this.l0.setBounds(0, 0, (int) this.w, (int) this.x);
-            this.l0.draw(canvas);
-            canvas.restore();
-        } else if (qh7Var.K4()) {
-            canvas.save();
-            canvas.translate(-this.k, -this.l);
-            ipb ipbVar = this.a.L0;
-            TLRPC.MessageMedia messageMedia = qh7Var.k.media;
-            ipbVar.d = messageMedia.storyItem;
-            ipbVar.c = messageMedia.id;
-            lpb.h(messageMedia.user_id, canvas, this.e, ipbVar);
-            canvas.restore();
-        } else {
-            super.q(canvas, qh7Var);
+    public final void drawBitmap(Bitmap bitmap, Matrix matrix, Paint paint) {
+        this.a.drawBitmap(bitmap, matrix, paint);
+    }
+
+    @Override
+    public final void drawBitmapMesh(Bitmap bitmap, int i, int i2, float[] fArr, int i3, int[] iArr, int i4, Paint paint) {
+        this.a.drawBitmapMesh(bitmap, i, i2, fArr, i3, iArr, i4, paint);
+    }
+
+    @Override
+    public final void drawCircle(float f, float f2, float f3, Paint paint) {
+        this.a.drawCircle(f, f2, f3, paint);
+    }
+
+    @Override
+    public final void drawColor(long j, BlendMode blendMode) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawColor(j, blendMode);
         }
     }
 
     @Override
-    public final void r(Canvas canvas, qh7 qh7Var) {
-        if (qh7Var.D == 37) {
-            wx3.a(canvas, d7c.P0, this.u + cn.M(26.0f), this.v + cn.M(26.0f), cn.M(52.0f));
-        }
-        float f = this.u;
-        float f2 = this.v;
-        RadialProgress2 radialProgress2 = this.g0;
-        radialProgress2.a.set(f, f2, this.w + f, this.x + f2);
-        int i = qh7Var.D;
-        if (i == 21) {
-            i06 i06Var = (i06) cq7.w1(this.c).t4.get(qh7Var.k.local_id);
-            if (i06Var != null) {
-                radialProgress2.n(true, i06Var.a0);
-                radialProgress2.setCircleRadius(((int) (this.w * 0.5f)) + 1);
-                radialProgress2.G = cn.M(24.0f);
-                radialProgress2.f(d7c.We, d7c.Xe, d7c.Ye, d7c.Ze);
-                if (i06Var.a0 == 1.0f) {
-                    radialProgress2.setIcon(4, true, true);
-                } else {
-                    radialProgress2.setIcon(3, true, true);
-                }
-            }
-            radialProgress2.draw(canvas);
-        } else if (i == 22) {
-            float W = W(qh7Var);
-            radialProgress2.n(true, W);
-            radialProgress2.setCircleRadius(cn.M(26.0f));
-            radialProgress2.G = cn.M(24.0f);
-            radialProgress2.f(d7c.We, d7c.Xe, d7c.Ye, d7c.Ze);
-            if (W == 1.0f) {
-                radialProgress2.setIcon(4, true, true);
-            } else {
-                radialProgress2.setIcon(3, true, true);
-            }
-            radialProgress2.draw(canvas);
+    public final void drawDoubleRoundRect(RectF rectF, float[] fArr, RectF rectF2, float[] fArr2, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawDoubleRoundRect(rectF, fArr, rectF2, fArr2, paint);
         }
     }
 
     @Override
-    public final int t(qh7 qh7Var) {
-        float f;
-        if (Y()) {
-            return 0;
-        }
-        if (qh7Var.D == 37) {
-            f = 52.0f;
-        } else {
-            f = 78.0f;
-        }
-        return cn.M(f);
+    public final void drawGlyphs(int[] iArr, int i, float[] fArr, int i2, int i3, Font font, Paint paint) {
+        this.a.drawGlyphs(iArr, i, fArr, i2, i3, font, paint);
     }
 
     @Override
-    public final int u() {
-        if (X(37)) {
-            return cn.M(14.0f);
-        }
-        return super.u();
+    public final void drawLine(float f, float f2, float f3, float f4, Paint paint) {
+        this.a.drawLine(f, f2, f3, f4, paint);
     }
 
     @Override
-    public final float v() {
-        if (X(37)) {
-            return cn.M(2.0f);
-        }
-        return 0.0f;
+    public final void drawLines(float[] fArr, int i, int i2, Paint paint) {
+        this.a.drawLines(fArr, i, i2, paint);
     }
 
     @Override
-    public final float w(qh7 qh7Var) {
-        if (!cn.S1() && Y()) {
-            return 1.2f;
+    public final void drawOval(RectF rectF, Paint paint) {
+        this.a.drawOval(rectF, paint);
+    }
+
+    @Override
+    public final void drawPaint(Paint paint) {
+        this.a.drawPaint(paint);
+    }
+
+    @Override
+    public final void drawPatch(NinePatch ninePatch, RectF rectF, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            this.a.drawPatch(ninePatch, rectF, paint);
         }
-        return 1.0f;
+    }
+
+    @Override
+    public final void drawPath(Path path, Paint paint) {
+        this.a.drawPath(path, paint);
+    }
+
+    @Override
+    public final void drawPicture(Picture picture, RectF rectF) {
+        this.a.drawPicture(picture, rectF);
+    }
+
+    @Override
+    public final void drawPoint(float f, float f2, Paint paint) {
+        this.a.drawPoint(f, f2, paint);
+    }
+
+    @Override
+    public final void drawPoints(float[] fArr, int i, int i2, Paint paint) {
+        this.a.drawPoints(fArr, i, i2, paint);
+    }
+
+    @Override
+    public final void drawPosText(String str, float[] fArr, Paint paint) {
+        this.a.drawPosText(str, fArr, paint);
+    }
+
+    @Override
+    public final void drawRGB(int i, int i2, int i3) {
+        this.a.drawRGB(i, i2, i3);
+    }
+
+    @Override
+    public final void drawRect(Rect rect, Paint paint) {
+        this.a.drawRect(rect, paint);
+    }
+
+    @Override
+    public final void drawRenderNode(RenderNode renderNode) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawRenderNode(renderNode);
+        }
+    }
+
+    @Override
+    public final void drawRoundRect(RectF rectF, float f, float f2, Paint paint) {
+        this.a.drawRoundRect(rectF, f, f2, paint);
+    }
+
+    @Override
+    public final void drawText(String str, float f, float f2, Paint paint) {
+        this.a.drawText(str, f, f2, paint);
+    }
+
+    @Override
+    public final void drawTextOnPath(char[] cArr, int i, int i2, Path path, float f, float f2, Paint paint) {
+        this.a.drawTextOnPath(cArr, i, i2, path, f, f2, paint);
+    }
+
+    @Override
+    public final void drawTextRun(char[] cArr, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
+        this.a.drawTextRun(cArr, i, i2, i3, i4, f, f2, z, paint);
+    }
+
+    @Override
+    public final void drawVertices(Canvas.VertexMode vertexMode, int i, float[] fArr, int i2, float[] fArr2, int i3, int[] iArr, int i4, short[] sArr, int i5, int i6, Paint paint) {
+        this.a.drawVertices(vertexMode, i, fArr, i2, fArr2, i3, iArr, i4, sArr, i5, i6, paint);
+    }
+
+    @Override
+    public final void enableZ() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.enableZ();
+        }
+    }
+
+    @Override
+    public final boolean getClipBounds(Rect rect) {
+        return this.a.getClipBounds(rect);
+    }
+
+    @Override
+    public final int getDensity() {
+        return this.a.getDensity();
+    }
+
+    @Override
+    public final DrawFilter getDrawFilter() {
+        return this.a.getDrawFilter();
+    }
+
+    @Override
+    public final int getHeight() {
+        return this.a.getHeight();
+    }
+
+    @Override
+    public final void getMatrix(Matrix matrix) {
+        this.a.getMatrix(matrix);
+    }
+
+    @Override
+    public final int getMaximumBitmapHeight() {
+        return this.a.getMaximumBitmapHeight();
+    }
+
+    @Override
+    public final int getMaximumBitmapWidth() {
+        return this.a.getMaximumBitmapWidth();
+    }
+
+    @Override
+    public final int getSaveCount() {
+        return this.a.getSaveCount();
+    }
+
+    @Override
+    public final int getWidth() {
+        return this.a.getWidth();
+    }
+
+    @Override
+    public final boolean isOpaque() {
+        return this.a.isOpaque();
+    }
+
+    @Override
+    public final boolean quickReject(float f, float f2, float f3, float f4) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            return this.a.quickReject(f, f2, f3, f4);
+        }
+        return false;
+    }
+
+    @Override
+    public final void restore() {
+        this.a.restore();
+    }
+
+    @Override
+    public final void restoreToCount(int i) {
+        this.a.restoreToCount(i);
+    }
+
+    @Override
+    public final void rotate(float f) {
+        this.a.rotate(f);
+    }
+
+    @Override
+    public final int save() {
+        return this.a.save();
+    }
+
+    @Override
+    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint) {
+        return this.a.saveLayer(f, f2, f3, f4, paint);
+    }
+
+    @Override
+    public final int saveLayerAlpha(RectF rectF, int i, int i2) {
+        return this.a.saveLayerAlpha(rectF, i, i2);
+    }
+
+    @Override
+    public final void scale(float f, float f2) {
+        this.a.scale(f, f2);
+    }
+
+    @Override
+    public final void setBitmap(Bitmap bitmap) {
+        this.a.setBitmap(bitmap);
+    }
+
+    @Override
+    public final void setDensity(int i) {
+        this.a.setDensity(i);
+    }
+
+    @Override
+    public final void setDrawFilter(DrawFilter drawFilter) {
+        this.a.setDrawFilter(drawFilter);
+    }
+
+    @Override
+    public final void setMatrix(Matrix matrix) {
+        this.a.setMatrix(matrix);
+    }
+
+    @Override
+    public final void skew(float f, float f2) {
+        this.a.skew(f, f2);
+    }
+
+    @Override
+    public final void translate(float f, float f2) {
+        this.a.translate(f, f2);
+    }
+
+    @Override
+    public final boolean clipRect(RectF rectF) {
+        return false;
+    }
+
+    @Override
+    public final boolean clipRect(Rect rect) {
+        return false;
+    }
+
+    @Override
+    public final boolean clipRect(int i, int i2, int i3, int i4) {
+        return false;
+    }
+
+    @Override
+    public final boolean clipRect(Rect rect, Region.Op op) {
+        return false;
+    }
+
+    @Override
+    public final boolean clipRect(RectF rectF, Region.Op op) {
+        return false;
+    }
+
+    @Override
+    public final void drawArc(float f, float f2, float f3, float f4, float f5, float f6, boolean z, Paint paint) {
+        this.a.drawArc(f, f2, f3, f4, f5, f6, z, paint);
+    }
+
+    @Override
+    public final void drawBitmap(Bitmap bitmap, Rect rect, Rect rect2, Paint paint) {
+        this.a.drawBitmap(bitmap, rect, rect2, paint);
+    }
+
+    @Override
+    public final void drawLines(float[] fArr, Paint paint) {
+        this.a.drawLines(fArr, paint);
+    }
+
+    @Override
+    public final void drawOval(float f, float f2, float f3, float f4, Paint paint) {
+        this.a.drawOval(f, f2, f3, f4, paint);
+    }
+
+    @Override
+    public final void drawPicture(Picture picture) {
+        this.a.drawPicture(picture);
+    }
+
+    @Override
+    public final void drawPoints(float[] fArr, Paint paint) {
+        this.a.drawPoints(fArr, paint);
+    }
+
+    @Override
+    public final void drawPosText(char[] cArr, int i, int i2, float[] fArr, Paint paint) {
+        this.a.drawPosText(cArr, i, i2, fArr, paint);
+    }
+
+    @Override
+    public final void drawRect(RectF rectF, Paint paint) {
+        this.a.drawRect(rectF, paint);
+    }
+
+    @Override
+    public final void drawRoundRect(float f, float f2, float f3, float f4, float f5, float f6, Paint paint) {
+        this.a.drawRoundRect(f, f2, f3, f4, f5, f6, paint);
+    }
+
+    @Override
+    public final void drawText(String str, int i, int i2, float f, float f2, Paint paint) {
+        this.a.drawText(str, i, i2, f, f2, paint);
+    }
+
+    @Override
+    public final void drawTextOnPath(String str, Path path, float f, float f2, Paint paint) {
+        this.a.drawTextOnPath(str, path, f, f2, paint);
+    }
+
+    @Override
+    public final void drawTextRun(MeasuredText measuredText, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
+        this.a.drawTextRun(measuredText, i, i2, i3, i4, f, f2, z, paint);
+    }
+
+    @Override
+    public final boolean clipPath(Path path, Region.Op op) {
+        return this.a.clipPath(path, op);
+    }
+
+    @Override
+    public final boolean clipRect(float f, float f2, float f3, float f4, Region.Op op) {
+        return false;
+    }
+
+    @Override
+    public final void drawBitmap(int[] iArr, int i, int i2, float f, float f2, int i3, int i4, boolean z, Paint paint) {
+        this.a.drawBitmap(iArr, i, i2, f, f2, i3, i4, z, paint);
+    }
+
+    @Override
+    public final void drawPicture(Picture picture, Rect rect) {
+        this.a.drawPicture(picture, rect);
+    }
+
+    @Override
+    public final void drawRect(float f, float f2, float f3, float f4, Paint paint) {
+        this.a.drawRect(f, f2, f3, f4, paint);
+    }
+
+    @Override
+    public final void drawText(char[] cArr, int i, int i2, float f, float f2, Paint paint) {
+        this.a.drawText(cArr, i, i2, f, f2, paint);
+    }
+
+    @Override
+    public final void drawTextRun(CharSequence charSequence, int i, int i2, int i3, int i4, float f, float f2, boolean z, Paint paint) {
+        this.a.drawTextRun(charSequence, i, i2, i3, i4, f, f2, z, paint);
+    }
+
+    @Override
+    public final int saveLayer(RectF rectF, Paint paint) {
+        return this.a.saveLayer(rectF, paint);
+    }
+
+    @Override
+    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i) {
+        return this.a.saveLayerAlpha(f, f2, f3, f4, i);
+    }
+
+    @Override
+    public final void drawBitmap(int[] iArr, int i, int i2, int i3, int i4, int i5, int i6, boolean z, Paint paint) {
+        this.a.drawBitmap(iArr, i, i2, i3, i4, i5, i6, z, paint);
+    }
+
+    @Override
+    public final void drawText(CharSequence charSequence, int i, int i2, float f, float f2, Paint paint) {
+        this.a.drawText(charSequence, i, i2, f, f2, paint);
+    }
+
+    @Override
+    public final int saveLayer(float f, float f2, float f3, float f4, Paint paint, int i) {
+        return this.a.saveLayer(f, f2, f3, f4, paint, i);
+    }
+
+    @Override
+    public final int saveLayerAlpha(RectF rectF, int i) {
+        return this.a.saveLayerAlpha(rectF, i);
+    }
+
+    @Override
+    public final void drawBitmap(Bitmap bitmap, Rect rect, RectF rectF, Paint paint) {
+        this.a.drawBitmap(bitmap, rect, rectF, paint);
+    }
+
+    @Override
+    public final int saveLayer(RectF rectF, Paint paint, int i) {
+        return this.a.saveLayer(rectF, paint, i);
+    }
+
+    @Override
+    public final int saveLayerAlpha(float f, float f2, float f3, float f4, int i, int i2) {
+        return this.a.saveLayerAlpha(f, f2, f3, f4, i, i2);
+    }
+
+    @Override
+    public final void drawBitmap(Bitmap bitmap, float f, float f2, Paint paint) {
+        this.a.drawBitmap(bitmap, f, f2, paint);
+    }
+
+    @Override
+    public final void drawColor(int i, BlendMode blendMode) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawColor(i, blendMode);
+        }
+    }
+
+    @Override
+    public final void drawDoubleRoundRect(RectF rectF, float f, float f2, RectF rectF2, float f3, float f4, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawDoubleRoundRect(rectF, f, f2, rectF2, f3, f4, paint);
+        }
+    }
+
+    @Override
+    public final void drawPatch(NinePatch ninePatch, Rect rect, Paint paint) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            this.a.drawPatch(ninePatch, rect, paint);
+        }
+    }
+
+    @Override
+    public final void drawColor(int i) {
+        this.a.drawColor(i);
+    }
+
+    @Override
+    public final boolean clipOutRect(int i, int i2, int i3, int i4) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(i, i2, i3, i4);
+        }
+        return false;
+    }
+
+    @Override
+    public final void drawColor(int i, PorterDuff.Mode mode) {
+        this.a.drawColor(i, mode);
+    }
+
+    @Override
+    public final boolean quickReject(RectF rectF) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            return this.a.quickReject(rectF);
+        }
+        return false;
+    }
+
+    @Override
+    public final void drawColor(long j) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.a.drawColor(j);
+        }
+    }
+
+    @Override
+    public final boolean clipOutRect(RectF rectF) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(rectF);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean quickReject(Path path) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            return this.a.quickReject(path);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean clipOutRect(Rect rect) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return this.a.clipOutRect(rect);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean quickReject(RectF rectF, Canvas.EdgeType edgeType) {
+        return this.a.quickReject(rectF, edgeType);
+    }
+
+    @Override
+    public final boolean quickReject(Path path, Canvas.EdgeType edgeType) {
+        return this.a.quickReject(path, edgeType);
+    }
+
+    @Override
+    public final boolean quickReject(float f, float f2, float f3, float f4, Canvas.EdgeType edgeType) {
+        return this.a.quickReject(f, f2, f3, f4, edgeType);
     }
 }

@@ -1,57 +1,48 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class m06 implements bl6 {
-    public static final m06 b = new m06(null);
-    public static final lf6 c = new lf6(m06.class, (byte) 0);
-    public final Object a;
+import java.util.Arrays;
+import java.util.Collection;
+public abstract class m06 extends n06 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public m06(Object obj) {
-        this.a = obj;
+    public m06(int i) {
+        u5g.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        tjf.l(executor, "Executor was null.");
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            Logger a = c.a();
-            Level level = Level.SEVERE;
-            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof o06) {
+                this.b = ((o06) collection).g(this.b, this.a);
+                return;
+            }
+        }
+        for (Object obj : iterable) {
+            a(obj);
         }
     }
 
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = n06.b(objArr.length, this.b + i);
+        if (b <= objArr.length && !this.c) {
+            return;
+        }
+        this.a = Arrays.copyOf(this.a, b);
+        this.c = false;
     }
 }

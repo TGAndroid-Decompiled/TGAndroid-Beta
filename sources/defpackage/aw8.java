@@ -1,52 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-public final class aw8 {
-    public static final aw8 b = new zv8().b();
-    public static final String c;
-    public final ft4 a;
+import java.lang.reflect.Method;
+public abstract class aw8 {
+    public static final Method a;
 
     static {
-        String str = swc.a;
-        c = "0";
-    }
-
-    public aw8(ft4 ft4Var) {
-        this.a = ft4Var;
-    }
-
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
         int i = 0;
         while (true) {
-            ft4 ft4Var = this.a;
-            if (i < ft4Var.a.size()) {
-                arrayList.add(Integer.valueOf(ft4Var.a(i)));
-                i++;
-            } else {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
+            method = null;
+            if (i >= length) {
+                break;
             }
+            Method method2 = methods[i];
+            if (i46.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (parameterTypes.length == 1) {
+                    method = parameterTypes[0];
+                }
+                if (i46.a(method, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !i46.a(methods[i2].getName(), "getSuppressed"); i2++) {
         }
-        if (!(obj instanceof aw8)) {
-            return false;
-        }
-        return this.a.equals(((aw8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

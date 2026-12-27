@@ -1,70 +1,91 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class fxa implements View.OnClickListener {
-    public final byte a;
-    public final a1b b;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class fxa extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
-    public fxa(a1b a1bVar, byte b) {
-        this.a = b;
-        this.b = a1bVar;
+    public fxa(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = w50.e(context, 2131231112);
+            this.d = w50.e(context, 2131232766);
+            this.e = w50.e(context, 2131232767);
+        } else if (i == 5) {
+            this.c = w50.e(context, 2131231179);
+            this.d = w50.e(context, 2131232766);
+            this.e = w50.e(context, 2131232767);
+        } else if (i == 1) {
+            this.c = w50.e(context, 2131232765);
+            this.d = w50.e(context, 2131232766);
+            this.e = w50.e(context, 2131232767);
+        } else {
+            this.c = w50.e(context, 2131230872);
+            this.d = w50.e(context, 2131230873);
+            this.e = w50.e(context, 2131230874);
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        a1b a1bVar = this.b;
-        switch (b) {
-            case 0:
-                int closestTab = a1bVar.getClosestTab();
-                d76 K = d76.K(a1bVar.k1, view);
-                K.Q = false;
-                if (a1bVar.M(closestTab, new dv8(K, (byte) 18))) {
-                    if (closestTab != 13 && closestTab != 11) {
-                        K.q0 = true;
-                    } else {
-                        K.d0(0.0f, -cn.M(52.0f));
-                    }
-                    K.s = (short) 0;
-                    K.c0();
-                    return;
-                }
-                return;
-            case 1:
-                c4b c4bVar = a1bVar.h;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = c4bVar.b;
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-                }
-                if (a1bVar.M(a1bVar.getClosestTab(), new ap8(a1bVar, (byte) 19))) {
-                    c4bVar.U(null, null);
-                    return;
-                }
-                return;
-            case 2:
-                a1bVar.E(true);
-                return;
-            case 3:
-                if (a1bVar.h0.getAlpha() >= 0.1f) {
-                    dya dyaVar = a1bVar.O;
-                    if (dyaVar != null && dyaVar.h()) {
-                        dyaVar.j();
-                    }
-                    gya gyaVar = a1bVar.P;
-                    if (gyaVar != null && gyaVar.f) {
-                        a1bVar.w1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                e eVar = a1bVar.k1;
-                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
-                uub.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                return;
+    public final void draw(android.graphics.Canvas r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fxa.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        if (b != 4 && b != 5) {
+            if (b == 3) {
+                return an.M(100.0f);
+            }
+            if (b == 2) {
+                return an.M(74.0f);
+            }
+            if (b == 1) {
+                return an.M(40.0f);
+            }
+            return an.M(180.0f);
         }
+        return an.M(42.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        if (b != 4 && b != 5) {
+            if (b == 3) {
+                return an.M(100.0f);
+            }
+            if (b == 2) {
+                return an.M(74.0f);
+            }
+            if (b == 1) {
+                return an.M(40.0f);
+            }
+            return an.M(120.0f);
+        }
+        return an.M(42.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

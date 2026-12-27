@@ -1,9 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class e0b extends qh7 {
+import android.content.Context;
+public final class e0b extends p1b {
+    public final s1b K;
+
+    public e0b(s1b s1bVar, Context context) {
+        super(s1bVar, context, 0, true);
+        this.K = s1bVar;
+    }
+
     @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
+    public final void f() {
+        boolean z;
+        super.f();
+        s1b s1bVar = this.K;
+        o0b Q = s1bVar.Q(9);
+        if (Q != null) {
+            lza lzaVar = Q.r;
+            fpb fpbVar = this.s;
+            if (fpbVar != null && (fpbVar.k() || (s1bVar.f0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            lzaVar.e(z, true);
+        }
     }
 }

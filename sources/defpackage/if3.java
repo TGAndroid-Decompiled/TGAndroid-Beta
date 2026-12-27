@@ -1,40 +1,28 @@
 package defpackage;
 
-import android.view.View;
-public final class if3 implements fl6, kn9, fn9 {
-    public final byte a;
-    public final Object b;
+import java.nio.ByteBuffer;
+public final class if3 {
+    public long a;
+    public final b50 b;
+    public final ml1 c;
+    public final jf3 d;
 
-    public if3(pl plVar, int i, dw8 dw8Var, dw8 dw8Var2) {
-        this.b = plVar;
-        this.a = i;
+    public if3(jf3 jf3Var, b50 b50Var, ml1 ml1Var, long j) {
+        this.d = jf3Var;
+        this.b = b50Var;
+        this.a = j;
+        this.c = ml1Var;
     }
 
-    @Override
-    public final boolean d(int i, View view) {
-        al9 al9Var;
-        bl9 bl9Var = (bl9) this.b;
-        if (this.a == 5 || (al9Var = bl9Var.k0) == null || !(view instanceof zk9)) {
-            return false;
+    public final void a(long j, ByteBuffer byteBuffer) {
+        boolean z;
+        if (j >= this.a) {
+            z = true;
+        } else {
+            z = false;
         }
-        al9Var.y(bl9Var, ((zk9) view).e, true, false);
-        return true;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        ql qlVar = (ql) obj;
-        qlVar.getClass();
-        qlVar.v((pl) this.b, this.a);
-    }
-
-    @Override
-    public final int run() {
-        return ((h7b) this.b).a.J1(this.a);
-    }
-
-    public if3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+        i4h.f(z);
+        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
+        this.a = j;
     }
 }

@@ -1,6 +1,6 @@
 package defpackage;
-public abstract class euf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
-    }
+public @interface euf {
+    int zza();
+
+    ytf zzb() default ytf.a;
 }

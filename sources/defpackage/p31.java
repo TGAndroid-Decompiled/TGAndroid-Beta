@@ -1,27 +1,39 @@
 package defpackage;
-public final class p31 extends t31 {
-    @Override
-    public final float a() {
+
+import java.util.Arrays;
+import java.util.List;
+public abstract class p31 {
+    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
+
+    public float a() {
+        return 0.85f;
+    }
+
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return 2131624146;
+    }
+
+    public float e() {
         return 1.0f;
     }
 
-    @Override
-    public final float c() {
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
         return 1.0f;
     }
 
-    @Override
-    public final int d() {
-        return 2131624148;
-    }
-
-    @Override
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override
-    public final String h(int i) {
+    public String h(int i) {
         if (i != 0) {
             if (i != 1) {
                 if (i != 2) {
@@ -29,8 +41,20 @@ public final class p31 extends t31 {
                 }
                 return "brush";
             }
-            return "compositeWithMaskEraser";
+            return "compositeWithMask";
         }
-        return "blitWithMaskEraser";
+        return "blitWithMask";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return 2131232542;
     }
 }

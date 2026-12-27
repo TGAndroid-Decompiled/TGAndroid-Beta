@@ -84,7 +84,7 @@ public class SurfaceViewRenderer extends SurfaceView implements SurfaceHolder.Ca
             sb.append(", frame size: ");
             sb.append(this.rotatedFrameWidth);
             sb.append("x");
-            yw2.w(sb, this.rotatedFrameHeight, ", requested surface size: ", min, "x");
+            sw2.w(sb, this.rotatedFrameHeight, ", requested surface size: ", min, "x");
             sb.append(min2);
             sb.append(", old surface size: ");
             sb.append(this.surfaceWidth);
@@ -152,7 +152,7 @@ public class SurfaceViewRenderer extends SurfaceView implements SurfaceHolder.Ca
         if (i3 == 0 || i3 == 180) {
             i = i2;
         }
-        postOrRun(new cv(this, i4, i, (byte) 17));
+        postOrRun(new av(this, i4, i, (byte) 16));
     }
 
     @Override

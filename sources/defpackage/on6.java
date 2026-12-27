@@ -1,37 +1,189 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
-public final class on6 {
-    public static final AtomicLong h = new AtomicLong();
-    public final long a;
-    public final qc3 b;
-    public final Uri c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final long g;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.SystemClock;
+import android.os.Trace;
+import java.io.IOException;
+public final class on6 extends Handler implements Runnable {
+    public final int a;
+    public final pn6 b;
+    public final long c;
+    public mn6 d;
+    public IOException e;
+    public int f;
+    public Thread h;
+    public boolean n;
+    public volatile boolean r;
+    public final ta7 s;
 
-    public on6(nn6 nn6Var) {
-        this.a = nn6Var.a;
-        this.b = nn6Var.b;
-        this.c = nn6Var.d;
-        this.d = nn6Var.e;
-        this.e = nn6Var.c;
-        this.f = nn6Var.f;
-        this.g = nn6Var.g;
+    public on6(ta7 ta7Var, Looper looper, pn6 pn6Var, mn6 mn6Var, int i, long j) {
+        super(looper);
+        this.s = ta7Var;
+        this.b = pn6Var;
+        this.d = mn6Var;
+        this.a = i;
+        this.c = j;
     }
 
-    public final nn6 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.d = this.c;
-        obj.e = this.d;
-        obj.c = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        return obj;
+    public final void a(boolean z) {
+        this.r = z;
+        this.e = null;
+        if (hasMessages(1)) {
+            this.n = true;
+            removeMessages(1);
+            if (!z) {
+                sendEmptyMessage(2);
+            }
+        } else {
+            synchronized (this) {
+                this.n = true;
+                this.b.p();
+                Thread thread = this.h;
+                if (thread != null) {
+                    thread.interrupt();
+                }
+            }
+        }
+        if (z) {
+            this.s.c = null;
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            mn6 mn6Var = this.d;
+            mn6Var.getClass();
+            mn6Var.p(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
+            this.d = null;
+        }
+    }
+
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        mn6 mn6Var = this.d;
+        mn6Var.getClass();
+        mn6Var.w0(this.b, elapsedRealtime, j, this.f);
+        this.e = null;
+        ta7 ta7Var = this.s;
+        on6 on6Var = (on6) ta7Var.c;
+        on6Var.getClass();
+        ((br9) ta7Var.b).execute(on6Var);
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        boolean z;
+        if (!this.r) {
+            int i = message.what;
+            if (i == 1) {
+                b();
+            } else if (i != 4) {
+                this.s.c = null;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                long j = elapsedRealtime - this.c;
+                mn6 mn6Var = this.d;
+                mn6Var.getClass();
+                if (this.n) {
+                    mn6Var.p(this.b, elapsedRealtime, j, false);
+                    return;
+                }
+                int i2 = message.what;
+                if (i2 != 2) {
+                    if (i2 == 3) {
+                        IOException iOException = (IOException) message.obj;
+                        this.e = iOException;
+                        int i3 = this.f + 1;
+                        this.f = i3;
+                        nn6 N0 = mn6Var.N0(this.b, elapsedRealtime, j, iOException, i3);
+                        byte b = N0.a;
+                        if (b == 3) {
+                            this.s.d = this.e;
+                            return;
+                        } else if (b != 2) {
+                            if (b == 1) {
+                                this.f = 1;
+                            }
+                            long j2 = N0.b;
+                            if (j2 == -9223372036854775807L) {
+                                j2 = Math.min((this.f - 1) * 1000, 5000);
+                            }
+                            ta7 ta7Var = this.s;
+                            if (((on6) ta7Var.c) == null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            i4h.q(z);
+                            ta7Var.c = this;
+                            if (j2 > 0) {
+                                sendEmptyMessageDelayed(1, j2);
+                                return;
+                            } else {
+                                b();
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                try {
+                    mn6Var.G(this.b, elapsedRealtime, j);
+                } catch (RuntimeException e) {
+                    rmf.e("LoadTask", "Unexpected exception handling load completed", e);
+                    this.s.d = new rn6(e);
+                }
+            } else {
+                throw ((Error) message.obj);
+            }
+        }
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        try {
+            synchronized (this) {
+                z = this.n;
+                this.h = Thread.currentThread();
+            }
+            if (!z) {
+                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
+                try {
+                    this.b.a();
+                    Trace.endSection();
+                } catch (Throwable th) {
+                    Trace.endSection();
+                    throw th;
+                }
+            }
+            synchronized (this) {
+                this.h = null;
+                Thread.interrupted();
+            }
+            if (!this.r) {
+                sendEmptyMessage(2);
+            }
+        } catch (IOException e) {
+            if (!this.r) {
+                obtainMessage(3, e).sendToTarget();
+            }
+        } catch (Error e2) {
+            if (!this.r) {
+                rmf.e("LoadTask", "Unexpected error loading stream", e2);
+                obtainMessage(4, e2).sendToTarget();
+            }
+            throw e2;
+        } catch (Exception e3) {
+            if (!this.r) {
+                rmf.e("LoadTask", "Unexpected exception loading stream", e3);
+                obtainMessage(3, new rn6(e3)).sendToTarget();
+            }
+        } catch (OutOfMemoryError e4) {
+            if (!this.r) {
+                rmf.e("LoadTask", "OutOfMemory error loading stream", e4);
+                obtainMessage(3, new rn6(e4)).sendToTarget();
+            }
+        }
     }
 }

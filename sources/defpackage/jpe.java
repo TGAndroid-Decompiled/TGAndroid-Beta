@@ -1,17 +1,50 @@
 package defpackage;
-public final class jpe implements k68 {
-    public static final jpe a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)));
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class jpe {
+    public final WeakReference a;
+
+    public jpe(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
         }
-        throw new ClassCastException();
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(mpe mpeVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (mpeVar != null) {
+                view.animate().setListener(new ah8((Object) mpeVar, view, (byte) 23));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
+        }
     }
 }

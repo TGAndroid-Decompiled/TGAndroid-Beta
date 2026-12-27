@@ -1,46 +1,21 @@
 package defpackage;
 
-import j$.util.function.Predicate$CC;
-import java.util.HashSet;
-import java.util.function.Predicate;
-public final class gw0 implements Predicate {
-    public final byte a;
-    public final HashSet b;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class gw0 extends FrameLayout {
+    public TextView a;
 
-    public gw0(HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = hashSet;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+    public TextView getTextView() {
+        return this.a;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        iw0 iw0Var = (iw0) obj;
-        switch (b) {
-            case 0:
-                contains = hashSet.contains(Long.valueOf(iw0Var.b));
-                break;
-            default:
-                contains = hashSet.contains(Long.valueOf(iw0Var.b));
-                break;
-        }
-        return !contains;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(36.0f), 1073741824));
+    }
+
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

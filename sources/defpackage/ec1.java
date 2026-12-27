@@ -1,42 +1,43 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
-import org.telegram.tlgen.TLMethod_users_getFullUser;
-import org.telegram.ui.ActionBar.e;
-public final class ec1 extends ap5 {
-    public final e A0;
-    public final int z0;
+public final class ec1 extends kce {
+    public static final int b = 0;
 
-    public ec1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.z0 = i;
-        this.A0 = eVar;
+    static {
+        kce.h(new kce());
     }
 
     @Override
-    public final void z0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.z0;
-        if (size == 1) {
-            TLRPC.User b2 = cq7.w1(i).b2((Long) hashSet.iterator().next());
-            TLRPC.UserFull c2 = cq7.w1(i).c2(b2.id);
-            if (c2 == null) {
-                TLMethod_users_getFullUser tLMethod_users_getFullUser = new TLMethod_users_getFullUser();
-                tLMethod_users_getFullUser.id = cq7.w1(i).s1(b2.id);
-                ConnectionsManager.getInstance(i).sendRequest(tLMethod_users_getFullUser, new no7(this, i, b2, (byte) 2));
-                return;
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        String lowerCase;
+        fc1 fc1Var = (fc1) view;
+        TLRPC.Chat chat = (TLRPC.Chat) lceVar.H;
+        View.OnClickListener onClickListener = lceVar.E;
+        fc1Var.c = chat;
+        id9 id9Var = fc1Var.b;
+        id9Var.setTag(Long.valueOf(chat.id));
+        if (yg2.T(chat) && !chat.megagroup) {
+            if (!yg2.t0(chat)) {
+                lowerCase = qo6.M0(2131752258, null).toLowerCase();
+            } else {
+                lowerCase = qo6.M0(2131752247, null).toLowerCase();
             }
-            t6d.m(b2, false, c2.video_calls_available, getParentActivity(), c2, k5.a(i));
+        } else if (chat.has_geo) {
+            lowerCase = qo6.M0(2131748281, null);
+        } else if (!yg2.t0(chat)) {
+            lowerCase = qo6.M0(2131748280, null).toLowerCase();
         } else {
-            TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
-            tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_createConferenceCall, new no7(i, hashSet, this.A0, (byte) 3));
+            lowerCase = qo6.M0(2131748277, null).toLowerCase();
         }
-        finishFragment();
+        fc1Var.a.t(chat, null, null, lowerCase, false, false);
+        id9Var.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new fc1(context);
     }
 }

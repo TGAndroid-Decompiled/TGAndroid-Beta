@@ -1,37 +1,62 @@
 package defpackage;
-public final class eaa {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public eaa(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+import java.util.Iterator;
+public final class eaa extends faa implements Iterator {
+    public daa a;
+    public boolean b = true;
+    public final gaa c;
+
+    public eaa(gaa gaaVar) {
+        this.c = gaaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void a(daa daaVar) {
+        boolean z;
+        daa daaVar2 = this.a;
+        if (daaVar == daaVar2) {
+            daa daaVar3 = daaVar2.d;
+            this.a = daaVar3;
+            if (daaVar3 == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
         }
-        if (obj == null || eaa.class != obj.getClass()) {
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b) {
+            if (this.c.a != null) {
+                return true;
+            }
             return false;
         }
-        eaa eaaVar = (eaa) obj;
-        if (this.a == eaaVar.a && this.c == eaaVar.c && this.b == eaaVar.b) {
+        daa daaVar = this.a;
+        if (daaVar != null && daaVar.c != null) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    @Override
+    public final Object next() {
+        daa daaVar;
+        if (this.b) {
+            this.b = false;
+            daa daaVar2 = this.c.a;
+            this.a = daaVar2;
+            return daaVar2;
+        }
+        daa daaVar3 = this.a;
+        if (daaVar3 != null) {
+            daaVar = daaVar3.c;
+        } else {
+            daaVar = null;
+        }
+        this.a = daaVar;
+        return daaVar;
     }
 }

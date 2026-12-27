@@ -1,52 +1,19 @@
 package defpackage;
-public final class bte extends sef {
-    private static final bte zzf;
-    private static volatile hnf zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
+
+import org.webrtc.VideoFrame;
+public abstract class bte {
+    public static final int[] a;
 
     static {
-        ?? sefVar = new sef();
-        zzf = sefVar;
-        sef.g(bte.class, sefVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        hnf hnfVar;
-        switch (ste.a[i - 1]) {
-            case 1:
-                return new sef();
-            case 2:
-                return new oef(zzf);
-            case 3:
-                return new wnf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                hnf hnfVar2 = zzg;
-                if (hnfVar2 == null) {
-                    synchronized (bte.class) {
-                        hnf hnfVar3 = zzg;
-                        hnfVar = hnfVar3;
-                        if (hnfVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            hnfVar = obj;
-                        }
-                    }
-                    return hnfVar;
-                }
-                return hnfVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                pod.b();
-                break;
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
+        a = iArr;
+        try {
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return null;
+        try {
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
     }
 }

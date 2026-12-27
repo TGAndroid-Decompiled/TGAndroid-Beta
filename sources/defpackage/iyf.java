@@ -1,35 +1,17 @@
 package defpackage;
-public final class iyf extends y5g {
-    private static final iyf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+public final class iyf implements t68 {
+    public static final iyf a = new Object();
 
     static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(iyf.class, y5gVar);
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
-            }
-            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", h5g.s, "zzf", "zzg"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

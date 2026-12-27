@@ -1,22 +1,6 @@
 package defpackage;
+public interface qm0 {
+    xk6 M(t67 t67Var);
 
-import android.graphics.Bitmap;
-public final class qm0 extends bf3 {
-    public Bitmap a;
-    public final sm0 b;
-
-    public qm0(sm0 sm0Var) {
-        this.b = sm0Var;
-    }
-
-    @Override
-    public final void clear() {
-        this.a = null;
-        super.clear();
-    }
-
-    @Override
-    public final void release() {
-        this.b.o(this);
-    }
+    xk6 S(byte[] bArr);
 }

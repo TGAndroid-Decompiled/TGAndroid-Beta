@@ -1,53 +1,23 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-public final class ul0 implements Executor {
-    public final byte a;
-    public final Handler b;
-
-    public ul0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Handler(Looper.getMainLooper());
-                return;
-            default:
-                this.b = new Handler(Looper.getMainLooper());
-                return;
-        }
+import android.content.Context;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import java.lang.reflect.Method;
+public abstract class ul0 {
+    public static int a(BiometricManager biometricManager) {
+        return biometricManager.canAuthenticate();
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Handler handler = this.b;
-        switch (b) {
-            case 0:
-                handler.post(runnable);
-                return;
-            case 1:
-                handler.post(runnable);
-                return;
-            case 2:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-            default:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-        }
+    public static BiometricManager b(Context context) {
+        return (BiometricManager) context.getSystemService(BiometricManager.class);
     }
 
-    public ul0(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
+    public static Method c() {
+        try {
+            return BiometricManager.class.getMethod("canAuthenticate", BiometricPrompt.CryptoObject.class);
+        } catch (NoSuchMethodException unused) {
+            return null;
+        }
     }
 }

@@ -1,41 +1,26 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class esc extends URLSpan {
-    public final v5c a;
-    public boolean b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class esc extends TLMethod {
+    public long hash;
 
-    public esc(String str, v5c v5cVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = v5cVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.EmojiStatuses.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).a1 = true;
-        }
-        k31.r(view.getContext(), Uri.parse(getURL()), true, true);
+    public final String getName() {
+        return "account.getChannelDefaultEmojiStatuses";
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        v5c v5cVar = this.a;
-        if (v5cVar != null) {
-            v5cVar.a(textPaint);
-            if (textPaint.linkColor == color) {
-                z = true;
-            } else {
-                z = false;
-            }
-            textPaint.setUnderlineText(z);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1999087573);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,36 +1,35 @@
 package defpackage;
+public final class nb5 implements Runnable {
+    public final byte a;
+    public final l54 b;
+    public final int c;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public abstract class nb5 extends FrameLayout {
-    public final LinearLayout a;
-    public float b;
-    public final Rect c;
-    public final Rect d;
-    public final Paint e;
-
-    public nb5(Context context) {
-        super(context);
-        this.c = new Rect();
-        this.d = new Rect();
-        this.e = new Paint(1);
-        setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(0);
-        addView(linearLayout, eff.c(-1.0f, -1));
+    public nb5(l54 l54Var, int i, byte b) {
+        this.a = b;
+        this.b = l54Var;
+        this.c = i;
     }
 
-    public void setLensVisibility(float f) {
-        this.b = f;
-        int M = cn.M(f * 7.0f);
-        Rect rect = this.c;
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        l54 l54Var = this.b;
+        switch (b) {
+            case 0:
+                l97 l97Var = ((pb5) ((t63) l54Var.f).d).d;
+                if (l97Var != null) {
+                    l97Var.j(i);
+                    return;
+                }
+                return;
+            default:
+                l97 l97Var2 = ((pb5) ((t63) l54Var.f).d).d;
+                if (l97Var2 != null) {
+                    l97Var2.k(i);
+                    return;
+                }
+                return;
+        }
     }
 }

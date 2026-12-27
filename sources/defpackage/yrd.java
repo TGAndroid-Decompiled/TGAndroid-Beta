@@ -1,19 +1,15 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class yrd extends erd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            jrd.b(parcel);
-            b((Bundle) jrd.a(parcel));
-            return true;
-        }
-        return false;
+import org.telegram.ui.ThemeActivity;
+public final class yrd extends d6 {
+    public final ThemeActivity a;
+
+    public yrd(ThemeActivity themeActivity) {
+        this.a = themeActivity;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final void b(int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yrd.b(int):void");
+    }
 }

@@ -1,17 +1,7 @@
 package defpackage;
-public final class zte implements k68 {
-    public static final zte a = new Object();
-
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public final class zte {
+    public int a;
+    public int b;
+    public long c;
+    public float d;
 }

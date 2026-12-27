@@ -1,50 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class on5 extends TextView {
-    public final Paint[] a;
-    public final rk5 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class on5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final pm5 b;
+    public final qn5 c;
 
-    public on5(rk5 rk5Var, Context context) {
-        super(context);
-        this.b = rk5Var;
-        this.a = new Paint[rk5Var.n1.length];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i < paintArr.length) {
-                paintArr[i] = new Paint(1);
-                i++;
-            } else {
+    public on5(qn5 qn5Var, pm5 pm5Var, byte b) {
+        this.a = b;
+        this.c = qn5Var;
+        this.b = pm5Var;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        qn5 qn5Var = this.c;
+        pm5 pm5Var = this.b;
+        switch (b) {
+            case 0:
+                qn5Var.R0 = null;
+                pm5Var.I = false;
+                pm5 pm5Var2 = qn5Var.I;
+                if (pm5Var2 != null) {
+                    if (pm5Var2.getParent() != null) {
+                        qn5Var.removeView(qn5Var.I);
+                        qn5Var.I.e();
+                    }
+                    qn5Var.I = null;
+                    return;
+                }
                 return;
-            }
+            case 1:
+                qn5Var.y.e();
+                qn5Var.r = null;
+                pm5Var.r = false;
+                if (!qn5Var.b) {
+                    qn5Var.d();
+                    qn5Var.H = null;
+                    qn5Var.d = 0L;
+                }
+                if (qn5Var.b) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                qn5Var.c = f;
+                qn5Var.j();
+                qn5Var.g(false);
+                if (!qn5Var.b) {
+                    qn5Var.o0.setVisibility(8);
+                    qn5Var.p0.setVisibility(8);
+                    qn5Var.i0.setVisibility(8);
+                    qn5Var.j0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                if (pm5Var.getParent() != null) {
+                    qn5Var.removeView(pm5Var);
+                    pm5Var.e();
+                    return;
+                }
+                return;
+            default:
+                if (pm5Var.getParent() != null) {
+                    qn5Var.removeView(pm5Var);
+                    pm5Var.e();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        rk5 rk5Var = this.b;
-        int i2 = rk5Var.p1;
-        Paint[] paintArr = this.a;
-        paintArr[i2].setAlpha(255);
-        canvas.drawRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), paintArr[rk5Var.p1]);
-        float f = rk5Var.o1;
-        if (f > 0.0f && (i = rk5Var.p1 + 1) < paintArr.length) {
-            paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), paintArr[rk5Var.p1 + 1]);
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.on5.onSizeChanged(int, int, int, int):void");
     }
 }

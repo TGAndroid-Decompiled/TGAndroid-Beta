@@ -1,25 +1,17 @@
 package defpackage;
+public final class o6g implements t68 {
+    public static final o6g a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class o6g extends pqd {
-    public final w6g Z(m68 m68Var, i6g i6gVar) {
-        w6g createFromParcel;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = e8e.a;
-        obtain.writeStrongBinder(m68Var);
-        obtain.writeInt(1);
-        i6gVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        Parcelable.Creator<w6g> creator = w6g.CREATOR;
-        if (T.readInt() == 0) {
-            createFromParcel = null;
-        } else {
-            createFromParcel = creator.createFromParcel(T);
+    static {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        w6g w6gVar = createFromParcel;
-        T.recycle();
-        return w6gVar;
+        throw new ClassCastException();
     }
 }

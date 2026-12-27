@@ -1,19 +1,14 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-public interface p5c {
-    Layout a();
+import org.telegram.tgnet.OutputSerializedData;
+public final class p5c extends n5c {
+    @Override
+    public final String getName() {
+        return "joinChatBotResultDeclined";
+    }
 
-    Rect c();
-
-    CharSequence getPrefix();
-
-    int getRow();
-
-    CharSequence getText();
-
-    int getX();
-
-    int getY();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(251265428);
+    }
 }

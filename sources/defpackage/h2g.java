@@ -1,73 +1,55 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class h2g {
-    public final int a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-    public final byte c;
-    public final Bundle d;
-    public final byte e;
-
-    public h2g(int i, int i2, Bundle bundle, byte b) {
-        this.e = b;
-        this.a = i;
-        this.c = i2;
-        this.d = bundle;
-    }
-
-    public final boolean a() {
-        switch (this.e) {
-            case 0:
-                return true;
-            default:
-                return false;
+import java.util.concurrent.locks.LockSupport;
+public abstract class h2g {
+    public static Object a(k15 k15Var) {
+        long j;
+        ju2 ju2Var;
+        Thread currentThread = Thread.currentThread();
+        sr5 sr5Var = sr5.a;
+        ub4 a = zud.a();
+        c23 a2 = lmg.a(p94.a, a, true);
+        di3 di3Var = rv3.a;
+        if (a2 != di3Var && a2.get(sr5Var) == null) {
+            a2 = a2.plus(di3Var);
         }
-    }
-
-    public final void b(Bundle bundle) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String h2gVar = toString();
-            String valueOf = String.valueOf(bundle);
-            StringBuilder sb = new StringBuilder(h2gVar.length() + 16 + valueOf.length());
-            sb.append("Finishing ");
-            sb.append(h2gVar);
-            sb.append(" with ");
-            sb.append(valueOf);
-            Log.d("MessengerIpcClient", sb.toString());
+        mn0 mn0Var = new mn0(a2, currentThread, a);
+        mn0Var.R(n23.a, mn0Var, k15Var);
+        ub4 ub4Var = mn0Var.f;
+        if (ub4Var != null) {
+            int i = ub4.f;
+            ub4Var.j(false);
         }
-        this.b.setResult(bundle);
-    }
-
-    public final void c(p60 p60Var) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String h2gVar = toString();
-            String obj = p60Var.toString();
-            StringBuilder sb = new StringBuilder(h2gVar.length() + 14 + obj.length());
-            sb.append("Failing ");
-            sb.append(h2gVar);
-            sb.append(" with ");
-            sb.append(obj);
-            Log.d("MessengerIpcClient", sb.toString());
+        while (!Thread.interrupted()) {
+            try {
+                if (ub4Var != null) {
+                    j = ub4Var.l();
+                } else {
+                    j = Long.MAX_VALUE;
+                }
+                if (mn0Var.v() instanceof n16) {
+                    LockSupport.parkNanos(mn0Var, j);
+                } else {
+                    Object a3 = mmf.a(mn0Var.v());
+                    if (a3 instanceof ju2) {
+                        ju2Var = (ju2) a3;
+                    } else {
+                        ju2Var = null;
+                    }
+                    if (ju2Var == null) {
+                        return a3;
+                    }
+                    throw ju2Var.a;
+                }
+            } finally {
+                if (ub4Var != null) {
+                    int i2 = ub4.f;
+                    ub4Var.i(false);
+                }
+            }
         }
-        this.b.setException(p60Var);
-    }
-
-    public final String toString() {
-        byte b = this.c;
-        int length = String.valueOf((int) b).length();
-        int i = this.a;
-        int length2 = String.valueOf(i).length();
-        boolean a = a();
-        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
-        sb.append("Request { what=");
-        sb.append((int) b);
-        sb.append(" id=");
-        sb.append(i);
-        sb.append(" oneWay=");
-        sb.append(a);
-        sb.append("}");
-        return sb.toString();
+        InterruptedException interruptedException = new InterruptedException();
+        mn0Var.i(interruptedException);
+        throw interruptedException;
     }
 }

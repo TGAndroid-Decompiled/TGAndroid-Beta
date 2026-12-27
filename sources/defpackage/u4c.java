@@ -1,33 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class u4c extends f14 {
-    public final w4c l2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class u4c extends t4c {
+    public TLRPC.InputPeer peer;
+    public long saved_id;
 
-    public u4c(w4c w4cVar, Context context) {
-        super(context);
-        this.l2 = w4cVar;
+    @Override
+    public final String getName() {
+        return "inputSavedStarGiftChat";
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        gb4 gb4Var = this.l2.M;
-        if (gb4Var != null && gb4Var.getVisibility() == 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.InputPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.saved_id = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.l2.m();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.l2.m();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-251549057);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.saved_id);
     }
 }

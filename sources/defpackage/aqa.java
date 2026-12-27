@@ -1,14 +1,25 @@
 package defpackage;
-public final class aqa extends t2 {
-    public final int n;
-    public final csa r;
 
-    public aqa(int i, csa csaVar) {
-        this.n = i;
-        this.r = csaVar;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class aqa extends LinearLayout {
+    public final int a;
+    public final int b;
+
+    public aqa(Context context, int i, int i2) {
+        super(context);
+        this.a = i;
+        this.b = i2;
     }
 
-    public final void o() {
-        super.l(this.r);
+    @Override
+    public final int getSuggestedMinimumWidth() {
+        return an.M(260.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

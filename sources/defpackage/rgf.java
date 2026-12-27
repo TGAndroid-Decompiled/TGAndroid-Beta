@@ -1,37 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import android.os.Bundle;
 public abstract class rgf {
-    public static int a(Context context) {
-        boolean z;
-        int i;
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
-            z = true;
-        } else {
-            z = false;
+    public Boolean a;
+    public boolean b;
+    public final aj0 c;
+    public final int d;
+    public final Bundle e;
+    public final aj0 f;
+
+    public rgf(aj0 aj0Var, int i, Bundle bundle) {
+        this.f = aj0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = aj0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
+    }
+
+    public abstract boolean a();
+
+    public abstract void b(nx2 nx2Var);
+
+    public final void c() {
+        d();
+        aj0 aj0Var = this.c;
+        synchronized (aj0Var.q) {
+            aj0Var.q.remove(this);
         }
-        TypedValue typedValue = new TypedValue();
-        Resources resources = context.getResources();
-        if (z) {
-            i = 2131165335;
-        } else {
-            i = 2131165334;
+    }
+
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
         }
-        resources.getValue(i, typedValue, true);
-        int i2 = typedValue.type;
-        if (i2 == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else if (i2 == 6) {
-            int i3 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i3, i3);
-        } else {
-            return -2;
-        }
-        return (int) fraction;
     }
 }

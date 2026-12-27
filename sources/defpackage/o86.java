@@ -1,30 +1,27 @@
 package defpackage;
-public final class o86 extends su9 implements o15 {
-    public b28 b;
-    public ml2 c;
-    public byte d;
-    public Object e;
-    public final s86 f;
 
-    public o86(v13 v13Var, s86 s86Var) {
-        super(2, v13Var);
-        this.f = s86Var;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class o86 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final k5 b;
+    public final int c;
+
+    public o86(k5 k5Var, int i, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.c = i;
     }
 
     @Override
-    public final v13 create(Object obj, v13 v13Var) {
-        o86 o86Var = new o86(v13Var, this.f);
-        o86Var.e = obj;
-        return o86Var;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((o86) create((xpa) obj, (v13) obj2)).invokeSuspend(etc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o86.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final void onCancel(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                return;
+            default:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                return;
+        }
     }
 }

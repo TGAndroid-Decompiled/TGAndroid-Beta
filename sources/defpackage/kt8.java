@@ -1,23 +1,24 @@
 package defpackage;
-public final class kt8 implements Runnable {
-    public final byte a;
-    public final ot8 b;
 
-    public kt8(ot8 ot8Var, byte b) {
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class kt8 implements LineHeightSpan {
+    public final byte a;
+
+    public kt8(byte b) {
         this.a = b;
-        this.b = ot8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ot8 ot8Var = this.b;
-        switch (b) {
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
             case 0:
-                ot8Var.d();
+                fontMetricsInt.descent = an.M(4.0f) + fontMetricsInt.descent;
+                fontMetricsInt.ascent = fontMetricsInt.ascent;
                 return;
             default:
-                ot8Var.f();
+                fontMetricsInt.ascent -= an.M(2.0f);
+                fontMetricsInt.top -= an.M(2.0f);
                 return;
         }
     }

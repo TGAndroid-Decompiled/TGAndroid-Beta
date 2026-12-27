@@ -1,60 +1,118 @@
 package defpackage;
-public abstract class cpf {
-    public static java.lang.String a(android.content.Context r4, defpackage.d67 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cpf.a(android.content.Context, d67):java.lang.String");
-    }
 
-    public static int b(String str) {
-        int h = lt7.h(str);
-        if (h == 4) {
-            return 2;
-        }
-        return h;
-    }
+import java.io.Serializable;
+import java.util.Iterator;
+public final class cpf implements Serializable, Iterable {
+    public static final cpf c = new cpf(dvf.b);
+    public static final pof d;
+    public int a = 0;
+    public final byte[] b;
 
-    public static float c(gx4 gx4Var, x06 x06Var) {
-        int i;
-        int i2;
-        int i3 = gx4Var.G;
-        int i4 = gx4Var.B;
-        int i5 = gx4Var.A;
-        if (i3 % 180 == 0) {
-            i2 = i5;
-            i = i4;
+    static {
+        ?? r0;
+        if (kmf.a()) {
+            r0 = new Object();
         } else {
-            i = i5;
-            i2 = i4;
+            r0 = new Object();
         }
-        float f = 0.0f;
-        for (int i6 = 0; i6 < x06Var.size(); i6++) {
-            u14 u14Var = (u14) x06Var.get(i6);
-            if (u14Var instanceof k95) {
-                k95 k95Var = (k95) u14Var;
-                if (u14Var instanceof bba) {
-                    float f2 = ((bba) u14Var).a;
-                    if (f2 % 90.0f == 0.0f) {
-                        f += f2;
-                        if (f % 180.0f == 0.0f) {
-                            i2 = i5;
-                            i = i4;
-                        } else {
-                            i = i5;
-                            i2 = i4;
+        d = r0;
+    }
+
+    public cpf(byte[] bArr) {
+        this.b = bArr;
+    }
+
+    public static cpf g(int i, int i2, byte[] bArr) {
+        return new cpf(d.c(i, i2, bArr));
+    }
+
+    public final int c() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof cpf) && size() == ((cpf) obj).size()) {
+                if (size() != 0) {
+                    if (obj instanceof cpf) {
+                        cpf cpfVar = (cpf) obj;
+                        int i = this.a;
+                        int i2 = cpfVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int size = size();
+                            if (size <= cpfVar.size()) {
+                                if (size <= cpfVar.size()) {
+                                    byte[] bArr = cpfVar.b;
+                                    int c2 = c() + size;
+                                    int c3 = c();
+                                    int c4 = cpfVar.c();
+                                    while (c3 < c2) {
+                                        if (this.b[c3] != bArr[c4]) {
+                                            return false;
+                                        }
+                                        c3++;
+                                        c4++;
+                                    }
+                                    return true;
+                                }
+                                int size2 = cpfVar.size();
+                                StringBuilder sb = new StringBuilder(59);
+                                sb.append("Ran off end of other: 0, ");
+                                sb.append(size);
+                                sb.append(", ");
+                                sb.append(size2);
+                                throw new IllegalArgumentException(sb.toString());
+                            }
+                            int size3 = size();
+                            StringBuilder sb2 = new StringBuilder(40);
+                            sb2.append("Length too large: ");
+                            sb2.append(size);
+                            sb2.append(size3);
+                            throw new IllegalArgumentException(sb2.toString());
                         }
-                    } else {
-                        return -1.0f;
+                        return false;
                     }
-                } else if (!k95Var.d(i2, i)) {
-                    return -1.0f;
+                    return obj.equals(this);
                 }
-            } else {
-                return -1.0f;
+                return true;
             }
+            return false;
         }
-        float f3 = f % 360.0f;
-        if (f3 % 90.0f == 0.0f) {
-            return f3;
+        return true;
+    }
+
+    public final byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int size = size();
+            int c2 = c();
+            int i2 = size;
+            for (int i3 = c2; i3 < c2 + size; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
         }
-        return -1.0f;
+        return i;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new h81(this);
+    }
+
+    public final int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
     }
 }

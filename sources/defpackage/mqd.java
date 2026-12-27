@@ -1,215 +1,52 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public abstract class mqd {
-    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
-    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
-    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
-    public static final int[] e = {5, 8, 10, 12};
-    public static final int[] f = {6, 9, 12, 15};
-    public static final int[] g = {2, 4, 6, 8};
-    public static final int[] h = {9, 11, 13, 16};
-    public static final int[] i = {5, 8, 10, 12};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+public abstract class mqd extends TextView {
+    public boolean a;
+    public final go b;
+    public final lm2 c;
 
-    public static int a(byte[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mqd.a(byte[]):int");
+    public mqd(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new go(320L, this, d93.h);
+        this.c = new lm2(-1);
     }
 
-    public static int b(int i2) {
-        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
-            if (i2 != 1683496997 && i2 != 622876772) {
-                if (i2 != 1078008818 && i2 != -233094848) {
-                    if (i2 != 1908687592 && i2 != -398277519) {
-                        return 0;
-                    }
-                    return 4;
-                }
-                return 3;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(this.a);
+        if (e < 1.0f) {
+            if (e <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - e) * 255.0f), 31);
             }
-            return 2;
-        }
-        return 1;
-    }
-
-    public static bh1 c(byte[] bArr) {
-        byte[] bArr2;
-        byte b2 = bArr[0];
-        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
-            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-            byte b3 = copyOf[0];
-            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
-                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
-                    byte b4 = copyOf[i2];
-                    int i3 = i2 + 1;
-                    copyOf[i2] = copyOf[i3];
-                    copyOf[i3] = b4;
-                }
-            }
-            bh1 bh1Var = new bh1(copyOf.length, copyOf);
-            if (copyOf[0] == 31) {
-                bh1 bh1Var2 = new bh1(copyOf.length, copyOf);
-                while (bh1Var2.b() >= 16) {
-                    bh1Var2.n(2);
-                    int f2 = bh1Var2.f(14) & 16383;
-                    int min = Math.min(8 - bh1Var.d, 14);
-                    int i4 = bh1Var.d;
-                    int i5 = (8 - i4) - min;
-                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
-                    byte[] bArr3 = bh1Var.b;
-                    int i7 = bh1Var.c;
-                    byte b5 = (byte) (bArr3[i7] & i6);
-                    bArr3[i7] = b5;
-                    int i8 = 14 - min;
-                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
-                    int i9 = i7 + 1;
-                    while (true) {
-                        bArr2 = bh1Var.b;
-                        if (i8 > 8) {
-                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
-                            i8 -= 8;
-                            i9++;
-                        }
-                    }
-                    int i10 = 8 - i8;
-                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
-                    bArr2[i9] = b6;
-                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
-                    bh1Var.n(14);
-                    bh1Var.a();
-                }
-            }
-            bh1Var.j(copyOf.length, copyOf);
-            return bh1Var;
-        }
-        return new bh1(bArr.length, bArr);
-    }
-
-    public static int d(int i2) {
-        int i3;
-        if ((i2 & 1) != 0) {
-            i3 = 1;
+            canvas2.translate(0.0f, an.M(6.0f) * e);
+            super.onDraw(canvas2);
+            canvas2.restore();
         } else {
-            i3 = 0;
+            canvas2 = canvas;
         }
-        if ((i2 & 2) != 0) {
-            i3 += 2;
+        if (e > 0.0f) {
+            int height = getHeight() / 2;
+            int width = (getWidth() / 2) - ((int) ((1.0f - e) * an.M(6.0f)));
+            lm2 lm2Var = this.c;
+            lm2Var.setAlpha((int) (e * 255.0f));
+            lm2Var.setBounds(width - (lm2Var.getIntrinsicWidth() / 2), height - (lm2Var.getIntrinsicWidth() / 2), (lm2Var.getIntrinsicWidth() / 2) + width, (lm2Var.getIntrinsicHeight() / 2) + height);
+            lm2Var.draw(canvas2);
+            invalidate();
         }
-        if ((i2 & 4) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 8) != 0) {
-            i3++;
-        }
-        if ((i2 & 16) != 0) {
-            i3++;
-        }
-        if ((i2 & 32) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 64) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 128) != 0) {
-            i3++;
-        }
-        if ((i2 & 256) != 0) {
-            i3++;
-        }
-        if ((i2 & 512) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 1024) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 2048) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4096) != 0) {
-            i3++;
-        }
-        if ((i2 & 8192) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 16384) != 0) {
-            i3++;
-        }
-        if ((i2 & 32768) != 0) {
-            return i3 + 2;
-        }
-        return i3;
     }
 
-    public static boolean e(String str) {
-        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
-            return false;
-        }
-        return true;
-    }
-
-    public static defpackage.sy3 f(byte[] r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mqd.f(byte[]):sy3");
-    }
-
-    public static int g(bh1 bh1Var, int[] iArr) {
-        int i2 = 0;
-        for (int i3 = 0; i3 < 3 && bh1Var.e(); i3++) {
-            i2++;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < i2; i5++) {
-            i4 += 1 << iArr[i5];
-        }
-        return bh1Var.f(iArr[i2]) + i4;
-    }
-
-    public static gx4 h(sf4 sf4Var, int i2, gx4 gx4Var) {
-        int i3;
-        yd8 yd8Var = new yd8(i2);
-        if (sf4Var.h(yd8Var.a, 0, i2, true)) {
-            sf4Var.t();
-            int i4 = yd8Var.i();
-            if (b(i4) == 1) {
-                if (yd8Var.a() >= 10) {
-                    byte[] bArr = new byte[10];
-                    yd8Var.k(0, 10, bArr);
-                    int a2 = a(bArr);
-                    if (a2 > 0 && yd8Var.c >= a2 + 4) {
-                        yd8Var.N(a2);
-                        i4 = yd8Var.i();
-                    }
-                }
-            }
-            if (b(i4) == 2 && yd8Var.a() >= 7) {
-                int i5 = yd8Var.b;
-                byte[] bArr2 = new byte[7];
-                yd8Var.k(0, 7, bArr2);
-                yd8Var.N(i5);
-                bh1 c2 = c(bArr2);
-                c2.n(42);
-                if (c2.e()) {
-                    i3 = 12;
-                } else {
-                    i3 = 8;
-                }
-                int f2 = c2.f(i3) + 1;
-                if (f2 > 0 && yd8Var.a() >= f2) {
-                    byte[] bArr3 = new byte[f2];
-                    yd8Var.k(0, f2, bArr3);
-                    String str = f(bArr3).a;
-                    if (str == null) {
-                        str = "audio/vnd.dts.hd";
-                    }
-                    if (Objects.equals(gx4Var.t, str)) {
-                        return gx4Var;
-                    }
-                    fx4 a3 = gx4Var.a();
-                    a3.s = lt7.n(str);
-                    return new gx4(a3);
-                }
-            }
-        }
-        return gx4Var;
+    @Override
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

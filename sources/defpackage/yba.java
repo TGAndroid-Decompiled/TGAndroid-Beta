@@ -1,15 +1,21 @@
 package defpackage;
-public final class yba implements Runnable {
-    public final byte a;
-    public final bca b;
 
-    public yba(bca bcaVar, byte b) {
-        this.a = b;
-        this.b = bcaVar;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+public abstract class yba {
+    public final String a;
+
+    public yba(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yba.run():void");
+    public String a() {
+        return qo6.M0(2131742992, null);
     }
+
+    public abstract String b();
+
+    public abstract void c(e eVar);
+
+    public abstract void d(ImageReceiver imageReceiver);
 }

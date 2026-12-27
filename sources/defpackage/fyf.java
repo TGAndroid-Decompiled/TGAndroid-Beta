@@ -1,33 +1,13 @@
 package defpackage;
-public final class fyf extends y5g {
-    private static final fyf zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(fyf.class, y5gVar);
+public abstract class fyf {
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
-            }
-            return new v7g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", h5g.s});
-        }
-        return (byte) 1;
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

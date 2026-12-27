@@ -1,17 +1,23 @@
 package defpackage;
-public final class aaf implements k68 {
-    public static final aaf a = new Object();
-
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)));
+public final class aaf extends z9f {
+    @Override
+    public final boolean b() {
+        if ((this.a.getSystemBarsAppearance() & 16) != 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final boolean c() {
+        if ((this.a.getSystemBarsAppearance() & 8) != 0) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        this.a.setSystemBarsBehavior(2);
     }
 }

@@ -1,43 +1,43 @@
 package defpackage;
+public final class m59 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class m59 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ProfileActivity b;
-
-    public m59(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public m59(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.L3(valueAnimator.getAnimatedFraction());
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof m59) {
+                m59 m59Var = (m59) obj;
+                if (!this.a.equals(m59Var.a) || this.b != m59Var.b || this.c != m59Var.c || this.d != m59Var.d) {
+                    return false;
                 }
-                profileActivity.F4(true);
-                return;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.F4(true);
-                return;
-            default:
-                RectF rectF4 = ProfileActivity.o7;
-                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                return;
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

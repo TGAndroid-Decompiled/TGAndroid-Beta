@@ -1,41 +1,23 @@
 package defpackage;
-
-import org.telegram.messenger.MediaController;
 public final class slb implements Runnable {
     public final byte a;
-    public final cmb b;
+    public final s26 b;
 
-    public slb(cmb cmbVar, byte b) {
+    public slb(s26 s26Var, byte b) {
         this.a = b;
-        this.b = cmbVar;
+        this.b = s26Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        cmb cmbVar = this.b;
+        s26 s26Var = this.b;
         switch (b) {
             case 0:
-                m6c m6cVar = cmbVar.W;
-                if (m6cVar != null) {
-                    cmbVar.W = null;
-                    cmbVar.removeView(m6cVar);
-                    return;
-                }
+                s26Var.b();
                 return;
             default:
-                amb ambVar = cmbVar.d0;
-                if (ambVar != null) {
-                    if (ambVar.r != null) {
-                        MediaController.x().c(cmbVar.d0.r);
-                        mk4.I(cmbVar.a).b(cmbVar.d0.b, false);
-                        cmbVar.d0.getClass();
-                    }
-                    cmbVar.d0.a();
-                    cmbVar.d0 = null;
-                }
-                cmbVar.h0.a();
-                cmbVar.h0 = null;
+                s26Var.b();
                 return;
         }
     }

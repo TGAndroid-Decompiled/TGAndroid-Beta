@@ -1,33 +1,29 @@
 package defpackage;
+public final class as9 {
+    public static final as9 c = new as9(0, false);
+    public final byte a;
+    public final boolean b;
 
-import android.content.Context;
-public final class as9 implements cs9 {
-    public final Runnable a;
-    public final b61 b;
-    public final Context c;
-    public final z6c d;
-    public final Runnable e;
-
-    public as9(Runnable runnable, b61 b61Var, Context context, z6c z6cVar, Runnable runnable2) {
-        this.a = runnable;
-        this.b = b61Var;
-        this.c = context;
-        this.d = z6cVar;
-        this.e = runnable2;
+    public as9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override
-    public final void e() {
-        cn.h3(new yr9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && as9.class == obj.getClass()) {
+                as9 as9Var = (as9) obj;
+                if (this.a == as9Var.a && this.b == as9Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void f() {
-        cn.h3(new jg9(this.a, this.b, (byte) 16), 200L);
-    }
-
-    @Override
-    public final void l() {
-        this.e.run();
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

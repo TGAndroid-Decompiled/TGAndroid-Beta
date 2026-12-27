@@ -1,64 +1,59 @@
 package defpackage;
+public final class d74 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public boolean e;
+    public final byte g;
+    public final a38 h;
+    public boolean d = false;
+    public long f = -1;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-public final class d74 extends y3d {
-    public final n94 A0;
-
-    public d74(n94 n94Var, Context context) {
-        super(context);
-        this.A0 = n94Var;
+    public d74(a38 a38Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = a38Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.A0.f) {
-            return false;
-        }
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-        }
-        try {
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (IllegalArgumentException unused) {
-            return false;
-        }
-    }
-
-    @Override
-    public final void x(int i, boolean z) {
-        boolean z2;
-        n94 n94Var = this.A0;
-        t74 t74Var = n94Var.M;
-        if (i == 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        n94Var.Q(z2);
-        if (i == getCurrentItem()) {
-            if (i == 0) {
-                n94Var.U0[1] = 0;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(t74Var, ViewGroup.TRANSLATION_Y, 0.0f);
-                ofFloat.setDuration(150L);
-                ofFloat.setInterpolator(k93.h);
-                ofFloat.start();
-                n94Var.E(1, 0);
-                if (t74Var != null) {
-                    t74Var.j(0, true);
-                    return;
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        a38 a38Var = this.h;
+        switch (b) {
+            case 0:
+                j94 j94Var = (j94) a38Var;
+                if (j94Var.x1 != null && j94Var.getVisibility() == 0 && j94Var.O0) {
+                    z = true;
+                    break;
+                } else {
+                    z = false;
+                    break;
                 }
-                return;
-            } else if (i == 1) {
-                n94Var.l0.E0(0);
-                return;
-            } else {
-                n94Var.H0.E0(1);
-                return;
+                break;
+            default:
+                z = ((ue7) a38Var).N();
+                break;
+        }
+        this.d = z;
+        if (!z) {
+            if (this.e) {
+                kq7.w1(this.a).W4(2, 0, this.b, this.c, null);
+            }
+            this.f = -1L;
+        }
+    }
+
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                kq7.w1(this.a).W4(10, 0, this.b, this.c, null);
             }
         }
-        super.x(i, z);
     }
 }

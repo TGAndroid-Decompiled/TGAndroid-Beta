@@ -1,22 +1,62 @@
 package defpackage;
-public final class yw5 {
-    public static final yw5 a;
-    public static final yw5 b;
-    public static final yw5[] c;
 
-    static {
-        ?? r0 = new Enum("BACK", 0);
-        a = r0;
-        ?? r1 = new Enum("MENU", 1);
-        b = r1;
-        c = new yw5[]{r0, r1};
-    }
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+public interface yw5 {
+    e getBackgroundFragment();
 
-    public static yw5 valueOf(String str) {
-        return (yw5) Enum.valueOf(yw5.class, str);
-    }
+    d01 getBottomSheet();
 
-    public static yw5[] values() {
-        return (yw5[]) c.clone();
-    }
+    List getFragmentStack();
+
+    e getLastFragment();
+
+    vg7 getMessageDrawableOutMediaStart();
+
+    vg7 getMessageDrawableOutStart();
+
+    FrameLayout getOverlayContainerView();
+
+    Activity getParentActivity();
+
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(uw5 uw5Var);
+
+    void setDrawerLayoutContainer(vx3 vx3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

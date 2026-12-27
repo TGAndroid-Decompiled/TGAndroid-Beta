@@ -1,27 +1,4 @@
 package defpackage;
-
-import android.content.SharedPreferences;
 public abstract class fmf {
-    public static SharedPreferences a;
-
-    public static void a(int i) {
-        SharedPreferences sharedPreferences = a;
-        if (sharedPreferences != null) {
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            for (String str : a.getAll().keySet()) {
-                if (str.startsWith("confirm_shown_" + i + "_")) {
-                    edit.remove(str);
-                }
-            }
-            edit.apply();
-        }
-    }
-
-    public static boolean b(int i, long j) {
-        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
-    }
-
-    public static void c(int i, long j) {
-        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
-    }
+    public static final String[] a = {"Hello", "Привіт", "Привет", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve", "Sveiki", "Halo", "გამარჯობა", "Hallå", "Salam", "Tere", "Dia dhuit", "こんにちは", "Сайн уу", "Bongu", "Ahoj", "γεια", "Zdravo", "नमस्ते", "Habari", "Hallo", "ជំរាបសួរ", "مرحبًا", "ನಮಸ್ಕಾರ", "Салам", "Silav li wir", "سڵاو", "Kif inti", "Talofa", "Thobela", "हॅलो", "ሰላም", "Здраво", "ഹലോ", "ہیلو", "ꯍꯦꯜꯂꯣ", "Alô", "வணக்கம்", "Mhoro", "Moni", "Alo", "สวัสดี", "Salom", "Բարեւ"};
 }

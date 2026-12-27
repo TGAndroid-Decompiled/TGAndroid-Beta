@@ -1,141 +1,56 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class g8d extends View {
-    public StaticLayout a;
-    public final RectF b;
-    public final Paint c;
-    public final Paint d;
-    public String e;
-    public final TextPaint f;
-    public int h;
-    public boolean n;
-    public final Drawable r;
-    public final z5d s;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class g8d extends TLMethod {
+    public TLRPC.MessagesFilter filter;
+    private int flags;
+    public int limit;
+    public int offset_id;
+    public TLRPC.InputPeer peer;
+    public TLRPC.InputPeer saved_peer_id;
 
-    public g8d(Activity activity) {
-        super(activity);
-        this.b = new RectF();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = 4;
-        this.n = false;
-        this.s = new z5d(this, (byte) 9);
-        textPaint.setTextSize(cn.M(15.0f));
-        textPaint.setColor(-1);
-        paint.setColor(mr2.p(-1, 229));
-        paint2.setColor(mr2.p(-1, 102));
-        Drawable drawable = activity.getDrawable(2131230922);
-        this.r = drawable;
-        drawable.setBounds(0, 0, cn.M(24.0f), cn.M(24.0f));
-    }
-
-    public final void a() {
-        z5d z5dVar = this.s;
-        removeCallbacks(z5dVar);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1404185519 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.positions = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        String h0 = cn.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
-        String str = this.e;
-        if (str == null || !str.equals(h0)) {
-            this.e = h0;
-            if (this.a == null) {
-                requestLayout();
-            }
-            String str2 = this.e;
-            TextPaint textPaint = this.f;
-            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        postDelayed(z5dVar, 300L);
-        invalidate();
+        return (inc) TLObject.TLdeserialize("messages.searchResultsPositions", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        Paint paint;
-        StaticLayout staticLayout = this.a;
-        int i = 0;
-        if (staticLayout == null) {
-            M = 0;
-        } else {
-            M = cn.M(21.0f) + staticLayout.getWidth();
-        }
-        canvas.save();
-        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
-        canvas.save();
-        if (this.n) {
-            canvas.translate(-cn.M(7.0f), -cn.M(3.0f));
-            this.r.draw(canvas);
-        } else {
-            canvas.translate(0.0f, (getMeasuredHeight() - cn.M(11.0f)) / 2.0f);
-            while (i < 4) {
-                int i2 = i + 1;
-                if (i2 > this.h) {
-                    paint = this.d;
-                } else {
-                    paint = this.c;
-                }
-                float f = i;
-                float O = cn.O(2.75f);
-                RectF rectF = this.b;
-                rectF.set(cn.O(4.16f) * f, cn.O(2.75f) * (3 - i), O + (cn.O(4.16f) * f), cn.M(11.0f));
-                canvas.drawRoundRect(rectF, cn.O(0.7f), cn.O(0.7f), paint);
-                i = i2;
-            }
-        }
-        canvas.restore();
-        if (staticLayout != null) {
-            canvas.translate(cn.M(21.0f), 0.0f);
-            staticLayout.draw(canvas);
-        }
-        canvas.restore();
+    public final String getName() {
+        return "messages.getSearchResultsPositions";
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1669386480);
+        int i = this.flags;
+        if (this.saved_peer_id != null) {
+            z = true;
         } else {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(15.0f));
+            z = false;
         }
-    }
-
-    public void setSignalBarCount(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        if (getVisibility() != i) {
-            if (i == 0) {
-                this.e = "00:00";
-                String str = this.e;
-                TextPaint textPaint = this.f;
-                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                a();
-            } else {
-                this.e = null;
-                this.a = null;
-            }
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
-        super.setVisibility(i);
+        this.filter.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,73 +1,55 @@
 package defpackage;
 
-import android.graphics.RectF;
 import android.view.View;
-public final class i4b extends h4b {
-    public final e4b H;
-    public final si0 I;
-    public float J;
-    public float K;
-    public float L;
-    public View M;
-    public boolean N;
+public final class i4b implements View.OnClickListener {
+    public final byte a;
+    public final n4b b;
 
-    public i4b(e4b e4bVar, zi0 zi0Var, z6c z6cVar, si0 si0Var) {
-        super(e4bVar, zi0Var, z6cVar);
-        this.H = e4bVar;
-        this.I = si0Var;
+    public i4b(n4b n4bVar, byte b) {
+        this.a = b;
+        this.b = n4bVar;
     }
 
     @Override
-    public final boolean c(t7 t7Var, RectF rectF) {
-        float height;
-        float width = this.M.getWidth() / 2.0f;
-        float M = cn.M(40.0f) / 2.0f;
-        if (this.N) {
-            height = 0.0f;
-        } else {
-            height = this.M.getHeight() - cn.M(40.0f);
+    public final void onClick(View view) {
+        byte b = this.a;
+        n4b n4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (!n4bVar.R && n4bVar.Q) {
+                    n4bVar.y(true);
+                    return;
+                }
+                d6 d6Var = n4bVar.n0;
+                if (d6Var != null) {
+                    d6Var.b(-1);
+                    return;
+                }
+                return;
+            case 1:
+                if (n4bVar.s.length() != 0) {
+                    n4bVar.s.setText("");
+                } else if (n4bVar.K()) {
+                    while (n4bVar.K()) {
+                        n4bVar.W();
+                    }
+                } else if (n4bVar.Q()) {
+                    n4bVar.v();
+                }
+                n4bVar.s.requestFocus();
+                an.J3(n4bVar.s);
+                return;
+            default:
+                if (n4bVar.s.length() != 0) {
+                    n4bVar.s.setText("");
+                    return;
+                } else if (n4bVar.Q()) {
+                    n4bVar.v();
+                    return;
+                } else {
+                    n4bVar.y(true);
+                    return;
+                }
         }
-        rectF.set(width - M, height, width + M, cn.M(40.0f) + height);
-        return true;
-    }
-
-    @Override
-    public final int getMenuExtraBelow() {
-        return -cn.M(46.0f);
-    }
-
-    @Override
-    public final int getMenuLiftedClipTop() {
-        return ((ycd) this.I.b).Q0().intValue();
-    }
-
-    @Override
-    public final View getMenuLiftedView() {
-        return this.M;
-    }
-
-    @Override
-    public final int getMenuShiftY() {
-        return cn.M(46.0f);
-    }
-
-    @Override
-    public final View getMenuView() {
-        return null;
-    }
-
-    @Override
-    public final float j(RectF rectF) {
-        rectF.set(this.J, this.K, this.M.getWidth() - this.J, this.M.getHeight() - this.K);
-        return this.L;
-    }
-
-    @Override
-    public final boolean k() {
-        return this.N;
-    }
-
-    @Override
-    public final void e(View view, boolean z) {
     }
 }

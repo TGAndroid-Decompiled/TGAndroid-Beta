@@ -1,25 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.a;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 public final class z07 implements Runnable {
     public final byte a;
-    public final String b;
-    public final float c;
+    public final qhe b;
+    public final Uri c;
 
-    public z07(String str, float f, byte b) {
+    public z07(qhe qheVar, Uri uri, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = f;
+        this.b = qheVar;
+        this.c = uri;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        Uri uri = this.c;
+        qhe qheVar = this.b;
+        switch (b) {
             case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                qheVar.a(uri);
                 return;
             default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                qheVar.a(uri);
                 return;
         }
     }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class iie implements k68 {
-    public static final iie a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)));
+import org.telegram.messenger.ImageReceiver;
+public final class iie extends ImageReceiver {
+    public final jie Q1;
+
+    public iie(jie jieVar) {
+        super(null);
+        this.Q1 = jieVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void invalidate() {
+        this.Q1.invalidate();
     }
 }

@@ -16,9 +16,9 @@ public class TLParseException extends RuntimeException {
         if (i != -847714938) {
             z2 = true;
         }
-        rk4.g(tLParseException, z2);
+        mk4.g(tLParseException, z2);
         if (i != -847714938 && i != -779361553 && i != -212046591) {
-            cn.g3(new tsb(tLParseException, (byte) 9));
+            an.h3(new oub(tLParseException, (byte) 7));
         }
         if (!z) {
             return;
@@ -27,6 +27,6 @@ public class TLParseException extends RuntimeException {
     }
 
     public static void lambda$doThrowOrLog$0(TLParseException tLParseException) {
-        v28.e().k(v28.V5, tLParseException);
+        e38.e().k(e38.V5, tLParseException);
     }
 }

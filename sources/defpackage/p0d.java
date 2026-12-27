@@ -1,49 +1,41 @@
 package defpackage;
-public final class p0d {
-    public float a;
-    public float b;
-    public long c;
-    public long d;
-    public short e;
-    public k93 f;
 
-    public final boolean a(long j) {
-        long j2 = this.e;
-        if (j2 > 0 && j - this.c < this.d + j2) {
-            return true;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class p0d extends TLMethod {
+    public TLRPC.InputChannel community;
+    public int limit;
+    public String offset;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (574926765 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.requests = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return false;
+        return (zic) TLObject.TLdeserialize("communities.peerLinkRequests", tLObject, inputSerializedData, i, z);
     }
 
-    public final void b(float f) {
-        this.b = f;
-        this.a = f;
-        this.e = (short) 0;
+    @Override
+    public final String getName() {
+        return "communities.getPeerLinkRequests";
     }
 
-    public final void c(long j, float f, long j2, long j3, k93 k93Var) {
-        this.a = d(j);
-        this.b = f;
-        this.c = j;
-        this.d = j2;
-        this.e = (int) j3;
-        this.f = k93Var;
-    }
-
-    public final float d(long j) {
-        long j2 = this.e;
-        if (j2 <= 0) {
-            return this.b;
-        }
-        long j3 = (j - this.c) - this.d;
-        if (j3 <= 0) {
-            return this.a;
-        }
-        if (j3 >= j2) {
-            this.e = (short) 0;
-            return this.b;
-        }
-        float f = this.a;
-        return (this.f.getInterpolation(((float) j3) / ((float) j2)) * (this.b - f)) + f;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1820904636);
+        this.community.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

@@ -1,276 +1,171 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.BubbleActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public abstract class si4 {
-    public static final ob5 a = new ob5((byte) 29);
-    public static long b;
-    public static long c;
-    public static final HashMap d;
-    public static final ov3 e;
-    public static final HashMap f;
-    public static final HashMap g;
-    public static final yi4 h;
-    public static vi4 i;
-    public static String j;
-    public static final em2 k;
+public final class si4 {
+    public final li4 a;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public qi4 l;
+    public final ArrayList b = new ArrayList();
+    public final HashMap c = new HashMap();
+    public final g24 d = new g24(this, (byte) 21);
+    public int j = 100;
 
-    static {
-        vt vtVar = vt.f;
-        if (vtVar != null) {
-            vtVar.d.add(new Object());
-        }
-        d = new HashMap();
-        e = new ov3("feedEvents", true);
-        f = new HashMap();
-        g = new HashMap();
-        h = new yi4((byte) 0, false);
-        k = new em2((byte) 1);
+    public si4(li4 li4Var) {
+        this.a = li4Var;
     }
 
-    public static void a(ArrayList arrayList) {
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            int[] iArr = (int[]) obj;
-            ConnectionsManager.getInstance(iArr[0]).cancelRequest(iArr[1], false);
-        }
-    }
-
-    public static boolean b(e eVar) {
-        if (eVar.getVisibleDialog() != null && eVar.getVisibleDialog().isShowing()) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void c(int i2, vi4 vi4Var, String str) {
-        vi4 vi4Var2;
-        if (str != null) {
-            vi4Var2 = vi4Var;
-        } else {
-            vi4Var2 = null;
-        }
-        i = vi4Var2;
-        j = str;
-        String i3 = i(i2);
-        vi4 a2 = vi4.a(vi4Var.b());
-        if (i3 != null) {
-            e.postRunnable(new mi4(i3, a2, (byte) 1));
-        }
-    }
-
-    public static boolean d(un9 un9Var) {
-        if (un9Var != null && un9Var.isShown() && un9Var.getWidth() > 0) {
-            float f2 = 1.0f;
-            un9 un9Var2 = un9Var;
-            while (un9Var2 != 0) {
-                f2 *= un9Var2.getAlpha();
-                if (un9Var2.getParent() instanceof View) {
-                    un9Var2 = (View) un9Var2.getParent();
-                } else {
-                    un9Var2 = 0;
+    public final void a(int i, int i2, ArrayList arrayList) {
+        int intValue;
+        if (i == this.k && this.f) {
+            boolean z = false;
+            this.f = false;
+            int size = arrayList.size();
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 != -1 && i2 != -2) {
+                long j = 2000;
+                if (i2 >= 0) {
+                    e(Math.max(i2 * 1000, 2000L));
+                    return;
                 }
-            }
-            int[] iArr = new int[2];
-            un9Var.getLocationInWindow(iArr);
-            if (f2 >= 0.5f) {
-                if (Math.min(un9Var.getWidth() + iArr[0], un9Var.getRootView().getWidth()) - Math.max(iArr[0], 0) >= un9Var.getWidth() / 2.0f) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean e(e eVar) {
-        Activity parentActivity;
-        dx5 parentLayout;
-        LaunchActivity launchActivity;
-        ActionBarLayout actionBarLayout;
-        dx5 dx5Var = null;
-        if (eVar == null) {
-            parentActivity = null;
-        } else {
-            parentActivity = eVar.getParentActivity();
-        }
-        if (parentActivity instanceof BubbleActivity) {
-            if (a.H) {
-                return false;
-            }
-        } else if (a.x) {
-            return false;
-        }
-        if (eVar == null) {
-            parentLayout = null;
-        } else {
-            parentLayout = eVar.getParentLayout();
-        }
-        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-            launchActivity = (LaunchActivity) eVar.getParentActivity();
-        } else {
-            launchActivity = null;
-        }
-        if (launchActivity != null) {
-            actionBarLayout = launchActivity.t0;
-        } else {
-            actionBarLayout = null;
-        }
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.T;
-            if (!arrayList.isEmpty()) {
-                dx5Var = (dx5) y50.g(1, arrayList);
-            }
-        }
-        if (parentLayout != null && parentLayout.getSafeLastFragment() == eVar && !e.hasSheets(eVar) && !b(eVar) && !xwa.A) {
-            if (actionBarLayout == null || actionBarLayout == parentLayout || actionBarLayout.getLastFragment() == null) {
-                if (dx5Var == null || dx5Var == parentLayout) {
-                    if (!PhotoViewer.D0() || !PhotoViewer.r0().W0()) {
-                        return true;
+                if (i2 == -3) {
+                    if (size > 1) {
+                        this.j = size / 2;
+                        e(0L);
+                        return;
                     }
-                    return false;
+                    qi4 qi4Var = (qi4) arrayList2.remove(0);
+                    Integer num = (Integer) hashMap.remove(Long.valueOf(qi4Var.c));
+                    if (num == null) {
+                        intValue = 1;
+                    } else {
+                        intValue = num.intValue() + 1;
+                    }
+                    if (intValue < 3) {
+                        arrayList2.add(qi4Var);
+                        hashMap.put(Long.valueOf(qi4Var.c), Integer.valueOf(intValue));
+                    }
+                    d();
+                    this.j = 100;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj = arrayList2.get(i3);
+                        i3++;
+                        if (!hashMap.containsKey(Long.valueOf(((qi4) obj).c))) {
+                            e(0L);
+                            return;
+                        }
+                    }
                 }
-                return false;
+                if (i2 != -5) {
+                    this.i = Math.min(this.i + 1, 8);
+                }
+                if (i2 == -3) {
+                    z = true;
+                }
+                this.h = z;
+                if (i2 != -5) {
+                    j = 2000 << (this.i - 1);
+                }
+                e(j);
+                return;
             }
-            return false;
+            arrayList2.subList(0, size).clear();
+            int size3 = arrayList.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj2 = arrayList.get(i4);
+                i4++;
+                hashMap.remove(Long.valueOf(((qi4) obj2).c));
+            }
+            d();
+            this.j = 100;
+            this.i = 0;
+            if (!arrayList2.isEmpty()) {
+                e(0L);
+            }
         }
-        return false;
     }
 
-    public static String f(qh7 qh7Var) {
-        if (!qh7Var.E4() && !qh7Var.T2()) {
-            if (qh7Var.s4()) {
-                return "round";
-            }
-            if (qh7.F3(qh7Var.k)) {
-                return "gif";
-            }
-            if (qh7.X4(qh7Var.k)) {
-                return "video";
-            }
-            if (qh7.d5(qh7Var.k)) {
-                return "voice";
-            }
-            if (qh7Var.I0() != null) {
-                return "document";
-            }
-            return "photo";
+    public final void b(qi4 qi4Var) {
+        c();
+        qi4 qi4Var2 = this.l;
+        if (qi4Var2 != null && qi4Var2.c == qi4Var.c) {
+            this.l = null;
         }
-        return null;
+        this.b.add(qi4Var);
+        d();
+        if (this.h) {
+            ni4.e.cancelRunnable(this.d);
+            this.g = false;
+            this.h = false;
+        }
+        e(1000L);
     }
 
-    public static int g(int i2) {
-        return ConnectionsManager.getInstance(i2).getCurrentTime();
-    }
-
-    public static xi4 h(String str) {
-        HashMap hashMap = f;
-        if (hashMap.get(str) == null) {
-            hashMap.put(str, new xi4(new qi4(str)));
-        }
-        return (xi4) hashMap.get(str);
-    }
-
-    public static String i(int i2) {
-        String str;
-        yuc h2 = yuc.h(i2);
-        if (h2.o()) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(h2.e());
-            if (ConnectionsManager.getInstance(i2).isTestBackend()) {
-                str = "t";
-            } else {
-                str = "";
+    public final void c() {
+        li4 li4Var = this.a;
+        if (!this.e) {
+            this.e = true;
+            ArrayList arrayList = new ArrayList();
+            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + li4Var.a, "").split("\n");
+            int length = split.length;
+            boolean z = false;
+            for (int i = 0; i < length; i++) {
+                String trim = split[i].trim();
+                if (!trim.isEmpty()) {
+                    try {
+                        boolean startsWith = trim.startsWith("~");
+                        if (startsWith) {
+                            trim = trim.substring(1);
+                        }
+                        arrayList.add(qi4.a(trim));
+                        z |= startsWith;
+                    } catch (RuntimeException unused) {
+                        z = true;
+                    }
+                }
             }
-            sb.append(str);
-            return sb.toString();
-        }
-        return null;
-    }
-
-    public static TLRPC.InputPeer j(int i2, long j2, long j3, long j4, int i3) {
-        TLRPC.Chat O0;
-        TLRPC.InputPeer inputPeer;
-        if (j3 != 0) {
-            O0 = null;
-        } else {
-            O0 = cq7.w1(i2).O0(Long.valueOf(-j2));
-        }
-        if (O0 != null && !O0.min) {
-            long j5 = O0.access_hash;
-            if (j5 != 0) {
-                j3 = j5;
+            this.b.addAll(0, arrayList);
+            if (z) {
+                d();
             }
         }
-        if (j3 != 0) {
-            TLRPC.TL_inputPeerChannel tL_inputPeerChannel = new TLRPC.TL_inputPeerChannel();
-            tL_inputPeerChannel.channel_id = -j2;
-            tL_inputPeerChannel.access_hash = j3;
-            return tL_inputPeerChannel;
-        }
-        if (j4 != 0) {
-            inputPeer = cq7.w1(i2).n1(j4);
-        } else {
-            inputPeer = null;
-        }
-        if (inputPeer == null || (inputPeer instanceof TLRPC.TL_inputPeerEmpty)) {
-            return null;
-        }
-        TLRPC.TL_inputPeerChannelFromMessage tL_inputPeerChannelFromMessage = new TLRPC.TL_inputPeerChannelFromMessage();
-        tL_inputPeerChannelFromMessage.peer = inputPeer;
-        tL_inputPeerChannelFromMessage.msg_id = i3;
-        tL_inputPeerChannelFromMessage.channel_id = -j2;
-        return tL_inputPeerChannelFromMessage;
     }
 
-    public static int k(String str, int i2, TLMethod tLMethod, RequestDelegate requestDelegate, int i3) {
-        if (str == null || !str.equals(i(i2))) {
-            return 0;
+    public final void d() {
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sb.append(((qi4) obj).b());
+            sb.append('\n');
         }
-        int[] iArr = {0};
-        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new no7(i2, iArr, requestDelegate, (byte) 5), null, null, 2, Integer.MAX_VALUE, 1, true);
-        iArr[0] = sendRequestSync;
-        k.a.add(new int[]{i2, sendRequestSync, i3});
-        return iArr[0];
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
+        }
+        li4 li4Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + li4Var.a, sb2).apply();
     }
 
-    public static e l(e eVar) {
-        LaunchActivity launchActivity;
-        ActionBarLayout actionBarLayout;
-        if (eVar != null && (eVar.getParentActivity() instanceof LaunchActivity)) {
-            launchActivity = (LaunchActivity) eVar.getParentActivity();
-        } else {
-            launchActivity = null;
+    public final void e(long j) {
+        if (!this.g && !this.f) {
+            this.g = true;
+            ni4.e.postRunnable(this.d, j);
         }
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.T;
-            if (!arrayList.isEmpty()) {
-                return ((dx5) y50.g(1, arrayList)).getLastFragment();
-            }
-            actionBarLayout = launchActivity.t0;
-        } else {
-            actionBarLayout = null;
-        }
-        if (actionBarLayout != null && actionBarLayout.getLastFragment() != null) {
-            return actionBarLayout.getLastFragment();
-        }
-        if (eVar == null || eVar.getParentLayout() == null) {
-            return null;
-        }
-        return eVar.getParentLayout().getSafeLastFragment();
     }
 }

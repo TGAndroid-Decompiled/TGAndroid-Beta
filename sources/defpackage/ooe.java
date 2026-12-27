@@ -1,17 +1,32 @@
 package defpackage;
-public final class ooe implements k68 {
-    public static final ooe a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ooe extends w1 {
+    public static final Parcelable.Creator<ooe> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
+
+    public ooe(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? ooe.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return ayb.j(sb, this.c, "}");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

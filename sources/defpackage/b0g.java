@@ -1,34 +1,45 @@
 package defpackage;
-public final class b0g extends y5g {
-    private static final b0g zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
 
-    static {
-        b0g b0gVar = new b0g();
-        zzb = b0gVar;
-        y5g.e(b0g.class, b0gVar);
+import android.os.Build;
+public abstract class b0g {
+    public static int a(am0 am0Var, zl0 zl0Var) {
+        byte b = am0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (zl0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new b0g();
-            }
-            return new v7g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
         }
-        return (byte) 1;
+        return false;
+    }
+
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

@@ -1,56 +1,38 @@
 package defpackage;
-public final class vsc extends nba {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
 
-    public vsc(defpackage.v13 r3, defpackage.i23 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vsc.<init>(v13, i23):void");
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class vsc extends TLMethod {
+    public long hash;
 
-    public final boolean S() {
-        boolean z;
-        if (this.threadLocalIsSet && this.f.get() == null) {
-            z = true;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1041683259) {
+            if (i != -67704655) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
         } else {
-            z = false;
+            ?? tLObject2 = new TLObject();
+            tLObject2.ringtones = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        this.f.remove();
-        return !z;
-    }
-
-    public final void T(i23 i23Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new ld8(i23Var, obj));
+        return (ohc) TLObject.TLdeserialize("account.SavedRingtones", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            ld8 ld8Var = (ld8) this.f.get();
-            if (ld8Var != null) {
-                y4e.a((i23) ld8Var.a, ld8Var.b);
-            }
-            this.f.remove();
-        }
-        Object a = s0f.a(obj);
-        v13 v13Var = this.e;
-        i23 context = v13Var.getContext();
-        vsc vscVar = null;
-        Object c = y4e.c(context, null);
-        if (c != y4e.a) {
-            vscVar = w1f.c(v13Var, context, c);
-        }
-        try {
-            this.e.resumeWith(a);
-            if (vscVar != null && !vscVar.S()) {
-                return;
-            }
-            y4e.a(context, c);
-        } catch (Throwable th) {
-            if (vscVar == null || vscVar.S()) {
-                y4e.a(context, c);
-            }
-            throw th;
-        }
+    public final String getName() {
+        return "account.getSavedRingtones";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-510647672);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

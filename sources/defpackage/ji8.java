@@ -1,58 +1,51 @@
 package defpackage;
 
-import org.telegram.ui.p;
-public final class ji8 extends d6 {
-    public final p a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public class ji8 extends c4 {
+    public static final Parcelable.Creator<ji8> CREATOR = new ltg((byte) 7);
+    public final int a;
+    public final Float b;
 
-    public ji8(p pVar) {
-        this.a = pVar;
+    public ji8(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        g4h.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ji8)) {
+            return false;
+        }
+        ji8 ji8Var = (ji8) obj;
+        if (this.a == ji8Var.a && a3h.a(this.b, ji8Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
     }
 
     @Override
-    public final void b(int i) {
-        p pVar = this.a;
-        if (i == -1) {
-            if (!pVar.T0) {
-                pVar.finishFragment();
-            }
-        } else if (i == 1 && !pVar.T0) {
-            if (pVar.y0 != 3) {
-                cn.x1(pVar.getParentActivity().getCurrentFocus());
-            }
-            byte b = pVar.y0;
-            if (b != 0) {
-                int i2 = 0;
-                if (b != 1) {
-                    if (b != 2) {
-                        if (b != 3) {
-                            if (b == 6) {
-                                pVar.O0(false);
-                                return;
-                            }
-                            return;
-                        }
-                        pVar.h0();
-                        return;
-                    }
-                    pVar.L0();
-                    return;
-                }
-                while (true) {
-                    cj9[] cj9VarArr = pVar.h;
-                    if (i2 >= cj9VarArr.length) {
-                        break;
-                    } else if (cj9VarArr[i2].b.f) {
-                        pVar.K0 = pVar.I0.shipping_options.get(i2);
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                pVar.p0();
-                return;
-            }
-            pVar.R0(true);
-            pVar.N0();
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        g6h.e(parcel, 3, this.b);
+        g6h.s(parcel, r);
     }
 }

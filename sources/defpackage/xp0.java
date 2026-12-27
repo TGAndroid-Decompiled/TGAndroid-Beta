@@ -1,24 +1,12 @@
 package defpackage;
-public final class xp0 implements Runnable {
-    public final byte a;
-    public final bq0 b;
+public final class xp0 {
+    public final vq0 a;
+    public final krd b;
+    public final yp0 c;
 
-    public xp0(bq0 bq0Var, byte b) {
-        this.a = b;
-        this.b = bq0Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bq0 bq0Var = this.b;
-        switch (b) {
-            case 0:
-                bq0Var.dismiss();
-                return;
-            default:
-                bq0Var.onBackPressed();
-                return;
-        }
+    public xp0(yp0 yp0Var, vq0 vq0Var, krd krdVar) {
+        this.c = yp0Var;
+        this.a = vq0Var;
+        this.b = krdVar;
     }
 }

@@ -1,21 +1,28 @@
 package defpackage;
-public final class jzc extends Exception {
-    public jzc(java.lang.Throwable r3, long r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jzc.<init>(java.lang.Throwable, long):void");
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jzc extends TLMethod {
+    public TLRPC.InputChannel broadcast;
+    public TLRPC.InputChannel group;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static jzc a(Exception exc, long j) {
-        if (exc instanceof jzc) {
-            return (jzc) exc;
-        }
-        return new jzc(exc, j);
+    @Override
+    public final String getName() {
+        return "channels.setDiscussionGroup";
     }
 
-    public jzc(String str) {
-        super(str.concat(" @UNSET"));
-    }
-
-    public jzc(Throwable th) {
-        this(th, -9223372036854775807L);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1079520178);
+        this.broadcast.serializeToStream(outputSerializedData);
+        this.group.serializeToStream(outputSerializedData);
     }
 }

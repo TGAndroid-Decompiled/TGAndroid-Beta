@@ -1,98 +1,58 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fzd extends pqd implements qzd {
-    public final Bundle Z(String str, String str2, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(9);
-        X.writeString(str);
-        X.writeString(str2);
-        int i = m0e.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 12);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) m0e.a(Y);
-        Y.recycle();
-        return bundle2;
+public enum fzd extends u0e {
+    public fzd() {
+        super("BeforeAttributeName", 33);
     }
 
-    public final Bundle a0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        Parcel Y = Y(X, 3);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) m0e.a(Y);
-        Y.recycle();
-        return bundle;
-    }
-
-    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        int i2 = m0e.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 8);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) m0e.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle c0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        Parcel Y = Y(X, 4);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) m0e.a(Y);
-        Y.recycle();
-        return bundle;
-    }
-
-    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        int i2 = m0e.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 11);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) m0e.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        int i2 = m0e.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        X.writeInt(1);
-        bundle2.writeToParcel(X, 0);
-        Parcel Y = Y(X, 901);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle3 = (Bundle) m0e.a(Y);
-        Y.recycle();
-        return bundle3;
+    @Override
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        gzd gzdVar = u0e.b0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        pyd pydVar = u0e.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                    case '=':
+                                        break;
+                                    case '>':
+                                        eydVar.k();
+                                        eydVar.c = pydVar;
+                                        return;
+                                    default:
+                                        eydVar.i.A();
+                                        in1Var.q();
+                                        eydVar.c = gzdVar;
+                                        return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            eydVar.l(this);
+                            eydVar.c = pydVar;
+                            return;
+                        }
+                    } else {
+                        eydVar.c = u0e.i0;
+                        return;
+                    }
+                }
+                eydVar.m(this);
+                eydVar.i.A();
+                eydVar.i.u(d);
+                eydVar.c = gzdVar;
+                return;
+            }
+            return;
+        }
+        eydVar.m(this);
+        eydVar.i.A();
+        in1Var.q();
+        eydVar.c = gzdVar;
     }
 }

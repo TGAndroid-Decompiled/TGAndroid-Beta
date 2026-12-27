@@ -1,43 +1,33 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
-public final class dyc extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class dyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    private int flags;
+    public boolean for_everyone;
+    public int max_id;
 
-    public dyc(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public final String getName() {
+        return "channels.deleteHistory";
     }
 
     @Override
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override
-    public final Drawable newDrawable() {
-        eyc eycVar = new eyc();
-        eycVar.b = (VectorDrawable) this.a.newDrawable();
-        return eycVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        eyc eycVar = new eyc();
-        eycVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return eycVar;
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        eyc eycVar = new eyc();
-        eycVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return eycVar;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1683319225);
+        int flag = TLObject.setFlag(this.flags, 1, this.for_everyone);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

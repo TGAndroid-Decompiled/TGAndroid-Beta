@@ -1,31 +1,27 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-public final class rib extends AnimatorListenerAdapter {
-    public final int a;
+public final class rib implements Runnable {
+    public final long a;
     public final int b;
     public final int c;
-    public final int d;
-    public final sib e;
+    public final boolean d;
 
-    public rib(sib sibVar, int i, int i2, int i3, int i4) {
-        this.e = sibVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public rib(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int f = mr2.f(1.0f, this.a, this.b);
-        sib sibVar = this.e;
-        sibVar.r = f;
-        sibVar.s = mr2.f(1.0f, this.c, this.d);
-        sibVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{sibVar.r, sibVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        sibVar.invalidate();
+    public final void run() {
+        long j = this.a;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i != 0) {
+            bw0.g(i2).p(i3, j);
+        } else {
+            sgb.v(i2, this.d).W(i3);
+        }
     }
 }

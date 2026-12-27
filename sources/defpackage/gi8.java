@@ -1,33 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
-import org.telegram.ui.p;
-public final class gi8 implements ui8 {
-    public final p a;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class gi8 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    public gi8(p pVar) {
-        this.a = pVar;
+    public final void a(String str, float f) {
+        try {
+            ?? obj = new Object();
+            obj.a = new ArrayList();
+            obj.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt != 'C') {
+                    if (charAt != 'L') {
+                        if (charAt == 'M') {
+                            ?? obj2 = new Object();
+                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                            i += 2;
+                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                            obj.a.add(obj2);
+                        }
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                        i += 2;
+                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                        obj.a.add(obj3);
+                    }
+                } else {
+                    ?? obj4 = new Object();
+                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    obj.a.add(obj4);
+                }
+                i++;
+            }
+            this.c.add(obj);
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
     }
 
-    @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.M0 = tLMethod_payments_validateRequestedInfo;
-        pVar.P0(tLMethod_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gi8.b(android.graphics.Canvas, android.graphics.Paint, float):void");
     }
 }

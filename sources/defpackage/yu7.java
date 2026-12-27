@@ -1,40 +1,32 @@
 package defpackage;
-public final class yu7 implements at7 {
-    public final int a;
+public final class yu7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public yu7(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final gx4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(float f, float f2, float f3, float f4) {
+        boolean z;
+        this.a = f;
+        this.d = f3;
+        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
+        this.c = Math.max(f, f3);
+        if (this.b <= f4 + 0.5f) {
+            z = true;
+        } else {
+            z = false;
         }
-        if ((obj instanceof yu7) && this.a == ((yu7) obj).a) {
-            return true;
+        this.f = z;
+        this.e = 0.0f;
+    }
+
+    public final float b() {
+        if (this.f) {
+            return this.c;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override
-    public final void b(j67 j67Var) {
+        float f = this.b;
+        return ((this.c - f) * this.e) + f;
     }
 }

@@ -1,38 +1,21 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.webkit.JsResult;
-public final class ay0 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean[] b;
-    public final JsResult c;
+import android.webkit.WebView;
+public final class ay0 implements WebView.FindListener {
+    public final cy0 a;
 
-    public ay0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+    public ay0(cy0 cy0Var) {
+        this.a = cy0Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        cy0 cy0Var = this.a;
+        cy0Var.K = i;
+        cy0Var.L = i2;
+        Runnable runnable = cy0Var.M;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

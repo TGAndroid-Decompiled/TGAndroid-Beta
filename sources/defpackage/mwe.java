@@ -1,17 +1,16 @@
 package defpackage;
-public final class mwe implements k68 {
-    public static final mwe a = new Object();
-
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
-    }
-
+public final class mwe extends d01 {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void m0() {
+        super.m0();
+        try {
+            int u0 = ord.u0(ord.U6, this.K0);
+            p0(u0);
+            if (this.I0 != u0) {
+                E(u0);
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
-        throw new ClassCastException();
     }
 }

@@ -1,18 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
-public final class enc extends onc {
-    public final Runnable S1;
+import org.telegram.tgnet.Vector;
+public final class enc extends dnc {
+    public ArrayList<TLRPC.Document> gifs;
+    public long hash;
 
-    public enc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.S1 = runnable;
+    @Override
+    public final String getName() {
+        return "messages.savedGifs";
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.gifs = Vector.deserialize(inputSerializedData, new akd((byte) 24), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2069878259);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.gifs);
     }
 }

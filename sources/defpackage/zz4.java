@@ -1,26 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_fragment;
-public final class zz4 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class zz4 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Activity b;
-    public final TL_fragment.TL_collectibleInfo c;
+    public final a05 b;
 
-    public zz4(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+    public zz4(a05 a05Var, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = tL_collectibleInfo;
+        this.b = a05Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a05 a05Var = this.b;
+        switch (b) {
             case 0:
-                k31.u(this.b, this.c.url);
+                int[] iArr = a05Var.Q;
+                a05Var.P = iArr;
+                a05Var.R = 0.0f;
+                a05Var.c(iArr, 0);
+                if (a05Var.isAttachedToWindow()) {
+                    an.i3(a05Var.U, 2000L);
+                    return;
+                }
                 return;
             default:
-                k31.u(this.b, this.c.url);
+                a05Var.c0 = 1.0f;
+                a05Var.invalidate();
                 return;
         }
     }

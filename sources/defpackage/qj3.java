@@ -1,16 +1,16 @@
 package defpackage;
-public final class qj3 implements o95, mzc {
+
+import java.util.List;
+public final class qj3 {
     public final byte a;
-    public final rzc b;
+    public final cx4 b;
+    public final List c;
+    public final long d;
 
-    public qj3(rzc rzcVar, byte b) {
-        this.a = b;
-        this.b = rzcVar;
-    }
-
-    @Override
-    public final void c(jzc jzcVar) {
-        byte b = this.a;
-        this.b.c(jzcVar);
+    public qj3(int i, long j, cx4 cx4Var, List list) {
+        this.a = i;
+        this.b = cx4Var;
+        this.c = list;
+        this.d = j;
     }
 }

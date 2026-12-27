@@ -1,84 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Iterator;
+import org.json.JSONObject;
 import org.telegram.messenger.Utilities;
-public final class al0 {
-    public Object a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-
-    public al0(Context context, yk0 yk0Var, t7b t7bVar) {
-        this.a = context;
-        this.c = yk0Var;
-        this.d = t7bVar;
-        this.e = new k2g(this, true);
-        this.f = new k2g(this, false);
-    }
-
-    public final void a() {
-        this.a = null;
-        if (((ana) this.f) != null) {
-            Utilities.e.a((ana) this.f);
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public abstract class al0 {
+    public static void a(HashMap hashMap) {
+        if (!hashMap.isEmpty()) {
+            return;
         }
-        Bitmap bitmap = (Bitmap) this.c;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            ((Bitmap) this.c).recycle();
-        }
-        this.c = null;
-    }
-
-    public final Bitmap b(vz5 vz5Var) {
-        if (vz5Var == null) {
-            return null;
-        }
-        return c(vz5Var.c, vz5Var.a, vz5Var.e, 0, false);
-    }
-
-    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
-        if (bitmap != null && !bitmap.isRecycled()) {
-            if (TextUtils.equals((String) this.a, str)) {
-                Bitmap bitmap2 = (Bitmap) this.c;
-                if (bitmap2 != null) {
-                    return bitmap2;
-                }
-                if (((ana) this.f) != null) {
-                    return null;
-                }
+        try {
+            InputStream open = a.b.getAssets().open("currencies.json");
+            String str = ghe.a;
+            JSONObject jSONObject = new JSONObject(new String(g81.b(open), ln1.a));
+            Iterator<String> keys = jSONObject.keys();
+            while (keys.hasNext()) {
+                String next = keys.next();
+                hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
             }
-            if (((ana) this.f) != null) {
-                Utilities.e.a((ana) this.f);
-            }
-            this.a = str;
-            nv3 nv3Var = Utilities.e;
-            ana anaVar = new ana(this, bitmap, i, i2, str, z);
-            this.f = anaVar;
-            nv3Var.b(anaVar);
-            return (Bitmap) this.c;
+            open.close();
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
+    }
+
+    public static TLRPC.InputStorePaymentPurpose b(String str) {
+        mk4.b("BillingUtilities.getPurpose " + str);
+        SerializedData serializedData = new SerializedData(Utilities.v(str));
+        zk0 a = zk0.a(serializedData.readInt32(true), serializedData);
+        serializedData.cleanup();
+        if (a.c != null) {
+            mk4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
+            return a.c;
+        }
+        SerializedData serializedData2 = new SerializedData(8);
+        serializedData2.writeInt64(a.b);
+        String f = Utilities.f(serializedData2.toByteArray());
+        serializedData2.cleanup();
+        mk4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
+        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
+        if (string != null) {
+            mk4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
+            SerializedData serializedData3 = new SerializedData(Utilities.v(string));
+            zk0 a2 = zk0.a(serializedData3.readInt32(true), serializedData3);
+            serializedData3.cleanup();
+            return a2.c;
+        }
+        mk4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
+        ar4.i(qz6.n("no purpose under ", f, " found :("));
         return null;
-    }
-
-    public final Bitmap d(ImageReceiver imageReceiver) {
-        if (imageReceiver == null) {
-            return null;
-        }
-        return c(imageReceiver.m(), imageReceiver.U, imageReceiver.Y, imageReceiver.Z, false);
-    }
-
-    public al0(int i, Runnable runnable) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.b = i;
-        this.e = runnable;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 }

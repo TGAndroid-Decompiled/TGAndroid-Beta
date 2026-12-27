@@ -76,7 +76,7 @@ public class AndroidVideoDecoder implements VideoDecoder, VideoSink {
             this.frameInfos = new LinkedBlockingDeque();
             return;
         }
-        to6.k(bxb.i(i, "Unsupported color format: "));
+        po6.j(ayb.i(i, "Unsupported color format: "));
         throw null;
     }
 
@@ -95,7 +95,7 @@ public class AndroidVideoDecoder implements VideoDecoder, VideoSink {
             int i10 = i * i2;
             int i11 = i8 * i7;
             int i12 = i10 + i11;
-            int g = hd9.g(i8, i2, 2, i10);
+            int g = de9.g(i8, i2, 2, i10);
             int i13 = g + i11;
             VideoFrame.I420Buffer allocateI420Buffer = allocateI420Buffer(i3, i4);
             try {
@@ -126,7 +126,7 @@ public class AndroidVideoDecoder implements VideoDecoder, VideoSink {
                 return allocateI420Buffer;
             }
         }
-        rs7.h(bxb.i(i, "Stride is not divisible by two: "));
+        bt7.j(ayb.i(i, "Stride is not divisible by two: "));
         return null;
     }
 

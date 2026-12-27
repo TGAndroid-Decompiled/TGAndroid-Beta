@@ -1,7 +1,6 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.view.MotionEvent;
 public interface ivb {
-    void k(Canvas canvas, RectF rectF, float f);
+    boolean h(MotionEvent motionEvent);
 }

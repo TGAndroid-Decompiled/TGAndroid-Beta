@@ -1,151 +1,287 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class ho5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final gn0 f;
-    public final gn0 g;
-    public boolean h;
-    public byte i;
-    public float d = 0.0f;
-    public float j = 0.0f;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class ho5 extends uk1 {
+    public nk1 D0;
+    public float E0;
+    public boolean F0;
 
-    public ho5(int i, int i2) {
-        gn0 gn0Var = new gn0(6);
-        this.f = gn0Var;
-        gn0 gn0Var2 = new gn0(8);
-        this.g = gn0Var2;
-        float f = i;
-        gn0Var.a = f;
-        float f2 = i2;
-        gn0Var.b = f2;
-        gn0Var2.a = f;
-        gn0Var2.b = f2;
-        gn0Var.b();
-        gn0Var2.b();
-        int i3 = d7c.Zg;
-        gn0Var.d.setColor(mr2.p(d7c.v0(null, i3, false), 38));
-        gn0Var2.d.setColor(mr2.p(d7c.v0(null, i3, false), 38));
+    public ho5(long j) {
+        super(j);
+        this.d = true;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
+    public static a u1(ho5 ho5Var) {
+        return ho5Var.actionBar;
+    }
+
+    public static a v1(ho5 ho5Var) {
+        return ho5Var.actionBar;
+    }
+
+    @Override
+    public final void H0() {
+        G0();
+        oo9 oo9Var = this.Q;
+        if (oo9Var != null) {
+            oo9Var.setBackgroundColor(getThemedColor(ord.U6));
+        }
+        FrameLayout frameLayout = this.S;
+        if (frameLayout != null && (frameLayout.getBackground() instanceof kr2)) {
+            Drawable drawable = ((kr2) this.S.getBackground()).a;
+            if (drawable instanceof ColorDrawable) {
+                ((ColorDrawable) drawable).setColor(ord.u0(ord.X5, this.resourceProvider));
+                this.S.invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void J0() {
+        cw cwVar = new cw(this, getParentActivity(), this.resourceProvider, (byte) 24);
+        this.Q = cwVar;
+        cwVar.setOnScrollListener(new ts2(this, (byte) 19));
+        this.Q.setSections(true);
+    }
+
+    @Override
+    public final int L0() {
+        return getMessagesController().r4.p2.f();
+    }
+
+    @Override
+    public final int M0() {
+        return 2131749083;
+    }
+
+    @Override
+    public final int N0() {
+        return 2131749085;
+    }
+
+    @Override
+    public final int Q0() {
+        return 2131749081;
+    }
+
+    @Override
+    public final int R0() {
+        return getMessagesController().r4.t2.f();
+    }
+
+    @Override
+    public final int S0() {
+        return 2131749082;
+    }
+
+    @Override
+    public final int T0() {
+        return getMessagesController().r4.u2.f();
+    }
+
+    @Override
+    public final int U0() {
+        return 4;
+    }
+
+    @Override
+    public final int V0() {
+        return getMessagesController().r4.v2.f();
+    }
+
+    @Override
+    public final int W0() {
+        return 2131749046;
+    }
+
+    @Override
+    public final int X0() {
+        return 2131749040;
+    }
+
+    @Override
+    public final int Y0() {
+        return 2131749041;
+    }
+
+    @Override
+    public final int Z0() {
+        return 2131749026;
+    }
+
+    @Override
+    public final int a1() {
+        return getMessagesController().r4.s2.f();
+    }
+
+    @Override
+    public final int b1() {
+        return 2131749027;
+    }
+
+    @Override
+    public final View createView(Context context) {
+        View createView = super.createView(context);
+        o1(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setTitle("");
+        ((ViewGroup) createView).addView(this.actionBar);
+        createView.getViewTreeObserver().addOnGlobalLayoutListener(new fo5(this, (FrameLayout) createView));
+        return createView;
+    }
+
+    @Override
+    public final boolean d1() {
+        return yg2.c0(getMessagesController().O0(Long.valueOf(-this.a)));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        super.didReceivedNotification(i, i2, objArr);
+        if (i == e38.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
+            q1();
+        }
+    }
+
+    @Override
+    public final void i1(final int i) {
+        if (this.c != null && !this.F0) {
+            this.F0 = true;
+            kq7.w1(this.currentAccount).I0().b(this.a, this.c, new qhe() {
+                @Override
+                public final void a(Object obj) {
+                    ho5.this.w1(i, (uj1) obj);
+                }
+            });
+        }
+    }
+
+    @Override
+    public final void m1(boolean z) {
         int i;
-        gn0 gn0Var = this.f;
-        Paint paint = gn0Var.d;
-        if (ml6.e(512)) {
-            float f3 = (this.a * 0.4f) + 0.8f;
-            if (this.e || this.d != 0.0f) {
-                canvas.save();
-                float interpolation = k93.f.getInterpolation(this.d) * f3;
-                canvas.scale(interpolation, interpolation, f, f2);
-                if (!this.h) {
-                    byte b = this.i;
-                    float f4 = this.j;
-                    if (b != 1) {
-                        if (f4 != 1.0f) {
-                            float f5 = f4 + 0.10666667f;
-                            this.j = f5;
-                            if (f5 > 1.0f) {
-                                this.j = 1.0f;
-                            }
-                        }
-                    } else if (f4 != 0.0f) {
-                        float f6 = f4 - 0.10666667f;
-                        this.j = f6;
-                        if (f6 < 0.0f) {
-                            this.j = 0.0f;
-                        }
-                    }
-                    int v0 = d7c.v0(null, d7c.Zg, false);
-                    if (this.i == 2) {
-                        i = d7c.bh;
-                    } else {
-                        i = d7c.Yg;
-                    }
-                    paint.setColor(mr2.p(mr2.f(this.j, v0, d7c.v0(null, i, false)), 38));
-                }
-                gn0Var.e(this.a, 1.0f);
-                gn0Var.a(f, f2, canvas, paint);
-                float f7 = this.a;
-                gn0 gn0Var2 = this.g;
-                gn0Var2.e(f7, 1.0f);
-                gn0Var2.a(f, f2, canvas, paint);
-                canvas.restore();
+        super.m1(z);
+        nk1 nk1Var = this.D0;
+        if (nk1Var != null) {
+            TextView textView = nk1Var.d;
+            opc opcVar = this.c;
+            if (opcVar != null) {
+                i = opcVar.boosts;
+            } else {
+                i = 0;
             }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
+            textView.setText(an.X2(qo6.G(i, "BoostingGroupBoostCount", new Object[0])));
         }
     }
 
-    public final float b() {
-        float interpolation = k93.g.getInterpolation(this.d);
-        return pl4.z(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
-    }
-
-    public final void c(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
+    @Override
+    public final void o1(boolean z) {
+        super.o1(z);
+        this.actionBar.setBackgroundColor(0);
+        kr2 kr2Var = new kr2(new ColorDrawable(ord.u0(ord.X5, this.resourceProvider)), ord.Y0(getParentActivity(), 2131231239, ord.V6), 0, 0);
+        kr2Var.x = true;
+        this.S.setBackground(kr2Var);
+        this.Q.setBackgroundColor(getThemedColor(ord.U6));
+        nk1 nk1Var = this.D0;
+        if (nk1Var != null && !z) {
+            nk1Var.a.b(this.currentAccount, this.s, false);
+            this.D0.b.b(this.s, false);
+            this.D0.updateColors();
         }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        nk1 nk1Var = this.D0;
+        if (nk1Var != null) {
+            nk1Var.a();
         }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
     }
 
-    public final void d(int i) {
-        this.h = true;
-        this.f.d.setColor(i);
+    @Override
+    public final boolean onFragmentCreate() {
+        e38.f(this.currentAccount).b(this, e38.V);
+        return super.onFragmentCreate();
     }
 
-    public final void e(View view, boolean z) {
-        if (this.e != z) {
-            view.invalidate();
-        }
-        this.e = z;
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        e38.f(this.currentAccount).n(this, e38.V);
     }
 
-    public final void f() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
+    @Override
+    public final void r1() {
+        hk1 hk1Var;
+        hk1 hk1Var2;
+        this.d0 = 0;
+        boolean z = true;
+        this.e0 = true;
+        this.f0 = 2;
+        this.V = 4;
+        this.g0 = 3;
+        if (this.x == 0 && this.s < 0) {
+            int i = this.i0;
+            this.i0 = -1;
+            if (i >= 0 && (hk1Var2 = this.R) != null) {
+                hk1Var2.s(i);
+                this.R.g(this.g0);
+            }
+        } else {
+            if (this.i0 < 0) {
+                z = false;
+            }
+            this.V = 5;
+            this.i0 = 4;
+            if (!z && (hk1Var = this.R) != null) {
+                hk1Var.i(4);
+                this.R.g(this.g0);
+                this.Q.B0(0);
             }
         }
-        boolean z = this.e;
-        float f5 = this.d;
-        if (z) {
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                }
-            }
-        } else if (f5 != 0.0f) {
-            float f7 = f5 - 0.045714285f;
-            this.d = f7;
-            if (f7 < 0.0f) {
-                this.d = 0.0f;
-            }
+        int i2 = this.V;
+        this.h0 = i2;
+        this.l0 = i2 + 1;
+        this.m0 = i2 + 2;
+        this.j0 = i2 + 3;
+        this.V = i2 + 5;
+        this.k0 = i2 + 4;
+        TLRPC.ChatFull P0 = getMessagesController().P0(-this.a);
+        if (P0 != null && P0.can_set_stickers) {
+            int i3 = this.V;
+            this.n0 = i3;
+            this.V = i3 + 2;
+            this.o0 = i3 + 1;
+        } else {
+            this.n0 = -1;
+            this.o0 = -1;
         }
+        int i4 = this.V;
+        this.W = i4;
+        this.a0 = i4 + 1;
+        this.b0 = i4 + 2;
+        this.V = i4 + 4;
+        this.c0 = i4 + 3;
+    }
+
+    public final void w1(int i, uj1 uj1Var) {
+        if (uj1Var != null && getParentActivity() != null) {
+            go5 go5Var = new go5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
+            go5Var.n1(uj1Var);
+            go5Var.m1(this.c, true);
+            go5Var.o1(this.a);
+            go5Var.show();
+            return;
+        }
+        this.F0 = false;
     }
 }

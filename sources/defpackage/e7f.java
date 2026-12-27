@@ -1,20 +1,11 @@
 package defpackage;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class e7f {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return zz3.b(edgeEffect);
-        }
-        return 0.0f;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface e7f {
+    Bitmap canvasBitmap(int i);
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return zz3.c(edgeEffect, f, f2);
-        }
-        yz3.a(edgeEffect, f, f2);
-        return f;
-    }
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

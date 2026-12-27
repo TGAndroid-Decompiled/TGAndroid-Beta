@@ -1,66 +1,66 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
+import android.graphics.Insets;
 public final class t26 {
-    public volatile Bitmap a;
+    public static final t26 e = new t26(0, 0, 0, 0);
+    public final int a;
     public final int b;
     public final int c;
     public final int d;
 
-    public t26(int i, Bitmap bitmap) {
-        rjf.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
-        }
-        rjf.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
+    public t26(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public static t26 a(int i, Bitmap bitmap) {
-        ksf a;
-        String a2;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        t26 t26Var = new t26(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (etf.class) {
-            a = etf.a(new Object());
+    public static t26 a(t26 t26Var, t26 t26Var2) {
+        return b(Math.max(t26Var.a, t26Var2.a), Math.max(t26Var.b, t26Var2.b), Math.max(t26Var.c, t26Var2.c), Math.max(t26Var.d, t26Var2.d));
+    }
+
+    public static t26 b(int i, int i2, int i3, int i4) {
+        if (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
+            return e;
         }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        zcf zcfVar = zcf.INPUT_IMAGE_CONSTRUCTION;
-        Task task = a.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = a.i;
-        if (hashMap.get(zcfVar) != null && elapsedRealtime3 - ((Long) hashMap.get(zcfVar)).longValue() <= 30000) {
-            return t26Var;
+        return new t26(i, i2, i3, i4);
+    }
+
+    public static t26 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
+    }
+
+    public final Insets d() {
+        return te.u(this.a, this.b, this.c, this.d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        hashMap.put(zcfVar, Long.valueOf(elapsedRealtime3));
-        ?? obj = new Object();
-        obj.c = saf.BITMAP;
-        obj.b = tbf.BITMAP;
-        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
-        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
-        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
-        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
-        ccf ccfVar = new ccf(obj);
-        x3e x3eVar = new x3e((byte) 14);
-        x3eVar.d = ccfVar;
-        t7b t7bVar = new t7b(x3eVar);
-        if (task.isSuccessful()) {
-            a2 = (String) task.getResult();
-        } else {
-            a2 = xf6.c.a(a.g);
+        if (obj == null || t26.class != obj.getClass()) {
+            return false;
         }
-        u9e.a(1, new v12(a, t7bVar, a2));
-        return t26Var;
+        t26 t26Var = (t26) obj;
+        if (this.d == t26Var.d && this.a == t26Var.a && this.c == t26Var.c && this.b == t26Var.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
     }
 }

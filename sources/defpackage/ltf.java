@@ -1,23 +1,54 @@
 package defpackage;
-public abstract class ltf {
-    public static String a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
+
+import j$.util.Objects;
+public final class ltf extends crf {
+    public static final ltf e = new ltf(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public ltf(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+    }
+
+    @Override
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int g() {
+        return this.d;
+    }
+
+    @Override
+    public final Object get(int i) {
+        bdh.a(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

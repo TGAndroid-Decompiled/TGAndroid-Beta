@@ -1,48 +1,89 @@
 package defpackage;
-public final class zvf extends y5g {
-    private static final zvf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class zvf implements wyf {
+    public static final Object d = new Object();
+    public static final gf6 e = new gf6(p0g.class, (byte) 3);
+    public static final boolean f;
+    public static final qdh h;
+    public volatile Object a;
+    public volatile lvf b;
+    public volatile tvf c;
 
     static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(zvf.class, y5gVar);
-    }
-
-    public static xvf l() {
-        return (xvf) zzb.j();
-    }
-
-    public static void m(zvf zvfVar, int i) {
-        zvfVar.zzd |= 2;
-        zvfVar.zzf = i;
-    }
-
-    public static void n(zvf zvfVar, int i) {
-        zvfVar.zze = i - 1;
-        zvfVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
-            }
-            return new v7g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", f6g.y, "zzf"});
+        boolean z;
+        Object obj;
+        Throwable th;
+        Throwable th2;
+        ?? r0;
+        Object obj2;
+        try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
         }
-        return (byte) 1;
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property != null && !property.contains("Android")) {
+            try {
+                obj2 = new Object();
+            } catch (NoClassDefFoundError unused2) {
+                obj2 = new Object();
+            }
+        } else {
+            try {
+                obj2 = new Object();
+            } catch (Error | Exception e2) {
+                try {
+                    obj = new Object();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    obj = new Object();
+                }
+                th = th3;
+                th2 = e2;
+                r0 = obj;
+            }
+        }
+        th = null;
+        th2 = null;
+        r0 = obj2;
+        h = r0;
+        if (th != null) {
+            gf6 gf6Var = e;
+            Logger c = gf6Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            gf6Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
+        }
     }
+
+    public final void a(tvf tvfVar) {
+        tvfVar.a = null;
+        while (true) {
+            tvf tvfVar2 = this.c;
+            if (tvfVar2 != tvf.c) {
+                tvf tvfVar3 = null;
+                while (tvfVar2 != null) {
+                    tvf tvfVar4 = tvfVar2.b;
+                    if (tvfVar2.a != null) {
+                        tvfVar3 = tvfVar2;
+                    } else if (tvfVar3 != null) {
+                        tvfVar3.b = tvfVar4;
+                        if (tvfVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, tvfVar2, tvfVar4)) {
+                    }
+                    tvfVar2 = tvfVar4;
+                }
+                return;
+            }
+            return;
+        }
+    }
+
+    public abstract Throwable d();
 }

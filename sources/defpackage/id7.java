@@ -1,29 +1,12 @@
 package defpackage;
+public final class id7 {
+    public final kj0 a;
+    public final dd7 b;
+    public final hd7 c;
 
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-public final class id7 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStream b;
-    public final AudioTrack c;
-
-    public id7(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = audioTrack;
-    }
-
-    @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        AudioTrack audioTrack = this.c;
-        MediaStream mediaStream = this.b;
-        switch (b) {
-            case 0:
-                return MediaStream.d(mediaStream, audioTrack, j);
-            default:
-                return MediaStream.g(mediaStream, audioTrack, j);
-        }
+    public id7(kj0 kj0Var, dd7 dd7Var, hd7 hd7Var) {
+        this.a = kj0Var;
+        this.b = dd7Var;
+        this.c = hd7Var;
     }
 }

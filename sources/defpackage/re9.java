@@ -1,52 +1,86 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class re9 extends c4 {
-    public static final Parcelable.Creator<re9> CREATOR = new jwd((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class re9 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public final Paint c;
+    public final RectF d;
+    public int e;
+    public long f;
+    public float g;
+    public boolean h;
+    public boolean i;
 
-    public re9(String str, String str2, String str3) {
-        rjf.h(str);
-        this.a = str;
-        rjf.h(str2);
-        this.b = str2;
-        this.c = str3;
+    public re9(Context context) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RectF();
+        this.e = 0;
+        this.a = w50.e(context, 2131232538);
+        this.b = w50.e(context, 2131232537);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(1.66f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.f = SystemClock.elapsedRealtime();
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof re9)) {
-            return false;
+    public final void a(Drawable drawable) {
+        Rect bounds = getBounds();
+        drawable.setBounds(xr1.z(2, bounds.centerX(), drawable), xr1.y(2, bounds.centerY(), drawable), xr1.w(2, bounds.centerX(), drawable), xr1.j(2, bounds.centerY(), drawable));
+    }
+
+    public final void b(boolean z, boolean z2, boolean z3) {
+        float f;
+        this.i = z;
+        this.h = z2;
+        this.f = SystemClock.elapsedRealtime();
+        if (!z3) {
+            if (this.h) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.g = f;
         }
-        re9 re9Var = (re9) obj;
-        if (!lif.a(this.a, re9Var.a) || !lif.a(this.b, re9Var.b) || !lif.a(this.c, re9Var.c)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return y50.k(sb, this.c, "'}");
+        invalidateSelf();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.l(parcel, 4, this.c);
-        nlf.s(parcel, r);
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.re9.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

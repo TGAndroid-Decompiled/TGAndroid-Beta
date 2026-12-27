@@ -1,21 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
-public abstract class urf {
-    public static Map a(String str, Bundle bundle) {
-        Map map = (Map) bundle.getSerializable(str);
-        if (map == null) {
-            return fye.n;
+import java.util.Iterator;
+public final class urf extends apf {
+    public final transient esf h;
+    public final transient yrf n;
+
+    public urf(esf esfVar, yrf yrfVar) {
+        super((byte) 1);
+        this.h = esfVar;
+        this.n = yrfVar;
+    }
+
+    @Override
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        HashMap hashMap = new HashMap();
-        for (Map.Entry entry : map.entrySet()) {
-            if (entry != null && entry.getKey() != null && entry.getValue() != null) {
-                hashMap.put((Integer) entry.getKey(), (Integer) entry.getValue());
-            }
-        }
-        return DesugarCollections.unmodifiableMap(hashMap);
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

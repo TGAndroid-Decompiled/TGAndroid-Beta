@@ -1,28 +1,43 @@
 package defpackage;
+public abstract class swb {
+    public static final String[] a;
+    public static final byte[] b;
 
-import java.io.IOException;
-public abstract class swb extends Exception {
-    public final String a;
-
-    public swb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
-    }
-
-    @Override
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = y50.i("; request-id: ", str2);
-        } else {
-            str = "";
+    static {
+        String[] strArr = new String[93];
+        for (int i = 0; i < 32; i++) {
+            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
         }
-        return y50.k(new StringBuilder(), super.toString(), str);
+        strArr[34] = "\\\"";
+        strArr[92] = "\\\\";
+        strArr[9] = "\\t";
+        strArr[8] = "\\b";
+        strArr[10] = "\\n";
+        strArr[13] = "\\r";
+        strArr[12] = "\\f";
+        a = strArr;
+        byte[] bArr = new byte[93];
+        for (int i2 = 0; i2 < 32; i2++) {
+            bArr[i2] = 1;
+        }
+        bArr[34] = 34;
+        bArr[92] = 92;
+        bArr[9] = 116;
+        bArr[8] = 98;
+        bArr[10] = 110;
+        bArr[13] = 114;
+        bArr[12] = 102;
+        b = bArr;
     }
 
-    public swb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+    public static final char a(int i) {
+        int i2;
+        int i3 = i & 15;
+        if (i3 < 10) {
+            i2 = i3 + 48;
+        } else {
+            i2 = i3 + 87;
+        }
+        return (char) i2;
     }
 }

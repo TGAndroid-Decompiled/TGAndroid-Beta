@@ -1,19 +1,14 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class v8f extends c4 {
-    public static final Parcelable.Creator<v8f> CREATOR = new w8f((byte) 6);
-    public final byte[] a;
-
-    public v8f(byte[] bArr) {
-        this.a = bArr;
+import android.view.ActionMode;
+import android.view.SearchEvent;
+import android.view.Window;
+public abstract class v8f {
+    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
+        return callback.onSearchRequested(searchEvent);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.c(parcel, 2, this.a);
-        nlf.s(parcel, r);
+    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
+        return callback.onWindowStartingActionMode(callback2, i);
     }
 }

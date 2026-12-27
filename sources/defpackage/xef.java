@@ -1,20 +1,23 @@
 package defpackage;
 
-import android.util.Log;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 public abstract class xef {
-    public static void a(Exception exc, String str, Object... objArr) {
-        if (Log.isLoggable("Vision", 6)) {
-            if (Log.isLoggable("Vision", 3)) {
-                Log.e("Vision", String.format(str, objArr), exc);
-                return;
-            }
-            String format = String.format(str, objArr);
-            String valueOf = String.valueOf(exc);
-            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
-            sb.append(format);
-            sb.append(": ");
-            sb.append(valueOf);
-            Log.e("Vision", sb.toString());
-        }
+    public final byte a;
+
+    public xef(int i) {
+        this.a = i;
     }
+
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(l8b l8bVar, boolean z);
+
+    public abstract void d(udf udfVar);
 }

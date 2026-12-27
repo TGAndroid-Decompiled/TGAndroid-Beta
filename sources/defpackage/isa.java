@@ -1,36 +1,33 @@
 package defpackage;
+public final class isa {
+    public final osa a;
+    public final rt b;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
-public final class isa implements cxc {
-    public final byte a;
-    public final SessionsActivity b;
-
-    public isa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public isa(osa osaVar, rt rtVar) {
+        this.a = osaVar;
+        this.b = rtVar;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.z0();
-                        sessionsActivity.a.f();
-                        return;
-                    }
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof isa) {
+                isa isaVar = (isa) obj;
+                if (!this.a.equals(isaVar.a) || !this.b.equals(isaVar.b)) {
+                    return false;
                 }
-                return;
-            default:
-                sessionsActivity.v0((Boolean) obj);
-                return;
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (ec4.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + ec4.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

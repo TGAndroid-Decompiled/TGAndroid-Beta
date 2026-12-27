@@ -1,53 +1,37 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class kl2 extends i86 {
-    public final xd1 e;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class kl2 {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final LinearLayout b;
+    public final xq8 c;
 
-    public kl2(xd1 xd1Var) {
-        this.e = xd1Var;
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        s86 j = j();
-        xd1 xd1Var = this.e;
-        Throwable p = xd1Var.p(j);
-        if (xd1Var.w()) {
-            sv3 sv3Var = (sv3) xd1Var.d;
-            long j2 = sv3.n;
-            loop0: while (true) {
-                Object objectVolatile = ez.a.getObjectVolatile(sv3Var, j2);
-                a36 a36Var = nrc.b;
-                if (n46.a(objectVolatile, a36Var)) {
-                    do {
-                        unsafe = ez.a;
-                        if (unsafe.compareAndSwapObject(sv3Var, sv3.n, a36Var, p)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(sv3Var, j2) == a36Var);
-                } else if (objectVolatile instanceof Throwable) {
-                    return;
-                } else {
-                    do {
-                        unsafe2 = ez.a;
-                        if (unsafe2.compareAndSwapObject(sv3Var, sv3.n, objectVolatile, (Object) null)) {
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(sv3Var, j2) == objectVolatile);
-                }
-            }
+    public kl2(ContextThemeWrapper contextThemeWrapper, d09 d09Var, xq8 xq8Var) {
+        this.c = xq8Var;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232072, qo6.M0(2131753710, null), false, null);
+        c.setOnClickListener(new p90(d09Var, (byte) 2));
+        c.d(-328966, -328966);
+        c.setSelectorColor(268435455);
+        View b6Var = new b6(contextThemeWrapper, (byte) 8);
+        b6Var.setMinimumWidth(an.M(196.0f));
+        b6Var.setBackgroundColor(-15198184);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b6Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) b6Var.getLayoutParams();
+        if (qo6.a0) {
+            layoutParams.gravity = 5;
         }
-        xd1Var.m(p);
-        if (!xd1Var.w()) {
-            xd1Var.n();
-        }
+        layoutParams.width = -1;
+        layoutParams.height = an.M(8.0f);
+        b6Var.setLayoutParams(layoutParams);
+        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(linearLayout);
     }
 }

@@ -1,32 +1,16 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class dia implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final gia b;
+import android.content.Context;
+public final class dia extends sia {
+    public final pja o3;
 
-    public dia(gia giaVar, byte b) {
-        this.a = b;
-        this.b = giaVar;
+    public dia(pja pjaVar, Context context) {
+        super(pjaVar, context);
+        this.o3 = pjaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gia giaVar = this.b;
-        switch (b) {
-            case 0:
-                giaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                giaVar.a0.l0.invalidate();
-                return;
-            case 1:
-                giaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                giaVar.a0.l0.invalidate();
-                return;
-            default:
-                giaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                giaVar.a0.l0.invalidate();
-                return;
-        }
+    public final void q0(int i) {
+        this.o3.f();
     }
 }

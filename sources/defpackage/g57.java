@@ -1,32 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class g57 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+import java.util.ArrayList;
+public final class g57 implements Runnable {
+    public final byte a = 0;
+    public final Object b;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
 
-    public g57(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
+    public g57(q57 q57Var, boolean z, int i, ArrayList arrayList) {
+        this.b = q57Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && g57.class == obj.getClass()) {
-                g57 g57Var = (g57) obj;
-                if (this.a == g57Var.a && Objects.equals(this.b, g57Var.b) && Objects.equals(this.c, g57Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g57.run():void");
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
+    public g57(q57 q57Var, boolean z, ArrayList arrayList, int i) {
+        this.b = q57Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
+    }
+
+    public g57(rh8 rh8Var, ArrayList arrayList, int i, boolean z) {
+        this.b = rh8Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

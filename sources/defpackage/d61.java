@@ -1,84 +1,40 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class d61 extends Binder {
-    public final x06 a;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
+public final class d61 {
+    public final SharedMemory a;
 
-    public d61(List list) {
-        this.a = x06.q(list);
+    public d61(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    public static x06 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof d61) {
-            return ((d61) iBinder).a;
+    public static d61 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
         }
-        v06 p = x06.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new d61(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            rmf.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
             }
+            return null;
         }
-        return p.g();
     }
 
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        x06 x06Var = this.a;
-        int size = x06Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < p81.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) x06Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        parcel2.writeInt(i3);
-        return true;
+    public static byte[] b(android.os.Bundle r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d61.b(android.os.Bundle):byte[]");
     }
 }

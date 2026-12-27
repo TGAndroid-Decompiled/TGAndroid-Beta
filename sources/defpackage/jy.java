@@ -1,147 +1,155 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.view.View;
+import java.io.File;
+import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class jy implements ox0 {
-    public final m a;
+public final class jy implements vt8 {
+    public final TLRPC.WebPage a;
+    public final List b;
+    public final o c;
 
-    public jy(m mVar) {
-        this.a = mVar;
+    public jy(o oVar, TLRPC.WebPage webPage, List list) {
+        this.c = oVar;
+        this.a = webPage;
+        this.b = list;
     }
 
     @Override
-    public final su0 A() {
-        return null;
-    }
-
-    @Override
-    public final void b() {
-        sy syVar = this.a.P.O;
-        if (syVar != null) {
-            syVar.a(true);
+    public final boolean a(int i) {
+        if (i < this.b.size() && i >= 0 && az.g(this.a, get(i))) {
+            return true;
         }
-    }
-
-    @Override
-    public final String g(boolean z, boolean z2) {
-        return "UNSUPPORTED";
-    }
-
-    @Override
-    public final boolean h() {
         return false;
     }
 
     @Override
-    public final void j() {
-        m mVar = this.a;
-        o oVar = mVar.P;
-        sy syVar = oVar.O;
-        if (syVar != null) {
-            if (!syVar.h) {
-                syVar.h = true;
-                syVar.release();
-                syVar.O.p();
+    public final File b(int i) {
+        TLRPC.Document b;
+        TLRPC.PhotoSize y;
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                TLRPC.Photo f = az.f(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                if (f != null && (y = hk4.y(f.sizes, an.b1(false), false, null, false)) != null) {
+                    return az.c(y);
+                }
+            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = az.b(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+                return az.c(b);
             }
-        } else if (oVar.y0[0] == mVar) {
-            oVar.D();
+        }
+        return null;
+    }
+
+    @Override
+    public final String c(int i) {
+        TLObject d = d(i);
+        if (d instanceof TLRPC.Photo) {
+            d = hk4.y(((TLRPC.Photo) d).sizes, an.b1(false), false, null, false);
+        }
+        return hk4.t(null, d);
+    }
+
+    @Override
+    public final TLObject d(int i) {
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                return az.f(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+            }
+            if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                return az.b(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean e(int i) {
+        if (i < this.b.size() && i >= 0 && !az.g(this.a, get(i))) {
+            bz bzVar = this.c.y0[0].c;
+            TL_iv.PageBlock pageBlock = get(i);
+            bzVar.getClass();
+            if (bz.I(pageBlock) == 5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
+        TLRPC.PhotoSize y;
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.PhotoSize y2 = hk4.y(((TLRPC.Photo) tLObject).sizes, an.b1(false), false, null, false);
+            if (y2 != null) {
+                int i = y2.size;
+                iArr[0] = i;
+                if (i == 0) {
+                    iArr[0] = -1;
+                }
+                return y2;
+            }
+            iArr[0] = -1;
+            return null;
+        } else if (!(tLObject instanceof TLRPC.Document) || (y = hk4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+            return null;
+        } else {
+            int i2 = y.size;
+            iArr[0] = i2;
+            if (i2 == 0) {
+                iArr[0] = -1;
+            }
+            return y;
         }
     }
 
     @Override
-    public final void o(int i, boolean z) {
-        this.a.g(i, z);
+    public final Object g() {
+        return this.a;
     }
 
     @Override
-    public final void z() {
-        m mVar = this.a;
-        o oVar = mVar.P;
-        if (oVar.y0[0] == mVar) {
-            oVar.D();
+    public final TL_iv.PageBlock get(int i) {
+        return (TL_iv.PageBlock) this.b.get(i);
+    }
+
+    @Override
+    public final List getAll() {
+        return this.b;
+    }
+
+    @Override
+    public final void h(TL_iv.PageBlock pageBlock) {
+        o oVar = this.c;
+        int childCount = oVar.y0[0].b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = oVar.y0[0].b.getChildAt(i);
+            if (childAt instanceof mx) {
+                mx mxVar = (mx) childAt;
+                int indexOf = mxVar.e.items.indexOf(pageBlock);
+                if (indexOf != -1) {
+                    mxVar.b.x(indexOf, false);
+                    return;
+                }
+            }
         }
     }
 
     @Override
-    public final void a() {
+    public final java.lang.CharSequence i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy.i(int):java.lang.CharSequence");
     }
 
     @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void e(String str) {
-    }
-
-    @Override
-    public final void f(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void i(boolean z) {
-    }
-
-    @Override
-    public final void k(boolean z) {
-    }
-
-    @Override
-    public final void m(int i) {
-    }
-
-    @Override
-    public final void p(boolean z) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void t(boolean z) {
-    }
-
-    @Override
-    public final void w(boolean z) {
-    }
-
-    @Override
-    public final void x(int i) {
-    }
-
-    @Override
-    public final void y(boolean z) {
-    }
-
-    @Override
-    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
-    }
-
-    @Override
-    public final void u(int i, int i2, boolean z) {
-    }
-
-    @Override
-    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
-    }
-
-    @Override
-    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
+    public final int j() {
+        return this.b.size();
     }
 }

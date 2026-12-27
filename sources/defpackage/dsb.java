@@ -1,59 +1,44 @@
 package defpackage;
 
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
-import android.view.ViewGroup;
-public final class dsb extends tn9 {
-    public final esb c;
+import android.view.WindowInsets;
+public final class dsb implements View.OnApplyWindowInsetsListener {
+    public final esb a;
 
     public dsb(esb esbVar) {
-        this.c = esbVar;
+        this.a = esbVar;
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        if (vo9Var.f == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.l1.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final void t(defpackage.vo9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dsb.t(vo9, int):void");
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View view;
-        int M;
-        esb esbVar = this.c;
-        if (i != 0 && i != 1) {
-            view = new xsb(esbVar.getContext(), esbVar.K0);
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        esb esbVar = this.a;
+        asb asbVar = esbVar.b;
+        Rect rect = esbVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
         } else {
-            view = new View(esbVar.getContext());
-            if (i == 0) {
-                M = (cn.q.y + cn.m) - cn.M(306.0f);
-            } else {
-                M = cn.M(54.0f);
-            }
-            view.setLayoutParams(new ho9(-1, M));
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
-        return new vo9(view);
+        asbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        asbVar.requestLayout();
+        if (i5 >= 30) {
+            windowInsets2 = WindowInsets.CONSUMED;
+            return windowInsets2;
+        }
+        return windowInsets.consumeSystemWindowInsets();
     }
 }

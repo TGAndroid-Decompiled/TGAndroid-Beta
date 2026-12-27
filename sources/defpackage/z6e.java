@@ -2,53 +2,30 @@ package defpackage;
 
 import java.util.Iterator;
 import java.util.Map;
-public final class z6e extends k4e {
-    public final transient ryd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public abstract class z6e implements Iterator {
+    public final Iterator a;
 
-    public z6e(ryd rydVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = rydVar;
-        this.n = objArr;
-        this.r = true;
+    public z6e(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        v3e v3eVar = this.f;
-        if (v3eVar == null) {
-            v3eVar = new u6e(this);
-            this.f = v3eVar;
-        }
-        return v3eVar.c(objArr);
+    public final boolean hasNext() {
+        return this.a.hasNext();
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
+    public final Object next() {
+        return a(this.a.next());
     }
 
     @Override
-    public final Iterator iterator() {
-        v3e v3eVar = this.f;
-        if (v3eVar == null) {
-            v3eVar = new u6e(this);
-            this.f = v3eVar;
-        }
-        return v3eVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void remove() {
+        this.a.remove();
     }
 }

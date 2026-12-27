@@ -1,31 +1,82 @@
 package defpackage;
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class xu0 implements cxc {
-    public final ef a;
-    public final Context b;
-    public final int c;
-    public final long d;
-    public final TLRPC.TL_messages_preparedInlineMessage e;
-    public final z6c f;
-    public final ww0 g;
-    public final o h;
-
-    public xu0(ef efVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, z6c z6cVar, ww0 ww0Var, o oVar) {
-        this.a = efVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = z6cVar;
-        this.g = ww0Var;
-        this.h = oVar;
+import org.telegram.ui.ActionBar.e;
+public final class xu0 implements wn1 {
+    @Override
+    public final boolean Y0(zn1 zn1Var, float f, float f2) {
+        return false;
     }
 
     @Override
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new hv0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final e y() {
+        return null;
+    }
+
+    @Override
+    public final void c0(long j) {
+    }
+
+    @Override
+    public final void h0(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void k(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void p(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void w0(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void x0(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void G(zn1 zn1Var, int i) {
+    }
+
+    @Override
+    public final void m(zn1 zn1Var, String str) {
+    }
+
+    @Override
+    public final void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void o(zn1 zn1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

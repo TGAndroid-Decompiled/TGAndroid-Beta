@@ -1,4 +1,5 @@
 package defpackage;
-public final class uz5 {
-    public static final uz5 a = new Object();
+
+import android.graphics.drawable.BitmapDrawable;
+public final class uz5 extends BitmapDrawable {
 }

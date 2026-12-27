@@ -1,12 +1,28 @@
 package defpackage;
-public interface b0d {
-    void a(long j);
 
-    void c(jzc jzcVar);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class b0d extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public String username;
 
-    void g(int i, int i2);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
 
-    void i(long j, boolean z);
+    @Override
+    public final String getName() {
+        return "channels.updateUsername";
+    }
 
-    void k(float f);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(890549214);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.username);
+    }
 }

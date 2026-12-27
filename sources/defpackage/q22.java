@@ -1,65 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class q22 extends df0 {
-    public final byte e;
-
-    public q22(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (zu5.c) {
-                    zu5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate();
-                    return;
-                }
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        switch (this.e) {
-            case 0:
-                int i4 = this.a.n;
-                if (i4 == 0) {
-                    i3 = 0;
-                } else {
-                    i3 = bs1.i(i4, 1, 20, 24);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(i3), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (zu5.c) {
-                    zu5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    return;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
-        }
-    }
+import android.graphics.RectF;
+import java.util.HashMap;
+public final class q22 {
+    public long c;
+    public long d;
+    public int e;
+    public float[] i;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public int f = Integer.MAX_VALUE;
+    public int g = Integer.MAX_VALUE;
+    public int h = -1;
+    public final HashMap j = new HashMap();
 }

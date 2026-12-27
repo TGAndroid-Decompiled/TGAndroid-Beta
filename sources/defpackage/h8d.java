@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class h8d implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final i8d b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class h8d extends TLMethod {
+    public int hash;
 
-    public h8d(i8d i8dVar, byte b) {
-        this.a = b;
-        this.b = i8dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.ShareThemeBackdrops.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        i8d i8dVar = this.b;
-        switch (b) {
-            case 0:
-                i8dVar.getClass();
-                i8dVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i8dVar.a(i8dVar.V, i8dVar.W);
-                return;
-            default:
-                i8dVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i8dVar.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "messages.getShareThemeBackdrops";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-195453198);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

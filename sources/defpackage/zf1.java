@@ -1,3 +1,3 @@
 package defpackage;
-public interface zf1 {
+public class zf1 extends jxb {
 }

@@ -1,78 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
-public final class cnd implements Continuation, dl6, kv2, t8f {
-    public static final cnd b = new cnd((byte) 1);
-    public final byte a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class cnd extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
 
-    public cnd(byte b2) {
-        this.a = b2;
-    }
-
-    public static void b(mnd mndVar, boolean z) {
-        String str;
-        nu0 nu0Var;
-        y2a y2aVar;
-        dnd g = gnd.g(mndVar);
-        StringBuilder sb = new StringBuilder("widget ");
-        sb.append(mndVar.a);
-        sb.append(": engine process died");
-        if (z) {
-            str = ", restarting";
-        } else {
-            str = "";
-        }
-        hd9.r(str, sb);
-        if (z && g != null && (y2aVar = g.y) != null) {
-            if (y2aVar.k0 && y2aVar.d0 != null) {
-                y2aVar.t0();
-                y2aVar.s0();
-            }
-        } else if (z && g != null && (nu0Var = g.p) != null && nu0Var.J) {
-            nu0Var.g();
-            nu0Var.f();
-        }
+    public cnd(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
     @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = an.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + an.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, an.O(5.66f) + f, i5 - an.M(6.0f), paint);
     }
 
     @Override
-    public final void c(Object obj) {
-        ((ic5) obj).getClass();
-    }
-
-    @Override
-    public final Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
-    }
-
-    @Override
-    public final Object w(pq2 pq2Var) {
-        switch (this.a) {
-            case 3:
-                rt7 rt7Var = (rt7) pq2Var.a(rt7.class);
-                synchronized (c5g.class) {
-                    c5g.a(new Object());
-                }
-                return new Object();
-            default:
-                return new f1b((Context) pq2Var.a(Context.class));
-        }
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = an.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

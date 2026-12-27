@@ -1,83 +1,36 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class l7e extends wtc implements ListIterator {
-    public final int b;
-    public int c;
-    public final f9e d;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class l7e extends oo9 {
+    public final a8e i3;
 
-    public l7e(f9e f9eVar, int i) {
-        super((byte) 10);
-        int size = f9eVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = f9eVar;
-            return;
+    public l7e(a8e a8eVar, Context context) {
+        super(context, null);
+        this.i3 = a8eVar;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            a8e a8eVar = this.i3;
+            if (y < a8eVar.C0(true) - getTop()) {
+                a8eVar.dismiss();
+                return true;
+            }
         }
-        fv3.g(nsf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        bf5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        bf5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void requestChildFocus(View view, View view2) {
     }
 }

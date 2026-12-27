@@ -1,21 +1,21 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import org.telegram.messenger.GoogleVoiceClientService;
-public abstract class kca extends Activity {
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
+public final class kca implements lca {
+    public final ScrollFeedbackProvider a;
+
+    public kca(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    }
+
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Intent intent = new Intent(this, GoogleVoiceClientService.class);
-        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(intent);
-        } else {
-            startService(intent);
-        }
-        finish();
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
+    }
+
+    @Override
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

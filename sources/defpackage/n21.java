@@ -1,30 +1,10 @@
 package defpackage;
 public final class n21 {
-    public final byte a = 1;
-    public int b;
-    public long c;
-    public int d;
+    public final String a;
+    public final int b;
 
-    public n21(long j, int i, int i2) {
-        this.c = j;
-        this.b = i;
-        this.d = i2;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return bxb.j(sb, this.d, "}");
-            default:
-                return super.toString();
-        }
-    }
-
-    public n21() {
+    public n21(String str, int i) {
+        this.a = str;
+        this.b = Math.max(0, i);
     }
 }

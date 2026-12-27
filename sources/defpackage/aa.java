@@ -2,10 +2,10 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class aa {
-    public final cg6 a;
+    public final xf6 a;
     public final ArrayList b = new ArrayList();
 
-    public aa(cg6 cg6Var) {
-        this.a = cg6Var;
+    public aa(xf6 xf6Var) {
+        this.a = xf6Var;
     }
 }

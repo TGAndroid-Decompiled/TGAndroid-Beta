@@ -1,146 +1,318 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MenuItem;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
-public final class kod extends i9 implements ze7 {
-    public final Context c;
-    public final bf7 d;
-    public la7 e;
-    public WeakReference f;
-    public final lod h;
+import android.view.ViewPropertyAnimator;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public final class kod extends FrameLayout {
+    public int a;
+    public final TextView b;
+    public final TextView c;
+    public final Switch d;
+    public boolean e;
+    public LinearLayout f;
+    public ip h;
+    public View n;
+    public ga2 r;
 
-    public kod(lod lodVar, Context context, la7 la7Var) {
-        this.h = lodVar;
-        this.c = context;
-        this.e = la7Var;
-        bf7 bf7Var = new bf7(context);
-        bf7Var.l = true;
-        this.d = bf7Var;
-        bf7Var.e = this;
-    }
-
-    @Override
-    public final void P1(bf7 bf7Var) {
-        if (this.e != null) {
-            h();
-            e9 e9Var = this.h.f.d;
-            if (e9Var != null) {
-                e9Var.l();
-            }
-        }
-    }
-
-    @Override
-    public final void b() {
-        lod lodVar = this.h;
-        if (lodVar.i != this) {
-            return;
-        }
-        if (lodVar.p) {
-            lodVar.j = this;
-            lodVar.k = this.e;
+    public kod(Context context) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        qsd.X(textView, ord.A6, null);
+        g19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (qo6.a0) {
+            i = 5;
         } else {
-            this.e.u(this);
+            i = 3;
         }
-        this.e = null;
-        lodVar.a(false);
-        ActionBarContextView actionBarContextView = lodVar.f;
-        if (actionBarContextView.w == null) {
-            actionBarContextView.e();
+        textView.setGravity(i | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = qo6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
         }
-        lodVar.c.setHideOnContentScrollEnabled(lodVar.t);
-        lodVar.i = null;
+        int i5 = i2 | 48;
+        if (z) {
+            f = 64.0f;
+        } else {
+            f = 21.0f;
+        }
+        if (z) {
+            f2 = 21.0f;
+        } else {
+            f2 = 64.0f;
+        }
+        addView(textView, tzg.d(-2, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        qsd.X(textView2, ord.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        if (qo6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        textView2.setGravity(i3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = qo6.a0;
+        if (z2) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 64.0f;
+        } else {
+            f3 = 21.0f;
+        }
+        if (z2) {
+            f4 = 21.0f;
+        } else {
+            f4 = 64.0f;
+        }
+        addView(textView2, tzg.d(-2, -2.0f, i6, f3, 35.0f, f4, 0.0f));
+        Switch r2 = new Switch(context, null);
+        this.d = r2;
+        r2.setDrawIconType(1);
+        addView(r2, tzg.d(37, 40.0f, (qo6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
     }
 
-    @Override
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
+    public final void a(Runnable runnable, String str, boolean z) {
+        float f;
+        int i;
+        if (this.f == null) {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.f = linearLayout;
+            linearLayout.setOrientation(0);
+            ip ipVar = new ip(getContext(), false, true, true);
+            this.h = ipVar;
+            ipVar.setTextSize(an.M(14.0f));
+            this.h.getDrawable().K = true;
+            ip ipVar2 = this.h;
+            int i2 = ord.A6;
+            qsd.U(ipVar2, i2, null);
+            this.h.setTypeface(an.o());
+            this.h.b(0.4f, 320L, d93.h);
+            this.f.addView(this.h, tzg.c(20.0f, -2));
+            this.n = new View(getContext());
+            Drawable mutate = getContext().getResources().getDrawable(2131230875).mutate();
+            qsd.x(this, mutate, i2, null, PorterDuff.Mode.MULTIPLY);
+            this.n.setBackground(mutate);
+            this.f.addView(this.n, tzg.r(16, 16, 16));
+            this.f.setClipChildren(false);
+            setClipChildren(false);
+            addView(this.f, tzg.e(-2, -2, 16));
+            ga2 ga2Var = new ga2(getContext(), (byte) 27);
+            this.r = ga2Var;
+            ga2Var.setBackground(ord.d0(ord.v0(null, ord.c6, false), 2, -1));
+            ga2 ga2Var2 = this.r;
+            if (qo6.a0) {
+                i = 3;
+            } else {
+                i = 5;
+            }
+            addView(ga2Var2, tzg.e(76, -1, i));
         }
-        return null;
+        this.h.setText(str);
+        this.n.animate().cancel();
+        ViewPropertyAnimator animate = this.n.animate();
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 180.0f;
+        }
+        animate.rotation(f).setDuration(340L).setInterpolator(d93.h).start();
+        this.r.setOnClickListener(new jr3(runnable, (byte) 12));
     }
 
-    @Override
-    public final bf7 d() {
+    public final void b(boolean z, boolean z2) {
+        float f;
+        float f2;
+        super.setEnabled(z);
+        Switch r0 = this.d;
+        TextView textView = this.c;
+        TextView textView2 = this.b;
+        float f3 = 0.5f;
+        if (z2) {
+            textView2.clearAnimation();
+            textView.clearAnimation();
+            r0.clearAnimation();
+            ViewPropertyAnimator animate = textView2.animate();
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.5f;
+            }
+            animate.alpha(f).start();
+            ViewPropertyAnimator animate2 = textView.animate();
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.5f;
+            }
+            animate2.alpha(f2).start();
+            ViewPropertyAnimator animate3 = r0.animate();
+            if (z) {
+                f3 = 1.0f;
+            }
+            animate3.alpha(f3).start();
+        } else if (z) {
+            textView2.setAlpha(1.0f);
+            textView.setAlpha(1.0f);
+            r0.setAlpha(1.0f);
+        } else {
+            r0.setAlpha(0.5f);
+            textView2.setAlpha(0.5f);
+            textView.setAlpha(0.5f);
+        }
+    }
+
+    public final void c(String str, boolean z, boolean z2) {
+        d(str, z, z2, false);
+    }
+
+    public final void d(String str, boolean z, boolean z2, boolean z3) {
+        TextView textView = this.b;
+        textView.setText(str);
+        this.d.c(z, z3);
+        this.e = z2;
+        this.c.setVisibility(8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -1;
+        layoutParams.topMargin = 0;
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
+    }
+
+    public Switch getCheckBox() {
         return this.d;
     }
 
     @Override
-    public final vyb e() {
-        return new vyb(this.c);
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.e) {
+            if (qo6.a0) {
+                M = 0.0f;
+            } else {
+                M = an.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (qo6.a0) {
+                i = an.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
+        }
     }
 
     @Override
-    public final CharSequence f() {
-        return this.h.f.getSubtitle();
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
     }
 
     @Override
-    public final CharSequence g() {
-        return this.h.f.getTitle();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        LinearLayout linearLayout = this.f;
+        if (linearLayout != null) {
+            boolean z2 = qo6.a0;
+            TextView textView = this.b;
+            if (z2) {
+                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - an.M(8.0f));
+                return;
+            }
+            linearLayout.setTranslationX(an.M(8.0f) + textView.getRight());
+        }
     }
 
     @Override
-    public final void h() {
-        if (this.h.i != this) {
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.c.getVisibility() == 0) {
+            f = 64.0f;
+        } else {
+            f = 50.0f;
+        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(an.M(f) + (this.e ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        this.d.c(z, true);
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        TextView textView = this.b;
+        textView.clearAnimation();
+        TextView textView2 = this.c;
+        textView2.clearAnimation();
+        Switch r2 = this.d;
+        r2.clearAnimation();
+        if (z) {
+            textView.setAlpha(1.0f);
+            textView2.setAlpha(1.0f);
+            r2.setAlpha(1.0f);
+            ip ipVar = this.h;
+            if (ipVar != null) {
+                ipVar.setAlpha(1.0f);
+            }
+            View view = this.n;
+            if (view != null) {
+                view.setAlpha(1.0f);
+                return;
+            }
             return;
         }
-        bf7 bf7Var = this.d;
-        bf7Var.w();
-        try {
-            this.e.E(this, bf7Var);
-        } finally {
-            bf7Var.v();
+        r2.setAlpha(0.5f);
+        textView.setAlpha(0.5f);
+        textView2.setAlpha(0.5f);
+        ip ipVar2 = this.h;
+        if (ipVar2 != null) {
+            ipVar2.setAlpha(0.6f);
+        }
+        View view2 = this.n;
+        if (view2 != null) {
+            view2.setAlpha(0.6f);
         }
     }
 
-    @Override
-    public final boolean i() {
-        return this.h.f.M;
-    }
-
-    @Override
-    public final void l(View view) {
-        this.h.f.setCustomView(view);
-        this.f = new WeakReference(view);
-    }
-
-    @Override
-    public final boolean m(bf7 bf7Var, MenuItem menuItem) {
-        la7 la7Var = this.e;
-        if (la7Var != null) {
-            return ((qqa) la7Var.b).Q(this, menuItem);
-        }
-        return false;
-    }
-
-    @Override
-    public final void n(int i) {
-        o(this.h.a.getResources().getString(i));
-    }
-
-    @Override
-    public final void o(CharSequence charSequence) {
-        this.h.f.setSubtitle(charSequence);
-    }
-
-    @Override
-    public final void p(int i) {
-        q(this.h.a.getResources().getString(i));
-    }
-
-    @Override
-    public final void q(CharSequence charSequence) {
-        this.h.f.setTitle(charSequence);
-    }
-
-    @Override
-    public final void r(boolean z) {
-        this.a = z;
-        this.h.f.setTitleOptional(z);
+    public void setIcon(int i) {
+        this.d.setIcon(i);
     }
 }

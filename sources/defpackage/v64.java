@@ -1,60 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class v64 extends FrameLayout {
-    public final boolean a;
-    public final n94 b;
+import org.telegram.tgnet.TLRPC;
+public final class v64 extends xq {
+    public final j94 c;
 
-    public v64(n94 n94Var, Context context, boolean z) {
-        super(context);
-        this.b = n94Var;
-        this.a = z;
+    public v64(j94 j94Var) {
+        this.c = j94Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        n94 n94Var = this.b;
-        b74 b74Var = n94Var.F0;
-        x64 x64Var = n94Var.H0;
-        a74 a74Var = n94Var.K0;
-        if (!this.a && (view == x64Var || view == a74Var)) {
-            canvas.save();
-            float y = b74Var.getY() + b74Var.getMeasuredHeight() + 1.0f;
-            if (view == x64Var) {
-                y = Math.max(y, a74Var.getY() + a74Var.getMeasuredHeight() + 1.0f);
+    public final int i(int i) {
+        j94 j94Var = this.c;
+        e94 e94Var = j94Var.D0;
+        to9 adapter = j94Var.H0.getAdapter();
+        b94 b94Var = j94Var.C0;
+        if (adapter == b94Var) {
+            if (i == 0) {
+                return b94Var.d;
             }
-            canvas.clipRect(0.0f, y - (cn.M(16.0f) * n94Var.a.e), getMeasuredWidth(), getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        n94 n94Var = this.b;
-        n94Var.O0 = true;
-        n94Var.Y();
-        h74 h74Var = n94Var.X0;
-        if (h74Var != null) {
-            h74Var.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        n94 n94Var = this.b;
-        n94Var.O0 = false;
-        n94Var.Y();
-        h74 h74Var = n94Var.X0;
-        if (h74Var != null) {
-            h74Var.a();
+            if (i == b94Var.s || (b94Var.h.get(i) != null && !(b94Var.h.get(i) instanceof TLRPC.Document))) {
+                return b94Var.d;
+            }
+            return 1;
+        } else if (i != e94Var.y && (e94Var.r.get(i) == null || (e94Var.r.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        } else {
+            return b94Var.d;
         }
     }
 }

@@ -1,309 +1,178 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class lmb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
-    public boolean e;
-    public CharSequence f;
-    public int h;
-    public int n;
-    public CharSequence r;
-    public int s;
-    public final z6c w;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.c;
+public final class lmb implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public lmb(Context context, boolean z, boolean z2, z6c z6cVar, boolean z3) {
-        super(context);
-        b8c M;
-        float f;
-        float f2;
-        ViewGroup.LayoutParams d;
-        b8c M2;
-        int q1;
+    public lmb(qnd qndVar, int i, ArrayList arrayList, fv6 fv6Var, fv6 fv6Var2) {
+        this.a = (byte) 2;
+        this.c = qndVar;
+        this.b = i;
+        this.e = arrayList;
+        this.d = fv6Var;
+        this.f = fv6Var2;
+    }
+
+    @Override
+    public final void run() {
         int i;
-        b8c K;
-        b8c K2;
-        b8c M3;
-        ViewGroup.LayoutParams d2;
-        b8c M4;
-        float f3;
-        ViewGroup.LayoutParams d3;
-        float f4;
-        float f5;
-        float f6;
-        this.w = z6cVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        if (z3) {
-            M = f8c.g(d7c.Fl, 153);
-        } else {
-            M = f8c.M(d7c.Ff);
-        }
-        f8c.Y(textView, M, z6cVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(cn.o());
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        if (z) {
-            textView.setGravity(17);
-            textView.setTextAlignment(4);
-        }
-        if (z2) {
-            if (z) {
-                f5 = 5.0f;
-            } else {
-                f5 = 15.0f;
-            }
-            if (z) {
-                f6 = 15.0f;
-            } else {
-                f6 = 25.0f;
-            }
-            d = eff.i(-2.0f, -2.0f, 8388659, f5, 5.0f, f6, 0.0f);
-        } else {
-            if (z) {
-                f = 5.0f;
-            } else {
-                f = 15.0f;
-            }
-            if (z) {
-                f2 = 15.0f;
-            } else {
-                f2 = 25.0f;
-            }
-            d = eff.d(-2, -2.0f, 51, f, 5.0f, f2, 0.0f);
-        }
-        addView(linearLayout, d);
-        TextView l = hd9.l(linearLayout, textView, eff.p(-2, -2, 1.0f, 16), context);
-        this.c = l;
-        if (z3) {
-            M2 = f8c.g(d7c.Fl, 153);
-        } else {
-            M2 = f8c.M(d7c.Ff);
-        }
-        f8c.Y(l, M2, z6cVar);
-        l.setTextSize(1, 11.0f);
-        l.setTypeface(cn.o());
-        l.setEllipsize(truncateAt);
-        l.setPadding(cn.M(6.0f), 0, cn.M(6.33f), 0);
-        int M5 = cn.M(9.0f);
-        if (z3) {
-            int i2 = d7c.Fl;
-            i = mr2.p(d7c.u0(i2, z6cVar), 12);
-            q1 = mr2.p(d7c.u0(i2, z6cVar), 20);
-        } else {
-            int i3 = d7c.Ff;
-            int q12 = d7c.q1(0.1f, d7c.u0(i3, z6cVar));
-            q1 = d7c.q1(0.24f, d7c.u0(i3, z6cVar));
-            i = q12;
-        }
-        k3a h0 = d7c.h0(M5, M5, M5, M5, i, q1, q1);
-        if (z3) {
-            int i4 = d7c.Fl;
-            K = f8c.g(i4, 12);
-            K2 = f8c.g(i4, 20);
-        } else {
-            int i5 = d7c.Ff;
-            K = f8c.K(0.1f, i5);
-            K2 = f8c.K(0.24f, i5);
-        }
-        l.setBackground(h0);
-        f8c.j(l, h0, K, K2, z6cVar);
-        l.setGravity(17);
-        l.setSingleLine(true);
-        slf.a(l);
-        linearLayout.addView(l, eff.q(-2, -2, 0.0f, 16, 5, 1, 0, 0));
-        l.setVisibility(8);
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        if (z3) {
-            M3 = f8c.g(d7c.Fl, 153);
-        } else {
-            M3 = f8c.M(d7c.Ff);
-        }
-        f8c.Y(textView2, M3, z6cVar);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setVisibility(4);
-        if (z2) {
-            d2 = eff.i(-2.0f, -2.0f, 8388661, 12.0f, 6.0f, 17.0f, 0.0f);
-        } else {
-            d2 = eff.d(-2, -2.0f, 53, 12.0f, 6.0f, 17.0f, 0.0f);
-        }
-        addView(textView2, d2);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (z3) {
-            M4 = f8c.g(d7c.Fl, 153);
-        } else {
-            M4 = f8c.M(d7c.Hf);
-        }
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        int i6 = M4.a;
-        int i7 = M4.b;
-        byte b = M4.c;
-        float f7 = M4.d;
-        int P = f8c.P(i6, i7, b, f7, z6cVar);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
-        imageView.setColorFilter(porterDuffColorFilter);
-        f8c.N(imageView, 5, i6, i7, b, f7, z6cVar, P, porterDuffColorFilter).h = mode;
-        int i8 = d7c.c6;
-        k3a d0 = d7c.d0(d7c.u0(i8, z6cVar), 3, -1);
-        b8c M6 = f8c.M(i8);
-        imageView.setBackground(d0);
-        f8c.j(imageView, d0, null, M6, z6cVar);
-        if (z2) {
-            if (z) {
-                f4 = 0.0f;
-            } else {
-                f4 = 10.0f;
-            }
-            d3 = eff.i(24.0f, 24.0f, 8388661, 0.0f, 0.0f, f4, 0.0f);
-        } else {
-            if (z) {
-                f3 = 0.0f;
-            } else {
-                f3 = 10.0f;
-            }
-            d3 = eff.d(24, 24.0f, 53, 0.0f, 0.0f, f3, 0.0f);
-        }
-        imageView.setTranslationY(cn.M(4.0f));
-        addView(imageView, d3);
-    }
-
-    public final void a(int i, CharSequence charSequence) {
-        b(charSequence, i, null, 0, 0);
-    }
-
-    public final void b(CharSequence charSequence, int i, String str, int i2, int i3) {
-        this.f = charSequence;
-        this.h = i2;
-        this.n = i3;
-        TextView textView = this.a;
-        ImageView imageView = this.d;
-        if (charSequence == null) {
-            this.e = true;
-            textView.setText("");
-            imageView.setVisibility(4);
-        } else {
-            this.e = false;
-            if (i3 != 0) {
-                d();
-            } else {
-                textView.setText(s24.m(charSequence, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            }
-            if (i != 0) {
-                imageView.setImageResource(i);
-                imageView.setContentDescription(str);
-                imageView.setVisibility(0);
-            } else {
-                imageView.setVisibility(4);
-            }
-        }
-        this.c.setVisibility(8);
-    }
-
-    public final void c(int i, CharSequence charSequence) {
         int i2;
-        this.r = charSequence;
-        this.s = i;
-        if (charSequence != null) {
-            i2 = 0;
-        } else {
-            i2 = 8;
+        switch (this.a) {
+            case 0:
+                umb umbVar = (umb) this.c;
+                int i3 = this.b;
+                List list = (List) this.d;
+                ArrayList arrayList = (ArrayList) this.e;
+                wq8 wq8Var = (wq8) this.f;
+                if (umbVar.M != null && !umbVar.H) {
+                    Matrix matrix = new Matrix();
+                    matrix.postScale(1.0f / umbVar.M.getWidth(), 1.0f / umbVar.M.getHeight());
+                    matrix.postTranslate(-0.5f, -0.5f);
+                    matrix.postRotate(i3);
+                    matrix.postTranslate(0.5f, 0.5f);
+                    int i4 = (i3 / 90) % 2;
+                    Bitmap bitmap = umbVar.M;
+                    if (i4 != 0) {
+                        matrix.postScale(bitmap.getHeight(), umbVar.M.getWidth());
+                    } else {
+                        matrix.postScale(bitmap.getWidth(), umbVar.M.getHeight());
+                    }
+                    if (list.isEmpty()) {
+                        rmb rmbVar = new rmb(umbVar);
+                        rmbVar.h.set(0.0f, 0.0f, umbVar.M.getWidth(), umbVar.M.getHeight());
+                        rmbVar.i.set(rmbVar.h);
+                        matrix.mapRect(rmbVar.i);
+                        rmbVar.c = i3;
+                        Bitmap e = umbVar.e(0, 0, umbVar.M, false);
+                        rmbVar.d = e;
+                        if (e == null) {
+                            mk4.g(new RuntimeException("createSmoothEdgesSegmentedImage failed on empty image"), true);
+                            return;
+                        }
+                        rmbVar.f = rmbVar.g();
+                        umb.d(rmbVar, umbVar.a0, umbVar.b0);
+                        umbVar.S = rmbVar.j;
+                        umbVar.T = rmbVar.k;
+                        arrayList.add(rmbVar);
+                        an.h3(new nbb(umbVar, arrayList, wq8Var, rmbVar, (byte) 7));
+                        umbVar.I = rmbVar;
+                        umbVar.H = true;
+                        umbVar.y = false;
+                        return;
+                    }
+                    for (int i5 = 0; i5 < list.size(); i5++) {
+                        tmb tmbVar = (tmb) list.get(i5);
+                        rmb rmbVar2 = new rmb(umbVar);
+                        rmbVar2.h.set(tmbVar.b, tmbVar.c, i + tmbVar.d, i2 + tmbVar.e);
+                        rmbVar2.i.set(rmbVar2.h);
+                        matrix.mapRect(rmbVar2.i);
+                        rmbVar2.c = i3;
+                        Bitmap e2 = umbVar.e(tmbVar.b, tmbVar.c, tmbVar.a, false);
+                        rmbVar2.d = e2;
+                        if (e2 != null) {
+                            rmbVar2.f = rmbVar2.g();
+                            umb.d(rmbVar2, umbVar.a0, umbVar.b0);
+                            umbVar.S = rmbVar2.j;
+                            umbVar.T = rmbVar2.k;
+                            arrayList.add(rmbVar2);
+                        }
+                    }
+                    umbVar.I = null;
+                    umbVar.H = true;
+                    umbVar.y = false;
+                    an.h3(new jbb(umbVar, arrayList, (byte) 19));
+                    return;
+                }
+                return;
+            case 1:
+                ((jrb) this.c).k(this.b, (crb) this.d, (t63) this.e, ((String[]) this.f)[0]);
+                return;
+            case 2:
+                qnd qndVar = (qnd) this.c;
+                int i6 = this.b;
+                ArrayList arrayList2 = (ArrayList) this.e;
+                fv6 fv6Var = (fv6) this.d;
+                fv6 fv6Var2 = (fv6) this.f;
+                ArrayList arrayList3 = qndVar.o;
+                fv6 fv6Var3 = qndVar.i;
+                fv6 fv6Var4 = qndVar.h;
+                ArrayList arrayList4 = qndVar.g;
+                if (i6 == qndVar.c) {
+                    arrayList4.clear();
+                    arrayList4.addAll(arrayList2);
+                    fv6Var4.b();
+                    for (int i7 = 0; i7 < fv6Var.m(); i7++) {
+                        fv6Var4.k(fv6Var.j(i7), (TLRPC.User) fv6Var.n(i7));
+                    }
+                    fv6Var3.b();
+                    for (int i8 = 0; i8 < fv6Var2.m(); i8++) {
+                        fv6Var3.k(fv6Var2.j(i8), (TLRPC.Chat) fv6Var2.n(i8));
+                    }
+                    qndVar.e = true;
+                    qndVar.f = false;
+                    if (qndVar.d == 0 && !arrayList4.isEmpty()) {
+                        qndVar.d = ((Long) arrayList4.get(0)).longValue();
+                    }
+                    ArrayList arrayList5 = new ArrayList(arrayList3);
+                    arrayList3.clear();
+                    for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                        ond ondVar = (ond) arrayList5.get(i9);
+                        qndVar.c(ondVar.a, ondVar.b);
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                wz4 wz4Var = (wz4) this.d;
+                int i10 = this.b;
+                String str = (String) this.e;
+                wm0 wm0Var = (wm0) this.f;
+                if (((c) this.c).R() && !wz4Var.L) {
+                    tge.c(i10, str, wz4Var, wm0Var);
+                    return;
+                }
+                return;
+            case 4:
+                ((VoIPService) this.c).lambda$startConferenceGroupCall$36((TLObject) this.d, this.b, (String) this.e, (TLRPC.TL_error) this.f);
+                return;
+            default:
+                int i11 = this.b;
+                je0 je0Var = (je0) this.d;
+                TLRPC.User user = (TLRPC.User) this.e;
+                ((int[]) this.c)[0] = i11;
+                je0Var.q(user);
+                ((vg0) this.f).g(user, je0Var);
+                return;
         }
-        this.b.setVisibility(i2);
-        e();
     }
 
-    public final void d() {
-        if (this.f != null && this.n > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.f);
-            try {
-                dx4 dx4Var = new dx4(d7c.Gf, this.w);
-                int i = this.h;
-                spannableStringBuilder.setSpan(dx4Var, i, this.n + i, 33);
-            } catch (Exception unused) {
-            }
-            TextView textView = this.a;
-            textView.setText(s24.m(spannableStringBuilder, textView.getPaint().getFontMetricsInt(), false, null, 0));
-        }
+    public lmb(byte b, int i, Object obj, Object obj2, Object obj3, String str) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = str;
+        this.f = obj3;
     }
 
-    public final void e() {
-        z6c z6cVar = this.w;
-        if (this.r != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.r);
-            try {
-                spannableStringBuilder.setSpan(new kmb(d7c.Gf, z6cVar), 0, this.s, 33);
-                spannableStringBuilder.setSpan(new kmb(d7c.Ff, z6cVar), this.s, this.r.length(), 33);
-            } catch (Exception unused) {
-            }
-            this.b.setText(spannableStringBuilder);
-        }
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.a.invalidate();
-        super.invalidate();
-    }
-
-    @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (view == this.b) {
-            i2 = hd9.v(16.0f, this.a.getMeasuredWidth(), i2);
-        }
-        super.measureChildWithMargins(view, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 1073741825);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(27.0f), 1073741824));
-        }
-    }
-
-    public void setEdit(View.OnClickListener onClickListener) {
-        TextView textView = this.c;
-        textView.setVisibility(0);
-        textView.setText(uo6.M0(2131751180, null));
-        textView.setOnClickListener(onClickListener);
-    }
-
-    public void setHeaderOnClick(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setOnIconClickListener(View.OnClickListener onClickListener) {
-        this.d.setOnClickListener(onClickListener);
-    }
-
-    public void setTitleColor(int i) {
-        this.a.setTextColor(i);
+    public lmb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
     }
 }

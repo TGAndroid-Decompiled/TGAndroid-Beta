@@ -1,12 +1,14 @@
 package defpackage;
-public final class kt9 extends rn {
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
+public final class kt9 {
+    public final boolean a;
+    public final CharSequence b;
+
+    public kt9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
+    public static kt9 a(CharSequence charSequence) {
+        return new kt9(0, charSequence);
     }
 }

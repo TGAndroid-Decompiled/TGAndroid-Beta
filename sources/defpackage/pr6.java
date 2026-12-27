@@ -1,63 +1,42 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
-public final class pr6 {
-    public final String a;
-    public final boolean b;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
+public final class pr6 implements OnSuccessListener {
+    public final byte a = 0;
+    public final xu6 b;
     public final String c;
+    public final TLRPC.auth_SentCode d;
+    public final Bundle e;
+    public final boolean f;
 
-    public pr6(String str, String str2) {
-        boolean z;
-        String n;
-        rjf.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        if (str.length() <= 23) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = z;
-        if (TextUtils.isEmpty(str2)) {
-            n = null;
-        } else {
-            n = jz6.n("[", str2, "] ");
-        }
-        this.c = n;
+    public pr6(xu6 xu6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = xu6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr), exc);
-            }
+    @Override
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
+            case 0:
+                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                return;
+            default:
+                this.b.K1(this.c, this.d, this.e, this.f, (laa) obj);
+                return;
         }
     }
 
-    public final void b(String str, Object... objArr) {
-        if (!Build.TYPE.equals("user") && this.b) {
-            String str2 = this.a;
-            if (Log.isLoggable(str2, 3)) {
-                Log.d(str2, d(str, objArr));
-            }
-        }
-    }
-
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        if (!TextUtils.isEmpty(str2)) {
-            return String.valueOf(str2).concat(str);
-        }
-        return str;
+    public pr6(xu6 xu6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = xu6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

@@ -1,47 +1,55 @@
 package defpackage;
+public final class zv8 extends qv6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.util.SparseBooleanArray;
-public final class zv8 {
-    public static final ft4 b;
-    public static final ft4 c;
-    public final l61 a;
-
-    static {
-        int[] iArr;
-        int[] iArr2;
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            tjf.q(!false);
-            sparseBooleanArray.append(i, true);
+    public zv8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i3 >= 0 && i4 >= 0 && i5 >= 0 && i6 >= 0 && i5 <= i - i3 && i6 <= i2 - i4) {
+            this.c = i;
+            this.d = i2;
+            this.e = i3;
+            this.f = i4;
+            return;
         }
-        tjf.q(!false);
-        b = new ft4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            tjf.q(!false);
-            sparseBooleanArray2.append(i2, true);
+        po6.j("Crop rectangle does not fit within image data.");
+        throw null;
+    }
+
+    @Override
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
         }
-        tjf.q(!false);
-        c = new ft4(sparseBooleanArray2);
-    }
-
-    public zv8(aw8 aw8Var) {
-        l61 l61Var = new l61();
-        this.a = l61Var;
-        l61Var.c(aw8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i != i3) {
+            if (i2 <= 0) {
+                return bArr;
+            }
+            System.arraycopy(null, i5, bArr, 0, i);
+            throw null;
         }
+        System.arraycopy(null, i5, bArr, 0, i4);
+        throw null;
     }
 
-    public final aw8 b() {
-        return new aw8(this.a.f());
-    }
-
-    public zv8() {
-        this.a = new l61();
+    @Override
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+            throw null;
+        }
+        throw new IllegalArgumentException(ayb.i(i, "Requested row is outside the image: "));
     }
 }

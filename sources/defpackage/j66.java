@@ -1,22 +1,20 @@
 package defpackage;
-public final class j66 extends i86 {
-    public static final long f = ez.a.objectFieldOffset(j66.class.getDeclaredField("_invoked$volatile"));
-    private volatile int _invoked$volatile = 0;
-    public final a15 e;
 
-    public j66(a15 a15Var) {
-        this.e = a15Var;
-    }
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
+public final class j66 {
+    public final ArrayList a;
+    public final int b;
+    public final n88 c;
+    public final i88 d;
+    public final CarText e;
 
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        if (ez.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
-        }
+    public j66(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

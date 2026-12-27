@@ -1,18 +1,30 @@
 package defpackage;
-public enum rse implements gff {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
-    
-    public final byte a;
 
-    rse(int i) {
-        this.a = i;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class rse implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final AudioManager c;
+
+    public rse(VoIPService voIPService, AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
     @Override
-    public final String toString() {
-        return "<" + rse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                return;
+            default:
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                return;
+        }
     }
 }

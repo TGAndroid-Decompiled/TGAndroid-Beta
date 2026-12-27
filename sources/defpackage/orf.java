@@ -1,17 +1,17 @@
 package defpackage;
-public final class orf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof orf)) {
-            return true;
+public final class orf implements t68 {
+    public static final orf a = new Object();
+
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+        throw new ClassCastException();
     }
 }

@@ -1,14 +1,19 @@
 package defpackage;
-public final class i90 implements k68 {
+public final class i90 implements t68 {
     public static final i90 a = new Object();
-    public static final hj4 b = hj4.c("rolloutId");
-    public static final hj4 c = hj4.c("variantId");
+    public static final cj4 b = cj4.c("platform");
+    public static final cj4 c = cj4.c("version");
+    public static final cj4 d = cj4.c("buildVersion");
+    public static final cj4 e = cj4.c("jailbroken");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        r43 r43Var = (r43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, ((dc0) r43Var).a);
-        l68Var.a(c, ((dc0) r43Var).b);
+        p43 p43Var = (p43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.e(b, ((ec0) p43Var).a);
+        ec0 ec0Var = (ec0) p43Var;
+        u68Var.a(c, ec0Var.b);
+        u68Var.a(d, ec0Var.c);
+        u68Var.d(e, ec0Var.d);
     }
 }

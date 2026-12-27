@@ -1,55 +1,58 @@
 package defpackage;
-public final class j42 extends d6 {
-    public final byte a;
-    public final y42 b;
 
-    public j42(y42 y42Var, byte b) {
-        this.a = b;
-        this.b = y42Var;
+import android.content.Context;
+import android.widget.TextView;
+public final class j42 extends k42 {
+    public byte b;
+    public final t42 c;
+
+    public j42(t42 t42Var, Context context) {
+        super(context);
+        this.c = t42Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        krd krdVar = t42Var.a;
+        ib5 ib5Var = new ib5(context);
+        ib5Var.d = krdVar;
+        ib5Var.U = true;
+        ib5Var.a0 = true;
+        TextView textView = ib5Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(an.M(8.0f), 0, an.M(8.0f), 0);
+        ib5Var.b(false);
+        ib5Var.b.setLayoutParams(tzg.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        ib5Var.x = ord.u0(ord.Ll, krdVar);
+        ib5Var.s = ord.u0(ord.Jl, krdVar);
+        ib5Var.w = ord.u0(ord.Kl, krdVar);
+        ib5Var.a();
+        this.a = ib5Var;
+        addView(ib5Var, tzg.c(-1.0f, -1));
+    }
+
+    public final void a(int i, String str, hb5 hb5Var) {
+        this.a.setText(str);
+        this.a.setTabAnimation(hb5Var);
+        this.b = i;
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        if (this.b == this.c.i2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.a.f(z2, z);
     }
 
     @Override
-    public final void b(int i) {
-        m42 m42Var;
-        byte b = this.a;
-        y42 y42Var = this.b;
-        switch (b) {
-            case 0:
-                m42 m42Var2 = y42Var.K1;
-                if (i == -1) {
-                    if (!m42Var2.s()) {
-                        y42Var.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                m42Var2.J(i);
-                return;
-            default:
-                v3b v3bVar = y42Var.k2;
-                if (i == -100) {
-                    v3bVar.U(y42Var.o2, y42Var.t2);
-                    return;
-                } else if (i == -101) {
-                    y42Var.v2.callOnClick();
-                    return;
-                } else if (i == -102) {
-                    t7 t7Var = y42Var.x2;
-                    if (t7Var != null) {
-                        t7Var.callOnClick();
-                        return;
-                    }
-                    return;
-                } else if (i == -103) {
-                    v3bVar.U(y42Var.r2, y42Var.z2);
-                    return;
-                } else if (i != -1 && (m42Var = y42Var.m4) != null) {
-                    m42Var.J(i);
-                    return;
-                } else {
-                    y42Var.j2.getActionBarMenuOnItemClick().b(i);
-                    return;
-                }
-        }
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
     }
 }

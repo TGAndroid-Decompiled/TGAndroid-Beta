@@ -1,5 +1,7 @@
 package defpackage;
-
-import android.support.v4.media.session.a;
-public final class y17 extends a {
+public final class y17 {
+    public vh7 a;
+    public sje b;
+    public int c;
+    public boolean d;
 }

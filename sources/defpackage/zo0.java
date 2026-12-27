@@ -1,210 +1,326 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class zo0 implements cxc {
-    public final byte a;
+public final class zo0 extends yde {
+    public gb f;
+    public final xu h;
+    public final uu n;
+    public u4b r;
+    public u4b s;
+    public String w;
+    public final gb e = new gb(null, this.currentAccount, new f00(this, (byte) 17));
+    public final HashSet x = new HashSet();
+    public final HashSet y = new HashSet();
 
-    public zo0(yk1 yk1Var) {
-        this.a = (byte) 3;
+    public zo0(xu xuVar, uu uuVar) {
+        this.h = xuVar;
+        this.n = uuVar;
+    }
+
+    public static boolean s0(String str, String str2) {
+        if (str == null || str2 == null) {
+            return false;
+        }
+        String lowerCase = str.toLowerCase();
+        String lowerCase2 = str2.toLowerCase();
+        if (!lowerCase.startsWith(lowerCase2) && !de9.s(" ", lowerCase2, lowerCase) && !de9.s(".", lowerCase2, lowerCase)) {
+            String N3 = an.N3(lowerCase);
+            String N32 = an.N3(lowerCase2);
+            if (!N3.startsWith(N32) && !N3.contains(" ".concat(N32)) && !N3.contains(".".concat(N32))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
-    public final void a(Object obj) {
-        qh7 messageObject;
-        qh7 messageObject2;
-        int i;
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                if (view instanceof fb) {
-                    ((fb) view).setChecked(false);
-                    return;
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        View createView = super.createView(context);
+        this.fragmentView = createView;
+        qsd.h(ord.U6, getResourceProvider(), createView);
+        this.a.z1();
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 8));
+        t4b B = this.simpleActionBar.B();
+        this.s = B.b(2131296500, 2131232239, null, null, an.M(54.0f), qo6.M0(2131754873, null));
+        B.c(2131296496, 2131232123, an.M(54.0f), qo6.M0(2131751521, null));
+        t4b E = this.simpleActionBar.E();
+        getResourceProvider();
+        u4b a = E.a(0, 2131232517);
+        a.N();
+        a.H0 = new yo0(this);
+        this.r = a;
+        a.setSearchFieldHint(qo6.M0(2131745398, null));
+        this.r.setContentDescription(qo6.M0(2131745398, null));
+        this.a.l(new x(this, (byte) 7));
+        hmb hmbVar = new hmb(context, null, 1, null);
+        hmbVar.d.setText(qo6.M0(2131742265, null));
+        hmbVar.e.setVisibility(8);
+        hmbVar.e(false, false);
+        hmbVar.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(hmbVar, tzg.c(-1.0f, -1));
+        this.a.setEmptyView(hmbVar);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final oo9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final void h0(ArrayList arrayList, wde wdeVar) {
+        CharSequence charSequence;
+        TLRPC.WebPage webPage;
+        String str;
+        String str2;
+        TLRPC.MessageMedia messageMedia;
+        HashSet hashSet = this.y;
+        hashSet.clear();
+        boolean isEmpty = TextUtils.isEmpty(this.w);
+        gb gbVar = this.e;
+        if (isEmpty) {
+            ArrayList arrayList2 = gbVar.a;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                vh7 vh7Var = (vh7) obj;
+                String a = ib.a(vh7Var);
+                if (!TextUtils.isEmpty(a) && !a.startsWith("#") && !a.startsWith("$") && !a.startsWith("@")) {
+                    hashSet.add(a);
+                    int i2 = eb.b;
+                    lce M = lce.M(eb.class);
+                    M.A = 3;
+                    M.r = false;
+                    M.I = vh7Var;
+                    M.N(q0(vh7Var));
+                    arrayList.add(M);
                 }
-                return;
-            case 1:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                return;
-            case 2:
-                Boolean bool = (Boolean) obj;
-                return;
-            case 3:
-                yk1.n1((View) obj);
-                return;
-            case 4:
-                View view2 = (View) obj;
-                if ((view2 instanceof dg2) && (messageObject = ((dg2) view2).getMessageObject()) != null) {
-                    messageObject.M1 = true;
-                    messageObject.H = true;
-                    return;
-                }
-                return;
-            case 5:
-                View view3 = (View) obj;
-                if ((view3 instanceof dg2) && (messageObject2 = ((dg2) view3).getMessageObject()) != null) {
-                    messageObject2.M1 = true;
-                    return;
-                }
-                return;
-            case 6:
-                View view4 = (View) obj;
-                if (view4 instanceof qh9) {
-                    ((qh9) view4).c.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                View view5 = (View) obj;
-                view5.setAlpha(1.0f);
-                view5.setTranslationX(0.0f);
-                view5.setTranslationY(0.0f);
-                return;
-            case 8:
-                ((View) obj).setTranslationY(0.0f);
-                return;
-            case 9:
-                ((bn3) ((View) obj)).invalidate();
-                return;
-            case 10:
-                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
-                return;
-            case 11:
-                View view6 = (View) obj;
-                if (view6 instanceof b01) {
-                    ((b01) view6).getTextView().invalidate();
-                    return;
-                } else {
-                    view6.invalidate();
-                    return;
-                }
-            case 12:
-                ((View) obj).invalidate();
-                return;
-            case 13:
-                ((nh5) obj).a();
-                return;
-            case 14:
-                ((nh5) obj).b();
-                return;
-            case 15:
-                ((Boolean) obj).getClass();
-                return;
-            case 16:
-                Integer num = (Integer) obj;
-                return;
-            case 17:
-                View view7 = (View) obj;
-                if (view7 instanceof ce7) {
-                    ce7 ce7Var = (ce7) view7;
-                    ce7Var.b.invalidate();
-                    ce7Var.c.invalidate();
-                    return;
-                } else if (view7 instanceof qh9) {
-                    ((qh9) view7).c.invalidate();
-                    return;
-                } else {
-                    view7.invalidate();
-                    return;
-                }
-            case 18:
-                Long l = (Long) obj;
-                if (l != null && l.longValue() != Long.MAX_VALUE) {
-                    e T = LaunchActivity.T();
-                    if (T != null) {
-                        T.presentFragment(ProfileActivity.m3(l.longValue()));
-                        return;
+            }
+            charSequence = null;
+            if (!gbVar.f) {
+                arrayList.add(lce.q(arrayList.size(), 32));
+                arrayList.add(lce.q(arrayList.size(), 32));
+                arrayList.add(lce.q(arrayList.size(), 32));
+            }
+        } else {
+            charSequence = null;
+            ArrayList arrayList3 = gbVar.a;
+            int size2 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList3.get(i3);
+                i3++;
+                vh7 vh7Var2 = (vh7) obj2;
+                String a2 = ib.a(vh7Var2);
+                if (!TextUtils.isEmpty(a2) && !a2.startsWith("#") && !a2.startsWith("$") && !a2.startsWith("@")) {
+                    hashSet.add(a2);
+                    String L0 = an.L0(a2, true);
+                    e5f b = rf4.c().b(L0);
+                    TLRPC.Message message = vh7Var2.k;
+                    if (message != null && (messageMedia = message.media) != null) {
+                        webPage = messageMedia.webpage;
+                    } else {
+                        webPage = null;
                     }
-                    return;
-                }
-                cn.g3(new sy6((byte) 6));
-                return;
-            case 19:
-                SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                return;
-            case 20:
-                SurfaceTexture surfaceTexture3 = (SurfaceTexture) obj;
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                if (surfaceTexture3 != null) {
-                    surfaceTexture3.release();
-                    return;
-                }
-                return;
-            case 21:
-                Boolean bool2 = (Boolean) obj;
-                RectF rectF = ProfileActivity.o7;
-                return;
-            case 22:
-                View view8 = (View) obj;
-                if (view8 instanceof qh9) {
-                    ((qh9) view8).d.a(false, true);
-                    return;
-                }
-                return;
-            case 23:
-                HashSet hashSet = (HashSet) obj;
-                String str = uo6.D0().B.f;
-                hashSet.addAll(ru9.j0());
-                SharedPreferences.Editor edit = cq7.g1().edit();
-                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
-                    edit.remove("translate_button_restricted_languages");
-                } else {
-                    edit.putStringSet("translate_button_restricted_languages", hashSet);
-                }
-                edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                ru9.s = false;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    try {
-                        cq7.w1(i2).o4.g();
-                    } catch (Exception unused) {
+                    if (webPage != null && !TextUtils.isEmpty(webPage.site_name)) {
+                        str = webPage.site_name;
+                    } else if (b != null && !TextUtils.isEmpty(b.d)) {
+                        str = b.d;
+                    } else {
+                        str = null;
+                    }
+                    if (webPage != null && !TextUtils.isEmpty(webPage.title)) {
+                        str2 = webPage.title;
+                    } else {
+                        str2 = null;
+                    }
+                    if (s0(L0, this.w) || s0(str, this.w) || s0(str2, this.w)) {
+                        String str3 = this.w;
+                        int i4 = eb.b;
+                        lce M2 = lce.M(eb.class);
+                        M2.A = 3;
+                        M2.r = false;
+                        M2.I = vh7Var2;
+                        M2.n = str3;
+                        M2.N(q0(vh7Var2));
+                        arrayList.add(M2);
                     }
                 }
-                return;
-            case 24:
-                v28 e = v28.e();
-                if (((Boolean) obj).booleanValue()) {
-                    i = 101;
-                } else {
-                    i = 102;
+            }
+            ArrayList arrayList4 = this.f.a;
+            int size3 = arrayList4.size();
+            int i5 = 0;
+            while (i5 < size3) {
+                Object obj3 = arrayList4.get(i5);
+                i5++;
+                vh7 vh7Var3 = (vh7) obj3;
+                String a3 = ib.a(vh7Var3);
+                if (!TextUtils.isEmpty(a3) && !a3.startsWith("#") && !a3.startsWith("$") && !a3.startsWith("@")) {
+                    hashSet.add(a3);
+                    String str4 = this.w;
+                    int i6 = eb.b;
+                    lce M3 = lce.M(eb.class);
+                    M3.A = 3;
+                    M3.r = false;
+                    M3.I = vh7Var3;
+                    M3.n = str4;
+                    M3.N(q0(vh7Var3));
+                    arrayList.add(M3);
                 }
-                e.k(i, 4);
-                return;
-            case 25:
-                View view9 = (View) obj;
-                view9.setScaleX(1.0f);
-                view9.setScaleY(1.0f);
-                return;
-            case 26:
-                String str2 = (String) obj;
-                return;
-            case 27:
-                View view10 = (View) obj;
-                if (view10 instanceof nlb) {
-                    ((nlb) view10).a(true);
-                    return;
-                }
-                return;
-            default:
-                View view11 = (View) obj;
-                if (view11 instanceof nlb) {
-                    ((nlb) view11).c(true);
-                    return;
-                }
-                return;
+            }
+            if (!this.f.f) {
+                arrayList.add(lce.q(arrayList.size(), 32));
+                arrayList.add(lce.q(arrayList.size(), 32));
+                arrayList.add(lce.q(arrayList.size(), 32));
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            arrayList.add(lce.E(charSequence));
         }
     }
 
-    public zo0(byte b) {
-        this.a = b;
+    @Override
+    public final CharSequence i0() {
+        return qo6.M0(2131742285, null);
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void j0(lce lceVar, View view) {
+        if (lceVar.J(eb.class)) {
+            if (this.simpleActionBar.M()) {
+                o0(lceVar, view);
+                return;
+            }
+            finishFragment();
+            this.n.a(ib.a((vh7) lceVar.I));
+        }
+    }
+
+    @Override
+    public final boolean k0(lce lceVar, View view) {
+        if (lceVar.J(eb.class)) {
+            o0(lceVar, view);
+            return true;
+        }
+        return false;
+    }
+
+    public final void n0() {
+        this.simpleActionBar.L();
+        this.x.clear();
+        an.e0(this.a, new wo0((byte) 0));
+    }
+
+    public final void o0(lce lceVar, View view) {
+        fb fbVar = (fb) view;
+        vh7 vh7Var = (vh7) lceVar.I;
+        boolean q0 = q0(vh7Var);
+        HashSet hashSet = this.x;
+        boolean z = false;
+        if (q0) {
+            if (vh7Var != null) {
+                hashSet.remove(Integer.valueOf(vh7Var.i1()));
+            }
+            fbVar.setChecked(false);
+        } else {
+            if (vh7Var != null) {
+                hashSet.add(Integer.valueOf(vh7Var.i1()));
+            }
+            fbVar.setChecked(true);
+        }
+        this.simpleActionBar.Z(hashSet.size(), this.simpleActionBar.M());
+        boolean isEmpty = hashSet.isEmpty();
+        n4b n4bVar = this.simpleActionBar;
+        if (isEmpty) {
+            n4bVar.L();
+        } else {
+            n4bVar.h0();
+        }
+        u4b u4bVar = this.s;
+        if (hashSet.size() == 1) {
+            z = true;
+        }
+        an.U3(u4bVar, z, true);
+    }
+
+    @Override
+    public final boolean onBackPressed(boolean z) {
+        n4b n4bVar = this.simpleActionBar;
+        if (n4bVar != null && n4bVar.M()) {
+            if (z) {
+                n0();
+                return false;
+            }
+            return false;
+        }
+        return super.onBackPressed(z);
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.e.a();
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        this.e.c();
+    }
+
+    public final void p0() {
+        HashSet hashSet = this.x;
+        if (hashSet.size() != 1) {
+            return;
+        }
+        long e = mfe.h(this.currentAccount).e();
+        int intValue = ((Integer) hashSet.iterator().next()).intValue();
+        finishFragment();
+        xu xuVar = this.h;
+        if (xuVar != null) {
+            xuVar.run();
+        }
+        an.i3(new xo0(e, intValue, (byte) 0), 80L);
+    }
+
+    public final boolean q0(vh7 vh7Var) {
+        if (vh7Var != null) {
+            if (this.x.contains(Integer.valueOf(vh7Var.i1()))) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void r0(HashSet hashSet) {
+        kq7.w1(this.currentAccount).X(new ArrayList(hashSet), null, null, mfe.h(this.currentAccount).e(), 0, true, 0);
+        this.e.b(new ArrayList(hashSet));
+        gb gbVar = this.f;
+        if (gbVar != null) {
+            gbVar.b(new ArrayList(hashSet));
+        }
+        this.x.clear();
+        this.simpleActionBar.L();
+        this.a.j3.O(true);
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,17 +1,33 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class g21 implements Comparator {
-    public final byte a;
-    public final Object b;
+import java.util.LinkedHashMap;
+public final class g21 {
+    public final long a;
+    public int b;
+    public e21 c;
+    public e21 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    public g21(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public g21(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final int compare(java.lang.Object r13, java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g21.compare(java.lang.Object, java.lang.Object):int");
+    public final boolean a() {
+        if (this.h != null) {
+            for (o21 o21Var : this.k.values()) {
+                if (o21Var.i == null) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
     }
 }

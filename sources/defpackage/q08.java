@@ -1,19 +1,18 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class q08 {
-    public final int a;
-    public final boolean b;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int e = 1;
-    public int f = 10;
-    public boolean g;
+    public float a;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public float f;
+    public float g;
     public boolean h;
-    public boolean i;
-
-    public q08(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
 }

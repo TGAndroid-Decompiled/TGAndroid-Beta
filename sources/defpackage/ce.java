@@ -13,8 +13,8 @@ public final class ce {
     public CharSequence d;
     public View e;
     public CharSequence f;
-    public gm0 g;
-    public cf7 h;
+    public dm0 g;
+    public if7 h;
     public ListAdapter i;
     public DialogInterface.OnClickListener j;
     public View k;

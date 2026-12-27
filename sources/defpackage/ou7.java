@@ -1,32 +1,24 @@
 package defpackage;
-public final class ou7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        boolean z;
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        if (this.b <= f4 + 0.5f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.e = 0.0f;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ou7 extends c4 {
+    public static final Parcelable.Creator<ou7> CREATOR = new bdf((byte) 5);
+    public final int a;
+    public final boolean b;
+
+    public ou7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
-        }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        g6h.s(parcel, r);
     }
 }

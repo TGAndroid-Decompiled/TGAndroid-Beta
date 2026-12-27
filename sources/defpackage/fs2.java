@@ -1,45 +1,39 @@
 package defpackage;
-public final class fs2 implements ks7 {
-    public final byte a;
-    public final ef b;
-    public final long c;
-    public final boolean d;
-    public final r28 e;
 
-    public fs2(r28 r28Var, ef efVar, long j, boolean z, byte b) {
-        this.a = b;
-        this.e = r28Var;
-        this.b = efVar;
-        this.c = j;
-        this.d = z;
+import android.view.View;
+import java.io.Serializable;
+public final class fs2 implements ohe, phe, s78, rs7 {
+    public final is2 a;
+
+    public fs2(is2 is2Var) {
+        this.a = is2Var;
     }
 
     @Override
-    public final void run(long j) {
-        byte b = this.a;
-        boolean z = this.d;
-        long j2 = this.c;
-        ef efVar = this.b;
-        r28 r28Var = this.e;
-        switch (b) {
-            case 0:
-                hs2 hs2Var = (hs2) r28Var;
-                efVar.dismiss();
-                if (j != 0) {
-                    hs2Var.b = -j;
-                    hs2Var.c = hs2Var.getMessagesController().O0(Long.valueOf(j));
-                    hs2Var.h0(j2, z);
-                    return;
-                }
-                return;
-            default:
-                ot2 ot2Var = (ot2) r28Var;
-                efVar.dismiss();
-                if (j != 0) {
-                    ot2Var.B0(cq7.w1(ot2Var.a).O0(Long.valueOf(j)), j2, z);
-                    return;
-                }
-                return;
-        }
+    public final w9f D1(View view, w9f w9fVar) {
+        t26 f = w9fVar.a.f(519);
+        this.a.e.setPadding(0, f.b, 0, f.d);
+        return w9f.b;
+    }
+
+    @Override
+    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.l0(lceVar, view));
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.k0((lce) obj);
+    }
+
+    @Override
+    public final void p(boolean z) {
+        is2 is2Var = this.a;
+        is2Var.finishFragment();
+        is2Var.getNotificationCenter().k(e38.L2, Long.valueOf(-is2Var.c), null, is2Var.M, Boolean.valueOf(z));
     }
 }

@@ -1,96 +1,108 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class lcb extends Drawable {
-    public Drawable g;
-    public int h;
-    public int i;
-    public final Paint b = new Paint(1);
-    public final Shader[] c = new Shader[2];
-    public final Matrix d = new Matrix();
-    public final io e = new io(1.0f, new gab(this, (byte) 6), 0, 420, k93.h);
-    public final RectF f = new RectF();
-    public final boolean a = true;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class lcb extends fpe {
+    public final geb c0;
 
-    public final void a(int i, int i2) {
-        if (this.h == i && this.i == i2) {
+    public lcb(geb gebVar, Context context) {
+        super(context, null);
+        this.c0 = gebVar;
+    }
+
+    @Override
+    public final void F(View view, float f) {
+        View view2;
+        l85 l85Var;
+        l85 l85Var2;
+        ocb ocbVar;
+        ocb ocbVar2;
+        ocb ocbVar3;
+        if (getMeasuredWidth() <= 0) {
+            view.setTranslationX(f);
             return;
         }
-        Shader[] shaderArr = this.c;
-        shaderArr[0] = shaderArr[1];
-        if (!this.a) {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        } else {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new RadialGradient(0.0f, 0.0f, cn.M(340.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
+        geb gebVar = this.c0;
+        view.setTranslationX(((-i) * 2.0f * gebVar.v0) + f);
+        float f2 = 0.0f;
+        if (i <= 0.0f) {
+            f2 = view.getMeasuredWidth();
         }
-        this.e.f(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        rectF.right = rectF.width() + rectF.left;
-        int i = 0;
-        float f = this.e.f(false, 1.0f);
-        while (true) {
-            Shader[] shaderArr = this.c;
-            if (i >= shaderArr.length) {
-                break;
-            }
-            if (shaderArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.25d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.d;
-                    matrix.reset();
-                    if (this.a) {
-                        matrix.postTranslate(rectF.centerX(), cn.M(145.0f));
-                    } else {
-                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
-                    }
-                    shaderArr[i].setLocalMatrix(matrix);
-                    Shader shader = shaderArr[i];
-                    Paint paint = this.b;
-                    paint.setShader(shader);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+        view.setPivotX(f2);
+        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
+        view.setScaleX(1.0f - Math.abs(0.25f * i));
+        view.setRotationY(i * 10.0f);
+        if (view instanceof FrameLayout) {
+            FrameLayout frameLayout = (FrameLayout) view;
+            if (frameLayout.getChildCount() > 0) {
+                view2 = frameLayout.getChildAt(0);
+                l85Var = gebVar.W1;
+                if (l85Var != null && view2 == l85Var.S1 && (ocbVar3 = l85Var.Y1) != null) {
+                    ocbVar3.invalidate();
                 }
+                if (view2 == gebVar.S1 && (ocbVar2 = gebVar.Y1) != null) {
+                    ocbVar2.invalidate();
+                }
+                l85Var2 = gebVar.X1;
+                if (l85Var2 == null && view2 == l85Var2.S1 && (ocbVar = l85Var2.Y1) != null) {
+                    ocbVar.invalidate();
+                    return;
+                }
+                return;
             }
-            i++;
         }
-        if (this.g != null) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), cn.M(145.0f));
-            h9b.a(canvas, 0, this.g, rectF.width(), cn.M(290.0f), 2.0f, 1.0f);
-            canvas.restore();
+        view2 = null;
+        l85Var = gebVar.W1;
+        if (l85Var != null) {
+            ocbVar3.invalidate();
+        }
+        if (view2 == gebVar.S1) {
+            ocbVar2.invalidate();
+        }
+        l85Var2 = gebVar.X1;
+        if (l85Var2 == null) {
         }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void G() {
+        super.G();
+        int i = this.b;
+        geb gebVar = this.c0;
+        boolean z = false;
+        if (i != gebVar.B1(false)) {
+            if (this.b > gebVar.B1(false)) {
+                z = true;
+            }
+            an.h3(new vc8((byte) 16, this, z));
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        geb gebVar = this.c0;
+        canvas.clipRect(gebVar.v0, -getHeight(), getWidth() - gebVar.v0, getHeight() << 1);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean f(MotionEvent motionEvent) {
+        idb idbVar = this.c0.c3;
+        if (idbVar != null && !idbVar.c(0)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth() - (this.c0.v0 << 1));
     }
 }

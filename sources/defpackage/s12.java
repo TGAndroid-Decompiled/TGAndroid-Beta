@@ -1,407 +1,368 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
-import android.widget.TextView;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.webkit.MimeTypeMap;
 import java.io.File;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.StickersActivity;
-public final class s12 implements o84 {
-    public final ChatActivityEnterView a;
+public abstract class s12 extends o04 {
+    public xd1 i2;
+    public final ChatActivityEnterView j2;
 
-    public s12(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public s12(ChatActivityEnterView chatActivityEnterView, Context context, krd krdVar) {
+        super(context, krdVar);
+        this.j2 = chatActivityEnterView;
     }
 
     @Override
-    public final boolean A() {
-        return this.a.r4;
-    }
-
-    public final void B(View view, Object obj, String str, Object obj2, boolean z, int i, int i2, l17 l17Var, boolean z2) {
-        f22 f22Var;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        f22 f22Var2 = chatActivityEnterView.J0;
-        wx1 wx1Var = chatActivityEnterView.H3;
-        lx1 lx1Var = chatActivityEnterView.N3;
-        if (lx1Var != null && wx1Var != null && lx1Var.f) {
-            wx1Var.Gc();
-        } else if (d() && i == 0) {
-            el.I(chatActivityEnterView.G3, wx1Var.a(), new p12(this, view, obj, str, obj2, l17Var, z2), chatActivityEnterView.N4);
-        } else if (chatActivityEnterView.K0 > 0 && !d()) {
-            y12 y12Var = chatActivityEnterView.R3;
-            if (y12Var != null) {
-                if (view != null) {
-                    f22Var = view;
-                } else {
-                    f22Var = f22Var2;
-                }
-                y12Var.M0(f22Var, ((q4b) f22Var2.c).getText(), true);
-            }
-        } else {
-            el.X(chatActivityEnterView.U, chatActivityEnterView.I3, 1, new my1(this, obj, l17Var, z, i, i2, z2, str, obj2));
+    public final void F() {
+        t12 t12Var = this.j2.R3;
+        if (t12Var != null) {
+            t12Var.d1();
         }
     }
 
     @Override
-    public final long a() {
-        return this.a.I3;
-    }
-
-    @Override
-    public final boolean b() {
-        wx1 wx1Var = this.a.H3;
-        if (wx1Var != null && wx1Var.S4()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        r12 r12Var = chatActivityEnterView.S3;
-        if (r12Var != null && !r12Var.L) {
-            r12Var.m1.b(stickerSet, inputStickerSet);
-            return;
-        }
-        e eVar = chatActivityEnterView.H3;
-        if (eVar == null) {
-            eVar = LaunchActivity.R();
-        }
-        e eVar2 = eVar;
-        if (eVar2 != null && chatActivityEnterView.G3 != null) {
-            if (stickerSet != null) {
-                inputStickerSet = new TLRPC.TL_inputStickerSetID();
-                inputStickerSet.access_hash = stickerSet.access_hash;
-                inputStickerSet.id = stickerSet.id;
-            }
-            jnb jnbVar = new jnb(chatActivityEnterView.G3, eVar2, inputStickerSet, null, chatActivityEnterView, chatActivityEnterView.N4);
-            eVar2.showDialog(jnbVar);
-            if (z) {
-                jnbVar.D0();
-            }
+    public final void G() {
+        t12 t12Var = this.j2.R3;
+        if (t12Var != null) {
+            t12Var.c();
         }
     }
 
-    @Override
-    public final boolean d() {
-        wx1 wx1Var = this.a.H3;
-        if (wx1Var != null && wx1Var.c8()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-        File file;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        wx1 wx1Var = chatActivityEnterView.H3;
-        if (wx1Var != null) {
-            PhotoViewer.r0().U1(null, wx1Var, wx1Var.Ma);
-            if (obj instanceof TLRPC.Document) {
-                mk4.I(chatActivityEnterView.U);
-                file = mk4.L((TLRPC.Document) obj);
-            } else {
-                file = null;
-            }
-            if (file != null) {
-                File file2 = new File(mk4.B(4), file.getName());
-                if (!file.exists()) {
-                    if (file2.exists()) {
-                        file = file2;
-                    } else {
-                        return;
-                    }
-                }
-                ArrayList arrayList = new ArrayList();
-                l17 l17Var = new l17(0, file.getAbsolutePath(), 0, false, 0, 0);
-                l17Var.a = null;
-                l17Var.b = true;
-                arrayList.add(l17Var);
-                PhotoViewer.r0().p1(arrayList, 0, 12, false, new q12(this, obj, obj2, l17Var), chatActivityEnterView.H3);
-            }
-        }
-    }
-
-    @Override
-    public final int f() {
-        int threadMessageId;
-        threadMessageId = this.a.getThreadMessageId();
-        return threadMessageId;
-    }
-
-    @Override
-    public final void g(aqc aqcVar) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        e eVar = chatActivityEnterView.H3;
-        if (eVar == null) {
-            eVar = LaunchActivity.R();
-        }
-        e eVar2 = eVar;
-        if (eVar2 != null) {
-            chatActivityEnterView.S3 = new r12(this, chatActivityEnterView.getContext(), eVar2, aqcVar, chatActivityEnterView.N4);
-            y12 y12Var = chatActivityEnterView.R3;
-            if (y12Var != null) {
-                y12Var.l(true);
-            }
-            eVar2.showDialog(chatActivityEnterView.S3);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (chatActivityEnterView.I3 == yuc.h(chatActivityEnterView.U).e()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        i57.e0(chatActivityEnterView.U).j2(chatActivityEnterView.G3, stickerSetCovered, 0, chatActivityEnterView.H3, false, false);
-    }
-
-    @Override
-    public final void j(int i) {
+    public final void K(Uri uri, String str) {
         boolean z;
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.f2(i, true);
-        if (i != 0) {
-            if (i == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            chatActivityEnterView.g2(true, true, false, z);
-        }
-        if (chatActivityEnterView.q4 && chatActivityEnterView.J2 == 2) {
-            chatActivityEnterView.S();
-        }
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final boolean l() {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        TextView textView = chatActivityEnterView.P8;
-        if (textView == null) {
-            textView = chatActivityEnterView.I0;
-        }
-        if (textView == null || textView.length() == 0) {
-            return false;
-        }
-        textView.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        EditText editText = chatActivityEnterView.P8;
-        if (editText == null) {
-            editText = chatActivityEnterView.I0;
-        }
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            try {
-                chatActivityEnterView.K3 = (byte) 2;
-                CharSequence m = s24.m(str, editText.getPaint().getFontMetricsInt(), false, null, 0);
-                editText.setText(editText.getText().insert(selectionEnd, m));
-                int length = selectionEnd + m.length();
-                editText.setSelection(length, length);
-            } catch (Exception e) {
-                rk4.g(e, true);
-            }
-        } finally {
-            chatActivityEnterView.K3 = (byte) 0;
-        }
-    }
-
-    @Override
-    public final void n() {
-        Activity activity;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        wx1 wx1Var = chatActivityEnterView.H3;
-        if (wx1Var != null && (activity = chatActivityEnterView.G3) != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, chatActivityEnterView.N4, activity);
-            String M0 = uo6.M0(2131751991, null);
-            ef efVar = alertDialog$Builder.a;
-            efVar.V = M0;
-            efVar.X = uo6.M0(2131751992, null);
-            alertDialog$Builder.j(uo6.M0(2131752022, null), new ye1(this, (byte) 14));
-            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-            wx1Var.showDialog(efVar);
-        }
-    }
-
-    @Override
-    public final float o() {
-        return this.a.A0;
-    }
-
-    @Override
-    public final void p() {
-        e eVar = this.a.H3;
-        if (eVar == null) {
-            eVar = LaunchActivity.R();
-        }
-        eVar.showDialog(new a19(eVar, 11, false));
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        i57.e0(chatActivityEnterView.U).j2(chatActivityEnterView.G3, stickerSetCovered, 2, chatActivityEnterView.H3, false, false);
-    }
-
-    @Override
-    public final void r(int i) {
-        boolean z;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.R3.w();
-        y12 y12Var = chatActivityEnterView.R3;
-        if (i == 3) {
+        rx1 rx1Var = this.j2.H3;
+        if (rx1Var != null && rx1Var.B()) {
             z = true;
         } else {
             z = false;
         }
-        y12Var.u1(z);
-        chatActivityEnterView.post(chatActivityEnterView.k4);
+        Utilities.e.b(new dr1(this, uri, an.r0(MimeTypeMap.getSingleton().getExtensionFromMimeType(str), z), (byte) 9));
     }
 
-    @Override
-    public final void s(ArrayList arrayList) {
-        wx1 wx1Var = this.a.H3;
-        if (wx1Var != null) {
-            wx1Var.presentFragment(new StickersActivity(5, arrayList));
-        }
-    }
-
-    @Override
-    public final void t() {
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-        B(view, obj, str, obj2, z, i, i2, null, false);
-    }
-
-    @Override
-    public final void v() {
-        wx1 wx1Var = this.a.H3;
-        if (wx1Var != null) {
-            wx1Var.presentFragment(new StickersActivity(0, null));
-        }
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        r04 r04Var = chatActivityEnterView.P8;
-        if (r04Var == null) {
-            r04Var = chatActivityEnterView.I0;
-        }
-        cn.g3(new qv0(this, r04Var, str, document, j, z));
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, mh7 mh7Var, boolean z, int i) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        f22 f22Var = chatActivityEnterView.J0;
-        if (!chatActivityEnterView.o9) {
-            r12 r12Var = chatActivityEnterView.S3;
-            if (r12Var != null) {
-                r12Var.dismiss();
-                chatActivityEnterView.S3 = null;
-            }
-            if (chatActivityEnterView.K0 > 0 && !d()) {
-                y12 y12Var = chatActivityEnterView.R3;
-                if (y12Var != null) {
-                    if (view == null) {
-                        view = f22Var;
-                    }
-                    y12Var.M0(view, ((q4b) f22Var.c).getText(), true);
-                    return;
-                }
+    public final void L(File file, ArrayList arrayList) {
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        rx1 rx1Var = chatActivityEnterView.H3;
+        if (rx1Var != null && rx1Var.getParentActivity() != null) {
+            t17 t17Var = (t17) arrayList.get(0);
+            if (chatActivityEnterView.r3) {
+                an.x1(this);
+                an.i3(new q12(this, arrayList, file, (byte) 0), 100L);
                 return;
             }
-            if (chatActivityEnterView.r4) {
-                if (chatActivityEnterView.J2 != 0) {
-                    chatActivityEnterView.f2(0, true);
-                    o12 o12Var = chatActivityEnterView.Y0;
-                    long j = -1;
-                    if (document != null) {
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= document.attributes.size()) {
-                                break;
-                            }
-                            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i2);
-                            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                                TLRPC.InputStickerSet inputStickerSet = documentAttribute.stickerset;
-                                if (!(inputStickerSet instanceof TLRPC.TL_inputStickerSetEmpty)) {
-                                    j = inputStickerSet.id;
-                                }
-                            } else {
-                                i2++;
+            PhotoViewer.s0().U1(null, rx1Var, chatActivityEnterView.N4);
+            PhotoViewer.s0().p1(arrayList, 0, 2, false, new r12(this, t17Var, file), chatActivityEnterView.H3);
+        }
+    }
+
+    public final void M(hk3 hk3Var, boolean z, int i, int i2) {
+        vh7 threadMessage;
+        vh7 threadMessage2;
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        rx1 rx1Var = chatActivityEnterView.H3;
+        vj7 vj7Var = chatActivityEnterView.P0;
+        hna hnaVar = null;
+        if (vj7Var != null) {
+            vj7Var.f(true);
+            chatActivityEnterView.P0 = null;
+        }
+        gx1 gx1Var = chatActivityEnterView.N3;
+        if (gx1Var != null && rx1Var != null && gx1Var.f) {
+            rx1Var.Jc();
+            return;
+        }
+        o26 o26Var = (o26) hk3Var.b;
+        boolean hasMimeType = o26Var.getDescription().hasMimeType("image/gif");
+        k5 k5Var = chatActivityEnterView.V;
+        if (hasMimeType) {
+            Uri c = o26Var.c();
+            long j = chatActivityEnterView.I3;
+            vh7 vh7Var = chatActivityEnterView.L3;
+            threadMessage2 = chatActivityEnterView.getThreadMessage();
+            gx1 gx1Var2 = chatActivityEnterView.N3;
+            if (rx1Var != null) {
+                hnaVar = rx1Var.h7();
+            }
+            wpa.S(k5Var, null, null, c, null, "image/gif", j, vh7Var, threadMessage2, null, gx1Var2, z, hk3Var, hnaVar);
+        } else {
+            Uri c2 = o26Var.c();
+            long j2 = chatActivityEnterView.I3;
+            vh7 vh7Var2 = chatActivityEnterView.L3;
+            threadMessage = chatActivityEnterView.getThreadMessage();
+            if (rx1Var != null) {
+                hnaVar = rx1Var.h7();
+            }
+            wpa.X(k5Var, c2, j2, vh7Var2, threadMessage, hk3Var, null, z, 0, hnaVar);
+        }
+        t12 t12Var = chatActivityEnterView.R3;
+        if (t12Var != null) {
+            t12Var.o(null, true, i, i2, 0L);
+        }
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(android.view.KeyEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s12.dispatchKeyEvent(android.view.KeyEvent):boolean");
+    }
+
+    @Override
+    public final krd getResourcesProvider() {
+        return this.j2.N4;
+    }
+
+    @Override
+    public final void o(ActionMode actionMode, Menu menu) {
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        rx1 rx1Var = chatActivityEnterView.H3;
+        if (rx1Var != null) {
+            rx1Var.extendActionMode(menu);
+        } else {
+            chatActivityEnterView.H0(menu);
+        }
+    }
+
+    @Override
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        boolean z;
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        if (onCreateInputConnection == null) {
+            return null;
+        }
+        try {
+            float f = ChatActivityEnterView.s9;
+            if (chatActivityEnterView.T2 != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (!z && !chatActivityEnterView.o9) {
+                q14.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
+            } else {
+                q14.b(editorInfo, null);
+            }
+            return lxg.a(onCreateInputConnection, editorInfo, new ue1(this, (byte) 15));
+        } catch (Throwable th) {
+            mk4.g(th, true);
+            return onCreateInputConnection;
+        }
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        boolean z;
+        boolean z2;
+        boolean z3 = true;
+        if (getMeasuredWidth() == 0 && getMeasuredHeight() == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        chatActivityEnterView.W = z;
+        super.onMeasure(i, i2);
+        if (chatActivityEnterView.W) {
+            int lineCount = getLineCount();
+            chatActivityEnterView.a0 = lineCount;
+            if (lineCount > 2 && !TextUtils.isEmpty(getText().toString().trim())) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            chatActivityEnterView.j2(z2);
+            if (chatActivityEnterView.a0 <= 2 || TextUtils.isEmpty(getText().toString().trim())) {
+                z3 = false;
+            }
+            chatActivityEnterView.q2(z3);
+        }
+        chatActivityEnterView.W = false;
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        t12 t12Var = this.j2.R3;
+        if (t12Var != null) {
+            t12Var.z();
+        }
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        boolean z;
+        y66 y66Var;
+        p02 p02Var;
+        super.onSelectionChanged(i, i2);
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        t12 t12Var = chatActivityEnterView.R3;
+        if (t12Var != null) {
+            t12Var.m();
+        }
+        oz1 oz1Var = chatActivityEnterView.U0;
+        if (oz1Var != null) {
+            if (chatActivityEnterView.H3 != null && (p02Var = chatActivityEnterView.I0) != null && p02Var.getSelectionEnd() != chatActivityEnterView.I0.getSelectionStart()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (oz1Var.x != z) {
+                oz1Var.x = z;
+                oz1Var.invalidate();
+            }
+            if (!z && (y66Var = chatActivityEnterView.Q8) != null) {
+                y66Var.v();
+                chatActivityEnterView.Q8 = null;
+            }
+        }
+    }
+
+    @Override
+    public boolean onTextContextMenuItem(int i) {
+        if (i == 16908322) {
+            ChatActivityEnterView chatActivityEnterView = this.j2;
+            chatActivityEnterView.P2 = true;
+            ClipData primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip();
+            if (primaryClip != null && primaryClip.getItemCount() == 1 && primaryClip.getDescription().hasMimeType("image/*") && chatActivityEnterView.T2 == null) {
+                K(primaryClip.getItemAt(0).getUri(), primaryClip.getDescription().getMimeType(0));
+            }
+        }
+        return super.onTextContextMenuItem(i);
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        if (!chatActivityEnterView.w4 && chatActivityEnterView.t4 == null) {
+            if (!chatActivityEnterView.D0 && !chatActivityEnterView.Y0()) {
+                xd1 xd1Var = this.i2;
+                if (xd1Var == null) {
+                    xd1Var = new xd1(this);
+                    this.i2 = xd1Var;
+                    xd1Var.h = new Runnable(this) {
+                        public final s12 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void run() {
+                            byte b = r2;
+                            s12 s12Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    ChatActivityEnterView chatActivityEnterView2 = s12Var.j2;
+                                    float f = ChatActivityEnterView.s9;
+                                    chatActivityEnterView2.p2();
+                                    return;
+                                default:
+                                    ChatActivityEnterView chatActivityEnterView3 = s12Var.j2;
+                                    chatActivityEnterView3.d4 = false;
+                                    chatActivityEnterView3.v1();
+                                    return;
                             }
                         }
-                    }
-                    o12Var.q(j, true);
-                    chatActivityEnterView.Y0.z();
+                    };
                 }
-                chatActivityEnterView.g2(false, true, false, true);
-            }
-            chatActivityEnterView.e(document, str, obj, mh7Var, false, z, i, 0);
-            if (im3.B(chatActivityEnterView.I3) && qh7.E3(document, false)) {
-                cq7.w1(chatActivityEnterView.V.a).K4(obj, document);
-            }
-        }
-    }
+                int measuredWidth = getMeasuredWidth();
+                int measuredHeight = getMeasuredHeight();
+                RectF rectF = an.P;
+                rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+                xd1Var.i = false;
+                xd1Var.c = 0;
+                xd1Var.a(rectF);
+                return this.i2.b(motionEvent);
+            } else if (chatActivityEnterView.Z0() && motionEvent.getAction() == 0) {
+                if (chatActivityEnterView.J2 != 0) {
+                    chatActivityEnterView.f2(0, false);
+                    chatActivityEnterView.Y0.r(false);
+                    requestFocus();
+                }
+                if (an.D) {
+                    i = 0;
+                } else {
+                    i = 2;
+                }
+                chatActivityEnterView.o2(i, 0, true, true);
+                if (chatActivityEnterView.r4) {
+                    chatActivityEnterView.g2(false, true, false, true);
+                    chatActivityEnterView.d4 = true;
+                    an.i3(new Runnable(this) {
+                        public final s12 b;
 
-    @Override
-    public final void y(long j) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        wx1 wx1Var = chatActivityEnterView.H3;
-        if (wx1Var != null) {
-            if (cn.S1()) {
-                chatActivityEnterView.Q0(false);
-            }
-            up5 up5Var = new up5(j);
-            up5Var.q0(chatActivityEnterView.V2);
-            wx1Var.presentFragment(up5Var);
-        }
-    }
+                        {
+                            this.b = this;
+                        }
 
-    @Override
-    public final boolean z() {
-        if (this.a.J2 != 0) {
-            return true;
+                        @Override
+                        public final void run() {
+                            byte b = r2;
+                            s12 s12Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    ChatActivityEnterView chatActivityEnterView2 = s12Var.j2;
+                                    float f = ChatActivityEnterView.s9;
+                                    chatActivityEnterView2.p2();
+                                    return;
+                                default:
+                                    ChatActivityEnterView chatActivityEnterView3 = s12Var.j2;
+                                    chatActivityEnterView3.d4 = false;
+                                    chatActivityEnterView3.v1();
+                                    return;
+                            }
+                        }
+                    }, 200L);
+                    return true;
+                }
+                chatActivityEnterView.v1();
+                return true;
+            } else {
+                try {
+                    return super.onTouchEvent(motionEvent);
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
+            }
         }
         return false;
+    }
+
+    @Override
+    public final boolean requestFocus(int i, Rect rect) {
+        ChatActivityEnterView chatActivityEnterView = this.j2;
+        if (!chatActivityEnterView.D0 && !chatActivityEnterView.Y0()) {
+            return false;
+        }
+        return super.requestFocus(i, rect);
+    }
+
+    @Override
+    public final boolean requestRectangleOnScreen(Rect rect) {
+        rect.bottom = an.M(1000.0f) + rect.bottom;
+        return super.requestRectangleOnScreen(rect);
+    }
+
+    @Override
+    public void setOffsetY(float f) {
+        super.setOffsetY(f);
+        b6b b6bVar = this.j2.e2;
+        if (b6bVar.getForeground() != null) {
+            b6bVar.invalidateDrawable(b6bVar.getForeground());
+        }
     }
 }

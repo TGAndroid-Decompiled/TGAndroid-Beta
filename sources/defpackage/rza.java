@@ -1,111 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class rza extends tn9 {
-    public final Context c;
-    public final a1b d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rza extends AnimatorListenerAdapter {
+    public final byte a;
+    public final s1b b;
 
-    public rza(a1b a1bVar, Context context) {
-        this.d = a1bVar;
-        this.c = context;
+    public rza(s1b s1bVar, byte b) {
+        this.a = b;
+        this.b = s1bVar;
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        p0b[] p0bVarArr = this.d.i1;
-        if (p0bVarArr[5].a.size() == 0 && !p0bVarArr[5].g) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        p0b[] p0bVarArr = this.d.i1;
-        if (p0bVarArr[5].a.size() == 0 && !p0bVarArr[5].g) {
-            return 1;
-        }
-        return p0bVarArr[5].a.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        return i;
-    }
-
-    @Override
-    public final int d(int i) {
-        p0b[] p0bVarArr = this.d.i1;
-        if (p0bVarArr[5].a.size() == 0 && !p0bVarArr[5].g) {
-            return 11;
-        }
-        return 12;
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        char c;
-        if (vo9Var.f == 12) {
-            a1b a1bVar = this.d;
-            qh7 qh7Var = (qh7) a1bVar.i1[5].a.get(i);
-            TLRPC.Document I0 = qh7Var.I0();
-            if (I0 != null) {
-                View view = vo9Var.a;
-                if (view instanceof r13) {
-                    r13 r13Var = (r13) view;
-                    r13Var.d(qh7Var.k.date, qh7Var, I0);
-                    boolean z = false;
-                    if (a1bVar.r1) {
-                        SparseArray[] sparseArrayArr = a1bVar.S0;
-                        if (qh7.E0(qh7Var.k) == a1bVar.c1) {
-                            c = 0;
-                        } else {
-                            c = 1;
-                        }
-                        if (sparseArrayArr[c].indexOfKey(qh7Var.i1()) >= 0) {
-                            z = true;
-                        }
-                        r13Var.c(z, !a1bVar.U0);
-                        return;
-                    }
-                    r13Var.c(false, !a1bVar.U0);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        a1b a1bVar = this.d;
-        z6c z6cVar = a1bVar.u1;
-        Context context = this.c;
-        if (i == 11) {
-            xj G = a1b.G(5, a1bVar.c1, z6cVar, context);
-            G.setLayoutParams(new ho9(-1, -1));
-            return new vo9(G);
-        }
-        r13 r13Var = new r13(z6cVar, context, true);
-        r13Var.setCanPreviewGif(true);
-        return new vo9(r13Var);
-    }
-
-    @Override
-    public final void y(vo9 vo9Var) {
-        View view = vo9Var.a;
-        if (view instanceof r13) {
-            ImageReceiver photoImage = ((r13) view).getPhotoImage();
-            if (this.d.b0[0].y == 5) {
-                photoImage.x0 = true;
-                photoImage.v0(false);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        s1b s1bVar = this.b;
+        switch (b) {
+            case 0:
+                s1bVar.C0 = null;
                 return;
-            }
-            photoImage.x0 = false;
-            photoImage.w0();
+            default:
+                t7 t7Var = s1bVar.e0;
+                s1bVar.Y0 = null;
+                boolean z = s1bVar.b1;
+                o0b[] o0bVarArr = s1bVar.b0;
+                int i = 4;
+                if (z) {
+                    o0bVarArr[1].setVisibility(8);
+                    if (t7Var != null && !s1bVar.q()) {
+                        if (s1bVar.y0()) {
+                            i = 8;
+                        }
+                        s1bVar.setSearchItemVisibility(i);
+                        s1bVar.f0 = 0.0f;
+                    } else {
+                        s1bVar.f0 = s1bVar.W(0.0f);
+                        s1bVar.P1(0.0f);
+                    }
+                    s1bVar.L1(false);
+                    s1bVar.o0 = (byte) 0;
+                } else {
+                    o0b o0bVar = o0bVarArr[0];
+                    o0bVarArr[0] = o0bVarArr[1];
+                    o0bVarArr[1] = o0bVar;
+                    o0bVar.setVisibility(8);
+                    if (t7Var != null && s1bVar.o0 == 2) {
+                        if (s1bVar.y0()) {
+                            i = 8;
+                        }
+                        s1bVar.setSearchItemVisibility(i);
+                    }
+                    s1bVar.o0 = (byte) 0;
+                    s1bVar.m1(1.0f, o0bVarArr[0].y);
+                    s1bVar.Y0();
+                    s1bVar.v1();
+                }
+                s1bVar.Z0 = false;
+                s1bVar.n1 = false;
+                s1bVar.m1 = false;
+                s1bVar.setHeaderEnabled(true);
+                s1bVar.z0.setEnabled(true);
+                return;
         }
     }
 }

@@ -1,16 +1,10 @@
 package defpackage;
 public final class t21 {
-    public final String a;
+    public final byte[] a;
     public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
 
-    public t21(String str, int i, int i2, byte[] bArr, int i3) {
-        this.a = str;
+    public t21(int i, byte[] bArr) {
+        this.a = bArr;
         this.b = i;
-        this.c = i2;
-        this.d = bArr;
-        this.e = i3;
     }
 }

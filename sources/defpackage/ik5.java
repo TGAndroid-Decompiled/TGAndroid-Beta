@@ -1,42 +1,37 @@
 package defpackage;
 
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
-public final class ik5 extends LinearLayout {
-    public boolean a;
-    public final t58 b;
-    public final ek5 c;
-    public final fk5 d;
+public final class ik5 extends a {
+    public final ol2 L1;
+    public final pl5 M1;
 
-    public ik5(LaunchActivity launchActivity, t58 t58Var, ek5 ek5Var, fk5 fk5Var) {
-        super(launchActivity);
-        this.b = t58Var;
-        this.c = ek5Var;
-        this.d = fk5Var;
-        this.a = false;
+    public ik5(pl5 pl5Var, LaunchActivity launchActivity, ol2 ol2Var) {
+        super(launchActivity, null);
+        this.M1 = pl5Var;
+        this.L1 = ol2Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        t58 t58Var = this.b;
-        t58Var.setItemCount(5);
-        ek5 ek5Var = this.c;
-        ek5Var.setItemCount(5);
-        fk5 fk5Var = this.d;
-        fk5Var.setItemCount(5);
-        t58Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        ek5Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        fk5Var.getLayoutParams().height = cn.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - an.M(1.0f));
+            ol2 ol2Var = this.L1;
+            ol2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            ol2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
-        super.requestLayout();
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.M1.b.invalidate();
+        }
     }
 }

@@ -1,36 +1,34 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class os4 extends jp {
-    public final byte e0;
-    public final Object f0;
+public final class os4 extends View {
+    public final byte a;
+    public final byte b;
 
-    public os4(Runnable runnable) {
-        super(false, true, true, true, false);
-        this.e0 = (byte) 1;
-        this.f0 = runnable;
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        Object obj = this.f0;
+    public os4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
         switch (b) {
-            case 0:
-                ((View) obj).invalidate();
-                return;
             case 1:
-                ((Runnable) obj).run();
+                this.b = i;
+                super(context);
                 return;
             default:
-                ((g7b) obj).invalidate();
+                this.b = i;
                 return;
         }
     }
 
-    public os4(View view, byte b) {
-        super(false, false, false, true, true);
-        this.e0 = b;
-        this.f0 = view;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.b), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(this.b), 1073741824));
+                return;
+        }
     }
 }

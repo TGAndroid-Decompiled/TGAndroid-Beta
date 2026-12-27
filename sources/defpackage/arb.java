@@ -1,7 +1,6 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-public interface arb {
-    Bitmap i(BitmapFactory.Options options);
+public final class arb {
+    public String a;
+    public int[] b;
+    public boolean c;
 }

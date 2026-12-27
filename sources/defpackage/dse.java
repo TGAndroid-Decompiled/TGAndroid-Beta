@@ -1,42 +1,44 @@
 package defpackage;
-public final class dse {
-    public final byte a;
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = bre.a(j, bArr);
-                    byte a2 = bre.a(j + 1, bArr);
-                    dse dseVar = sre.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    bf5.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = bre.a(j, bArr);
-                dse dseVar2 = sre.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        dse dseVar3 = sre.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class dse implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+
+    public dse(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 2;
+        this.b = voIPService;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
-    public final boolean b(byte[] r22, int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dse.b(byte[], int, int):boolean");
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.d;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
+                return;
+            case 1:
+                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
+                return;
+            default:
+                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
+                return;
+        }
+    }
+
+    public dse(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

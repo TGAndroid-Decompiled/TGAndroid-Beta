@@ -1,46 +1,27 @@
 package defpackage;
+public final class mx8 extends px4 {
+    public final zvd f;
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public abstract class mx8 extends Drawable {
-    public final k3a a;
-    public int b;
-    public int c = 255;
-
-    public mx8(z6c z6cVar) {
-        int u0 = d7c.u0(d7c.c6, z6cVar);
-        this.b = u0;
-        this.a = d7c.W(u0, 0, 0);
-    }
-
-    public abstract void a(int i);
-
-    @Override
-    public final int getAlpha() {
-        return this.c;
+    public mx8(awd awdVar) {
+        super(awdVar);
+        this.f = new zvd();
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.setBounds(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a(i);
+    public final xvd f(int i, xvd xvdVar, boolean z) {
+        awd awdVar = this.e;
+        xvd f = awdVar.f(i, xvdVar, z);
+        if (awdVar.m(f.c, this.f, 0L).a()) {
+            Object obj = xvdVar.a;
+            Object obj2 = xvdVar.b;
+            int i2 = xvdVar.c;
+            long j = xvdVar.d;
+            long j2 = xvdVar.e;
+            ha haVar = ha.c;
+            f.h(obj, obj2, i2, j, j2, true);
+            return f;
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        f.f = true;
+        return f;
     }
 }

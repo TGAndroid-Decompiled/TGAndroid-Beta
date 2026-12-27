@@ -1,3 +1,3 @@
 package defpackage;
-public final class ye3 extends IllegalStateException {
+public abstract class ye3 extends ki0 {
 }

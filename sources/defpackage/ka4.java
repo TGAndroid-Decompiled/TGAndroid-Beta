@@ -1,45 +1,191 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import android.media.CamcorderProfile;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.Build;
+import android.util.Range;
+import android.util.Size;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 public abstract class ka4 {
-    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
-    public static final Charset b = StandardCharsets.ISO_8859_1;
+    public static final ku a = new ku();
 
-    public static void a(java.lang.String r8, defpackage.xt7 r9, defpackage.lm0 r10, java.nio.charset.Charset r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka4.a(java.lang.String, xt7, lm0, java.nio.charset.Charset):void");
-    }
-
-    public static defpackage.rlc b(java.lang.String r27, defpackage.rb4 r28, java.util.AbstractMap r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka4.b(java.lang.String, rb4, java.util.AbstractMap):rlc");
-    }
-
-    public static boolean c(String str) {
-        byte[] bytes = str.getBytes(dwb.b);
-        int length = bytes.length;
-        if (length % 2 != 0) {
-            return false;
+    public static int a(int i, int i2) {
+        if (i % 10 == 1) {
+            return (int) (Math.floor(i / i2) * i2);
         }
-        for (int i = 0; i < length; i += 2) {
-            int i2 = bytes[i] & 255;
-            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
-                return false;
+        return Math.round(i / i2) * i2;
+    }
+
+    public static int b(MediaCodecInfo mediaCodecInfo, String str, int i) {
+        MediaCodecInfo.CodecProfileLevel[] codecProfileLevelArr;
+        int i2 = -1;
+        for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : mediaCodecInfo.getCapabilitiesForType(str).profileLevels) {
+            if (codecProfileLevel.profile == i) {
+                i2 = Math.max(i2, codecProfileLevel.level);
             }
         }
-        return true;
+        return i2;
     }
 
-    public static boolean d(int i, kyc kycVar, rb4 rb4Var) {
-        int i2 = kycVar.d;
-        v6e v6eVar = kycVar.c[rb4Var.ordinal()];
-        byte b2 = v6eVar.a;
-        int i3 = 0;
-        for (jyc jycVar : (jyc[]) v6eVar.b) {
-            i3 += jycVar.a;
+    public static int c(MediaCodecInfo mediaCodecInfo, String str, int i) {
+        MediaCodecInfo.AudioCapabilities audioCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getAudioCapabilities();
+        audioCapabilities.getClass();
+        int[] supportedSampleRates = audioCapabilities.getSupportedSampleRates();
+        int i2 = 0;
+        int i3 = Integer.MAX_VALUE;
+        if (supportedSampleRates != null) {
+            int length = supportedSampleRates.length;
+            while (i2 < length) {
+                int i4 = supportedSampleRates[i2];
+                if (Math.abs(i4 - i) < Math.abs(i3 - i)) {
+                    i3 = i4;
+                }
+                i2++;
+            }
+            return i3;
         }
-        if (i2 - (i3 * b2) < (i + 7) / 8) {
-            return false;
+        Range<Integer>[] supportedSampleRateRanges = audioCapabilities.getSupportedSampleRateRanges();
+        int length2 = supportedSampleRateRanges.length;
+        while (i2 < length2) {
+            int intValue = supportedSampleRateRanges[i2].clamp(Integer.valueOf(i)).intValue();
+            if (Math.abs(intValue - i) < Math.abs(i3 - i)) {
+                i3 = intValue;
+            }
+            i2++;
         }
-        return true;
+        return i3;
+    }
+
+    public static defpackage.tq9 d(int r5, java.lang.String r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ka4.d(int, java.lang.String):tq9");
+    }
+
+    public static synchronized t06 e(String str) {
+        m3 m3Var;
+        t06 q;
+        synchronized (ka4.class) {
+            j();
+            ku kuVar = a;
+            String c = xzf.c(str);
+            Collection collection = (Collection) kuVar.e.get(c);
+            if (collection == null) {
+                collection = kuVar.m();
+            }
+            List list = (List) collection;
+            if (list instanceof RandomAccess) {
+                m3Var = new m3(kuVar, c, list, (m3) null);
+            } else {
+                m3Var = new m3(kuVar, c, list, (m3) null);
+            }
+            q = t06.q(m3Var);
+        }
+        return q;
+    }
+
+    public static tq9 f(String str, lq2 lq2Var) {
+        if (Build.VERSION.SDK_INT >= 33 && lq2Var != null) {
+            t06 e = e(str);
+            u5g.b(4, "initialCapacity");
+            Object[] objArr = new Object[4];
+            int i = 0;
+            for (int i2 = 0; i2 < e.size(); i2++) {
+                MediaCodecInfo mediaCodecInfo = (MediaCodecInfo) e.get(i2);
+                if (!mediaCodecInfo.isAlias() && h(mediaCodecInfo, str, lq2Var)) {
+                    int i3 = i + 1;
+                    int b = n06.b(objArr.length, i3);
+                    if (b > objArr.length) {
+                        objArr = Arrays.copyOf(objArr, b);
+                    }
+                    objArr[i] = mediaCodecInfo;
+                    i = i3;
+                }
+            }
+            return t06.o(i, objArr);
+        }
+        vv4 vv4Var = t06.b;
+        return tq9.e;
+    }
+
+    public static Size g(MediaCodecInfo mediaCodecInfo, String str, int i, int i2) {
+        MediaCodecInfo.VideoCapabilities videoCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getVideoCapabilities();
+        videoCapabilities.getClass();
+        int widthAlignment = videoCapabilities.getWidthAlignment();
+        int heightAlignment = videoCapabilities.getHeightAlignment();
+        int a2 = a(i, widthAlignment);
+        int a3 = a(i2, heightAlignment);
+        if (i(mediaCodecInfo, str, a2, a3)) {
+            return new Size(a2, a3);
+        }
+        float[] fArr = {0.95f, 0.9f, 0.85f, 0.8f, 0.75f, 0.7f, 0.6666667f, 0.6f, 0.55f, 0.5f, 0.4f, 0.33333334f, 0.25f};
+        for (int i3 = 0; i3 < 13; i3++) {
+            float f = fArr[i3];
+            int a4 = a(Math.round(i * f), widthAlignment);
+            int a5 = a(Math.round(i2 * f), heightAlignment);
+            if (i(mediaCodecInfo, str, a4, a5)) {
+                return new Size(a4, a5);
+            }
+        }
+        int intValue = videoCapabilities.getSupportedHeightsFor(videoCapabilities.getSupportedWidths().clamp(Integer.valueOf(i)).intValue()).clamp(Integer.valueOf(i2)).intValue();
+        if (intValue != i2) {
+            i = a((int) Math.round((i * intValue) / i2), widthAlignment);
+            i2 = a(intValue, heightAlignment);
+        }
+        if (i(mediaCodecInfo, str, i, i2)) {
+            return new Size(i, i2);
+        }
+        return null;
+    }
+
+    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, lq2 lq2Var) {
+        if (str.equals("video/dolby-vision") || mediaCodecInfo.getCapabilitiesForType(str).isFeatureSupported("hdr-editing") || (lq2Var.c == 7 && Build.VERSION.SDK_INT >= 35 && mediaCodecInfo.getCapabilitiesForType(str).isFeatureSupported("hlg-editing"))) {
+            tq9 d = d(lq2Var.c, str);
+            for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : mediaCodecInfo.getCapabilitiesForType(str).profileLevels) {
+                if (d.contains(Integer.valueOf(codecProfileLevel.profile))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean i(MediaCodecInfo mediaCodecInfo, String str, int i, int i2) {
+        MediaCodecInfo.VideoCapabilities videoCapabilities = mediaCodecInfo.getCapabilitiesForType(str).getVideoCapabilities();
+        videoCapabilities.getClass();
+        if (videoCapabilities.isSizeSupported(i, i2)) {
+            return true;
+        }
+        if (i == 1920 && i2 == 1080) {
+            return CamcorderProfile.hasProfile(6);
+        }
+        if (i == 3840 && i2 == 2160) {
+            return CamcorderProfile.hasProfile(8);
+        }
+        return false;
+    }
+
+    public static synchronized void j() {
+        boolean z;
+        MediaCodecInfo[] codecInfos;
+        synchronized (ka4.class) {
+            if (a.l() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (!z) {
+                return;
+            }
+            for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
+                if (mediaCodecInfo.isEncoder()) {
+                    for (String str : mediaCodecInfo.getSupportedTypes()) {
+                        a.n(xzf.c(str), mediaCodecInfo);
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,67 +1,36 @@
 package defpackage;
-public final class ax7 {
-    public int[] a;
-    public int b;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ax7) {
-            ax7 ax7Var = (ax7) obj;
-            int i = ax7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = ax7Var.a;
-                b46 a = skf.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 <= i4) {
-                    while (iArr[i3] == iArr2[i3]) {
-                        if (i3 != i4) {
-                            i3++;
-                        } else {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                return true;
-            }
-        }
-        return false;
+import android.content.Context;
+import androidx.media3.effect.SingleInputVideoGraph$Factory;
+import java.util.concurrent.Executor;
+public final class ax7 implements rke {
+    public final byte a;
+    public final hke b;
+
+    public ax7() {
+        this.a = (byte) 1;
+        this.b = new Object();
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
+    @Override
+    public final tke a(Context context, lq2 lq2Var, ske skeVar, Executor executor, long j, boolean z) {
+        byte b = this.a;
+        hke hkeVar = this.b;
+        switch (b) {
+            case 0:
+                return new bx7(context, (pj3) hkeVar, lq2Var, skeVar, executor, z);
+            default:
+                try {
+                    return ((rke) SingleInputVideoGraph$Factory.class.getConstructor(hke.class).newInstance((rw8) hkeVar)).a(context, lq2Var, skeVar, executor, j, z);
+                } catch (Exception e) {
+                    oga.r(e);
+                    return null;
+                }
         }
-        return i2;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 < i) {
-                int i3 = iArr[i2];
-                if (i2 == -1) {
-                    sb.append((CharSequence) "...");
-                    break;
-                }
-                if (i2 != 0) {
-                    sb.append((CharSequence) ", ");
-                }
-                sb.append(i3);
-                i2++;
-            } else {
-                sb.append((CharSequence) "]");
-                break;
-            }
-        }
-        return sb.toString();
+    public ax7(pj3 pj3Var) {
+        this.a = (byte) 0;
+        this.b = pj3Var;
     }
 }

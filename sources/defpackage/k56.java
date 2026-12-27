@@ -1,45 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class k56 extends un9 {
-    public int i3;
-    public final x56 j3;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class k56 implements RequestDelegate {
+    public final byte a;
+    public final m56 b;
 
-    public k56(x56 x56Var, Context context) {
-        super(context, null);
-        this.j3 = x56Var;
+    public k56(m56 m56Var, byte b) {
+        this.a = b;
+        this.b = m56Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        x56 x56Var = this.j3;
-        k56 k56Var = x56Var.O1;
-        if (this.i3 != View.MeasureSpec.getSize(i2)) {
-            this.i3 = View.MeasureSpec.getSize(i2);
-            x56Var.T1 = true;
-            k56Var.setPadding(0, 0, 0, 0);
-            x56Var.T1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.i3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < cn.M(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.i3 - measuredHeight;
-            }
-            x56Var.T1 = true;
-            k56Var.setPadding(0, i4, 0, 0);
-            x56Var.T1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        m56 m56Var = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new c56(m56Var, tL_error, tLObject, (byte) 1));
+                return;
+            default:
+                an.h3(new xe5(m56Var, tL_error, (byte) 24));
+                return;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.j3.T1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

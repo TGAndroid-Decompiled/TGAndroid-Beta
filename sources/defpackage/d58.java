@@ -1,36 +1,52 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 public final class d58 implements Runnable {
     public final byte a;
-    public final e58 b;
-    public final String c;
+    public final NotificationsCustomSettingsActivity b;
+    public final q58 c;
+    public final View d;
 
-    public d58(e58 e58Var, String str, byte b) {
+    public d58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, q58 q58Var, View view, int i, byte b) {
         this.a = b;
-        this.b = e58Var;
-        this.c = str;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = q58Var;
+        this.d = view;
     }
 
     @Override
     public final void run() {
-        boolean z = true;
-        switch (this.a) {
+        byte b = this.a;
+        View view = this.d;
+        q58 q58Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
             case 0:
-                e58 e58Var = this.b;
-                String str = this.c;
-                e58Var.getClass();
-                cn.g3(new d58(e58Var, str, (byte) 1));
+                notificationsCustomSettingsActivity.x0(q58Var, view, false);
+                return;
+            case 1:
+                notificationsCustomSettingsActivity.n0(q58Var, view);
+                return;
+            case 2:
+                notificationsCustomSettingsActivity.t0(q58Var, view);
+                return;
+            case 3:
+                notificationsCustomSettingsActivity.u0(q58Var, view);
+                return;
+            case 4:
+                notificationsCustomSettingsActivity.n0(q58Var, view);
                 return;
             default:
-                e58 e58Var2 = this.b;
-                String str2 = this.c;
-                wca wcaVar = e58Var2.h;
-                int i = e58Var2.n.s;
-                wcaVar.g(str2, true, (i == 1 || i == 3) ? false : false, true, false, 0L, false, 0, 0);
-                Utilities.g.b(new gn7(e58Var2, str2, new ArrayList(e58Var2.n.x), (byte) 24));
+                notificationsCustomSettingsActivity.x0(q58Var, view, true);
                 return;
         }
+    }
+
+    public d58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, q58 q58Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = q58Var;
+        this.d = view;
     }
 }

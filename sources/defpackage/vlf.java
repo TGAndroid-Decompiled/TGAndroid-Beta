@@ -1,17 +1,116 @@
 package defpackage;
-public final class vlf implements k68 {
-    public static final vlf a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, new j7e(1)));
+import android.os.Looper;
+import java.util.Locale;
+public final class vlf {
+    public static final Object i = new Object();
+    public final lr6 a;
+    public final int b;
+    public final String c;
+    public glf g;
+    public d3b h;
+    public long e = -1;
+    public long f = 0;
+    public final lq9 d = new lq9(Looper.getMainLooper(), (byte) 3);
+
+    public vlf(long j, String str) {
+        this.b = (int) j;
+        this.c = str;
+        this.a = new lr6("RequestTracker", str);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void a(long j, glf glfVar) {
+        glf glfVar2;
+        long j2;
+        long j3;
+        long currentTimeMillis = System.currentTimeMillis();
+        Object obj = i;
+        synchronized (obj) {
+            glfVar2 = this.g;
+            j2 = this.e;
+            j3 = this.f;
+            this.e = j;
+            this.g = glfVar;
+            this.f = currentTimeMillis;
         }
-        throw new ClassCastException();
+        if (glfVar2 != null) {
+            glfVar2.l(this.c, j2, j3, currentTimeMillis);
+        }
+        synchronized (obj) {
+            d3b d3bVar = this.h;
+            if (d3bVar != null) {
+                this.d.removeCallbacks(d3bVar);
+            }
+            d3b d3bVar2 = new d3b(this, (byte) 29);
+            this.h = d3bVar2;
+            this.d.postDelayed(d3bVar2, this.b);
+        }
+    }
+
+    public final void b(long j, int i2, s8f s8fVar) {
+        synchronized (i) {
+            if (c(j)) {
+                Locale locale = Locale.ROOT;
+                e(i2, s8fVar, "request " + j + " completed");
+            }
+        }
+    }
+
+    public final boolean c(long j) {
+        boolean z;
+        synchronized (i) {
+            long j2 = this.e;
+            z = false;
+            if (j2 != -1 && j2 == j) {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    public final boolean d() {
+        boolean z;
+        synchronized (i) {
+            if (this.e != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+        }
+        return z;
+    }
+
+    public final void e(int i2, s8f s8fVar, String str) {
+        this.a.b(str, new Object[0]);
+        Object obj = i;
+        synchronized (obj) {
+            if (this.g != null) {
+                long currentTimeMillis = System.currentTimeMillis();
+                glf glfVar = this.g;
+                g4h.h(glfVar);
+                glfVar.x(this.c, this.e, i2, s8fVar, this.f, currentTimeMillis);
+            }
+            this.e = -1L;
+            this.g = null;
+            synchronized (obj) {
+                d3b d3bVar = this.h;
+                if (d3bVar != null) {
+                    this.d.removeCallbacks(d3bVar);
+                    this.h = null;
+                }
+            }
+        }
+    }
+
+    public final boolean f(int i2) {
+        synchronized (i) {
+            if (d()) {
+                Locale locale = Locale.ROOT;
+                long j = this.e;
+                e(i2, null, "clearing request " + j);
+                return true;
+            }
+            return false;
+        }
     }
 }

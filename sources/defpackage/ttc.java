@@ -1,23 +1,23 @@
 package defpackage;
-public final class ttc extends l23 {
-    public static final ttc c = new l23();
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ttc extends TLMethod {
     @Override
-    public final void d(i23 i23Var, Runnable runnable) {
-        ki3.d.c.b(runnable, true);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final l23 f(int i) {
-        sff.a(i);
-        if (i >= c3c.d) {
-            return this;
-        }
-        return super.f(i);
+    public final String getName() {
+        return "account.resetWebAuthorizations";
     }
 
     @Override
-    public final String toString() {
-        return "Dispatchers.IO";
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1747789204);
     }
 }

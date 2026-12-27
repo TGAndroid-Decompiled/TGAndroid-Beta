@@ -1,24 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
-public final class mj extends yg0 {
-    final Path K;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class mj extends FrameLayout {
+    public final byte a;
+    public final al2[] b;
 
-    public mj(Context context) {
-        super(context);
-        this.K = new Path();
+    public mj(Activity activity, al2[] al2VarArr, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = al2VarArr;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        this.K.rewind();
-        this.K.addCircle(cn.M(54.0f), cn.M(53.0f), cn.M(14.0f), Path.Direction.CW);
-        canvas.clipPath(this.K, Region.Op.DIFFERENCE);
-        super.onDraw(canvas);
-        canvas.restore();
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        al2[] al2VarArr = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (al2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), an.M(7.0f) + al2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (al2VarArr[0] != null) {
+                    setMeasuredDimension(getMeasuredWidth(), an.M(7.0f) + al2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+                    return;
+                }
+                return;
+        }
     }
 }

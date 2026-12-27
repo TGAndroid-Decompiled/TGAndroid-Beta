@@ -1,17 +1,23 @@
 package defpackage;
+
+import org.telegram.tgnet.TLObject;
 public final class e60 implements Runnable {
     public final byte a;
-    public final int b;
+    public final long b;
     public final long c;
-    public final long d;
+    public final Object d;
     public final Object e;
 
-    public e60(int i, long j, long j2, String str) {
-        this.a = (byte) 2;
-        this.b = i;
-        this.e = str;
-        this.c = j;
-        this.d = j2;
+    public e60(Object obj, long j, long j2, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = j2;
+        this.e = obj2;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e60.a():void");
     }
 
     @Override
@@ -19,19 +25,19 @@ public final class e60 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.e60.run():void");
     }
 
-    public e60(li0 li0Var, long j, long j2, int i, byte b) {
+    public e60(Object obj, long j, TLObject tLObject, long j2, byte b) {
         this.a = b;
-        this.e = li0Var;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
+        this.d = obj;
+        this.b = j;
+        this.e = tLObject;
+        this.c = j2;
     }
 
-    public e60(Object obj, int i, long j, long j2, byte b) {
+    public e60(Object obj, Object obj2, long j, long j2, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+        this.d = obj;
+        this.e = obj2;
+        this.b = j;
+        this.c = j2;
     }
 }

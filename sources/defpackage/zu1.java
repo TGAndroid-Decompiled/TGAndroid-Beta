@@ -1,35 +1,37 @@
 package defpackage;
+public final class zu1 implements Runnable {
+    public final byte a;
+    public final av1 b;
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
-public final class zu1 implements LayoutTransition.TransitionListener {
-    public gc a;
-    public int b;
-    public final s6 c;
-    public final wx1 d;
-
-    public zu1(wx1 wx1Var, s6 s6Var) {
-        this.d = wx1Var;
-        this.c = s6Var;
+    public zu1(av1 av1Var, byte b) {
+        this.a = b;
+        this.b = av1Var;
     }
 
     @Override
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 == 0 && this.a != null) {
-            this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-            this.a = null;
+    public final void run() {
+        byte b = this.a;
+        av1 av1Var = this.b;
+        switch (b) {
+            case 0:
+                eu1 eu1Var = av1Var.L.e0;
+                if (eu1Var != null) {
+                    eu1Var.X0 = false;
+                    j12 j12Var = eu1Var.Y0;
+                    if (j12Var != null) {
+                        j12Var.s(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                eu1 eu1Var2 = av1Var.L.e0;
+                if (eu1Var2 != null) {
+                    eu1Var2.u1();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new gc(this, (byte) 3);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
     }
 }

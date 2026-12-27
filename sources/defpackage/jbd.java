@@ -1,27 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class jbd implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ycd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jbd extends TLMethod {
+    public TLRPC.InputPeer peer;
+    public w3c theme;
 
-    public jbd(ycd ycdVar, byte b) {
-        this.a = b;
-        this.b = ycdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ycd ycdVar = this.b;
-        switch (b) {
-            case 0:
-                ycdVar.c1(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                ycdVar.T0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ycdVar.m1();
-                return;
-        }
+    public final String getName() {
+        return "messages.setChatTheme";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(135398089);
+        this.peer.serializeToStream(outputSerializedData);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

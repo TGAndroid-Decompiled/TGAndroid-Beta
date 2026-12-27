@@ -1,30 +1,48 @@
 package defpackage;
-public final class gt1 extends o8 {
-    public final wx1 p;
 
-    public gt1(wx1 wx1Var, et1 et1Var) {
-        super(et1Var, -2, -2);
-        this.p = wx1Var;
+import org.telegram.tgnet.TLRPC;
+public final class gt1 implements ts7 {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+
+    public gt1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        wx1 wx1Var = this.p;
-        if (wx1Var.o9 == this) {
-            wx1Var.o9 = null;
-            wx1Var.t9 = null;
-            wx1Var.s9 = null;
-            wx1Var.G0.R = true;
-            if (wx1Var.p9) {
-                wx1Var.E6(false, true, 0.0f);
-            } else {
-                wx1Var.p9 = true;
-            }
-            ju1 ju1Var = wx1Var.e0;
-            if (ju1Var != null && ju1Var.getEditField() != null) {
-                wx1Var.e0.getEditField().setAllowDrawCursor(true);
-            }
+    public final void a(int i) {
+        w51 w51Var;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                rx1 rx1Var = ((it1) obj).b;
+                if (i > 0 && rx1Var.getParentActivity() != null) {
+                    x51 b0 = x51.b0(rx1Var);
+                    if (this.b) {
+                        w51Var = w51.K;
+                    } else {
+                        w51Var = w51.M;
+                    }
+                    b0.m(w51Var, i, 0, 0, rx1Var.Na).j();
+                    return;
+                }
+                return;
+            default:
+                ht1 ht1Var = (ht1) obj;
+                rx1 rx1Var2 = ht1Var.b.b;
+                if (i >= 50) {
+                    TLRPC.Chat chat = rx1Var2.e;
+                    TLRPC.User user = rx1Var2.f;
+                    boolean z = this.b;
+                    dl.r(rx1Var2, true, chat, user, false, false, false, z, new ue1(ht1Var, z));
+                    return;
+                }
+                rx1Var2.Sa(rx1Var2.w4, true);
+                return;
         }
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class yne implements k68 {
-    public static final yne a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, new nyd(1)));
-    }
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+public final class yne {
+    public final zn2 a = new zn2((byte) 28);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                ayb.u(autoCloseable);
+            } catch (Exception e) {
+                zwd.j(e);
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,74 +1,93 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.os.SystemClock;
+import android.view.TextureView;
+import android.view.View;
 import org.telegram.ui.Components.s;
-public final class g36 implements ValueAnimator.AnimatorUpdateListener {
+public final class g36 extends TextureView {
     public final byte a;
-    public final s b;
+    public final Object b;
 
-    public g36(s sVar, byte b) {
+    public g36(byte b, Context context, Object obj) {
+        super(context);
         this.a = b;
-        this.b = sVar;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
+    public final void invalidate() {
+        x6a x6aVar;
+        switch (this.a) {
             case 0:
-                sVar.y.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sVar.I2 = floatValue;
-                jt4 jt4Var = sVar.M;
-                if (floatValue > 0.01f) {
-                    f = 0.0f;
-                } else {
-                    f = 1.0f;
+                s sVar = (s) this.b;
+                ble bleVar = sVar.T;
+                if (bleVar.u) {
+                    bleVar.invalidateSelf();
                 }
-                jt4Var.setAlpha(f);
-                k36 k36Var = sVar.F2;
-                if (k36Var != null) {
-                    k36Var.invalidate();
-                    return;
+                sVar.V();
+                sVar.D(false);
+                if (!sVar.M0 && (x6aVar = sVar.a0) != null && x6aVar.a == 3) {
+                    sVar.M0 = true;
+                    try {
+                        sVar.K0 = SystemClock.elapsedRealtimeNanos();
+                        sVar.d0();
+                    } finally {
+                        sVar.M0 = false;
+                    }
                 }
-                return;
-            case 2:
-                sVar.C2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M = cn.M(3.0f);
-                GradientDrawable gradientDrawable = sVar.E2;
-                jt4 jt4Var2 = sVar.M;
-                gradientDrawable.setBounds(M, M, jt4Var2.getWidth() - M, jt4Var2.getHeight() - M);
-                sVar.E2.setAlpha((int) (sVar.C2 * 255.0f));
-                jt4Var2.invalidate();
-                return;
-            case 3:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sVar.D0 = floatValue2;
-                f6a f6aVar = sVar.V;
-                if (f6aVar != null) {
-                    f6aVar.G(floatValue2);
-                    return;
-                }
-                return;
-            case 4:
-                sVar.y.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 5:
-                sVar.getClass();
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sVar.y2 = floatValue3;
-                h5a h5aVar = sVar.y;
-                h5aVar.setArcFade(floatValue3);
-                h5aVar.setArcReveal((sVar.y2 * 0.3f) + 0.7f);
+                super.invalidate();
                 return;
             default:
-                sVar.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * sVar.getMeasuredHeight() * 0.5f;
-                sVar.f0();
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                View.MeasureSpec.getSize(i);
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                q8b q8bVar = (q8b) this.b;
+                setMeasuredDimension(q8bVar.g, q8bVar.h);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTransform(Matrix matrix) {
+        switch (this.a) {
+            case 1:
+                super.setTransform(matrix);
+                do4 do4Var = ((sp8) this.b).p0;
+                if (do4Var != null) {
+                    int width = getWidth();
+                    int height = getHeight();
+                    uo0 uo0Var = do4Var.M;
+                    if (uo0Var != null) {
+                        Matrix matrix2 = uo0Var.v;
+                        matrix.invert(matrix2);
+                        float f = width;
+                        float f2 = height;
+                        matrix2.preScale(f, f2);
+                        matrix2.postScale(1.0f / f, 1.0f / f2);
+                        uo0Var.c(matrix2);
+                        do4Var.b(false, false, false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.setTransform(matrix);
                 return;
         }
     }

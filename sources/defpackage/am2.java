@@ -1,51 +1,62 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.InputStream;
-public final class am2 extends InputStream {
-    public final kc3 a;
-    public final byte[] b = new byte[1];
-    public long c;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+public final class am2 {
+    public final LinkedHashMap a;
 
-    public am2(kc3 kc3Var, qc3 qc3Var) {
-        this.a = kc3Var;
-        try {
-            this.c = kc3Var.open(qc3Var);
-        } catch (IOException e) {
-            qac.k(e);
-            throw null;
+    public am2(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new LinkedHashMap(0, 0.75f, true);
+                return;
+            default:
+                this.a = new LinkedHashMap();
+                return;
         }
     }
 
-    @Override
-    public final int available() {
-        return (int) this.c;
-    }
-
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final int read() {
-        kc3 kc3Var = this.a;
-        byte[] bArr = this.b;
-        int read = kc3Var.read(bArr, 0, 1);
-        this.c--;
-        if (read == -1) {
-            return -1;
+    public final void a(zl2 zl2Var) {
+        long[] jArr = zl2Var.e;
+        if (jArr.length > 0) {
+            Long valueOf = Long.valueOf(jArr[0]);
+            LinkedHashMap linkedHashMap = this.a;
+            if (!linkedHashMap.containsKey(valueOf)) {
+                linkedHashMap.put(Long.valueOf(zl2Var.e[0]), zl2Var);
+            }
         }
-        return bArr[0] & 255;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public final zl2 b() {
+        boolean z;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        for (zl2 zl2Var : this.a.values()) {
+            arrayList.add(zl2Var.b);
+            arrayList2.add(zl2Var.c);
+            arrayList3.add(zl2Var.d);
+            arrayList4.add(zl2Var.e);
         }
-        int read = this.a.read(bArr, i, i2);
-        this.c -= read;
-        return read;
+        int[][] iArr = (int[][]) arrayList.toArray(new int[arrayList.size()]);
+        long j = 0;
+        for (int[] iArr2 : iArr) {
+            j += iArr2.length;
+        }
+        int i = (int) j;
+        if (j == i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        i4h.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        int[] iArr3 = new int[i];
+        int i2 = 0;
+        for (int[] iArr4 : iArr) {
+            System.arraycopy(iArr4, 0, iArr3, i2, iArr4.length);
+            i2 += iArr4.length;
+        }
+        return new zl2(iArr3, q0h.a((long[][]) arrayList2.toArray(new long[arrayList2.size()])), q0h.a((long[][]) arrayList3.toArray(new long[arrayList3.size()])), q0h.a((long[][]) arrayList4.toArray(new long[arrayList4.size()])));
     }
 }

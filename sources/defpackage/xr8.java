@@ -1,29 +1,22 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PhotoViewer;
-public final class xr8 extends v1d {
-    public final PhotoViewer l0;
+public final class xr8 extends bob {
+    public final yr8 p2;
 
-    public xr8(PhotoViewer photoViewer, Context context, cq8 cq8Var) {
-        super(context, cq8Var);
-        this.l0 = photoViewer;
+    public xr8(yr8 yr8Var, Context context, Object obj, TLObject tLObject, krd krdVar) {
+        super(context, obj, tLObject, krdVar);
+        this.p2 = yr8Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.i9;
-        this.l0.S2();
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.i9;
-            this.l0.S2();
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.p2.b;
+        if (photoViewer.X3 == this) {
+            photoViewer.X3 = null;
         }
     }
 }

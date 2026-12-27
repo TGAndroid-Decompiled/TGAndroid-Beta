@@ -1,41 +1,39 @@
 package defpackage;
+public final class cl0 implements aha {
+    public final el0 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cl0 extends TLObject {
-    public int a;
-    public long b;
-    public TLRPC.InputStorePaymentPurpose c;
-
-    public static cl0 a(int i, SerializedData serializedData) {
-        TLObject tLObject;
-        if (i != 495638674) {
-            tLObject = null;
-        } else {
-            tLObject = new TLObject();
-        }
-        return (cl0) TLObject.TLdeserialize(cl0.class, tLObject, serializedData, i, true);
+    public cl0(el0 el0Var, long j, long j2, long j3, long j4, long j5) {
+        this.a = el0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = j5;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt32(z);
-        this.b = inputSerializedData.readInt64(z);
-        if ((this.a & 1) != 0) {
-            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(495638674);
-        outputSerializedData.writeInt32(this.a);
-        outputSerializedData.writeInt64(this.b);
-        if ((this.a & 1) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final zga e(long j) {
+        cha chaVar = new cha(j, dl0.a(this.a.c(j), 0L, this.c, this.d, this.e, this.f));
+        return new zga(chaVar, chaVar);
+    }
+
+    @Override
+    public final long h() {
+        return this.b;
     }
 }

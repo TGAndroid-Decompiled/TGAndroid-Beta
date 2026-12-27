@@ -1,107 +1,113 @@
 package defpackage;
 
-import java.util.List;
-public final class ai3 implements rf4 {
-    public final byte a;
-    public final Object b;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Random;
+public final class ai3 {
+    public static final d70 h = new d70((byte) 2);
+    public static final Random i = new Random();
+    public a77 d;
+    public String f;
+    public final zvd a = new zvd();
+    public final xvd b = new xvd();
+    public final HashMap c = new HashMap();
+    public awd e = awd.a;
+    public long g = -1;
 
-    public ai3() {
-        this.a = (byte) 1;
-        this.b = new dv7(sxb.E, 16);
+    public final void a(zh3 zh3Var) {
+        long j = zh3Var.c;
+        if (j != -1 && zh3Var.e) {
+            this.g = j;
+        }
+        this.f = null;
     }
 
-    @Override
-    public final rf4 a() {
-        switch (this.a) {
-            case 0:
-                return this;
-            default:
-                return (dv7) this.b;
+    public final synchronized void b(nl nlVar) {
+        a77 a77Var;
+        String str = this.f;
+        if (str != null) {
+            zh3 zh3Var = (zh3) this.c.get(str);
+            zh3Var.getClass();
+            a(zh3Var);
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            zh3 zh3Var2 = (zh3) it.next();
+            it.remove();
+            if (zh3Var2.e && (a77Var = this.d) != null) {
+                a77Var.q(nlVar, zh3Var2.a);
+            }
         }
     }
 
-    @Override
-    public final int b(sf4 sf4Var, u41 u41Var) {
-        switch (this.a) {
-            case 0:
-                if (((vg3) sf4Var).g(Integer.MAX_VALUE) == -1) {
-                    return -1;
+    public final defpackage.zh3 c(int r19, defpackage.xc7 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ai3.c(int, xc7):zh3");
+    }
+
+    public final synchronized String d(awd awdVar, xc7 xc7Var) {
+        return c(awdVar.g(xc7Var.a, this.b).c, xc7Var).a;
+    }
+
+    public final void e(nl nlVar) {
+        xc7 xc7Var;
+        awd awdVar = nlVar.b;
+        int i2 = nlVar.c;
+        xc7 xc7Var2 = nlVar.d;
+        boolean p = awdVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                zh3 zh3Var = (zh3) hashMap.get(str);
+                zh3Var.getClass();
+                a(zh3Var);
+                return;
+            }
+            return;
+        }
+        zh3 zh3Var2 = (zh3) hashMap.get(str);
+        this.f = c(i2, xc7Var2).a;
+        f(nlVar);
+        if (xc7Var2 != null) {
+            long j = xc7Var2.d;
+            if (xc7Var2.c()) {
+                if (zh3Var2 == null || zh3Var2.c != j || (xc7Var = zh3Var2.d) == null || xc7Var.b != xc7Var2.b || xc7Var.c != xc7Var2.c) {
+                    c(i2, new xc7(j, xc7Var2.a));
+                    this.d.getClass();
                 }
-                return 0;
-            default:
-                return ((dv7) this.b).b(sf4Var, u41Var);
+            }
         }
     }
 
-    @Override
-    public final boolean c(sf4 sf4Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return ((dv7) this.b).c(sf4Var);
+    public final synchronized void f(defpackage.nl r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ai3.f(nl):void");
+    }
+
+    public final synchronized void g(nl nlVar, int i2) {
+        boolean z;
+        this.d.getClass();
+        if (i2 == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                ((dv7) this.b).d(j, j2);
-                return;
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            zh3 zh3Var = (zh3) it.next();
+            if (zh3Var.a(nlVar)) {
+                it.remove();
+                boolean equals = zh3Var.a.equals(this.f);
+                if (equals) {
+                    a(zh3Var);
+                }
+                if (zh3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = zh3Var.f;
+                    }
+                    this.d.q(nlVar, zh3Var.a);
+                }
+            }
         }
-    }
-
-    @Override
-    public final List e() {
-        switch (this.a) {
-            case 0:
-                zv4 zv4Var = x06.b;
-                return zp9.e;
-            default:
-                return ((dv7) this.b).m;
-        }
-    }
-
-    @Override
-    public final void f(tf4 tf4Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                llc m1 = tf4Var.m1(0, 3);
-                tf4Var.z1(new kf0(-9223372036854775807L));
-                tf4Var.Z();
-                gx4 gx4Var = (gx4) obj;
-                fx4 a = gx4Var.a();
-                a.s = lt7.n("text/x-unknown");
-                a.k = gx4Var.t;
-                bxb.t(a, m1);
-                return;
-            default:
-                ((dv7) obj).f(new ef9(tf4Var, (byte) 9));
-                return;
-        }
-    }
-
-    @Override
-    public final void release() {
-        byte b = this.a;
-    }
-
-    public ai3(gx4 gx4Var) {
-        this.a = (byte) 0;
-        this.b = gx4Var;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i(long j, long j2) {
+        e(nlVar);
     }
 }

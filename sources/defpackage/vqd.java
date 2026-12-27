@@ -1,419 +1,620 @@
 package defpackage;
 
-import j$.lang.Iterable$CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
-public abstract class vqd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
-    public static final Object[] f = new Object[0];
-    public static final Object[] h = new Object[0];
-    public final byte a;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.opengl.GLUtils;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.Utilities;
+public final class vqd extends kv3 {
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public volatile boolean W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public boolean Z;
+    public boolean a;
+    public final ArrayList a0;
+    public final AtomicBoolean b;
+    public final SurfaceTexture c;
+    public sqd d;
+    public int e;
+    public int f;
+    public EGL10 h;
+    public EGLDisplay n;
+    public EGLConfig r;
+    public EGLSurface s;
+    public EGLContext w;
+    public int x;
+    public int y;
 
-    public vqd(byte b2) {
-        this.a = b2;
+    public vqd(SurfaceTexture surfaceTexture, sqd sqdVar, sqd sqdVar2, int i, int i2) {
+        super("ThanosEffect.DrawingThread", false);
+        this.b = new AtomicBoolean(true);
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.Z = false;
+        this.a0 = new ArrayList();
+        this.c = surfaceTexture;
+        this.d = sqdVar2;
+        this.e = i;
+        this.f = i2;
+        start();
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean addAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public abstract int c(Object[] objArr);
-
-    @Override
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final void forEach(Consumer consumer) {
-        byte b2 = this.a;
-        Iterable$CC.$default$forEach(this, consumer);
-    }
-
-    public int g() {
-        return 0;
-    }
-
-    public int h() {
-        return 0;
-    }
-
-    public abstract Object[] k();
-
-    public abstract int l(Object[] objArr);
-
-    public abstract int m();
-
-    public int n() {
-        return 0;
-    }
-
-    public abstract Object[] o();
-
-    public int p(Object[] objArr) {
-        wtc u = u();
+    public final void a(uqd uqdVar) {
         int i = 0;
-        while (u.hasNext()) {
-            objArr[i] = u.next();
+        GLES20.glGenTextures(1, uqdVar.A, 0);
+        GLES20.glBindTexture(3553, uqdVar.A[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLUtils.texImage2D(3553, 0, uqdVar.C, 0);
+        GLES20.glBindTexture(3553, 0);
+        uqdVar.C.recycle();
+        uqdVar.C = null;
+        if (uqdVar.D) {
+            ArrayList arrayList = this.X;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((uqd) obj).a();
+            }
+            this.X.clear();
+        }
+        this.X.add(uqdVar);
+        this.W = true;
+    }
+
+    public final void b(float f, View view, Runnable runnable) {
+        if (!this.b.get()) {
+            if (view != null) {
+                view.setVisibility(8);
+            }
+            if (runnable != null) {
+                an.h3(runnable);
+            }
+            sqd sqdVar = this.d;
+            if (sqdVar != null) {
+                an.h3(sqdVar);
+                this.d = null;
+                return;
+            }
+            return;
+        }
+        uqd uqdVar = new uqd(this, view, f, runnable);
+        getHandler();
+        this.W = true;
+        postRunnable(new tqd(this, uqdVar, (byte) 2));
+    }
+
+    public final void c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        if (!this.b.get()) {
+            an.h3(new ohb(runnable, runnable2, (byte) 1));
+            xqd.b(this.d);
+            this.d = null;
+            return;
+        }
+        uqd uqdVar = new uqd(this, matrix, bitmap, runnable, runnable2);
+        getHandler();
+        this.W = true;
+        postRunnable(new tqd(this, uqdVar, (byte) 1));
+    }
+
+    public final void d(ArrayList arrayList, Runnable runnable) {
+        if (!this.b.get()) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((View) arrayList.get(i)).setVisibility(8);
+            }
+            if (runnable != null) {
+                an.h3(runnable);
+            }
+            sqd sqdVar = this.d;
+            if (sqdVar != null) {
+                an.h3(sqdVar);
+                this.d = null;
+                return;
+            }
+            return;
+        }
+        uqd uqdVar = new uqd(this, arrayList, runnable);
+        this.W = true;
+        postRunnable(new tqd(this, uqdVar, (byte) 0));
+    }
+
+    public final void e() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        long j;
+        double d;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        int i2;
+        int i3;
+        int j2;
+        int i4;
+        int i5;
+        int i6;
+        if (this.b.get()) {
+            GLES20.glClear(16384);
+            int i7 = 0;
+            int i8 = 0;
+            while (i8 < this.X.size()) {
+                uqd uqdVar = (uqd) this.X.get(i8);
+                if (uqdVar.d) {
+                    ArrayList arrayList3 = this.X;
+                    int i9 = 0;
+                    for (int i10 = 0; i10 < arrayList3.size(); i10++) {
+                        i9 += ((uqd) arrayList3.get(i10)).u;
+                    }
+                    float f5 = uqdVar.u;
+                    float f6 = f5 / i9;
+                    int[] iArr = uqdVar.B;
+                    int i11 = uqdVar.t;
+                    int o = pxa.o();
+                    int i12 = 120000;
+                    if (o != 1) {
+                        if (o != 2) {
+                            i3 = 30000;
+                        } else {
+                            i3 = 120000;
+                        }
+                    } else {
+                        i3 = 60000;
+                    }
+                    if (!uqdVar.E.a) {
+                        i12 = i3;
+                    }
+                    if (uqdVar.D) {
+                        i12 /= 2;
+                    }
+                    float max = Math.max(an.O(0.4f), 1.0f);
+                    uqdVar.s = Utilities.j((int) ((i2 * i11) / (max * max)), (int) (i12 * f6), 10);
+                    float f7 = i11;
+                    float f8 = f7 / f5;
+                    int round = (int) Math.round(Math.sqrt(j2 / f8));
+                    uqdVar.w = round;
+                    uqdVar.v = Math.round(uqdVar.s / round);
+                    while (true) {
+                        i4 = uqdVar.v;
+                        i5 = uqdVar.w;
+                        i6 = i4 * i5;
+                        if (i6 >= uqdVar.s) {
+                            break;
+                        } else if (i4 / i5 < f8) {
+                            uqdVar.v = i4 + 1;
+                        } else {
+                            uqdVar.w = i5 + 1;
+                        }
+                    }
+                    uqdVar.s = i6;
+                    uqdVar.x = Math.max(f7 / i4, f5 / i5);
+                    GLES20.glGenBuffers(2, iArr, 0);
+                    for (int i13 = 0; i13 < 2; i13++) {
+                        GLES20.glBindBuffer(34962, iArr[i13]);
+                        GLES20.glBufferData(34962, uqdVar.s * 28, null, 35048);
+                    }
+                    if (uqdVar.e != null) {
+                        this.Y.add(uqdVar);
+                    }
+                }
+                this.Z = true;
+                int[] iArr2 = uqdVar.B;
+                boolean z = uqdVar.D;
+                float f9 = uqdVar.m;
+                int i14 = uqdVar.u;
+                int i15 = uqdVar.t;
+                Matrix matrix = uqdVar.r;
+                vqd vqdVar = uqdVar.E;
+                long nanoTime = System.nanoTime();
+                if (uqdVar.b < 0) {
+                    d = 0.0d;
+                } else {
+                    d = (nanoTime - j) / 1.0E9d;
+                }
+                uqdVar.b = nanoTime;
+                if (uqdVar.n && !uqdVar.o) {
+                    matrix.reset();
+                    matrix.postScale(i15, i14);
+                    matrix.postTranslate(uqdVar.i, uqdVar.j);
+                    uqdVar.c();
+                }
+                uqdVar.c = (float) ((f9 * d) + uqdVar.c);
+                GLES20.glUniformMatrix3fv(vqdVar.y, 1, false, uqdVar.p, 0);
+                int i16 = vqdVar.H;
+                if (uqdVar.d) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                GLES20.glUniform1f(i16, f);
+                GLES20.glUniform1f(vqdVar.I, uqdVar.c);
+                GLES20.glUniform1f(vqdVar.J, ((float) d) * f9);
+                GLES20.glUniform1f(vqdVar.K, uqdVar.s);
+                GLES20.glUniform3f(vqdVar.M, uqdVar.v, uqdVar.w, uqdVar.x);
+                GLES20.glUniform2f(vqdVar.T, uqdVar.g, uqdVar.h);
+                int i17 = vqdVar.U;
+                if (z) {
+                    f2 = 0.8f;
+                } else {
+                    f2 = 1.0f;
+                }
+                GLES20.glUniform1f(i17, f2);
+                int i18 = vqdVar.V;
+                if (z) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.6f;
+                }
+                GLES20.glUniform1f(i18, f3);
+                GLES20.glUniform2f(vqdVar.N, i15, i14);
+                GLES20.glUniform1f(vqdVar.O, uqdVar.y);
+                GLES20.glUniform2f(vqdVar.P, 0.0f, 0.0f);
+                GLES20.glUniform1f(vqdVar.R, uqdVar.k);
+                GLES20.glUniform1f(vqdVar.S, uqdVar.l);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, uqdVar.A[0]);
+                GLES20.glUniform1i(vqdVar.Q, 0);
+                GLES20.glBindBuffer(34962, iArr2[uqdVar.z]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
+                GLES20.glEnableVertexAttribArray(2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
+                GLES20.glEnableVertexAttribArray(3);
+                GLES30.glBindBufferBase(35982, 0, iArr2[1 - uqdVar.z]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
+                GLES20.glEnableVertexAttribArray(2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
+                GLES20.glEnableVertexAttribArray(3);
+                GLES30.glBeginTransformFeedback(0);
+                GLES20.glDrawArrays(0, 0, uqdVar.s);
+                GLES30.glEndTransformFeedback();
+                GLES20.glBindBuffer(34962, 0);
+                GLES20.glBindBuffer(35982, 0);
+                uqdVar.d = false;
+                uqdVar.z = 1 - uqdVar.z;
+                float f10 = uqdVar.c;
+                float f11 = uqdVar.l;
+                if (uqdVar.D) {
+                    f4 = 2.0f;
+                } else {
+                    f4 = 0.9f;
+                }
+                if (f10 > f11 + f4) {
+                    uqdVar.a();
+                    this.X.remove(i8);
+                    i = 1;
+                    this.W = !this.X.isEmpty();
+                    i8--;
+                } else {
+                    i = 1;
+                }
+                i8 += i;
+            }
+            while (true) {
+                int glGetError = GLES20.glGetError();
+                if (glGetError != 0) {
+                    mk4.d("thanos gles error " + glGetError);
+                } else {
+                    try {
+                        break;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        int i19 = 0;
+                        while (true) {
+                            int size = this.Y.size();
+                            arrayList = this.Y;
+                            if (i19 >= size) {
+                                break;
+                            }
+                            an.h3(((uqd) arrayList.get(i19)).e);
+                            i19++;
+                        }
+                        arrayList.clear();
+                        while (true) {
+                            int size2 = this.X.size();
+                            ArrayList arrayList4 = this.X;
+                            if (i7 < size2) {
+                                ((uqd) arrayList4.get(i7)).a();
+                                i7++;
+                            } else {
+                                arrayList4.clear();
+                                an.h3(new wbb((byte) 7));
+                                h();
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+            this.h.eglSwapBuffers(this.n, this.s);
+            while (true) {
+                int size3 = this.Y.size();
+                arrayList2 = this.Y;
+                if (i7 >= size3) {
+                    break;
+                }
+                an.h3(((uqd) arrayList2.get(i7)).e);
+                i7++;
+            }
+            arrayList2.clear();
+            if (this.X.isEmpty() && this.Z) {
+                h();
+            }
+        }
+    }
+
+    public final void f() {
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.h = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
+        this.n = eglGetDisplay;
+        EGL10 egl102 = this.h;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            mk4.d("ThanosEffect: eglDisplay == egl.EGL_NO_DISPLAY");
+            h();
+        } else if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
+            mk4.d("ThanosEffect: failed eglInitialize");
+            h();
+        } else {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            if (!this.h.eglChooseConfig(this.n, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
+                mk4.d("ThanosEffect: failed eglChooseConfig");
+                g();
+                return;
+            }
+            EGLConfig eGLConfig = eGLConfigArr[0];
+            this.r = eGLConfig;
+            EGLContext eglCreateContext = this.h.eglCreateContext(this.n, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
+            this.w = eglCreateContext;
+            if (eglCreateContext == null) {
+                mk4.d("ThanosEffect: eglContext == null");
+                h();
+                return;
+            }
+            EGLSurface eglCreateWindowSurface = this.h.eglCreateWindowSurface(this.n, this.r, this.c, null);
+            this.s = eglCreateWindowSurface;
+            if (eglCreateWindowSurface == null) {
+                mk4.d("ThanosEffect: eglSurface == null");
+                h();
+            } else if (!this.h.eglMakeCurrent(this.n, eglCreateWindowSurface, eglCreateWindowSurface, this.w)) {
+                mk4.d("ThanosEffect: failed eglMakeCurrent");
+                h();
+            } else {
+                int glCreateShader = GLES20.glCreateShader(35633);
+                int glCreateShader2 = GLES20.glCreateShader(35632);
+                if (glCreateShader != 0 && glCreateShader2 != 0) {
+                    GLES20.glShaderSource(glCreateShader, an.z2(null, 2131624301));
+                    GLES20.glCompileShader(glCreateShader);
+                    int[] iArr = new int[1];
+                    GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+                    if (iArr[0] != 1) {
+                        mk4.d("ThanosEffect, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
+                        GLES20.glDeleteShader(glCreateShader);
+                        h();
+                        return;
+                    }
+                    GLES20.glShaderSource(glCreateShader2, an.z2(null, 2131624300));
+                    GLES20.glCompileShader(glCreateShader2);
+                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
+                    if (iArr[0] != 1) {
+                        mk4.d("ThanosEffect, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
+                        GLES20.glDeleteShader(glCreateShader2);
+                        h();
+                        return;
+                    }
+                    int glCreateProgram = GLES20.glCreateProgram();
+                    this.x = glCreateProgram;
+                    if (glCreateProgram == 0) {
+                        mk4.d("ThanosEffect: drawProgram == 0");
+                        h();
+                        return;
+                    }
+                    GLES20.glAttachShader(glCreateProgram, glCreateShader);
+                    GLES20.glAttachShader(this.x, glCreateShader2);
+                    GLES30.glTransformFeedbackVaryings(this.x, new String[]{"outUV", "outPosition", "outVelocity", "outTime"}, 35980);
+                    GLES20.glLinkProgram(this.x);
+                    GLES20.glGetProgramiv(this.x, 35714, iArr, 0);
+                    int i = iArr[0];
+                    int i2 = this.x;
+                    if (i != 1) {
+                        mk4.d("ThanosEffect, link program error: " + GLES20.glGetProgramInfoLog(i2));
+                        h();
+                        return;
+                    }
+                    this.y = GLES20.glGetUniformLocation(i2, "matrix");
+                    this.N = GLES20.glGetUniformLocation(this.x, "rectSize");
+                    this.P = GLES20.glGetUniformLocation(this.x, "rectPos");
+                    this.H = GLES20.glGetUniformLocation(this.x, "reset");
+                    this.I = GLES20.glGetUniformLocation(this.x, "time");
+                    this.J = GLES20.glGetUniformLocation(this.x, "deltaTime");
+                    this.K = GLES20.glGetUniformLocation(this.x, "particlesCount");
+                    this.L = GLES20.glGetUniformLocation(this.x, "size");
+                    this.M = GLES20.glGetUniformLocation(this.x, "gridSize");
+                    this.Q = GLES20.glGetUniformLocation(this.x, "tex");
+                    this.O = GLES20.glGetUniformLocation(this.x, "seed");
+                    this.R = GLES20.glGetUniformLocation(this.x, "dp");
+                    this.S = GLES20.glGetUniformLocation(this.x, "longevity");
+                    this.T = GLES20.glGetUniformLocation(this.x, "offset");
+                    this.U = GLES20.glGetUniformLocation(this.x, "scale");
+                    this.V = GLES20.glGetUniformLocation(this.x, "uvOffset");
+                    GLES20.glViewport(0, 0, this.e, this.f);
+                    GLES20.glDisable(3042);
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glUseProgram(this.x);
+                    GLES20.glUniform2f(this.L, this.e, this.f);
+                    return;
+                }
+                mk4.d("ThanosEffect: vertexShader == 0 || fragmentShader == 0");
+                h();
+            }
+        }
+    }
+
+    public final void g() {
+        if (!this.b.get()) {
+            mk4.b("ThanosEffect: kill failed, already dead");
+            return;
+        }
+        mk4.b("ThanosEffect: kill");
+        try {
+            Handler handler = getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(2));
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public final void h() {
+        ArrayList arrayList;
+        AtomicBoolean atomicBoolean = this.b;
+        if (!atomicBoolean.get()) {
+            mk4.b("ThanosEffect: killInternal failed, already dead");
+            return;
+        }
+        mk4.b("ThanosEffect: killInternal");
+        int i = 0;
+        atomicBoolean.set(false);
+        while (true) {
+            arrayList = this.X;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            ((uqd) arrayList.get(i)).a();
             i++;
         }
-        return i;
-    }
-
-    @Override
-    public final Stream parallelStream() {
-        byte b2 = this.a;
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    public int q() {
-        switch (this.a) {
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-            default:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
+        arrayList.clear();
+        SurfaceTexture surfaceTexture = this.c;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
         }
-    }
-
-    public Object[] r() {
-        return null;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        xqd.b(this.d);
+        this.d = null;
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != null) {
+            myLooper.quit();
         }
     }
 
     @Override
-    public final boolean removeAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean removeIf(Predicate predicate) {
-        byte b2 = this.a;
-        return Collection.CC.$default$removeIf(this, predicate);
-    }
-
-    @Override
-    public final boolean retainAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public int s() {
-        switch (this.a) {
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final Spliterator spliterator() {
-        switch (this.a) {
-            case 0:
-                return Spliterators.spliterator(this, 1296);
-            case 1:
-                return Spliterators.spliterator(this, 1296);
-            case 2:
-                return Spliterators.spliterator(this, 1296);
-            case 3:
-                return Spliterators.spliterator(this, 1296);
-            case 4:
-                return Spliterators.spliterator(this, 1296);
-            default:
-                return Spliterators.spliterator(this, 1296);
-        }
-    }
-
-    @Override
-    public final java.util.stream.Stream stream() {
-        byte b2 = this.a;
-        return Stream.Wrapper.convert(stream());
-    }
-
-    public int t() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k == null) {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 0) {
+            int i2 = 0;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        ArrayList arrayList = this.X;
+                        if (i != 4) {
+                            if (i == 5) {
+                                View view = (View) message.obj;
+                                while (i2 < arrayList.size()) {
+                                    uqd uqdVar = (uqd) arrayList.get(i2);
+                                    if (uqdVar.a.contains(view)) {
+                                        uqdVar.a();
+                                        arrayList.remove(i2);
+                                        i2--;
+                                    }
+                                    i2++;
+                                }
+                                return;
+                            }
+                            return;
                         }
-                        objArr = Arrays.copyOf(objArr, size);
-                    } else {
-                        return Arrays.copyOfRange(k, h(), g(), objArr.getClass());
-                    }
-                } else if (length > size) {
-                    objArr[size] = null;
-                }
-                c(objArr);
-                return objArr;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] o = o();
-                    if (o == null) {
-                        if (length2 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
+                        while (i2 < arrayList.size()) {
+                            uqd uqdVar2 = (uqd) arrayList.get(i2);
+                            uqdVar2.g += message.arg1;
+                            uqdVar2.h += message.arg2;
+                            i2++;
                         }
-                        objArr = Arrays.copyOf(objArr, size2);
-                    } else {
-                        return Arrays.copyOfRange(o, n(), m(), objArr.getClass());
+                        return;
                     }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
+                    a((uqd) message.obj);
+                    return;
                 }
-                l(objArr);
-                return objArr;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] v = v();
-                    if (v == null) {
-                        if (length3 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size3);
-                    } else {
-                        return Arrays.copyOfRange(v, s(), q(), objArr.getClass());
-                    }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
-                }
-                p(objArr);
-                return objArr;
-            case 3:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] r = r();
-                    if (r == null) {
-                        if (length4 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size4);
-                    } else {
-                        return Arrays.copyOfRange(r, s(), t(), objArr.getClass());
-                    }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
-                }
-                w(objArr);
-                return objArr;
-            case 4:
-                objArr.getClass();
-                int size5 = size();
-                int length5 = objArr.length;
-                if (length5 < size5) {
-                    Object[] v2 = v();
-                    if (v2 == null) {
-                        if (length5 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size5);
-                    } else {
-                        return Arrays.copyOfRange(v2, s(), q(), objArr.getClass());
-                    }
-                } else if (length5 > size5) {
-                    objArr[size5] = null;
-                }
-                p(objArr);
-                return objArr;
-            default:
-                objArr.getClass();
-                int size6 = size();
-                int length6 = objArr.length;
-                if (length6 < size6) {
-                    Object[] x = x();
-                    if (x == null) {
-                        if (length6 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size6);
-                    } else {
-                        return Arrays.copyOfRange(x, s(), q(), objArr.getClass());
-                    }
-                } else if (length6 > size6) {
-                    objArr[size6] = null;
-                }
-                p(objArr);
-                return objArr;
+                h();
+                return;
+            }
+            int i3 = message.arg1;
+            int i4 = message.arg2;
+            if (this.b.get()) {
+                this.e = i3;
+                this.f = i4;
+                GLES20.glViewport(0, 0, i3, i4);
+                GLES20.glUniform2f(this.L, i3, i4);
+            }
+            e();
+            return;
         }
-    }
-
-    public abstract wtc u();
-
-    public Object[] v() {
-        byte b2 = this.a;
-        return null;
-    }
-
-    public abstract int w(Object[] objArr);
-
-    public Object[] x() {
-        return null;
+        e();
     }
 
     @Override
-    public final j$.util.stream.Stream parallelStream() {
-        byte b2 = this.a;
-        return Collection.CC.$default$parallelStream(this);
-    }
-
-    @Override
-    public final j$.util.stream.Stream stream() {
-        byte b2 = this.a;
-        return Collection.CC.$default$stream(this);
-    }
-
-    @Override
-    public final java.util.Spliterator spliterator() {
-        byte b2 = this.a;
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override
-    public final Object[] toArray() {
-        switch (this.a) {
-            case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
-            case 3:
-                return toArray(e);
-            case 4:
-                return toArray(f);
-            default:
-                return toArray(h);
+    public final void run() {
+        ArrayList arrayList = this.a0;
+        int i = 0;
+        try {
+            f();
+            if (!arrayList.isEmpty()) {
+                while (i < arrayList.size()) {
+                    a((uqd) arrayList.get(i));
+                    i++;
+                }
+                arrayList.clear();
+            }
+            super.run();
+        } catch (Exception e) {
+            mk4.g(e, true);
+            while (i < arrayList.size()) {
+                uqd uqdVar = (uqd) arrayList.get(i);
+                Runnable runnable = uqdVar.e;
+                if (runnable != null) {
+                    an.h3(runnable);
+                }
+                uqdVar.a();
+                i++;
+            }
+            arrayList.clear();
+            an.h3(new wbb((byte) 6));
+            h();
         }
-    }
-
-    @Override
-    public final Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        byte b2 = this.a;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
     }
 }

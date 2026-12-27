@@ -1,31 +1,53 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.TextView;
-import java.util.HashSet;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class t89 extends TextView implements w6c {
-    public final ProfileActivity a;
+public final class t89 extends ClickableSpan {
+    public final cgc a;
+    public final String b;
+    public final b99 c;
 
-    public t89(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.a = profileActivity;
-        updateColors();
+    public t89(b99 b99Var, cgc cgcVar, String str) {
+        this.c = b99Var;
+        this.a = cgcVar;
+        this.b = str;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.A6));
+    public final void onClick(View view) {
+        cgc cgcVar = this.a;
+        boolean z = cgcVar.editable;
+        ProfileActivity profileActivity = this.c.e;
+        if (!z) {
+            if (profileActivity.x5 != this) {
+                profileActivity.T3(this);
+                ?? tLMethod = new TLMethod();
+                ?? tLObject = new TLObject();
+                tLObject.username = cgcVar.username;
+                tLMethod.collectible = tLObject;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod, new pk7(this, cgcVar, (byte) 18)), profileActivity.getClassGuid());
+                return;
+            }
+            return;
+        }
+        profileActivity.T3(null);
+        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
+        TLRPC.Chat chat = profileActivity.I2;
+        if (chat != null && chat.noforwards) {
+            return;
+        }
+        an.g(str);
+        profileActivity.P.j(56, 0L, null);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        setTextColor(d7c.u0(d7c.A6, this.a.D0));
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

@@ -1,25 +1,28 @@
 package defpackage;
-public final class pgd implements Runnable {
-    public final byte a;
-    public final tgd b;
 
-    public pgd(tgd tgdVar, byte b) {
-        this.a = b;
-        this.b = tgdVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pgd extends TLMethod {
+    public l2c debug;
+    public o4c peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tgd tgdVar = this.b;
-        switch (b) {
-            case 0:
-                tgdVar.h0 = null;
-                return;
-            default:
-                tgdVar.getClass();
-                b61.b0(tgdVar).N(uo6.M0(2131745423, null), uo6.M0(2131751028, null)).j();
-                return;
-        }
+    public final String getName() {
+        return "phone.saveCallDebug";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(662363518);
+        this.peer.serializeToStream(outputSerializedData);
+        this.debug.serializeToStream(outputSerializedData);
     }
 }

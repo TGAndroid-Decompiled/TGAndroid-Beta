@@ -1,24 +1,20 @@
 package defpackage;
+public final class j2b extends q13 {
+    public String a;
+    public h2b b;
+    public Object c;
+    public final k2b d;
+    public int e;
 
-import android.media.MediaFormat;
-public final class j2b implements izc {
-    public final long[] a = new long[8];
-    public final long[] b = new long[8];
-    public int c;
-    public int d;
+    public j2b(k2b k2bVar, p13 p13Var) {
+        super(p13Var);
+        this.d = k2bVar;
+    }
 
     @Override
-    public final void a(long j, long j2, gx4 gx4Var, MediaFormat mediaFormat) {
-        if (j2 == -9223372036854775807L) {
-            return;
-        }
-        synchronized (this) {
-            long[] jArr = this.a;
-            int i = this.c;
-            jArr[i] = j2;
-            this.b[i] = j;
-            this.c = (i + 1) % 8;
-            this.d = Math.min(this.d + 1, 8);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(null, null, this);
     }
 }

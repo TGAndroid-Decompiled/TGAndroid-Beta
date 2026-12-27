@@ -1,42 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class hoc implements Runnable {
-    public final byte a;
-    public final yoc b;
-    public final long c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class hoc extends goc {
+    public TLRPC.Updates updates;
 
-    public hoc(yoc yocVar, long j, byte b) {
-        this.a = b;
-        this.b = yocVar;
-        this.c = j;
+    @Override
+    public final String getName() {
+        return "payments.paymentResult";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        yoc yocVar = this.b;
-        switch (b) {
-            case 0:
-                v28.f(yocVar.currentAccount).k(133, Long.valueOf(j));
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) yocVar.n.X.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        qh7 qh7Var = (qh7) arrayList.get(i);
-                        if (qh7Var != null && qh7Var.k != null) {
-                            arrayList2.add(yocVar.getMessagesStorage().e0(qh7Var.i1(), qh7.E0(qh7Var.k)));
-                        } else {
-                            arrayList2.add(null);
-                        }
-                    }
-                    cn.g3(new z47(yocVar, arrayList2, arrayList, (byte) 5));
-                    return;
-                }
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.updates = TLRPC.Updates.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1314881805);
+        this.updates.serializeToStream(outputSerializedData);
     }
 }

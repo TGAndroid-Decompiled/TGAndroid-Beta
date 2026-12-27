@@ -1,13 +1,13 @@
 package defpackage;
-public final class see {
-    public final ske a;
-    public final qc4 b;
-    public final evf c;
+public final class see extends UnsupportedOperationException {
+    public final ig4 a;
 
-    public see(ske skeVar, qc4 qc4Var) {
-        evf g = qwf.g();
-        this.a = skeVar;
-        this.b = qc4Var;
-        this.c = g;
+    public see(ig4 ig4Var) {
+        this.a = ig4Var;
+    }
+
+    @Override
+    public final String getMessage() {
+        return "Missing ".concat(String.valueOf(this.a));
     }
 }

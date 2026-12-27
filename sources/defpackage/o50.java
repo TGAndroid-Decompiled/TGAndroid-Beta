@@ -1,106 +1,54 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class o50 implements Runnable {
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadFactory;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.utils.twidget.WidgetEngineService;
+public final class o50 implements ThreadFactory {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
 
-    public o50(Object obj, long j, long j2, byte b) {
+    public o50(byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
     }
 
     @Override
-    public final void run() {
-        jtc jtcVar;
-        byte b = this.a;
-        long j = this.c;
-        long j2 = this.b;
-        Object obj = this.d;
-        switch (b) {
+    public final Thread newThread(Runnable runnable) {
+        Thread lambda$new$0;
+        switch (this.a) {
             case 0:
-                a60 a60Var = (a60) obj;
-                if (a60Var.G == 7) {
-                    long j3 = ((j2 - j) * 48000) / 1000;
-                    a60Var.p = j3;
-                    a60Var.r = 0L;
-                    a60Var.s = a60.t(j3);
-                    a60Var.j();
-                    return;
-                }
-                return;
+                return new Thread(runnable, "AudioRecorderFiles");
             case 1:
-                a60 a60Var2 = (a60) ((e50) obj).c;
-                if (j2 == a60Var2.o) {
-                    a60Var2.n = null;
-                    a60Var2.p += j;
-                    a60Var2.q = 0L;
-                    a60Var2.i.removeCallbacks(a60Var2.D);
-                    int i = a60Var2.G;
-                    if (i == 10) {
-                        a60Var2.c();
-                        a60Var2.v();
-                        a60Var2.m("cancelled");
-                        return;
-                    } else if (i == 9) {
-                        a60Var2.c();
-                        a60Var2.v();
-                        return;
-                    } else if (a60Var2.v) {
-                        a60Var2.v = false;
-                        a60Var2.j();
-                        return;
-                    } else if (i == 4) {
-                        a60Var2.p();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+                return new Thread(runnable, "AudioRecorderOutput");
             case 2:
-                ((id2) obj).q0(j2, j);
-                return;
+                ExecutorService executorService = DictationLid.a;
+                return new Thread(runnable, "DictationLid");
             case 3:
-                ((st3) obj).j(j2, Math.max(120L, j - j2));
-                return;
+                return new Thread(runnable, "GramWalletStorage");
             case 4:
-                cq7 cq7Var = (cq7) obj;
-                jv6 jv6Var = cq7Var.O1;
-                HashMap hashMap = cq7Var.Q1;
-                if (j2 != 0) {
-                    String str = j + "_" + j2;
-                    vp7 vp7Var = (vp7) hashMap.get(str);
-                    if (vp7Var != null) {
-                        cq7Var.P(vp7Var);
-                        cq7Var.P1.remove(vp7Var);
-                        hashMap.remove(str);
-                        return;
-                    }
-                    return;
-                }
-                vp7 vp7Var2 = (vp7) jv6Var.f(j);
-                if (vp7Var2 != null) {
-                    cq7Var.P(vp7Var2);
-                    cq7Var.N1.remove(vp7Var2);
-                    jv6Var.l(j);
-                    return;
-                }
-                return;
+                Thread thread = new Thread(runnable, "PrismaHighlight");
+                thread.setDaemon(true);
+                return thread;
+            case 5:
+                return new Thread(runnable, "Lottie-" + qj9.R0.getAndIncrement());
+            case 6:
+                return new Thread(runnable, "LottieLow-" + qj9.S0.getAndIncrement());
+            case 7:
+                return new Thread(runnable, "RoundVideoFiles");
+            case 8:
+                return new Thread(runnable, "RoundVideoOutput");
+            case 9:
+                lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
+                return lambda$new$0;
+            case 10:
+                String str = WidgetEngineService.b;
+                Thread thread2 = new Thread(runnable, "widget-engine-destroy");
+                thread2.setDaemon(true);
+                return thread2;
             default:
-                akd akdVar = (akd) obj;
-                akdVar.h = j2;
-                akdVar.n = j;
-                za zaVar = akdVar.a;
-                if (zaVar != null && (jtcVar = zaVar.j3) != null && zaVar.K) {
-                    jtcVar.O(true);
-                    return;
-                }
-                return;
+                Thread thread3 = new Thread(runnable, "widget-sandbox-io");
+                thread3.setDaemon(true);
+                return thread3;
         }
     }
 }

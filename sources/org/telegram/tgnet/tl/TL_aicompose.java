@@ -110,7 +110,7 @@ public class TL_aicompose {
         public long access_hash;
         public long author_id;
         public boolean creator;
-        public aiComposeToneExample example_english;
+        public j1c example_english;
         public int flags;
         public long id;
         public int installs_count;
@@ -119,6 +119,7 @@ public class TL_aicompose {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            TLObject tLObject;
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.creator = TLObject.hasFlag(readInt32, 1);
@@ -139,7 +140,13 @@ public class TL_aicompose {
                 this.author_id = inputSerializedData.readInt64(z);
             }
             if (TLObject.hasFlag(this.flags, 32)) {
-                this.example_english = aiComposeToneExample.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+                int readInt322 = inputSerializedData.readInt32(z);
+                if (-237623060 != readInt322) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+                this.example_english = (j1c) TLObject.TLdeserialize("aiComposeToneExample", tLObject, inputSerializedData, readInt322, z);
             }
         }
 
@@ -199,8 +206,8 @@ public class TL_aicompose {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.tones = Vector.deserialize(inputSerializedData, new q0c((byte) 18), z);
-            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
+            this.tones = Vector.deserialize(inputSerializedData, new cld((byte) 20), z);
+            this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
         }
 
         @Override
@@ -227,99 +234,6 @@ public class TL_aicompose {
                 return new TL_tones();
             }
             return new TL_tonesNotModified();
-        }
-    }
-
-    public static class aiComposeToneExample extends TLObject {
-        public static final int constructor = -237623060;
-        public TLRPC.TL_textWithEntities from;
-        public TLRPC.TL_textWithEntities to;
-
-        public static aiComposeToneExample TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            aiComposeToneExample aicomposetoneexample;
-            if (i == -237623060) {
-                aicomposetoneexample = new aiComposeToneExample();
-            } else {
-                aicomposetoneexample = null;
-            }
-            return (aiComposeToneExample) TLObject.TLdeserialize(aiComposeToneExample.class, aicomposetoneexample, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.from = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.to = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(-237623060);
-            this.from.serializeToStream(outputSerializedData);
-            this.to.serializeToStream(outputSerializedData);
-        }
-    }
-
-    public static class inputAiComposeStyle extends TLObject {
-        public static final int constructor = -1474231824;
-        public boolean emojify;
-        public int flags;
-        public boolean proofread;
-        public String to_lang;
-        public InputAiComposeTone tone;
-
-        public static inputAiComposeStyle TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-            inputAiComposeStyle inputaicomposestyle;
-            if (i == -1474231824) {
-                inputaicomposestyle = new inputAiComposeStyle();
-            } else {
-                inputaicomposestyle = null;
-            }
-            return (inputAiComposeStyle) TLObject.TLdeserialize(inputAiComposeStyle.class, inputaicomposestyle, inputSerializedData, i, z);
-        }
-
-        @Override
-        public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            int readInt32 = inputSerializedData.readInt32(z);
-            this.flags = readInt32;
-            this.emojify = TLObject.hasFlag(readInt32, 4);
-            this.proofread = TLObject.hasFlag(this.flags, 8);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.tone = InputAiComposeTone.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                this.to_lang = inputSerializedData.readString(z);
-            }
-        }
-
-        @Override
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            boolean z;
-            outputSerializedData.writeInt32(-1474231824);
-            int i = this.flags;
-            boolean z2 = false;
-            if (this.tone != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int flag = TLObject.setFlag(i, 1, z);
-            this.flags = flag;
-            if (this.to_lang != null) {
-                z2 = true;
-            }
-            int flag2 = TLObject.setFlag(flag, 2, z2);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.emojify);
-            this.flags = flag3;
-            int flag4 = TLObject.setFlag(flag3, 8, this.proofread);
-            this.flags = flag4;
-            outputSerializedData.writeInt32(flag4);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.tone.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.to_lang);
-            }
         }
     }
 

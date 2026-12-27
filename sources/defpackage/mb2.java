@@ -1,56 +1,42 @@
 package defpackage;
 
-import android.content.Intent;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class mb2 implements u62 {
-    public final y42 a;
-    public final ob2 b;
+public final class mb2 {
+    public final View a;
+    public final String b;
+    public jrb c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
 
-    public mb2(ob2 ob2Var, y42 y42Var) {
-        this.b = ob2Var;
-        this.a = y42Var;
+    public mb2(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
     }
 
-    @Override
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.d.n1.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            rk4.g(e, true);
+    public final void a() {
+        jrb jrbVar = this.c;
+        if (jrbVar != null) {
+            jrbVar.e();
+            this.c = null;
         }
-    }
-
-    @Override
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        az9 az9Var = this.b.N;
-        if (!arrayList.isEmpty()) {
-            az9Var.g2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            qh7 qh7Var = (qh7) arrayList3.get(0);
-            az9Var.getClass();
-            if (qh7Var != null && qh7Var.I0() != null) {
-                TLRPC.Document I0 = qh7Var.I0();
-                TLRPC.Message message = qh7Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
-                }
-                az9Var.h2(I0, str2);
-            }
-        }
-        this.a.V(true);
-    }
-
-    @Override
-    public final void Y() {
-    }
-
-    @Override
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
     }
 }

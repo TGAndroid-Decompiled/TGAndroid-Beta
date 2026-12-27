@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class rl9 implements Runnable {
-    public final byte a = 1;
-    public final long b;
-    public final e c;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class rl9 extends ImageReceiver {
+    public final byte Q1;
 
-    public rl9(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    public rl9(View view, byte b) {
+        super(view);
+        this.Q1 = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.Q1) {
             case 0:
-                eVar.presentFragment(mkb.l0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
-                return;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
+                if (drawable instanceof qj9) {
+                    ((qj9) drawable).J(0, false, true);
                 }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                return;
+                return super.g0(drawable, str, i, z, i2);
+            default:
+                boolean g0 = super.g0(drawable, str, i, z, i2);
+                if (g0 && (drawable instanceof qj9)) {
+                    qj9 qj9Var = (qj9) drawable;
+                    qj9Var.J(0, false, true);
+                    qj9Var.stop();
+                }
+                return g0;
         }
-    }
-
-    public rl9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
     }
 }

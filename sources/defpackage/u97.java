@@ -1,23 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
+import java.util.Arrays;
 public final class u97 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final ta7 a;
-    public q97 b;
+    public final long a;
 
-    public u97(Context context, String str, ew8 ew8Var, zp9 zp9Var, zp9 zp9Var2, zp9 zp9Var3, h5g h5gVar, Bundle bundle, Bundle bundle2, tm0 tm0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (!hashMap.containsKey(str)) {
-                hashMap.put(str, this);
-            } else {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof u97) && this.a == ((u97) obj).a && a3h.a(null, null)) {
+                return true;
             }
+            return false;
         }
-        this.a = new ta7(this, context, str, ew8Var, zp9Var, zp9Var2, zp9Var3, h5gVar, bundle, bundle2, tm0Var);
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
     }
 }

@@ -1,27 +1,28 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class vzc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
-
-    public vzc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
-    }
-
-    public abstract void a();
-
-    public abstract void b();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class vzc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public int seconds;
 
     @Override
-    public final void onDisplayAdded(int i) {
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final String getName() {
+        return "channels.toggleSlowMode";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-304832784);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.seconds);
     }
 }

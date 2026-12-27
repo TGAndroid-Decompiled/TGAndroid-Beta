@@ -1,35 +1,16 @@
 package defpackage;
-public final class lzf extends y5g {
-    private static final lzf zzb;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private int zzg;
+public final class lzf extends dbf {
+    public aj0 b;
+    public final int c;
 
-    static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(lzf.class, y5gVar);
+    public lzf(aj0 aj0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = aj0Var;
+        this.c = i;
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
-            }
-            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", mqf.w, "zzf", "zzg", fo2.n});
-        }
-        return (byte) 1;
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lzf.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

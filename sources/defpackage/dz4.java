@@ -1,23 +1,33 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
-public final class dz4 implements cz4 {
-    public final int a;
-    public final fz4 b;
+public final class dz4 implements Parcelable {
+    public static final Parcelable.Creator<dz4> CREATOR = new a61((byte) 19);
+    public ArrayList a;
+    public ArrayList b;
+    public dg0[] c;
+    public int d;
+    public String e;
+    public ArrayList f;
+    public ArrayList h;
+    public ArrayList n;
 
-    public dz4(fz4 fz4Var, int i) {
-        this.b = fz4Var;
-        this.a = i;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        fz4 fz4Var = this.b;
-        cy4 cy4Var = fz4Var.z;
-        int i = this.a;
-        if (cy4Var != null && i < 0 && cy4Var.l().T(-1, 0)) {
-            return false;
-        }
-        return fz4Var.U(arrayList, arrayList2, i, 1);
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeTypedArray(this.c, i);
+        parcel.writeInt(this.d);
+        parcel.writeString(this.e);
+        parcel.writeStringList(this.f);
+        parcel.writeTypedList(this.h);
+        parcel.writeTypedList(this.n);
     }
 }

@@ -1,13 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class y2d {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y2d extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_help_premiumPromo.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    @Override
+    public final String getName() {
+        return "help.getPremiumPromo";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1206152236);
     }
 }

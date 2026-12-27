@@ -1,34 +1,26 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class fsc extends csc {
-    public final int e;
-    public final v5c f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fsc extends TLMethod {
+    public long hash;
 
-    public fsc(String str, int i, v5c v5cVar) {
-        super(str, (v5c) null);
-        this.e = i;
-        this.f = v5cVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.EmojiList.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(d7c.v0(null, d7c.D6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(d7c.v0(null, d7c.Sc, false));
-        } else {
-            textPaint.setColor(d7c.v0(null, d7c.Rc, false));
-        }
-        v5c v5cVar = this.f;
-        if (v5cVar != null) {
-            v5cVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    public final String getName() {
+        return "account.getChannelRestrictedStatusEmojis";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(900325589);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

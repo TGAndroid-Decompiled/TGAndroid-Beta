@@ -1,78 +1,72 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
-public final class as2 extends j11 {
-    public jtc R1;
-    public boolean S1;
-    public final FrameLayout T1;
-    public final boolean U1;
-    public final boolean V1;
-    public int W1;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class as2 extends FrameLayout implements hrd {
+    public final vg0 a;
+    public final krd b;
+    public final TextView c;
+    public final TextView d;
 
-    public as2(android.content.Context r18, org.telegram.tgnet.TLRPC.Chat r19, long r20, defpackage.cxc r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, cxc):void");
+    public as2(Context context, krd krdVar) {
+        super(context);
+        this.b = krdVar;
+        vg0 vg0Var = new vg0(context);
+        this.a = vg0Var;
+        vg0Var.setRoundRadius(an.M(20.0f));
+        addView(vg0Var, tzg.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(an.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, tzg.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(an.M(2.0f), 1.0f);
+        addView(textView2, tzg.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
     }
 
     @Override
-    public final tn9 C0(un9 un9Var) {
-        jtc jtcVar = new jtc(this.m1, getContext(), this.a, 0, false, new nc2(this, (byte) 7), this.K0);
-        this.R1 = jtcVar;
-        jtcVar.r = false;
-        return jtcVar;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.A6));
+        hashSet.add(Integer.valueOf(ord.t6));
     }
 
     @Override
-    public final CharSequence F0() {
-        int i;
-        if (this.V1) {
-            i = 2131751905;
-        } else {
-            i = 2131751900;
-        }
-        return uo6.M0(i, null);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = ord.P0;
+        vg0 vg0Var = this.a;
+        sx3.a(canvas, drawable, (vg0Var.getWidth() / 2.0f) + vg0Var.getLeft(), (vg0Var.getHeight() / 2.0f) + vg0Var.getTop(), vg0Var.getHeight());
     }
 
-    public final void U0(cxc cxcVar, boolean z, boolean z2) {
-        int i;
-        if (z2 && !z && !this.V1) {
-            Context context = getContext();
-            z6c z6cVar = this.K0;
-            String M0 = uo6.M0(2131751893, null);
-            if (this.U1) {
-                i = 2131751896;
-            } else {
-                i = 2131751895;
-            }
-            el.M(context, z6cVar, M0, uo6.M0(i, null), uo6.M0(2131754479, null), new jn7(this, cxcVar, z, (byte) 16)).show();
-            return;
-        }
-        cxcVar.a(Boolean.valueOf(z));
-        dismiss();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(218.0f), 1073741824));
     }
 
-    public final void V0(boolean z) {
-        boolean z2;
-        if (this.S1 != z) {
-            this.S1 = z;
-            un9 un9Var = this.m1;
-            View b1 = un9Var.b1(this.W1 + 1);
-            if (b1 instanceof bj9) {
-                ((bj9) b1).a(!z);
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            View b12 = un9Var.b1(this.W1 + 2);
-            if (b12 instanceof bj9) {
-                ((bj9) b12).a(z);
-            } else {
-                z2 = true;
-            }
-            if (z2) {
-                this.R1.O(true);
-            }
-        }
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = ord.A6;
+        krd krdVar = this.b;
+        this.c.setTextColor(ord.u0(i, krdVar));
+        this.d.setTextColor(ord.u0(ord.t6, krdVar));
     }
 }

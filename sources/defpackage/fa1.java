@@ -1,215 +1,92 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseArray;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class fa1 {
-    public final boolean a;
-    public long k;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public long r;
-    public long s;
-    public long t;
-    public long u;
-    public long v;
-    public ArrayList b = new ArrayList();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final HashSet i = new HashSet();
-    public final HashSet j = new HashSet();
-    public final HashSet l = new HashSet();
+import org.telegram.ui.ActionBar.e;
+public final class fa1 extends xoe {
+    public o8 a;
+    public final Context b;
+    public final ea5 c;
+    public final e d;
+    public final k3b e;
+    public final ua1 f;
 
-    public fa1(boolean z) {
-        this.a = z;
+    public fa1(ua1 ua1Var, Context context, ea5 ea5Var, e eVar, k3b k3bVar) {
+        this.f = ua1Var;
+        this.b = context;
+        this.c = ea5Var;
+        this.d = eVar;
+        this.e = k3bVar;
     }
 
-    public final void a(int i, boolean z) {
-        if (this.a) {
-            if (!z) {
-                if (i == 0) {
-                    this.m = false;
-                    return;
-                } else if (i == 1) {
-                    this.n = false;
-                    return;
-                } else if (i == 2) {
-                    this.o = false;
-                    return;
-                } else if (i == 3) {
-                    this.p = false;
-                    return;
-                } else if (i == 4) {
-                    this.q = false;
-                    return;
-                } else {
-                    return;
-                }
-            }
-            ArrayList arrayList = this.d;
-            if (i == 0) {
-                this.m = b(i, arrayList);
-            } else if (i == 1) {
-                this.n = b(i, arrayList);
-            } else if (i == 2) {
-                this.o = b(i, this.e);
-            } else if (i == 3) {
-                this.p = b(i, this.f);
-            } else if (i == 4) {
-                this.q = b(i, this.g);
-            } else if (i == 7) {
-                b(i, this.h);
-            }
-        }
-    }
-
-    public final boolean b(int i, ArrayList arrayList) {
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (((ea1) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void c() {
-        if (!this.a) {
-            HashSet hashSet = this.i;
-            hashSet.clear();
-            HashSet hashSet2 = this.j;
-            Iterator it = hashSet2.iterator();
-            while (it.hasNext()) {
-                long j = ((ea1) it.next()).b;
-                if (j != 0) {
-                    hashSet.add(Long.valueOf(j));
-                }
-            }
-            HashSet hashSet3 = this.l;
-            hashSet3.clear();
-            Iterator it2 = hashSet.iterator();
-            while (it2.hasNext()) {
-                u91 u91Var = (u91) this.c.get(((Long) it2.next()).longValue());
-                if (u91Var != null) {
-                    SparseArray sparseArray = u91Var.d;
-                    int i = 0;
-                    while (true) {
-                        if (i < sparseArray.size()) {
-                            ArrayList arrayList = ((v91) sparseArray.valueAt(i)).b;
-                            int size = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size) {
-                                Object obj = arrayList.get(i2);
-                                i2++;
-                                if (!hashSet2.contains((ea1) obj)) {
-                                    break;
-                                }
-                            }
-                            i++;
-                        } else {
-                            hashSet3.add(Long.valueOf(u91Var.a));
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public final void d() {
-        this.k = 0L;
-        this.j.clear();
-        this.l.clear();
-    }
-
-    public final ArrayList e(int i) {
-        if (i == 0 || i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.e;
-        }
-        if (i == 3) {
-            return this.f;
-        }
-        if (i == 4) {
-            return this.g;
-        }
-        if (i == 7) {
-            return this.h;
-        }
-        return null;
-    }
-
-    public final long f(int i) {
-        if (i == 0) {
-            return this.r;
-        }
-        if (i == 1) {
-            return this.s;
-        }
-        if (i == 2) {
-            return this.t;
-        }
-        if (i == 3) {
-            return this.u;
-        }
-        if (i == 4) {
-            return this.v;
-        }
-        return -1L;
-    }
-
-    public final void g(ea1 ea1Var, boolean z) {
-        long j = ea1Var.c;
-        if (!z) {
-            j = -j;
-        }
-        byte b = ea1Var.d;
-        if (b == 0) {
-            this.r += j;
-        } else if (b == 1) {
-            this.s += j;
-        } else if (b == 2) {
-            this.t += j;
-        } else if (b == 3) {
-            this.u += j;
-        } else if (b == 4) {
-            this.v += j;
-        }
-    }
-
-    public final boolean h() {
-        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
-            if (this.a || this.b.isEmpty()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void i(ea1 ea1Var) {
-        HashSet hashSet = this.j;
-        if (hashSet.contains(ea1Var)) {
-            hashSet.remove(ea1Var);
-            g(ea1Var, false);
-            this.k -= ea1Var.c;
-            a(ea1Var.d, false);
+    @Override
+    public final void b(View view, int i, int i2) {
+        ua1 ua1Var = this.f;
+        oo9 a = ua1Var.a(view);
+        ArrayList arrayList = ua1Var.f;
+        a.setAdapter(((sa1) arrayList.get(i)).c);
+        if (((sa1) arrayList.get(i)).b != 1 && ((sa1) arrayList.get(i)).b != 4) {
+            view.getContext();
+            a.setLayoutManager(new xh6());
         } else {
-            hashSet.add(ea1Var);
-            g(ea1Var, true);
-            this.k += ea1Var.c;
-            a(ea1Var.d, true);
+            view.getContext();
+            a.setLayoutManager(new rh5(3));
         }
-        c();
+        a.setTag(Integer.valueOf(((sa1) arrayList.get(i)).b));
+        view.setTag(Integer.valueOf(((sa1) arrayList.get(i)).b));
+        if (this.e != null) {
+            ((ro9) ua1Var.n).L(view);
+        }
+    }
+
+    @Override
+    public final View d(int i) {
+        Context context = this.b;
+        oo9 oo9Var = new oo9(context, null);
+        ea5 ea5Var = this.c;
+        if (ea5Var != null) {
+            ea5Var.b(oo9Var);
+        }
+        lh3 lh3Var = (lh3) oo9Var.getItemAnimator();
+        lh3Var.C = false;
+        lh3Var.m = false;
+        oo9Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && ea5Var != null) {
+            oo9Var.setSections(false);
+        }
+        oo9Var.setCaptureSectionsDecoratorAllowed(true);
+        ua1 ua1Var = this.f;
+        if (i == 1) {
+            oo9Var.setPadding(an.M(2.0f), 0, 0, ua1Var.w);
+        } else {
+            oo9Var.setPadding(0, 0, 0, ua1Var.w);
+        }
+        oo9Var.setOnItemClickListener(new ea1(this, oo9Var));
+        oo9Var.setOnItemLongClickListener(new dg(this, oo9Var, this.d, (byte) 9));
+        if (this.e == null) {
+            return oo9Var;
+        }
+        return new ta1(oo9Var, context);
+    }
+
+    @Override
+    public final int e() {
+        return this.f.f.size();
+    }
+
+    @Override
+    public final int f(int i) {
+        return ((sa1) this.f.f.get(i)).b;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        return ((sa1) this.f.f.get(i)).a;
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((sa1) this.f.f.get(i)).b;
     }
 }

@@ -1,96 +1,69 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class nu2 {
-    public final Object a;
-    public final td1 b;
-    public final q15 c;
-    public final Object d;
-    public final Throwable e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class nu2 extends c4 {
+    public static final Parcelable.Creator<nu2> CREATOR = new gsf((byte) 6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public nu2(java.lang.Object r3, defpackage.td1 r4, defpackage.q15 r5, java.util.concurrent.CancellationException r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nu2.<init>(java.lang.Object, td1, q15, java.util.concurrent.CancellationException, int):void");
-    }
-
-    public static nu2 a(nu2 nu2Var, td1 td1Var, CancellationException cancellationException, int i) {
-        Object obj = nu2Var.a;
-        if ((i & 2) != 0) {
-            td1Var = nu2Var.b;
-        }
-        td1 td1Var2 = td1Var;
-        q15 q15Var = nu2Var.c;
-        Object obj2 = nu2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = nu2Var.e;
-        }
-        return new nu2(obj, td1Var2, q15Var, obj2, cancellationException2);
+    public nu2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!(obj instanceof nu2)) {
             return false;
         }
         nu2 nu2Var = (nu2) obj;
-        if (n46.a(this.a, nu2Var.a) && n46.a(this.b, nu2Var.b) && n46.a(this.c, nu2Var.c) && n46.a(this.d, nu2Var.d) && n46.a(this.e, nu2Var.e)) {
-            return true;
+        if (this.a != nu2Var.a || this.b != nu2Var.b || this.c != nu2Var.c || this.d != nu2Var.d) {
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        int i2 = hashCode * 31;
-        td1 td1Var = this.b;
-        if (td1Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = td1Var.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        q15 q15Var = this.c;
-        if (q15Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = q15Var.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Object obj2 = this.d;
-        if (obj2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = obj2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Throwable th = this.e;
-        if (th != null) {
-            i = th.hashCode();
-        }
-        return i5 + i;
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
     public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
     }
 
-    public nu2(Object obj, td1 td1Var, q15 q15Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = td1Var;
-        this.c = q15Var;
-        this.d = obj2;
-        this.e = th;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        g6h.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        g6h.s(parcel, r);
     }
 }

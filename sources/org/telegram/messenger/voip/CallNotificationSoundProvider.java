@@ -47,7 +47,7 @@ public class CallNotificationSoundProvider extends ContentProvider {
             }
             throw new FileNotFoundException("Unexpected application state");
         }
-        throw new SecurityException(y50.i("Unexpected file mode ", str));
+        throw new SecurityException(w50.i("Unexpected file mode ", str));
     }
 
     @Override

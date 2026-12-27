@@ -1,57 +1,22 @@
 package defpackage;
-public abstract class hvf {
-    public static String a(gme gmeVar) {
-        StringBuilder sb = new StringBuilder(gmeVar.h());
-        for (int i = 0; i < gmeVar.h(); i++) {
-            byte c = gmeVar.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+public final class hvf {
+    public static final hvf c;
+    public static final hvf d;
+    public final boolean a;
+    public final RuntimeException b;
+
+    static {
+        if (zvf.f) {
+            d = null;
+            c = null;
+            return;
         }
-        return sb.toString();
+        d = new hvf(false, null);
+        c = new hvf(true, null);
+    }
+
+    public hvf(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

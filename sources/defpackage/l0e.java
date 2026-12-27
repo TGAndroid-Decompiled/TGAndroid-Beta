@@ -1,28 +1,35 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class l0e extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public l0e(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+public enum l0e extends u0e {
+    public l0e() {
+        super("DoctypeSystemIdentifier_doubleQuoted", 62);
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void c(eyd eydVar, in1 in1Var) {
+        vxd vxdVar = eydVar.m;
+        char d = in1Var.d();
+        if (d != 0) {
+            if (d != '\"') {
+                pyd pydVar = u0e.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        vxdVar.g.append(d);
+                        return;
+                    }
+                    eydVar.l(this);
+                    eydVar.j();
+                    eydVar.c = pydVar;
+                    return;
+                }
+                eydVar.m(this);
+                eydVar.j();
+                eydVar.c = pydVar;
+                return;
+            }
+            eydVar.c = u0e.F0;
+            return;
+        }
+        eydVar.m(this);
+        vxdVar.g.append((char) 65533);
     }
 }

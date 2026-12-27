@@ -1,17 +1,16 @@
 package defpackage;
-public final class hpe implements k68 {
-    public static final hpe a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
-    }
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class hpe {
+    public final ViewGroup a;
+    public final gpe b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public hpe(ViewGroup viewGroup, gpe gpeVar) {
+        this.a = viewGroup;
+        this.b = gpeVar;
     }
 }

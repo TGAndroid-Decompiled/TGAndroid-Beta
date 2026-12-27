@@ -1,14 +1,48 @@
 package defpackage;
+public final class frf extends lof {
+    public static final frf r = new frf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-public final class frf implements ServiceConnection {
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
+    public frf(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int g() {
+        return this.n;
+    }
+
+    @Override
+    public final Object get(int i) {
+        nih.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

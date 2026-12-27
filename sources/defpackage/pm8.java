@@ -1,58 +1,64 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class pm8 extends nj9 {
-    public static final String c;
-    public final float b;
+import org.telegram.messenger.ImageReceiver;
+public final class pm8 implements Runnable {
+    public final byte a;
+    public final ewb b;
 
-    static {
-        String str = swc.a;
-        c = "1";
-    }
-
-    public pm8(float f) {
-        boolean z;
-        if (f >= 0.0f && f <= 100.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.e("percent must be in the range of [0, 100]", z);
-        this.b = f;
+    public pm8(ewb ewbVar, byte b) {
+        this.a = b;
+        this.b = ewbVar;
     }
 
     @Override
-    public final boolean b() {
-        if (this.b != -1.0f) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        ewb ewbVar = this.b;
+        switch (b) {
+            case 0:
+                ewbVar.U();
+                return;
+            case 1:
+                ewbVar.g0 = true;
+                ewbVar.k(true);
+                return;
+            case 2:
+                if (ewbVar.J != null) {
+                    tvb tvbVar = ewbVar.w;
+                    if (tvbVar != null) {
+                        uu5.c = true;
+                        tvbVar.setLayerType(2, null);
+                    }
+                    ewbVar.J.addListener(new nvb(ewbVar, (byte) 0));
+                    ewbVar.J.setDuration(320L);
+                    ewbVar.J.setInterpolator(d93.h);
+                    ewbVar.J.start();
+                    return;
+                }
+                return;
+            case 3:
+                ewbVar.z0 = null;
+                ewbVar.U();
+                return;
+            case 4:
+                ewbVar.P(true);
+                return;
+            case 5:
+                ewbVar.W();
+                bwb bwbVar = ewbVar.w0;
+                ImageReceiver imageReceiver = bwbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.u0(false, true);
+                }
+                ImageReceiver imageReceiver2 = bwbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.u0(false, true);
+                    return;
+                }
+                return;
+            default:
+                ewbVar.i();
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(nj9.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pm8)) {
-            return false;
-        }
-        if (this.b != ((pm8) obj).b) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public pm8() {
-        this.b = -1.0f;
     }
 }

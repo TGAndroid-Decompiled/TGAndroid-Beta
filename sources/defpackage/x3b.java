@@ -1,22 +1,19 @@
 package defpackage;
-public final class x3b {
-    public static final x3b a;
-    public static final x3b b;
-    public static final x3b[] c;
 
-    static {
-        ?? r0 = new Enum("GLASS", 0);
-        a = r0;
-        ?? r1 = new Enum("ACCENT", 1);
-        b = r1;
-        c = new x3b[]{r0, r1};
+import org.telegram.tgnet.RequestDelegate;
+public final class x3b implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public x3b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static x3b valueOf(String str) {
-        return (x3b) Enum.valueOf(x3b.class, str);
-    }
-
-    public static x3b[] values() {
-        return (x3b[]) c.clone();
+    @Override
+    public final void run(org.telegram.tgnet.TLObject r18, org.telegram.tgnet.TLRPC.TL_error r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x3b.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

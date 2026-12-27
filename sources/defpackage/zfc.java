@@ -1,35 +1,33 @@
 package defpackage;
-public enum zfc extends hgc {
-    public zfc() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class zfc extends x9c {
+    public boolean display_close_button;
+    private int flags;
+    public boolean open_external_browser;
+
+    @Override
+    public final String getName() {
+        return "updateWebBrowserSettings";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        idc idcVar = rdcVar.m;
-        char d = mn1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                cec cecVar = hgc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        idcVar.g.append(d);
-                        return;
-                    }
-                    rdcVar.l(this);
-                    rdcVar.j();
-                    rdcVar.c = cecVar;
-                    return;
-                }
-                rdcVar.m(this);
-                rdcVar.j();
-                rdcVar.c = cecVar;
-                return;
-            }
-            rdcVar.c = hgc.F0;
-            return;
-        }
-        rdcVar.m(this);
-        idcVar.g.append((char) 65533);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.open_external_browser = TLObject.hasFlag(readInt32, 1);
+        this.display_close_button = TLObject.hasFlag(this.flags, 2);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1013306658);
+        int flag = TLObject.setFlag(this.flags, 1, this.open_external_browser);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.display_close_button);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

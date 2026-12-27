@@ -1,47 +1,98 @@
 package defpackage;
-public final class o31 extends t31 {
+
+import java.util.Arrays;
+import java.util.List;
+public final class o31 extends p31 {
+    public static final List c = Arrays.asList(new o31((byte) 2), new o31((byte) 3), new o31((byte) 4), new o31((byte) 1), new o31((byte) 0));
+    public final byte b;
+
+    public o31(byte b) {
+        this.b = b;
+    }
+
+    public static o31 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (o31) list.get(i);
+        }
+        ye5.l("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
+    }
+
     @Override
     public final float a() {
-        return 0.3f;
-    }
-
-    @Override
-    public final int b() {
-        return -10742;
-    }
-
-    @Override
-    public final float c() {
-        return 0.5f;
+        return 1.0f;
     }
 
     @Override
     public final int d() {
-        return 2131624149;
+        switch (this.b) {
+            case 0:
+                return 2131232550;
+            case 1:
+                return 2131232268;
+            case 2:
+                return 2131232551;
+            case 3:
+                return 2131232556;
+            default:
+                return 2131232558;
+        }
     }
 
     @Override
-    public final float e() {
-        return 0.45f;
+    public final String h(int i) {
+        if (i != 0 && i != 1) {
+            if (i != 2) {
+                return null;
+            }
+            return "brush";
+        }
+        return "shape";
     }
 
-    @Override
-    public final float f() {
-        return 0.4f;
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return 2131232550;
+            case 1:
+                return 2131232269;
+            case 2:
+                return 2131232552;
+            case 3:
+                return 2131232557;
+            default:
+                return 2131232559;
+        }
     }
 
-    @Override
-    public final float g() {
-        return 1.5f;
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return qo6.M0(2131747241, null);
+            case 1:
+                return qo6.M0(2131747239, null);
+            case 2:
+                return qo6.M0(2131747238, null);
+            case 3:
+                return qo6.M0(2131747227, null);
+            default:
+                return qo6.M0(2131747226, null);
+        }
     }
 
-    @Override
-    public final float j() {
-        return 0.04f;
-    }
-
-    @Override
-    public final int k() {
-        return 2131232540;
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

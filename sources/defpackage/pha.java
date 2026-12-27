@@ -1,36 +1,18 @@
 package defpackage;
+public abstract class pha {
+    public final dk9 a;
+    public final long b;
+    public final long c;
 
-import android.content.Context;
-import android.view.View;
-public final class pha extends View {
-    public final byte a;
-    public final Integer b;
-
-    public pha(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
+    public pha(dk9 dk9Var, long j, long j2) {
+        this.a = dk9Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-        }
+    public abstract pha a();
+
+    public dk9 b(gt9 gt9Var) {
+        return this.a;
     }
 }

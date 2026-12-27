@@ -1,22 +1,30 @@
 package defpackage;
-public interface j21 {
-    void a(String str);
+public final class j21 {
+    public final byte a = 1;
+    public int b;
+    public long c;
+    public int d;
 
-    void b(float f);
+    public j21(long j, int i, int i2) {
+        this.c = j;
+        this.b = i;
+        this.d = i2;
+    }
 
-    void c(q21 q21Var);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("part{");
+                sb.append(this.c);
+                sb.append(", ch=");
+                sb.append(this.b);
+                sb.append(", q=");
+                return ayb.j(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
 
-    void d(long j);
-
-    void e(a21 a21Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    ri i(n21 n21Var, m21 m21Var);
-
-    i21 j(Runnable runnable, long j);
+    public j21() {
+    }
 }

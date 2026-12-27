@@ -1,84 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class oq0 extends nq0 {
-    @Override
-    public final void d() {
-        int i;
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i3 = 3;
-        if (uo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        this.c.setLayoutParams(eff.d(40, 40.0f, i | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean z = uo6.a0;
-        if (z) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i4 = i2 | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 69.0f;
-        }
-        if (z) {
-            f2 = 69.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        this.d.setLayoutParams(eff.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = uo6.a0;
-        if (z2) {
-            i3 = 5;
-        }
-        int i5 = i3 | 16;
-        if (z2) {
-            f3 = 20.0f;
-        } else {
-            f3 = 69.0f;
-        }
-        if (z2) {
-            f4 = 69.0f;
-        } else {
-            f4 = 20.0f;
-        }
-        this.e.setLayoutParams(eff.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+public final class oq0 implements qhe {
+    public final byte a;
+    public final vq0 b;
+
+    public oq0(vq0 vq0Var, byte b) {
+        this.a = b;
+        this.b = vq0Var;
     }
 
-    public void setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        f8c.W(this.e, d7c.l5, this.a);
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        ai0 ai0Var = this.d;
-        le0 le0Var = this.b;
-        if (z) {
-            TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-            le0Var.f(26);
-            ai0Var.k(uo6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
-            setSubtitle(uo6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            ai0Var.k(uo6.M0(2131753283, null));
-            le0Var.f(16);
-            TL_stories.TL_prepaidGiveaway tL_prepaidGiveaway = (TL_stories.TL_prepaidGiveaway) prepaidGiveaway;
-            int i = tL_prepaidGiveaway.months;
-            if (i == 12) {
-                le0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                le0Var.h(-10703110, -12481584);
-            } else {
-                le0Var.h(-6631068, -11945404);
-            }
-            setSubtitle(uo6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", uo6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        vq0 vq0Var = this.b;
+        switch (b) {
+            case 0:
+                Void r6 = (Void) obj;
+                vq0Var.dismiss();
+                an.i3(new mq0(vq0Var, (byte) 2), 220L);
+                return;
+            case 1:
+                vq0Var.k2.b(false);
+                tp0.j(vq0Var.getContext(), (TLRPC.TL_error) obj);
+                return;
+            case 2:
+                vq0Var.h2 = vq0Var.S1.indexOf(Integer.valueOf(((TLRPC.TL_premiumGiftCodeOption) obj).users));
+                vq0Var.b1(true, true);
+                vq0Var.a1(true);
+                return;
+            case 3:
+                Void r62 = (Void) obj;
+                vq0Var.dismiss();
+                an.i3(new mq0(vq0Var, (byte) 1), 220L);
+                return;
+            case 4:
+                vq0Var.k2.b(false);
+                tp0.j(vq0Var.getContext(), (TLRPC.TL_error) obj);
+                return;
+            case 5:
+                ArrayList arrayList = vq0Var.Z1;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                vq0Var.b1(true, true);
+                return;
+            default:
+                vq0Var.k2.b(false);
+                tp0.j(vq0Var.getContext(), (TLRPC.TL_error) obj);
+                return;
         }
-        yg0 yg0Var = this.c;
-        yg0Var.setImageDrawable(le0Var);
-        yg0Var.setRoundRadius(cn.M(20.0f));
     }
 }

@@ -20,14 +20,14 @@ import android.view.animation.OvershootInterpolator;
 import java.util.Random;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.tl.TL_agent;
-import org.telegram.tlgen.TLMethod_agent_setEffort;
 public final class wc extends View {
     public static final int[] r0 = {-9648385, -13660938, -8758017};
     public static final int[] s0 = {-6650113, -11127568, -9815041};
-    public static final k93 t0 = new k93(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final k93 u0 = new k93(0.4d, 0.0d, 0.2d, 1.0d);
-    public static final k93 v0 = new k93(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final d93 t0 = new d93(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final d93 u0 = new d93(0.4d, 0.0d, 0.2d, 1.0d);
+    public static final d93 v0 = new d93(0.42d, 0.0d, 0.58d, 1.0d);
     public boolean H;
     public boolean I;
     public float J;
@@ -44,7 +44,7 @@ public final class wc extends View {
     public float U;
     public float V;
     public float W;
-    public final z6c a;
+    public final krd a;
     public float a0;
     public final byte b;
     public float b0;
@@ -75,9 +75,9 @@ public final class wc extends View {
     public ValueAnimator x;
     public ValueAnimator y;
 
-    public wc(Context context, z6c z6cVar) {
+    public wc(Context context, krd krdVar) {
         super(context);
-        this.c = cn.M(14.0f);
+        this.c = an.M(14.0f);
         this.N = new float[64];
         this.O = new float[64];
         this.P = new float[64];
@@ -95,7 +95,7 @@ public final class wc extends View {
         this.j0 = new PathMeasure();
         this.k0 = new float[2];
         this.b = (byte) 4;
-        this.a = z6cVar;
+        this.a = krdVar;
         this.M = ViewConfiguration.get(context).getScaledTouchSlop();
         paint.setDither(true);
         if (Build.VERSION.SDK_INT >= 29) {
@@ -108,7 +108,7 @@ public final class wc extends View {
             this.N[i] = random.nextFloat();
             this.O[i] = (random.nextFloat() * 2.0f) - 1.0f;
             this.P[i] = random.nextFloat() + 0.5f;
-            this.Q[i] = k09.f(random, 0.8f, 0.6f);
+            this.Q[i] = g19.f(random, 0.8f, 0.6f);
             this.R[i] = random.nextFloat() * 3.1415927f * 2.0f;
             random.nextFloat();
         }
@@ -123,7 +123,7 @@ public final class wc extends View {
     }
 
     public static int g(float f, int i, int i2) {
-        return mr2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
+        return gr2.f(Utilities.i(f, 1.0f, 0.0f), i, i2);
     }
 
     private void setPos(float f) {
@@ -231,8 +231,8 @@ public final class wc extends View {
     }
 
     public final float e(float f) {
-        float M = cn.M(40.0f);
-        float M2 = cn.M(3.0f);
+        float M = an.M(40.0f);
+        float M2 = an.M(3.0f);
         return (((((getWidth() - (this.c << 1)) - (M2 * 2.0f)) - M) * f) / (this.b - 1)) + (M / 2.0f) + M2;
     }
 
@@ -283,9 +283,9 @@ public final class wc extends View {
                     settingsVar.effort = str;
                     qcVar.i();
                 }
-                TLMethod_agent_setEffort tLMethod_agent_setEffort = new TLMethod_agent_setEffort();
-                tLMethod_agent_setEffort.effort = str;
-                ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_setEffort, new oc((byte) 0), new pc(qcVar, (byte) 4));
+                ?? tLMethod = new TLMethod();
+                tLMethod.effort = str;
+                ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod, new oc((byte) 0), new pc(qcVar, (byte) 5));
             }
         }
     }
@@ -297,7 +297,7 @@ public final class wc extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(28.0f) + (this.c << 1), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(28.0f) + (this.c << 1), 1073741824));
     }
 
     @Override
@@ -340,8 +340,8 @@ public final class wc extends View {
                 return true;
             } else if (motionEvent.getActionMasked() == 1) {
                 float f2 = this.J;
-                float M = cn.M(40.0f);
-                float M2 = cn.M(3.0f);
+                float M = an.M(40.0f);
+                float M2 = an.M(3.0f);
                 float max = ((f2 - M2) - (M / 2.0f)) / Math.max(1.0f, ((getWidth() - (i << 1)) - (M2 * 2.0f)) - M);
                 float f3 = b - 1;
                 h(Math.round(Utilities.i(max * f3, f3, 0.0f)));
@@ -357,7 +357,7 @@ public final class wc extends View {
             this.J = x2;
             float f4 = this.e;
             this.K = f4;
-            if (Math.abs(x2 - e(f4)) < cn.M(40.0f)) {
+            if (Math.abs(x2 - e(f4)) < an.M(40.0f)) {
                 z = true;
             }
             this.I = z;

@@ -1,17 +1,37 @@
 package defpackage;
-public final class kje implements k68 {
-    public static final kje a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)));
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class kje implements Runnable {
+    public final byte a = 0;
+    public final VideoCapturerDevice b;
+    public final long c;
+    public final int d;
+
+    public kje(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                return;
+            default:
+                VideoCapturerDevice.i(videoCapturerDevice, i, j);
+                return;
         }
-        throw new ClassCastException();
+    }
+
+    public kje(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
     }
 }

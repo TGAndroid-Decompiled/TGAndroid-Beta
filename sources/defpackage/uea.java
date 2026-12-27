@@ -1,34 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class uea implements Runnable {
-    public final byte a;
-    public final bfa b;
-    public final TLRPC.EncryptedChat c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uea extends w1 {
+    public static final Parcelable.Creator<uea> CREATOR = new v1((byte) 2);
+    public boolean c;
 
-    public uea(bfa bfaVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = bfaVar;
-        this.c = encryptedChat;
+    public uea(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
+    }
+
+    public final String toString() {
+        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        bfa bfaVar = this.b;
-        switch (b) {
-            case 0:
-                bfaVar.getNotificationCenter().k(38, encryptedChat);
-                bfaVar.w(encryptedChat, null);
-                return;
-            case 1:
-                bfaVar.getNotificationCenter().k(38, encryptedChat);
-                bfaVar.w(encryptedChat, null);
-                return;
-            default:
-                bfaVar.getNotificationCenter().k(38, encryptedChat);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeValue(Boolean.valueOf(this.c));
     }
 }

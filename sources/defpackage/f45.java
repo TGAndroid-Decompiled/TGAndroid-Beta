@@ -1,199 +1,182 @@
 package defpackage;
+public final class f45 {
+    public final e45 a;
+    public final int[] b;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-public abstract class f45 extends p3 {
-    private static final int MEMOIZED_SERIALIZED_SIZE_MASK = Integer.MAX_VALUE;
-    private static final int MUTABLE_FLAG_MASK = Integer.MIN_VALUE;
-    static final int UNINITIALIZED_HASH_CODE = 0;
-    static final int UNINITIALIZED_SERIALIZED_SIZE = Integer.MAX_VALUE;
-    private static Map<Object, f45> defaultInstanceMap = new ConcurrentHashMap();
-    private int memoizedSerializedSize;
-    protected rtc unknownFields;
-
-    public f45() {
-        this.memoizedHashCode = 0;
-        this.memoizedSerializedSize = -1;
-        this.unknownFields = rtc.f;
-    }
-
-    public static f45 d(Class cls) {
-        f45 f45Var = defaultInstanceMap.get(cls);
-        if (f45Var == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                f45Var = defaultInstanceMap.get(cls);
-            } catch (ClassNotFoundException e) {
-                fv3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (f45Var == null) {
-            try {
-                f45 f45Var2 = (f45) ((f45) euc.a.allocateInstance(cls)).c(6);
-                if (f45Var2 != null) {
-                    defaultInstanceMap.put(cls, f45Var2);
-                    return f45Var2;
+    public f45(e45 e45Var, int[] iArr) {
+        if (iArr.length != 0) {
+            this.a = e45Var;
+            int length = iArr.length;
+            int i = 1;
+            if (length > 1 && iArr[0] == 0) {
+                while (i < length && iArr[i] == 0) {
+                    i++;
                 }
-                qac.e();
-                return null;
-            } catch (InstantiationException e2) {
-                wfa.q(e2);
-                return null;
-            }
-        }
-        return f45Var;
-    }
-
-    public static Object e(Method method, f45 f45Var, Object... objArr) {
-        try {
-            return method.invoke(f45Var, objArr);
-        } catch (IllegalAccessException e) {
-            qac.h("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (!(cause instanceof RuntimeException)) {
-                if (!(cause instanceof Error)) {
-                    qac.h("Unexpected exception thrown by generated accessor method.", cause);
-                    return null;
+                if (i == length) {
+                    this.b = new int[]{0};
+                    return;
                 }
-                throw ((Error) cause);
+                int i2 = length - i;
+                int[] iArr2 = new int[i2];
+                this.b = iArr2;
+                System.arraycopy(iArr, i, iArr2, 0, i2);
+                return;
             }
-            throw ((RuntimeException) cause);
+            this.b = iArr;
+            return;
         }
+        lf8.d();
+        throw null;
     }
 
-    public static final boolean f(f45 f45Var, boolean z) {
-        byte byteValue = ((Byte) f45Var.c(1)).byteValue();
-        if (byteValue == 1) {
-            return true;
+    public final f45 a(f45 f45Var) {
+        e45 e45Var = f45Var.a;
+        e45 e45Var2 = this.a;
+        if (e45Var2.equals(e45Var)) {
+            if (d()) {
+                return f45Var;
+            }
+            if (f45Var.d()) {
+                return this;
+            }
+            int[] iArr = f45Var.b;
+            int[] iArr2 = this.b;
+            if (iArr2.length > iArr.length) {
+                iArr = iArr2;
+                iArr2 = iArr;
+            }
+            int[] iArr3 = new int[iArr.length];
+            int length = iArr.length - iArr2.length;
+            System.arraycopy(iArr, 0, iArr3, 0, length);
+            for (int i = length; i < iArr.length; i++) {
+                iArr3[i] = iArr2[i - length] ^ iArr[i];
+            }
+            return new f45(e45Var2, iArr3);
         }
-        if (byteValue == 0) {
+        po6.j("GenericGFPolys do not have same GenericGF field");
+        return null;
+    }
+
+    public final int b(int i) {
+        int[] iArr = this.b;
+        return iArr[(iArr.length - 1) - i];
+    }
+
+    public final int c() {
+        return this.b.length - 1;
+    }
+
+    public final boolean d() {
+        if (this.b[0] != 0) {
             return false;
         }
-        gd9 gd9Var = gd9.c;
-        gd9Var.getClass();
-        boolean d = gd9Var.a(f45Var.getClass()).d(f45Var);
-        if (z) {
-            f45Var.c(2);
-        }
-        return d;
+        return true;
     }
 
-    public static void j(Class cls, f45 f45Var) {
-        f45Var.h();
-        defaultInstanceMap.put(cls, f45Var);
-    }
-
-    @Override
-    public final int a(jba jbaVar) {
-        int h;
-        int h2;
-        if (g()) {
-            if (jbaVar == null) {
-                gd9 gd9Var = gd9.c;
-                gd9Var.getClass();
-                h2 = gd9Var.a(getClass()).h(this);
-            } else {
-                h2 = jbaVar.h(this);
-            }
-            if (h2 >= 0) {
-                return h2;
-            }
-            qac.g(bxb.i(h2, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.memoizedSerializedSize;
-        if ((i & Integer.MAX_VALUE) != Integer.MAX_VALUE) {
-            return i & Integer.MAX_VALUE;
-        }
-        if (jbaVar == null) {
-            gd9 gd9Var2 = gd9.c;
-            gd9Var2.getClass();
-            h = gd9Var2.a(getClass()).h(this);
-        } else {
-            h = jbaVar.h(this);
-        }
-        k(h);
-        return h;
-    }
-
-    @Override
-    public final void b(mp2 mp2Var) {
-        gd9 gd9Var = gd9.c;
-        gd9Var.getClass();
-        jba a = gd9Var.a(getClass());
-        wvd wvdVar = mp2Var.a;
-        if (wvdVar == null) {
-            wvdVar = new wvd(mp2Var);
-        }
-        a.g(this, wvdVar);
-    }
-
-    public abstract Object c(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        gd9 gd9Var = gd9.c;
-        gd9Var.getClass();
-        return gd9Var.a(getClass()).e(this, (f45) obj);
-    }
-
-    public final boolean g() {
-        if ((this.memoizedSerializedSize & Integer.MIN_VALUE) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void h() {
-        this.memoizedSerializedSize &= Integer.MAX_VALUE;
-    }
-
-    public final int hashCode() {
-        if (g()) {
-            gd9 gd9Var = gd9.c;
-            gd9Var.getClass();
-            return gd9Var.a(getClass()).f(this);
-        }
-        int i = this.memoizedHashCode;
+    public final f45 e(int i) {
+        e45 e45Var = this.a;
         if (i == 0) {
-            gd9 gd9Var2 = gd9.c;
-            gd9Var2.getClass();
-            int f = gd9Var2.a(getClass()).f(this);
-            this.memoizedHashCode = f;
-            return f;
+            return e45Var.c;
         }
-        return i;
+        if (i == 1) {
+            return this;
+        }
+        int d = e45Var.d(i);
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[length];
+        for (int i2 = 0; i2 < length; i2++) {
+            iArr2[i2] = e45Var.f(iArr[i2], d);
+        }
+        return new f45(e45Var, iArr2);
     }
 
-    public final f45 i() {
-        return (f45) c(4);
+    public final f45 f(f45 f45Var) {
+        e45 e45Var = f45Var.a;
+        e45 e45Var2 = this.a;
+        if (e45Var2.equals(e45Var)) {
+            if (!d() && !f45Var.d()) {
+                int[] iArr = this.b;
+                int length = iArr.length;
+                int[] iArr2 = f45Var.b;
+                int length2 = iArr2.length;
+                int[] iArr3 = new int[(length + length2) - 1];
+                for (int i = 0; i < length; i++) {
+                    int i2 = iArr[i];
+                    if (i2 != 0) {
+                        int d = e45Var2.d(i2);
+                        for (int i3 = 0; i3 < length2; i3++) {
+                            int i4 = i + i3;
+                            iArr3[i4] = iArr3[i4] ^ e45Var2.f(iArr2[i3], d);
+                        }
+                    }
+                }
+                return new f45(e45Var2, iArr3);
+            }
+            return e45Var2.c;
+        }
+        po6.j("GenericGFPolys do not have same GenericGF field");
+        return null;
     }
 
-    public final void k(int i) {
+    public final f45 g(int i, int i2) {
         if (i >= 0) {
-            this.memoizedSerializedSize = (this.memoizedSerializedSize & Integer.MIN_VALUE) | (i & Integer.MAX_VALUE);
-        } else {
-            qac.g(bxb.i(i, "serialized size must be non-negative, was "));
+            e45 e45Var = this.a;
+            if (i2 == 0) {
+                return e45Var.c;
+            }
+            int d = e45Var.d(i2);
+            int[] iArr = this.b;
+            int length = iArr.length;
+            int[] iArr2 = new int[i + length];
+            for (int i3 = 0; i3 < length; i3++) {
+                iArr2[i3] = e45Var.f(iArr[i3], d);
+            }
+            return new f45(e45Var, iArr2);
         }
+        lf8.d();
+        return null;
     }
 
     public final String toString() {
-        String obj = super.toString();
-        char[] cArr = dh7.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        dh7.c(this, sb, 0);
+        if (d()) {
+            return "0";
+        }
+        StringBuilder sb = new StringBuilder(c() << 3);
+        for (int c = c(); c >= 0; c--) {
+            int b = b(c);
+            if (b != 0) {
+                if (b < 0) {
+                    if (c == c()) {
+                        sb.append("-");
+                    } else {
+                        sb.append(" - ");
+                    }
+                    b = -b;
+                } else if (sb.length() > 0) {
+                    sb.append(" + ");
+                }
+                if (c == 0 || b != 1) {
+                    int d = this.a.d(b);
+                    if (d == 0) {
+                        sb.append('1');
+                    } else if (d == 1) {
+                        sb.append('a');
+                    } else {
+                        sb.append("a^");
+                        sb.append(d);
+                    }
+                }
+                if (c != 0) {
+                    if (c == 1) {
+                        sb.append('x');
+                    } else {
+                        sb.append("x^");
+                        sb.append(c);
+                    }
+                }
+            }
+        }
         return sb.toString();
     }
 }

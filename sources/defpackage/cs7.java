@@ -2,28 +2,58 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 public final class cs7 implements Runnable {
-    public final qs7 a;
-    public final String b;
-    public final long c;
-    public final TLRPC.Reaction d;
-    public final short e;
+    public final int H;
+    public final boolean I;
+    public final int J;
+    public final long K;
+    public final int L;
+    public final boolean M;
+    public final int N;
+    public final boolean O;
+    public final boolean P;
+    public final uwd Q;
+    public final at7 a;
+    public final TLRPC.TL_messages_messages b;
+    public final int c;
+    public final long d;
+    public final long e;
     public final int f;
-    public final boolean h;
-    public final zwc n;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public cs7(qs7 qs7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, zwc zwcVar) {
-        this.a = qs7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
+    public cs7(at7 at7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, uwd uwdVar) {
+        this.a = at7Var;
+        this.b = tL_messages_messages;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
         this.f = i2;
-        this.h = z;
-        this.n = zwcVar;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.H = i10;
+        this.I = z;
+        this.J = i11;
+        this.K = j3;
+        this.L = i12;
+        this.M = z2;
+        this.N = i13;
+        this.O = z3;
+        this.P = z4;
+        this.Q = uwdVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs7.run():void");
+        this.a.getMessagesController().b4(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.H, this.I, this.J, this.K, this.L, this.M, this.N, this.O, this.P, this.Q);
     }
 }

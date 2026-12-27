@@ -1,131 +1,74 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.Color;
-public class ao0 implements zn0 {
-    public final z6c a;
-    public final int b;
-    public final float c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class ao0 extends l1g {
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final eo0 c;
 
-    public ao0(float f, int i, z6c z6cVar) {
-        this.n = -1;
-        this.r = f8c.b;
-        this.a = z6cVar;
-        this.b = i;
-        this.c = f;
-        d();
+    public ao0(eo0 eo0Var) {
+        this.c = eo0Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(0);
     }
 
     @Override
-    public int A1() {
-        a();
-        if (b()) {
-            return d7c.u0(d7c.ra, this.a);
+    public final void b(Canvas canvas, wa5 wa5Var) {
+        boolean z;
+        eo0 eo0Var = this.c;
+        do0 do0Var = eo0Var.V;
+        int i = eo0Var.c;
+        if (i != 0) {
+            int q1 = ord.q1(i / 255.0f, eo0Var.y);
+            if (Color.alpha(eo0Var.x) > 0 && i == 255) {
+                float f = eo0Var.a0;
+                if (f > 0.0f) {
+                    float f2 = eo0Var.Y;
+                    float f3 = eo0Var.Z;
+                    int q12 = ord.q1(f, eo0Var.x);
+                    Paint paint = this.b;
+                    paint.setShadowLayer(f2, 0.0f, f3, q12);
+                    do0Var.d(canvas, paint, eo0Var.X);
+                }
+            }
+            Rect rect = do0Var.m;
+            float f4 = rect.left;
+            float f5 = eo0Var.d;
+            float f6 = f4 + f5;
+            float f7 = rect.top;
+            float f8 = eo0Var.e;
+            float f9 = f7 + f8;
+            float f10 = rect.right;
+            float f11 = f10 + f5;
+            float f12 = rect.bottom;
+            float f13 = f12 + f8;
+            if (i != 255) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean z2 = z;
+            if (z2) {
+                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
+            }
+            canvas.save();
+            canvas.clipPath(do0Var.k);
+            canvas.translate(rect.left, rect.top);
+            canvas.translate(-f6, -f9);
+            wa5Var.h(f6, f9, f11, f13, canvas);
+            canvas.restore();
+            if (Color.alpha(q1) > 0) {
+                Paint paint2 = this.a;
+                paint2.setColor(q1);
+                do0Var.c(canvas, paint2);
+            }
+            if (z2) {
+                canvas.restore();
+            }
         }
-        return this.e;
-    }
-
-    @Override
-    public int E0() {
-        a();
-        if (b() && Color.alpha(d7c.u0(this.n, this.a)) != 0) {
-            return 0;
-        }
-        return this.h;
-    }
-
-    @Override
-    public final float I0() {
-        if (b()) {
-            return cn.O(1.0f);
-        }
-        return -1.0f;
-    }
-
-    @Override
-    public final float J0() {
-        if (b()) {
-            return cn.O(2.25f);
-        }
-        return -1.0f;
-    }
-
-    public final void a() {
-        if (this.r != f8c.b) {
-            d();
-        }
-    }
-
-    public final boolean b() {
-        if (this.n >= 0 && d7c.h1(this.a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public boolean c() {
-        if (cn.B(d7c.u0(this.b, this.a)) < 0.721f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        this.r = f8c.b;
-        this.d = d7c.q1(this.c, d7c.u0(this.b, this.a));
-        if (c()) {
-            this.f = 687865855;
-            this.h = 352321535;
-            this.e = 0;
-            return;
-        }
-        this.f = -1;
-        this.h = -1;
-        this.e = 536870912;
-    }
-
-    @Override
-    public int i() {
-        a();
-        return this.d;
-    }
-
-    @Override
-    public int j0() {
-        a();
-        if (b() && Color.alpha(d7c.u0(this.n, this.a)) != 0) {
-            return 0;
-        }
-        return this.f;
-    }
-
-    @Override
-    public final float k1() {
-        return cn.O(0.6f);
-    }
-
-    @Override
-    public int l1() {
-        if (b()) {
-            return d7c.u0(d7c.sa, this.a);
-        }
-        return 0;
-    }
-
-    @Override
-    public int x0() {
-        if (b()) {
-            return d7c.u0(this.n, this.a);
-        }
-        return 0;
-    }
-
-    public ao0(int i, z6c z6cVar) {
-        this(ml6.e(262144) ? 0.85f : 0.76f, i, z6cVar);
     }
 }

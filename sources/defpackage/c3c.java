@@ -1,34 +1,53 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public abstract class c3c {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final twf f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class c3c extends TLObject {
+    public String country;
+    private int flags;
+    public long hash;
+    public boolean need_check;
+    public TLRPC.TL_textWithEntities text;
 
-    static {
-        String str;
-        int i = g0c.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    public static c3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1197736753 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
+        return (c3c) TLObject.TLdeserialize("factCheck", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "factCheck";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.need_check = TLObject.hasFlag(readInt32, 1);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.country = inputSerializedData.readString(z);
+            this.text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        a = str;
-        b = anf.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = g0c.a;
-        if (i2 < 2) {
-            i2 = 2;
+        this.hash = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1197736753);
+        int flag = TLObject.setFlag(this.flags, 1, this.need_check);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.country);
+            this.text.serializeToStream(outputSerializedData);
         }
-        c = anf.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = anf.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(anf.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = twf.d;
+        outputSerializedData.writeInt64(this.hash);
     }
 }

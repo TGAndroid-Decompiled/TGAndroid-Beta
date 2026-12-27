@@ -1,21 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class b20 extends FrameLayout {
-    public final float a;
-
-    public b20(Context context, float f) {
-        super(context);
-        this.a = f;
+import android.media.AudioAttributes;
+public abstract class b20 {
+    public static void a(AudioAttributes.Builder builder, boolean z) {
+        builder.setIsContentSpatialized(z);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public static void b(AudioAttributes.Builder builder, int i) {
+        builder.setSpatializationBehavior(i);
     }
 }

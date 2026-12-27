@@ -1,26 +1,30 @@
 package defpackage;
 
-import android.widget.ImageView;
-public final class b58 extends w3c {
-    public ImageView e0;
+import android.util.Pair;
+import java.util.HashMap;
+public final class b58 {
+    public final long a;
+    public String b;
+    public final HashMap c;
+    public boolean d;
+    public long e;
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = i3 - i;
-        if (uo6.a0) {
-            M = cn.M(17.0f);
-        } else {
-            M = i5 - cn.M(41.0f);
-        }
-        int E = k09.E(24.0f, i4 - i2, 2);
-        this.e0.layout(M, E, cn.M(24.0f) + M, cn.M(24.0f) + E);
+    public b58(String str, long j, int i, long j2, long j3) {
+        HashMap hashMap = new HashMap();
+        this.c = hashMap;
+        this.a = j;
+        this.b = str;
+        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
+        this.e = j2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.e0.measure(i, i2);
+    public final long a() {
+        long j = -1;
+        for (Pair pair : this.c.values()) {
+            if (j == -1 || j > ((Long) pair.first).longValue()) {
+                j = ((Long) pair.first).longValue();
+            }
+        }
+        return j;
     }
 }

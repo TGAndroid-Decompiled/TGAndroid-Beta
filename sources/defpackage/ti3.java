@@ -1,26 +1,21 @@
 package defpackage;
+public final class ti3 extends zi3 implements Comparable {
+    public final int e;
+    public final int f;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.lang.reflect.InvocationTargetException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class ti3 extends enf {
-    public final Object a = new Object();
-    public final ExecutorService b = Executors.newFixedThreadPool(4, new si3());
-    public volatile Handler c;
+    public ti3(int i, v5e v5eVar, int i2, wi3 wi3Var, int i3) {
+        super(i, v5eVar, i2);
+        this.e = de9.c(i3, wi3Var.B0) ? 1 : 0;
+        this.f = this.d.b();
+    }
 
-    public static Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return hq.c(looper);
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
-            return new Handler(looper);
-        } catch (InvocationTargetException unused2) {
-            return new Handler(looper);
-        }
+    @Override
+    public final int a() {
+        return this.e;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.f, ((ti3) obj).f);
     }
 }

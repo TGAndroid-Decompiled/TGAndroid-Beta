@@ -1,4 +1,6 @@
 package defpackage;
-public interface b25 extends gv4 {
-    gv4 l(int i, w31 w31Var);
+
+import android.widget.LinearLayout;
+public abstract class b25 extends LinearLayout {
+    public static final float a = 1.0f;
 }

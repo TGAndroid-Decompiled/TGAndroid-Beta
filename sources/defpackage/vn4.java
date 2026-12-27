@@ -1,23 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-public final class vn4 extends tr5 {
-    public final nk r;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
+public final class vn4 extends tn4 {
+    public final wn4 I;
 
-    public vn4(Context context, z6c z6cVar) {
-        super(context);
-        int i;
-        nk nkVar = new nk(context, true, true, true, (byte) 1);
-        this.r = nkVar;
-        if (uo6.a0) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        nkVar.setGravity(i);
-        f8c.U(nkVar, d7c.F6, z6cVar);
-        nkVar.setTextSize(cn.O(15.0f));
-        addView(nkVar, eff.d(-1, 18.0f, (uo6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        slf.b(nkVar, 0.04f, 1.2f);
+    public vn4(wn4 wn4Var, Context context, e eVar, int i, int i2) {
+        super(context, eVar, i, i2);
+        this.I = wn4Var;
+    }
+
+    @Override
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        this.I.e.z0(tL_exportedChatlistInvite);
     }
 }

@@ -1,31 +1,39 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public final class epd extends dpd {
-    public static final ipd s;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public class epd extends MetricAffectingSpan {
+    public final TextPaint a;
+    public final String b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = ipd.h(null, windowInsets);
-    }
-
-    public epd(ipd ipdVar, WindowInsets windowInsets) {
-        super(ipdVar, windowInsets);
+    public epd(TextPaint textPaint, String str) {
+        this.a = textPaint;
+        this.b = str;
     }
 
     @Override
-    public x26 f(int i) {
-        return x26.c(this.c.getInsets(hpd.a(i)));
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 
     @Override
-    public x26 g(int i) {
-        return x26.c(this.c.getInsetsIgnoringVisibility(hpd.a(i)));
-    }
-
-    @Override
-    public boolean p(int i) {
-        return this.c.isVisible(hpd.a(i));
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 }

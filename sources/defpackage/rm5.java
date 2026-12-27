@@ -1,25 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
-public final class rm5 implements RendererCommon.RendererEvents {
-    public final um5 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rm5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wm5 b;
 
-    public rm5(um5 um5Var) {
-        this.a = um5Var;
+    public rm5(wm5 wm5Var, byte b) {
+        this.a = b;
+        this.b = wm5Var;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.p0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            cn.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wm5 wm5Var = this.b;
+        switch (b) {
+            case 0:
+                wm5Var.b.setVisibility(8);
+                wm5Var.I = false;
+                wm5Var.J = 0.0f;
+                return;
+            default:
+                wm5Var.e.setVisibility(8);
+                return;
         }
-        arrayList.clear();
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

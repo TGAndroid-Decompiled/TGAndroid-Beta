@@ -1,67 +1,15 @@
 package defpackage;
+public final class d99 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class d99 implements wl3 {
-    public final e a;
-    public final Context b;
-    public final x79 c;
-
-    public d99(x79 x79Var, e eVar, Context context) {
-        this.c = x79Var;
-        this.a = eVar;
-        this.b = context;
+    public d99(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void k(am3 am3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().S1().J(am3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), am3Var.getDialogId(), new cpb(this.c));
-        }
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final void r() {
-        boolean z;
-        e eVar = this.a;
-        uob S1 = eVar.getMessagesController().S1();
-        ArrayList arrayList = S1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (S1.D(0, im3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = im3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || S1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
-            }
-        }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new cpb(this.c), false);
-    }
-
-    @Override
-    public final void o(am3 am3Var) {
-    }
-
-    @Override
-    public final void u(am3 am3Var) {
-    }
-
-    @Override
-    public final void v(am3 am3Var) {
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d99.run():void");
     }
 }

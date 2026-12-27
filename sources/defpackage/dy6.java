@@ -1,65 +1,20 @@
 package defpackage;
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-public final class dy6 extends AbstractMap {
-    public final Map a;
-    public final cy6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dy6 extends c4 {
+    public static final Parcelable.Creator<dy6> CREATOR = new mag((byte) 22);
+    public final String a;
 
-    public dy6(Map map, cy6 cy6Var) {
-        map.getClass();
-        this.a = map;
-        this.b = cy6Var;
+    public dy6(String str) {
+        g4h.i(str, "json must not be null");
+        this.a = str;
     }
 
     @Override
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override
-    public final Set entrySet() {
-        return new c3(this, (byte) 1);
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Map map = this.a;
-        Object obj2 = map.get(obj);
-        if (obj2 == null && !map.containsKey(obj)) {
-            return null;
-        }
-        return this.b.c(obj, obj2);
-    }
-
-    @Override
-    public final Set keySet() {
-        return this.a.keySet();
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        Map map = this.a;
-        if (map.containsKey(obj)) {
-            return this.b.c(obj, map.remove(obj));
-        }
-        return null;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final Collection values() {
-        return new q3((AbstractMap) this, (byte) 3);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.s(parcel, r);
     }
 }

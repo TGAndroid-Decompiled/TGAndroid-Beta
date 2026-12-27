@@ -1,234 +1,148 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.Utilities;
-public final class zbb extends FrameLayout {
-    public final RectF a;
-    public final Paint b;
-    private final Path c;
-    public final ndb d;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class zbb implements qhe {
+    public final byte a;
+    public final geb b;
+    public final b85[] c;
 
-    public zbb(ndb ndbVar, Context context) {
-        super(context);
-        this.d = ndbVar;
-        this.a = new RectF();
-        this.b = new Paint(1);
-        this.c = new Path();
-        setWillNotDraw(false);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public zbb(geb gebVar, b85[] b85VarArr, byte b) {
+        this.a = b;
+        this.b = gebVar;
+        this.c = b85VarArr;
     }
 
-    public final float a() {
-        ndb ndbVar = this.d;
-        return (ndbVar.c3.a(3) * ndbVar.A2.getMeasuredHeight()) + (ndbVar.c3.a(2) * ndbVar.y2.getMeasuredHeight()) + (ndbVar.c3.a(1) * ndbVar.p2.getMeasuredHeight()) + (ndbVar.c3.a(0) * ndbVar.a2.getMeasuredHeight()) + ndbVar.Z1.getRealHeight() + 0.0f;
-    }
-
-    public final float b() {
-        pcb pcbVar;
-        float max = Math.max(0.0f, getHeight() - a());
-        ndb ndbVar = this.d;
-        un9 un9Var = ndbVar.m1;
-        int childCount = un9Var.getChildCount() - 1;
-        while (true) {
-            if (childCount < 0) {
-                break;
-            }
-            View childAt = un9Var.getChildAt(childCount);
-            un9Var.getClass();
-            int U = RecyclerView.U(childAt);
-            if (U >= 0) {
-                if (U == 2) {
-                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
-                    break;
-                } else if (U == 1) {
-                    max = childAt.getY();
-                    break;
-                } else if (U == 0) {
-                    max = childAt.getY() - ndbVar.Z1.getRealHeight();
-                    break;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        b85[] b85VarArr = this.c;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                b85 b85Var = b85VarArr[0];
+                if (b85Var != null) {
+                    b85Var.dismiss();
                 }
-            }
-            childCount--;
-        }
-        float a = (ndbVar.c3.a(4) * ndbVar.J()) + max;
-        Float f = ndbVar.b3;
-        if (f != null && (pcbVar = ndbVar.c3) != null && pcbVar.c < 1.0f) {
-            return cn.V1(f.floatValue(), a, ndbVar.c3.c);
-        }
-        return a;
-    }
-
-    public final void c() {
-        float b = b();
-        ndb ndbVar = this.d;
-        xbb xbbVar = ndbVar.Y1;
-        xbbVar.setTranslationY(b - xbbVar.getHeight());
-        float l = Utilities.l(cn.B1(b - xbbVar.getHeight(), 0.0f, cn.M(32.0f)));
-        xbbVar.setAlpha(ndbVar.c3.a(0) * l);
-        xbbVar.setScaleX(cn.V1(0.5f, 1.0f, l));
-        xbbVar.setScaleY(cn.V1(0.5f, 1.0f, l));
-        jdb jdbVar = ndbVar.Z1;
-        jdbVar.setTranslationY(b);
-        ndbVar.a2.setTranslationY(jdbVar.getRealHeight() + b);
-        ndbVar.p2.setTranslationY(jdbVar.getRealHeight() + b);
-        ndbVar.y2.setTranslationY(jdbVar.getRealHeight() + b);
-        ndbVar.A2.setTranslationY(jdbVar.getRealHeight() + b);
-        FrameLayout frameLayout = ndbVar.H;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY((getTranslationY() - a()) - cn.n);
-        }
-        cn.V3(ndbVar.l2, ndbVar.m1.canScrollVertically(1));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        ndb ndbVar = this.d;
-        f11 f11Var = ndbVar.n1;
-        FrameLayout frameLayout = ndbVar.i2;
-        ndbVar.N0(canvas, this);
-        canvas.save();
-        float b = b();
-        jdb jdbVar = ndbVar.Z1;
-        if (jdbVar != null && jdbVar.S) {
-            f = 20.0f;
-        } else {
-            f = 12.0f;
-        }
-        float M = cn.M(f);
-        RectF rectF = this.a;
-        rectF.set(ndbVar.v0, b, getWidth() - ndbVar.v0, getHeight() + M);
-        int u0 = d7c.u0(d7c.b5, ndbVar.K0);
-        Paint paint = this.b;
-        paint.setColor(u0);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.drawPath(this.c, paint);
-        super.dispatchDraw(canvas);
-        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
-            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
-            canvas.drawRect(ndbVar.v0, getHeight() - getPaddingBottom(), getWidth() - ndbVar.v0, getHeight(), paint);
-            paint.setAlpha(255);
-        }
-        c();
-        canvas.restore();
-        if (f11Var != null && f11Var.getVisibility() == 0 && f11Var.getAlpha() > 0.0f) {
-            if (f11Var.getAlpha() < 1.0f) {
-                canvas.saveLayerAlpha(f11Var.getX(), f11Var.getY(), f11Var.getMeasuredWidth() + f11Var.getX(), f11Var.getMeasuredHeight() + f11Var.getY(), (int) (f11Var.getAlpha() * 255.0f), 31);
-            } else {
-                canvas.save();
-                canvas.clipRect(f11Var.getX(), f11Var.getY(), f11Var.getX() + f11Var.getMeasuredWidth(), f11Var.getY() + f11Var.getMeasuredHeight());
-            }
-            canvas.translate(f11Var.getX(), f11Var.getY());
-            f11Var.draw(canvas);
-            canvas.restore();
-        }
-        ndbVar.M0(canvas, this);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
-            ndb ndbVar = this.d;
-            if (ndbVar.b.isAttachedToWindow()) {
-                ndbVar.dismiss();
-                return true;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        ndb ndbVar = this.d;
-        if (view == ndbVar.n1) {
-            return false;
-        }
-        if (view != ndbVar.Y1) {
-            canvas.save();
-            canvas.clipPath(this.c);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        ndb ndbVar = this.d;
-        FrameLayout frameLayout = ndbVar.k2;
-        i01 i01Var = ndbVar.S2;
-        if (i01Var != null) {
-            int finalHeight = ndbVar.Z1.getFinalHeight();
-            int o1 = ndbVar.o1();
-            if (ndbVar.c3.d(1) && frameLayout.getVisibility() == 0) {
-                i5 = frameLayout.getMeasuredHeight();
-            } else {
-                i5 = 0;
-            }
-            i01Var.H(finalHeight, o1 + i5);
-        }
-        ndbVar.O1();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        ndb ndbVar = this.d;
-        FrameLayout frameLayout = ndbVar.k2;
-        int J = ndbVar.J();
-        int i4 = 0;
-        setPadding(0, 0, 0, J);
-        jdb jdbVar = ndbVar.Z1;
-        jdbVar.Q.setPadding(0, 0, 0, J);
-        int size = View.MeasureSpec.getSize(i2);
-        ndbVar.p1 = size;
-        int size2 = View.MeasureSpec.getSize(i);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt instanceof ss5) {
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), 1073741824));
-            } else if (childAt == ndbVar.m1) {
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - J, 1073741824));
-            } else {
-                if (childAt.getLayoutParams() != null && childAt.getLayoutParams().height == -1) {
-                    i3 = size;
+                this.b.M1(l.longValue());
+                return;
+            default:
+                Long l2 = (Long) obj;
+                int i = (l2.longValue() > (-97L) ? 1 : (l2.longValue() == (-97L) ? 0 : -1));
+                geb gebVar = this.b;
+                if (i == 0) {
+                    b85 b85Var2 = b85VarArr[0];
+                    TL_stars.TL_starGiftUnique A1 = gebVar.A1();
+                    if (gebVar.I2() != null && A1 != null && !TextUtils.isEmpty(A1.slug)) {
+                        long e = mfe.h(gebVar.a).e();
+                        TextView textView = new TextView(gebVar.getContext());
+                        textView.setTextSize(1, 13.0f);
+                        int i2 = ord.l5;
+                        qsd.X(textView, i2, gebVar.K0);
+                        textView.setGravity(17);
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
+                        spannableStringBuilder.setSpan(new zn6(an.M(160.0f), textView), 0, spannableStringBuilder.length(), 33);
+                        textView.setText(spannableStringBuilder);
+                        qoc[] qocVarArr = new qoc[1];
+                        long[] jArr = new long[1];
+                        Runnable[] runnableArr = new Runnable[1];
+                        boolean[] zArr = new boolean[1];
+                        ?? tLMethod = new TLMethod();
+                        tLMethod.peer = kq7.w1(gebVar.a).n1(e);
+                        tLMethod.slug = A1.slug;
+                        ConnectionsManager.getInstance(gebVar.a).sendRequestTyped(tLMethod, new oc((byte) 0), new uf5(gebVar, zArr, textView, qocVarArr, runnableArr, jArr, (byte) 5));
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gebVar.K0, gebVar.getContext());
+                        String M0 = qo6.M0(2131749985, null);
+                        df dfVar = alertDialog$Builder.a;
+                        dfVar.V = M0;
+                        dfVar.X = qo6.M0(2131749983, null);
+                        TLRPC.User f = mfe.h(gebVar.a).f();
+                        LinearLayout linearLayout = new LinearLayout(gebVar.getContext());
+                        linearLayout.setOrientation(1);
+                        FrameLayout frameLayout = new FrameLayout(gebVar.getContext());
+                        int M = an.M(20.0f);
+                        int i3 = ord.d5;
+                        ShapeDrawable Z = ord.Z(M, ord.q1(0.045f, ord.u0(i3, gebVar.K0)));
+                        msd K = qsd.K(0.045f, i3);
+                        krd krdVar = gebVar.K0;
+                        frameLayout.setBackground(Z);
+                        qsd.j(frameLayout, Z, K, null, krdVar);
+                        vg0 vg0Var = new vg0(gebVar.getContext());
+                        vg0Var.setRoundRadius(an.M(21.0f));
+                        je0 je0Var = new je0((krd) null);
+                        je0Var.q(f);
+                        vg0Var.g(f, je0Var);
+                        frameLayout.addView(vg0Var, tzg.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+                        TextView textView2 = new TextView(gebVar.getContext());
+                        sw2.t(textView2, 1, 16.0f);
+                        qsd.X(textView2, i3, gebVar.K0);
+                        textView2.setSingleLine();
+                        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+                        textView2.setEllipsize(truncateAt);
+                        textView2.setText(p24.m(zfe.r(f), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                        frameLayout.addView(textView2, tzg.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
+                        TextView textView3 = new TextView(gebVar.getContext());
+                        textView3.setTextSize(1, 14.0f);
+                        qsd.X(textView3, i2, gebVar.K0);
+                        textView3.setSingleLine();
+                        textView3.setEllipsize(truncateAt);
+                        if (f != null) {
+                            if (!TextUtils.isEmpty(f.phone)) {
+                                wn8 g = wn8.g();
+                                textView3.setText(g.f("+" + f.phone));
+                            } else if (zfe.p(f) != null) {
+                                textView3.setText("@" + zfe.p(f));
+                            }
+                        }
+                        frameLayout.addView(textView3, tzg.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
+                        linearLayout.addView(frameLayout, tzg.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
+                        TextView textView4 = new TextView(gebVar.getContext());
+                        textView4.setTextSize(1, 15.0f);
+                        qsd.X(textView4, i3, gebVar.K0);
+                        de9.p(textView4, 17, null, 2131749986);
+                        linearLayout.addView(textView4, tzg.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
+                        LinearLayout linearLayout2 = new LinearLayout(gebVar.getContext());
+                        linearLayout2.setOrientation(0);
+                        linearLayout2.setGravity(16);
+                        gebVar.Y0(linearLayout2, 2131232281, 14, i2, qo6.M0(2131747936, null), true);
+                        gebVar.Y0(linearLayout2, 2131231840, 14, i2, qo6.M0(2131746240, null), false);
+                        linearLayout.addView(linearLayout2, tzg.t(-2, -2, 1, 0, 7, 0, 3));
+                        linearLayout.addView(textView, tzg.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
+                        alertDialog$Builder.n(linearLayout);
+                        dfVar.K = (byte) 20;
+                        alertDialog$Builder.j(qo6.M0(2131749987, null), new lr1(gebVar, e, qocVarArr, jArr, b85Var2));
+                        alertDialog$Builder.g(qo6.M0(2131752532, null), null);
+                        dfVar.setOnDismissListener(new bh(zArr, runnableArr, (byte) 15));
+                        dfVar.show();
+                        return;
+                    }
+                    return;
+                } else if (l2.longValue() != -99 && l2.longValue() != -98) {
+                    long longValue = l2.longValue();
+                    b85 b85Var3 = b85VarArr[0];
+                    TL_stars.TL_starGiftUnique A12 = gebVar.A1();
+                    if (gebVar.I2() != null && A12 != null && !TextUtils.isEmpty(A12.slug)) {
+                        df dfVar2 = new df(3, gebVar.K0, gebVar.getContext());
+                        dfVar2.r(300L);
+                        ?? tLMethod2 = new TLMethod();
+                        tLMethod2.peer = kq7.w1(gebVar.a).n1(longValue);
+                        tLMethod2.slug = A12.slug;
+                        ConnectionsManager.getInstance(gebVar.a).sendRequestTyped(tLMethod2, new oc((byte) 0), new fs3(gebVar, dfVar2, b85Var3, longValue));
+                        return;
+                    }
+                    return;
                 } else {
-                    i3 = 9999;
+                    return;
                 }
-                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE));
-            }
-        }
-        setMeasuredDimension(size2, size);
-        i01 i01Var = ndbVar.S2;
-        if (i01Var != null) {
-            int finalHeight = jdbVar.getFinalHeight();
-            int o1 = ndbVar.o1();
-            if (ndbVar.c3.d(1) && frameLayout.getVisibility() == 0) {
-                i4 = frameLayout.getMeasuredHeight();
-            }
-            i01Var.H(finalHeight, o1 + i4);
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        FrameLayout frameLayout = this.d.H;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY((getTranslationY() - a()) - cn.n);
         }
     }
 }

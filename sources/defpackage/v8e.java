@@ -1,54 +1,24 @@
 package defpackage;
+public final class v8e implements zb6, yb6 {
+    public final l9e a;
+    public final vh7 b;
+    public final long c;
+    public final int d;
 
-import j$.util.Objects;
-public final class v8e extends m6e {
-    public static final v8e e = new v8e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
-
-    public v8e(int i, Object[] objArr) {
-        this.c = objArr;
+    public v8e(l9e l9eVar, vh7 vh7Var, long j, int i) {
+        this.a = l9eVar;
+        this.b = vh7Var;
+        this.c = j;
         this.d = i;
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final void a(String str) {
+        an.h3(new r8e(this.a, str, this.b, this.c, this.d, (byte) 1));
     }
 
     @Override
-    public final int g() {
-        return this.d;
-    }
-
-    @Override
-    public final Object get(int i) {
-        hsf.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void n(Exception exc) {
+        an.h3(new zk7(this.a, this.b, this.c, this.d, (byte) 20));
     }
 }

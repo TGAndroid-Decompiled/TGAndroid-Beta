@@ -1,51 +1,83 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-public abstract class nmd {
-    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class nmd extends oe4 {
+    public final Rect o;
+    public final pmd p;
 
-    public static boolean a(yd8 yd8Var) {
-        String n = yd8Var.n(StandardCharsets.UTF_8);
-        if (n != null && n.startsWith("WEBVTT")) {
-            return true;
-        }
-        return false;
+    public nmd(pmd pmdVar, pmd pmdVar2) {
+        super(pmdVar2);
+        this.p = pmdVar;
+        this.o = new Rect();
     }
 
-    public static float b(String str) {
-        if (str.endsWith("%")) {
-            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
-        }
-        throw new NumberFormatException("Percentages must end with %");
-    }
-
-    public static long c(String str) {
-        String str2 = swc.a;
-        String[] split = str.split("\\.", 2);
-        long j = 0;
-        for (String str3 : split[0].split(":", -1)) {
-            j = (j * 60) + Long.parseLong(str3);
-        }
-        long j2 = j * 1000;
-        if (split.length == 2) {
-            String trim = split[1].trim();
-            if (trim.length() == 3) {
-                j2 += Long.parseLong(trim);
-            } else {
-                to6.k("Expected 3 decimal places, got: ".concat(trim));
-                return 0L;
+    @Override
+    public final int g(float f, float f2) {
+        int i;
+        pmd pmdVar = this.p;
+        int childCount = pmdVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            imd e = pmdVar.e(i2);
+            int i3 = e.k;
+            if (i3 > 0 && (i = e.l) > 0) {
+                int i4 = e.p;
+                if (f >= i4 && f < i4 + i3) {
+                    int i5 = e.q;
+                    if (f2 >= i5 && f2 < i5 + i) {
+                        return i2;
+                    }
+                }
             }
         }
-        return j2 * 1000;
+        return Integer.MIN_VALUE;
     }
 
-    public static void d(yd8 yd8Var) {
-        int i = yd8Var.b;
-        if (a(yd8Var)) {
-            return;
+    @Override
+    public final void h(ArrayList arrayList) {
+        pmd pmdVar = this.p;
+        int childCount = pmdVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            imd e = pmdVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
         }
-        yd8Var.N(i);
-        throw be8.a("Expected WEBVTT. Got " + yd8Var.n(StandardCharsets.UTF_8), null);
+    }
+
+    @Override
+    public final void l(int i, v4 v4Var) {
+        String str;
+        Rect rect = this.o;
+        if (i >= 0) {
+            pmd pmdVar = this.p;
+            if (i < pmdVar.getChildCount()) {
+                imd e = pmdVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                hmd hmdVar = e.b;
+                if (hmdVar != null) {
+                    str = hmdVar.getText();
+                } else {
+                    str = null;
+                }
+                v4Var.o((str == null || str.length() == 0) ? " " : " ");
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell != null && pagetablecell.header) {
+                    v4Var.k(true);
+                    return;
+                }
+                return;
+            }
+        }
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

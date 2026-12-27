@@ -1,43 +1,41 @@
 package defpackage;
-public final class va0 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public hb0 j;
-    public cb0 k;
-    public za0 l;
-    public byte m;
 
-    public final wa0 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new wa0(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
+import java.io.File;
+public final class va0 {
+    public final ua0 a;
+    public final String b;
+    public final File c;
+
+    public va0(ua0 ua0Var, String str, File file) {
+        this.a = ua0Var;
+        if (str != null) {
+            this.b = str;
+            this.c = file;
+            return;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
+        yaf.i("Null sessionId");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof va0) {
+                va0 va0Var = (va0) obj;
+                if (this.a.equals(va0Var.a) && this.b.equals(va0Var.b) && this.c.equals(va0Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        qac.g(yw2.o("Missing required properties:", sb));
-        return null;
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+    }
+
+    public final String toString() {
+        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
     }
 }

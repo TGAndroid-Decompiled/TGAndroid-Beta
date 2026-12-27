@@ -1,29 +1,22 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class b13 implements Runnable {
-    public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+public final class b13 extends o8 {
+    public final d13 p;
 
-    public b13(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public b13(d13 d13Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = d13Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                    return;
-                }
-                return;
+    public final void dismiss() {
+        d(true);
+        h13 h13Var = this.p.a;
+        h13Var.k = null;
+        h13Var.K = false;
+        if (h13Var.R) {
+            h13Var.b();
         }
     }
 }

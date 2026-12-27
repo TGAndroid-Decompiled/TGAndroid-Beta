@@ -15,7 +15,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import java.util.HashSet;
-public final class qe extends LinearLayout implements w6c {
+public final class qe extends LinearLayout implements hrd {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -26,11 +26,11 @@ public final class qe extends LinearLayout implements w6c {
     public float n;
     public float r;
     public final gc s;
-    public final ef w;
+    public final df w;
 
-    public qe(ef efVar, Context context) {
+    public qe(df dfVar, Context context) {
         super(context);
-        this.w = efVar;
+        this.w = dfVar;
         this.c = new Rect();
         this.d = new int[2];
         this.e = new Matrix();
@@ -47,8 +47,8 @@ public final class qe extends LinearLayout implements w6c {
         ((View) getParent()).getLocationOnScreen(iArr);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float z = pl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + iArr[0]);
-        float z2 = pl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + iArr[1]);
+        float z = kl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + iArr[0]);
+        float z2 = kl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + iArr[1]);
         if (z == this.f && z2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -69,23 +69,23 @@ public final class qe extends LinearLayout implements w6c {
         float M;
         RectF rectF;
         float f;
-        ef efVar = this.w;
-        if (efVar.U0) {
-            if (efVar.j0 == 3 && efVar.r != null) {
-                M = cn.M(18.0f);
-                float scaleX = efVar.r.getScaleX() * efVar.r.getWidth();
-                float scaleY = efVar.r.getScaleY() * efVar.r.getHeight();
-                rectF = cn.P;
+        df dfVar = this.w;
+        if (dfVar.U0) {
+            if (dfVar.j0 == 3 && dfVar.r != null) {
+                M = an.M(18.0f);
+                float scaleX = dfVar.r.getScaleX() * dfVar.r.getWidth();
+                float scaleY = dfVar.r.getScaleY() * dfVar.r.getHeight();
+                rectF = an.P;
                 rectF.set((getWidth() - scaleX) / 2.0f, (getHeight() - scaleY) / 2.0f, (getWidth() + scaleX) / 2.0f, (getHeight() + scaleY) / 2.0f);
             } else {
-                M = cn.M(20.0f);
-                rectF = cn.P;
+                M = an.M(20.0f);
+                rectF = an.P;
                 rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
             }
-            ho0 ho0Var = efVar.H0;
-            if (ho0Var != null) {
-                ho0Var.s(M);
-                Matrix matrix = efVar.G0;
+            eo0 eo0Var = dfVar.H0;
+            if (eo0Var != null) {
+                eo0Var.s(M);
+                Matrix matrix = dfVar.G0;
                 Matrix matrix2 = this.e;
                 matrix2.set(matrix);
                 matrix2.postTranslate(-this.f, -this.h);
@@ -102,21 +102,21 @@ public final class qe extends LinearLayout implements w6c {
                 }
                 matrix2.postScale(f, f3);
                 matrix2.postTranslate(this.f, this.h);
-                efVar.F0.c(matrix2);
-                efVar.H0.i(this.f, this.h);
+                dfVar.F0.c(matrix2);
+                dfVar.H0.i(this.f, this.h);
                 Rect rect = this.c;
                 rectF.roundOut(rect);
                 rect.right = (int) rectF.right;
                 rect.bottom = (int) rectF.bottom;
-                efVar.H0.setBounds(rect);
-                efVar.H0.draw(canvas);
+                dfVar.H0.setBounds(rect);
+                dfVar.H0.draw(canvas);
             } else {
                 Paint paint = this.b;
                 if (paint == null) {
                     paint = new Paint(1);
                     this.b = paint;
                 }
-                paint.setColor(efVar.V0);
+                paint.setColor(dfVar.V0);
                 canvas.drawRoundRect(rectF, M, M, this.b);
             }
         }
@@ -144,9 +144,9 @@ public final class qe extends LinearLayout implements w6c {
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        ef efVar = this.w;
-        if (efVar.L) {
-            efVar.q();
+        df dfVar = this.w;
+        if (dfVar.L) {
+            dfVar.q();
             return false;
         }
         return super.onInterceptTouchEvent(motionEvent);
@@ -155,20 +155,20 @@ public final class qe extends LinearLayout implements w6c {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        ef efVar = this.w;
-        if (efVar.j0 == 3) {
-            int measuredWidth = ((i3 - i) - efVar.r.getMeasuredWidth()) / 2;
-            int measuredHeight = ((i4 - i2) - efVar.r.getMeasuredHeight()) / 2;
-            FrameLayout frameLayout = efVar.r;
-            frameLayout.layout(measuredWidth, measuredHeight, frameLayout.getMeasuredWidth() + measuredWidth, efVar.r.getMeasuredHeight() + measuredHeight);
+        df dfVar = this.w;
+        if (dfVar.j0 == 3) {
+            int measuredWidth = ((i3 - i) - dfVar.r.getMeasuredWidth()) / 2;
+            int measuredHeight = ((i4 - i2) - dfVar.r.getMeasuredHeight()) / 2;
+            FrameLayout frameLayout = dfVar.r;
+            frameLayout.layout(measuredWidth, measuredHeight, frameLayout.getMeasuredWidth() + measuredWidth, dfVar.r.getMeasuredHeight() + measuredHeight);
         } else {
-            le leVar = efVar.w;
+            le leVar = dfVar.w;
             if (leVar != null) {
-                if (efVar.y == null) {
-                    efVar.y = new pe(this, (byte) 0);
-                    leVar.getViewTreeObserver().addOnScrollChangedListener(efVar.y);
+                if (dfVar.y == null) {
+                    dfVar.y = new pe(this, (byte) 0);
+                    leVar.getViewTreeObserver().addOnScrollChangedListener(dfVar.y);
                 }
-                efVar.y.onScrollChanged();
+                dfVar.y.onScrollChanged();
             }
         }
         a();
@@ -181,9 +181,9 @@ public final class qe extends LinearLayout implements w6c {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ef efVar = this.w;
-        if (efVar.L) {
-            efVar.q();
+        df dfVar = this.w;
+        if (dfVar.L) {
+            dfVar.q();
             return false;
         }
         super.onTouchEvent(motionEvent);
@@ -203,62 +203,62 @@ public final class qe extends LinearLayout implements w6c {
         int i;
         int f;
         int f2;
-        ef efVar = this.w;
+        df dfVar = this.w;
         try {
-            efVar.s();
-            int i2 = efVar.c1;
-            if (i2 >= 0 && (f2 = efVar.f(i2)) != efVar.V0) {
-                efVar.V0 = f2;
-                Drawable drawable = efVar.C0;
+            dfVar.s();
+            int i2 = dfVar.c1;
+            if (i2 >= 0 && (f2 = dfVar.f(i2)) != dfVar.V0) {
+                dfVar.V0 = f2;
+                Drawable drawable = dfVar.C0;
                 if (drawable != null) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(efVar.V0, PorterDuff.Mode.MULTIPLY));
+                    drawable.setColorFilter(new PorterDuffColorFilter(dfVar.V0, PorterDuff.Mode.MULTIPLY));
                 }
-                FrameLayout frameLayout = efVar.r;
+                FrameLayout frameLayout = dfVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    d7c.B1(efVar.V0, efVar.r.getBackground());
+                    ord.B1(dfVar.V0, dfVar.r.getBackground());
                 }
-                ho0 ho0Var = efVar.H0;
-                if (ho0Var != null) {
-                    ho0Var.updateColors();
+                eo0 eo0Var = dfVar.H0;
+                if (eo0Var != null) {
+                    eo0Var.updateColors();
                 }
-                qe qeVar = efVar.b1;
+                qe qeVar = dfVar.b1;
                 if (qeVar != null) {
                     qeVar.invalidate();
                 }
             }
-            rh6 rh6Var = efVar.y0;
-            if (rh6Var != null) {
-                rh6Var.setProgressColor(efVar.f(d7c.z5));
-                efVar.y0.setBackColor(efVar.f(d7c.A5));
-                efVar.y0.invalidate();
+            mh6 mh6Var = dfVar.y0;
+            if (mh6Var != null) {
+                mh6Var.setProgressColor(dfVar.f(ord.z5));
+                dfVar.y0.setBackColor(dfVar.f(ord.A5));
+                dfVar.y0.invalidate();
             }
-            if (efVar.w != null && (f = efVar.f(d7c.u5)) != efVar.e1) {
-                efVar.e1 = f;
-                cn.y3(efVar.w, f);
+            if (dfVar.w != null && (f = dfVar.f(ord.u5)) != dfVar.e1) {
+                dfVar.e1 = f;
+                an.z3(dfVar.w, f);
             }
-            if (!efVar.h1) {
-                f8b f8bVar = efVar.f;
-                if (f8bVar != null && f8bVar.getCurrentTextColor() == efVar.f1) {
-                    f8b f8bVar2 = efVar.f;
-                    int f3 = efVar.f(d7c.d5);
-                    efVar.f1 = f3;
-                    f8bVar2.setTextColor(f3);
+            if (!dfVar.h1) {
+                x8b x8bVar = dfVar.f;
+                if (x8bVar != null && x8bVar.getCurrentTextColor() == dfVar.f1) {
+                    x8b x8bVar2 = dfVar.f;
+                    int f3 = dfVar.f(ord.d5);
+                    dfVar.f1 = f3;
+                    x8bVar2.setTextColor(f3);
                 }
-                w14 w14Var = efVar.n;
-                if (w14Var != null && w14Var.getCurrentTextColor() == efVar.g1) {
-                    w14 w14Var2 = efVar.n;
-                    if (efVar.a0) {
-                        i = d7c.s6;
+                t14 t14Var = dfVar.n;
+                if (t14Var != null && t14Var.getCurrentTextColor() == dfVar.g1) {
+                    t14 t14Var2 = dfVar.n;
+                    if (dfVar.a0) {
+                        i = ord.s6;
                     } else {
-                        i = d7c.d5;
+                        i = ord.d5;
                     }
-                    int f4 = efVar.f(i);
-                    efVar.g1 = f4;
-                    w14Var2.setTextColor(f4);
+                    int f4 = dfVar.f(i);
+                    dfVar.g1 = f4;
+                    t14Var2.setTextColor(f4);
                 }
             }
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 

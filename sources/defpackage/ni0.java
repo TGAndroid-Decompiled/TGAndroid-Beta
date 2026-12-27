@@ -1,14 +1,27 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-public abstract class ni0 {
-    public int a;
-    public int b;
-    public int c;
-
-    public final int a() {
-        return this.b + 1 + this.c;
+public final class ni0 extends oi0 {
+    public ni0(java.lang.String r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ni0.<init>(java.lang.String, java.lang.String):void");
     }
 
-    public abstract void b(ByteBuffer byteBuffer);
+    @Override
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        int i2 = 0;
+        i4h.n(0, i, bArr.length);
+        for (int i3 = i; i3 >= 3; i3 -= 3) {
+            int i4 = i2 + 2;
+            i2 += 3;
+            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i4] & 255);
+            li0 li0Var = this.a;
+            char[] cArr = li0Var.b;
+            char[] cArr2 = li0Var.b;
+            sb.append(cArr[i5 >>> 18]);
+            sb.append(cArr2[(i5 >>> 12) & 63]);
+            sb.append(cArr2[(i5 >>> 6) & 63]);
+            sb.append(cArr2[i5 & 63]);
+        }
+        if (i2 < i) {
+            a(i2, i - i2, sb, bArr);
+        }
+    }
 }

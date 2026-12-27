@@ -1,43 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-public final class hj7 extends e22 {
-    public final e22 C0;
-    public final boolean D0;
-    public final qj7 E0;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
+public final class hj7 implements Runnable {
+    public final byte a;
+    public final vj7 b;
+    public final EditText c;
 
-    public hj7(qj7 qj7Var, Context context, int i, z6c z6cVar, e22 e22Var, boolean z) {
-        super(i, z6cVar, context, false);
-        this.E0 = qj7Var;
-        this.C0 = e22Var;
-        this.D0 = z;
+    public hj7(vj7 vj7Var, EditText editText, byte b) {
+        this.a = b;
+        this.b = vj7Var;
+        this.c = editText;
     }
 
     @Override
-    public final boolean b() {
-        return this.C0.b();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.C0.c();
-    }
-
-    @Override
-    public final boolean f() {
-        if (this.D0 && this.E0.x0 && this.w <= 0) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        EditText editText = this.c;
+        vj7 vj7Var = this.b;
+        switch (b) {
+            case 0:
+                if (!vj7Var.w0) {
+                    try {
+                        Window window = vj7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        vj7Var.w0 = true;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                    }
+                }
+                an.i3(new hj7(vj7Var, editText, (byte) 1), 100L);
+                return;
+            default:
+                an.J3(editText);
+                if (vj7Var.Z != null) {
+                    vj7Var.b(vj7Var.u0);
+                    vj7Var.a0.setScaleX(vj7Var.Z.getScaleX());
+                    vj7Var.a0.setScaleY(vj7Var.Z.getScaleY());
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int getFillColor() {
-        return this.C0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.C0.j();
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public interface b45 {
+public final class b45 implements ve8 {
+    static {
+        bf4.a();
+    }
 }

@@ -1,29 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-public final class mza extends x0b {
-    public final a1b K;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class mza extends FragmentContextView {
+    public final s1b a1;
 
-    public mza(a1b a1bVar, Context context) {
-        super(a1bVar, context, 0, true);
-        this.K = a1bVar;
+    public mza(s1b s1bVar, Context context, e eVar, s1b s1bVar2, krd krdVar) {
+        super(context, eVar, s1bVar2, false, krdVar);
+        this.a1 = s1bVar;
     }
 
     @Override
-    public final void f() {
+    public final void setVisibility(int i) {
         boolean z;
-        super.f();
-        a1b a1bVar = this.K;
-        wza Q = a1bVar.Q(9);
-        if (Q != null) {
-            uya uyaVar = Q.r;
-            nob nobVar = this.s;
-            if (nobVar != null && (nobVar.k() || (a1bVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            uyaVar.e(z, true);
+        s1b s1bVar = this.a1;
+        cq3 cq3Var = s1bVar.G0;
+        FrameLayout frameLayout = s1bVar.H0;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        cq3Var.j(frameLayout, z, true);
     }
 }

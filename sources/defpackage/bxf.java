@@ -1,57 +1,51 @@
 package defpackage;
-public abstract class bxf {
-    public static String a(x9f x9fVar) {
-        StringBuilder sb = new StringBuilder(x9fVar.g());
-        for (int i = 0; i < x9fVar.g(); i++) {
-            byte c = x9fVar.c(i);
-            if (c != 34) {
-                if (c != 39) {
-                    if (c != 92) {
-                        switch (c) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (c >= 32 && c <= 126) {
-                                    sb.append((char) c);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((c >>> 6) & 3) + 48));
-                                    sb.append((char) (((c >>> 3) & 7) + 48));
-                                    sb.append((char) ((c & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+
+import java.io.Serializable;
+public final class bxf extends jxf implements Serializable {
+    public static final bxf b = new bxf((byte) 0);
+    public static final bxf c = new bxf((byte) 1);
+    public final byte a;
+
+    public bxf(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final jxf a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
         }
-        return sb.toString();
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

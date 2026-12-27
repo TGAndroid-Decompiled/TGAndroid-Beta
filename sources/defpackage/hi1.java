@@ -1,30 +1,20 @@
 package defpackage;
-public final class hi1 implements Runnable {
-    public final byte a;
-    public final yi1 b;
+public final class hi1 extends o8 {
+    public final ui1 p;
 
-    public hi1(yi1 yi1Var, byte b) {
-        this.a = b;
-        this.b = yi1Var;
+    public hi1(ui1 ui1Var, gi1 gi1Var) {
+        super(gi1Var, -2, -2);
+        this.p = ui1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yi1 yi1Var = this.b;
-        switch (b) {
-            case 0:
-                yi1Var.L0 = Integer.MAX_VALUE;
-                yi1Var.q1();
-                yi1Var.M0 = null;
-                return;
-            case 1:
-                yi1Var.i1(false);
-                yi1Var.I.f();
-                return;
-            default:
-                yi1Var.h1();
-                return;
+    public final void dismiss() {
+        d(true);
+        ui1 ui1Var = this.p;
+        if (ui1Var.K0 != this) {
+            return;
         }
+        q51.e();
+        ui1Var.K0 = null;
     }
 }

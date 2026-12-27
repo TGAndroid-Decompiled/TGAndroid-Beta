@@ -1,22 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class fce extends fef {
-    public final TaskCompletionSource b;
-    public final nde c;
-
-    public fce(TaskCompletionSource taskCompletionSource, nde ndeVar) {
-        this.b = taskCompletionSource;
-        this.c = ndeVar;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public final class fce extends ece {
+    @Override
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            zwd.j(e);
+            return null;
+        }
     }
 
     @Override
-    public final void t(dxe dxeVar) {
-        fnf.a(dxeVar.a, null, this.b);
-    }
-
-    @Override
-    public final void zze() {
-        this.c.T();
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

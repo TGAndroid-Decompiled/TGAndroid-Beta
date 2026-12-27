@@ -1,12 +1,17 @@
 package defpackage;
+public final class j7g implements t68 {
+    public static final j7g a = new Object();
 
-import java.util.concurrent.Executor;
-public final class j7g {
-    public final Executor a;
-    public final Runnable b;
+    static {
+        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
+    }
 
-    public j7g(Runnable runnable, Executor executor) {
-        this.a = executor;
-        this.b = runnable;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

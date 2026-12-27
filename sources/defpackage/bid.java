@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.a;
-public final class bid implements cid, we {
-    public static AudioRecordingConfiguration b(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bid extends TLMethod {
+    private int flags;
+    public boolean future;
+    public boolean past;
 
-    public static void c(String str) {
-        throw new UnsupportedOperationException(str);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final InputStream a() {
-        return a.b.getResources().openRawResource(2131623998);
+    public final String getName() {
+        return "stories.activateStealthMode";
     }
 
     @Override
-    public final void y(ef efVar, int i) {
-        efVar.dismiss();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1471926630);
+        int flag = TLObject.setFlag(this.flags, 1, this.past);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.future);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

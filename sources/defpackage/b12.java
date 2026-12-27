@@ -1,75 +1,84 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class b12 implements v65 {
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class b12 implements Runnable {
     public final byte a;
-    public final c b;
-    public final FrameLayout c;
+    public final long b;
+    public final int c;
+    public final Object d;
 
-    public b12(c cVar, FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = frameLayout;
+    public b12(int i, long j, vh7 vh7Var) {
+        this.a = (byte) 4;
+        this.b = j;
+        this.c = i;
+        this.d = vh7Var;
+    }
+
+    private final void a() {
+        vh7 vh7Var = (vh7) this.d;
+        HashMap hashMap = qv8.d;
+        long j = this.b;
+        ArrayList arrayList = (ArrayList) hashMap.remove(Long.valueOf(j));
+        if (qv8.e.remove(Long.valueOf(j))) {
+            int i = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    qv8.b(i, vh7Var, (Runnable) obj);
+                }
+                return;
+            }
+            qv8.b(i, vh7Var, null);
+        }
+    }
+
+    private final void b() {
+        int i;
+        k5 k5Var = (k5) this.d;
+        wpa B = wpa.B(k5Var.a);
+        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.b);
+        if (arrayList != null && !arrayList.isEmpty()) {
+            ipa ipaVar = (ipa) arrayList.get(0);
+            vh7 vh7Var = (vh7) w50.g(1, ipaVar.x);
+            ipaVar.G = vh7Var.i1();
+            vh7Var.k.params.put("final", "1");
+            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+            tL_messages_messages.messages.add(vh7Var.k);
+            if (!ipaVar.I && !ipaVar.J) {
+                at7 b0 = at7.b0(k5Var.a);
+                long j = ipaVar.a;
+                if (this.c != 0) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                b0.m1(-2, 0, i, j, 0L, tL_messages_messages, false);
+            }
+            B.s0(ipaVar, true);
+        }
     }
 
     @Override
-    public final void b(Canvas canvas) {
-        byte b = this.a;
-        tt1 tt1Var = null;
-        FrameLayout frameLayout = this.c;
-        c cVar = this.b;
-        cVar.getClass();
-        switch (b) {
-            case 0:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                frameLayout.getLocationInWindow(iArr);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                j5b j5bVar = chatActivityEnterView.e2;
-                j5bVar.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                Drawable backgroundImage = j5bVar.getBackgroundImage();
-                if (backgroundImage != null) {
-                    backgroundImage.draw(canvas);
-                }
-                wx1 wx1Var = chatActivityEnterView.H3;
-                if (wx1Var != null) {
-                    tt1Var = wx1Var.E0;
-                }
-                if (tt1Var != null && tt1Var.getWidth() > 0) {
-                    canvas.translate(tt1Var.getX(), tt1Var.getY());
-                    tt1Var.draw(canvas);
-                }
-                canvas.restore();
-                return;
-            default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                frameLayout.getLocationInWindow(iArr3);
-                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                j5b j5bVar2 = chatActivityEnterView2.e2;
-                j5bVar2.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
-                Drawable backgroundImage2 = j5bVar2.getBackgroundImage();
-                if (backgroundImage2 != null) {
-                    backgroundImage2.draw(canvas);
-                }
-                wx1 wx1Var2 = chatActivityEnterView2.H3;
-                if (wx1Var2 != null) {
-                    tt1Var = wx1Var2.E0;
-                }
-                if (tt1Var != null && tt1Var.getWidth() > 0) {
-                    canvas.translate(tt1Var.getX(), tt1Var.getY());
-                    tt1Var.draw(canvas);
-                }
-                canvas.restore();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b12.run():void");
+    }
+
+    public b12(Object obj, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.b = j;
+    }
+
+    public b12(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
     }
 }

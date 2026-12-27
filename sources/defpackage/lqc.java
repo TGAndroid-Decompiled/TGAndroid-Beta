@@ -1,12 +1,23 @@
 package defpackage;
-public final class lqc {
-    public final float a;
-    public final int b;
-    public final int c;
 
-    public lqc(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class lqc extends jqc {
+    public int count;
+
+    @Override
+    public final String getName() {
+        return "users.savedMusicNotModified";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-477656412);
+        outputSerializedData.writeInt32(this.count);
     }
 }

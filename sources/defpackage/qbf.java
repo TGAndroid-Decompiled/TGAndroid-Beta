@@ -1,17 +1,39 @@
 package defpackage;
-public final class qbf implements k68 {
-    public static final qbf a = new Object();
+public final class qbf implements ubf {
+    public static final Object c = new Object();
+    public volatile rbf a;
+    public volatile Object b;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)));
+    public static qbf b(rbf rbfVar) {
+        if (rbfVar instanceof qbf) {
+            return (qbf) rbfVar;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = rbfVar;
+        return obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
         }
-        throw new ClassCastException();
+        return obj2;
     }
 }

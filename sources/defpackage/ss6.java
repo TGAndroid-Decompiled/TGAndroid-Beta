@@ -1,441 +1,232 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.text.method.PasswordTransformationMethod;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_auth_recoverPassword;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class ss6 extends p5b {
-    public boolean H;
-    public int I;
-    public int J;
-    public final bv6 K;
-    public final da8[] a;
-    public final EditTextBoldCursor[] b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final ImageView f;
-    public String h;
-    public String n;
-    public String r;
-    public TL_account.Password s;
-    public Bundle w;
-    public boolean x;
-    public final boolean y;
+public final class ss6 implements RequestDelegate {
+    public final byte a;
+    public final ys6 b;
+    public final xwc c;
 
-    public ss6(bv6 bv6Var, Context context, int i) {
-        super(context);
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        boolean z;
-        this.K = bv6Var;
-        this.y = i;
-        setOrientation(1);
-        if (i == 1) {
-            i2 = 1;
-        } else {
-            i2 = 2;
-        }
-        this.b = new EditTextBoldCursor[i2];
-        this.a = new da8[i2];
-        TextView textView = new TextView(context);
-        this.c = textView;
-        float f = 18.0f;
-        textView.setTextSize(1, 18.0f);
-        textView.setTypeface(cn.o());
-        float f2 = 2.0f;
-        textView.setLineSpacing(cn.M(2.0f), 1.0f);
-        textView.setGravity(49);
-        textView.setText(uo6.M0(2131745078, null));
-        if (cn.Q1()) {
-            i3 = 16;
-        } else {
-            i3 = 72;
-        }
-        addView(textView, eff.t(-2, -2, 1, 8, i3, 8, 0));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setGravity(1);
-        textView2.setLineSpacing(cn.M(2.0f), 1.0f);
-        addView(textView2, eff.t(-2, -2, 1, 8, 6, 8, 16));
-        final int i6 = 0;
-        while (i6 < this.b.length) {
-            da8 da8Var = new da8(context, null);
-            this.a[i6] = da8Var;
-            if (i == 0) {
-                if (i6 == 0) {
-                    i4 = 2131746774;
-                } else {
-                    i4 = 2131746772;
-                }
-            } else {
-                i4 = 2131747007;
-            }
-            da8Var.setText(uo6.M0(i4, null));
-            this.b[i6] = new EditTextBoldCursor(context);
-            this.b[i6].setCursorSize(cn.M(20.0f));
-            this.b[i6].setCursorWidth(1.5f);
-            this.b[i6].setImeOptions(268435461);
-            this.b[i6].setTextSize(1, f);
-            this.b[i6].setMaxLines(1);
-            this.b[i6].setBackground(null);
-            int M = cn.M(16.0f);
-            this.b[i6].setPadding(M, M, M, M);
-            if (i == 0) {
-                this.b[i6].setInputType(129);
-                this.b[i6].setTransformationMethod(PasswordTransformationMethod.getInstance());
-            }
-            this.b[i6].setTypeface(Typeface.DEFAULT);
-            EditTextBoldCursor editTextBoldCursor = this.b[i6];
-            if (uo6.a0) {
-                i5 = 5;
-            } else {
-                i5 = 3;
-            }
-            editTextBoldCursor.setGravity(i5);
-            EditTextBoldCursor editTextBoldCursor2 = this.b[i6];
-            if (i6 == 0 && i == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            editTextBoldCursor2.addTextChangedListener(new x02(this, z));
-            float f3 = f2;
-            this.b[i6].setOnFocusChangeListener(new pv0(da8Var, (byte) 7));
-            if (z) {
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(0);
-                linearLayout.setGravity(16);
-                linearLayout.addView(this.b[i6], eff.l(1.0f, 0, -2));
-                ImageView imageView = new ImageView(context);
-                this.f = imageView;
-                imageView.setImageResource(2131232239);
-                cn.X3(imageView, true, 0.1f, true, false);
-                imageView.setOnClickListener(new View.OnClickListener(this) {
-                    public final ss6 b;
+    public ss6(ys6 ys6Var, xwc xwcVar, byte b) {
+        this.a = b;
+        this.b = ys6Var;
+        this.c = xwcVar;
+    }
 
-                    {
-                        this.b = this;
-                    }
-
+    @Override
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final ys6 ys6Var = this.b;
+                final xwc xwcVar = this.c;
+                an.h3(new Runnable() {
                     @Override
-                    public final void onClick(View view) {
-                        int i7;
-                        int i8;
-                        byte b = r2;
-                        ss6 ss6Var = this.b;
+                    public final void run() {
+                        int i;
+                        byte b = r5;
+                        xwc xwcVar2 = xwcVar;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ys6 ys6Var2 = ys6Var;
                         switch (b) {
                             case 0:
-                                ImageView imageView2 = ss6Var.f;
-                                EditTextBoldCursor[] editTextBoldCursorArr = ss6Var.b;
-                                ss6Var.H = !ss6Var.H;
-                                for (int i9 = 0; i9 < editTextBoldCursorArr.length; i9++) {
-                                    int selectionStart = editTextBoldCursorArr[i9].getSelectionStart();
-                                    int selectionEnd = editTextBoldCursorArr[i9].getSelectionEnd();
-                                    EditTextBoldCursor editTextBoldCursor3 = editTextBoldCursorArr[i9];
-                                    if (ss6Var.H) {
-                                        i8 = 144;
+                                byte b2 = ys6Var2.a;
+                                n7 n7Var = ys6Var2.c;
+                                xu6 xu6Var = ys6Var2.e0;
+                                xu6Var.O1(false, true);
+                                if (tL_error2 == null) {
+                                    ys6Var2.V = false;
+                                    xu6Var.b2(false, true);
+                                    ys6Var2.q();
+                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+                                        TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) tLObject2;
+                                        xu6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
+                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
+                                        if (tL_help_termsOfService != null) {
+                                            xu6Var.y0 = tL_help_termsOfService;
+                                        }
+                                        Bundle bundle = new Bundle();
+                                        bundle.putString("phoneFormated", ys6Var2.K);
+                                        bundle.putString("phoneHash", ys6Var2.L);
+                                        bundle.putString("code", xwcVar2.phone_code);
+                                        xu6Var.a2(5, true, bundle, false);
                                     } else {
-                                        i8 = 128;
+                                        xu6Var.S1((TLRPC.TL_auth_authorization) tLObject2, false);
                                     }
-                                    editTextBoldCursor3.setInputType(i8 | 1);
-                                    editTextBoldCursorArr[i9].setSelection(selectionStart, selectionEnd);
-                                }
-                                imageView2.setTag(Boolean.valueOf(ss6Var.H));
-                                if (ss6Var.H) {
-                                    i7 = d7c.f6;
+                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
+                                    TLMethod<?> tLMethod = new TLMethod<>();
+                                    i = ((e) xu6Var).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ss6(ys6Var2, xwcVar2, (byte) 1), 10);
+                                    ys6Var2.q();
                                 } else {
-                                    i7 = d7c.B6;
+                                    ys6Var2.V = false;
+                                    if (b2 != 3) {
+                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
+                                            xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131748821, "InvalidPhoneNumber"));
+                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
+                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                ys6Var2.c(true);
+                                                xu6Var.a2(0, true, null, true);
+                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, "CodeExpired"));
+                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
+                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131750605, "FloodWait"));
+                                            } else {
+                                                String M0 = qo6.M0(2131745632, null);
+                                                xu6Var.P1(M0, qo6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
+                                            }
+                                        } else {
+                                            ys6Var2.r(false);
+                                            n7Var.post(new vs6(ys6Var2, (byte) 0));
+                                            return;
+                                        }
+                                        n7Var.setText("");
+                                        n7Var.requestFocus();
+                                        return;
+                                    }
+                                    return;
                                 }
-                                f8c.s(imageView2, i7, null, PorterDuff.Mode.SRC_ATOP);
+                                if (b2 == 3) {
+                                    an.U();
+                                    an.C3(false);
+                                    return;
+                                }
                                 return;
                             default:
-                                if (!ss6Var.y) {
-                                    ss6Var.n(null, null);
-                                    return;
-                                } else {
-                                    ss6Var.n(ss6Var.n, null);
+                                ys6Var2.V = false;
+                                xu6 xu6Var2 = ys6Var2.e0;
+                                xu6Var2.b2(false, true);
+                                if (tL_error2 == null) {
+                                    TL_account.Password password = (TL_account.Password) tLObject2;
+                                    if (!TwoStepVerificationActivity.j0(password, true)) {
+                                        dl.u0(xu6Var2.getParentActivity(), qo6.M0(2131743269, "UpdateAppAlert"), true);
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
+                                    password.serializeToStream(serializedData);
+                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                                    bundle2.putString("phoneFormated", ys6Var2.K);
+                                    bundle2.putString("phoneHash", ys6Var2.L);
+                                    bundle2.putString("code", xwcVar2.phone_code);
+                                    xu6Var2.a2(6, true, bundle2, false);
                                     return;
                                 }
+                                xu6Var2.P1(qo6.M0(2131745632, null), tL_error2.text);
+                                return;
                         }
                     }
                 });
-                linearLayout.addView(imageView, eff.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
-                da8Var.addView(linearLayout, eff.c(-2.0f, -1));
-            } else {
-                da8Var.addView(this.b[i6], eff.c(-2.0f, -1));
-            }
-            da8Var.e(this.b[i6]);
-            addView(da8Var, eff.t(-1, -2, 1, 16, 16, 16, 0));
-            this.b[i6].setOnEditorActionListener(new TextView.OnEditorActionListener() {
-                @Override
-                public final boolean onEditorAction(TextView textView3, int i7, KeyEvent keyEvent) {
-                    ss6 ss6Var = ss6.this;
-                    if (i6 == 0) {
-                        EditTextBoldCursor[] editTextBoldCursorArr = ss6Var.b;
-                        if (editTextBoldCursorArr.length == 2) {
-                            editTextBoldCursorArr[1].requestFocus();
-                            return true;
+                return;
+            default:
+                final ys6 ys6Var2 = this.b;
+                final xwc xwcVar2 = this.c;
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        int i;
+                        byte b = r5;
+                        xwc xwcVar22 = xwcVar2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ys6 ys6Var22 = ys6Var2;
+                        switch (b) {
+                            case 0:
+                                byte b2 = ys6Var22.a;
+                                n7 n7Var = ys6Var22.c;
+                                xu6 xu6Var = ys6Var22.e0;
+                                xu6Var.O1(false, true);
+                                if (tL_error2 == null) {
+                                    ys6Var22.V = false;
+                                    xu6Var.b2(false, true);
+                                    ys6Var22.q();
+                                    if (tLObject2 instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+                                        TLRPC.TL_auth_authorizationSignUpRequired tL_auth_authorizationSignUpRequired = (TLRPC.TL_auth_authorizationSignUpRequired) tLObject2;
+                                        xu6Var.v0 = tL_auth_authorizationSignUpRequired.sim_check_required;
+                                        TLRPC.TL_help_termsOfService tL_help_termsOfService = tL_auth_authorizationSignUpRequired.terms_of_service;
+                                        if (tL_help_termsOfService != null) {
+                                            xu6Var.y0 = tL_help_termsOfService;
+                                        }
+                                        Bundle bundle = new Bundle();
+                                        bundle.putString("phoneFormated", ys6Var22.K);
+                                        bundle.putString("phoneHash", ys6Var22.L);
+                                        bundle.putString("code", xwcVar22.phone_code);
+                                        xu6Var.a2(5, true, bundle, false);
+                                    } else {
+                                        xu6Var.S1((TLRPC.TL_auth_authorization) tLObject2, false);
+                                    }
+                                } else if (tL_error2.text.contains("SESSION_PASSWORD_NEEDED")) {
+                                    TLMethod<?> tLMethod = new TLMethod<>();
+                                    i = ((e) xu6Var).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(tLMethod, new ss6(ys6Var22, xwcVar22, (byte) 1), 10);
+                                    ys6Var22.q();
+                                } else {
+                                    ys6Var22.V = false;
+                                    if (b2 != 3) {
+                                        if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
+                                            xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131748821, "InvalidPhoneNumber"));
+                                        } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
+                                            if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
+                                                ys6Var22.c(true);
+                                                xu6Var.a2(0, true, null, true);
+                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, "CodeExpired"));
+                                            } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
+                                                xu6Var.P1(qo6.M0(2131745632, null), qo6.M0(2131750605, "FloodWait"));
+                                            } else {
+                                                String M0 = qo6.M0(2131745632, null);
+                                                xu6Var.P1(M0, qo6.M0(2131751028, "ErrorOccurred") + "\n" + tL_error2.text);
+                                            }
+                                        } else {
+                                            ys6Var22.r(false);
+                                            n7Var.post(new vs6(ys6Var22, (byte) 0));
+                                            return;
+                                        }
+                                        n7Var.setText("");
+                                        n7Var.requestFocus();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                if (b2 == 3) {
+                                    an.U();
+                                    an.C3(false);
+                                    return;
+                                }
+                                return;
+                            default:
+                                ys6Var22.V = false;
+                                xu6 xu6Var2 = ys6Var22.e0;
+                                xu6Var2.b2(false, true);
+                                if (tL_error2 == null) {
+                                    TL_account.Password password = (TL_account.Password) tLObject2;
+                                    if (!TwoStepVerificationActivity.j0(password, true)) {
+                                        dl.u0(xu6Var2.getParentActivity(), qo6.M0(2131743269, "UpdateAppAlert"), true);
+                                        return;
+                                    }
+                                    Bundle bundle2 = new Bundle();
+                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
+                                    password.serializeToStream(serializedData);
+                                    bundle2.putString("password", Utilities.f(serializedData.toByteArray()));
+                                    bundle2.putString("phoneFormated", ys6Var22.K);
+                                    bundle2.putString("phoneHash", ys6Var22.L);
+                                    bundle2.putString("code", xwcVar22.phone_code);
+                                    xu6Var2.a2(6, true, bundle2, false);
+                                    return;
+                                }
+                                xu6Var2.P1(qo6.M0(2131745632, null), tL_error2.text);
+                                return;
                         }
                     }
-                    if (i7 == 5) {
-                        ss6Var.h(null);
-                        return true;
-                    }
-                    return false;
-                }
-            });
-            i6++;
-            f2 = f3;
-            f = 18.0f;
-        }
-        float f4 = f2;
-        TextView textView3 = this.d;
-        if (i == 0) {
-            textView3.setText(uo6.M0(2131746773, "PleaseEnterNewFirstPasswordLogin"));
-        } else {
-            textView3.setText(uo6.M0(2131747005, "PasswordHintTextLogin"));
-        }
-        TextView textView4 = new TextView(context);
-        this.e = textView4;
-        textView4.setGravity(19);
-        textView4.setTextSize(1, 15.0f);
-        textView4.setLineSpacing(cn.M(f4), 1.0f);
-        textView4.setPadding(cn.M(16.0f), 0, cn.M(16.0f), 0);
-        textView4.setText(uo6.M0(2131742163, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(textView4, eff.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
-        addView(frameLayout, eff.r(-1, -1, 80));
-        xg8.n(textView4);
-        textView4.setOnClickListener(new View.OnClickListener(this) {
-            public final ss6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                int i7;
-                int i8;
-                byte b = r2;
-                ss6 ss6Var = this.b;
-                switch (b) {
-                    case 0:
-                        ImageView imageView2 = ss6Var.f;
-                        EditTextBoldCursor[] editTextBoldCursorArr = ss6Var.b;
-                        ss6Var.H = !ss6Var.H;
-                        for (int i9 = 0; i9 < editTextBoldCursorArr.length; i9++) {
-                            int selectionStart = editTextBoldCursorArr[i9].getSelectionStart();
-                            int selectionEnd = editTextBoldCursorArr[i9].getSelectionEnd();
-                            EditTextBoldCursor editTextBoldCursor3 = editTextBoldCursorArr[i9];
-                            if (ss6Var.H) {
-                                i8 = 144;
-                            } else {
-                                i8 = 128;
-                            }
-                            editTextBoldCursor3.setInputType(i8 | 1);
-                            editTextBoldCursorArr[i9].setSelection(selectionStart, selectionEnd);
-                        }
-                        imageView2.setTag(Boolean.valueOf(ss6Var.H));
-                        if (ss6Var.H) {
-                            i7 = d7c.f6;
-                        } else {
-                            i7 = d7c.B6;
-                        }
-                        f8c.s(imageView2, i7, null, PorterDuff.Mode.SRC_ATOP);
-                        return;
-                    default:
-                        if (!ss6Var.y) {
-                            ss6Var.n(null, null);
-                            return;
-                        } else {
-                            ss6Var.n(ss6Var.n, null);
-                            return;
-                        }
-                }
-            }
-        });
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final boolean c(boolean z) {
-        this.K.O1(true, true);
-        this.w = null;
-        this.x = false;
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        this.x = false;
-    }
-
-    @Override
-    public String getHeaderName() {
-        return uo6.M0(2131747900, "NewPassword");
-    }
-
-    @Override
-    public final void h(String str) {
-        if (!this.x) {
-            EditTextBoldCursor[] editTextBoldCursorArr = this.b;
-            String obj = editTextBoldCursorArr[0].getText().toString();
-            int length = obj.length();
-            bv6 bv6Var = this.K;
-            if (length == 0) {
-                if (bv6Var.getParentActivity() != null) {
-                    try {
-                        editTextBoldCursorArr[0].performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    cn.D3(editTextBoldCursorArr[0]);
-                }
-            } else if (!this.y) {
-                if (!obj.equals(editTextBoldCursorArr[1].getText().toString())) {
-                    if (bv6Var.getParentActivity() == null) {
-                        return;
-                    }
-                    try {
-                        editTextBoldCursorArr[1].performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    cn.D3(editTextBoldCursorArr[1]);
-                    return;
-                }
-                Bundle bundle = new Bundle();
-                bundle.putString("emailCode", this.h);
-                bundle.putString("new_password", obj);
-                bundle.putString("password", this.r);
-                bv6Var.a2(10, true, bundle, false);
-            } else {
-                this.x = true;
-                bv6Var.R1(0, true);
-                n(this.n, obj);
-            }
-        }
-    }
-
-    @Override
-    public final void j() {
-        cn.h3(new q46(this, (byte) 18), bv6.G0);
-    }
-
-    @Override
-    public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("recoveryview_params" + (this.y ? 1 : 0));
-        this.w = bundle2;
-        if (bundle2 != null) {
-            m(bundle2, true);
-        }
-    }
-
-    @Override
-    public final void l(Bundle bundle) {
-        if (this.w != null) {
-            bundle.putBundle("recoveryview_params" + (this.y ? 1 : 0), this.w);
-        }
-    }
-
-    @Override
-    public final void m(Bundle bundle, boolean z) {
-        EditTextBoldCursor[] editTextBoldCursorArr;
-        if (bundle == null) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            editTextBoldCursorArr = this.b;
-            if (i >= editTextBoldCursorArr.length) {
-                break;
-            }
-            editTextBoldCursorArr[i].setText("");
-            i++;
-        }
-        this.w = bundle;
-        this.h = bundle.getString("emailCode");
-        String string = this.w.getString("password");
-        this.r = string;
-        if (string != null) {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            TL_account.Password TLdeserialize = TL_account.Password.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            this.s = TLdeserialize;
-            TwoStepVerificationActivity.m0(TLdeserialize);
-        }
-        this.n = this.w.getString("new_password");
-        this.K.d2(editTextBoldCursorArr[0]);
-        editTextBoldCursorArr[0].requestFocus();
-    }
-
-    public final void n(String str, String str2) {
-        String str3;
-        TLMethod_auth_recoverPassword tLMethod_auth_recoverPassword = new TLMethod_auth_recoverPassword();
-        tLMethod_auth_recoverPassword.code = this.h;
-        if (!TextUtils.isEmpty(str)) {
-            TL_account.passwordInputSettings passwordinputsettings = new TL_account.passwordInputSettings();
-            tLMethod_auth_recoverPassword.new_settings = passwordinputsettings;
-            passwordinputsettings.flags |= 1;
-            if (str2 != null) {
-                str3 = str2;
-            } else {
-                str3 = "";
-            }
-            passwordinputsettings.hint = str3;
-            passwordinputsettings.new_algo = this.s.new_algo;
-        }
-        Utilities.e.b(new ti5((Object) this, str, (Serializable) str2, (Object) tLMethod_auth_recoverPassword, (byte) 15));
-    }
-
-    @Override
-    public final void updateColors() {
-        EditTextBoldCursor[] editTextBoldCursorArr;
-        int i;
-        this.c.setTextColor(d7c.v0(null, d7c.A6, false));
-        this.d.setTextColor(d7c.v0(null, d7c.x6, false));
-        for (EditTextBoldCursor editTextBoldCursor : this.b) {
-            editTextBoldCursor.setTextColor(d7c.v0(null, d7c.A6, false));
-            editTextBoldCursor.setCursorColor(d7c.v0(null, d7c.f6, false));
-        }
-        for (da8 da8Var : this.a) {
-            da8Var.f();
-        }
-        this.e.setTextColor(d7c.v0(null, d7c.k6, false));
-        ImageView imageView = this.f;
-        if (imageView != null) {
-            if (this.H) {
-                i = d7c.f6;
-            } else {
-                i = d7c.B6;
-            }
-            int v0 = d7c.v0(null, i, false);
-            bv6.B1(imageView, v0, this.I, PorterDuff.Mode.SRC_ATOP);
-            this.I = v0;
-            int themedColor = this.K.getThemedColor(d7c.c6);
-            bv6.C1(imageView, themedColor, this.J);
-            this.J = themedColor;
+                });
+                return;
         }
     }
 }

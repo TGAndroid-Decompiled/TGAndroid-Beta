@@ -1,27 +1,29 @@
 package defpackage;
+public final class l9b implements p13, m23 {
+    public final p13 a;
+    public final c23 b;
 
-import android.content.Context;
-import android.view.View;
-public final class l9b extends jtc {
-    public final q9b T;
-
-    public l9b(q9b q9bVar, un9 un9Var, Context context, int i, my8 my8Var, z6c z6cVar) {
-        super(un9Var, context, i, 0, true, my8Var, z6cVar);
-        this.T = q9bVar;
+    public l9b(p13 p13Var, c23 c23Var) {
+        this.a = p13Var;
+        this.b = c23Var;
     }
 
     @Override
-    public final void t(vo9 vo9Var, int i) {
-        super.t(vo9Var, i);
-        View view = vo9Var.a;
-        if (!(view instanceof o9b)) {
-            return;
+    public final m23 getCallerFrame() {
+        p13 p13Var = this.a;
+        if (p13Var instanceof m23) {
+            return (m23) p13Var;
         }
-        o9b o9bVar = (o9b) view;
-        m9b m9bVar = o9bVar.w;
-        boolean W0 = this.T.W0(m9bVar);
-        o9bVar.c.f(W0, false);
-        o9bVar.r.a(W0, false);
-        o9bVar.setOnClickListener(new t59(this, m9bVar, (byte) 19));
+        return null;
+    }
+
+    @Override
+    public final c23 getContext() {
+        return this.b;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

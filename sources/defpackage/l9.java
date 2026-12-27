@@ -10,88 +10,88 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class l9 extends FrameLayout implements w6c {
-    public final d81 a;
-    public final kp b;
-    public final kp c;
-    public final g55 d;
+public final class l9 extends FrameLayout implements hrd {
+    public final z71 a;
+    public final ip b;
+    public final ip c;
+    public final d55 d;
     public final Paint e;
-    public final x23 f;
-    public final nr2 h;
-    public final nr2[] n;
+    public final r23 f;
+    public final hr2 h;
+    public final hr2[] n;
 
-    public l9(Context context, g55 g55Var) {
+    public l9(Context context, d55 d55Var) {
         super(context);
         Paint paint = new Paint(1);
         this.e = paint;
-        this.f = new x23(new l0(this, (byte) 3));
-        this.h = new nr2(2131231123, 0);
-        this.n = new nr2[1];
-        this.d = g55Var;
-        setPadding(cn.M(14.0f), cn.M(9.0f), cn.M(14.0f), cn.M(9.0f));
-        paint.setShadowLayer(cn.M(1.0f), 0.0f, 0.0f, 536870912);
-        paint.setColor(d7c.v0(null, d7c.X5, false));
-        d81 d81Var = new d81(null, context, true);
-        this.a = d81Var;
-        jp jpVar = d81Var.d;
-        jpVar.E = false;
-        jpVar.F = true;
-        jpVar.G = true;
-        jpVar.H = true;
-        jpVar.I = false;
+        this.f = new r23(new l0(this, (byte) 3));
+        this.h = new hr2(2131231123, 0);
+        this.n = new hr2[1];
+        this.d = d55Var;
+        setPadding(an.M(14.0f), an.M(9.0f), an.M(14.0f), an.M(9.0f));
+        paint.setShadowLayer(an.M(1.0f), 0.0f, 0.0f, 536870912);
+        paint.setColor(ord.v0(null, ord.X5, false));
+        z71 z71Var = new z71(null, context, true);
+        this.a = z71Var;
+        hp hpVar = z71Var.d;
+        hpVar.E = false;
+        hpVar.F = true;
+        hpVar.G = true;
+        hpVar.H = true;
+        hpVar.I = false;
         ?? imageView = new ImageView(context);
-        kp kpVar = new kp(context, false, false, false);
-        this.b = kpVar;
-        kpVar.setTextSize(cn.M(14.0f));
-        kpVar.setTypeface(cn.o());
-        f8c.U(kpVar, d7c.A6, null);
-        kp kpVar2 = new kp(context, false, false, false);
-        this.c = kpVar2;
-        kpVar2.setTextSize(cn.M(12.0f));
-        TLRPC.Document document = g55Var.d.sticker;
+        ip ipVar = new ip(context, false, false, false);
+        this.b = ipVar;
+        ipVar.setTextSize(an.M(14.0f));
+        ipVar.setTypeface(an.o());
+        qsd.U(ipVar, ord.A6, null);
+        ip ipVar2 = new ip(context, false, false, false);
+        this.c = ipVar2;
+        ipVar2.setTextSize(an.M(12.0f));
+        TLRPC.Document document = d55Var.d.sticker;
         if (document != null) {
             imageView.g(44, 44, document);
         }
-        addView(kpVar, eff.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(kpVar2, eff.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView((View) imageView, eff.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(d81Var, eff.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(ipVar, tzg.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(ipVar2, tzg.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView((View) imageView, tzg.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(z71Var, tzg.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 
     public final void a(long j, boolean z) {
-        String i0 = cn.i0((int) j, false);
+        String i0 = an.i0((int) j, false);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
         spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) uo6.M0(2131750295, null));
+        spannableStringBuilder.append((CharSequence) qo6.M0(2131750295, null));
         spannableStringBuilder.append((CharSequence) "  ");
         spannableStringBuilder.append((CharSequence) i0);
         this.a.i(spannableStringBuilder, z, true);
     }
 
     public final void b(boolean z) {
-        g55 g55Var = this.d;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = g55Var.f;
+        d55 d55Var = this.d;
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = d55Var.f;
         if (tL_starGiftAuctionState != null) {
-            this.b.c(uo6.a0(null, null, 2131750294, uo6.E(tL_starGiftAuctionState.current_round, ','), uo6.E(g55Var.f.total_rounds, ',')), z, true);
+            this.b.c(qo6.a0(null, null, 2131750294, qo6.E(tL_starGiftAuctionState.current_round, ','), qo6.E(d55Var.f.total_rounds, ',')), z, true);
         }
-        String concat = "⭐️".concat(uo6.E(g55Var.e.bid_amount, ','));
-        int d = g55Var.d();
-        nr2[] nr2VarArr = this.n;
-        kp kpVar = this.c;
+        String concat = "⭐️".concat(qo6.E(d55Var.e.bid_amount, ','));
+        int d = d55Var.d();
+        hr2[] hr2VarArr = this.n;
+        ip ipVar = this.c;
         if (d != 2 && d != 3) {
-            kpVar.c(eib.j1(false, cn.W2(uo6.a0(null, null, 2131750297, concat, Integer.valueOf(g55Var.i))), 0.66f, nr2VarArr), z, true);
-            f8c.U(kpVar, d7c.A6, null);
+            ipVar.c(wib.j1(false, an.X2(qo6.a0(null, null, 2131750297, concat, Integer.valueOf(d55Var.i))), 0.66f, hr2VarArr), z, true);
+            qsd.U(ipVar, ord.A6, null);
             return;
         }
-        kpVar.c(eib.j1(false, cn.W2(uo6.a0(null, null, 2131750296, concat)), 0.66f, nr2VarArr), z, true);
-        f8c.U(kpVar, d7c.k7, null);
+        ipVar.c(wib.j1(false, an.X2(qo6.a0(null, null, 2131750296, concat)), 0.66f, hr2VarArr), z, true);
+        qsd.U(ipVar, ord.k7, null);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRoundRect(cn.M(14.0f), cn.M(9.0f), getMeasuredWidth() - cn.M(14.0f), getMeasuredHeight() - cn.M(9.0f), cn.M(8.0f), cn.M(8.0f), this.e);
+        canvas.drawRoundRect(an.M(14.0f), an.M(9.0f), getMeasuredWidth() - an.M(14.0f), getMeasuredHeight() - an.M(9.0f), an.M(8.0f), an.M(8.0f), this.e);
         super.dispatchDraw(canvas);
     }
 
@@ -103,16 +103,16 @@ public final class l9 extends FrameLayout implements w6c {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(146.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(146.0f), 1073741824));
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.e.setColor(d7c.v0(null, d7c.X5, false));
+            this.e.setColor(ord.v0(null, ord.X5, false));
             invalidate();
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 

@@ -1,73 +1,121 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-public final class gp {
-    public final yn a;
-    public final StaticLayout b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final jp i;
+import android.os.Build;
+import android.text.TextUtils;
+import j$.util.stream.IntStream;
+import java.util.Arrays;
+public final class gp implements CharSequence {
+    public final CharSequence[] a;
+    public final int b;
 
-    public gp(jp jpVar, StaticLayout staticLayout, float f, int i) {
-        float f2;
-        float f3;
-        float f4;
-        this.i = jpVar;
-        this.b = staticLayout;
-        this.d = i;
-        this.c = f;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f2 = staticLayout.getLineLeft(0);
-        } else {
-            f2 = 0.0f;
+    public gp(CharSequence charSequence) {
+        int i;
+        if (charSequence == null) {
+            this.a = new CharSequence[0];
+            this.b = 0;
+            return;
         }
-        this.e = f2;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f3 = staticLayout.getLineWidth(0);
-        } else {
-            f3 = 0.0f;
+        this.b = charSequence.length();
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.b; i3++) {
+            if (charSequence.charAt(i3) == ' ') {
+                i2++;
+            }
         }
-        this.f = f3;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f4 = staticLayout.getLineBaseline(0);
-        } else {
-            f4 = 0.0f;
-        }
-        this.g = f4;
-        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
-        if (jpVar.getCallback() instanceof View) {
-            this.a = co.update(jpVar.p, (View) jpVar.getCallback(), this.a, staticLayout);
+        this.a = new CharSequence[i2 + 1];
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            int i7 = this.b;
+            if (i4 <= i7) {
+                if (i4 == i7 || charSequence.charAt(i4) == ' ') {
+                    CharSequence[] charSequenceArr = this.a;
+                    int i8 = i5 + 1;
+                    if (i4 < this.b) {
+                        i = 1;
+                    } else {
+                        i = 0;
+                    }
+                    charSequenceArr[i5] = charSequence.subSequence(i6, i + i4);
+                    i6 = i4 + 1;
+                    i5 = i8;
+                }
+                i4++;
+            } else {
+                return;
+            }
         }
     }
 
-    public final void a(Canvas canvas, float f) {
-        int i;
-        jp jpVar = this.i;
-        int i2 = jpVar.C;
-        TextPaint textPaint = jpVar.a;
-        int max = Math.max(0, Math.min(255, (int) (i2 * f)));
-        if (max != 0) {
-            textPaint.setAlpha(255);
-            if (jpVar.V) {
-                textPaint.setShadowLayer(jpVar.W, 0.0f, jpVar.X, jpVar.Y);
+    @Override
+    public final char charAt(int i) {
+        int i2 = 0;
+        while (true) {
+            CharSequence[] charSequenceArr = this.a;
+            if (i2 >= charSequenceArr.length) {
+                return (char) 0;
             }
-            if (max < 255) {
-                i = canvas.saveLayerAlpha(null, max, 31);
+            if (i < charSequenceArr[i2].length()) {
+                return charSequenceArr[i2].charAt(i);
+            }
+            i -= charSequenceArr[i2].length();
+            i2++;
+        }
+    }
+
+    @Override
+    public final IntStream chars() {
+        IntStream convert;
+        if (Build.VERSION.SDK_INT >= 24) {
+            convert = IntStream.VivifiedWrapper.convert(TextUtils.concat(this.a).chars());
+            return convert;
+        }
+        return null;
+    }
+
+    @Override
+    public final IntStream codePoints() {
+        IntStream convert;
+        if (Build.VERSION.SDK_INT >= 24) {
+            convert = IntStream.VivifiedWrapper.convert(TextUtils.concat(this.a).codePoints());
+            return convert;
+        }
+        return null;
+    }
+
+    @Override
+    public final int length() {
+        return this.a.length;
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return TextUtils.concat((CharSequence[]) Arrays.copyOfRange(this.a, i, i2));
+    }
+
+    @Override
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (true) {
+            CharSequence[] charSequenceArr = this.a;
+            if (i < charSequenceArr.length) {
+                sb.append(charSequenceArr[i]);
+                i++;
             } else {
-                i = -1;
-            }
-            this.b.draw(canvas);
-            co.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, jpVar.b0);
-            if (i != -1) {
-                canvas.restoreToCount(i);
+                return sb.toString();
             }
         }
+    }
+
+    @Override
+    public final java.util.stream.IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override
+    public final java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
     }
 }

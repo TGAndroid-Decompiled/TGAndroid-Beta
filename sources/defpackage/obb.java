@@ -1,58 +1,40 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class obb extends AnimatorListenerAdapter {
+import android.view.View;
+import android.widget.TextView;
+public final class obb implements View.OnLayoutChangeListener {
     public final byte a;
-    public final mj8 b;
-    public final ndb c;
+    public final TextView b;
+    public final Object c;
 
-    public obb(ndb ndbVar, int i, mj8 mj8Var) {
-        this.c = ndbVar;
-        this.a = i;
-        this.b = mj8Var;
+    public obb(TextView textView, Object obj, byte b) {
+        this.a = b;
+        this.b = textView;
+        this.c = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        int i3;
-        ndb ndbVar = this.c;
-        ndbVar.O1();
-        vbb vbbVar = ndbVar.a2;
-        int i4 = 8;
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         byte b = this.a;
-        if (b == 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        vbbVar.setVisibility(i);
-        vbb vbbVar2 = ndbVar.p2;
-        if (b == 1) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        vbbVar2.setVisibility(i2);
-        vbb vbbVar3 = ndbVar.y2;
-        if (b == 2) {
-            i3 = 0;
-        } else {
-            i3 = 8;
-        }
-        vbbVar3.setVisibility(i3);
-        vbb vbbVar4 = ndbVar.A2;
-        if (b == 3) {
-            i4 = 0;
-        }
-        vbbVar4.setVisibility(i4);
-        ndbVar.F2();
-        ndbVar.d3 = null;
-        mj8 mj8Var = this.b;
-        if (mj8Var != null) {
-            mj8Var.run();
+        Object obj = this.c;
+        TextView textView = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    an.h3(new jbb(textView, charSequence, (byte) 3));
+                    return;
+                }
+                return;
+            default:
+                pj6 pj6Var = (pj6) textView;
+                v71 v71Var = (v71) obj;
+                if (pj6Var.getLayout() != null && pj6Var.getLayout().getLineCount() > 0) {
+                    int left = pj6Var.getLeft();
+                    v71Var.setTranslationX(Math.min(0.0f, ((pj6Var.getLayout().getLineRight(0) + (pj6Var.getPaddingLeft() + left)) + an.M(6.0f)) - v71Var.getLeft()));
+                    return;
+                }
+                return;
         }
     }
 }

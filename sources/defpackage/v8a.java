@@ -1,23 +1,62 @@
 package defpackage;
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class v8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final List a;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+public final class v8a implements wa5, fo0 {
+    public final RenderNode a;
+    public final ui9 b;
+    public boolean c;
 
-    public v8a(List list) {
-        this.a = list;
+    public v8a(ui9 ui9Var) {
+        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
+        this.a = renderNode;
+        this.b = ui9Var;
+        float max = Math.max(0.0f, ((((an.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
+        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        renderNode.setPivotX(0.0f);
+        renderNode.setPivotY(0.0f);
+        renderNode.setScaleX(5.0f);
+        renderNode.setScaleY(5.0f);
+    }
+
+    public final void a(int i, int i2) {
+        if (!this.c && i > 0 && i2 > 0 && ea5.f().a) {
+            int i3 = (i + 4) / 5;
+            int i4 = (i2 + 4) / 5;
+            this.a.setPosition(0, 0, i3, i4);
+            this.c = true;
+            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
+            try {
+                beginRecording.scale(0.2f, 0.2f);
+                this.b.b(beginRecording);
+            } finally {
+                this.a.endRecording();
+                this.c = false;
+            }
+        }
     }
 
     @Override
-    public final Object call(long j) {
-        return RtpTransceiver.d(j, this.a);
+    public final eo0 b() {
+        return new u8a(this);
     }
 
     @Override
-    public final void run(long j) {
-        RtpSender.c(j, this.a);
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        if (ea5.f().a && canvas.isHardwareAccelerated()) {
+            canvas.drawRenderNode(this.a);
+        } else {
+            canvas.drawColor(-14933463);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void c(eo0 eo0Var) {
     }
 }

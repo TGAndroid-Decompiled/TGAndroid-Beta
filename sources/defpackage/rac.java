@@ -1,15 +1,26 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class rac {
-    public static final Handler a = new Handler(Looper.getMainLooper());
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class rac extends x9c {
+    public long channel_id;
+    public boolean enabled;
 
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    @Override
+    public final String getName() {
+        return "updateChannelViewForumAsMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.enabled = inputSerializedData.readBool(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(129403168);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

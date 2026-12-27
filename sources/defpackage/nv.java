@@ -1,52 +1,37 @@
 package defpackage;
 
-import android.content.Context;
 import android.net.Uri;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
-public final class nv implements RequestDelegate {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+public final class nv implements ihe {
+    public final o a;
+    public final String b;
+    public final boolean[] c;
+    public final sv d;
 
-    public nv(j31 j31Var, ef[] efVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = j31Var;
-        this.e = efVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public nv(o oVar, String str, boolean[] zArr, sv svVar) {
+        this.a = oVar;
+        this.b = str;
+        this.c = zArr;
+        this.d = svVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        switch (b) {
-            case 0:
-                cn.g3(new fv((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (qh7) obj2, this.c, (String) obj));
-                return;
-            default:
-                cn.g3(new fv((j31) obj4, (ef[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
-                return;
+    public final Object run() {
+        String str = this.b;
+        if (!g31.g(Uri.parse(str), false, this.c)) {
+            return Boolean.FALSE;
         }
-    }
-
-    public nv(o oVar, int i, TLRPC.WebPage webPage, qh7 qh7Var, boolean z, String str) {
-        this.d = oVar;
-        this.b = i;
-        this.e = webPage;
-        this.f = qh7Var;
-        this.c = z;
-        this.g = str;
+        o oVar = this.a;
+        sv svVar = this.d;
+        if (svVar != null) {
+            svVar.c = new aj2(oVar, svVar, (byte) 27);
+        } else {
+            qy qyVar = oVar.O;
+            if (qyVar != null) {
+                qyVar.a(true);
+            }
+        }
+        g31.t(oVar.P, Uri.parse(str), true, true, false, svVar, null, true, true, false, false);
+        return Boolean.TRUE;
     }
 }

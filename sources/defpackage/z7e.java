@@ -1,32 +1,40 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class z7e {
-    public static final int a = 0;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class z7e extends to9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    static {
-        z7e.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
+    public final void D(View view) {
+        if (this.d == view) {
             return;
         }
-        throw new BadParcelableException(bxb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        parcel.writeStrongBinder(iInterface.asBinder());
+    @Override
+    public final int b() {
+        return 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        return this.e;
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        if (i == 0) {
+            return new pp9(new y7e(this.c, (byte) 0));
+        }
+        return new pp9(this.d);
     }
 }

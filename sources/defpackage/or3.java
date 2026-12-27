@@ -1,64 +1,33 @@
 package defpackage;
-
-import android.view.View;
-public final class or3 implements View.OnClickListener {
+public final class or3 implements Runnable {
     public final byte a;
-    public final Runnable b;
+    public final yr3 b;
 
-    public or3(Runnable runnable, byte b) {
+    public or3(yr3 yr3Var, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = yr3Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.b;
+        yr3 yr3Var = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            case 3:
-                if (runnable != null) {
-                    runnable.run();
+                ep4 ep4Var = yr3Var.E0;
+                if (ep4Var != null) {
+                    ((fn3) ep4Var).i(false, null, yr3Var.C0, yr3Var.D0);
                     return;
                 }
                 return;
-            case 4:
-                runnable.run();
-                return;
-            case 5:
-                runnable.run();
-                return;
-            case 6:
-                runnable.run();
-                return;
-            case 7:
-                runnable.run();
-                return;
-            case 8:
-                runnable.run();
-                return;
-            case 9:
-                runnable.run();
-                return;
-            case 10:
-                runnable.run();
-                return;
-            case 11:
-                runnable.run();
-                return;
-            case 12:
-                runnable.run();
-                return;
             default:
-                runnable.run();
+                yr3Var.c = vr3.d;
+                yr3Var.M.clear();
+                int i = yr3Var.J0;
+                if (i >= 0 && i < yr3Var.b()) {
+                    yr3Var.g(yr3Var.J0);
+                }
+                yr3Var.P();
                 return;
         }
     }

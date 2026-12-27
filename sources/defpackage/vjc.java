@@ -1,28 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vjc {
-    public TLRPC.TL_forumTopic a;
-    public paa b;
-    public final zjc c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class vjc extends tjc {
+    public i3c settings;
 
-    public vjc(zjc zjcVar) {
-        this.c = zjcVar;
+    @Override
+    public final String getName() {
+        return "feed.feedMessagesNotModified";
     }
 
-    public final long a() {
-        paa paaVar = this.b;
-        if (paaVar != null) {
-            return paaVar.a;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = zjc.u0;
-        if (this.c.c) {
-            return im3.n(tL_forumTopic.from_id);
-        }
-        return tL_forumTopic.id;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.settings = i3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-945711390);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

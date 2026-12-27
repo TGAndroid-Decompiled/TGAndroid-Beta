@@ -1,67 +1,39 @@
 package defpackage;
-public final class fse extends sef {
-    private static final fse zzf;
-    private static volatile hnf zzg;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
 
-    static {
-        fse fseVar = new fse();
-        zzf = fseVar;
-        sef.g(fse.class, fseVar);
-    }
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+public final class fse implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final String f;
 
-    public static ese k() {
-        return (ese) ((oef) zzf.d(5));
+    public fse(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
     @Override
-    public final Object d(int i) {
-        hnf hnfVar;
-        switch (ste.a[i - 1]) {
-            case 1:
-                return new fse();
-            case 2:
-                return new oef(zzf);
-            case 3:
-                return new wnf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                hnf hnfVar2 = zzg;
-                if (hnfVar2 == null) {
-                    synchronized (fse.class) {
-                        hnf hnfVar3 = zzg;
-                        hnfVar = hnfVar3;
-                        if (hnfVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            hnfVar = obj;
-                        }
-                    }
-                    return hnfVar;
-                }
-                return hnfVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
+    public final void run() {
+        byte b = this.a;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.x1(voIPService, arrayList3, arrayList2, arrayList, str);
+                return;
             default:
-                pod.b();
-                break;
+                VoIPService.D0(voIPService, arrayList3, arrayList2, arrayList, str);
+                return;
         }
-        return null;
-    }
-
-    public final void j(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
-    }
-
-    public final void m(String str) {
-        this.zzc |= 2;
-        this.zze = str;
     }
 }

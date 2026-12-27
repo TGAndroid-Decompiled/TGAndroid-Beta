@@ -1,4 +1,4 @@
 package defpackage;
 public interface rc7 {
-    void a(nj0 nj0Var, lbc lbcVar);
+    Object l(ab7 ab7Var, z97 z97Var, int i);
 }

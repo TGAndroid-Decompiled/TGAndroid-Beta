@@ -1,41 +1,30 @@
 package defpackage;
-public abstract class j6f {
-    public static final void a(xd1 xd1Var, v13 v13Var, boolean z) {
-        Object g;
-        vsc vscVar;
-        Object r = xd1Var.r();
-        Throwable f = xd1Var.f(r);
-        if (f != null) {
-            g = new tu9(f);
-        } else {
-            g = xd1Var.g(r);
-        }
-        if (z) {
-            v13Var.getClass();
-            sv3 sv3Var = (sv3) v13Var;
-            w13 w13Var = sv3Var.e;
-            Object obj = sv3Var.h;
-            i23 context = w13Var.getContext();
-            Object c = y4e.c(context, obj);
-            if (c != y4e.a) {
-                vscVar = w1f.c(w13Var, context, c);
-            } else {
-                vscVar = null;
-            }
-            try {
-                w13Var.resumeWith(g);
-                if (vscVar != null && !vscVar.S()) {
-                    return;
+public final class j6f extends cq {
+    public final byte e;
+
+    public j6f(String str, String str2, byte b) {
+        super(str, str2, (byte) 2);
+        this.e = b;
+    }
+
+    @Override
+    public final boolean b() {
+        switch (this.e) {
+            case 0:
+                if (!super.b() || !k6f.a("MULTI_PROCESS")) {
+                    return false;
                 }
-                y4e.a(context, c);
-                return;
-            } catch (Throwable th) {
-                if (vscVar == null || vscVar.S()) {
-                    y4e.a(context, c);
+                boolean z = h6f.a;
+                if (k6f.b.b()) {
+                    return l6f.a.getStatics().isMultiProcessEnabled();
                 }
-                throw th;
-            }
+                y5f.c("This method is not supported by the current version of the framework and the current WebView APK");
+                return false;
+            default:
+                if (!k6f.a("MULTI_PROFILE")) {
+                    return false;
+                }
+                return super.b();
         }
-        v13Var.resumeWith(g);
     }
 }

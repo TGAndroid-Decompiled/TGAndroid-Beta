@@ -1,129 +1,51 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
-public final class w84 extends ImageView {
-    public int a;
-    public boolean b;
-    public co c;
-    public rn d;
-    public b84 e;
-    public float f;
-    public ValueAnimator h;
+public final class w84 extends bmb {
+    public final byte K3;
+    public final x84 L3;
 
-    public w84(Context context) {
-        super(context);
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = d7c.c6;
-        k3a W = d7c.W(d7c.v0(null, i, false), cn.M(2.0f), cn.M(2.0f));
-        b8c M = f8c.M(i);
-        setBackground(W);
-        f8c.j(this, W, null, M, null);
+    public w84(x84 x84Var, Context context, int i, krd krdVar, int i2) {
+        super(i, krdVar, context);
+        this.L3 = x84Var;
+        this.K3 = i2;
     }
 
-    public final void a(o24 o24Var, boolean z) {
-        setImageDrawable(o24Var);
-        this.b = z;
+    @Override
+    public final boolean K1() {
+        return il6.e(8200);
     }
 
-    public final void b(co coVar, int i) {
-        this.c = coVar;
-        rn rnVar = null;
-        if (coVar != null) {
-            if (coVar.standard) {
-                i = 8;
-            } else {
-                int i2 = coVar.cacheType;
-                if (i2 >= 0) {
-                    i = i2;
-                }
+    @Override
+    public final void Q1(int i) {
+        boolean z;
+        x64 x64Var;
+        p74 p74Var;
+        super.Q1(i);
+        x84 x84Var = this.L3;
+        j94 j94Var = x84Var.K;
+        w84 w84Var = x84Var.r;
+        boolean z2 = true;
+        if (w84Var.getSelectedCategory() == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i2 = j94.W2;
+        j94Var.K(z);
+        byte b = this.K3;
+        if (b == 1 && (p74Var = j94Var.M) != null) {
+            if (w84Var.getSelectedCategory() != null) {
+                z2 = false;
             }
-            TLRPC.Document document = coVar.document;
-            int i3 = yuc.w0;
-            if (document != null) {
-                rnVar = rn.l(i3, i, document);
-            } else {
-                rnVar = rn.m(i3, coVar.documentId, null, i);
+            p74Var.n(z2);
+        } else if (b == 0 && (x64Var = j94Var.F0) != null) {
+            if (w84Var.getSelectedCategory() != null) {
+                z2 = false;
             }
+            x64Var.s0 = z2;
+            x64Var.invalidate();
         }
-        rn rnVar2 = this.d;
-        if (rnVar2 == rnVar) {
-            return;
-        }
-        if (rnVar2 != null && isAttachedToWindow()) {
-            this.d.o(this);
-        }
-        this.d = rnVar;
-        if (rnVar != null && isAttachedToWindow()) {
-            this.d.b(this);
-        }
-        invalidate();
-    }
-
-    public co getSpan() {
-        return this.c;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rn rnVar = this.d;
-        if (rnVar != null) {
-            rnVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rn rnVar = this.d;
-        if (rnVar != null) {
-            rnVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w84.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.h) != null) {
-                valueAnimator.removeAllListeners();
-                this.h.cancel();
-            }
-            if (!z) {
-                float f = this.f;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.h = ofFloat;
-                    ofFloat.addUpdateListener(new av1(this, (byte) 28));
-                    this.h.addListener(new xi2(this, (byte) 23));
-                    y50.p(5.0f, this.h);
-                    this.h.setDuration(350L);
-                    this.h.start();
-                }
-            }
-        }
+        x84Var.g(false);
     }
 }

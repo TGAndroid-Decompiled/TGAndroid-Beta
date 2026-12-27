@@ -1,29 +1,35 @@
 package defpackage;
-public final class l80 implements k68 {
+public final class l80 implements t68 {
     public static final l80 a = new Object();
-    public static final hj4 b = hj4.c("pid");
-    public static final hj4 c = hj4.c("processName");
-    public static final hj4 d = hj4.c("reasonCode");
-    public static final hj4 e = hj4.c("importance");
-    public static final hj4 f = hj4.c("pss");
-    public static final hj4 g = hj4.c("rss");
-    public static final hj4 h = hj4.c("timestamp");
-    public static final hj4 i = hj4.c("traceFile");
-    public static final hj4 j = hj4.c("buildIdMappingForArch");
+    public static final cj4 b = cj4.c("sdkVersion");
+    public static final cj4 c = cj4.c("gmpAppId");
+    public static final cj4 d = cj4.c("platform");
+    public static final cj4 e = cj4.c("installationUuid");
+    public static final cj4 f = cj4.c("firebaseInstallationId");
+    public static final cj4 g = cj4.c("firebaseAuthenticationToken");
+    public static final cj4 h = cj4.c("appQualitySessionId");
+    public static final cj4 i = cj4.c("buildVersion");
+    public static final cj4 j = cj4.c("displayVersion");
+    public static final cj4 k = cj4.c("session");
+    public static final cj4 l = cj4.c("ndkPayload");
+    public static final cj4 m = cj4.c("appExitInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        y33 y33Var = (y33) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.e(b, ((za0) y33Var).a);
-        za0 za0Var = (za0) y33Var;
-        l68Var.a(c, za0Var.b);
-        l68Var.e(d, za0Var.c);
-        l68Var.e(e, za0Var.d);
-        l68Var.g(f, za0Var.e);
-        l68Var.g(g, za0Var.f);
-        l68Var.g(h, za0Var.g);
-        l68Var.a(i, za0Var.h);
-        l68Var.a(j, za0Var.i);
+        s43 s43Var = (s43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((ua0) s43Var).b);
+        ua0 ua0Var = (ua0) s43Var;
+        u68Var.a(c, ua0Var.c);
+        u68Var.e(d, ua0Var.d);
+        u68Var.a(e, ua0Var.e);
+        u68Var.a(f, ua0Var.f);
+        u68Var.a(g, ua0Var.g);
+        u68Var.a(h, ua0Var.h);
+        u68Var.a(i, ua0Var.i);
+        u68Var.a(j, ua0Var.j);
+        u68Var.a(k, ua0Var.k);
+        u68Var.a(l, ua0Var.l);
+        u68Var.a(m, ua0Var.m);
     }
 }

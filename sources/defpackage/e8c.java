@@ -1,136 +1,41 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-public final class e8c implements my2 {
-    public final IdentityHashMap a = new IdentityHashMap();
-    public boolean b;
-    public boolean c;
-    public HashSet d;
-    public boolean e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class e8c extends d8c {
+    private int flags;
+    public boolean native_names;
+    public boolean selfie_required;
+    public boolean translation_required;
+    public TLRPC.SecureValueType type;
 
-    public final void a() {
-        this.a.clear();
-        this.d = null;
-        this.e = false;
+    @Override
+    public final String getName() {
+        return "secureRequiredType";
     }
 
     @Override
-    public final void accept(Object obj) {
-        b((View) obj);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.native_names = TLObject.hasFlag(readInt32, 1);
+        this.selfie_required = TLObject.hasFlag(this.flags, 2);
+        this.translation_required = TLObject.hasFlag(this.flags, 4);
+        this.type = TLRPC.SecureValueType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final void b(View view) {
-        no9 recycledViewPool;
-        if (view != null && this.a.put(view, Boolean.TRUE) == null) {
-            int i = 0;
-            if (!this.c) {
-                if (view instanceof w6c) {
-                    try {
-                        ((w6c) view).updateColors();
-                    } catch (Exception e) {
-                        rk4.g(e, true);
-                    }
-                }
-                try {
-                    f8c.a0(view);
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                }
-                Drawable background = view.getBackground();
-                if (background instanceof w6c) {
-                    try {
-                        ((w6c) background).updateColors();
-                    } catch (Exception e3) {
-                        rk4.g(e3, true);
-                    }
-                    background.invalidateSelf();
-                }
-                Drawable foreground = view.getForeground();
-                if (foreground instanceof w6c) {
-                    try {
-                        ((w6c) foreground).updateColors();
-                    } catch (Exception e4) {
-                        rk4.g(e4, true);
-                    }
-                    foreground.invalidateSelf();
-                }
-                view.invalidate();
-            } else {
-                HashSet hashSet = this.d;
-                if (view instanceof w6c) {
-                    ((w6c) view).addColorKeys(hashSet);
-                }
-                a8c o = f8c.o(view, false);
-                if (o != null) {
-                    for (int i2 = 0; i2 < 6; i2++) {
-                        z7c z7cVar = o.a[i2];
-                        if (z7cVar != null) {
-                            f8c.f(z7cVar, hashSet);
-                        }
-                    }
-                    if (o.b != null) {
-                        for (int i3 = 0; i3 < o.b.size(); i3++) {
-                            f8c.f((z7c) o.b.get(i3), hashSet);
-                        }
-                    }
-                    if (o.c != null) {
-                        for (int i4 = 0; i4 < o.c.size(); i4++) {
-                            f8c.f((z7c) o.c.get(i4), hashSet);
-                        }
-                    }
-                    z7c z7cVar2 = o.e;
-                    if (z7cVar2 != null) {
-                        f8c.f(z7cVar2, hashSet);
-                    }
-                    z7c z7cVar3 = o.f;
-                    if (z7cVar3 != null) {
-                        f8c.f(z7cVar3, hashSet);
-                    }
-                }
-            }
-            if (view instanceof RecyclerView) {
-                RecyclerView recyclerView = (RecyclerView) view;
-                boolean z = this.b;
-                for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
-                    b(recyclerView.getChildAt(i5));
-                }
-                for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
-                    b(recyclerView.Z(i6));
-                }
-                for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
-                    b(recyclerView.R(i7));
-                }
-                for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
-                    b(recyclerView.S(i8));
-                }
-                if (z && (recycledViewPool = recyclerView.getRecycledViewPool()) != null) {
-                    ArrayList arrayList = new ArrayList();
-                    SparseArray sparseArray = recycledViewPool.a;
-                    for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-                        ArrayList arrayList2 = ((mo9) sparseArray.valueAt(i9)).a;
-                        for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                            arrayList.add(((vo9) arrayList2.get(i10)).a);
-                        }
-                    }
-                    while (i < arrayList.size()) {
-                        b((View) arrayList.get(i));
-                        i++;
-                    }
-                }
-            } else if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                while (i < viewGroup.getChildCount()) {
-                    b(viewGroup.getChildAt(i));
-                    i++;
-                }
-            }
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2103600678);
+        int flag = TLObject.setFlag(this.flags, 1, this.native_names);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.selfie_required);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.translation_required);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.type.serializeToStream(outputSerializedData);
     }
 }

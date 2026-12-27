@@ -1,36 +1,19 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-public final class lra implements jqa {
-    public final vra a;
+import android.view.View;
+public final class lra implements View.OnClickListener {
+    public final tra a;
 
-    public lra(vra vraVar) {
-        vraVar.getClass();
-        this.a = vraVar;
+    public lra(tra traVar) {
+        this.a = traVar;
     }
 
     @Override
-    public final Object c() {
-        return new kra(this.a.a(null), null, null);
-    }
-
-    @Override
-    public final void e(Object obj, lsc lscVar) {
-        byte[] bytes = o96.d.b(kra.Companion.serializer(), (kra) obj).getBytes(on1.a);
-        bytes.getClass();
-        lscVar.a.write(bytes);
-    }
-
-    @Override
-    public final Object l(FileInputStream fileInputStream) {
-        try {
-            o96 o96Var = o96.d;
-            String str = new String(eie.b(fileInputStream), on1.a);
-            h5g h5gVar = o96Var.b;
-            return (kra) o96Var.a(kra.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new IOException("Cannot parse session data", e);
+    public final void onClick(View view) {
+        tj9 tj9Var = this.a.m1;
+        if (!tj9Var.b() && tj9Var.getAnimatedDrawable() != null) {
+            tj9Var.getAnimatedDrawable().I(40);
+            tj9Var.d();
         }
     }
 }

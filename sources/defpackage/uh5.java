@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class uh5 {
+public interface uh5 {
+    void a(float f, float f2);
 }

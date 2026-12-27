@@ -1,14 +1,28 @@
 package defpackage;
-public final class cw2 {
-    public int a;
-    public final int b;
 
-    public cw2(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import java.util.concurrent.ThreadFactory;
+public final class cw2 implements ThreadFactory {
+    public final byte a;
+    public final String b;
+
+    public cw2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    public final String toString() {
-        return "Entry{count=" + this.a + ", offset=" + this.b + '}';
+    @Override
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable, str);
+                thread.setPriority(10);
+                return thread;
+            case 1:
+                return new Thread(runnable, str);
+            default:
+                return new Thread(runnable, str);
+        }
     }
 }

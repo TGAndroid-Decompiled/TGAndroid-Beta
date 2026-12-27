@@ -1,10 +1,23 @@
 package defpackage;
-public final class r21 {
-    public final String a;
-    public final int b;
 
-    public r21(String str, int i) {
-        this.a = str;
-        this.b = Math.max(0, i);
+import j$.util.function.BiFunction$CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class r21 implements BiFunction {
+    public final byte a;
+
+    public final BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$CC.$default$andThen(this, function);
+    }
+
+    @Override
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+        }
     }
 }

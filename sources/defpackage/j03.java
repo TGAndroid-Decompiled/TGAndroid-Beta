@@ -1,62 +1,210 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPPendingCall;
-public final class j03 implements r28 {
-    public final byte a;
-    public final Object b;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.AssetFileDescriptor;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+public final class j03 extends ji0 {
+    public final ContentResolver a;
+    public Uri b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    public j03(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public j03(Context context) {
+        super(false);
+        this.a = context.getContentResolver();
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        za zaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                u50 u50Var = (u50) obj;
-                if (i == 25) {
-                    u50Var.o(false);
-                    return;
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
                 }
-                return;
-            case 1:
-                u5c u5cVar = (u5c) obj;
-                if (i == 269) {
-                    u5cVar.getTextView().invalidate();
-                    return;
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new hc3(e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
                 }
-                return;
-            case 2:
-                ((zz0) obj).invalidate();
-                return;
-            case 3:
-                bh9 bh9Var = (bh9) obj;
-                if (objArr.length > 1 && objArr[1] == bh9Var.n2) {
-                    bh9Var.y0();
-                    return;
+            } catch (IOException e2) {
+                throw new hc3(e2, 2000);
+            }
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new hc3(e3, 2000);
                 }
-                return;
-            case 4:
-                f3c f3cVar = (f3c) obj;
-                if (i == 263) {
-                    cn.g3(new tsb(f3cVar, (byte) 11));
-                    return;
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
                 }
-                return;
-            case 5:
-                VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
-                return;
-            default:
-                tgd tgdVar = (tgd) obj;
-                if (!tgdVar.r && (zaVar = tgdVar.a) != null) {
-                    zaVar.j3.O(true);
-                    return;
-                }
-                return;
+            }
         }
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(kc3 kc3Var) {
+        int i;
+        int i2;
+        AssetFileDescriptor openAssetFileDescriptor;
+        long j;
+        long min;
+        try {
+            try {
+                Uri uri = kc3Var.a;
+                long j2 = kc3Var.f;
+                long j3 = kc3Var.e;
+                Uri normalizeScheme = uri.normalizeScheme();
+                this.b = normalizeScheme;
+                transferInitializing(kc3Var);
+                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
+                ContentResolver contentResolver = this.a;
+                if (equals) {
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
+                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
+                } else {
+                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
+                }
+                this.c = openAssetFileDescriptor;
+                if (openAssetFileDescriptor != null) {
+                    long length = openAssetFileDescriptor.getLength();
+                    FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
+                    this.d = fileInputStream;
+                    int i3 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
+                    if (i3 != 0 && j3 > length) {
+                        throw new hc3((Exception) null, 2008);
+                    }
+                    long startOffset = openAssetFileDescriptor.getStartOffset();
+                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                    if (skip == j3) {
+                        if (i3 == 0) {
+                            FileChannel channel = fileInputStream.getChannel();
+                            long size = channel.size();
+                            if (size == 0) {
+                                this.e = -1L;
+                                j = -1;
+                            } else {
+                                j = size - channel.position();
+                                this.e = j;
+                                if (j < 0) {
+                                    throw new hc3((Exception) null, 2008);
+                                }
+                            }
+                        } else {
+                            j = length - skip;
+                            this.e = j;
+                            if (j < 0) {
+                                throw new hc3((Exception) null, 2008);
+                            }
+                        }
+                        int i4 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
+                        if (i4 != 0) {
+                            if (j == -1) {
+                                min = j2;
+                            } else {
+                                min = Math.min(j, j2);
+                            }
+                            this.e = min;
+                        }
+                        this.f = true;
+                        transferStarted(kc3Var);
+                        if (i4 != 0) {
+                            return j2;
+                        }
+                        return this.e;
+                    }
+                    throw new hc3((Exception) null, 2008);
+                }
+                i = 2000;
+                try {
+                    throw new hc3(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
+                } catch (IOException e) {
+                    e = e;
+                    if (e instanceof FileNotFoundException) {
+                        i2 = 2005;
+                    } else {
+                        i2 = i;
+                    }
+                    throw new hc3(e, i2);
+                }
+            } catch (IOException e2) {
+                e = e2;
+                i = 2000;
+            }
+        } catch (i03 e3) {
+            throw e3;
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new hc3(e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = ghe.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.e;
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

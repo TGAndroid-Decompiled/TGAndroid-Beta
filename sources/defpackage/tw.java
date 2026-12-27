@@ -9,95 +9,89 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class tw extends View implements e5c, dy {
-    public final ev5 a;
-    public final dz b;
-    public ay c;
-    public int d;
+public final class tw extends View implements ppd, ay {
+    public final zu5 a;
+    public final bz b;
+    public yx c;
+    public TL_iv.pageBlockKicker d;
     public int e;
-    public TL_iv.pageBlockFooter f;
+    public int f;
 
-    public tw(Activity activity, ev5 ev5Var, dz dzVar) {
+    public tw(Activity activity, zu5 zu5Var, bz bzVar) {
         super(activity);
-        this.a = ev5Var;
-        this.b = dzVar;
+        this.a = zu5Var;
+        this.b = bzVar;
     }
 
     @Override
     public final void g(ArrayList arrayList) {
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            arrayList.add(ayVar);
+        yx yxVar = this.c;
+        if (yxVar != null) {
+            arrayList.add(yxVar);
         }
     }
 
     @Override
     public int getBoundLeft() {
-        ay ayVar = this.c;
-        if (ayVar == null) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return -1;
         }
-        int i = ayVar.s;
-        return k09.i(this.a, 18.0f, ayVar.m() + i);
+        int i = yxVar.s;
+        return g19.i(this.a, 18.0f, yxVar.m() + i);
     }
 
     @Override
     public int getBoundRight() {
-        ay ayVar = this.c;
-        if (ayVar == null) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return -1;
         }
-        int i = ayVar.s;
-        return k09.D(this.a, 18.0f, ayVar.n() + i);
+        int i = yxVar.s;
+        return g19.D(this.a, 18.0f, yxVar.n() + i);
     }
 
     @Override
     public int getLastLineBoundRight() {
-        ay ayVar = this.c;
-        if (ayVar == null) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return -1;
         }
-        int i = ayVar.s;
-        return k09.D(this.a, 18.0f, ayVar.o() + i);
+        int i = yxVar.s;
+        return g19.D(this.a, 18.0f, yxVar.o() + i);
     }
 
     public int getMinWidth() {
-        return k09.a(this);
+        return g19.a(this);
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            ayVar.k(this);
+        yx yxVar = this.c;
+        if (yxVar != null) {
+            yxVar.k(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ay ayVar = this.c;
-        if (ayVar != null) {
-            ayVar.h(this);
+        yx yxVar = this.c;
+        if (yxVar != null) {
+            yxVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        ay ayVar = this.c;
-        ev5 ev5Var = this.a;
-        if (ayVar != null) {
+        if (this.d != null && this.c != null) {
             canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(ev5Var, canvas, this, 0);
+            canvas.translate(this.e, this.f);
+            o.s(this.a, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, ev5Var, this.f, getMeasuredHeight());
     }
 
     @Override
@@ -107,11 +101,11 @@ public final class tw extends View implements e5c, dy {
         accessibilityNodeInfo.setEnabled(true);
         accessibilityNodeInfo.setClickable(false);
         accessibilityNodeInfo.setLongClickable(false);
-        ay ayVar = this.c;
-        if (ayVar == null) {
+        yx yxVar = this.c;
+        if (yxVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754860, o.g(this.a, this.b, ayVar)));
+        accessibilityNodeInfo.setText(o.f(2131754856, o.g(this.a, this.b, yxVar)));
     }
 
     @Override
@@ -119,47 +113,39 @@ public final class tw extends View implements e5c, dy {
         tw twVar;
         int i3;
         Layout.Alignment alignment;
-        int D;
         int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockFooter pageblockfooter = this.f;
-        if (pageblockfooter != null) {
-            int i4 = pageblockfooter.level;
-            ev5 ev5Var = this.a;
-            i3 = 0;
-            if (i4 == 0) {
-                ev5Var.getClass();
-                this.e = cn.M(8.0f);
-                ev5Var.getClass();
-                this.d = cn.M(18.0f);
+        zu5 zu5Var = this.a;
+        zu5Var.getClass();
+        this.e = an.M(18.0f);
+        TL_iv.pageBlockKicker pageblockkicker = this.d;
+        if (pageblockkicker != null) {
+            if (pageblockkicker.first) {
+                this.f = an.M(16.0f);
+                i3 = an.M(8.0f);
             } else {
-                this.e = 0;
-                ev5Var.getClass();
-                this.d = cn.M((this.f.level * 14) + 18);
+                this.f = an.M(8.0f);
+                i3 = 0;
             }
-            TL_iv.RichText richText = this.f.text;
-            ev5 ev5Var2 = this.a;
-            int i5 = k09.i(ev5Var2, 36.0f, size) - this.d;
-            TL_iv.pageBlockFooter pageblockfooter2 = this.f;
-            dz dzVar = this.b;
-            if (dzVar != null && dzVar.K) {
-                alignment = fjb.a();
+            TL_iv.RichText richText = this.d.text;
+            zu5 zu5Var2 = this.a;
+            int i4 = g19.i(zu5Var2, 36.0f, size);
+            int i5 = this.f;
+            TL_iv.pageBlockKicker pageblockkicker2 = this.d;
+            bz bzVar = this.b;
+            if (bzVar != null && bzVar.K) {
+                alignment = xjb.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             twVar = this;
-            ay n = o.n(ev5Var2, twVar, null, richText, i5, 0, pageblockfooter2, alignment, 0, this.b);
+            yx n = o.n(zu5Var2, twVar, null, richText, i4, i5, pageblockkicker2, alignment, 0, this.b);
             twVar.c = n;
             if (n != null) {
-                int height = n.d.getHeight();
-                if (twVar.f.level > 0) {
-                    D = k09.D(ev5Var, 8.0f, height);
-                } else {
-                    D = k09.D(ev5Var, 16.0f, height);
-                }
-                i3 = D;
-                ay ayVar = twVar.c;
-                ayVar.s = twVar.d;
-                ayVar.w = twVar.e;
+                zu5Var.getClass();
+                i3 += twVar.c.d.getHeight() + an.M(16.0f);
+                yx yxVar = twVar.c;
+                yxVar.s = twVar.e;
+                yxVar.w = twVar.f;
             }
         } else {
             twVar = this;
@@ -170,14 +156,14 @@ public final class tw extends View implements e5c, dy {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f) && !super.onTouchEvent(motionEvent)) {
             return false;
         }
         return true;
     }
 
-    public void setBlock(TL_iv.pageBlockFooter pageblockfooter) {
-        this.f = pageblockfooter;
+    public void setBlock(TL_iv.pageBlockKicker pageblockkicker) {
+        this.d = pageblockkicker;
         requestLayout();
     }
 }

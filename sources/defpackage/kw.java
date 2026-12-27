@@ -1,22 +1,16 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class kw {
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public final lw c;
-
-    public kw(lw lwVar) {
-        this.c = lwVar;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.o;
+public final class kw extends View {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(0.0f, 0.0f, getMeasuredWidth(), 0.0f, o.w1);
     }
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
-        }
-        return 1000.0f / f;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(4.0f) + 1);
     }
 }

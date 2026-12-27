@@ -1,80 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class kva extends un9 {
-    public final byte i3;
-    public final jwa j3;
+import android.graphics.RectF;
+public final class kva {
+    public final o31 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public kva(jwa jwaVar, Context context, z6c z6cVar, byte b) {
-        super(context, z6cVar);
-        this.i3 = b;
-        this.j3 = jwaVar;
+    public kva(o31 o31Var) {
+        this.a = o31Var;
     }
 
-    @Override
-    public final boolean L0(float f) {
-        byte b = this.i3;
-        float f2 = 58.0f;
-        jwa jwaVar = this.j3;
-        switch (b) {
-            case 0:
-                if (jwaVar.b2 && jwaVar.i2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f < cn.M(f2) + jwaVar.A2.b) {
-                    return false;
-                }
-                return true;
-            default:
-                if (jwaVar.b2 && jwaVar.i2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f < cn.M(f2) + jwaVar.A2.b) {
-                    return false;
-                }
-                return true;
+    public final void a(RectF rectF) {
+        o31 o31Var = this.a;
+        if (o31Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (o31Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.i3;
-        float f = 58.0f;
-        jwa jwaVar = this.j3;
-        switch (b) {
-            case 0:
-                un9 un9Var = jwaVar.y1;
-                if (un9Var.getVisibility() != 8) {
-                    canvas.save();
-                    int i = jwaVar.j2;
-                    if (jwaVar.b2 && jwaVar.i2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, cn.M(f) + i, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (un9Var.getVisibility() != 8) {
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                un9 un9Var2 = jwaVar.y1;
-                if (un9Var2.getVisibility() != 8) {
-                    canvas.save();
-                    int i2 = jwaVar.j2;
-                    if (jwaVar.b2 && jwaVar.i2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, cn.M(f) + i2, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (un9Var2.getVisibility() != 8) {
-                    canvas.restore();
-                    return;
-                }
-                return;
-        }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

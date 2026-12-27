@@ -1,504 +1,791 @@
 package defpackage;
 
+import android.media.AudioRecord;
+import android.media.AudioTimestamp;
 import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaCrypto;
 import android.media.MediaFormat;
-import java.io.File;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.Surface;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import org.telegram.messenger.video.MP4Builder;
-import org.telegram.messenger.video.Mp4Movie;
-public final class y4a {
-    public final File a;
-    public final short b;
-    public final boolean c;
-    public final boolean d;
-    public final f4a e;
-    public final nk8 f;
-    public volatile h4a g;
-    public MP4Builder k;
-    public MediaFormat l;
-    public MediaFormat m;
-    public long p;
-    public long q;
-    public long r;
-    public long t;
-    public byte u;
-    public ByteBuffer v;
-    public boolean x;
-    public boolean y;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class y4a implements l5a {
+    public static long f0 = -1;
+    public static boolean g0;
+    public int A;
+    public boolean B;
+    public volatile long D;
+    public boolean E;
+    public boolean F;
+    public long G;
+    public long H;
+    public long I;
+    public int J;
+    public int K;
+    public int L;
+    public long M;
+    public long N;
+    public int O;
+    public volatile long P;
+    public long Q;
+    public long R;
+    public long S;
+    public long T;
+    public long U;
+    public int V;
+    public int W;
+    public int X;
+    public int Y;
+    public int Z;
+    public final q5a a;
+    public int a0;
+    public final long b;
+    public int b0;
+    public final short c;
+    public int c0;
+    public final int d;
+    public boolean d0;
+    public final int e;
+    public long e0;
+    public final byte f;
+    public final z4a g;
+    public final n4a h;
+    public final n4a i;
+    public volatile MediaCodec o;
+    public MediaCodec p;
+    public AudioRecord q;
+    public Surface r;
+    public Thread s;
+    public Thread t;
+    public p4a u;
+    public p4a v;
+    public volatile boolean w;
+    public volatile boolean x;
+    public volatile boolean y;
     public boolean z;
-    public final ArrayList h = new ArrayList();
-    public final x4a i = new x4a(33333);
-    public final x4a j = new x4a(21333);
-    public int n = -1;
-    public int o = -1;
-    public long s = Long.MIN_VALUE;
-    public final MediaCodec.BufferInfo w = new MediaCodec.BufferInfo();
+    public final AtomicBoolean j = new AtomicBoolean();
+    public final ArrayList k = new ArrayList();
+    public final AudioTimestamp l = new AudioTimestamp();
+    public final long[] m = new long[256];
+    public final long[] n = new long[256];
+    public volatile long C = Long.MAX_VALUE;
 
-    public y4a(File file, int i, boolean z, boolean z2, f4a f4aVar, nk8 nk8Var) {
-        this.a = file;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = f4aVar;
-        this.f = nk8Var;
+    public y4a(q5a q5aVar, long j, int i, int i2, int i3, int i4, z4a z4aVar, n4a n4aVar, n4a n4aVar2) {
+        this.a = q5aVar;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = z4aVar;
+        this.h = n4aVar;
+        this.i = n4aVar2;
     }
 
-    public static int a(ByteBuffer byteBuffer) {
-        if (byteBuffer.limit() >= 4 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 0 && byteBuffer.get(3) == 1) {
-            return 4;
+    public static MediaFormat c(int i, int i2, int i3, int i4) {
+        MediaFormat createVideoFormat = MediaFormat.createVideoFormat("video/avc", i, i2);
+        createVideoFormat.setInteger("color-format", 2130708361);
+        createVideoFormat.setInteger("bitrate", i3);
+        createVideoFormat.setInteger("frame-rate", i4);
+        createVideoFormat.setInteger("i-frame-interval", 1);
+        return createVideoFormat;
+    }
+
+    public static int f(MediaFormat mediaFormat) {
+        int remaining;
+        int i = 0;
+        if (!mediaFormat.containsKey("prepend-sps-pps-to-idr-frames") || mediaFormat.getInteger("prepend-sps-pps-to-idr-frames") != 1) {
+            return 0;
         }
-        if (byteBuffer.limit() >= 3 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 1) {
-            return 3;
-        }
-        return 0;
-    }
-
-    public static String d(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        return "offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", ptsUs=" + bufferInfo.presentationTimeUs + ", flags=" + bufferInfo.flags + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity();
-    }
-
-    public static String e(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i;
-        int i2;
-        String str;
-        q(byteBuffer, bufferInfo);
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size + i3;
-        int f = f(byteBuffer, i3, i4);
-        if (f == bufferInfo.offset) {
-            i = p(byteBuffer, f, i4);
-            i2 = 0;
-            while (f >= 0) {
-                i2++;
-                f = f(byteBuffer, p(byteBuffer, f, i4) + f, i4);
-            }
+        ByteBuffer byteBuffer = mediaFormat.getByteBuffer("csd-0");
+        ByteBuffer byteBuffer2 = mediaFormat.getByteBuffer("csd-1");
+        if (byteBuffer == null) {
+            remaining = 0;
         } else {
-            i = 0;
-            i2 = 0;
+            remaining = byteBuffer.remaining();
         }
-        StringBuilder sb = new StringBuilder(d(byteBuffer, bufferInfo));
-        sb.append(", format=");
-        if (i2 > 0) {
-            str = "annex-b";
-        } else {
-            str = "avcc";
+        if (byteBuffer2 != null) {
+            i = byteBuffer2.remaining();
         }
-        sb.append(str);
-        sb.append(", nalCount=");
-        sb.append(i2);
-        sb.append(", firstPrefix=");
-        sb.append(i);
-        sb.append(", head=");
-        int i5 = bufferInfo.offset;
-        StringBuilder sb2 = new StringBuilder();
-        int min = Math.min(16, i4 - i5);
-        for (int i6 = 0; i6 < min; i6++) {
-            if (i6 > 0) {
-                sb2.append(' ');
-            }
-            int i7 = byteBuffer.get(i5 + i6) & 255;
-            if (i7 < 16) {
-                sb2.append('0');
-            }
-            sb2.append(Integer.toHexString(i7));
-        }
-        sb.append(sb2.toString());
-        return sb.toString();
+        return remaining + i;
     }
 
-    public static int f(ByteBuffer byteBuffer, int i, int i2) {
-        int i3;
+    public static String m(long j, long j2) {
+        if (j == Long.MIN_VALUE) {
+            return "n/a";
+        }
+        return j + ".." + j2;
+    }
+
+    public final void a() {
+        int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
+        if (minBufferSize > 0) {
+            int max = Math.max(minBufferSize << 2, 16384);
+            MediaFormat createAudioFormat = MediaFormat.createAudioFormat("audio/mp4a-latm", 48000, 1);
+            createAudioFormat.setInteger("aac-profile", 2);
+            createAudioFormat.setInteger("bitrate", 64000);
+            createAudioFormat.setInteger("max-input-size", max);
+            this.p = MediaCodec.createEncoderByType("audio/mp4a-latm");
+            this.g.b("audio encoder configure: codec=" + this.p.getName() + ", format=" + createAudioFormat + ", minBufferSize=" + minBufferSize + ", audioBufferSize=" + max);
+            this.p.configure(createAudioFormat, (Surface) null, (MediaCrypto) null, 1);
+            AudioRecord audioRecord = new AudioRecord(5, 48000, 16, 2, max);
+            this.q = audioRecord;
+            if (audioRecord.getState() == 1) {
+                return;
+            }
+            dld.b("Unable to initialize AudioRecord");
+            return;
+        }
+        dld.b("Unsupported audio recording configuration");
+    }
+
+    public final void b() {
+        MediaFormat c = c(this.c, this.d, this.e, this.f);
+        this.o = MediaCodec.createEncoderByType("video/avc");
+        MediaCodecInfo.VideoCapabilities videoCapabilities = this.o.getCodecInfo().getCapabilitiesForType("video/avc").getVideoCapabilities();
+        if (videoCapabilities.isSizeSupported(this.c, this.d) && videoCapabilities.areSizeAndRateSupported(this.c, this.d, this.f)) {
+            z4a z4aVar = this.g;
+            z4aVar.b("video encoder configure: codec=" + this.o.getName() + ", format=" + c);
+            this.o.configure(c, (Surface) null, (MediaCrypto) null, 1);
+            this.r = this.o.createInputSurface();
+            return;
+        }
+        StringBuilder sb = new StringBuilder("Video encoder does not support ");
+        sb.append((int) this.c);
+        sb.append("x");
+        sb.append(this.d);
+        sb.append(" at ");
+        po6.o(ayb.j(sb, this.f, " fps"));
+    }
+
+    public final boolean d(MediaCodec.BufferInfo bufferInfo, long j) {
+        ByteBuffer outputBuffer;
+        int dequeueOutputBuffer = this.p.dequeueOutputBuffer(bufferInfo, j);
+        boolean z = false;
         while (true) {
-            int i4 = i + 2;
-            if (i4 < i2) {
-                if (byteBuffer.get(i) != 0 || byteBuffer.get(i + 1) != 0 || (byteBuffer.get(i4) != 1 && ((i3 = i + 3) >= i2 || byteBuffer.get(i4) != 0 || byteBuffer.get(i3) != 1))) {
-                    i++;
-                }
-            } else {
-                return -1;
+            boolean z2 = true;
+            if (dequeueOutputBuffer < 0) {
+                break;
             }
+            if (bufferInfo.size > 0 && (bufferInfo.flags & 2) == 0 && (outputBuffer = this.p.getOutputBuffer(dequeueOutputBuffer)) != null && !this.y) {
+                if (bufferInfo.presentationTimeUs >= this.C) {
+                    this.a0++;
+                    this.b0++;
+                } else if (this.d0) {
+                    this.K++;
+                    this.I += bufferInfo.size;
+                    o(false, bufferInfo);
+                    x(false, outputBuffer, bufferInfo);
+                } else {
+                    ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
+                    int position = outputBuffer.position();
+                    int limit = outputBuffer.limit();
+                    try {
+                        outputBuffer.position(bufferInfo.offset);
+                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                        allocateDirect.put(outputBuffer).flip();
+                        outputBuffer.limit(limit);
+                        outputBuffer.position(position);
+                        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+                        bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
+                        this.k.add(new x4a(allocateDirect, bufferInfo2));
+                        long j2 = this.P;
+                        if (j2 != Long.MIN_VALUE && bufferInfo.presentationTimeUs >= j2) {
+                            e(j2, false);
+                        }
+                    } catch (Throwable th) {
+                        outputBuffer.limit(limit);
+                        outputBuffer.position(position);
+                        throw th;
+                    }
+                }
+            }
+            if ((bufferInfo.flags & 4) == 0) {
+                z2 = false;
+            }
+            z |= z2;
+            this.p.releaseOutputBuffer(dequeueOutputBuffer, false);
+            dequeueOutputBuffer = this.p.dequeueOutputBuffer(bufferInfo, 0L);
         }
-        return i;
+        if (dequeueOutputBuffer == -2) {
+            u(this.p.getOutputFormat(), false);
+        }
+        if (z && !this.d0 && this.P != Long.MIN_VALUE) {
+            e(this.P, true);
+        }
+        return z;
     }
 
-    public static boolean n(MediaFormat mediaFormat, MediaFormat mediaFormat2, String... strArr) {
-        if (mediaFormat != null) {
-            for (String str : strArr) {
-                ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                ByteBuffer byteBuffer2 = mediaFormat2.getByteBuffer(str);
-                if (byteBuffer != null && byteBuffer2 != null) {
-                    int a = a(byteBuffer);
-                    int a2 = a(byteBuffer2);
-                    int limit = byteBuffer.limit() - a;
-                    if (limit == byteBuffer2.limit() - a2) {
-                        for (int i = 0; i < limit; i++) {
-                            if (byteBuffer.get(a + i) == byteBuffer2.get(a2 + i)) {
-                            }
-                        }
-                        continue;
+    public final void e(long j, boolean z) {
+        ArrayList arrayList = this.k;
+        if (!arrayList.isEmpty()) {
+            int i = 0;
+            while (true) {
+                if (i < arrayList.size()) {
+                    if (((x4a) arrayList.get(i)).b.presentationTimeUs >= j) {
+                        break;
                     }
-                } else if (byteBuffer == byteBuffer2) {
+                    i++;
+                } else {
+                    i = -1;
+                    break;
                 }
             }
+            if (i < 0) {
+                if (!z) {
+                    return;
+                }
+                i = arrayList.size() - 1;
+            } else if (i > 0 && j - ((x4a) arrayList.get(i - 1)).b.presentationTimeUs <= ((x4a) arrayList.get(i)).b.presentationTimeUs - j) {
+                i--;
+            }
+            for (int i2 = 0; i2 < i; i2++) {
+                this.a0++;
+            }
+            x4a x4aVar = (x4a) arrayList.get(i);
+            this.e0 = x4aVar.b.presentationTimeUs - j;
+            while (i < arrayList.size()) {
+                x4a x4aVar2 = (x4a) arrayList.get(i);
+                ByteBuffer byteBuffer = x4aVar2.a;
+                MediaCodec.BufferInfo bufferInfo = x4aVar2.b;
+                this.K++;
+                this.I += bufferInfo.size;
+                o(false, bufferInfo);
+                x(false, byteBuffer, bufferInfo);
+                i++;
+            }
+            arrayList.clear();
+            this.d0 = true;
+            StringBuilder o = g19.o(j, "A/V start aligned: videoPtsUs=", ", audioPtsUs=");
+            o.append(x4aVar.b.presentationTimeUs);
+            o.append(", deltaUs=");
+            o.append(this.e0);
+            this.g.b(o.toString());
+        }
+    }
+
+    public final boolean g() {
+        if (this.P != Long.MIN_VALUE && this.Q != Long.MIN_VALUE && this.R != Long.MIN_VALUE && this.S != Long.MIN_VALUE) {
             return true;
         }
         return false;
     }
 
-    public static int p(ByteBuffer byteBuffer, int i, int i2) {
-        if (i + 3 < i2 && byteBuffer.get(i + 2) == 0) {
-            return 4;
-        }
-        return 3;
-    }
-
-    public static void q(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i = bufferInfo.offset;
-        int i2 = bufferInfo.size;
-        long j = i + i2;
-        if (i >= 0 && i2 >= 0 && j <= byteBuffer.limit()) {
-            return;
-        }
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size;
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int capacity = byteBuffer.capacity();
-        throw new IOException("Invalid codec buffer range: offset=" + i3 + ", size=" + i4 + ", position=" + position + ", limit=" + limit + ", capacity=" + capacity);
-    }
-
-    public final MediaCodec.BufferInfo b(boolean z, MediaCodec.BufferInfo bufferInfo, long j) {
-        x4a x4aVar;
-        long max;
-        x4a x4aVar2 = this.j;
-        x4a x4aVar3 = this.i;
-        if (z) {
-            x4aVar = x4aVar3;
-        } else {
-            x4aVar = x4aVar2;
-        }
-        if (j < 0) {
-            max = Math.max(0L, j + bufferInfo.presentationTimeUs);
-        } else {
-            if (this.s != j) {
-                this.s = j;
-                this.t = Math.max(j, Math.max(x4aVar3.a(), x4aVar2.a()));
-                x4aVar3.a = Long.MIN_VALUE;
-                x4aVar3.b = Long.MIN_VALUE;
-                x4aVar2.a = Long.MIN_VALUE;
-                x4aVar2.b = Long.MIN_VALUE;
-            }
-            long j2 = x4aVar.a;
-            if (j2 == Long.MIN_VALUE) {
-                j2 = bufferInfo.presentationTimeUs;
-                x4aVar.a = j2;
-            }
-            max = Math.max(0L, bufferInfo.presentationTimeUs - j2) + this.t;
-        }
-        long j3 = bufferInfo.presentationTimeUs;
-        long j4 = x4aVar.b;
-        if (j4 != Long.MIN_VALUE) {
-            long j5 = j3 - j4;
-            if (j5 > 0 && j5 < 1000000) {
-                x4aVar.d = j5;
-            }
-        }
-        x4aVar.b = j3;
-        x4aVar.c = Math.max(x4aVar.c, max);
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        bufferInfo2.set(bufferInfo.offset, bufferInfo.size, max, bufferInfo.flags);
-        return bufferInfo2;
-    }
-
-    public final synchronized void c(File file) {
-        if (this.k != null) {
-            long nanoTime = System.nanoTime();
+    public final void h(Thread thread, long j) {
+        if (thread != null) {
             try {
-                this.k.finishMovie(file);
-                f4a f4aVar = this.e;
-                f4aVar.b("MP4 preview written: file=" + file.getName() + ", size=" + file.length() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-            } catch (Exception e) {
-                throw new IOException("Unable to create preview MP4", e);
-            }
-        } else {
-            throw new IOException("MP4 tracks are not initialized");
-        }
-    }
-
-    public final synchronized void g() {
-        if (this.z) {
-            return;
-        }
-        if (this.k != null) {
-            long nanoTime = System.nanoTime();
-            try {
-                this.k.finishMovie();
-                this.z = true;
-                m(this.a.length());
-                f4a f4aVar = this.e;
-                f4aVar.b("MP4 finalized: file=" + this.a.getName() + ", size=" + this.a.length() + ", videoSamples=" + this.q + ", audioSamples=" + this.r + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-                return;
-            } catch (Exception e) {
-                throw new IOException("Unable to finish MP4", e);
+                thread.join(j);
+                if (thread.isAlive()) {
+                    z4a z4aVar = this.g;
+                    z4aVar.b("encoder thread did not stop: " + thread.getName());
+                }
+            } catch (InterruptedException unused) {
+                Thread.currentThread().interrupt();
             }
         }
-        throw new IOException("MP4 tracks are not initialized");
     }
 
-    public final synchronized long h() {
-        long a;
-        a = this.i.a();
-        if (this.c) {
-            a = Math.max(a, this.j.a());
+    public final void i() {
+        synchronized (this) {
+            if (this.u != null && !this.w) {
+                p4a p4aVar = this.u;
+                this.u = null;
+                this.g.b("audio capture ready; waiting for common A/V start frame");
+                p4aVar.run();
+            }
         }
-        return a / 1000;
     }
 
-    public final synchronized int i() {
-        MediaFormat mediaFormat = this.l;
-        if (mediaFormat != null && mediaFormat.containsKey("height")) {
-            return this.l.getInteger("height");
+    public final void j(long j, long j2) {
+        long j3 = this.D;
+        int i = (int) (j3 % 256);
+        this.m[i] = j;
+        this.n[i] = j2;
+        this.D = j3 + 1;
+        synchronized (this) {
+            if (this.v != null && !this.w) {
+                p4a p4aVar = this.v;
+                this.v = null;
+                this.g.b("first synchronized video frame submitted");
+                p4aVar.run();
+            }
         }
-        return this.b;
-    }
-
-    public final synchronized int j() {
-        MediaFormat mediaFormat = this.l;
-        if (mediaFormat != null && mediaFormat.containsKey("width")) {
-            return this.l.getInteger("width");
-        }
-        return this.b;
     }
 
     public final void k() {
-        boolean z = this.d;
-        ArrayList arrayList = this.h;
-        if (this.l != null) {
-            boolean z2 = this.c;
-            if (!z2 || this.m != null) {
-                Mp4Movie mp4Movie = new Mp4Movie();
-                File file = this.a;
-                mp4Movie.setCacheFile(file);
-                int j = j();
-                int i = i();
-                mp4Movie.setSize(j, i);
-                try {
-                    MP4Builder createMovie = new MP4Builder().createMovie(mp4Movie, z, false);
-                    this.k = createMovie;
-                    this.n = createMovie.addTrack(this.l, false);
-                    if (z2) {
-                        this.o = this.k.addTrack(this.m, true);
-                    }
-                    f4a f4aVar = this.e;
-                    f4aVar.b("MP4 initialized: file=" + file.getName() + ", output=" + j + "x" + i + ", includeAudio=" + z2 + ", splitMdat=" + z + ", pendingSamples=" + arrayList.size());
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        w4a w4aVar = (w4a) arrayList.get(i2);
-                        s(w4aVar.a, w4aVar.b, w4aVar.c);
-                    }
-                    arrayList.clear();
-                } catch (Exception e) {
-                    throw new IOException("Unable to initialize MP4", e);
-                }
+        boolean z;
+        synchronized (this) {
+            z = true;
+            int i = this.A - 1;
+            this.A = i;
+            if (!this.B || i != 0) {
+                z = false;
             }
+            if (z) {
+                this.B = false;
+            }
+        }
+        if (z) {
+            this.g.b("deferred codec release: encoder threads exited");
+            p();
         }
     }
 
-    public final void l(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int position;
-        int limit;
+    public final synchronized Surface l() {
+        if (this.E) {
+            return this.r;
+        }
+        s();
+        long nanoTime = System.nanoTime();
+        try {
+            b();
+            a();
+            this.o.start();
+            this.E = true;
+            z4a z4aVar = this.g;
+            z4aVar.b("codecs prepared: video=" + this.o.getName() + ", audio=" + this.p.getName() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
+            return this.r;
+        } catch (IOException | RuntimeException e) {
+            p();
+            throw e;
+        }
+    }
+
+    public final void n(long j) {
         int i;
-        int i2;
-        q(byteBuffer, bufferInfo);
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size + i3;
-        int f = f(byteBuffer, i3, i4);
-        int i5 = bufferInfo.offset;
-        MediaCodec.BufferInfo bufferInfo2 = this.w;
-        if (f != i5) {
-            int i6 = bufferInfo.size;
-            ByteBuffer byteBuffer2 = this.v;
-            if (byteBuffer2 == null || byteBuffer2.capacity() < i6) {
-                this.v = ByteBuffer.allocateDirect(i6);
-            }
-            this.v.clear();
-            position = byteBuffer.position();
-            limit = byteBuffer.limit();
-            try {
-                byteBuffer.position(bufferInfo.offset);
-                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                this.v.put(byteBuffer);
-                byteBuffer.limit(limit);
-                byteBuffer.position(position);
-                this.v.flip();
-                bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
-                return;
-            } finally {
-            }
-        }
-        int i7 = 0;
-        int i8 = f;
-        int i9 = 0;
-        while (i8 >= 0) {
-            int p = p(byteBuffer, i8, i4) + i8;
-            i8 = f(byteBuffer, p, i4);
-            if (i8 < 0) {
-                i2 = i4;
+        long j2 = this.D;
+        long max = Math.max(0L, j2 - 256);
+        do {
+            j2--;
+            if (j2 >= max) {
+                i = (int) (j2 % 256);
             } else {
-                i2 = i8;
+                return;
             }
-            if (i2 > p) {
-                i7++;
-                i9 = ((i2 + 4) - p) + i9;
-            }
+        } while (this.m[i] != j);
+        long nanoTime = System.nanoTime() - this.n[i];
+        this.L++;
+        this.M += nanoTime;
+        this.N = Math.max(this.N, nanoTime);
+        if (this.L % 30 == 0) {
+            this.g.b("codec latency: average=" + ((((float) this.M) / this.L) / 1000000.0f) + " ms, max=" + (((float) this.N) / 1000000.0f) + " ms");
         }
-        if (i7 != 0) {
-            ByteBuffer byteBuffer3 = this.v;
-            if (byteBuffer3 == null || byteBuffer3.capacity() < i9) {
-                this.v = ByteBuffer.allocateDirect(i9);
+    }
+
+    public final void o(boolean z, MediaCodec.BufferInfo bufferInfo) {
+        long j = bufferInfo.presentationTimeUs;
+        if (z) {
+            if (this.P == Long.MIN_VALUE) {
+                this.P = j;
             }
-            this.v.clear();
-            position = byteBuffer.position();
-            limit = byteBuffer.limit();
-            while (f >= 0) {
-                try {
-                    int p2 = f + p(byteBuffer, f, i4);
-                    int f2 = f(byteBuffer, p2, i4);
-                    if (f2 < 0) {
-                        i = i4;
-                    } else {
-                        i = f2;
-                    }
-                    if (i > p2) {
-                        this.v.putInt(i - p2);
-                        byteBuffer.position(p2);
-                        byteBuffer.limit(i);
-                        this.v.put(byteBuffer);
-                        byteBuffer.limit(limit);
-                    }
-                    f = f2;
-                } finally {
+            long j2 = this.Q;
+            if (j2 != Long.MIN_VALUE && j < j2) {
+                this.W++;
+            }
+            this.Q = Math.max(j2, j);
+            if ((bufferInfo.flags & 1) != 0) {
+                this.V++;
+                long j3 = this.T;
+                if (j3 != Long.MIN_VALUE) {
+                    this.U = Math.max(this.U, j - j3);
                 }
+                this.T = j;
+                return;
             }
-            byteBuffer.limit(limit);
-            byteBuffer.position(position);
-            this.v.flip();
-            bufferInfo2.set(0, this.v.remaining(), bufferInfo.presentationTimeUs, bufferInfo.flags);
             return;
         }
-        fv3.e("Annex-B video sample contains no NAL units");
-    }
-
-    public final void m(long j) {
-        if (j > this.p) {
-            this.p = j;
-            if (this.y) {
-                return;
-            }
-            nk8 nk8Var = this.f;
-            f6a f6aVar = (f6a) nk8Var.b;
-            b6a b6aVar = (b6a) nk8Var.c;
-            synchronized (f6aVar.g) {
-                long j2 = b6aVar.c;
-                long j3 = j - j2;
-                if (j3 > 0 && !b6aVar.d) {
-                    b6aVar.c = j;
-                    f6aVar.k.execute(new g60(f6aVar, b6aVar, j2, j3, (byte) 13));
-                }
-            }
+        if (this.R == Long.MIN_VALUE) {
+            this.R = j;
         }
-    }
-
-    public final synchronized void o(android.media.MediaFormat r5, boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y4a.o(android.media.MediaFormat, boolean):void");
-    }
-
-    public final synchronized void r(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo, long j) {
-        if (!this.z && ((z || this.c) && bufferInfo.size > 0)) {
-            MediaCodec.BufferInfo b = b(z, bufferInfo, j);
-            h4a h4aVar = this.g;
-            if (z && h4aVar != null) {
-                h4aVar.c(bufferInfo.presentationTimeUs, b.presentationTimeUs);
-            }
-            if (this.k == null) {
-                ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
-                byteBuffer.position(bufferInfo.offset);
-                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                allocateDirect.put(byteBuffer).flip();
-                b.offset = 0;
-                this.h.add(new w4a(z, allocateDirect, b));
-                return;
-            }
-            s(z, byteBuffer, b);
+        long j4 = this.S;
+        if (j4 != Long.MIN_VALUE && j < j4) {
+            this.X++;
         }
+        this.S = Math.max(j4, j);
     }
 
-    public final void s(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        ByteBuffer byteBuffer2;
-        MediaCodec.BufferInfo bufferInfo2;
+    public final void p() {
+        this.E = false;
+        this.F = false;
+        this.u = null;
+        this.v = null;
+        AudioRecord audioRecord = this.q;
+        if (audioRecord != null) {
+            audioRecord.release();
+            this.q = null;
+        }
+        Surface surface = this.r;
+        if (surface != null) {
+            surface.release();
+            this.r = null;
+        }
+        MediaCodec mediaCodec = this.o;
+        if (mediaCodec != null) {
+            try {
+                mediaCodec.stop();
+            } catch (IllegalStateException unused) {
+            }
+            mediaCodec.release();
+        }
+        MediaCodec mediaCodec2 = this.p;
+        if (mediaCodec2 != null) {
+            try {
+                mediaCodec2.stop();
+            } catch (IllegalStateException unused2) {
+            }
+            mediaCodec2.release();
+        }
+        this.p = null;
+        this.o = null;
+        this.t = null;
+        this.s = null;
+    }
+
+    public final void q(RuntimeException runtimeException) {
         String str;
-        String d;
-        int i;
-        f4a f4aVar = this.e;
-        String str2 = null;
+        if (runtimeException instanceof MediaCodec.CodecException) {
+            MediaCodec.CodecException codecException = (MediaCodec.CodecException) runtimeException;
+            str = ": diagnostic=" + codecException.getDiagnosticInfo() + ", recoverable=" + codecException.isRecoverable() + ", transient=" + codecException.isTransient();
+        } else {
+            str = "";
+        }
+        this.g.a("codec error".concat(str), runtimeException);
+        if (this.j.compareAndSet(false, true)) {
+            this.h.a(runtimeException);
+        }
+    }
+
+    public final long r() {
+        synchronized (this) {
+            if (this.E && this.F) {
+                if (this.w) {
+                    return this.C;
+                }
+                this.w = true;
+                long max = Math.max(0L, (SystemClock.elapsedRealtimeNanos() - this.G) / 1000);
+                this.C = max;
+                AudioRecord audioRecord = this.q;
+                if (audioRecord != null) {
+                    try {
+                        if (audioRecord.getRecordingState() == 3) {
+                            audioRecord.stop();
+                        }
+                    } catch (IllegalStateException e) {
+                        this.g.a("AudioRecord stop failed", e);
+                    }
+                }
+                z4a z4aVar = this.g;
+                z4aVar.b("recording stop boundary: presentationTimeUs=" + max);
+                return max;
+            }
+            return Long.MAX_VALUE;
+        }
+    }
+
+    public final void s() {
+        this.w = false;
+        this.x = false;
+        this.y = false;
+        this.z = false;
+        this.A = 0;
+        this.B = false;
+        this.C = Long.MAX_VALUE;
+        this.G = 0L;
+        this.I = 0L;
+        this.H = 0L;
+        this.K = 0;
+        this.J = 0;
+        this.D = 0L;
+        this.L = 0;
+        this.N = 0L;
+        this.M = 0L;
+        this.Q = Long.MIN_VALUE;
+        this.P = Long.MIN_VALUE;
+        this.S = Long.MIN_VALUE;
+        this.R = Long.MIN_VALUE;
+        this.T = Long.MIN_VALUE;
+        this.U = 0L;
+        this.V = 0;
+        this.X = 0;
+        this.W = 0;
+        this.Z = 0;
+        this.Y = 0;
+        this.a0 = 0;
+        this.b0 = 0;
+        this.c0 = 0;
+        this.d0 = false;
+        this.e0 = Long.MIN_VALUE;
+        this.u = null;
+        this.v = null;
+        this.k.clear();
+    }
+
+    public final long t(int i) {
+        long max = Math.max(0L, ((SystemClock.elapsedRealtimeNanos() - this.G) / 1000) - ((i * 1000000) / 48000));
+        int i2 = Build.VERSION.SDK_INT;
+        z4a z4aVar = this.g;
+        if (i2 >= 24) {
+            AudioRecord audioRecord = this.q;
+            AudioTimestamp audioTimestamp = this.l;
+            if (audioRecord.getTimestamp(audioTimestamp, 1) == 0) {
+                long max2 = Math.max(0L, ((audioTimestamp.nanoTime - this.G) / 1000) - ((audioTimestamp.framePosition * 1000000) / 48000));
+                z4aVar.b("audio timestamp alignment: framePosition=" + audioTimestamp.framePosition + ", timestampDeltaUs=" + ((audioTimestamp.nanoTime - this.G) / 1000) + ", timestampBaseUs=" + max2 + ", readCompletionBaseUs=" + max);
+                return max2;
+            }
+        }
+        z4aVar.b("audio timestamp unavailable: readCompletionBaseUs=" + max);
+        return max;
+    }
+
+    public final void u(MediaFormat mediaFormat, boolean z) {
+        String str;
         if (z) {
             try {
-                if (!this.x) {
-                    str2 = e(byteBuffer, bufferInfo);
-                }
-                l(byteBuffer, bufferInfo);
-                byteBuffer2 = this.v;
-                bufferInfo2 = this.w;
-                if (!this.x) {
-                    this.x = true;
-                    f4aVar.b("first video sample prepared: " + str2 + ", outputSize=" + bufferInfo2.size);
-                }
-            } catch (Exception e) {
-                if (z) {
-                    if (str2 == null) {
-                        try {
-                            d = e(byteBuffer, bufferInfo);
-                        } catch (Exception unused) {
-                            d = d(byteBuffer, bufferInfo);
-                        }
-                        str2 = d;
+                this.O = f(mediaFormat);
+                q5a q5aVar = this.a;
+                byte b = this.f;
+                synchronized (q5aVar) {
+                    try {
+                        q5aVar.u = b;
+                    } finally {
                     }
-                } else {
-                    str2 = d(byteBuffer, bufferInfo);
                 }
-                StringBuilder sb = new StringBuilder("MP4 sample write failed: track=");
-                String str3 = "audio";
-                if (!z) {
-                    str = "audio";
-                } else {
-                    str = "video";
+            } catch (n5a e) {
+                if (!this.y) {
+                    this.y = true;
+                    this.g.a("recording segment rejected; earlier segments are kept", e);
+                    this.i.a(e);
+                    return;
                 }
-                f4aVar.a(jz6.p(str, ", ", str2, sb), e);
-                StringBuilder sb2 = new StringBuilder("Unable to write ");
-                if (z) {
-                    str3 = "video";
-                }
-                throw new IOException(jz6.p(str3, " MP4 sample: ", str2, sb2), e);
+                return;
+            } catch (IOException e2) {
+                oga.r(e2);
+                return;
             }
-        } else {
-            byteBuffer2 = byteBuffer;
-            bufferInfo2 = bufferInfo;
         }
-        MP4Builder mP4Builder = this.k;
+        z4a z4aVar = this.g;
+        StringBuilder sb = new StringBuilder();
         if (z) {
-            i = this.n;
+            str = "video";
         } else {
-            i = this.o;
+            str = "audio";
         }
-        long writeSampleData = mP4Builder.writeSampleData(i, byteBuffer2, bufferInfo2, false);
-        if (z) {
-            this.q++;
-        } else {
-            this.r++;
+        sb.append(str);
+        sb.append(" output format: ");
+        sb.append(mediaFormat);
+        z4aVar.b(sb.toString());
+        this.a.o(mediaFormat, z);
+    }
+
+    public final synchronized void v(p4a p4aVar, p4a p4aVar2) {
+        if (this.F) {
+            return;
         }
-        if (writeSampleData > 0) {
-            m(writeSampleData);
+        if (this.E) {
+            try {
+                this.p.start();
+                this.q.startRecording();
+                if (this.q.getRecordingState() == 3) {
+                    this.G = SystemClock.elapsedRealtimeNanos();
+                    this.u = p4aVar;
+                    this.v = p4aVar2;
+                    this.F = true;
+                    z4a z4aVar = this.g;
+                    z4aVar.b("audio and video recording started: timeOriginNs=" + this.G + ", timelineOffsetUs=" + this.b + ", audioSessionId=" + this.q.getAudioSessionId());
+                    this.s = new Thread(new o4a(this, (byte) 1), "RoundVideoVideoEncoder");
+                    this.t = new Thread(new o4a(this, (byte) 2), "RoundVideoAudioEncoder");
+                    this.A = 2;
+                    this.s.start();
+                    this.t.start();
+                    return;
+                }
+                throw new IllegalStateException("Unable to start AudioRecord");
+            } catch (RuntimeException e) {
+                p();
+                throw e;
+            }
+        }
+        throw new IllegalStateException("Recorder is not prepared");
+    }
+
+    public final void w() {
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        String valueOf;
+        String valueOf2;
+        String valueOf3;
+        String valueOf4;
+        Long valueOf5;
+        String valueOf6;
+        r();
+        synchronized (this) {
+            if (this.E && !this.z) {
+                if (!this.F) {
+                    p();
+                    return;
+                }
+                this.z = true;
+                try {
+                    this.o.signalEndOfInputStream();
+                } catch (IllegalStateException e) {
+                    this.g.a("video encoder EOS failed", e);
+                }
+                h(this.s, 5000L);
+                h(this.t, 5000L);
+                Object obj = "n/a";
+                if (g()) {
+                    j = this.R - this.P;
+                } else {
+                    j = Long.MIN_VALUE;
+                }
+                if (g()) {
+                    j2 = this.S - this.Q;
+                } else {
+                    j2 = Long.MIN_VALUE;
+                }
+                long j5 = this.P;
+                long j6 = this.Q;
+                if (j5 != Long.MIN_VALUE && j6 > j5) {
+                    j3 = j6 - j5;
+                } else {
+                    j3 = 0;
+                }
+                long j7 = this.R;
+                long j8 = this.S;
+                if (j7 != Long.MIN_VALUE && j8 > j7) {
+                    j4 = j8 - j7;
+                } else {
+                    j4 = 0;
+                }
+                z4a z4aVar = this.g;
+                StringBuilder sb = new StringBuilder("codec summary: videoBuffers=");
+                sb.append(this.J);
+                sb.append(", videoBytes=");
+                sb.append(this.H);
+                sb.append(", videoPts=");
+                long j9 = j3;
+                sb.append(m(this.P, this.Q));
+                sb.append(", actualVideoBitrate=");
+                long j10 = this.H;
+                if (j9 <= 0) {
+                    valueOf = "n/a";
+                } else {
+                    valueOf = String.valueOf((j10 * 8000000) / j9);
+                }
+                sb.append(valueOf);
+                sb.append(", keyframes=");
+                sb.append(this.V);
+                sb.append(", maxKeyframeIntervalUs=");
+                sb.append(this.U);
+                sb.append(", nonMonotonicVideoPts=");
+                sb.append(this.W);
+                sb.append(", audioBuffers=");
+                sb.append(this.K);
+                sb.append(", audioBytes=");
+                sb.append(this.I);
+                sb.append(", audioPts=");
+                sb.append(m(this.R, this.S));
+                sb.append(", actualAudioBitrate=");
+                long j11 = this.I;
+                if (j4 <= 0) {
+                    valueOf2 = "n/a";
+                } else {
+                    valueOf2 = String.valueOf((j11 * 8000000) / j4);
+                }
+                sb.append(valueOf2);
+                sb.append(", nonMonotonicAudioPts=");
+                sb.append(this.X);
+                sb.append(", avStartDeltaUs=");
+                if (j == Long.MIN_VALUE) {
+                    valueOf3 = "n/a";
+                } else {
+                    valueOf3 = String.valueOf(j);
+                }
+                sb.append(valueOf3);
+                sb.append(", avEndDeltaUs=");
+                if (j2 == Long.MIN_VALUE) {
+                    valueOf4 = "n/a";
+                } else {
+                    valueOf4 = String.valueOf(j2);
+                }
+                sb.append(valueOf4);
+                sb.append(", audioReadErrors=");
+                sb.append(this.Y);
+                sb.append(", emptyAudioReads=");
+                sb.append(this.Z);
+                sb.append(", droppedAudioBuffers=");
+                sb.append(this.a0);
+                sb.append(", droppedAudioAfterStop=");
+                sb.append(this.b0);
+                sb.append(", droppedVideoAfterStop=");
+                sb.append(this.c0);
+                sb.append(", stopPresentationTimeUs=");
+                if (this.C == Long.MAX_VALUE) {
+                    valueOf5 = "n/a";
+                } else {
+                    valueOf5 = Long.valueOf(this.C);
+                }
+                sb.append(valueOf5);
+                sb.append(", alignedAudioStartDeltaUs=");
+                long j12 = this.e0;
+                if (j12 == Long.MIN_VALUE) {
+                    valueOf6 = "n/a";
+                } else {
+                    valueOf6 = String.valueOf(j12);
+                }
+                sb.append(valueOf6);
+                sb.append(", codecLatencyAvgMs=");
+                int i = this.L;
+                if (i != 0) {
+                    obj = Float.valueOf((((float) this.M) / i) / 1000000.0f);
+                }
+                sb.append(obj);
+                sb.append(", codecLatencyMaxMs=");
+                sb.append(((float) this.N) / 1000000.0f);
+                z4aVar.b(sb.toString());
+                synchronized (this) {
+                    if (this.A > 0) {
+                        this.x = true;
+                    }
+                }
+                if (this.x) {
+                    h(this.s, 1000L);
+                    h(this.t, 1000L);
+                }
+                synchronized (this) {
+                    if (this.A > 0) {
+                        this.B = true;
+                        this.g.b("codec release deferred until encoder threads exit: running=" + this.A);
+                        return;
+                    }
+                    p();
+                }
+            }
+        }
+    }
+
+    public final void x(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int i;
+        if (byteBuffer != null && !this.y) {
+            if (z) {
+                try {
+                    int i2 = this.O;
+                    if (i2 > 0 && (bufferInfo.flags & 1) != 0 && (i = bufferInfo.size) > i2) {
+                        bufferInfo.offset += i2;
+                        bufferInfo.size = i - i2;
+                    }
+                } catch (IOException e) {
+                    oga.r(e);
+                    return;
+                }
+            }
+            this.a.r(z, byteBuffer, bufferInfo, this.b);
         }
     }
 }

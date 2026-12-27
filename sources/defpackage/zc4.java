@@ -1,17 +1,10 @@
 package defpackage;
+public final class zc4 {
+    public final byte[] a;
+    public final String b;
 
-import android.system.Os;
-import java.io.FileDescriptor;
-public abstract class zc4 {
-    public static void a(FileDescriptor fileDescriptor) {
-        Os.close(fileDescriptor);
-    }
-
-    public static FileDescriptor b(FileDescriptor fileDescriptor) {
-        return Os.dup(fileDescriptor);
-    }
-
-    public static long c(FileDescriptor fileDescriptor, long j, int i) {
-        return Os.lseek(fileDescriptor, j, i);
+    public zc4(String str, byte[] bArr) {
+        this.a = bArr;
+        this.b = str;
     }
 }

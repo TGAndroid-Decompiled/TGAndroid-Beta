@@ -1,143 +1,133 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashSet;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.nio.charset.StandardCharsets;
 public final class km0 {
-    public static volatile km0[] f = new km0[4];
-    public static final Object[] g = new Object[4];
-    public final int a;
-    public long b;
-    public im0 c;
-    public final Set d;
-    public boolean e;
+    public final byte[] a;
+    public int b;
+    public int c;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            g[i] = new Object();
-        }
+    public km0(byte[] bArr, int i, int i2) {
+        this.a = bArr;
+        this.b = i;
+        this.c = i2;
     }
 
-    public km0(int i) {
-        km0 km0Var;
-        Exception exc;
-        jm0 jm0Var;
-        this.a = i;
-        SharedPreferences sharedPreferences = cq7.w1(i).d4;
-        this.b = sharedPreferences.getLong("bday_check", 0L);
-        jm0 jm0Var2 = null;
-        String string = sharedPreferences.getString("bday_contacts", null);
-        if (string != null) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                int readInt32 = serializedData.readInt32(true);
-                if (readInt32 != 290452237) {
-                    try {
-                        int i2 = jm0.b;
-                    } catch (Exception e) {
-                        exc = e;
-                        km0Var = this;
-                        rk4.g(exc, true);
-                        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+    public final int a() {
+        return ((this.a.length - this.b) << 3) - this.c;
+    }
+
+    public final int b() {
+        int i = this.b;
+        byte[] bArr = this.a;
+        int i2 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        this.b = i + 4;
+        return i2;
+    }
+
+    public final int[] c() {
+        int g = (int) g();
+        int i = this.b + g;
+        int[] iArr = new int[Math.max(4, g)];
+        int i2 = 0;
+        while (this.b < i) {
+            iArr[i2] = (int) g();
+            i2++;
+        }
+        int[] iArr2 = new int[i2];
+        System.arraycopy(iArr, 0, iArr2, 0, i2);
+        return iArr2;
+    }
+
+    public final int d(int i) {
+        int i2 = 0;
+        if (i >= 1 && i <= 32 && i <= a()) {
+            int i3 = this.c;
+            byte[] bArr = this.a;
+            if (i3 > 0) {
+                int i4 = 8 - i3;
+                int min = Math.min(i, i4);
+                int i5 = i4 - min;
+                int i6 = this.b;
+                int i7 = (bArr[i6] & ((255 >> (8 - min)) << i5)) >> i5;
+                i -= min;
+                int i8 = this.c + min;
+                this.c = i8;
+                if (i8 == 8) {
+                    this.c = 0;
+                    this.b = i6 + 1;
+                }
+                i2 = i7;
+            }
+            if (i > 0) {
+                while (i >= 8) {
+                    int i9 = this.b;
+                    i2 = (i2 << 8) | (bArr[i9] & 255);
+                    this.b = i9 + 1;
+                    i -= 8;
+                }
+                if (i > 0) {
+                    int i10 = 8 - i;
+                    int i11 = (i2 << i) | ((bArr[this.b] & ((255 >> i10) << i10)) >> i10);
+                    this.c += i;
+                    return i11;
+                }
+                return i2;
+            }
+            return i2;
+        }
+        po6.j(String.valueOf(i));
+        return 0;
+    }
+
+    public final void e(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i == 5) {
+                        this.b += 4;
+                        return;
+                    } else {
+                        po6.o(ayb.i(i, "wire type "));
+                        return;
                     }
-                } else {
-                    try {
-                        jm0Var2 = new jm0();
-                    } catch (Exception e2) {
-                        km0Var = this;
-                        exc = e2;
-                        rk4.g(exc, true);
-                        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                    }
                 }
-                jm0Var = (jm0) TLObject.TLdeserialize(jm0.class, jm0Var2, serializedData, readInt32, true);
-            } catch (Exception e3) {
-                e = e3;
-                km0Var = this;
+                this.b += (int) g();
+                return;
             }
-            if (jm0Var != null && !jm0Var.a.isEmpty()) {
-                ArrayList arrayList = new ArrayList();
-                for (int i3 = 0; i3 < jm0Var.a.size(); i3++) {
-                    arrayList.add(Long.valueOf(((TL_account.TL_contactBirthday) jm0Var.a.get(i3)).contact_id));
+            this.b += 8;
+            return;
+        }
+        g();
+    }
+
+    public final String f() {
+        int g = (int) g();
+        String str = new String(this.a, this.b, g, StandardCharsets.UTF_8);
+        this.b += g;
+        return str;
+    }
+
+    public final long g() {
+        byte b;
+        int i = 0;
+        long j = 0;
+        while (true) {
+            int i2 = this.b;
+            if (i2 < this.c) {
+                this.b = i2 + 1;
+                j |= (b & Byte.MAX_VALUE) << i;
+                if ((this.a[i2] & 128) == 0) {
+                    return j;
                 }
-                km0Var = this;
-                try {
-                    qs7.a0(i).a.b(new g27(km0Var, i, arrayList, jm0Var, (byte) 6));
-                } catch (Exception e4) {
-                    e = e4;
-                    exc = e;
-                    rk4.g(exc, true);
-                    km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
-                }
-                km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
+                i += 7;
+            } else {
+                po6.o("truncated varint");
+                return 0L;
             }
         }
-        km0Var = this;
-        km0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
     }
 
-    public static km0 a(int i) {
-        km0 km0Var;
-        km0 km0Var2 = f[i];
-        if (km0Var2 == null) {
-            synchronized (g[i]) {
-                km0Var = f[i];
-                if (km0Var == null) {
-                    km0[] km0VarArr = f;
-                    km0 km0Var3 = new km0(i);
-                    km0VarArr[i] = km0Var3;
-                    km0Var = km0Var3;
-                }
-            }
-            return km0Var;
-        }
-        return km0Var2;
-    }
-
-    public static boolean d(TLRPC.UserFull userFull) {
-        if (userFull == null || !e(userFull.birthday) || lvc.c(userFull)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean e(TL_account.TL_birthday tL_birthday) {
-        if (tL_birthday == null) {
-            return false;
-        }
-        Calendar calendar = Calendar.getInstance();
-        int i = calendar.get(5);
-        int i2 = calendar.get(2) + 1;
-        if (tL_birthday.day != i || tL_birthday.month != i2) {
-            return false;
-        }
-        return true;
-    }
-
-    public final im0 b() {
-        im0 im0Var = this.c;
-        if (im0Var == null || this.d.contains(im0Var.a)) {
-            return null;
-        }
-        return this.c;
-    }
-
-    public final boolean c(long j) {
-        im0 im0Var = this.c;
-        if (im0Var != null && im0Var.a(j)) {
-            return true;
-        }
-        TLRPC.UserFull c2 = cq7.w1(this.a).c2(j);
-        if (c2 != null && e(c2.birthday) && !lvc.c(c2)) {
-            return true;
-        }
-        return false;
+    public km0(byte[] bArr) {
+        this.a = bArr;
     }
 }

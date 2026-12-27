@@ -1,99 +1,169 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.MediaController;
-public final class pi1 extends wi1 {
-    public final phd b0;
-    public final yi1 c0;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class pi1 implements wn1 {
+    public final ri1 a;
 
-    public pi1(yi1 yi1Var, Context context) {
-        super(yi1Var, context);
-        this.c0 = yi1Var;
-        this.b0 = new phd();
+    public pi1(ri1 ri1Var) {
+        this.a = ri1Var;
     }
 
     @Override
-    public final void M(Drawable drawable) {
-        phd phdVar = this.b0;
-        ab5 c = phdVar.c(drawable);
-        phdVar.a(c);
-        Typeface typeface = cn.a;
-        yi1 yi1Var = this.c0;
-        yi1Var.a.a = c;
-        n22 n22Var = yi1Var.a0;
-        if (n22Var != null) {
-            n22Var.invalidate();
-        }
+    public final boolean Y0(zn1 zn1Var, float f, float f2) {
+        ui1 ui1Var = this.a.n;
+        int i = ui1.U0;
+        return ui1Var.U0(zn1Var, 0.0f, 0.0f);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        tq4 tq4Var = tq4.f;
-        if (tq4Var != null && tq4Var.a) {
-            ne0 ne0Var = (ne0) tq4.q().d;
-            if (ne0Var != null) {
-                ne0Var.onTouchEvent(motionEvent);
-                return true;
+    public final long a() {
+        return -this.a.n.f.id;
+    }
+
+    @Override
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final void c0(long j) {
+        ui1 ui1Var = this.a.n;
+        if (j < 0) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            if (kq7.w1(ui1.v0(ui1Var)).C(bundle, ui1Var, null, null)) {
+                ui1Var.presentFragment(new rx1(bundle), true);
             }
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qh7 qh7Var = MediaController.x().y0;
-        if (qh7Var != null && qh7Var.s4() && qh7Var.T != 0) {
-            long E0 = qh7.E0(qh7Var.k);
-            yi1 yi1Var = this.c0;
-            if (E0 == (-yi1Var.f.id)) {
-                MediaController.x().o0(yi1Var.V0(false), yi1Var.i0, yi1Var.h0, true);
-            }
+        } else if (j != mfe.h(ui1.w0(ui1Var)).e()) {
+            Bundle j2 = qz6.j(j, "user_id");
+            ui1Var.R0(j2, j);
+            ProfileActivity profileActivity = new ProfileActivity(j2, null);
+            profileActivity.V3(0);
+            ui1Var.presentFragment(profileActivity);
         }
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pi1.onLayout(boolean, int, int, int, int):void");
+    public final boolean i() {
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        yi1 yi1Var = this.c0;
-        ab5 ab5Var = yi1Var.a.a;
-        if (ab5Var instanceof eb5) {
-            eb5 eb5Var = (eb5) ab5Var;
-            eb5Var.h = size;
-            eb5Var.n = size2;
+    public final void p(zn1 zn1Var) {
+        ui1 ui1Var = this.a.n;
+        vh7 messageObject = zn1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            uk1 uk1Var = new uk1(a());
+            uk1Var.p0 = ui1Var;
+            ui1Var.presentFragment(uk1Var);
+            return;
         }
-        setMeasuredDimension(size, size2);
-        int paddingTop = size2 - getPaddingTop();
-        measureChildWithMargins(yi1.g0(yi1Var), i, 0, i2, 0);
-        int measuredHeight = yi1.h0(yi1Var).getMeasuredHeight();
-        if (yi1.r0(yi1Var).getVisibility() == 0) {
-            paddingTop -= measuredHeight;
+        PhotoViewer.s0().U1(null, ui1Var, null);
+        TLRPC.PhotoSize y = hk4.y(messageObject.p0, 640, false, null, false);
+        if (y != null) {
+            PhotoViewer.s0().l1(y.location, oz5.i(y, messageObject.k.action.photo), ui1Var.G0);
+            return;
         }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && childAt.getVisibility() != 8 && childAt != yi1.D0(yi1Var)) {
-                if (childAt != yi1Var.w && childAt != yi1Var.n) {
-                    if (childAt == yi1Var.L) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824));
-                    } else {
-                        measureChildWithMargins(childAt, i, 0, i2, 0);
-                    }
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(cn.M(10.0f), View.MeasureSpec.getSize(i2)) + (yi1Var.e << 1), 1073741824));
+        PhotoViewer.s0().m1(messageObject, null, 0L, 0L, 0L, ui1Var.G0);
+    }
+
+    @Override
+    public final void w0(zn1 zn1Var) {
+        ui1 ui1Var = this.a.n;
+        if (ui1Var.w != null) {
+            ViewParent parent = zn1Var.getParent();
+            cw cwVar = ui1Var.w;
+            if (parent == cwVar) {
+                cwVar.getClass();
+                int U = RecyclerView.U(zn1Var);
+                if (U != -1) {
+                    ui1Var.I.g(U);
                 }
             }
         }
+    }
+
+    @Override
+    public final e y() {
+        return this.a.n;
+    }
+
+    @Override
+    public final void z(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        Object obj;
+        ui1 ui1Var = this.a.n;
+        if (ui1Var.F0) {
+            return;
+        }
+        if (ui1Var.D0.containsKey(tL_chatInviteExported.link)) {
+            obj = ui1Var.D0.get(tL_chatInviteExported.link);
+        } else {
+            obj = null;
+        }
+        if (obj == null) {
+            ?? tLMethod = new TLMethod();
+            tLMethod.peer = ui1Var.getMessagesController().n1(-ui1Var.f.id);
+            tLMethod.link = tL_chatInviteExported.link;
+            ui1Var.F0 = true;
+            final boolean[] zArr = new boolean[1];
+            df dfVar = new df(3, null, ui1Var.getParentActivity());
+            dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                @Override
+                public final void onCancel(DialogInterface dialogInterface) {
+                    pi1.this.a.n.F0 = false;
+                    zArr[0] = true;
+                }
+            });
+            dfVar.r(300L);
+            ui1Var.getConnectionsManager().bindRequestToGuid(ui1Var.getConnectionsManager().sendRequest(tLMethod, new rw0(this, tL_chatInviteExported, zArr, dfVar, (byte) 2)), ui1.x0(ui1Var));
+        } else if (obj instanceof slc) {
+            ui1Var.m1((slc) obj, ui1Var.E0);
+        } else {
+            sw2.v(null, 2131748552, x51.b0(ui1Var), 2131624098, 36);
+        }
+    }
+
+    @Override
+    public final void h0(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void k(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void x0(zn1 zn1Var) {
+    }
+
+    @Override
+    public final void G(zn1 zn1Var, int i) {
+    }
+
+    @Override
+    public final void m(zn1 zn1Var, String str) {
+    }
+
+    @Override
+    public final void A0(rd2 rd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void X0(zn1 zn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void o(zn1 zn1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void D(zn1 zn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

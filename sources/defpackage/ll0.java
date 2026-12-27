@@ -1,56 +1,58 @@
 package defpackage;
+public final class ll0 implements w68 {
+    public final byte a;
+    public final tl0 b;
 
-import java.util.Arrays;
-public final class ll0 {
-    public final int a;
-    public final CharSequence b;
-
-    public ll0(int i, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
+    public ll0(tl0 tl0Var, byte b) {
+        this.a = b;
+        this.b = tl0Var;
     }
 
-    public final boolean equals(Object obj) {
-        String str;
-        if (obj instanceof ll0) {
-            ll0 ll0Var = (ll0) obj;
-            if (this.a == ll0Var.a) {
-                CharSequence charSequence = ll0Var.b;
-                String str2 = null;
-                CharSequence charSequence2 = this.b;
-                if (charSequence2 != null) {
-                    str = charSequence2.toString();
-                } else {
-                    str = null;
-                }
-                if (charSequence != null) {
-                    str2 = charSequence.toString();
-                }
-                if (str == null) {
-                    if (str2 == null) {
-                        return true;
+    @Override
+    public final void V0(Object obj) {
+        byte b = this.a;
+        String str = null;
+        tl0 tl0Var = this.b;
+        switch (b) {
+            case 0:
+                yl0 yl0Var = (yl0) obj;
+                if (yl0Var != null) {
+                    tl0Var.W(yl0Var);
+                    em0 em0Var = tl0Var.p0;
+                    lx7 lx7Var = em0Var.p;
+                    if (lx7Var == null) {
+                        lx7Var = new lx7();
+                        em0Var.p = lx7Var;
                     }
-                    return false;
-                } else if (str.equals(str2)) {
-                    return true;
-                } else {
-                    return false;
+                    em0.f(lx7Var, null);
+                    return;
                 }
-            }
-            return false;
+                return;
+            default:
+                if (((Boolean) obj).booleanValue()) {
+                    if (tl0Var.R()) {
+                        tl0Var.T();
+                    } else {
+                        em0 em0Var2 = tl0Var.p0;
+                        String str2 = em0Var2.i;
+                        if (str2 != null) {
+                            str = str2;
+                        } else {
+                            am0 am0Var = em0Var2.d;
+                            if (am0Var != null && (str = am0Var.c) == null) {
+                                str = "";
+                            }
+                        }
+                        if (str == null) {
+                            str = tl0Var.q(2131689578);
+                        }
+                        tl0Var.U(13, str);
+                        tl0Var.O(2);
+                    }
+                    tl0Var.p0.e(false);
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        String str;
-        Integer valueOf = Integer.valueOf(this.a);
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            str = charSequence.toString();
-        } else {
-            str = null;
-        }
-        return Arrays.hashCode(new Object[]{valueOf, str});
     }
 }

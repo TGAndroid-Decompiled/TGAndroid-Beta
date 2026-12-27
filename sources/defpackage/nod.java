@@ -1,171 +1,128 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
 import android.view.View;
-import android.view.WindowInsets;
-import android.view.animation.Interpolator;
 import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-public final class nod implements View.OnApplyWindowInsetsListener {
-    public final fod a;
-    public ipd b;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class nod extends FrameLayout {
+    public static Paint d;
+    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
+    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
+    public final TextView a;
+    public boolean b;
+    public int c;
 
-    public nod(FrameLayout frameLayout, fod fodVar) {
-        ipd ipdVar;
-        yod uodVar;
-        this.a = fodVar;
-        WeakHashMap weakHashMap = b3d.a;
-        ipd a = u2d.a(frameLayout);
-        if (a != null) {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 34) {
-                uodVar = new xod(a);
-            } else if (i >= 30) {
-                uodVar = new wod(a);
-            } else if (i >= 29) {
-                uodVar = new vod(a);
-            } else {
-                uodVar = new uod(a);
-            }
-            ipdVar = uodVar.b();
-        } else {
-            ipdVar = null;
+    public nod(Context context, krd krdVar) {
+        super(context);
+        int i;
+        if (d == null) {
+            d = new Paint(1);
         }
-        this.b = ipdVar;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        qsd.X(textView, ord.A6, krdVar);
+        g19.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (qo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, tzg.d(-1, -1.0f, (qo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        float f2;
+        float f3;
+        setEnabled(z);
+        float f4 = 0.5f;
+        TextView textView = this.a;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            float[] fArr = {f3};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
+            if (z) {
+                f4 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(this, property, f4));
+            return;
+        }
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        textView.setAlpha(f2);
+        if (z) {
+            f4 = 1.0f;
+        }
+        setAlpha(f4);
+    }
+
+    public final void b(int i, String str, boolean z) {
+        boolean z2;
+        this.a.setText(str);
+        this.b = z;
+        this.c = i;
+        if (!z && i == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        setWillNotDraw(z2);
+        invalidate();
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        Interpolator interpolator;
-        long j;
-        int[] iArr;
-        boolean z;
-        boolean z2;
-        if (!view.isLaidOut()) {
-            this.b = ipd.h(view, windowInsets);
-            if (view.getTag(2131296689) != null) {
-                return windowInsets;
-            }
-            return view.onApplyWindowInsets(windowInsets);
-        }
-        ipd h = ipd.h(view, windowInsets);
-        fpd fpdVar = h.a;
-        ipd ipdVar = this.b;
-        if (ipdVar == null) {
-            WeakHashMap weakHashMap = b3d.a;
-            ipdVar = u2d.a(view);
-            this.b = ipdVar;
-        }
-        if (ipdVar == null) {
-            this.b = h;
-            if (view.getTag(2131296689) == null) {
-                return view.onApplyWindowInsets(windowInsets);
-            }
-        } else {
-            fod i = ood.i(view);
-            if (i != null && Objects.equals(i.a, h)) {
-                if (view.getTag(2131296689) == null) {
-                    return view.onApplyWindowInsets(windowInsets);
-                }
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int measuredWidth;
+        float M;
+        int i;
+        if (this.b) {
+            if (qo6.a0) {
+                M = 0.0f;
             } else {
-                int[] iArr2 = new int[1];
-                int[] iArr3 = new int[1];
-                ipd ipdVar2 = this.b;
-                int i2 = 1;
-                while (i2 <= 512) {
-                    x26 f = fpdVar.f(i2);
-                    x26 f2 = ipdVar2.a.f(i2);
-                    int i3 = f.a;
-                    int i4 = f.d;
-                    int i5 = f.c;
-                    int i6 = f.b;
-                    int i7 = f2.a;
-                    int i8 = f2.d;
-                    int i9 = f2.c;
-                    int i10 = f2.b;
-                    if (i3 <= i7 && i6 <= i10 && i5 <= i9 && i4 <= i8) {
-                        iArr = iArr2;
-                        z = false;
-                    } else {
-                        iArr = iArr2;
-                        z = true;
-                    }
-                    if (i3 >= i7 && i6 >= i10 && i5 >= i9 && i4 >= i8) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    if (z != z2) {
-                        if (z) {
-                            iArr[0] = iArr[0] | i2;
-                        } else {
-                            iArr3[0] = iArr3[0] | i2;
-                        }
-                    }
-                    i2 <<= 1;
-                    iArr2 = iArr;
-                }
-                int i11 = iArr2[0];
-                int i12 = iArr3[0];
-                int i13 = i11 | i12;
-                if (i13 == 0) {
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
-                } else {
-                    ipd ipdVar3 = this.b;
-                    if ((i11 & 8) != 0) {
-                        interpolator = ood.e;
-                    } else if ((i12 & 8) != 0) {
-                        interpolator = ood.f;
-                    } else if ((i11 & 519) != 0) {
-                        interpolator = ood.g;
-                    } else if ((i12 & 519) != 0) {
-                        interpolator = ood.h;
-                    } else {
-                        interpolator = null;
-                    }
-                    if ((i13 & 8) != 0) {
-                        j = 160;
-                    } else {
-                        j = 250;
-                    }
-                    tod todVar = new tod(i13, interpolator, j);
-                    todVar.a.d(0.0f);
-                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(todVar.a.a());
-                    x26 f3 = fpdVar.f(i13);
-                    x26 f4 = ipdVar3.a.f(i13);
-                    int min = Math.min(f3.a, f4.a);
-                    int i14 = f3.b;
-                    int i15 = f4.b;
-                    int min2 = Math.min(i14, i15);
-                    int i16 = f3.c;
-                    int i17 = f4.c;
-                    int min3 = Math.min(i16, i17);
-                    int i18 = f3.d;
-                    int i19 = f4.d;
-                    f5b f5bVar = new f5b(x26.b(min, min2, min3, Math.min(i18, i19)), x26.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), (byte) 9);
-                    ood.f(view, todVar, h, false);
-                    duration.addUpdateListener(new mod(todVar, h, ipdVar3, i13, view));
-                    duration.addListener(new fg8((Object) todVar, view, (byte) 27));
-                    gg1 gg1Var = new gg1(view, todVar, f5bVar, duration, (byte) 1);
-                    if (view != null) {
-                        i98 i98Var = new i98(view, gg1Var);
-                        view.getViewTreeObserver().addOnPreDrawListener(i98Var);
-                        view.addOnAttachStateChangeListener(i98Var);
-                    } else {
-                        pod.j("view == null");
-                    }
-                    this.b = h;
-                    if (view.getTag(2131296689) == null) {
-                        return view.onApplyWindowInsets(windowInsets);
-                    }
-                }
+                M = an.M(20.0f);
             }
+            float f2 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth2 = getMeasuredWidth();
+            if (qo6.a0) {
+                i = an.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f2, measuredHeight, measuredWidth2 - i, getMeasuredHeight() - 1, ord.h0);
+        } else {
+            canvas2 = canvas;
         }
-        return windowInsets;
+        int i2 = this.c;
+        if (i2 != 0) {
+            d.setColor(i2);
+            if (qo6.a0) {
+                measuredWidth = an.M(33.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - an.M(33.0f);
+            }
+            canvas2.drawCircle(measuredWidth, getMeasuredHeight() / 2, an.M(10.0f), d);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f) + (this.b ? 1 : 0), 1073741824));
     }
 }

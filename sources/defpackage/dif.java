@@ -1,17 +1,32 @@
 package defpackage;
-public final class dif implements k68 {
-    public static final dif a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class dif extends c4 {
+    public static final Parcelable.Creator<dif> CREATOR = new zgf((byte) 14);
+    public final boolean a;
+
+    public dif(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dif) || this.a != ((dif) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        g6h.s(parcel, r);
     }
 }

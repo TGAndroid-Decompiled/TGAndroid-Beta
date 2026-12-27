@@ -1,26 +1,49 @@
 package defpackage;
-public final class r1c extends v1c {
-    public int d;
 
-    @Override
-    public final int a(e2c e2cVar, x1c x1cVar, q1c q1cVar, int i, boolean z) {
-        return Math.max(0, this.a - q1cVar.a(x1cVar, i));
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class r1c extends TLObject {
+    private int flags;
+    public boolean offline_only;
+    public TL_account.TL_businessRecipients recipients;
+    public s1c schedule;
+    public int shortcut_id;
+
+    public static r1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-283809188 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (r1c) TLObject.TLdeserialize("businessAwayMessage", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public final String getName() {
+        return "businessAwayMessage";
     }
 
     @Override
-    public final void c() {
-        super.c();
-        this.d = Integer.MIN_VALUE;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.offline_only = TLObject.hasFlag(readInt32, 1);
+        this.shortcut_id = inputSerializedData.readInt32(z);
+        this.schedule = s1c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.recipients = TL_account.TL_businessRecipients.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-283809188);
+        int flag = TLObject.setFlag(this.flags, 1, this.offline_only);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        this.schedule.serializeToStream(outputSerializedData);
+        this.recipients.serializeToStream(outputSerializedData);
     }
 }

@@ -1,10 +1,23 @@
 package defpackage;
-public final class l90 implements k68 {
-    public static final l90 a = new Object();
-    public static final hj4 b = hj4.c("identifier");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ((l68) obj2).a(b, ((hc0) ((w43) obj)).a);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
+public abstract class l90 {
+    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
+
+    public static void a(File file, ArrayList arrayList) {
+        File[] listFiles;
+        if (file != null && (listFiles = file.listFiles()) != null) {
+            for (File file2 : listFiles) {
+                if (file2.isDirectory()) {
+                    a(file2, arrayList);
+                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
+                    arrayList.add(new k90(file2));
+                }
+            }
+        }
     }
 }

@@ -1,37 +1,10 @@
 package defpackage;
-public final class thf extends jte {
-    private static final thf zzb;
-    private int zzd;
-    private int zze;
+public final class thf {
+    public final byte a;
+    public final long b = System.currentTimeMillis();
+    public long c;
 
-    static {
-        ?? jteVar = new jte();
-        zzb = jteVar;
-        jte.k(thf.class, jteVar);
-    }
-
-    public static thf n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
-                }
-                return new jte();
-            }
-            return new a2f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", fie.i});
-        }
-        return (byte) 1;
+    public thf(o20 o20Var) {
+        this.a = o20Var.a;
     }
 }

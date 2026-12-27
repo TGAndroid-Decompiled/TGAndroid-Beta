@@ -1,35 +1,11 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class opb extends FrameLayout {
-    public jm8 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final dvb e;
-
-    public opb(dvb dvbVar, Context context) {
-        super(context);
-        this.e = dvbVar;
-    }
-
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
-        }
-    }
+public final class opb extends dd5 {
+    public int n;
+    public int o;
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d) {
-            return;
-        }
-        super.dispatchDraw(canvas);
+    public final void e() {
+        d(ord.v0(null, this.n, false), ord.v0(null, this.o, false), 0, 0);
+        super.e();
     }
 }

@@ -1,33 +1,29 @@
 package defpackage;
-public final class cmc implements Runnable {
-    public final byte a;
-    public final qh7 b;
-    public final long c;
-    public final String d;
 
-    public cmc(qh7 qh7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = qh7Var;
-        this.c = j;
-        this.d = str;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class cmc extends bmc {
+    public long hash;
+    public ArrayList<TLRPC.StickerSetCovered> sets;
+
+    @Override
+    public final String getName() {
+        return "messages.foundStickerSets";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                v28 f = v28.f(qh7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(118, qh7Var, valueOf, str, bool, bool);
-                return;
-            default:
-                jmc.h(qh7Var, j, str);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1963942446);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.sets);
     }
 }

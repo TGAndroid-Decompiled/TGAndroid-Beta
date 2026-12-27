@@ -1,93 +1,114 @@
 package defpackage;
-public final class fra implements g45 {
-    public static final fra a;
-    private static final fqa descriptor;
 
-    static {
-        ?? obj = new Object();
-        a = obj;
-        vw8 vw8Var = new vw8("com.google.firebase.sessions.settings.SessionConfigs", obj, 5);
-        vw8Var.j("sessionsEnabled", false);
-        vw8Var.j("sessionSamplingRate", false);
-        vw8Var.j("sessionTimeoutSeconds", false);
-        vw8Var.j("cacheDurationSeconds", false);
-        vw8Var.j("cacheUpdatedTimeSeconds", false);
-        descriptor = vw8Var;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import j$.util.Objects;
+import java.lang.ref.WeakReference;
+public final class fra implements ServiceConnection {
+    public final byte a;
+    public Object b;
+
+    public fra(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final fa6[] a() {
-        fa6 a2 = zhe.a(gp0.a);
-        fa6 a3 = zhe.a(qw3.a);
-        c46 c46Var = c46.a;
-        return new fa6[]{a2, a3, zhe.a(c46Var), zhe.a(c46Var), zhe.a(iv6.a)};
-    }
-
-    @Override
-    public final void b(u50 u50Var, Object obj) {
-        hra hraVar = (hra) obj;
-        hraVar.getClass();
-        fqa fqaVar = descriptor;
-        u50 a2 = u50Var.a(fqaVar);
-        a2.h(fqaVar, 0, gp0.a, hraVar.a);
-        a2.h(fqaVar, 1, qw3.a, hraVar.b);
-        c46 c46Var = c46.a;
-        a2.h(fqaVar, 2, c46Var, hraVar.c);
-        a2.h(fqaVar, 3, c46Var, hraVar.d);
-        a2.h(fqaVar, 4, iv6.a, hraVar.e);
-        a2.l(fqaVar);
-    }
-
-    @Override
-    public final Object c(l7g l7gVar) {
-        fqa fqaVar = descriptor;
-        l7g a2 = l7gVar.a(fqaVar);
-        int i = 0;
-        Boolean bool = null;
-        Double d = null;
-        Integer num = null;
-        Integer num2 = null;
-        Long l = null;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(fqaVar);
-            if (b != -1) {
-                if (b != 0) {
-                    if (b != 1) {
-                        if (b != 2) {
-                            if (b != 3) {
-                                if (b == 4) {
-                                    l = (Long) a2.j(fqaVar, 4, iv6.a, l);
-                                    i |= 16;
-                                } else {
-                                    throw new w96(b);
-                                }
-                            } else {
-                                num2 = (Integer) a2.j(fqaVar, 3, c46.a, num2);
-                                i |= 8;
-                            }
-                        } else {
-                            num = (Integer) a2.j(fqaVar, 2, c46.a, num);
-                            i |= 4;
-                        }
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        sl2 sl2Var;
+        dv5 dv5Var = null;
+        amf amfVar = null;
+        switch (this.a) {
+            case 0:
+                int i = cv5.a;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
+                    if (queryLocalInterface != null && (queryLocalInterface instanceof dv5)) {
+                        dv5Var = (dv5) queryLocalInterface;
                     } else {
-                        d = (Double) a2.j(fqaVar, 1, qw3.a, d);
-                        i |= 2;
+                        ?? obj = new Object();
+                        obj.a = iBinder;
+                        dv5Var = obj;
                     }
-                } else {
-                    bool = (Boolean) a2.j(fqaVar, 0, gp0.a, bool);
-                    i |= 1;
                 }
-            } else {
-                z = false;
-            }
+                sl2 sl2Var2 = new sl2(dv5Var, componentName, false, (byte) 18);
+                if (((e31) ((WeakReference) this.b).get()) != null) {
+                    g31.b = sl2Var2;
+                    if (kq7.w1(mfe.w0).Y2() && (sl2Var = g31.b) != null) {
+                        try {
+                            ((bv5) ((dv5) sl2Var.b)).b();
+                            return;
+                        } catch (RemoteException unused) {
+                            return;
+                        } catch (Exception e) {
+                            mk4.g(e, true);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                hbf hbfVar = (hbf) this.b;
+                hbfVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
+                hbfVar.a().post(new fbf(this, iBinder));
+                return;
+            default:
+                vsf.g("BillingClientTesting", "Billing Override Service connected.");
+                juf jufVar = (juf) this.b;
+                int i2 = mlf.b;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
+                    if (queryLocalInterface2 instanceof amf) {
+                        amfVar = (amf) queryLocalInterface2;
+                    } else {
+                        amfVar = new ebf(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
+                    }
+                }
+                jufVar.E = amfVar;
+                jufVar.D = (byte) 2;
+                int i3 = xuf.a;
+                ztg c = xuf.c(26, xvg.BROADCAST_ACTION_UNSPECIFIED);
+                Objects.requireNonNull(c, "ApiSuccess should not be null");
+                l8b l8bVar = jufVar.h;
+                l8bVar.getClass();
+                try {
+                    l8bVar.R(c, (fxg) l8bVar.b);
+                    return;
+                } catch (Throwable th) {
+                    vsf.i("BillingLogger", "Unable to log.", th);
+                    return;
+                }
         }
-        a2.o(fqaVar);
-        return new hra(i, bool, d, num, num2, l);
     }
 
     @Override
-    public final fqa d() {
-        return descriptor;
+    public final void onServiceDisconnected(ComponentName componentName) {
+        switch (this.a) {
+            case 0:
+                if (((e31) ((WeakReference) this.b).get()) != null) {
+                    g31.b = null;
+                    return;
+                }
+                return;
+            case 1:
+                hbf hbfVar = (hbf) this.b;
+                hbfVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
+                hbfVar.a().post(new gbf(this, (byte) 0));
+                return;
+            default:
+                vsf.h("BillingClientTesting", "Billing Override Service disconnected.");
+                juf jufVar = (juf) this.b;
+                jufVar.E = null;
+                jufVar.D = (byte) 0;
+                return;
+        }
+    }
+
+    public fra() {
+        this.a = (byte) 0;
     }
 }

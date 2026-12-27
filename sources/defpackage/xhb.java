@@ -1,21 +1,18 @@
 package defpackage;
+public final class xhb implements a38 {
+    public final boolean[] a;
+    public final d01[] b;
 
-import android.content.Context;
-import android.view.View;
-public final class xhb extends xrc {
-    public static final int b = 0;
-
-    static {
-        xrc.h(new xrc());
+    public xhb(boolean[] zArr, d01[] d01VarArr) {
+        this.a = zArr;
+        this.b = d01VarArr;
     }
 
     @Override
-    public final void b(android.view.View r32, defpackage.yrc r33, boolean r34, defpackage.jtc r35, defpackage.ptc r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xhb.b(android.view.View, yrc, boolean, jtc, ptc):void");
-    }
-
-    @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new yhb(i, z6cVar, context);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        d01 d01Var;
+        if (i == e38.G3 && this.a[0] && (d01Var = this.b[0]) != null) {
+            d01Var.dismiss();
+        }
     }
 }

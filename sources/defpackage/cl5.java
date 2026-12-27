@@ -1,47 +1,102 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Matrix;
-import android.graphics.Shader;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import org.telegram.ui.LaunchActivity;
-public final class cl5 extends q4b {
-    public LinearGradient R0;
-    public int S0;
-    public final Matrix T0;
-    public float U0;
-    public float V0;
-    public float W0;
-    public float X0;
-    public float Y0;
-    public long Z0;
-    public final ul5 a1;
+public final class cl5 extends Dialog {
+    public final dd a;
+    public final wb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public cl5(ul5 ul5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a1 = ul5Var;
-        this.T0 = new Matrix();
-        this.U0 = -1.0f;
+    public cl5(LaunchActivity launchActivity, wb wbVar) {
+        super(launchActivity, 2131755352);
+        this.f = new Matrix();
+        this.b = wbVar;
+        wbVar.setVisibility(4);
+        an.n2(new ee5(this, wbVar, (byte) 9), 14.0f);
+        dd ddVar = new dd(this, launchActivity, wbVar);
+        this.a = ddVar;
+        ddVar.setOnClickListener(new t75(this, (byte) 2));
+    }
+
+    public final void a(float f, bl5 bl5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new gh4(this, (byte) 18));
+        this.n.addListener(new dt4(this, f, bl5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(d93.h);
+        this.n.start();
+    }
+
+    public final void b() {
+        super.dismiss();
     }
 
     @Override
-    public final void d(int i) {
-        super.d(i);
-        int textWidth = getTextWidth();
-        if (textWidth != this.S0) {
-            float f = textWidth;
-            this.Y0 = 1.3f * f;
-            float f2 = f * 2.0f;
-            int v0 = d7c.v0(null, d7c.Rh, false);
-            int v02 = d7c.v0(null, d7c.Th, false);
-            int i2 = d7c.Sh;
-            this.R0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{v0, v02, d7c.v0(null, i2, false), d7c.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
-            getPaint().setShader(this.R0);
-            this.S0 = textWidth;
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new bl5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cl5.onDraw(android.graphics.Canvas):void");
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = a41.a;
+        attributes.flags = i | (-2013060864);
+        an.j2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        an.i3(new bl5(this, (byte) 1), 16L);
     }
 }

@@ -1,16 +1,42 @@
 package defpackage;
 
-import java.util.function.IntFunction;
-public final class hl7 implements IntFunction {
+import org.telegram.messenger.voip.OpusDred;
+public final class hl7 implements Runnable {
     public final byte a;
+    public final boolean[] b;
+    public final Runnable[] c;
+
+    public hl7(boolean[] zArr, Runnable[] runnableArr, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = runnableArr;
+    }
 
     @Override
-    public final Object apply(int i) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
             case 0:
-                return new int[i];
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                OpusDred.f(zArr, runnableArr);
+                return;
             default:
-                return String.valueOf(i);
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
         }
     }
 }

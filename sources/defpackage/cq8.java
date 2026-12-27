@@ -1,117 +1,131 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
-public final class cq8 implements cl, we, jd8, xz5, a78 {
-    public final PhotoViewer a;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class cq8 extends FrameLayout {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public cq8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public cq8(eq8 eq8Var, Context context) {
+        super(context);
+        this.f = eq8Var;
+        View vg0Var = new vg0(context);
+        this.b = vg0Var;
+        addView(vg0Var, tzg.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setBackgroundResource(2131230871);
+        addView(linearLayout, tzg.e(-1, 60, 83));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(-1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setMaxLines(1);
+        textView.setGravity(80);
+        TextView l = de9.l(linearLayout, textView, tzg.m(1.0f, 0, -1, 8, 0, 5), context);
+        this.d = l;
+        l.setTextSize(1, 13.0f);
+        l.setTextColor(-1);
+        l.setSingleLine(true);
+        l.setEllipsize(truncateAt);
+        l.setMaxLines(1);
+        l.setGravity(80);
+        linearLayout.addView(l, tzg.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        View view = new View(context);
+        this.e = view;
+        view.setBackgroundDrawable(ord.L0(false));
+        addView(view, tzg.c(-1.0f, -1));
     }
 
     @Override
-    public final void B(int i, int i2, boolean z) {
-        Drawable[] drawableArr = PhotoViewer.i9;
-        this.a.G1(z, i, i2, false, false, false);
-    }
-
-    @Override
-    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ct8 ct8Var;
-        int i;
-        Bitmap m;
-        boolean z4;
-        int i2;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (imageReceiver == photoViewer.E4 && z && !z2) {
-            if (!photoViewer.v1 && ((photoViewer.w4 == 1 || (i2 = photoViewer.g2) == 1 || i2 == 11) && photoViewer.G1 != null && (m = imageReceiver.m()) != null)) {
-                fo8 fo8Var = photoViewer.G1;
-                int i3 = imageReceiver.Y;
-                int i4 = photoViewer.g2;
-                if (i4 != 1 && i4 != 11) {
-                    z4 = true;
-                } else {
-                    z4 = false;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                Paint paint = (Paint) this.e;
+                Paint paint2 = (Paint) this.d;
+                RectF rectF = an.P;
+                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+                float M = an.M(8.0f);
+                Paint paint3 = (Paint) this.c;
+                paint3.setColor(0);
+                float O = an.O(1.0f);
+                float O2 = an.O(0.33f);
+                jud judVar = (jud) this.f;
+                paint3.setShadowLayer(O, 0.0f, O2, gr2.p(-16777216, (int) (judVar.W1.getAlpha() * 27.0f)));
+                canvas.drawRoundRect(rectF, M, M, paint3);
+                ztd ztdVar = judVar.C0;
+                gra graVar = (gra) this.b;
+                ord.H1(this, ztdVar, graVar);
+                canvas.drawRoundRect(rectF, M, M, graVar.b(judVar.W1.getAlpha(), 1));
+                if (judVar.R1) {
+                    float f = judVar.s1;
+                    if (f > 0.0f) {
+                        paint.setColor(gr2.p(-16777216, (int) (f * 255.0f * judVar.t1)));
+                        canvas.drawRoundRect(rectF, M, M, paint);
+                    }
                 }
-                fo8Var.b(m, i3, z4, true, photoViewer.H1, null, null);
-            }
-            if (photoViewer.A4.getVisibility() == 0) {
-                photoViewer.i0.requestLayout();
-            }
-            photoViewer.N();
-        }
-        if (imageReceiver == photoViewer.E4 && z && (ct8Var = photoViewer.d) != null && ct8Var.J() && !photoViewer.m5 && (i = photoViewer.g2) != 1 && i != 11) {
-            if (!photoViewer.V5) {
-                photoViewer.W5 = true;
-            } else {
-                photoViewer.X1();
-            }
+                paint2.setColor(520093695);
+                paint2.setAlpha((int) (judVar.W1.getAlpha() * 30.0f));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final void y(ef efVar, int i) {
-        Drawable[] drawableArr = PhotoViewer.i9;
-        this.a.p2(0);
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Paint paint = ((eq8) this.f).e;
+                vg0 vg0Var = (vg0) this.b;
+                if (!vg0Var.getImageReceiver().D() || vg0Var.getImageReceiver().l1 != 1.0f) {
+                    paint.setColor(ord.v0(null, ord.R9, false));
+                    canvas.drawRect(0.0f, 0.0f, vg0Var.getMeasuredWidth(), vg0Var.getMeasuredHeight(), paint);
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final ipd z1(View view, ipd ipdVar) {
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        vp8 vp8Var = photoViewer.x4;
-        Rect rect = photoViewer.w2;
-        Rect rect2 = new Rect(rect);
-        x26 J0 = cn.J0(ipdVar, false);
-        int i = ipdVar.a.f(647).d;
-        int i2 = J0.a;
-        int i3 = J0.b;
-        int i4 = J0.c;
-        rect.set(i2, i3, i4, i);
-        if (!rect2.equals(rect)) {
-            byte b = photoViewer.p4;
-            if (b == 1 || b == 3) {
-                ClippingImageView clippingImageView = photoViewer.l0;
-                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
-                photoViewer.m4[0][2] = photoViewer.l0.getTranslationX();
-            }
-            z zVar = photoViewer.k0;
-            if (zVar != null) {
-                zVar.requestLayout();
-            }
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        View view2 = photoViewer.n0;
-        if (view2 != null) {
-            photoViewer.o0 = rect.bottom;
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
-            int i5 = photoViewer.o0;
-            marginLayoutParams.height = i5;
-            marginLayoutParams.bottomMargin = (-i5) / 2;
-            photoViewer.n0.setLayoutParams(marginLayoutParams);
-        }
-        photoViewer.i0.setPadding(i2, 0, i4, 0);
-        if (photoViewer.J != null) {
-            cn.r(vp8Var);
-            if (photoViewer.e && photoViewer.p4 == 0) {
-                cn.h3(vp8Var, 200L);
-            }
-        }
-        return ipd.b;
     }
 
-    @Override
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void A(int i, Drawable drawable) {
+    public cq8(jud judVar, Activity activity) {
+        super(activity);
+        this.f = judVar;
+        this.b = new gra(judVar.a);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Paint(1);
     }
 }

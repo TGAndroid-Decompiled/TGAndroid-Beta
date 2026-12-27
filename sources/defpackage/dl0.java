@@ -1,57 +1,29 @@
 package defpackage;
+public final class dl0 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public long d = 0;
+    public long e;
+    public long f;
+    public long g;
+    public long h;
 
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class dl0 {
-    public static void a(HashMap hashMap) {
-        if (!hashMap.isEmpty()) {
-            return;
-        }
-        try {
-            InputStream open = a.b.getAssets().open("currencies.json");
-            String str = swc.a;
-            JSONObject jSONObject = new JSONObject(new String(k81.b(open), pn1.a));
-            Iterator<String> keys = jSONObject.keys();
-            while (keys.hasNext()) {
-                String next = keys.next();
-                hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
-            }
-            open.close();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    public dl0(long j, long j2, long j3, long j4, long j5, long j6) {
+        this.a = j;
+        this.b = j2;
+        this.e = j3;
+        this.f = j4;
+        this.g = j5;
+        this.c = j6;
+        this.h = a(j2, 0L, j3, j4, j5, j6);
     }
 
-    public static TLRPC.InputStorePaymentPurpose b(String str) {
-        rk4.b("BillingUtilities.getPurpose " + str);
-        SerializedData serializedData = new SerializedData(Utilities.v(str));
-        cl0 a = cl0.a(serializedData.readInt32(true), serializedData);
-        serializedData.cleanup();
-        if (a.c != null) {
-            rk4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
-            return a.c;
+    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
+        if (j4 + 1 < j5 && j2 + 1 < j3) {
+            long j7 = ((float) (j - j2)) * (((float) (j5 - j4)) / ((float) (j3 - j2)));
+            return ghe.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
         }
-        SerializedData serializedData2 = new SerializedData(8);
-        serializedData2.writeInt64(a.b);
-        String f = Utilities.f(serializedData2.toByteArray());
-        serializedData2.cleanup();
-        rk4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
-        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
-        if (string != null) {
-            rk4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
-            SerializedData serializedData3 = new SerializedData(Utilities.v(string));
-            cl0 a2 = cl0.a(serializedData3.readInt32(true), serializedData3);
-            serializedData3.cleanup();
-            return a2.c;
-        }
-        rk4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
-        hr4.g(jz6.n("no purpose under ", f, " found :("));
-        return null;
+        return j4;
     }
 }

@@ -1,12 +1,20 @@
 package defpackage;
 
-import android.view.View;
-public interface ty7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class ty7 extends FrameLayout {
+    public final FrameLayout a;
 
-    int getMeasuredHeight();
+    public ty7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, tzg.e(-1, -2, 80));
+    }
 
-    int getTop();
-
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    public FrameLayout getContent() {
+        return this.a;
+    }
 }

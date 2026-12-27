@@ -1,16 +1,17 @@
 package defpackage;
+public enum vr3 {
+    d(2131745317, 2131745316, "All"),
+    EF30(2131745308, 2131745307, "Private"),
+    EF45(2131745310, 2131745309, "Groups"),
+    EF60(2131745315, 2131745314, "Channels");
+    
+    public final byte a;
+    public final int b;
+    public final int c;
 
-import org.telegram.tgnet.TLObject;
-public final class vr3 extends wca {
-    public final lea t;
-
-    public vr3(lea leaVar) {
-        super(false);
-        this.t = leaVar;
-    }
-
-    @Override
-    public final boolean d(TLObject tLObject) {
-        return this.t.F(tLObject);
+    vr3(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

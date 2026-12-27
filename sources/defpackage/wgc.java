@@ -1,3 +1,5 @@
 package defpackage;
-public interface wgc {
+
+import org.telegram.tgnet.TLObject;
+public abstract class wgc extends TLObject {
 }

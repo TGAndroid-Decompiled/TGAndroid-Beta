@@ -1,58 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class eub extends View {
-    public final boolean a;
-    public final Canvas b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Paint f;
-    public final Bitmap h;
-    public final Paint n;
-    public final float r;
-    public final float s;
-    public final uub w;
+import android.content.DialogInterface;
+public final class eub implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final lvb b;
 
-    public eub(uub uubVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
-        super(context);
-        this.w = uubVar;
-        this.a = z;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+    public eub(lvb lvbVar, byte b) {
+        this.a = b;
+        this.b = lvbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        uub uubVar = this.w;
-        float f = uubVar.I2;
-        Paint paint = this.n;
-        float f2 = this.e;
-        float f3 = this.d;
-        float f4 = this.c;
-        if (this.a) {
-            if (f > 0.0f) {
-                this.b.drawCircle(f4, f3, f2 * f, this.f);
-            }
-            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
-        } else {
-            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        lvb lvbVar = this.b;
+        switch (b) {
+            case 0:
+                lvbVar.b1.x(3, false);
+                lvbVar.u0 = null;
+                return;
+            default:
+                bvb bvbVar = lvbVar.b1;
+                if (bvbVar != null) {
+                    bvbVar.x(4, false);
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        canvas.translate(this.r, this.s);
-        uubVar.m1.draw(canvas);
-        canvas.restore();
     }
 }

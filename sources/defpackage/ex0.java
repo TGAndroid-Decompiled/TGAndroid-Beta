@@ -1,41 +1,40 @@
 package defpackage;
-public final class ex0 implements Runnable {
-    public final byte a;
-    public final ly0 b;
-    public final String c;
 
-    public ex0(ly0 ly0Var, String str, byte b) {
-        this.a = b;
-        this.b = ly0Var;
-        this.c = str;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.c;
+public final class ex0 implements jhe {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+
+    public ex0(k1f k1fVar, c cVar, TLRPC.User user, String str) {
+        this.a = (byte) 18;
+        this.b = k1fVar;
+        this.c = cVar;
+        this.e = user;
+        this.d = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ly0 ly0Var = this.b;
-        switch (b) {
-            case 0:
-                gy0 gy0Var = ly0Var.a;
-                if (gy0Var != null) {
-                    gy0Var.c(str);
-                    return;
-                }
-                return;
-            default:
-                ly0Var.R = false;
-                ly0Var.T = 0L;
-                ly0Var.a0 = false;
-                ly0Var.b = str;
-                ly0Var.a();
-                gy0 gy0Var2 = ly0Var.a;
-                if (gy0Var2 != null) {
-                    gy0Var2.onResume();
-                    ly0Var.a.loadUrl(str);
-                    return;
-                }
-                return;
-        }
+    public final void a(java.lang.Object r25, java.lang.Object r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex0.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public ex0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public ex0(Object obj, String str, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = str;
+        this.c = obj2;
+        this.e = obj3;
     }
 }

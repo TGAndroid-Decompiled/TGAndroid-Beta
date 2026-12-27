@@ -1,41 +1,38 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-public final class b62 {
-    public final int a;
-    public final long b;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class b62 implements Runnable {
+    public final byte a;
+    public final c62 b;
+    public final String c;
+    public final int d;
 
-    public b62(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public b62(c62 c62Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = c62Var;
+        this.c = str;
+        this.d = i;
     }
 
-    public static b62 a(Object obj) {
-        if (obj instanceof e03) {
-            return new b62(2, ((e03) obj).a);
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                c62 c62Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                c62Var.getClass();
+                an.h3(new b62(c62Var, str, i, (byte) 1));
+                return;
+            default:
+                c62 c62Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                c62Var2.getClass();
+                int i3 = mfe.w0;
+                Utilities.g.b(new b21(c62Var2, str2, new ArrayList(b03.r(i3).c0.values()), new ArrayList(b03.r(i3).i0), i3, i2));
+                return;
         }
-        if (obj instanceof TLRPC.User) {
-            return new b62(1, ((TLRPC.User) obj).id);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && b62.class == obj.getClass()) {
-                b62 b62Var = (b62) obj;
-                if (this.b == b62Var.b && this.a == b62Var.a) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(k09.b(this.a), Long.valueOf(this.b));
     }
 }

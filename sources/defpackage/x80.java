@@ -1,26 +1,21 @@
 package defpackage;
-public final class x80 implements k68 {
+public final class x80 implements t68 {
     public static final x80 a = new Object();
-    public static final hj4 b = hj4.c("baseAddress");
-    public static final hj4 c = hj4.c("size");
-    public static final hj4 d = hj4.c("name");
-    public static final hj4 e = hj4.c("uuid");
+    public static final cj4 b = cj4.c("type");
+    public static final cj4 c = cj4.c("reason");
+    public static final cj4 d = cj4.c("frames");
+    public static final cj4 e = cj4.c("causedBy");
+    public static final cj4 f = cj4.c("overflowCount");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        byte[] bArr;
-        h43 h43Var = (h43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.g(b, ((rb0) h43Var).a);
-        rb0 rb0Var = (rb0) h43Var;
-        l68Var.g(c, rb0Var.b);
-        l68Var.a(d, rb0Var.c);
-        String str = rb0Var.d;
-        if (str != null) {
-            bArr = str.getBytes(y43.a);
-        } else {
-            bArr = null;
-        }
-        l68Var.a(e, bArr);
+        c43 c43Var = (c43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((qb0) c43Var).a);
+        qb0 qb0Var = (qb0) c43Var;
+        u68Var.a(c, qb0Var.b);
+        u68Var.a(d, qb0Var.c);
+        u68Var.a(e, qb0Var.d);
+        u68Var.e(f, qb0Var.e);
     }
 }

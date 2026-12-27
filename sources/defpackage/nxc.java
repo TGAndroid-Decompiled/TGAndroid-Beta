@@ -1,43 +1,36 @@
 package defpackage;
-public final class nxc {
-    public float a;
-    public float b;
-    public float c;
 
-    public nxc(float f) {
-        d(f);
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nxc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public byte[] data;
+    public qgc query_type;
 
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float z = pl4.z(this.c, f2, f, f2);
-        if (this.a != z) {
-            this.a = z;
-            return true;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1783156701 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        return false;
+        return (zkc) TLObject.TLdeserialize("messages.botWidgetQueryAnswer", tLObject, inputSerializedData, i, z);
     }
 
-    public final boolean b(float f) {
-        if (this.c != f) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "bots.getProfileWidgetQueryAnswer";
     }
 
-    public final void c(boolean z) {
-        if (z) {
-            float f = this.c;
-            this.a = f;
-            this.b = f;
-            return;
-        }
-        this.b = this.a;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2055962508);
+        this.bot.serializeToStream(outputSerializedData);
+        this.query_type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

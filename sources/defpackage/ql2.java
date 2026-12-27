@@ -1,164 +1,324 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.TextUtils;
+import android.graphics.drawable.Drawable;
+import android.os.Looper;
+import android.util.SparseArray;
+import android.view.Choreographer;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ql2 extends ltc {
-    public final cvc e;
-    public final long f;
-    public final avc h;
-    public String n;
-    public c4b r;
-    public boolean s = false;
+import java.lang.reflect.Field;
+import java.util.Iterator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ql2 implements Choreographer.FrameCallback {
+    public static final long[] r;
+    public static ql2 s;
+    public final Choreographer a;
+    public final SparseArray b;
+    public final bq9 c;
+    public final bq9 d;
+    public final bq9 e;
+    public long f;
+    public long h;
+    public int n;
 
-    public ql2(cvc cvcVar, long j, avc avcVar) {
-        this.e = cvcVar;
-        this.f = j;
-        this.h = avcVar;
-        pl2 pl2Var = new pl2(this, (byte) 0);
-        if (cvcVar.b) {
-            pl2Var.run();
-        } else {
-            cvcVar.e.add(pl2Var);
-        }
-    }
-
-    @Override
-    public final View createView(Context context) {
-        b4b F = this.simpleActionBar.F();
-        getResourceProvider();
-        c4b a = F.a(0, 2131232517);
-        a.N();
-        a.H0 = new j40(this, (byte) 6);
-        this.r = a;
-        a.setSearchFieldHint(uo6.M0(2131745398, null));
-        this.r.setContentDescription(uo6.M0(2131745398, null));
-        this.r.setVisibility(8);
-        setHasOwnBackground(true);
-        super.createView(context);
-        this.a.z1();
-        this.a.setSectionsDrawBackground(true);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final void g0(ArrayList arrayList, jtc jtcVar) {
+    static {
         int i;
         boolean z;
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        long j = this.f;
-        if (isEmpty && j != 0) {
-            yrc c = yrc.c(1, 2131232068, uo6.M0(2131751158, null));
-            c.s = true;
-            arrayList.add(c);
-            arrayList.add(yrc.E(null));
-        }
-        if (TextUtils.isEmpty(this.n)) {
-            arrayList.add(yrc.v(uo6.M0(2131751157, null)));
-        }
-        ArrayList arrayList2 = this.e.d;
-        int size = arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList2.get(i3);
-            i3++;
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            if (chat != null && !fh2.n0(chat)) {
-                i2++;
-                if (!TextUtils.isEmpty(this.n)) {
-                    String lowerCase = this.n.toLowerCase();
-                    String M3 = cn.M3(lowerCase);
-                    String lowerCase2 = chat.title.toLowerCase();
-                    String M32 = cn.M3(lowerCase2);
-                    if (!lowerCase2.startsWith(lowerCase) && !hd9.s(" ", lowerCase, lowerCase2) && !M32.startsWith(M3) && !M32.contains(" ".concat(M3))) {
+        int i2;
+        int i3 = 60;
+        long[] jArr = new long[60];
+        int i4 = 0;
+        while (i4 < i3) {
+            int i5 = i4 + 1;
+            int i6 = 2;
+            int i7 = 1;
+            for (int i8 = 2; i8 <= i3; i8++) {
+                if (i3 % i8 == 0 && Math.abs(i8 - i5) < Math.abs(i7 - i5)) {
+                    i7 = i8;
+                }
+            }
+            int i9 = i3 / i7;
+            long j = 0;
+            for (int i10 = 0; i10 < i3; i10 += i9) {
+                j |= 1 << i10;
+            }
+            int i11 = i5 - i7;
+            int abs = Math.abs(i11);
+            int i12 = 0;
+            while (i12 < abs) {
+                int i13 = (((i12 << 1) + 1) * 60) / (abs << 1);
+                int i14 = 0;
+                while (true) {
+                    i = i3;
+                    if (i14 < i3) {
+                        int i15 = 0;
+                        while (i15 < i6) {
+                            if (i15 == 0) {
+                                i2 = i14;
+                            } else {
+                                i2 = -i14;
+                            }
+                            int i16 = ((i13 + i2) + 60) % 60;
+                            long j2 = 1 << i16;
+                            long j3 = j & j2;
+                            if (i11 > 0) {
+                                if (j3 == 0 && (i9 % 2 != 0 || i16 % 2 != 0)) {
+                                    j |= j2;
+                                    z = true;
+                                    break;
+                                }
+                                i15++;
+                                i6 = 2;
+                            } else if (j3 == 0) {
+                                i15++;
+                                i6 = 2;
+                            } else {
+                                j &= ~j2;
+                                z = true;
+                                break;
+                            }
+                        }
+                        z = false;
+                        if (!z) {
+                            i14++;
+                            i3 = i;
+                            i6 = 2;
+                        }
                     }
                 }
-                long j2 = chat.id;
-                yrc yrcVar = new yrc(11);
-                yrcVar.x = true;
-                yrcVar.y = -j2;
-                if (j == j2) {
-                    z = true;
-                } else {
-                    z = false;
+                i12++;
+                i3 = i;
+                i6 = 2;
+            }
+            jArr[i4] = j;
+            i4 = i5;
+        }
+        r = jArr;
+    }
+
+    public ql2() {
+        Choreographer choreographer = Choreographer.getInstance();
+        this.a = choreographer;
+        this.b = new SparseArray();
+        this.c = new bq9(0, false);
+        this.d = new bq9(0, false);
+        this.e = new bq9(0, false);
+        choreographer.postFrameCallback(this);
+    }
+
+    public static void d() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
+        }
+        dld.b("Choreographer60FpsContent must be used on the main thread");
+    }
+
+    public static ql2 e() {
+        d();
+        ql2 ql2Var = s;
+        if (ql2Var == null) {
+            ql2 ql2Var2 = new ql2();
+            s = ql2Var2;
+            return ql2Var2;
+        }
+        return ql2Var;
+    }
+
+    public final void a(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        h(runnable);
+        f(max).c.add(runnable);
+    }
+
+    public final void b(eo eoVar, int i) {
+        d();
+        int max = Math.max(1, Math.min(i, 60));
+        g(eoVar);
+        f(max).b.add(eoVar);
+    }
+
+    public final void c(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        i(runnable);
+        pl2 f = f(max);
+        bq9 bq9Var = f.d;
+        if (bq9Var == null) {
+            bq9Var = new bq9(0, false);
+            f.d = bq9Var;
+        }
+        bq9Var.add(runnable);
+    }
+
+    @Override
+    public final void doFrame(long j) {
+        long j2 = this.h;
+        long j3 = 0;
+        if (j2 == 0) {
+            this.h = j;
+        } else {
+            long j4 = (j - j2) + this.f;
+            this.f = j4;
+            this.h = j;
+            if (j4 >= 16666666) {
+                this.f = j4 % 16666666;
+                bq9 bq9Var = this.d;
+                bq9 bq9Var2 = this.c;
+                bq9 bq9Var3 = this.e;
+                SparseArray sparseArray = this.b;
+                long j5 = 1 << this.n;
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    pl2 pl2Var = (pl2) sparseArray.valueAt(i);
+                    if ((pl2Var.a & j5) != j3) {
+                        bq9 bq9Var4 = pl2Var.d;
+                        if (bq9Var4 != null) {
+                            pl2Var.d = null;
+                            Iterator it = bq9Var4.iterator();
+                            while (it.hasNext()) {
+                                ((Runnable) it.next()).run();
+                            }
+                        }
+                        Iterator it2 = pl2Var.b.iterator();
+                        while (it2.hasNext()) {
+                            eo eoVar = (eo) it2.next();
+                            switch (eoVar.a) {
+                                case 0:
+                                    fo foVar = (fo) eoVar.b;
+                                    int i2 = foVar.T0 + 1;
+                                    foVar.T0 = i2;
+                                    if (i2 > 10) {
+                                        foVar.U0 = true;
+                                    }
+                                    foVar.i();
+                                    if (!foVar.X0) {
+                                        break;
+                                    } else {
+                                        foVar.W0 = true;
+                                        foVar.t();
+                                        break;
+                                    }
+                                case 1:
+                                    Field field = EditTextBoldCursor.I1;
+                                    ((EditTextBoldCursor) eoVar.b).invalidate();
+                                    break;
+                                default:
+                                    qj9 qj9Var = (qj9) eoVar.b;
+                                    int i3 = qj9Var.M0 + 1;
+                                    qj9Var.M0 = i3;
+                                    if (i3 > 10) {
+                                        qj9Var.N0 = true;
+                                    }
+                                    qj9Var.h();
+                                    if (!qj9Var.Q0) {
+                                        break;
+                                    } else {
+                                        qj9Var.P0 = true;
+                                        qj9Var.t();
+                                        break;
+                                    }
+                            }
+                        }
+                        Iterator it3 = pl2Var.c.iterator();
+                        while (it3.hasNext()) {
+                            ((Runnable) it3.next()).run();
+                        }
+                    }
+                    i++;
+                    j3 = 0;
                 }
-                yrcVar.N(z);
-                arrayList.add(yrcVar);
+                Iterator it4 = bq9Var3.iterator();
+                while (it4.hasNext()) {
+                    ((View) it4.next()).invalidate();
+                }
+                Iterator it5 = bq9Var2.iterator();
+                while (it5.hasNext()) {
+                    ((Drawable) it5.next()).invalidateSelf();
+                }
+                bq9Var3.clear();
+                bq9Var2.clear();
+                if (this.n % 2 == 0) {
+                    Iterator it6 = bq9Var.iterator();
+                    while (it6.hasNext()) {
+                        ((Drawable) it6.next()).invalidateSelf();
+                    }
+                    bq9Var.clear();
+                }
+                int i4 = this.n + 1;
+                this.n = i4;
+                if (i4 == 60) {
+                    this.n = 0;
+                }
             }
         }
-        if (TextUtils.isEmpty(this.n) && i2 == 0) {
-            yrc c2 = yrc.c(2, 2131232104, uo6.M0(2131751155, null));
-            c2.r = true;
-            arrayList.add(c2);
+        this.a.postFrameCallback(this);
+    }
+
+    public final pl2 f(int i) {
+        int max = Math.max(1, Math.min(i, 60));
+        SparseArray sparseArray = this.b;
+        pl2 pl2Var = (pl2) sparseArray.get(max);
+        if (pl2Var == null) {
+            pl2 pl2Var2 = new pl2(r[max - 1]);
+            sparseArray.put(max, pl2Var2);
+            return pl2Var2;
         }
-        arrayList.add(yrc.E(null));
-        c4b c4bVar = this.r;
-        if (c4bVar != null) {
-            if (i2 > 5) {
-                i = 0;
-            } else {
-                i = 8;
+        return pl2Var;
+    }
+
+    public final void g(eo eoVar) {
+        d();
+        if (eoVar != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size() && !((pl2) sparseArray.valueAt(i)).b.remove(eoVar)) {
+                    i++;
+                } else {
+                    return;
+                }
             }
-            c4bVar.setVisibility(i);
         }
     }
 
-    @Override
-    public final un9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final CharSequence h0() {
-        return uo6.M0(2131751154, null);
-    }
-
-    @Override
-    public final void i0(yrc yrcVar, View view) {
-        int i = yrcVar.d;
-        avc avcVar = this.h;
-        if (i == 1) {
-            avcVar.a(null);
-            finishFragment();
-        } else if (i == 2) {
-            this.s = true;
-            SharedPreferences g1 = cq7.g1();
-            boolean z = e41.a;
-            presentFragment(new x8(0));
-            g1.edit().putBoolean("channel_intro", true).apply();
-        } else if (yrcVar.a == 12) {
-            finishFragment();
-            avcVar.a(getMessagesController().O0(Long.valueOf(-yrcVar.y)));
+    public final void h(Runnable runnable) {
+        d();
+        if (runnable != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size() && !((pl2) sparseArray.valueAt(i)).c.remove(runnable)) {
+                    i++;
+                } else {
+                    return;
+                }
+            }
         }
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean j0(yrc yrcVar, View view) {
-        return false;
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        if (this.s) {
-            cvc cvcVar = this.e;
-            cvcVar.b = false;
-            cvcVar.e.add(new pl2(this, (byte) 1));
-            this.s = false;
+    public final void i(Runnable runnable) {
+        d();
+        if (runnable != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size()) {
+                    bq9 bq9Var = ((pl2) sparseArray.valueAt(i)).d;
+                    if (bq9Var == null || !bq9Var.remove(runnable)) {
+                        i++;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
         }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

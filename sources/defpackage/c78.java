@@ -1,50 +1,33 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class c78 extends ac6 implements y05 {
-    public final byte b;
-    public final i78 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+public final class c78 extends c4 {
+    public static final Parcelable.Creator<c78> CREATOR = new qrh((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
 
-    public c78(i78 i78Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = i78Var;
+    public c78(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i < 3) {
+            CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+            commonWalletObject2.a = str;
+            this.c = commonWalletObject2;
+            return;
+        }
+        this.c = commonWalletObject;
     }
 
     @Override
-    public final Object invoke() {
-        ?? r3;
-        byte b = this.b;
-        etc etcVar = etc.a;
-        i78 i78Var = this.c;
-        switch (b) {
-            case 0:
-                i78Var.a();
-                return etcVar;
-            case 1:
-                xy4 xy4Var = i78Var.c;
-                if (xy4Var == null) {
-                    lu luVar = i78Var.b;
-                    ListIterator listIterator = luVar.listIterator(luVar.c);
-                    while (true) {
-                        if (listIterator.hasPrevious()) {
-                            r3 = listIterator.previous();
-                            if (((xy4) r3).a) {
-                            }
-                        } else {
-                            r3 = 0;
-                        }
-                    }
-                    xy4Var = r3;
-                }
-                i78Var.c = null;
-                if (xy4Var != null) {
-                    xy4Var.a();
-                }
-                return etcVar;
-            default:
-                i78Var.a();
-                return etcVar;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.k(parcel, 4, this.c, i);
+        g6h.s(parcel, r);
     }
 }

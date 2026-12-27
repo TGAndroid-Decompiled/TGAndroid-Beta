@@ -1,127 +1,94 @@
 package defpackage;
 
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class rn4 extends oa {
-    public final sn4 d;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class rn4 extends na {
+    public View.OnClickListener c;
+    public String d;
+    public String e;
+    public boolean f;
+    public boolean g;
+    public long h;
+    public String i;
+    public short j;
+    public int k;
+    public boolean l;
+    public TL_chatlists.TL_exportedChatlistInvite m;
 
-    public rn4(sn4 sn4Var) {
-        this.d = sn4Var;
+    public static rn4 b(int i, String str, boolean z) {
+        ?? naVar = new na(4, false);
+        naVar.k = i;
+        naVar.d = str;
+        naVar.l = z;
+        return naVar;
     }
 
-    @Override
-    public final boolean D(vo9 vo9Var) {
-        int i = vo9Var.f;
-        if (i != 8 && i != 7) {
-            return false;
+    public static rn4 c(int i, String str, String str2, boolean z) {
+        ?? naVar = new na(1, false);
+        naVar.g = z;
+        naVar.d = str;
+        naVar.i = str2;
+        naVar.j = i;
+        return naVar;
+    }
+
+    public static rn4 d(String str) {
+        int i;
+        if (TextUtils.isEmpty(str)) {
+            i = 3;
+        } else {
+            i = 6;
+        }
+        ?? naVar = new na(i, false);
+        naVar.d = str;
+        return naVar;
+    }
+
+    public final boolean equals(Object obj) {
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
+        if (this != obj) {
+            if (obj != null && rn4.class == obj.getClass()) {
+                rn4 rn4Var = (rn4) obj;
+                int i = this.a;
+                if (i == rn4Var.a) {
+                    if (i == 11) {
+                        if (!TextUtils.equals(this.d, rn4Var.d) || !TextUtils.equals(this.e, rn4Var.e)) {
+                            return false;
+                        }
+                    } else if ((i != 0 && i != 1 && i != 3 && i != 4) || TextUtils.equals(this.d, rn4Var.d)) {
+                        int i2 = this.a;
+                        if (i2 == 0) {
+                            if (this.f != rn4Var.f) {
+                                return false;
+                            }
+                        } else if (i2 == 1) {
+                            if (this.h != rn4Var.h || !TextUtils.equals(this.i, rn4Var.i) || this.j != rn4Var.j) {
+                                return false;
+                            }
+                        } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = rn4Var.m)) {
+                            if (TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
+                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
+                                boolean z = tL_exportedChatlistInvite3.revoked;
+                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = rn4Var.m;
+                                if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != rn4Var.m.peers.size()) {
+                                    return false;
+                                }
+                            } else {
+                                return false;
+                            }
+                        }
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
         }
         return true;
-    }
-
-    public final zn9 F() {
-        return this.d.m1.getAdapter();
-    }
-
-    @Override
-    public final int b() {
-        return this.d.Y1.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((wn4) this.d.Y1.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        F().f();
-    }
-
-    @Override
-    public final void g(int i) {
-        F().g(i + 1);
-    }
-
-    @Override
-    public final void j(int i, int i2) {
-        F().j(i + 1, i2);
-    }
-
-    @Override
-    public final void m(int i, int i2) {
-        F().m(i + 1, i2);
-    }
-
-    @Override
-    public final void n(int i, int i2, Object obj) {
-        F().n(i + 1, i2, obj);
-    }
-
-    @Override
-    public final void p(int i, int i2) {
-        F().p(i + 1, i2);
-    }
-
-    @Override
-    public final void q(int i, int i2) {
-        F().q(i + 1, i2);
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        boolean z;
-        int i2;
-        int i3 = vo9Var.f;
-        View view = vo9Var.a;
-        ArrayList arrayList = this.d.Y1;
-        wn4 wn4Var = (wn4) arrayList.get(i);
-        int i4 = i + 1;
-        if (i4 < arrayList.size() && (i2 = ((wn4) arrayList.get(i4)).a) != 3 && i2 != 6) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i3 == 7) {
-            ((yn4) view).e(wn4Var.m, z);
-        } else if (i3 != 6 && i3 != 3) {
-            if (i3 != 0 && i3 == 8) {
-                nn4 nn4Var = (nn4) view;
-                nn4Var.a.setText(uo6.M0(2131751637, null));
-                if (nn4Var.c != z) {
-                    nn4Var.c = z;
-                    nn4Var.setWillNotDraw(!z);
-                }
-            }
-        } else {
-            m4c m4cVar = (m4c) view;
-            if (i3 == 6) {
-                m4cVar.setFixedSize(0);
-                m4cVar.setText(wn4Var.d);
-                return;
-            }
-            m4cVar.setFixedSize(12);
-            m4cVar.setText("");
-        }
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View m4cVar;
-        sn4 sn4Var = this.d;
-        if (i == 8) {
-            m4cVar = new nn4(sn4Var.getContext());
-            f8c.h(d7c.b5, null, m4cVar);
-        } else if (i == 7) {
-            qn4 qn4Var = new qn4(this, sn4Var.getContext(), sn4Var.a, sn4Var.S1.a);
-            f8c.h(d7c.b5, null, qn4Var);
-            m4cVar = qn4Var;
-        } else if (i != 6 && i != 3) {
-            m4cVar = new me(sn4Var, sn4Var.getContext());
-        } else {
-            m4cVar = new m4c(sn4Var.getContext());
-            f8c.h(d7c.U6, null, m4cVar);
-        }
-        return new vo9(m4cVar);
     }
 }

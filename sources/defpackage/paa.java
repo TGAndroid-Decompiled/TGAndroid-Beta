@@ -1,76 +1,58 @@
 package defpackage;
+public abstract class paa {
+    public final xx7 a;
+    public final int b;
+    public final mt7 c;
+    public boolean d;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class paa {
-    public long a;
-    public boolean b;
-    public int c;
-    public qh7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
-
-    public static paa a(int i, TLRPC.Message message) {
-        ?? obj = new Object();
-        obj.a = qh7.X1(yuc.h(i).e(), message);
-        obj.b = false;
-        obj.c = message.id;
-        obj.d = new qh7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return obj;
+    public paa(cx4 cx4Var, xx7 xx7Var) {
+        this.a = xx7Var;
+        this.c = cx4Var.m;
+        this.b = x9h.b(cx4Var.t);
     }
 
-    public static paa b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        ?? obj = new Object();
-        obj.a = im3.n(saveddialog.peer);
-        obj.b = saveddialog.pinned;
-        obj.c = saveddialog.top_message;
-        obj.f = saveddialog.unread_count;
-        obj.g = saveddialog.read_inbox_max_id;
-        obj.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 < arrayList.size()) {
-                message = (TLRPC.Message) arrayList.get(i2);
-                if (obj.c == message.id) {
-                    break;
+    public static String i(cx4 cx4Var, t06 t06Var) {
+        String str = cx4Var.t;
+        lq2 lq2Var = cx4Var.L;
+        str.getClass();
+        boolean m = vt7.m(str);
+        ?? m06Var = new m06(4);
+        m06Var.f(str);
+        if (m) {
+            m06Var.c("video/hevc");
+            m06Var.c("video/avc");
+        }
+        m06Var.g(t06Var);
+        t06 c = m06Var.h().c();
+        for (int i = 0; i < c.size(); i++) {
+            String str2 = (String) c.get(i);
+            if (t06Var.contains(str2)) {
+                if (m && lq2.h(lq2Var)) {
+                    if (!ka4.f(str2, lq2Var).isEmpty()) {
+                        return str2;
+                    }
+                } else if (!ka4.e(str2).isEmpty()) {
+                    return str2;
                 }
-                i2++;
-            } else {
-                message = null;
-                break;
             }
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            obj.d = new qh7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return obj;
+        return null;
     }
 
-    public final int c() {
-        TLRPC.Message message;
-        qh7 qh7Var = this.d;
-        if (qh7Var != null && (message = qh7Var.k) != null) {
-            if ((message.flags & 32768) != 0) {
-                return message.edit_date;
-            }
-            return message.date;
-        }
-        return this.j;
-    }
+    public abstract lh5 j(l14 l14Var, cx4 cx4Var, int i);
 
-    public final boolean d() {
-        TLRPC.Message message;
-        qh7 qh7Var = this.d;
-        if (qh7Var != null && (message = qh7Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
-            return true;
-        }
+    public abstract te3 k();
+
+    public abstract cx4 l();
+
+    public abstract boolean m();
+
+    public boolean n() {
         return false;
+    }
+
+    public abstract void p();
+
+    public void o() {
     }
 }

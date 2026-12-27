@@ -1,54 +1,20 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tlgen.TLMethod_stickers_changeStickerPosition;
-public final class cnb extends i76 {
-    public int f;
-    public final jnb g;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class cnb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final krd b;
 
-    public cnb(jnb jnbVar) {
-        this.g = jnbVar;
-        this.e = (byte) 15;
-        this.f = -1;
+    public cnb(int i, krd krdVar) {
+        this.a = i;
+        this.b = krdVar;
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2) {
-        int i = vo9Var.f;
-        if (i != 3 && i == vo9Var2.f) {
-            jnb jnbVar = this.g;
-            if (jnbVar.L1 == null) {
-                return false;
-            }
-            int b = vo9Var.b();
-            int b2 = vo9Var2.b();
-            jnbVar.L1.documents.add(b2, jnbVar.L1.documents.remove(b));
-            jnbVar.m1.j(b, b2);
-            this.f = b2;
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void q(vo9 vo9Var, int i) {
-        jnb jnbVar = this.g;
-        if (i == 0 && jnbVar.o1 != null && this.f > 0) {
-            TLMethod_stickers_changeStickerPosition tLMethod_stickers_changeStickerPosition = new TLMethod_stickers_changeStickerPosition();
-            tLMethod_stickers_changeStickerPosition.position = this.f;
-            tLMethod_stickers_changeStickerPosition.sticker = i57.d0(jnbVar.o1, "").document;
-            this.f = -1;
-            jnbVar.o1 = null;
-        } else if (i == 2) {
-            jnbVar.o1 = ((nlb) vo9Var.a).getSticker();
-        }
-    }
-
-    @Override
-    public final void r(vo9 vo9Var) {
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2, int i, int i2, int i3) {
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(ord.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

@@ -1,271 +1,131 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class ya2 extends m42 implements w6c, r28, fg4 {
-    public final ep0 M;
-    public final FrameLayout N;
-    public final ew O;
-    public final a62 P;
-    public final HashSet Q;
-    public final va2 R;
-    public final wa2 S;
-    public final aa4 T;
-    public final q42 U;
-    public final w42 V;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class ya2 implements jhe {
+    public final byte a = 0;
+    public final boolean[] b;
+    public final z71 c;
+    public final boolean d;
+    public final krd e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
+    public final Object i;
+    public final KeyEvent.Callback j;
 
-    public ya2(y42 y42Var, z6c z6cVar, Context context) {
-        super(y42Var, z6cVar, context);
-        this.M = new ep0(0, this, k93.h, 380L, false);
-        this.Q = new HashSet();
-        this.S = new wa2(this, context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.N = frameLayout;
-        q42 q42Var = new q42(this.d, z6cVar, context);
-        this.U = q42Var;
-        w42 w42Var = new w42(context, this.d, new ye1(q42Var, (byte) 21));
-        this.V = w42Var;
-        q42Var.setPadding(cn.M(4.0f), cn.M(4.0f), cn.M(4.0f), cn.M(4.0f));
-        d7 d7Var = new d7(this, (byte) 9);
-        n7 n7Var = q42Var.r;
-        n7Var.addTextChangedListener(d7Var);
-        n7Var.setHint(uo6.M0(2131752599, null));
-        frameLayout.addView(w42Var, eff.g());
-        FrameLayout.LayoutParams d = eff.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
-        ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.W.c;
-        frameLayout.addView(q42Var, d);
-        aa4 aa4Var = new aa4(context, z6cVar);
-        this.T = aa4Var;
-        aa4Var.c();
-        addView(aa4Var, eff.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
-        ew ewVar = new ew(this, context, z6cVar, (byte) 11);
-        this.O = ewVar;
-        ewVar.z1();
-        setBlur3Capture(ewVar);
-        this.r = true;
-        this.n = true;
-        v28.e().h(ewVar, v28.r4, new fj2(this, (byte) 19));
-        ewVar.setClipToPadding(false);
-        getContext();
-        a62 a62Var = new a62(this, cn.M(9.0f), ewVar, (byte) 4);
-        this.P = a62Var;
-        ewVar.setLayoutManager(a62Var);
-        a62Var.P = false;
-        ewVar.setHorizontalScrollBarEnabled(false);
-        ewVar.setVerticalScrollBarEnabled(false);
-        ewVar.setClipToPadding(false);
-        addView(ewVar, eff.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-        va2 va2Var = new va2(this, context);
-        this.R = va2Var;
-        ewVar.setAdapter(va2Var);
-        f8c.l(ewVar, 21, d7c.u5, z6cVar);
-        ewVar.setOnItemClickListener(new t(this, (byte) 10));
-        ewVar.setOnScrollListener(new x(this, (byte) 24));
-        FrameLayout.LayoutParams e = eff.e(-1, 60, 51);
-        ((ViewGroup.MarginLayoutParams) e).height += this.d.W.c;
-        addView(frameLayout, e);
-        d0();
-    }
-
-    public static int c0(ya2 ya2Var) {
-        return ya2Var.getCurrentTop();
-    }
-
-    public int getCurrentTop() {
-        ew ewVar = this.O;
-        if (ewVar.getChildCount() != 0) {
-            int i = 0;
-            View childAt = ewVar.getChildAt(0);
-            en9 en9Var = (en9) ewVar.J(childAt);
-            if (en9Var != null) {
-                int paddingTop = ewVar.getPaddingTop();
-                if (en9Var.b() == 0 && childAt.getTop() >= 0) {
-                    i = childAt.getTop();
-                }
-                return paddingTop - i;
-            }
-            return -1000;
-        }
-        return -1000;
+    public ya2(String str, String[] strArr, ImageView imageView, krd krdVar, boolean z, int[] iArr, z71 z71Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
+        this.f = str;
+        this.g = strArr;
+        this.h = imageView;
+        this.e = krdVar;
+        this.d = z;
+        this.i = iArr;
+        this.c = z71Var;
+        this.j = horizontalScrollView;
+        this.b = zArr;
     }
 
     @Override
-    public final void M(int i, int i2) {
-        int i3;
-        y42 y42Var = this.d;
-        if (y42Var.B2.J() > cn.M(20.0f)) {
-            i3 = cn.M(8.0f);
-            y42Var.M = false;
-        } else {
-            if (y42Var.l()) {
-                i3 = (int) (i2 / 3.5f);
-            } else {
-                i3 = (i2 / 5) << 1;
-            }
-            y42Var.M = true;
-        }
-        this.O.y1(0, i3 + y42Var.W.c, 0, this.f);
-    }
-
-    @Override
-    public final void T(m42 m42Var) {
-        this.P.g1(0, 0);
-    }
-
-    @Override
-    public final void V() {
-        this.O.E0(0);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.O7));
-        hashSet.add(Integer.valueOf(d7c.N7));
-        hashSet.add(Integer.valueOf(d7c.M7));
-        hashSet.add(Integer.valueOf(d7c.L7));
-        hashSet.add(Integer.valueOf(d7c.K7));
-        hashSet.add(Integer.valueOf(d7c.J7));
-        hashSet.add(Integer.valueOf(d7c.I7));
-        hashSet.add(Integer.valueOf(d7c.D7));
-        hashSet.add(Integer.valueOf(d7c.k5));
-        hashSet.add(Integer.valueOf(d7c.X6));
-        hashSet.add(Integer.valueOf(d7c.c6));
-    }
-
-    public final void d0() {
-        boolean z;
-        int i = 0;
-        if (this.O.getAdapter().b() == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!z) {
-            i = 8;
-        }
-        this.T.setVisibility(i);
-        e0();
-    }
-
-    public final void e0() {
-        View childAt;
-        aa4 aa4Var = this.T;
-        if (aa4Var.getVisibility() != 0 || (childAt = this.O.getChildAt(0)) == null) {
-            return;
-        }
-        aa4Var.setTranslationY((childAt.getTop() + (aa4Var.getMeasuredHeight() - getMeasuredHeight())) / 2);
-    }
-
-    @Override
-    public int getCurrentItemTop() {
+    public final void a(Object obj, Object obj2) {
         int i;
-        ew ewVar = this.O;
-        if (ewVar.getChildCount() <= 0) {
-            return Integer.MAX_VALUE;
-        }
-        View childAt = ewVar.getChildAt(0);
-        en9 en9Var = (en9) ewVar.J(childAt);
-        int top = (childAt.getTop() - this.d.W.c) - cn.M(8.0f);
-        if (top > 0 && en9Var != null && en9Var.b() == 0) {
-            i = top;
-        } else {
-            i = 0;
-        }
-        ep0 ep0Var = this.M;
-        if (top >= 0 && en9Var != null && en9Var.b() == 0) {
-            ep0Var.a(false, true);
-        } else {
-            ep0Var.a(true, true);
-            top = i;
-        }
-        this.N.setTranslationY(top);
-        return cn.M(12.0f) + top;
-    }
-
-    @Override
-    public int getFirstOffset() {
-        return cn.M(4.0f) + getListTopPadding();
-    }
-
-    @Override
-    public int getListTopPadding() {
-        return this.O.getPaddingTop();
-    }
-
-    @Override
-    public int getSelectedItemsCount() {
-        return 0;
-    }
-
-    @Override
-    public ArrayList<h8c> getThemeDescriptions() {
-        ArrayList<h8c> arrayList = new ArrayList<>();
-        arrayList.add(new h8c(this.T, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.W6));
-        arrayList.add(new h8c(this.T, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.b6));
-        int i = d7c.k5;
-        arrayList.add(new h8c(this.O, 0, new Class[]{xa2.class}, new String[]{"nameTextView"}, (Drawable[]) null, (g8c) null, i));
-        return arrayList;
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.T);
-        super.j(arrayList);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        e0();
-    }
-
-    @Override
-    public final boolean s() {
-        if (this.U.h()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-    }
-
-    public void setupBlurredSearchField(jo0 jo0Var) {
-        q42 q42Var = this.U;
-        if (q42Var != null) {
-            q42Var.setupBlurredBackground(jo0Var.c(q42Var, che.a(this.c), false));
-        }
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        if (i == 0) {
-            this.V.setFadeAlpha(f);
+        CharSequence V;
+        byte b = this.a;
+        krd krdVar = this.e;
+        KeyEvent.Callback callback = this.j;
+        Object obj3 = this.i;
+        Object obj4 = this.h;
+        boolean z = this.d;
+        z71 z71Var = this.c;
+        Object obj5 = this.g;
+        Object obj6 = this.f;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                ImageView imageView = (ImageView) obj4;
+                int[] iArr = (int[]) obj3;
+                HorizontalScrollView horizontalScrollView = (HorizontalScrollView) callback;
+                Bitmap bitmap = (Bitmap) obj;
+                Boolean bool = (Boolean) obj2;
+                if (TextUtils.equals((String) obj6, ((String[]) obj5)[0])) {
+                    if (bool.booleanValue()) {
+                        qsd.s(imageView, ord.k7, krdVar, PorterDuff.Mode.SRC_IN);
+                        if (!z) {
+                            int i2 = -iArr[0];
+                            iArr[0] = i2;
+                            an.F3(i2, imageView, null);
+                        }
+                    } else {
+                        qsd.s(imageView, ord.A6, krdVar, PorterDuff.Mode.SRC_IN);
+                    }
+                    if (bitmap != null) {
+                        imageView.setImageBitmap(bitmap);
+                    }
+                    z71Var.setEnabled(!bool.booleanValue());
+                    if (bitmap != null) {
+                        i = 0;
+                    } else {
+                        i = 8;
+                    }
+                    horizontalScrollView.setVisibility(i);
+                    zArr[0] = bool.booleanValue();
+                    return;
+                }
+                return;
+            default:
+                tg5 tg5Var = (tg5) obj6;
+                boolean[] zArr2 = (boolean[]) obj5;
+                c cVar = (c) obj4;
+                TextView textView = (TextView) obj3;
+                uy7 uy7Var = (uy7) callback;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str = (String) obj2;
+                if (!zArr[0] && !tg5Var.m && !tg5Var.n) {
+                    boolean z2 = tg5Var.p;
+                    zArr2[0] = z2;
+                    z71Var.setEnabled(z2);
+                    if (zArr2[0]) {
+                        if (!z) {
+                            SpannableStringBuilder t = c.t(wallettransaction.fee, true);
+                            CharSequence s = cVar.s(wallettransaction.fee, true);
+                            if (TextUtils.isEmpty(s)) {
+                                V = qo6.V(null, null, 2131742562, t);
+                            } else {
+                                V = qo6.V(null, null, 2131742561, t, s);
+                            }
+                            textView.setText(V);
+                            return;
+                        }
+                        return;
+                    }
+                    if (str == null) {
+                        str = qo6.M0(2131742346, null);
+                        wg5.m("preview", str);
+                    }
+                    x51.d0(str, uy7Var.H, krdVar);
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void updateColors() {
-    }
-
-    @Override
-    public final void x() {
-    }
-
-    @Override
-    public final void u0(float f, int i) {
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+    public ya2(boolean[] zArr, tg5 tg5Var, boolean[] zArr2, z71 z71Var, boolean z, c cVar, TextView textView, uy7 uy7Var, krd krdVar) {
+        this.b = zArr;
+        this.f = tg5Var;
+        this.g = zArr2;
+        this.c = z71Var;
+        this.d = z;
+        this.h = cVar;
+        this.i = textView;
+        this.j = uy7Var;
+        this.e = krdVar;
     }
 }

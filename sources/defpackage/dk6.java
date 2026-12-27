@@ -1,8 +1,10 @@
 package defpackage;
-public interface dk6 {
-    int b(boolean z);
+public final class dk6 {
+    public final ck6 a;
+    public final int b;
 
-    int getHeight();
-
-    int getWidth();
+    public dk6(ck6 ck6Var, int i) {
+        this.a = ck6Var;
+        this.b = i;
+    }
 }

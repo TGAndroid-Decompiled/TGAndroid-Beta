@@ -1,108 +1,215 @@
 package defpackage;
 
 import android.net.Uri;
-import j$.util.Objects;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.io.Serializable;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 public final class y57 {
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Uri a;
-    public final String b;
-    public final v57 c;
-    public final p57 d;
-    public final List e;
-    public final String f;
-    public final x06 g;
-    public final long h;
+    public long a;
+    public Object b;
+    public Object c;
+    public Serializable d;
+    public Object e;
+    public Object f = new z57();
+    public Object g = new c67();
+    public Object h = Collections.EMPTY_LIST;
+    public Object i;
+    public Object j;
+    public Object k;
+    public Object l;
+    public Object m;
 
-    static {
-        String str = swc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
-        o = "6";
-        p = "7";
+    public y57() {
+        vv4 vv4Var = t06.b;
+        this.i = tq9.e;
+        this.l = new e67();
+        this.m = h67.d;
+        this.a = -9223372036854775807L;
     }
 
-    public y57(Uri uri, String str, v57 v57Var, p57 p57Var, List list, String str2, x06 x06Var, long j2) {
-        this.a = uri;
-        this.b = lt7.n(str);
-        this.c = v57Var;
-        this.d = p57Var;
-        this.e = list;
-        this.f = str2;
-        this.g = x06Var;
-        v06 p2 = x06.p();
-        for (int i2 = 0; i2 < x06Var.size(); i2++) {
-            c67 c67Var = (c67) x06Var.get(i2);
-            ?? obj = new Object();
-            obj.a = c67Var.a;
-            obj.b = c67Var.b;
-            obj.c = c67Var.c;
-            obj.d = c67Var.d;
-            obj.e = c67Var.e;
-            obj.f = c67Var.f;
-            obj.g = c67Var.g;
-            p2.c(new c67(obj));
+    public static void b(y57 y57Var) {
+        SparseIntArray sparseIntArray = (SparseIntArray) y57Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < ((ArrayList) y57Var.d).size(); i++) {
+            sparseIntArray.put(((Integer) ((ArrayList) y57Var.d).get(i)).intValue(), i);
         }
-        p2.g();
-        this.h = j2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof y57) {
-                y57 y57Var = (y57) obj;
-                if (this.a.equals(y57Var.a) && Objects.equals(this.b, y57Var.b) && Objects.equals(this.c, y57Var.c) && Objects.equals(this.d, y57Var.d) && this.e.equals(y57Var.e) && Objects.equals(this.f, y57Var.f) && this.g.equals(y57Var.g) && this.h == y57Var.h) {
-                    return true;
-                }
-                return false;
+    public final l67 a() {
+        boolean z;
+        g67 g67Var;
+        c67 c67Var = (c67) this.g;
+        if (c67Var.b != null && c67Var.a == null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        i4h.q(z);
+        Uri uri = (Uri) this.e;
+        d67 d67Var = null;
+        if (uri != null) {
+            String str = (String) this.c;
+            c67 c67Var2 = (c67) this.g;
+            if (c67Var2.a != null) {
+                d67Var = new d67(c67Var2);
             }
-            return false;
+            g67Var = new g67(uri, str, d67Var, (x57) this.j, (List) this.h, (String) this.d, (t06) this.i, this.a);
+        } else {
+            g67Var = null;
         }
-        return true;
+        String str2 = (String) this.b;
+        if (str2 == null) {
+            str2 = "";
+        }
+        String str3 = str2;
+        z57 z57Var = (z57) this.f;
+        z57Var.getClass();
+        ?? a67Var = new a67(z57Var);
+        e67 e67Var = (e67) this.l;
+        e67Var.getClass();
+        f67 f67Var = new f67(e67Var);
+        t67 t67Var = (t67) this.k;
+        if (t67Var == null) {
+            t67Var = t67.M;
+        }
+        return new l67(str3, a67Var, g67Var, f67Var, t67Var, (h67) this.m);
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+    public final void c() {
+        i();
+        ((ArrayList) this.d).clear();
+        ((SparseIntArray) this.e).clear();
+        ((vmh) this.f).evictAll();
+        ((ArrayList) this.g).clear();
+        ((lq9) this.i).removeCallbacks((u34) this.j);
+        ((ArrayDeque) this.h).clear();
+        BasePendingResult basePendingResult = (BasePendingResult) this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
         }
-        int i3 = (hashCode4 + hashCode) * 31;
-        v57 v57Var = this.c;
-        if (v57Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = v57Var.hashCode();
+        BasePendingResult basePendingResult2 = (BasePendingResult) this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
         }
-        int i4 = (i3 + hashCode2) * 31;
-        p57 p57Var = this.d;
-        if (p57Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = p57Var.hashCode();
+        g();
+        f();
+    }
+
+    public final void d() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        g4h.e("Must be called from the main thread.");
+        if (this.a != 0 && (basePendingResult = (BasePendingResult) this.l) == null) {
+            if (basePendingResult != null) {
+                basePendingResult.c();
+                this.l = null;
+            }
+            BasePendingResult basePendingResult3 = (BasePendingResult) this.k;
+            if (basePendingResult3 != null) {
+                basePendingResult3.c();
+                this.k = null;
+            }
+            fr9 fr9Var = (fr9) this.c;
+            fr9Var.getClass();
+            g4h.e("Must be called from the main thread.");
+            if (!fr9Var.w()) {
+                basePendingResult2 = fr9.t();
+            } else {
+                cif cifVar = new cif(fr9Var);
+                fr9.x(cifVar);
+                basePendingResult2 = cifVar;
+            }
+            this.l = basePendingResult2;
+            basePendingResult2.i(new ehh(this, (byte) 0));
         }
-        int hashCode5 = (this.e.hashCode() + ((i4 + hashCode3) * 31)) * 31;
-        String str2 = this.f;
-        if (str2 != null) {
-            i2 = str2.hashCode();
+    }
+
+    public final long e() {
+        int i;
+        ld7 e = ((fr9) this.c).e();
+        if (e != null) {
+            MediaInfo mediaInfo = e.a;
+            if (mediaInfo == null) {
+                i = -1;
+            } else {
+                i = mediaInfo.b;
+            }
+            int i2 = e.e;
+            int i3 = e.f;
+            int i4 = e.x;
+            if (i2 == 1) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            return 0L;
+                        }
+                    } else if (i != 2) {
+                        return 0L;
+                    }
+                }
+                if (i4 == 0) {
+                    return 0L;
+                }
+            }
+            return e.b;
         }
-        return (int) (((this.g.hashCode() + ((hashCode5 + i2) * 31)) * 31 * 31) + this.h);
+        return 0L;
+    }
+
+    public final void f() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void i() {
+        synchronized (((Set) this.m)) {
+            Iterator it = ((Set) this.m).iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
     }
 }

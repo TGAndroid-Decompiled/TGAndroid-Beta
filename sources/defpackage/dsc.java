@@ -1,15 +1,23 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class dsc extends csc {
-    public dsc(String str) {
-        super(str.replace((char) 8238, ' '), (v5c) null);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class dsc extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.authorizations.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setTypeface(cn.o());
-        textPaint.setUnderlineText(false);
+    public final String getName() {
+        return "account.getAuthorizations";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-484392616);
     }
 }

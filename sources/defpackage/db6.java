@@ -1,68 +1,32 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class db6 implements jz3 {
-    public final byte a;
-    public final FrameLayout b;
-    public final boolean c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class db6 extends tb8 {
+    private Path r3;
+    public final bt8 s3;
 
-    public db6(FrameLayout frameLayout, boolean z, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = z;
+    public db6(bt8 bt8Var, Context context) {
+        super(context);
+        this.s3 = bt8Var;
+        this.r3 = new Path();
     }
 
     @Override
-    public final void a(h8b h8bVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        int i = 8;
-        boolean z2 = this.c;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                wb6 wb6Var = (wb6) frameLayout;
-                qb8 qb8Var = wb6Var.Z0;
-                if (h8bVar == wb6Var.k1) {
-                    wb6Var.k1 = null;
-                    if (!z2) {
-                        qb8Var.setVisibility(8);
-                    }
-                    qb8Var.setMaskProvider(null);
-                    return;
-                }
-                return;
-            case 1:
-                wb6 wb6Var2 = (wb6) frameLayout;
-                ib6 ib6Var = wb6Var2.l1;
-                if (h8bVar == wb6Var2.r1) {
-                    wb6Var2.r1 = null;
-                    if (!z2) {
-                        ib6Var.setVisibility(8);
-                        vm8.e(wb6Var2.u1).g();
-                        ib6Var.getAdapter().f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                xe7 xe7Var = (xe7) frameLayout;
-                if (!z) {
-                    xe7Var.P = null;
-                    if (!z2) {
-                        i = 0;
-                    }
-                    xe7Var.setVisibility(i);
-                    if (xe7Var.S && z2) {
-                        xe7Var.S = false;
-                        xe7Var.b.setLayoutManager(xe7Var.getNeededLayoutManager());
-                        xe7Var.N = true;
-                        xe7Var.o(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        bt8 bt8Var = this.s3;
+        barView = bt8Var.getBarView();
+        RectF rectF = an.P;
+        rectF.set(an.Y1(bt8Var.s1, barView.getLeft() - getLeft(), 0), an.Y1(bt8Var.s1, barView.getTop() - getTop(), 0), an.Y1(bt8Var.s1, barView.getRight() - getLeft(), getWidth()), an.Y1(bt8Var.s1, barView.getBottom() - getTop(), getHeight()));
+        this.r3.rewind();
+        this.r3.addRoundRect(rectF, an.M(32.0f), an.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.r3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

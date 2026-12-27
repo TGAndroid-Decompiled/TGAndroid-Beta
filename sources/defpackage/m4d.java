@@ -1,18 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface m4d {
-    void I();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class m4d extends TLMethod {
+    public TLRPC.InputUser admin_id;
+    public TLRPC.InputPeer peer;
 
-    void a(float f);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
 
-    boolean b();
+    @Override
+    public final String getName() {
+        return "messages.deleteRevokedExportedChatInvites";
+    }
 
-    void d(int i, boolean z);
-
-    void e();
-
-    boolean j(int i);
-
-    void x(ArrayList arrayList);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1452833749);
+        this.peer.serializeToStream(outputSerializedData);
+        this.admin_id.serializeToStream(outputSerializedData);
+    }
 }

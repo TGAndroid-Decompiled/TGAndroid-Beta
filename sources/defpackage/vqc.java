@@ -1,32 +1,46 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class vqc implements Runnable {
-    public final byte a;
-    public final TwoStepVerificationActivity b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class vqc extends TLObject {
+    private int flags;
+    public ArrayList<TL_wallet.nftItem> items;
+    public String next_offset;
 
-    public vqc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    @Override
+    public final String getName() {
+        return "wallet.nftItems";
     }
 
     @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                twoStepVerificationActivity.L0();
-                return;
-            default:
-                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
-                    editTextBoldCursor.requestFocus();
-                    cn.I3(twoStepVerificationActivity.r);
-                    return;
-                }
-                return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.items = Vector.deserialize(inputSerializedData, new npc((byte) 10), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(2035107951);
+        int i = this.flags;
+        if (this.next_offset != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.items);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
         }
     }
 }

@@ -1,20 +1,30 @@
 package defpackage;
+public final class fwf extends jee {
+    public static final Object c = new Object();
+    public Object b;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fwf extends c4 {
-    public static final Parcelable.Creator<fwf> CREATOR = new grf((byte) 13);
-    public final PendingIntent a;
-
-    public fwf(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public fwf(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 1, this.a, i);
-        nlf.s(parcel, r);
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        ye5.p();
+        return null;
     }
 }

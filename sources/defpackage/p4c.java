@@ -1,17 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class p4c extends c4 {
-    public static final Parcelable.Creator<p4c> CREATOR = new w8f((byte) 16);
-    public String a;
-    public String b;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
+public enum p4c implements TLEnum {
+    inputPrivacyKeyAbout(941870144),
+    inputPrivacyKeyAddedByPhone(-786326563),
+    inputPrivacyKeyBirthday(-698740276),
+    inputPrivacyKeyChatInvite(-1107622874),
+    inputPrivacyKeyForwards(-1529000952),
+    inputPrivacyKeyNoPaidMessages(-1111124044),
+    inputPrivacyKeyPhoneCall(-88417185),
+    inputPrivacyKeyPhoneNumber(55761658),
+    inputPrivacyKeyPhoneP2P(-610373422),
+    inputPrivacyKeyProfilePhoto(1461304012),
+    inputPrivacyKeySavedMusic(1304334886),
+    inputPrivacyKeyStarGiftsAutoSave(-512548031),
+    inputPrivacyKeyStatusTimestamp(1335282456),
+    inputPrivacyKeyVoiceMessages(-1360618136);
+    
+    private final int constructor;
+
+    p4c(int i) {
+        this.constructor = i;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.s(parcel, r);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

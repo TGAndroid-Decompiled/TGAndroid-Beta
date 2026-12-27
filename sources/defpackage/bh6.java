@@ -1,69 +1,20 @@
 package defpackage;
 
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_payments_assignPlayMarketTransaction;
-import org.telegram.ui.ActionBar.e;
-public final class bh6 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+public final class bh6 implements View.OnClickListener {
+    public final ch6 a;
 
-    public bh6(int i, TLRPC.TL_error tL_error, e eVar, TLMethod_payments_assignPlayMarketTransaction tLMethod_payments_assignPlayMarketTransaction) {
-        this.a = (byte) 21;
-        this.b = i;
-        this.c = tL_error;
-        this.d = eVar;
-        this.e = tLMethod_payments_assignPlayMarketTransaction;
-    }
-
-    private final void a() {
-        TLRPC.UserFull userFull = (TLRPC.UserFull) this.c;
-        tw0 tw0Var = (tw0) this.d;
-        TLRPC.User user = (TLRPC.User) this.e;
-        if (userFull == null) {
-            tw0Var.a(Boolean.FALSE, "cancelled");
-        } else {
-            mua.b(this.b, user, userFull, tw0Var);
-        }
+    public bh6(ch6 ch6Var) {
+        this.a = ch6Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bh6.run():void");
-    }
-
-    public bh6(wua wuaVar, sua suaVar, int i, ArrayList arrayList) {
-        this.a = (byte) 29;
-        this.c = wuaVar;
-        this.e = suaVar;
-        this.b = i;
-        this.d = arrayList;
-    }
-
-    public bh6(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-    }
-
-    public bh6(Object obj, Object obj2, int i, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
-        this.e = obj3;
-    }
-
-    public bh6(Object obj, Object obj2, Object obj3, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
+    public final void onClick(View view) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(((nb) view.getParent()).getCurrentChannel());
+        kh6 kh6Var = this.a.c;
+        int i = kh6.Q2;
+        kh6Var.k1(arrayList);
     }
 }

@@ -1,61 +1,42 @@
 package defpackage;
-public abstract class nve {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (obj instanceof nve) {
-            byte[] bArr = ((ive) this).b;
-            int length = bArr.length << 3;
-            byte[] bArr2 = ((ive) ((nve) obj)).b;
-            if (length == (bArr2.length << 3)) {
-                if (bArr.length == bArr2.length) {
-                    z = true;
-                    for (int i = 0; i < bArr.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        z &= z2;
-                    }
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    return true;
-                }
-            }
-        }
-        return false;
+import android.view.View;
+public final class nve implements gz3 {
+    public final byte a;
+    public final tve b;
+
+    public nve(tve tveVar, byte b) {
+        this.a = b;
+        this.b = tveVar;
     }
 
-    public final int hashCode() {
-        byte[] bArr = ((ive) this).b;
-        if ((bArr.length << 3) >= 32) {
-            int length = bArr.length;
-            if (length >= 4) {
-                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
-            }
-            qac.g(psf.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
-            return 0;
+    @Override
+    public final void a(z8b z8bVar, float f, float f2) {
+        byte b = this.a;
+        tve tveVar = this.b;
+        switch (b) {
+            case 0:
+                tveVar.C = f;
+                tveVar.a.invalidate();
+                return;
+            case 1:
+                tveVar.c0 = f;
+                jk2 jk2Var = tveVar.a;
+                jk2Var.invalidate();
+                if (jk2Var.getParent() instanceof View) {
+                    ((View) jk2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                tveVar.a0 = f;
+                jk2 jk2Var2 = tveVar.a;
+                jk2Var2.invalidate();
+                if (jk2Var2.getParent() instanceof View) {
+                    ((View) jk2Var2.getParent()).invalidate();
+                    return;
+                }
+                return;
         }
-        int i = bArr[0] & 255;
-        for (int i2 = 1; i2 < bArr.length; i2++) {
-            i |= (bArr[i2] & 255) << (i2 << 3);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        byte[] bArr = ((ive) this).b;
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            char[] cArr = a;
-            sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & 15]);
-        }
-        return sb.toString();
     }
 }

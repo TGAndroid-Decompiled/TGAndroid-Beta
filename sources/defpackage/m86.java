@@ -1,19 +1,22 @@
 package defpackage;
-public final class m86 extends i86 {
-    public final s86 e;
-
-    public m86(s86 s86Var) {
-        this.e = s86Var;
-    }
+public final class m86 extends w15 implements m15 {
+    public static final m86 a = new w15(3, n86.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        n86 n86Var = (n86) obj;
+        if (obj2 == null) {
+            int i = n86.c;
+            do {
+                v = n86Var.v();
+                if (!(v instanceof n16)) {
+                    throw null;
+                }
+            } while (n86Var.K(v) < 0);
+            xyg.c(n86Var, true, new yq6());
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

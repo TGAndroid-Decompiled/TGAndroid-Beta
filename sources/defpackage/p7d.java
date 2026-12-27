@@ -1,33 +1,38 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class p7d implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final TLRPC.Updates c;
-    public final long d;
+public final class p7d extends TLMethod {
+    public TLRPC.InputUser bot;
+    public String id;
 
-    public p7d(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = updates;
-        this.d = j;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-11046771 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.peer_types = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (pmc) TLObject.TLdeserialize("messages.preparedInlineMessage", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TLRPC.Updates updates = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$49(updates, j);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$41(updates, j);
-                return;
-        }
+    public final String getName() {
+        return "messages.getPreparedInlineMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2055291464);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.id);
     }
 }

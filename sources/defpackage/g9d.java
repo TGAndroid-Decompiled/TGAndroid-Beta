@@ -1,25 +1,28 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class g9d extends CharacterStyle implements UpdateAppearance {
-    public final byte a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class g9d extends TLMethod {
+    public int max_date;
+    public l4c peer;
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(j9d.S3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
-                return;
-            default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(x9d.e2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
-                return;
-        }
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.readEncryptedHistory";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2135648522);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_date);
     }
 }

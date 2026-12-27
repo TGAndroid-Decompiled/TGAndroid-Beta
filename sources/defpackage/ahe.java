@@ -1,17 +1,21 @@
 package defpackage;
-public final class ahe implements k68 {
-    public static final ahe a = new Object();
+public final class ahe implements Runnable {
+    public final byte a;
+    public final bhe b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+    public ahe(bhe bheVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = bheVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ahe.run():void");
     }
 }

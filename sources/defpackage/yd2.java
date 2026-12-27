@@ -1,39 +1,32 @@
 package defpackage;
+public final class yd2 implements Runnable {
+    public final byte a;
+    public final le2 b;
 
-import org.telegram.messenger.ImageReceiver;
-public final class yd2 extends gc2 {
-    @Override
-    public ImageReceiver getAvatarImage() {
-        return null;
+    public yd2(le2 le2Var, byte b) {
+        this.a = b;
+        this.b = le2Var;
     }
 
     @Override
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override
-    public ih7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override
-    public ee2 getItemType() {
-        return ee2.H;
-    }
-
-    @Override
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override
-    public final w71 k0() {
-        return new m55(this, getCurrentAccount(), getResourcesProvider());
+    public final void run() {
+        byte b = this.a;
+        le2 le2Var = this.b;
+        switch (b) {
+            case 0:
+                df dfVar = le2Var.r;
+                if (dfVar != null) {
+                    dfVar.setOnCancelListener(new tu0(le2Var, (byte) 7));
+                    le2Var.showDialog(le2Var.r);
+                    return;
+                }
+                return;
+            case 1:
+                le2Var.getMessagesController().j3(0, le2Var.I, true);
+                return;
+            default:
+                le2Var.getMessagesController().j3(0, le2Var.I, true);
+                return;
+        }
     }
 }

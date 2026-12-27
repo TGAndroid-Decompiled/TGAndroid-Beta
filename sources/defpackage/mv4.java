@@ -1,21 +1,23 @@
 package defpackage;
-public final class mv4 extends w13 {
-    public Object a;
-    public int b;
-    public final yi4 c;
-    public yi4 d;
-    public hv4 e;
-    public g9a f;
 
-    public mv4(yi4 yi4Var, v13 v13Var) {
-        super(v13Var);
-        this.c = yi4Var;
+import java.io.Serializable;
+public final class mv4 implements dv4 {
+    public final byte a = 0;
+    public final dv4 b;
+    public final Serializable c;
+
+    public mv4(dv4 dv4Var, zp9 zp9Var) {
+        this.b = dv4Var;
+        this.c = zp9Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.e(null, this);
+    public final java.lang.Object c(java.lang.Object r10, defpackage.p13 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mv4.c(java.lang.Object, p13):java.lang.Object");
+    }
+
+    public mv4(sc3 sc3Var, dv4 dv4Var) {
+        this.c = sc3Var;
+        this.b = dv4Var;
     }
 }

@@ -1,15 +1,43 @@
 package defpackage;
 
-import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class ro2 implements AutoCloseable {
-    public final PrismaHighlighter a;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class ro2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
 
-    public ro2(PrismaHighlighter prismaHighlighter) {
-        this.a = prismaHighlighter;
+    public ro2(String str, String str2, boolean z) {
+        int length;
+        int i;
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        if (str2 == null) {
+            length = 0;
+        } else {
+            length = str2.length();
+        }
+        x39 x39Var = uo2.a;
+        if (length > 120) {
+            i = 5;
+        } else if (length > 50) {
+            i = 3;
+        } else {
+            i = 2;
+        }
+        this.c = i;
     }
 
     @Override
-    public final void close() {
-        this.a.close();
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(an.M(pxa.S0 - this.c));
+        }
+        textPaint.setColor(ord.v0(null, ord.Pc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

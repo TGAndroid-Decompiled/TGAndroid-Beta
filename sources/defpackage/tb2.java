@@ -1,65 +1,50 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public abstract class tb2 {
-    public static volatile int c;
-    public static boolean d;
-    public static long e;
-    public static TextPaint f;
-    public static Paint g;
-    public static final ArrayList a = new ArrayList(2);
-    public static final WeakHashMap b = new WeakHashMap();
-    public static final RectF h = new RectF();
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class tb2 implements r90 {
+    public final o8[] a;
+    public final wb2 b;
 
-    public static void a(android.view.View r32, android.graphics.Canvas r33, int r34, defpackage.qh7 r35, defpackage.ho r36, org.telegram.messenger.ImageReceiver r37, int r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tb2.a(android.view.View, android.graphics.Canvas, int, qh7, ho, org.telegram.messenger.ImageReceiver, int):void");
+    public tb2(wb2 wb2Var, o8[] o8VarArr) {
+        this.b = wb2Var;
+        this.a = o8VarArr;
     }
 
-    public static boolean b(File file) {
-        if (file != null && file.exists() && file.length() > 0) {
-            String name = file.getName();
-            if (!name.endsWith(".temp") && !name.endsWith(".preload")) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static void c(boolean z) {
-        int i = c;
-        if (z) {
-            c = i + 1;
-        } else {
-            c = Math.max(0, i - 1);
+    @Override
+    public final void dismiss() {
+        o8 o8Var = this.a[0];
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
-    public static void d() {
-        b.clear();
-        ArrayList arrayList = a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            sb2 sb2Var = (sb2) arrayList.remove(size);
-            sb2Var.a();
-            View view = sb2Var.a;
-            if (view.isAttachedToWindow()) {
-                view.invalidate();
+    @Override
+    public final void o(int i, int i2) {
+        int i3;
+        rx1 rx1Var = this.b.K;
+        if (rx1Var != null) {
+            rx1Var.getMessagesController().c5(i, rx1Var.a());
+            TLRPC.ChatFull chatFull = rx1Var.y8;
+            TLRPC.UserFull userFull = rx1Var.z8;
+            if (userFull != null || chatFull != null) {
+                rx1Var.o6();
+                UndoView undoView = rx1Var.R3;
+                if (undoView != null) {
+                    long a = rx1Var.a();
+                    TLRPC.User j = rx1Var.j();
+                    if (userFull != null) {
+                        i3 = userFull.ttl_period;
+                    } else {
+                        i3 = chatFull.ttl_period;
+                    }
+                    undoView.k(a, i2, j, Integer.valueOf(i3), null, null);
+                }
             }
         }
     }
 
-    public static void e(View view) {
-        b.remove(view);
-        ArrayList arrayList = a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((sb2) arrayList.get(size)).a == view) {
-                ((sb2) arrayList.remove(size)).a();
-            }
-        }
+    @Override
+    public final void r() {
     }
 }

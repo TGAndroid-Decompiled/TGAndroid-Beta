@@ -1,29 +1,19 @@
 package defpackage;
 public final class ph7 {
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final String f;
-
-    public ph7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
-        boolean z4;
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = z2;
-        if (z && z3) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        this.e = z4;
-        this.f = str;
-    }
-
-    public ph7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public wf2 m;
+    public float n;
+    public boolean o;
+    public boolean p;
 }

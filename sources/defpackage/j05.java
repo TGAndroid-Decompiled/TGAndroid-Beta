@@ -1,57 +1,27 @@
 package defpackage;
+public final class j05 {
+    public final cx4 a;
+    public final long b;
 
-import android.util.SparseArray;
-public final class j05 implements iga {
-    public final SparseArray a;
-    public final SparseArray b;
-    public final long c;
-    public final long d;
-    public final int e;
-
-    public j05(SparseArray sparseArray, SparseArray sparseArray2, long j, long j2, int i) {
-        this.a = sparseArray;
-        this.b = sparseArray2;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-    }
-
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final hga f(long j) {
-        SparseArray sparseArray = this.a;
-        int i = this.e;
-        long[] jArr = (long[]) sparseArray.get(i);
-        SparseArray sparseArray2 = this.b;
-        long[] jArr2 = (long[]) sparseArray2.get(i);
-        if (jArr == null || jArr2 == null) {
-            jArr = (long[]) sparseArray.get(i);
-            jArr2 = (long[]) sparseArray2.get(i);
-            if (jArr == null || jArr2 == null) {
-                jArr = (long[]) sparseArray.valueAt(0);
-                jArr2 = (long[]) sparseArray2.valueAt(0);
-            }
+    public j05(cx4 cx4Var, long j) {
+        boolean z;
+        boolean z2;
+        if (cx4Var.L != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (jArr.length != 0 && j >= jArr[0]) {
-            int f = swc.f(jArr, j, true);
-            kga kgaVar = new kga(jArr[f], jArr2[f]);
-            return new hga(kgaVar, kgaVar);
+        i4h.e("format colorInfo must be set", z);
+        int i = cx4Var.A;
+        if (i > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        kga kgaVar2 = new kga(0L, this.d);
-        return new hga(kgaVar2, kgaVar2);
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+        i4h.c(i, "format width must be positive, but is: %s", z2);
+        int i2 = cx4Var.B;
+        i4h.c(i2, "format height must be positive, but is: %s", i2 > 0);
+        this.a = cx4Var;
+        this.b = j;
     }
 }

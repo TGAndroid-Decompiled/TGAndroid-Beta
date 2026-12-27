@@ -1,11 +1,12 @@
 package defpackage;
-public final class f8f {
-    public static final oja a;
+public interface f8f {
+    void b(boolean z);
 
-    static {
-        int i = v9e.r;
-        Object[] objArr = ede.I;
-        new iee("FIDO");
-        a = new oja(Boolean.FALSE);
-    }
+    void d();
+
+    void h();
+
+    void k();
+
+    void setCursor(String str);
 }

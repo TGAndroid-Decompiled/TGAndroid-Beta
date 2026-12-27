@@ -67,7 +67,7 @@ public class Camera2Session implements CameraSession {
         if (Thread.currentThread() == this.cameraThreadHandler.getLooper().getThread()) {
             return;
         }
-        qac.g("Wrong thread");
+        dld.b("Wrong thread");
     }
 
     public static void create(CameraSession.CreateSessionCallback createSessionCallback, CameraSession.Events events, Context context, CameraManager cameraManager, SurfaceTextureHelper surfaceTextureHelper, String str, int i, int i2, int i3) {
@@ -95,7 +95,7 @@ public class Camera2Session implements CameraSession {
     }
 
     public int getFrameOrientation() {
-        int b = y50.b(this.applicationContext);
+        int b = w50.b(this.applicationContext);
         if (!this.isCameraFrontFacing) {
             b = 360 - b;
         }
@@ -216,7 +216,7 @@ public class Camera2Session implements CameraSession {
                     if (i != 3) {
                         if (i != 4) {
                             if (i != 5) {
-                                return bxb.i(i, "Unknown camera error: ");
+                                return ayb.i(i, "Unknown camera error: ");
                             }
                             return "Camera service has encountered a fatal error.";
                         }
@@ -333,7 +333,7 @@ public class Camera2Session implements CameraSession {
                 Camera2Session.this.firstFrameReported = true;
                 Camera2Session.camera2StartTimeMsHistogram.addSample((int) ((System.nanoTime() - Camera2Session.this.constructionTimeNs) / 1000000));
             }
-            VideoFrame videoFrame2 = new VideoFrame(y50.a((TextureBufferImpl) videoFrame.getBuffer(), Camera2Session.this.isCameraFrontFacing, -Camera2Session.this.cameraOrientation), Camera2Session.this.getFrameOrientation(), videoFrame.getTimestampNs());
+            VideoFrame videoFrame2 = new VideoFrame(w50.a((TextureBufferImpl) videoFrame.getBuffer(), Camera2Session.this.isCameraFrontFacing, -Camera2Session.this.cameraOrientation), Camera2Session.this.getFrameOrientation(), videoFrame.getTimestampNs());
             Camera2Session.this.events.onFrameCaptured(Camera2Session.this, videoFrame2);
             videoFrame2.release();
         }

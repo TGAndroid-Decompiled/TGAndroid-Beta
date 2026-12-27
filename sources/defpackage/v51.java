@@ -1,24 +1,17 @@
 package defpackage;
-public final class v51 implements Runnable {
-    public final byte a;
-    public final b51 b;
+public enum v51 {
+    SAVED_TO_DOWNLOADS(2131624069, 2, "Box", "Arrow"),
+    SAVED_TO_GALLERY(2131624072, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
+    SAVED_TO_MUSIC(2131624074, 2, "Box", "Arrow"),
+    SAVED_TO_GIFS(2131624073, 0, "gif");
+    
+    public final int a;
+    public final String[] b;
+    public final byte c;
 
-    public v51(b51 b51Var, byte b) {
-        this.a = b;
-        this.b = b51Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        b51 b51Var = this.b;
-        switch (b) {
-            case 0:
-                b51Var.performHapticFeedback(3, 2);
-                return;
-            default:
-                b51Var.performHapticFeedback(3, 2);
-                return;
-        }
+    v51(int i, int i2, String... strArr) {
+        this.a = i;
+        this.c = i2;
+        this.b = strArr;
     }
 }

@@ -1,271 +1,168 @@
 package defpackage;
 
 import android.content.ComponentName;
-import android.content.IntentFilter;
-import android.content.IntentSender;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class e97 {
-    public final d97 a;
-    public final String b;
-    public final String c;
-    public String d;
-    public String e;
-    public Uri f;
-    public boolean g;
-    public final boolean h;
-    public int i;
-    public boolean j;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public Bundle s;
-    public IntentSender t;
-    public z77 u;
-    public ru w;
-    public final ArrayList k = new ArrayList();
-    public int r = -1;
-    public ArrayList v = new ArrayList();
+import android.content.Context;
+import android.content.Intent;
+import android.os.RemoteException;
+import android.util.Log;
+import j$.util.Objects;
+public abstract class e97 {
+    public final Context a;
+    public boolean b;
+    public boolean c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object h;
+    public Object n;
 
-    public e97(d97 d97Var, String str, String str2, boolean z) {
-        this.a = d97Var;
-        this.b = str;
-        this.c = str2;
-        this.h = z;
+    public e97(Context context, kc5 kc5Var) {
+        this.e = new c1(this, (byte) 10);
+        if (context != null) {
+            this.a = context;
+            if (kc5Var == null) {
+                this.d = new kc5(new ComponentName(context, getClass()), (byte) 10);
+                return;
+            } else {
+                this.d = kc5Var;
+                return;
+            }
+        }
+        po6.j("context must not be null");
+        throw null;
     }
 
-    public static u87 a() {
-        g97.b();
-        v87 v87Var = g97.c().e;
-        if (v87Var instanceof u87) {
-            return (u87) v87Var;
+    public c97 c(String str) {
+        if (str != null) {
+            return null;
         }
+        po6.j("initialMemberRouteId cannot be null.");
         return null;
     }
 
-    public final ci3 b(e97 e97Var) {
-        if (e97Var != null) {
-            String str = e97Var.c;
-            ru ruVar = this.w;
-            if (ruVar == null || !ruVar.containsKey(str)) {
-                return null;
+    public abstract d97 d(String str);
+
+    public d97 e(String str, String str2) {
+        if (str != null) {
+            if (str2 != null) {
+                return d(str);
             }
-            return new ci3((t87) this.w.get(str));
+            po6.j("routeGroupId cannot be null");
+            return null;
         }
-        pod.j("route must not be null");
+        po6.j("routeId cannot be null");
         return null;
     }
 
-    public final w87 c() {
-        g97.b();
-        return this.a.a;
-    }
+    public abstract void f(j87 j87Var);
 
-    public final boolean d() {
-        g97.b();
-        e97 e97Var = g97.c().v;
-        if (e97Var != null) {
-            if (e97Var != this && this.n != 3) {
-                if (!TextUtils.equals(((ComponentName) ((jo4) c().d).b).getPackageName(), "android") || !m("android.media.intent.category.LIVE_AUDIO") || m("android.media.intent.category.LIVE_VIDEO")) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
-        }
-        qac.g("There is no default route.  The media router has not yet been fully initialized.");
-        return false;
-    }
-
-    public final boolean e() {
-        if (DesugarCollections.unmodifiableList(this.v).size() >= 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean f() {
-        if (this.u != null && this.g) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean g() {
-        g97.b();
-        if (g97.c().e() == this) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean h(y87 y87Var) {
-        if (y87Var != null) {
-            g97.b();
-            y87Var.a();
-            if (!y87Var.b.isEmpty()) {
-                ArrayList arrayList = this.k;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    IntentFilter intentFilter = (IntentFilter) obj;
-                    if (intentFilter != null) {
-                        for (String str : y87Var.b) {
-                            if (intentFilter.hasCategory(str)) {
-                                return true;
-                            }
-                        }
-                        continue;
-                    }
-                }
-            }
-            return false;
-        }
-        to6.k("selector must not be null");
-        return false;
-    }
-
-    public final int i(defpackage.z77 r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e97.i(z77):int");
-    }
-
-    public final void j(int i) {
-        v87 v87Var;
-        v87 v87Var2;
-        g97.b();
-        sb5 c = g97.c();
-        int min = Math.min(this.q, Math.max(0, i));
-        HashMap hashMap = c.b;
-        if (this == c.d && (v87Var2 = c.e) != null) {
-            v87Var2.f(min);
-        } else if (!hashMap.isEmpty() && (v87Var = (v87) hashMap.get(this.c)) != null) {
-            v87Var.f(min);
-        }
-    }
-
-    public final void k(int i) {
-        v87 v87Var;
-        v87 v87Var2;
-        g97.b();
-        if (i != 0) {
-            sb5 c = g97.c();
-            HashMap hashMap = c.b;
-            if (this == c.d && (v87Var2 = c.e) != null) {
-                v87Var2.i(i);
-            } else if (!hashMap.isEmpty() && (v87Var = (v87) hashMap.get(this.c)) != null) {
-                v87Var.i(i);
+    public final void g(xw4 xw4Var) {
+        n97.b();
+        if (((xw4) this.n) != xw4Var) {
+            this.n = xw4Var;
+            if (!this.c) {
+                this.c = true;
+                ((c1) this.e).sendEmptyMessage(1);
             }
         }
+    }
+
+    public final void h(j87 j87Var) {
+        n97.b();
+        if (!Objects.equals((j87) this.h, j87Var)) {
+            this.h = j87Var;
+            if (!this.b) {
+                this.b = true;
+                ((c1) this.e).sendEmptyMessage(2);
+            }
+        }
+    }
+
+    public abstract Object i(lz3 lz3Var, Context context);
+
+    public abstract void j();
+
+    public final boolean k() {
+        if (m() != null) {
+            return true;
+        }
+        return false;
     }
 
     public final void l() {
-        g97.b();
-        g97.c().i(this, 3);
-    }
-
-    public final boolean m(String str) {
-        g97.b();
-        ArrayList arrayList = this.k;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((IntentFilter) obj).hasCategory(str)) {
-                return true;
+        synchronized (this.d) {
+            if (this.n == null) {
+                return;
+            }
+            try {
+                j();
+            } catch (RemoteException e) {
+                Log.e((String) this.e, "Could not finalize native handle", e);
             }
         }
-        return false;
     }
 
-    public final void n(ArrayList arrayList) {
-        this.v.clear();
-        ru ruVar = this.w;
-        int i = 0;
-        ru ruVar2 = ruVar;
-        if (ruVar == null) {
-            ?? f4bVar = new f4b(0);
-            this.w = f4bVar;
-            ruVar2 = f4bVar;
-        }
-        ruVar2.clear();
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            t87 t87Var = (t87) obj;
-            e97 a = this.a.a(t87Var.a.d());
-            if (a != null) {
-                this.w.put(a.c, t87Var);
-                int i2 = t87Var.b;
-                if (i2 == 2 || i2 == 3) {
-                    this.v.add(a);
+    public final Object m() {
+        lz3 lz3Var;
+        synchronized (this.d) {
+            Object obj = this.n;
+            if (obj != null) {
+                return obj;
+            }
+            try {
+                lz3Var = lz3.c(this.a, lz3.c, (String) this.f);
+            } catch (iz3 unused) {
+                String concat = "com.google.android.gms.vision.".concat((String) this.h);
+                if (Log.isLoggable("Vision", 3)) {
+                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
+                }
+                try {
+                    lz3Var = lz3.c(this.a, lz3.b, concat);
+                } catch (iz3 e) {
+                    mzg.a(e, "Error loading optional module %s", concat);
+                    if (!this.b) {
+                        String str = (String) this.h;
+                        if (Log.isLoggable("Vision", 3)) {
+                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
+                        }
+                        Intent intent = new Intent();
+                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", (String) this.h);
+                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+                        this.a.sendBroadcast(intent);
+                        this.b = true;
+                    }
+                    lz3Var = null;
                 }
             }
+            if (lz3Var != null) {
+                try {
+                    this.n = i(lz3Var, this.a);
+                } catch (RemoteException | iz3 e2) {
+                    Log.e((String) this.e, "Error creating remote native handle", e2);
+                }
+            }
+            boolean z = this.c;
+            Object obj2 = this.n;
+            if (!z) {
+                if (obj2 == null) {
+                    Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
+                    this.c = true;
+                }
+            } else if (obj2 != null) {
+                Log.w((String) this.e, "Native handle is now available.");
+            }
+            return this.n;
         }
-        g97.c().a.b(259, this);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaRouter.RouteInfo{ uniqueId=");
-        sb.append(this.c);
-        sb.append(", name=");
-        sb.append(this.d);
-        sb.append(", description=");
-        sb.append(this.e);
-        sb.append(", iconUri=");
-        sb.append(this.f);
-        sb.append(", enabled=");
-        sb.append(this.g);
-        sb.append(", isSystemRoute=");
-        sb.append(this.h);
-        sb.append(", connectionState=");
-        sb.append(this.i);
-        sb.append(", canDisconnect=");
-        sb.append(this.j);
-        sb.append(", playbackType=");
-        sb.append(this.l);
-        sb.append(", playbackStream=");
-        sb.append(this.m);
-        sb.append(", deviceType=");
-        sb.append(this.n);
-        sb.append(", volumeHandling=");
-        sb.append(this.o);
-        sb.append(", volume=");
-        sb.append(this.p);
-        sb.append(", volumeMax=");
-        sb.append(this.q);
-        sb.append(", presentationDisplayId=");
-        sb.append(this.r);
-        sb.append(", extras=");
-        sb.append(this.s);
-        sb.append(", settingsIntent=");
-        sb.append(this.t);
-        sb.append(", providerPackageName=");
-        sb.append(((ComponentName) this.a.d.b).getPackageName());
-        if (e()) {
-            sb.append(", members=[");
-            int size = this.v.size();
-            for (int i = 0; i < size; i++) {
-                if (i > 0) {
-                    sb.append(", ");
-                }
-                if (this.v.get(i) != this) {
-                    sb.append(((e97) this.v.get(i)).c);
-                }
-            }
-            sb.append(']');
-        }
-        sb.append(" }");
-        return sb.toString();
+    public e97(Context context, String str, String str2) {
+        this.d = new Object();
+        this.b = false;
+        this.c = false;
+        this.a = context;
+        this.e = str;
+        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
+        this.h = str2;
     }
 }

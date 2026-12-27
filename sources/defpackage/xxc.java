@@ -1,93 +1,39 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class xxc extends ayc {
-    public lr d;
-    public float e;
-    public lr f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public Paint.Cap l;
-    public Paint.Join m;
-    public float n;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xxc extends TLMethod {
+    private int flags;
+    public String query;
 
     @Override
-    public final boolean a() {
-        if (!this.f.o() && !this.d.o()) {
-            return false;
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.SearchPostsFlood.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "channels.checkSearchPostsFlood";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(576090389);
+        int i = this.flags;
+        if (this.query != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean b(int[] r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xxc.b(int[]):boolean");
-    }
-
-    public float getFillAlpha() {
-        return this.h;
-    }
-
-    public int getFillColor() {
-        return this.f.b;
-    }
-
-    public float getStrokeAlpha() {
-        return this.g;
-    }
-
-    public int getStrokeColor() {
-        return this.d.b;
-    }
-
-    public float getStrokeWidth() {
-        return this.e;
-    }
-
-    public float getTrimPathEnd() {
-        return this.j;
-    }
-
-    public float getTrimPathOffset() {
-        return this.k;
-    }
-
-    public float getTrimPathStart() {
-        return this.i;
-    }
-
-    public void setFillAlpha(float f) {
-        this.h = f;
-    }
-
-    public void setFillColor(int i) {
-        this.f.b = i;
-    }
-
-    public void setStrokeAlpha(float f) {
-        this.g = f;
-    }
-
-    public void setStrokeColor(int i) {
-        this.d.b = i;
-    }
-
-    public void setStrokeWidth(float f) {
-        this.e = f;
-    }
-
-    public void setTrimPathEnd(float f) {
-        this.j = f;
-    }
-
-    public void setTrimPathOffset(float f) {
-        this.k = f;
-    }
-
-    public void setTrimPathStart(float f) {
-        this.i = f;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
+        }
     }
 }

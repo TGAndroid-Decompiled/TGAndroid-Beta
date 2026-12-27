@@ -1,23 +1,20 @@
 package defpackage;
+public final class qv4 extends q13 {
+    public mv4 a;
+    public Object b;
+    public int c;
+    public final mv4 d;
+    public Object e;
 
-import java.io.Serializable;
-public final class qv4 implements hv4 {
-    public final byte a = 0;
-    public final hv4 b;
-    public final Serializable c;
-
-    public qv4(hv4 hv4Var, fp9 fp9Var) {
-        this.b = hv4Var;
-        this.c = fp9Var;
+    public qv4(mv4 mv4Var, p13 p13Var) {
+        super(p13Var);
+        this.d = mv4Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r10, defpackage.v13 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qv4.c(java.lang.Object, v13):java.lang.Object");
-    }
-
-    public qv4(yc3 yc3Var, hv4 hv4Var) {
-        this.c = yc3Var;
-        this.b = hv4Var;
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

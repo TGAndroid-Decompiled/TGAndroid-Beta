@@ -1,9 +1,37 @@
 package defpackage;
-public abstract class vhf {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            cq7.w1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            cn.g3(new az0(i, (byte) 6));
+
+import java.util.Iterator;
+public final class vhf extends cth {
+    public final transient gif h;
+    public final transient xhf n;
+
+    public vhf(gif gifVar, xhf xhfVar) {
+        super((byte) 3);
+        this.h = gifVar;
+        this.n = xhfVar;
+    }
+
+    @Override
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

@@ -1,15 +1,42 @@
 package defpackage;
+public final class bee extends lh3 {
+    public final cee F;
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
-public abstract class bee {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection != null && editorInfo.hintText == null) {
-            for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-            }
+    public bee(cee ceeVar) {
+        this.F = ceeVar;
+    }
+
+    @Override
+    public final void M() {
+        cee ceeVar = this.F;
+        if (ceeVar.h1()) {
+            ceeVar.invalidate();
         }
+        ceeVar.O1();
+    }
+
+    @Override
+    public final void O() {
+        cee ceeVar = this.F;
+        if (ceeVar.h1()) {
+            ceeVar.invalidate();
+        }
+        ceeVar.O1();
+    }
+
+    @Override
+    public final void P(pp9 pp9Var) {
+        cee ceeVar = this.F;
+        ceeVar.invalidate();
+        ceeVar.O1();
+    }
+
+    @Override
+    public final void Q() {
+        cee ceeVar = this.F;
+        if (ceeVar.h1()) {
+            ceeVar.invalidate();
+        }
+        ceeVar.O1();
     }
 }

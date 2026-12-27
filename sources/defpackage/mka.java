@@ -1,183 +1,105 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-public final class mka extends ViewGroup {
-    public final byte a = 0;
-    public AnimatorSet b;
-    public boolean c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ScrollView n;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class mka extends e11 implements a38 {
+    public final int R1;
+    public final jgb S1;
+    public final HashSet T1;
+    public final we4 U1;
+    public final FrameLayout V1;
+    public final z71 W1;
+    public y66 X1;
+    public final bb5 Y1;
+    public final bb5 Z1;
+    public wde a2;
+    public t26 b2;
+    public boolean c2;
+    public int d2;
 
-    public mka(nka nkaVar, Context context) {
-        super(context);
-        this.n = nkaVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public mka(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.f91 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mka.<init>(org.telegram.ui.ActionBar.e, long, int, f91):void");
     }
 
-    public final void a() {
-        vsb vsbVar = (vsb) this.n;
-        vsbVar.L = true;
-        ArrayList arrayList = vsbVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((hp5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        this.c = false;
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.b = animatorSet;
-        animatorSet.addListener(new usb(this, arrayList2, (byte) 1));
-        ArrayList arrayList4 = this.f;
-        arrayList4.clear();
-        ArrayList arrayList5 = this.d;
-        arrayList5.clear();
-        this.e.clear();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            hp5 hp5Var = (hp5) arrayList2.get(i2);
-            arrayList5.add(hp5Var);
-            arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        requestLayout();
+    @Override
+    public final no9 C0(oo9 oo9Var) {
+        wde wdeVar = new wde(oo9Var, getContext(), this.a, 0, false, new hz8(this, (byte) 20), this.K0);
+        this.a2 = wdeVar;
+        wdeVar.r = false;
+        return wdeVar;
     }
 
-    public final void b(boolean z) {
-        nka nkaVar = (nka) this.n;
-        nkaVar.L = true;
-        ArrayList arrayList = nkaVar.e;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        ArrayList arrayList3 = this.h;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
-        arrayList.clear();
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ((hp5) arrayList2.get(i)).setOnClickListener(null);
-        }
-        c();
-        if (z) {
-            this.c = false;
-            AnimatorSet animatorSet = new AnimatorSet();
-            this.b = animatorSet;
-            animatorSet.addListener(new lka(this, arrayList2, (byte) 1));
-            ArrayList arrayList4 = this.f;
-            arrayList4.clear();
-            ArrayList arrayList5 = this.d;
-            arrayList5.clear();
-            this.e.clear();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hp5 hp5Var = (hp5) arrayList2.get(i2);
-                arrayList5.add(hp5Var);
-                arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_X, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.SCALE_Y, 1.0f, 0.01f));
-                arrayList4.add(ObjectAnimator.ofFloat(hp5Var, View.ALPHA, 1.0f, 0.0f));
+    @Override
+    public final CharSequence F0() {
+        return qo6.M0(2131750127, null);
+    }
+
+    public final void U0() {
+        this.m1.setPadding(an.M(9.0f) + this.b2.a + this.v0, 0, an.M(9.0f) + this.b2.c + this.v0, this.b2.d);
+        t26 t26Var = this.b2;
+        int i = t26Var.a;
+        int i2 = this.v0;
+        int i3 = t26Var.d;
+        this.V1.setPadding(i + i2, 0, t26Var.c + i2, i3);
+    }
+
+    @Override
+    public final w9f V(w9f w9fVar) {
+        this.b2 = an.J0(w9fVar, false);
+        U0();
+        return w9f.b;
+    }
+
+    public final boolean V0() {
+        oo9 oo9Var = this.m1;
+        if (oo9Var != null && oo9Var.K) {
+            for (int i = 0; i < oo9Var.getChildCount(); i++) {
+                if (oo9Var.getChildAt(i) instanceof it4) {
+                    return true;
+                }
             }
-        } else {
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                removeView((View) arrayList2.get(i3));
-            }
-            arrayList3.clear();
-            this.b = null;
-            this.c = false;
-            nkaVar.b.setAllowDrawCursor(true);
         }
-        requestLayout();
+        return false;
     }
 
-    public final void c() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.e;
-        int i = 0;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = this.b;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((View) arrayList.get(i2)).setScaleX(1.0f);
-                    ((View) arrayList.get(i2)).setScaleY(1.0f);
-                    ((View) arrayList.get(i2)).setAlpha(1.0f);
-                }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
-            default:
-                AnimatorSet animatorSet2 = this.b;
-                if (animatorSet2 != null) {
-                    animatorSet2.cancel();
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ((View) arrayList.get(i3)).setScaleX(1.0f);
-                    ((View) arrayList.get(i3)).setScaleY(1.0f);
-                    ((View) arrayList.get(i3)).setAlpha(1.0f);
-                }
-                while (i < arrayList2.size()) {
-                    ((View) arrayList2.get(i)).setScaleX(0.0f);
-                    ((View) arrayList2.get(i)).setScaleY(0.0f);
-                    ((View) arrayList2.get(i)).setAlpha(0.0f);
-                    i++;
-                }
-                arrayList.clear();
-                arrayList2.clear();
-                return;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        wde wdeVar;
+        if (i == e38.M3 && (wdeVar = this.a2) != null) {
+            wdeVar.O(true);
+            if (V0()) {
+                this.S1.a();
+            }
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int childCount = getChildCount();
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    View childAt = getChildAt(i5);
-                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-                }
-                return;
-            default:
-                int childCount2 = getChildCount();
-                for (int i6 = 0; i6 < childCount2; i6++) {
-                    View childAt2 = getChildAt(i6);
-                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
-                }
-                return;
-        }
+    public final void dismiss() {
+        e38.f(this.a).n(this, e38.M3);
+        super.dismiss();
     }
 
     @Override
-    public final void onMeasure(int r30, int r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mka.onMeasure(int, int):void");
-    }
-
-    public mka(vsb vsbVar, Context context) {
-        super(context);
-        this.n = vsbVar;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
+    public final void m0() {
+        super.m0();
+        try {
+            bb5 bb5Var = this.Y1;
+            if (bb5Var != null) {
+                bb5Var.a(ord.u0(ord.X5, this.K0));
+            }
+            bb5 bb5Var2 = this.Z1;
+            if (bb5Var2 != null) {
+                bb5Var2.a(ord.u0(ord.U6, this.K0));
+            }
+            int u0 = ord.u0(ord.U6, this.K0);
+            if (this.c2 && u0 == this.d2) {
+                return;
+            }
+            this.c2 = true;
+            this.d2 = u0;
+            p0(u0);
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
     }
 }

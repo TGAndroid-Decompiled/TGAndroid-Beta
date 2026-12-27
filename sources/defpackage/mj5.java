@@ -1,17 +1,17 @@
 package defpackage;
-public final class mj5 extends rh3 {
-    public final ul5 F;
 
-    public mj5(ul5 ul5Var) {
-        this.F = ul5Var;
+import org.telegram.ui.LaunchActivity;
+public final class mj5 extends la9 {
+    public final pl5 w1;
+
+    public mj5(pl5 pl5Var, LaunchActivity launchActivity, ik5 ik5Var, yk5 yk5Var, lj5 lj5Var) {
+        super(launchActivity, ik5Var, yk5Var, lj5Var);
+        this.w1 = pl5Var;
     }
 
     @Override
-    public final void P(vo9 vo9Var) {
-        ul5 ul5Var = this.F;
-        ul5Var.I1.invalidate();
-        ul5Var.S3.invalidate();
-        ul5Var.b.invalidate();
-        ul5Var.B1();
+    public final void invalidate() {
+        super.invalidate();
+        this.w1.b.invalidate();
     }
 }

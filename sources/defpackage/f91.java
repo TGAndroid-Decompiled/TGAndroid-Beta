@@ -1,149 +1,103 @@
 package defpackage;
 
-import android.os.StatFs;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import java.io.File;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import java.util.Collections;
-public final class f91 implements Runnable {
+import java.util.List;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class f91 implements qhe {
     public final byte a;
-    public final ba1 b;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public f91(ba1 ba1Var, byte b) {
-        this.a = b;
-        this.b = ba1Var;
+    public f91(int i, b1 b1Var, np7 np7Var) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = b1Var;
+        this.d = np7Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         switch (this.a) {
             case 0:
-                ba1 ba1Var = this.b;
-                ba1Var.resumeDelayedFragmentAnimation();
-                ba1Var.O = false;
-                ba1Var.I0(true);
-                ba1Var.G0();
+                float f = this.b;
+                ((o) this.c).a(Float.valueOf((x0h.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
                 return;
             case 1:
-                ba1 ba1Var2 = this.b;
-                ba1Var2.getFileLoader().d.c();
-                fa1 fa1Var = new fa1(false);
-                LongSparseArray longSparseArray = new LongSparseArray();
-                ba1Var2.r0(mk4.k(4), 6, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(0), 0, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(100), 0, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(2), 1, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(101), 1, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(1), 4, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(6), 6, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(3), 2, longSparseArray, fa1Var);
-                ba1Var2.r0(mk4.k(5), 2, longSparseArray, fa1Var);
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                for (int i = 0; i < longSparseArray.size(); i++) {
-                    u91 u91Var = (u91) longSparseArray.valueAt(i);
-                    arrayList.add(u91Var);
-                    if (ba1Var2.getMessagesController().f2(((u91) arrayList.get(i)).a) == null) {
-                        long j = u91Var.a;
-                        if (j > 0) {
-                            arrayList2.add(Long.valueOf(j));
-                        } else {
-                            arrayList3.add(Long.valueOf(j));
-                        }
-                    }
-                }
-                Collections.sort(fa1Var.d, new wa((byte) 14));
-                Collections.sort(fa1Var.e, new wa((byte) 14));
-                Collections.sort(fa1Var.f, new wa((byte) 14));
-                Collections.sort(fa1Var.g, new wa((byte) 14));
-                Collections.sort(fa1Var.h, new wa((byte) 14));
-                ba1Var2.getMessagesStorage().a.b(new h91(ba1Var2, arrayList2, arrayList3, arrayList, fa1Var, (byte) 0));
+                e eVar = (e) this.c;
+                TLRPC.Chat chat = (TLRPC.Chat) this.d;
+                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
+                eVar.showDialog(new ur2(eVar.getContext(), chat, -chat2.id, new kt2(eVar, this.b, chat2, chat, (byte) 0)));
                 return;
-            default:
-                ba1 ba1Var3 = this.b;
-                ba1Var3.f = ba1.v0(mk4.k(4), 5);
-                if (!ba1.l0) {
-                    ba1Var3.n = ba1.v0(mk4.k(4), 4);
-                    if (!ba1.l0) {
-                        long v0 = ba1.v0(mk4.k(0), 0);
-                        ba1Var3.y = v0;
-                        ba1Var3.y = ba1.v0(mk4.k(100), 0) + v0;
-                        if (!ba1.l0) {
-                            long v02 = ba1.v0(mk4.k(2), 0);
-                            ba1Var3.H = v02;
-                            ba1Var3.H = ba1.v0(mk4.k(101), 0) + v02;
-                            if (!ba1.l0) {
-                                ba1Var3.I = ba1.v0(cn.R0(), 1);
-                                boolean z = e41.a;
-                                if (!ba1.l0) {
-                                    long v03 = ba1.v0(mk4.k(3), 1);
-                                    ba1Var3.r = v03;
-                                    ba1Var3.r = ba1.v0(mk4.k(5), 1) + v03;
-                                    if (!ba1.l0) {
-                                        long v04 = ba1.v0(mk4.k(3), 2);
-                                        ba1Var3.x = v04;
-                                        ba1Var3.x = ba1.v0(mk4.k(5), 2) + v04;
-                                        if (!ba1.l0) {
-                                            ba1Var3.J = ba1.v0(new File(mk4.k(4), "acache"), 0);
-                                            if (!ba1.l0) {
-                                                ba1Var3.h = ba1.v0(mk4.k(4), 3);
-                                                if (!ba1.l0) {
-                                                    ba1Var3.J += ba1Var3.h;
-                                                    ba1Var3.s = ba1.v0(mk4.k(1), 0);
-                                                    ba1Var3.w = ba1.v0(mk4.k(6), 0);
-                                                    if (!ba1.l0) {
-                                                        long j2 = ba1Var3.f + ba1Var3.n + ba1Var3.H + ba1Var3.I + ba1Var3.s + ba1Var3.y + ba1Var3.r + ba1Var3.x + ba1Var3.w + ba1Var3.J;
-                                                        ba1.n0 = Long.valueOf(j2);
-                                                        ba1Var3.K = j2;
-                                                        ba1.m0 = System.currentTimeMillis();
-                                                        ArrayList g1 = cn.g1();
-                                                        File file = (File) g1.get(0);
-                                                        file.getAbsolutePath();
-                                                        if (!TextUtils.isEmpty(xwa.c0)) {
-                                                            int size = g1.size();
-                                                            for (int i2 = 0; i2 < size; i2++) {
-                                                                File file2 = (File) g1.get(i2);
-                                                                if (file2.getAbsolutePath().startsWith(xwa.c0)) {
-                                                                    file = file2;
-                                                                }
-                                                            }
-                                                        }
-                                                        try {
-                                                            StatFs statFs = new StatFs(file.getPath());
-                                                            long blockSizeLong = statFs.getBlockSizeLong();
-                                                            long availableBlocksLong = statFs.getAvailableBlocksLong();
-                                                            ba1Var3.L = statFs.getBlockCountLong() * blockSizeLong;
-                                                            ba1Var3.M = availableBlocksLong * blockSizeLong;
-                                                        } catch (Exception e) {
-                                                            rk4.g(e, true);
-                                                        }
-                                                        cn.g3(new f91(ba1Var3, (byte) 0));
-                                                        zk4 zk4Var = ba1Var3.getFileLoader().d;
-                                                        zk4Var.d();
-                                                        zk4Var.a.b(new f91(ba1Var3, (byte) 1));
-                                                        return;
-                                                    }
-                                                    return;
-                                                }
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
+            case 2:
+                hw4 hw4Var = (hw4) this.c;
+                int i = this.b;
+                hw4Var.u2 = ((Boolean) obj).booleanValue();
+                hw4Var.dismiss();
+                ((qhe) this.d).a(Integer.valueOf(i));
+                return;
+            case 3:
+                ((y08) this.c).o1((u08) this.d, this.b, (vs7) obj);
+                return;
+            case 4:
+                ob9 ob9Var = (ob9) this.c;
+                int i2 = this.b;
+                ArrayList arrayList = (ArrayList) obj;
+                e eVar2 = ob9Var.a;
+                igb igbVar = ob9Var.e;
+                igbVar.a(i2, arrayList);
+                ((kb9) this.d).g(true);
+                ob9Var.f(true);
+                ob9Var.r();
+                TL_stars.TL_starGiftCollection c = igbVar.c(i2);
+                if (c != null) {
+                    if (arrayList.size() > 1) {
+                        q51 R = x51.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), an.X2(qo6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
+                        R.s = false;
+                        R.j();
+                        return;
+                    } else if (arrayList.size() == 1) {
+                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
+                        q51 R2 = x51.b0(eVar2).R(savedStarGift.gift.getDocument(), an.X2(qo6.a0(null, null, 2131750273, geb.s1(savedStarGift.gift), c.title)));
+                        R2.s = false;
+                        R2.j();
+                        return;
+                    } else {
                         return;
                     }
-                    return;
                 }
                 return;
+            case 5:
+                an.h3(new wg6((TLRPC.UserFull) obj, (pw0) this.c, this.b, (TLRPC.User) this.d, (byte) 28));
+                return;
+            case 6:
+                Utilities.i.b(new lmb((umb) this.c, this.b, (List) obj, new ArrayList(), (wq8) this.d, (byte) 0));
+                return;
+            case 7:
+                an.h3(new ixa(this.b, (b1) this.c, (SparseIntArray) obj, (np7) this.d, (byte) 12));
+                return;
+            default:
+                ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();
+                ((Runnable) this.d).run();
+                return;
         }
+    }
+
+    public f91(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public f91(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

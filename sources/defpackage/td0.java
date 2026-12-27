@@ -1,91 +1,111 @@
 package defpackage;
-public final class td0 implements we, yq2 {
-    public final byte a;
-    public final ie0 b;
 
-    public td0(ie0 ie0Var, byte b) {
-        this.a = b;
-        this.b = ie0Var;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class td0 extends d01 {
+    public final byte k1 = 1;
+    public e l1;
+
+    public td0(ge0 ge0Var, Activity activity) {
+        super(activity, true);
+        this.l1 = ge0Var;
     }
 
     @Override
-    public final void c(int i, int i2, boolean z) {
-        ie0 ie0Var = this.b;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 == 3) {
-                        de0 de0Var = ie0Var.h0;
-                        int i3 = de0Var.f;
-                        if (i3 != i && (i3 == 0 || i == 0)) {
-                            de0 a = de0Var.a();
-                            ie0Var.h0 = a;
-                            ie0Var.a.b(a, true);
-                            ie0Var.B0();
-                        }
-                        ie0Var.h0.f = i;
-                    }
-                } else {
-                    de0 de0Var2 = ie0Var.h0;
-                    int i4 = de0Var2.e;
-                    if (i4 != i && (i4 == 0 || i == 0)) {
-                        de0 a2 = de0Var2.a();
-                        ie0Var.h0 = a2;
-                        ie0Var.a.b(a2, true);
-                        ie0Var.B0();
-                    }
-                    ie0Var.h0.e = i;
-                }
-            } else {
-                de0 de0Var3 = ie0Var.h0;
-                int i5 = de0Var3.d;
-                if (i5 != i && (i5 == 0 || i == 0)) {
-                    de0 a3 = de0Var3.a();
-                    ie0Var.h0 = a3;
-                    ie0Var.a.b(a3, true);
-                    ie0Var.B0();
-                }
-                ie0Var.h0.d = i;
-            }
-        } else {
-            de0 de0Var4 = ie0Var.h0;
-            int i6 = de0Var4.c;
-            if (i6 != i && (i6 == 0 || i == 0)) {
-                de0 a4 = de0Var4.a();
-                ie0Var.h0 = a4;
-                ie0Var.a.b(a4, true);
-                ie0Var.B0();
-            }
-            ie0Var.h0.c = i;
+    public final boolean A() {
+        switch (this.k1) {
+            case 1:
+                return false;
+            default:
+                return super.A();
         }
-        v28.e().k(v28.A4, new Object[0]);
-        ie0Var.a.invalidate();
     }
 
     @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        ie0 ie0Var = this.b;
-        switch (b) {
+    public final void C() {
+        switch (this.k1) {
             case 0:
-                ie0Var.finishFragment();
+                super.C();
+                ge0 ge0Var = (ge0) this.l1;
+                an.a3(ge0Var.getParentActivity(), ge0Var.getClassGuid());
+                ge0Var.U = null;
                 return;
             default:
-                ie0Var.finishFragment();
+                super.C();
                 return;
         }
     }
 
     @Override
-    public final void b() {
+    public final void dismiss() {
+        switch (this.k1) {
+            case 0:
+                super.dismiss();
+                ge0 ge0Var = (ge0) this.l1;
+                ge0Var.M.I1(ge0Var.h0);
+                ge0Var.f = true;
+                ge0Var.fragmentView.invalidate();
+                ge0Var.e.animate().setListener(new g0(this, (byte) 19)).alpha(0.0f).setDuration(200L).start();
+                return;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                return;
+        }
     }
 
     @Override
-    public final void a(boolean z) {
+    public final boolean z() {
+        switch (this.k1) {
+            case 1:
+                return false;
+            default:
+                return super.z();
+        }
+    }
+
+    public final void z0() {
+        boolean z;
+        Activity parentActivity = ((zp3) this.l1).getParentActivity();
+        boolean z2 = false;
+        if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z2 = true;
+        }
+        if (z2 && z) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z2) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    public td0(Context context, boolean z) {
+        super(context, z);
     }
 }

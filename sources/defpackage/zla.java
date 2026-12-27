@@ -1,26 +1,24 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class zla extends rga {
-    public final AtomicReferenceArray g;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class zla extends tk9 {
+    public final ama P;
 
-    public zla(long j, zla zlaVar, int i) {
-        super(j, zlaVar, i);
-        this.g = new AtomicReferenceArray(yla.f);
+    public zla(int i, ua3 ua3Var, ama amaVar, Context context) {
+        super(1, i, ua3Var, context, false, true);
+        this.P = amaVar;
     }
 
     @Override
-    public final int g() {
-        return yla.f;
-    }
-
-    @Override
-    public final void h(int i, i23 i23Var) {
-        this.g.set(i, yla.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    public final void b(long j) {
+        e R = LaunchActivity.R();
+        if (R == null) {
+            return;
+        }
+        ewb createOverlayStoryViewer = R.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, vpb.a(this.P.d.r));
     }
 }

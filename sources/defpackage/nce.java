@@ -1,17 +1,29 @@
 package defpackage;
-public final class nce implements k68 {
-    public static final nce a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+public final class nce extends URLSpan {
+    public final gqd a;
+
+    public nce(String str, gqd gqdVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = gqdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void onClick(View view) {
+        g31.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        gqd gqdVar = this.a;
+        if (gqdVar != null) {
+            gqdVar.a(textPaint);
         }
-        throw new ClassCastException();
+        textPaint.setUnderlineText(true);
     }
 }

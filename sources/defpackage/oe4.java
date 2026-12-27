@@ -1,75 +1,239 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class oe4 {
-    public boolean a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public int d;
-    public int e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public abstract class oe4 extends r4 {
+    public static final Rect n = new Rect(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+    public final AccessibilityManager h;
+    public final View i;
+    public ne4 j;
+    public final Rect d = new Rect();
+    public final Rect e = new Rect();
+    public final Rect f = new Rect();
+    public final int[] g = new int[2];
+    public int k = Integer.MIN_VALUE;
+    public int l = Integer.MIN_VALUE;
+    public int m = Integer.MIN_VALUE;
 
-    public final void a(dg2 dg2Var) {
-        TLRPC.Message message;
-        String str;
-        int parentWidth;
-        String str2;
-        SpannableStringBuilder e = lpb.e(new Object[0], 2131750797, false);
-        qh7 messageObject = dg2Var.getMessageObject();
-        if (messageObject != null && (message = messageObject.k) != null) {
-            TLRPC.MessageMedia messageMedia = message.media;
-            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
-                TLRPC.User b2 = cq7.w1(dg2Var.g6).b2(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
-                if (b2 == null) {
-                    str = "DELETED";
-                } else {
-                    str = b2.first_name;
-                }
-                if (cn.S1()) {
-                    parentWidth = cn.S0();
-                } else {
-                    parentWidth = dg2Var.getParentWidth();
-                }
-                int i = (int) (parentWidth * 0.4f);
-                int ceil = (int) Math.ceil(d7c.R2.measureText(uo6.M0(2131750388, null).concat(" ")));
-                if (str == null) {
-                    str = "";
-                }
-                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), d7c.S2, i - ceil, TextUtils.TruncateAt.END);
-                String M0 = uo6.M0(2131750384, null);
-                int indexOf = M0.indexOf("%1$s");
-                String format = String.format(M0, str3);
-                if (indexOf >= 0) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
-                    spannableStringBuilder.setSpan(new vrc(cn.o()), indexOf, str3.length() + indexOf, 33);
-                    str2 = spannableStringBuilder;
-                } else {
-                    str2 = format;
-                }
-                TextPaint textPaint = d7c.T2;
-                int M = cn.M(10.0f);
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.c = new StaticLayout(str2, textPaint, cn.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str2, 0, str2.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.e = 0;
-                this.h = cn.M(4.0f);
-                this.i = cn.M(12.0f);
-                this.e = (int) yw2.i(this.h, 2.0f, cn.M(4.0f) + this.c.getHeight() + cn.M(2.0f) + this.b.getHeight() + cn.M(4.0f), this.e);
-                this.d = dg2Var.getExtraTextX() + cn.M(20.0f) + cn.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
-                return;
-            }
+    public oe4(View view) {
+        this.i = view;
+        this.h = (AccessibilityManager) view.getContext().getSystemService("accessibility");
+        view.setFocusable(true);
+        WeakHashMap weakHashMap = sne.a;
+        if (view.getImportantForAccessibility() == 0) {
+            view.setImportantForAccessibility(1);
         }
-        this.h = cn.M(4.0f);
-        this.i = cn.M(12.0f);
-        this.e = 0;
-        this.d = 0;
+    }
+
+    @Override
+    public final xv6 a(View view) {
+        ne4 ne4Var = this.j;
+        if (ne4Var == null) {
+            ne4 ne4Var2 = new ne4(this);
+            this.j = ne4Var2;
+            return ne4Var2;
+        }
+        return ne4Var;
+    }
+
+    @Override
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+    }
+
+    public final AccessibilityEvent e(int i, int i2) {
+        View view = this.i;
+        if (i != -1) {
+            AccessibilityEvent obtain = AccessibilityEvent.obtain(i2);
+            v4 j = j(i);
+            obtain.getText().add(j.g());
+            AccessibilityNodeInfo accessibilityNodeInfo = j.a;
+            obtain.setContentDescription(accessibilityNodeInfo.getContentDescription());
+            obtain.setScrollable(accessibilityNodeInfo.isScrollable());
+            obtain.setPassword(accessibilityNodeInfo.isPassword());
+            obtain.setEnabled(accessibilityNodeInfo.isEnabled());
+            obtain.setChecked(accessibilityNodeInfo.isChecked());
+            if (obtain.getText().isEmpty() && obtain.getContentDescription() == null) {
+                ar4.i("Callbacks must add text or a content description in populateEventForVirtualViewId()");
+                return null;
+            }
+            obtain.setClassName(accessibilityNodeInfo.getClassName());
+            obtain.setSource(view, i);
+            obtain.setPackageName(view.getContext().getPackageName());
+            return obtain;
+        }
+        AccessibilityEvent obtain2 = AccessibilityEvent.obtain(i2);
+        view.onInitializeAccessibilityEvent(obtain2);
+        return obtain2;
+    }
+
+    public final boolean f(MotionEvent motionEvent) {
+        int i;
+        AccessibilityManager accessibilityManager = this.h;
+        if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled()) {
+            int action = motionEvent.getAction();
+            if (action != 7 && action != 9) {
+                if (action == 10 && (i = this.m) != Integer.MIN_VALUE) {
+                    if (i != Integer.MIN_VALUE) {
+                        this.m = Integer.MIN_VALUE;
+                        m(Integer.MIN_VALUE, 128);
+                        m(i, 256);
+                        return true;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                int g = g(motionEvent.getX(), motionEvent.getY());
+                int i2 = this.m;
+                if (i2 != g) {
+                    this.m = g;
+                    m(g, 128);
+                    m(i2, 256);
+                }
+                if (g == Integer.MIN_VALUE) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public abstract int g(float f, float f2);
+
+    public abstract void h(ArrayList arrayList);
+
+    public final void i() {
+        View view;
+        ViewParent parent;
+        if (this.h.isEnabled() && (parent = (view = this.i).getParent()) != null) {
+            AccessibilityEvent e = e(-1, 2048);
+            e.setContentChangeTypes(1);
+            parent.requestSendAccessibilityEvent(view, e);
+        }
+    }
+
+    public final v4 j(int i) {
+        boolean z;
+        View view = this.i;
+        if (i == -1) {
+            AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(view);
+            v4 v4Var = new v4(obtain);
+            WeakHashMap weakHashMap = sne.a;
+            view.onInitializeAccessibilityNodeInfo(obtain);
+            ArrayList arrayList = new ArrayList();
+            h(arrayList);
+            if (obtain.getChildCount() > 0 && arrayList.size() > 0) {
+                ar4.i("Views cannot have both real and virtual children");
+                return null;
+            }
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                v4Var.a.addChild(view, ((Integer) arrayList.get(i2)).intValue());
+            }
+            return v4Var;
+        }
+        AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain();
+        v4 v4Var2 = new v4(obtain2);
+        obtain2.setEnabled(true);
+        obtain2.setFocusable(true);
+        v4Var2.i("android.view.View");
+        Rect rect = n;
+        v4Var2.h(rect);
+        obtain2.setBoundsInScreen(rect);
+        obtain2.setParent(view);
+        l(i, v4Var2);
+        if (v4Var2.g() == null && obtain2.getContentDescription() == null) {
+            ar4.i("Callbacks must add text or a content description in populateNodeForVirtualViewId()");
+            return null;
+        }
+        Rect rect2 = this.e;
+        obtain2.getBoundsInParent(rect2);
+        if (!rect2.equals(rect)) {
+            int actions = obtain2.getActions();
+            if ((actions & 64) == 0) {
+                if ((actions & 128) == 0) {
+                    obtain2.setPackageName(view.getContext().getPackageName());
+                    v4Var2.b = i;
+                    obtain2.setSource(view, i);
+                    if (this.k == i) {
+                        obtain2.setAccessibilityFocused(true);
+                        v4Var2.a(128);
+                    } else {
+                        obtain2.setAccessibilityFocused(false);
+                        v4Var2.a(64);
+                    }
+                    if (this.l == i) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        v4Var2.a(2);
+                    } else if (obtain2.isFocusable()) {
+                        v4Var2.a(1);
+                    }
+                    obtain2.setFocused(z);
+                    int[] iArr = this.g;
+                    view.getLocationOnScreen(iArr);
+                    Rect rect3 = this.d;
+                    obtain2.getBoundsInScreen(rect3);
+                    if (rect3.equals(rect)) {
+                        obtain2.getBoundsInParent(rect3);
+                        rect3.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
+                    }
+                    Rect rect4 = this.f;
+                    if (view.getLocalVisibleRect(rect4)) {
+                        rect4.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
+                        if (rect3.intersect(rect4)) {
+                            obtain2.setBoundsInScreen(rect3);
+                            if (!rect3.isEmpty() && view.getWindowVisibility() == 0) {
+                                ViewParent parent = view.getParent();
+                                while (true) {
+                                    if (parent instanceof View) {
+                                        View view2 = (View) parent;
+                                        if (view2.getAlpha() <= 0.0f || view2.getVisibility() != 0) {
+                                            break;
+                                        }
+                                        parent = view2.getParent();
+                                    } else if (parent != null) {
+                                        v4Var2.p(true);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return v4Var2;
+                }
+                ar4.i("Callbacks must not add ACTION_CLEAR_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
+                return null;
+            }
+            ar4.i("Callbacks must not add ACTION_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
+            return null;
+        }
+        ar4.i("Callbacks must set parent bounds in populateNodeForVirtualViewId()");
+        return null;
+    }
+
+    public boolean k(int i, int i2) {
+        return false;
+    }
+
+    public abstract void l(int i, v4 v4Var);
+
+    public final void m(int i, int i2) {
+        View view;
+        ViewParent parent;
+        if (i != Integer.MIN_VALUE && this.h.isEnabled() && (parent = (view = this.i).getParent()) != null) {
+            parent.requestSendAccessibilityEvent(view, e(i, i2));
+        }
     }
 }

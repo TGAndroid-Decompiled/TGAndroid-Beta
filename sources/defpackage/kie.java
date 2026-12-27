@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class kie {
-    public static s2e a;
+public final class kie extends oie {
 }

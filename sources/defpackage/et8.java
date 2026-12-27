@@ -1,133 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
 import org.telegram.ui.PhotoViewer;
-public final class et8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final PhotoViewer s;
+public final class et8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ft8 b;
 
-    public et8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(cn.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = uo6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = uo6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new ql6(this, (byte) 1));
+    public et8(ft8 ft8Var, byte b) {
+        this.a = b;
+        this.b = ft8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        if (this.s.j8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.j8)) - (((this.s.j8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.j8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.j8)) - (this.d << 1)) - (this.e << 1);
-        }
-        int M = cn.M(6.0f) + (getMeasuredHeight() / 2);
-        for (int i2 = 0; i2 < this.s.j8; i2++) {
-            int i3 = this.e;
-            int i4 = this.f + (this.d << 1);
-            int i5 = this.c;
-            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
-            int i7 = this.s.i8;
-            Paint paint = this.a;
-            if (i2 <= i7) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            float f2 = i6;
-            float f3 = M;
-            if (i2 == this.s.i8) {
-                i = cn.M(6.0f);
-            } else {
-                i = this.c / 2;
-            }
-            canvas.drawCircle(f2, f3, i, this.a);
-            if (i2 != 0) {
-                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
-                float f4 = 0.0f;
-                if (i2 == this.s.i8 + 1) {
-                    f = cn.O(2.0f);
-                } else {
-                    f = 0.0f;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ft8 ft8Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) ft8Var.b;
+                photoViewer.U1.getNextView().setText((CharSequence) null);
+                ct8 ct8Var = photoViewer.X1;
+                ct8Var.o0 = false;
+                if (ct8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) ct8Var.r0.getLayoutParams()).topMargin = ct8Var.p0;
+                    ct8Var.p0 = -1;
+                    ct8Var.requestLayout();
+                    return;
                 }
-                if (i2 == this.s.i8) {
-                    f4 = cn.O(2.0f);
-                }
-                canvas.drawRect(f + i8, M - cn.M(1.0f), (i8 + this.f) - f4, cn.M(2.0f) + M, this.a);
-            }
+                return;
+            default:
+                ((PhotoViewer) ft8Var.b).U1.setTranslationY(0.0f);
+                return;
         }
-        canvas.drawText(this.h, this.e, M - cn.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - cn.M(16.0f), this.b);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = cn.M(8.0f);
-        this.d = cn.M(2.0f);
-        this.e = cn.M(18.0f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.i8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.j8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = i5 / 2;
-                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
-                int i8 = (i3 / 2) + i6 + i4;
-                if (x > i7 - i8 && x < i7 + i8) {
-                    if (this.s.i8 != i) {
-                        this.s.i8 = i;
-                        this.s.O();
-                        invalidate();
-                        return true;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ct8 ct8Var = ((PhotoViewer) this.b.b).X1;
+                Method method = ct8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(ct8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        return;
                     }
-                } else {
-                    i++;
                 }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.i8 != this.r) {
-                this.s.y1(1);
-            }
-            this.s.N6 = false;
-            return true;
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        return true;
     }
 }

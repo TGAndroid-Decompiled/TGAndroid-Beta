@@ -1,51 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-public final class rra {
-    public static final rra a = new Object();
-    public static final ci3 b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class rra implements View.OnClickListener {
+    public final a22 a;
+    public final TLRPC.TL_authorization b;
+    public final tra c;
 
-    static {
-        t96 t96Var = new t96();
-        t96Var.c(qra.class, oa0.a);
-        t96Var.c(wra.class, pa0.a);
-        t96Var.c(wb3.class, ma0.a);
-        t96Var.c(tt.class, la0.a);
-        t96Var.c(tl.class, ka0.a);
-        t96Var.c(s49.class, na0.a);
-        t96Var.d = true;
-        b = new ci3(t96Var);
+    public rra(tra traVar, a22 a22Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = traVar;
+        this.a = a22Var;
+        this.b = tL_authorization;
     }
 
-    public static tt a(fr4 fr4Var) {
-        String valueOf;
-        fr4Var.a();
-        Context context = fr4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        if (Build.VERSION.SDK_INT >= 28) {
-            valueOf = String.valueOf(packageInfo.getLongVersionCode());
-        } else {
-            valueOf = String.valueOf(packageInfo.versionCode);
-        }
-        String str = valueOf;
-        fr4Var.a();
-        String str2 = fr4Var.c.b;
-        str2.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str3 = packageInfo.versionName;
-        if (str3 == null) {
-            str3 = str;
-        }
-        Build.MANUFACTURER.getClass();
-        fr4Var.a();
-        s49 f = t4.f(context);
-        fr4Var.a();
-        return new tt(str2, new tl(packageName, str3, str, f, t4.c(context)));
+    @Override
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.A0();
     }
 }

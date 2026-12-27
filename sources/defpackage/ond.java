@@ -1,11 +1,10 @@
 package defpackage;
+public final class ond {
+    public final String a;
+    public final cs6 b;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-public interface ond {
-    Bitmap canvas(int i);
-
-    Paint deviceFont(int i);
-
-    Bitmap image(int i);
+    public ond(String str, cs6 cs6Var) {
+        this.a = str;
+        this.b = cs6Var;
+    }
 }

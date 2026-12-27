@@ -1,36 +1,45 @@
 package defpackage;
 
-import android.app.Activity;
-public final class yz4 implements Runnable {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class yz4 extends CharacterStyle {
     public final byte a;
-    public final Activity b;
-    public final int c;
-    public final a05 d;
-    public final String e;
-    public final z6c f;
 
-    public yz4(Activity activity, int i, a05 a05Var, String str, z6c z6cVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = i;
-        this.d = a05Var;
-        this.e = str;
-        this.f = z6cVar;
+    public yz4(rg7 rg7Var) {
+        this.a = (byte) 1;
     }
 
     @Override
-    public final void run() {
+    public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                z6c z6cVar = this.f;
-                a05 a05Var = this.d;
-                fwc.g(this.b, this.c, a05Var, this.e, a05Var.k1, z6cVar);
+                textPaint.baselineShift = Math.round(textPaint.getTextSize() * 0.0375f) + textPaint.baselineShift;
+                return;
+            case 1:
+                textPaint.setTypeface(an.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(ord.v0(null, ord.h6, false));
+                textPaint.setAlpha(alpha);
+                return;
+            case 2:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(ord.N2.getColor());
+                return;
+            case 3:
+                textPaint.setColor(ord.i2.linkColor);
+                return;
+            case 4:
                 return;
             default:
-                z6c z6cVar2 = this.f;
-                a05 a05Var2 = this.d;
-                fwc.g(this.b, this.c, a05Var2, this.e, a05Var2.k1, z6cVar2);
+                textPaint.setAlpha(128);
                 return;
         }
+    }
+
+    public yz4(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

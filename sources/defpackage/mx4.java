@@ -1,58 +1,69 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class mx4 extends Drawable {
-    public Drawable a;
-    public float b;
-    public int c;
+import android.view.View;
+import android.view.ViewConfiguration;
+public abstract class mx4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public lx4 e;
+    public lx4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public final void a(int i) {
-        if (this.c != i) {
-            this.c = i;
-            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    public mx4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    }
+
+    public final void a() {
+        lx4 lx4Var = this.f;
+        View view = this.d;
+        if (lx4Var != null) {
+            view.removeCallbacks(lx4Var);
+        }
+        lx4 lx4Var2 = this.e;
+        if (lx4Var2 != null) {
+            view.removeCallbacks(lx4Var2);
+        }
+    }
+
+    public abstract a3b b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        a3b b = b();
+        if (b != null && b.a()) {
+            b.dismiss();
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mx4.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        lx4 lx4Var = this.e;
+        if (lx4Var != null) {
+            this.d.removeCallbacks(lx4Var);
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float f = this.b;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        Drawable drawable = this.a;
-        if (i == 0) {
-            drawable.setBounds(bounds);
-        } else {
-            drawable.setBounds((int) bxb.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) bxb.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) y50.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) y50.B(bounds.height(), 2.0f, f, bounds.centerY()));
-        }
-        drawable.draw(canvas);
-    }
-
-    @Override
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            return drawable.getColorFilter();
-        }
-        return null;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final void onViewAttachedToWindow(View view) {
     }
 }

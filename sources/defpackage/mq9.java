@@ -1,21 +1,22 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mq9 extends c4 {
-    public static final Parcelable.Creator<mq9> CREATOR = new ha7((byte) 17);
-    public final Bundle a;
-    public ru b;
+import android.util.Log;
+public final class mq9 {
+    public final nq9 a;
 
-    public mq9(Bundle bundle) {
-        this.a = bundle;
+    public mq9(nq9 nq9Var) {
+        this.a = nq9Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.b(parcel, 2, this.a);
-        nlf.s(parcel, r);
+    public static void a(String str, Bundle bundle) {
+        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    }
+
+    public final void b(Bundle bundle) {
+        String string = bundle.getString("groupableTitle");
+        nq9 nq9Var = this.a;
+        nq9Var.g = string;
+        nq9Var.h = bundle.getString("transferableTitle");
     }
 }

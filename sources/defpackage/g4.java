@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements d24 {
+public final class g4 implements z14 {
     public final byte a;
-    public final bh1 b;
-    public final yd8 c;
+    public final xg1 b;
+    public final te8 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public llc h;
+    public z5e h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public gx4 m;
+    public cx4 m;
     public int n;
     public long o;
 
@@ -20,9 +20,9 @@ public final class g4 implements d24 {
         this.a = b;
         switch (b) {
             case 1:
-                bh1 bh1Var = new bh1(16, new byte[16]);
-                this.b = bh1Var;
-                this.c = new yd8(bh1Var.b);
+                xg1 xg1Var = new xg1(16, new byte[16]);
+                this.b = xg1Var;
+                this.c = new te8(xg1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -32,9 +32,9 @@ public final class g4 implements d24 {
                 this.f = str2;
                 return;
             default:
-                bh1 bh1Var2 = new bh1(128, new byte[128]);
-                this.b = bh1Var2;
-                this.c = new yd8(bh1Var2.b);
+                xg1 xg1Var2 = new xg1(128, new byte[128]);
+                this.b = xg1Var2;
+                this.c = new te8(xg1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,8 +45,8 @@ public final class g4 implements d24 {
     }
 
     @Override
-    public final void a(defpackage.yd8 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.a(yd8):void");
+    public final void a(defpackage.te8 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.a(te8):void");
     }
 
     @Override
@@ -90,21 +90,21 @@ public final class g4 implements d24 {
     }
 
     @Override
-    public final void g(tf4 tf4Var, iqc iqcVar) {
+    public final void g(of4 of4Var, vae vaeVar) {
         switch (this.a) {
             case 0:
-                iqcVar.a();
-                iqcVar.b();
-                this.g = iqcVar.e;
-                iqcVar.b();
-                this.h = tf4Var.m1(iqcVar.d, 1);
+                vaeVar.a();
+                vaeVar.b();
+                this.g = vaeVar.e;
+                vaeVar.b();
+                this.h = of4Var.E0(vaeVar.d, 1);
                 return;
             default:
-                iqcVar.a();
-                iqcVar.b();
-                this.g = iqcVar.e;
-                iqcVar.b();
-                this.h = tf4Var.m1(iqcVar.d, 1);
+                vaeVar.a();
+                vaeVar.b();
+                this.g = vaeVar.e;
+                vaeVar.b();
+                this.h = of4Var.E0(vaeVar.d, 1);
                 return;
         }
     }

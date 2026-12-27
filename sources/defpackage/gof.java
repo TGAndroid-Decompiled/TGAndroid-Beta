@@ -1,17 +1,12 @@
 package defpackage;
-public final class gof implements k68 {
-    public static final gof a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class gof {
+    public static Task a(BasePendingResult basePendingResult, jn8 jn8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new hff(basePendingResult, taskCompletionSource, jn8Var));
+        return taskCompletionSource.getTask();
     }
 }

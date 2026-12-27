@@ -1,46 +1,93 @@
 package defpackage;
-public final class jg5 implements cxc {
-    public final xg5 a;
-    public final boolean[] b;
-    public final d81 c;
-    public final d81 d;
-    public final bh5 e;
-    public final jy7 f;
-    public final boolean[] g;
-    public final z6c h;
+public final class jg5 implements qhe {
+    public final byte a = 1;
+    public final z71 b;
+    public final z71 c;
+    public final uy7 d;
+    public final krd e;
+    public final tg5 f;
+    public final Object g;
+    public final Object h;
 
-    public jg5(xg5 xg5Var, boolean[] zArr, d81 d81Var, d81 d81Var2, bh5 bh5Var, jy7 jy7Var, boolean[] zArr2, z6c z6cVar) {
-        this.a = xg5Var;
-        this.b = zArr;
-        this.c = d81Var;
-        this.d = d81Var2;
-        this.e = bh5Var;
-        this.f = jy7Var;
-        this.g = zArr2;
-        this.h = z6cVar;
+    public jg5(z71 z71Var, z71 z71Var2, wg5 wg5Var, tg5 tg5Var, uy7 uy7Var, krd krdVar, jn4 jn4Var) {
+        this.b = z71Var;
+        this.c = z71Var2;
+        this.g = wg5Var;
+        this.f = tg5Var;
+        this.d = uy7Var;
+        this.e = krdVar;
+        this.h = jn4Var;
     }
 
     @Override
     public final void a(Object obj) {
-        d81 d81Var;
-        Boolean bool = (Boolean) obj;
-        xg5 xg5Var = this.a;
-        if (!xg5Var.m && !xg5Var.n) {
-            boolean booleanValue = bool.booleanValue();
-            boolean[] zArr = this.b;
-            if (booleanValue || zArr[0]) {
-                d81 d81Var2 = this.c;
-                d81Var2.setEnabled(false);
-                d81 d81Var3 = this.d;
-                d81Var3.setEnabled(false);
+        z71 z71Var;
+        boolean z;
+        byte b = this.a;
+        boolean z2 = false;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        switch (b) {
+            case 0:
+                wg5 wg5Var = (wg5) obj3;
+                jn4 jn4Var = (jn4) obj2;
+                Boolean bool = (Boolean) obj;
+                z71 z71Var2 = this.b;
+                z71Var2.setEnabled(false);
+                z71 z71Var3 = this.c;
+                z71Var3.setEnabled(false);
                 if (bool.booleanValue()) {
-                    d81Var = d81Var3;
+                    z71Var = z71Var3;
                 } else {
-                    d81Var = d81Var2;
+                    z71Var = z71Var2;
                 }
-                d81Var.setLoading(true);
-                this.e.e(xg5Var, bool.booleanValue(), new ng5(d81Var2, d81Var3, this.f, this.g, this.h, xg5Var, zArr));
-            }
+                z71Var.setLoading(true);
+                boolean booleanValue = bool.booleanValue();
+                uy7 uy7Var = this.d;
+                krd krdVar = this.e;
+                tg5 tg5Var = this.f;
+                wg5Var.e(tg5Var, booleanValue, new lg5(z71Var2, z71Var3, uy7Var, krdVar, jn4Var, tg5Var));
+                return;
+            default:
+                boolean[] zArr = (boolean[]) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                String str = (String) obj;
+                z71 z71Var4 = this.b;
+                z71Var4.setLoading(false);
+                z71 z71Var5 = this.c;
+                z71Var5.setLoading(false);
+                uy7 uy7Var2 = this.d;
+                if (str == null) {
+                    uy7Var2.dismiss();
+                    return;
+                } else if (zArr[0]) {
+                    x51.c0(str);
+                    return;
+                } else {
+                    x51.d0(str, uy7Var2.H, this.e);
+                    tg5 tg5Var2 = this.f;
+                    if (!tg5Var2.n && zArr2[0]) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    z71Var4.setEnabled(z);
+                    if (!tg5Var2.n && !tg5Var2.o) {
+                        z2 = true;
+                    }
+                    z71Var5.setEnabled(z2);
+                    return;
+                }
         }
+    }
+
+    public jg5(z71 z71Var, z71 z71Var2, uy7 uy7Var, boolean[] zArr, krd krdVar, tg5 tg5Var, boolean[] zArr2) {
+        this.b = z71Var;
+        this.c = z71Var2;
+        this.d = uy7Var;
+        this.g = zArr;
+        this.e = krdVar;
+        this.f = tg5Var;
+        this.h = zArr2;
     }
 }

@@ -1,42 +1,23 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class g49 extends AnimatorListenerAdapter {
+public final class g49 implements Runnable {
     public final byte a;
-    public final l49 b;
+    public final Object b;
+    public final Object c;
 
-    public g49(l49 l49Var, byte b) {
+    public g49(bxa bxaVar, fv6 fv6Var, int i, byte b) {
         this.a = b;
-        this.b = l49Var;
+        this.b = bxaVar;
+        this.c = fv6Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l49 l49Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (l49Var.getParent() != null) {
-                    ((ViewGroup) l49Var.getParent()).removeView(l49Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (l49Var.getParent() != null) {
-                    ((ViewGroup) l49Var.getParent()).removeView(l49Var);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                if (l49Var.getParent() != null) {
-                    ((ViewGroup) l49Var.getParent()).removeView(l49Var);
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g49.run():void");
+    }
+
+    public g49(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

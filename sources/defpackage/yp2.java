@@ -1,155 +1,178 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
-public final class yp2 {
-    public int a;
-    public final io b;
-    public final ImageReceiver c;
-    public xp2 d;
-    public TextureView e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class yp2 extends FrameLayout implements hrd {
+    public final krd a;
+    public final vg0 b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
     public boolean f;
-    public op2 h;
-    public boolean m;
-    public crb n;
-    public ValueAnimator o;
-    public final zp2 p;
-    public volatile long g = -1;
-    public boolean i = false;
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public float l = 1.0f;
+    public Drawable h;
+    public ShapeDrawable n;
+    public int r;
 
-    public yp2(zp2 zp2Var) {
-        this.p = zp2Var;
-        this.b = new io(zp2Var, 0L, 1200L, k93.g);
-        this.c = new ImageReceiver(zp2Var);
+    public yp2(Context context, krd krdVar) {
+        super(context);
+        this.a = krdVar;
+        setWillNotDraw(false);
+        vg0 vg0Var = new vg0(context);
+        this.b = vg0Var;
+        vg0Var.setRoundRadius(an.M(8.0f));
+        addView(vg0Var, tzg.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        addView(linearLayout, tzg.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(16);
+        textView.setTextSize(1, 16.0f);
+        textView.setTypeface(an.r1("fonts/rmedium.ttf"));
+        linearLayout.addView(textView, tzg.o(-1, 20));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setIncludeFontPadding(false);
+        textView2.setGravity(16);
+        textView2.setTextSize(1, 14.0f);
+        linearLayout.addView(textView2, tzg.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        updateColors();
     }
 
-    public final void a(crb crbVar) {
-        String str;
+    public static String b(TL_wallet.nftItem nftitem, String str) {
+        ArrayList<uqc> arrayList = nftitem.attributes;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            uqc uqcVar = arrayList.get(i);
+            i++;
+            uqc uqcVar2 = uqcVar;
+            if (TextUtils.equals(uqcVar2.trait_type, str)) {
+                return uqcVar2.value;
+            }
+        }
+        return null;
+    }
+
+    public static oz5 c(TL_wallet.nftItem nftitem, boolean z) {
+        TLRPC.WebDocument webDocument;
+        if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
+            webDocument = nftitem.image_small;
+        }
+        if (webDocument == null) {
+            return null;
+        }
+        return oz5.p(r4f.c(webDocument));
+    }
+
+    public void setGrid(boolean z) {
+        FrameLayout.LayoutParams d;
         float f;
-        xp2 xp2Var = this.d;
-        if (xp2Var != null) {
-            xp2Var.pause();
-            this.d.release(null);
-            this.d = null;
+        int i;
+        if (this.f == z) {
+            return;
         }
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            cn.F2(textureView);
-            this.e = null;
-        }
-        this.f = false;
-        this.n = crbVar;
-        StringBuilder sb = new StringBuilder();
-        Point point = cn.q;
-        sb.append((int) Math.ceil(point.x / cn.p));
-        sb.append("_");
-        sb.append((int) Math.ceil(point.y / cn.p));
-        if (crbVar != null && crbVar.K) {
-            str = "_g";
+        this.f = z;
+        if (z) {
+            d = tzg.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
         } else {
-            str = "";
+            d = tzg.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
         }
-        String k = y50.k(sb, str, "_exif");
-        crb crbVar2 = this.n;
-        zp2 zp2Var = this.p;
-        ImageReceiver imageReceiver = this.c;
-        if (crbVar2 == null) {
-            imageReceiver.f();
-        } else if (crbVar2.K) {
-            Bitmap bitmap = crbVar2.M0;
-            if (bitmap != null) {
-                imageReceiver.e0(bitmap);
-            } else {
-                Bitmap bitmap2 = crbVar2.b1;
-                if (bitmap2 != null) {
-                    imageReceiver.e0(bitmap2);
-                } else {
-                    String str2 = crbVar2.N;
-                    if (str2 != null) {
-                        imageReceiver.d0(str2, k, null, null, 0L);
-                    } else {
-                        imageReceiver.f();
-                    }
-                }
-            }
-            TextureView textureView2 = new TextureView(zp2Var.getContext());
-            this.e = textureView2;
-            zp2Var.addView(textureView2);
-            xp2 xp2Var2 = new xp2(this, (byte) 0);
-            this.d = xp2Var2;
-            xp2Var2.allowMultipleInstances(true);
-            this.d.with(this.e);
-            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
-            xp2 xp2Var3 = this.d;
-            if (!zp2Var.z0) {
-                crb crbVar3 = this.n;
-                if (!crbVar3.Y && zp2Var.r0) {
-                    f = crbVar3.P;
-                    xp2Var3.setVolume(f);
-                    if (!zp2Var.r0 && !zp2Var.u0) {
-                        this.d.pause();
-                    } else {
-                        this.d.play();
-                    }
-                }
-            }
-            f = 0.0f;
-            xp2Var3.setVolume(f);
-            if (!zp2Var.r0) {
-            }
-            this.d.play();
+        vg0 vg0Var = this.b;
+        vg0Var.setLayoutParams(d);
+        if (z) {
+            f = 11.0f;
         } else {
-            imageReceiver.d0(crbVar2.L.getAbsolutePath(), k, null, null, 0L);
+            f = 8.0f;
         }
-        zp2Var.invalidate();
+        vg0Var.setRoundRadius(an.M(f));
+        View view = (View) this.c.getParent();
+        if (z) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        view.setVisibility(i);
     }
 
-    public final void b(op2 op2Var, boolean z) {
-        op2 op2Var2 = this.h;
-        if (op2Var != null) {
-            this.h = op2Var;
-        }
-        ValueAnimator valueAnimator = this.o;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o = null;
-        }
-        RectF rectF = this.k;
-        zp2 zp2Var = this.p;
-        if (z) {
-            boolean z2 = this.i;
-            RectF rectF2 = this.j;
-            if (!z2) {
-                zp2Var.k(rectF2, op2Var);
-            } else {
-                cn.Z1(this.l, rectF2, rectF, rectF2);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.A6));
+        hashSet.add(Integer.valueOf(ord.t6));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        int u0;
+        super.onDraw(canvas);
+        if (this.h != null && this.n != null && (u0 = ord.u0(ord.s6, this.a)) != this.r) {
+            this.r = u0;
+            this.h.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            ord.B1(ord.q1(0.1f, u0), this.n);
+            vg0 vg0Var = this.b;
+            if (vg0Var != null) {
+                vg0Var.invalidate();
             }
-            if (op2Var == null) {
-                zp2Var.k(rectF, op2Var2);
+        }
+        if (this.e) {
+            if (qo6.a0) {
+                M = 0.0f;
             } else {
-                zp2Var.j(rectF, op2Var);
+                M = an.M(71.0f);
             }
-            this.l = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.o = ofFloat;
-            ofFloat.addUpdateListener(new xg0(this, (byte) 2));
-            this.o.addListener(new xi2(this, (byte) 4));
-            this.o.setInterpolator(k93.h);
-            this.o.setDuration(360L);
-            this.o.start();
+            float f = M;
+            float height = getHeight() - 1;
+            int width = getWidth();
+            if (qo6.a0) {
+                i = an.M(71.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawRect(f, height, width - i, getHeight(), ord.h0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int max;
+        if (!this.f) {
+            max = an.M(58.0f);
+        } else if (View.MeasureSpec.getMode(i2) == 1073741824) {
+            max = View.MeasureSpec.getSize(i2);
         } else {
-            zp2Var.j(rectF, op2Var);
-            this.l = 1.0f;
+            max = Math.max(an.M(112.0f), aq2.g(this));
         }
-        zp2Var.invalidate();
-        this.i = true;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(max, 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        setBackgroundColor(0);
+        int i = ord.A6;
+        krd krdVar = this.a;
+        this.c.setTextColor(ord.u0(i, krdVar));
+        this.d.setTextColor(ord.u0(ord.t6, krdVar));
     }
 }

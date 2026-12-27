@@ -1,17 +1,24 @@
 package defpackage;
-public final class m5f implements k68 {
-    public static final m5f a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
-    }
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+public interface m5f {
+    void a(boolean z, i5f i5fVar, float f, boolean z2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    TextureView b(View view, boolean z, float f, int i, boolean z2);
+
+    void c();
+
+    void d(float f);
+
+    void e();
+
+    TextureView f(View view, boolean z, int i, int i2, boolean z2);
+
+    void g(p5f p5fVar, boolean z);
+
+    ViewGroup h();
+
+    boolean i();
 }

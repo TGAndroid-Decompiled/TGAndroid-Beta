@@ -17,10 +17,10 @@ public final class mc extends FrameLayout {
         if (getMeasuredWidth() > 0) {
             i = getMeasuredWidth();
         } else {
-            i = cn.q.x;
+            i = an.q.x;
         }
         float f2 = i;
-        if (uo6.a0) {
+        if (qo6.a0) {
             f = -1.0f;
         } else {
             f = 1.0f;
@@ -66,7 +66,7 @@ public final class mc extends FrameLayout {
         ofFloat.addUpdateListener(new f0(this, (byte) 5));
         this.d.addListener(new g0(this, (byte) 6));
         this.d.setDuration(320L);
-        this.d.setInterpolator(k93.h);
+        this.d.setInterpolator(d93.h);
         this.d.start();
     }
 
@@ -92,7 +92,7 @@ public final class mc extends FrameLayout {
             if (f >= 1.0f) {
                 i3 = i4;
             } else {
-                i3 = cn.Y1(f, i3, i4);
+                i3 = an.Y1(f, i3, i4);
             }
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));

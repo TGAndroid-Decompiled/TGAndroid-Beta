@@ -1,29 +1,24 @@
 package defpackage;
+public final class du0 implements Runnable {
+    public final byte a;
+    public final iu0 b;
 
-import android.content.Context;
-import android.view.View;
-public final class du0 extends xrc {
-    public static final int b = 0;
-
-    static {
-        xrc.h(new xrc());
+    public du0(iu0 iu0Var, byte b) {
+        this.a = b;
+        this.b = iu0Var;
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        eu0 eu0Var = (eu0) view;
-        qoc qocVar = (qoc) yrcVar.H;
-        eu0Var.a.setText(qocVar.b);
-        eu0Var.b.setText(qocVar.c);
-        if (eu0Var.c != z) {
-            eu0Var.invalidate();
+    public final void run() {
+        byte b = this.a;
+        iu0 iu0Var = this.b;
+        switch (b) {
+            case 0:
+                iu0Var.t0();
+                return;
+            default:
+                iu0Var.getSendMessagesHelper().q0(upa.b("/start", iu0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                return;
         }
-        eu0Var.c = z;
-        eu0Var.setWillNotDraw(!z);
-    }
-
-    @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new eu0(context);
     }
 }

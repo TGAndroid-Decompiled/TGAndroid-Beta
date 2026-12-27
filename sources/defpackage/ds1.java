@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class ds1 implements Runnable {
+import android.view.View;
+public final class ds1 implements View.OnAttachStateChangeListener {
     public final byte a;
-    public final wx1 b;
+    public final nn b;
 
-    public ds1(wx1 wx1Var, byte b) {
+    public ds1(nn nnVar, byte b) {
         this.a = b;
-        this.b = wx1Var;
+        this.b = nnVar;
     }
 
     @Override
-    public final void run() {
-        a32 a32Var;
-        FrameLayout frameLayout;
+    public final void onViewAttachedToWindow(View view) {
         byte b = this.a;
-        wx1 wx1Var = this.b;
+        nn nnVar = this.b;
         switch (b) {
             case 0:
-                if (wx1Var.h3 == this && (a32Var = wx1Var.f1) != null && (frameLayout = wx1Var.g3) != null) {
-                    a32Var.j(frameLayout, false, true);
-                    return;
-                }
+                nnVar.a();
+                return;
+            case 1:
+                nnVar.a();
                 return;
             default:
-                AnimatorSet animatorSet = wx1Var.Da;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    wx1Var.Da.start();
-                    return;
-                }
+                nnVar.a();
+                return;
+        }
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        nn nnVar = this.b;
+        switch (b) {
+            case 0:
+                nnVar.b();
+                return;
+            case 1:
+                nnVar.b();
+                return;
+            default:
+                nnVar.b();
                 return;
         }
     }

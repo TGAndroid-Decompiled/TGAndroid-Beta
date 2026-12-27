@@ -1,10 +1,6 @@
 package defpackage;
+
+import java.util.List;
 public interface pc7 {
-    pc7 a();
-
-    pc7 b(ntf ntfVar);
-
-    pc7 c();
-
-    nj0 d(d67 d67Var);
+    void a(kx8 kx8Var, z97 z97Var, List list);
 }

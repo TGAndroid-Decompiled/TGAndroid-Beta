@@ -1,16 +1,31 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class q4d {
-    public final ViewGroup a;
-    public final p4d b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class q4d extends TLMethod {
+    public int chat_id;
+    public boolean delete_history;
+    private int flags;
 
-    public q4d(ViewGroup viewGroup, p4d p4dVar) {
-        this.a = viewGroup;
-        this.b = p4dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.discardEncryption";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-208425312);
+        int flag = TLObject.setFlag(this.flags, 1, this.delete_history);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.chat_id);
     }
 }

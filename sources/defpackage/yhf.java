@@ -1,30 +1,29 @@
 package defpackage;
+public final class yhf extends ut2 {
+    public final byte f;
+    public final wt2 h;
 
-import java.util.Arrays;
-public final class yhf {
-    public final ohf a;
-    public final Integer b;
-
-    public yhf(f5b f5bVar) {
-        this.a = (ohf) f5bVar.b;
-        this.b = (Integer) f5bVar.c;
+    public yhf(wt2 wt2Var, byte b) {
+        super(wt2Var, (byte) 0);
+        this.f = b;
+        this.h = wt2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final Object b(int i) {
+        byte b = this.f;
+        wt2 wt2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wt2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new mjf(wt2Var, i);
+            default:
+                Object[] objArr2 = wt2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (!(obj instanceof yhf)) {
-            return false;
-        }
-        yhf yhfVar = (yhf) obj;
-        if (lif.a(this.a, yhfVar.a) && lif.a(this.b, yhfVar.b) && lif.a(null, null) && lif.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

@@ -1,16 +1,35 @@
 package defpackage;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface je3 {
-    String c() default "";
+import android.os.SystemClock;
+import java.util.LinkedHashMap;
+public abstract class je3 {
+    public static final LinkedHashMap a = new LinkedHashMap();
 
-    String f() default "";
+    static {
+        SystemClock.elapsedRealtime();
+    }
 
-    int[] l() default {};
+    public static synchronized void a(boolean z, boolean z2) {
+        synchronized (je3.class) {
+            b();
+        }
+    }
 
-    String m() default "";
+    public static synchronized void b() {
+        synchronized (je3.class) {
+        }
+    }
 
-    int v() default 1;
+    public static synchronized void c() {
+        synchronized (je3.class) {
+            b();
+        }
+    }
+
+    public static synchronized void d() {
+        synchronized (je3.class) {
+            a.clear();
+            SystemClock.elapsedRealtime();
+        }
+    }
 }

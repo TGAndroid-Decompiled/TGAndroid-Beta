@@ -1,30 +1,10 @@
 package defpackage;
+public final class z7f {
+    public final l7f a;
+    public final int b;
 
-import android.content.Context;
-import android.util.Log;
-public abstract class z7f {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
-        }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
-                }
-            }
-            return context.getString(2131689611);
-        }
-        return context.getString(2131689609);
+    public z7f(l7f l7fVar, int i) {
+        this.a = l7fVar;
+        this.b = i;
     }
 }

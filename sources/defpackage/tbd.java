@@ -1,0 +1,33 @@
+package defpackage;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tbd extends TLMethod {
+    public TLRPC.InputUser bot;
+    public boolean enabled;
+    private int flags;
+    public boolean write_allowed;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.toggleBotInAttachMenu";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1777704297);
+        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+    }
+}

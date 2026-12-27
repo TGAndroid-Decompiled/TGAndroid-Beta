@@ -1,19 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class f9c extends AnimatorListenerAdapter {
-    public final y9c a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class f9c extends TLObject {
+    public int center_color;
+    public int edge_color;
+    public int text_color;
 
-    public f9c(y9c y9cVar) {
-        this.a = y9cVar;
+    @Override
+    public final String getName() {
+        return "starGiftBackground";
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        y9c y9cVar = this.a;
-        if (y9cVar.b1 == null) {
-            y9cVar.O0[0].setVisibility(4);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.center_color = inputSerializedData.readInt32(z);
+        this.edge_color = inputSerializedData.readInt32(z);
+        this.text_color = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1342872680);
+        outputSerializedData.writeInt32(this.center_color);
+        outputSerializedData.writeInt32(this.edge_color);
+        outputSerializedData.writeInt32(this.text_color);
     }
 }

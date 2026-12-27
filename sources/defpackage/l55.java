@@ -1,127 +1,151 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import java.util.concurrent.CountDownLatch;
-public final class l55 implements Runnable {
-    public final byte a;
-    public final vi9 b;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import android.graphics.Shader;
+import org.telegram.messenger.Utilities;
+public final class l55 {
+    public static String k;
+    public static BitmapShader l;
+    public float a;
+    public float b;
+    public final Paint c;
+    public final Paint d;
+    public final RuntimeShader e;
+    public final RuntimeShader f;
+    public final RuntimeShader g;
+    public final RuntimeShader[] h;
+    public final RenderNode i;
+    public final float[] j;
 
-    public l55(vi9 vi9Var, byte b) {
-        this.a = b;
-        this.b = vi9Var;
+    public l55(RuntimeShader runtimeShader, RuntimeShader runtimeShader2, RuntimeShader runtimeShader3) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.i = tx1.m();
+        this.j = new float[128];
+        this.e = runtimeShader;
+        this.f = runtimeShader2;
+        this.g = runtimeShader3;
+        this.h = new RuntimeShader[]{runtimeShader, runtimeShader2, runtimeShader3};
+        paint.setShader(runtimeShader);
+        paint2.setShader(runtimeShader2);
     }
 
-    @Override
-    public final void run() {
-        int i;
-        Bitmap.Config config;
-        Bitmap createBitmap;
-        boolean z;
-        byte b = this.a;
-        vi9 vi9Var = this.b;
-        switch (b) {
-            case 0:
-                vi9Var.D(false);
-                return;
-            case 1:
-                vi9Var.getClass();
-                try {
-                    en0 en0Var = vi9Var.D0;
-                    if (en0Var != null) {
-                        en0Var.c();
-                    }
-                } catch (Throwable unused) {
-                }
-                cn.g3(vi9Var.B0);
-                return;
-            case 2:
-                vi9Var.T = null;
-                vi9Var.l();
-                return;
-            case 3:
-                vi9Var.b0 = true;
-                if ((!vi9Var.m0 && vi9Var.a0) || (vi9Var.U == null && vi9Var.V != null)) {
-                    vi9Var.t();
-                }
-                vi9Var.l();
-                return;
-            case 4:
-                if (!vi9Var.n0 && !vi9Var.Z && vi9Var.f() && vi9Var.S == null) {
-                    vi9Var.z0 = true;
-                    if (vi9.V0 == null) {
-                        vi9.k();
-                    }
-                    en0.A++;
-                    ov3 ov3Var = vi9.V0;
-                    l55 l55Var = new l55(vi9Var, (byte) 1);
-                    vi9Var.S = l55Var;
-                    ov3Var.postRunnable(l55Var);
-                    return;
-                }
-                return;
-            case 5:
-                if (vi9Var.S != null) {
-                    en0.d();
-                    vi9Var.S = null;
-                }
-                vi9Var.z0 = false;
-                vi9Var.l();
-                Runnable runnable = vi9Var.C0;
-                if (runnable != null) {
-                    runnable.run();
-                    vi9Var.C0 = null;
-                    return;
-                }
-                return;
-            case 6:
-                try {
-                    i = vi9Var.e();
-                    if (i == 1) {
-                        if (vi9Var.W != null) {
-                            createBitmap = vi9Var.W;
-                            z = true;
-                        } else {
-                            if (vi9Var.K) {
-                                config = Bitmap.Config.ALPHA_8;
-                            } else {
-                                config = Bitmap.Config.ARGB_8888;
-                            }
-                            createBitmap = Bitmap.createBitmap(vi9Var.b, vi9Var.c, config);
-                            vi9Var.W = createBitmap;
-                            z = false;
-                        }
-                        int x = vi9Var.x(createBitmap, z);
-                        if (x == 1) {
-                            vi9Var.V = createBitmap;
-                            vi9Var.d();
-                        }
-                        i = x;
-                    }
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    i = 2;
-                }
-                if (i == 1) {
-                    vi9Var.I0 = 0;
-                    cn.g3(vi9Var.y0);
-                } else if (i == 2) {
-                    cn.h3(vi9Var.x0, vi9Var.I0);
-                    vi9Var.I0 = Math.min((Math.max(vi9Var.I0, 2) * 3) / 2, 2000);
-                } else if (i == 3) {
-                    cn.g3(vi9Var.x0);
-                }
-                CountDownLatch countDownLatch = vi9Var.Y;
-                if (countDownLatch != null) {
-                    countDownLatch.countDown();
-                    return;
-                }
-                return;
-            case 7:
-                vi9Var.h();
-                return;
-            default:
-                vi9Var.start();
-                return;
+    public static l55 a(int i) {
+        try {
+            if (k == null) {
+                k = an.z2(null, 2131624051);
+                Bitmap createBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                l = new BitmapShader(createBitmap, tileMode, tileMode);
+            }
+            id.c();
+            RuntimeShader e = id.e(k);
+            id.c();
+            RuntimeShader e2 = id.e(k);
+            id.c();
+            RuntimeShader e3 = id.e(k);
+            e.setFloatUniform("front", 0.0f);
+            e2.setFloatUniform("front", 1.0f);
+            e3.setFloatUniform("front", 2.0f);
+            e3.setFloatUniform("lensDim", 0.0f);
+            RuntimeShader[] runtimeShaderArr = {e, e2, e3};
+            for (int i2 = 0; i2 < 3; i2++) {
+                RuntimeShader runtimeShader = runtimeShaderArr[i2];
+                runtimeShader.setColorUniform("tint", i);
+                runtimeShader.setFloatUniform("pullSquash", 0.0f, 0.0f, 0.0f, 0.0f);
+                runtimeShader.setFloatUniform("starCount", 0.0f);
+                runtimeShader.setFloatUniform("hasIcon", 0.0f);
+                runtimeShader.setInputShader("icon", l);
+                runtimeShader.setInputShader("content", l);
+            }
+            return new l55(e, e2, e3);
+        } catch (Exception e4) {
+            mk4.g(e4, true);
+            return null;
+        }
+    }
+
+    public final void b(Canvas canvas, RenderNode renderNode, float f, float f2, float f3, float f4, float f5) {
+        int ceil = ((int) Math.ceil(f3 * 2.739f * f4)) + 2;
+        int floor = ((int) Math.floor(f)) - ceil;
+        int floor2 = ((int) Math.floor(f2)) - ceil;
+        int i = ceil << 1;
+        this.i.setPosition(0, 0, i, i);
+        RecordingCanvas beginRecording = this.i.beginRecording(i, i);
+        beginRecording.translate(-floor, -floor2);
+        beginRecording.drawRenderNode(renderNode);
+        this.i.endRecording();
+        this.g.setFloatUniform("pixel", 1.0f / f4);
+        float f6 = floor;
+        float f7 = floor2;
+        this.g.setFloatUniform("lensCenter", f - f6, f2 - f7);
+        this.g.setFloatUniform("lensScale", f4);
+        this.g.setFloatUniform("lensDim", f5);
+        this.i.setRenderEffect(RenderEffect.createRuntimeShaderEffect(this.g, "content"));
+        canvas.save();
+        float f8 = (this.a * f4) + 1.0f;
+        canvas.clipRect(f - f8, f2 - f8, f + f8, f2 + f8);
+        canvas.translate(f6, f7);
+        canvas.drawRenderNode(this.i);
+        canvas.restore();
+    }
+
+    public final void c(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, float f12, float f13) {
+        int i = (int) (255.0f * f13);
+        float f14 = f9;
+        float f15 = f10;
+        float hypot = (float) Math.hypot(f14, f15);
+        this.a = sw2.i(hypot, 0.45f, ((Math.min(hypot / f, 0.8f) * 0.9f) + 1.25f) * f, 2.0f);
+        this.b = Utilities.i(0.12f * f, 4.5f, 2.0f) * 5.0f;
+        RuntimeShader[] runtimeShaderArr = this.h;
+        int length = runtimeShaderArr.length;
+        int i2 = 0;
+        while (i2 < length) {
+            RuntimeShader runtimeShader = runtimeShaderArr[i2];
+            runtimeShader.setFloatUniform("radius", f);
+            runtimeShader.setFloatUniform("pixel", f2);
+            runtimeShader.setFloatUniform("motion", f3, f4, f5, f6);
+            runtimeShader.setFloatUniform("extra", f7, f8);
+            runtimeShader.setFloatUniform("pullSquash", f14, f15, f11, f12);
+            i2++;
+            f14 = f9;
+            f15 = f10;
+        }
+        this.c.setAlpha(i);
+        this.d.setAlpha(i);
+        this.i.setAlpha(f13);
+    }
+
+    public final void d(Bitmap bitmap) {
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        bitmapShader.setFilterMode(2);
+        RuntimeShader[] runtimeShaderArr = {this.e, this.f};
+        for (int i = 0; i < 2; i++) {
+            RuntimeShader runtimeShader = runtimeShaderArr[i];
+            runtimeShader.setInputShader("icon", bitmapShader);
+            runtimeShader.setFloatUniform("hasIcon", 1.0f);
+        }
+    }
+
+    public final void e(int i, float[] fArr) {
+        int min = Math.min(i, 16);
+        float[] fArr2 = this.j;
+        System.arraycopy(fArr, 0, fArr2, 0, min << 3);
+        RuntimeShader[] runtimeShaderArr = {this.e, this.f};
+        for (int i2 = 0; i2 < 2; i2++) {
+            RuntimeShader runtimeShader = runtimeShaderArr[i2];
+            runtimeShader.setFloatUniform("stars", fArr2);
+            runtimeShader.setFloatUniform("starCount", min);
         }
     }
 }

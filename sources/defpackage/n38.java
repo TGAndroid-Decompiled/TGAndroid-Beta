@@ -1,13 +1,34 @@
 package defpackage;
 
 import android.app.Notification;
-import android.net.Uri;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 public abstract class n38 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
-    }
-
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    public static Notification.BubbleMetadata a(p38 p38Var) {
+        PendingIntent pendingIntent;
+        boolean z;
+        if (p38Var == null || (pendingIntent = p38Var.a) == null) {
+            return null;
+        }
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
+        IconCompat iconCompat = p38Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(gxg.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
+        boolean z2 = true;
+        if ((p38Var.d & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((p38Var.d & 2) == 0) {
+            z2 = false;
+        }
+        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
+        int i = p38Var.c;
+        if (i != 0) {
+            suppressNotification.setDesiredHeight(i);
+        }
+        return suppressNotification.build();
     }
 }

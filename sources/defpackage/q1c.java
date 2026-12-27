@@ -1,43 +1,38 @@
 package defpackage;
-public final class q1c {
-    public final byte a;
 
-    public q1c(byte b) {
-        this.a = b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class q1c extends TLObject {
+    public int date;
+    public TLRPC.MessageMedia media;
+
+    public static q1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (602479523 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (q1c) TLObject.TLdeserialize("botPreviewMedia", tLObject, inputSerializedData, i, z);
     }
 
-    public final int a(x1c x1cVar, int i) {
-        switch (this.a) {
-            case 0:
-            case 3:
-            default:
-                return Integer.MIN_VALUE;
-            case 1:
-                return 0;
-            case 2:
-                return i;
-        }
+    @Override
+    public final String getName() {
+        return "botPreviewMedia";
     }
 
-    public final int b(x1c x1cVar, int i) {
-        switch (this.a) {
-            case 0:
-                return Integer.MIN_VALUE;
-            case 1:
-            case 3:
-            default:
-                return 0;
-            case 2:
-                return i;
-        }
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.date = inputSerializedData.readInt32(z);
+        this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public final int c(int i, int i2) {
-        switch (this.a) {
-            case 4:
-                return i2;
-            default:
-                return i;
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(602479523);
+        outputSerializedData.writeInt32(this.date);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface i21 {
-    void cancel();
+    void b(h21 h21Var);
 }

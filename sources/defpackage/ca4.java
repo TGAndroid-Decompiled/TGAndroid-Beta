@@ -2,70 +2,52 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ca4 extends ptc {
-    public final byte q3;
+public final class ca4 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public y94 f;
+    public kr0 h;
 
-    public ca4(Context context, int i, int i2, boolean z, vwc vwcVar, axc axcVar, bxc bxcVar, z6c z6cVar, int i3, int i4) {
-        super(context, i, i2, z, vwcVar, axcVar, bxcVar, z6cVar, i3, i4);
-        this.q3 = (byte) 4;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231249);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new sk2(this, (byte) 15));
+        this.simpleActionBar.setTitle(qo6.M0(2131743430, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        y94 y94Var = new y94(this, new hc2(this, (byte) 27), new ux3(this, (byte) 9), null);
+        this.f = y94Var;
+        y94Var.z1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, tzg.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
     @Override
-    public final boolean C1(View view) {
-        switch (this.q3) {
-            case 4:
-                if (view instanceof amc) {
-                    amc amcVar = (amc) view;
-                    if (amcVar.N > 0.0f || amcVar.Q.d()) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.C1(view);
-        }
+    public final oo9 getListViewForSimpleGlass() {
+        return this.f;
     }
 
     @Override
-    public final Integer d1(int i) {
-        switch (this.q3) {
-            case 0:
-                yrc G = this.j3.G(i);
-                if (G != null && G.d == 2) {
-                    return 0;
-                }
-                return super.d1(i);
-            default:
-                return super.d1(i);
-        }
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.q3) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().O0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
     }
 
-    public ca4(Context context, int i, int i2, boolean z, vwc vwcVar, axc axcVar, bxc bxcVar, z6c z6cVar, byte b) {
-        super(context, i, i2, z, vwcVar, axcVar, bxcVar, z6cVar);
-        this.q3 = b;
-    }
-
-    public ca4(e eVar, vwc vwcVar, axc axcVar, bxc bxcVar) {
-        super(eVar, vwcVar, axcVar, bxcVar);
-        this.q3 = (byte) 0;
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

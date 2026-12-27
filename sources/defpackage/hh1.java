@@ -1,115 +1,48 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-public final class hh1 {
-    public final Paint a;
-    public LinearGradient b;
-    public final Paint c;
-    public LinearGradient d;
-    public final int e;
-    public int f;
-    public float g;
-    public long h;
-    public final Matrix i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public r1d o;
-    public o09 p;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+public final class hh1 extends q04 {
+    public final byte I = 0;
+    public final Object J;
 
-    public hh1(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.i = new Matrix();
-        this.j = true;
-        this.k = true;
-        this.l = false;
-        this.m = 1.2f;
-        this.n = 1.0f;
-        int M = cn.M(i3);
-        this.e = M;
-        float f = M;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, mr2.p(-1, i), 0}, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, mr2.p(-1, i2), 0}, (float[]) null, tileMode);
-        paint.setShader(this.b);
-        paint2.setShader(this.d);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(cn.M(2.0f));
+    public hh1(ys9 ys9Var, Context context, krd krdVar) {
+        super(context, "", true, false, 1024, krdVar);
+        this.J = ys9Var;
     }
 
-    public final void a(float f, Canvas canvas, RectF rectF, View view) {
-        c(view);
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        if (this.k) {
-            boolean z = this.l;
-            Paint paint = this.c;
-            if (z) {
-                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
-            }
-            canvas.drawRoundRect(rectF, f, f, paint);
-        }
-    }
-
-    public final void b(int i, int i2) {
-        float f = this.e;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, mr2.p(i, i2), 0}, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, mr2.p(i, 204), 0}, (float[]) null, tileMode);
-        this.a.setShader(this.b);
-        this.c.setShader(this.d);
-    }
-
-    public final void c(View view) {
-        if (this.j || this.g < 1.0f) {
-            if (view != null) {
-                view.invalidate();
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = this.h;
-            if (j != 0) {
-                long j2 = currentTimeMillis - j;
-                if (j2 > 10) {
-                    float f = ((((float) j2) / 1200.0f) * this.n) + this.g;
-                    this.g = f;
-                    if (f > this.m) {
-                        this.g = 0.0f;
-                        o09 o09Var = this.p;
-                        if (o09Var != null) {
-                            o09Var.run();
-                        }
-                    }
-                    this.h = currentTimeMillis;
+    @Override
+    public final void b(Editable editable) {
+        hh1 hh1Var;
+        byte b = this.I;
+        boolean z = true;
+        Object obj = this.J;
+        switch (b) {
+            case 0:
+                ih1 ih1Var = (ih1) obj;
+                q4b q4bVar = ih1Var.c;
+                if (q4bVar != null && (hh1Var = ih1Var.a) != null) {
+                    q4bVar.a(!TextUtils.isEmpty(hh1Var.getText()), true);
+                    return;
                 }
-            } else {
-                this.h = currentTimeMillis;
-            }
+                return;
+            default:
+                ys9 ys9Var = (ys9) obj;
+                z71 z71Var = ys9Var.s;
+                if (z71Var != null) {
+                    if (!ys9Var.d.optional && TextUtils.isEmpty(ys9Var.n.getText())) {
+                        z = false;
+                    }
+                    z71Var.setEnabled(z);
+                    return;
+                }
+                return;
         }
-        int i = this.f;
-        int i2 = this.e;
-        float f2 = ((i + (i2 << 1)) * this.g) - i2;
-        Matrix matrix = this.i;
-        matrix.reset();
-        matrix.setTranslate(f2, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        this.d.setLocalMatrix(matrix);
     }
 
-    public hh1(int i, int i2) {
-        this(i, i2, 160);
-    }
-
-    public hh1() {
-        this(64, 204, 160);
+    public hh1(ih1 ih1Var, Context context, String str, krd krdVar) {
+        super(context, str, false, false, -1, krdVar);
+        this.J = ih1Var;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public enum spd extends vpd {
+public final class spd {
 }

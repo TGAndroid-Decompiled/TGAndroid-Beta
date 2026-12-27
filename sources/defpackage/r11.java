@@ -1,229 +1,229 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.opengl.GLES20;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.ui.PhotoViewer;
-public final class r11 implements f2d {
-    public int a;
-    public boolean b;
-    public Object c;
-    public Object d;
+import android.util.Pair;
+import java.nio.charset.StandardCharsets;
+public abstract class r11 {
+    public static final byte[] a;
 
-    public r11(byte b) {
-        switch (b) {
-            case 3:
-                this.c = new Object();
-                this.d = new f4b(0);
-                return;
-            default:
-                this.c = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
-                this.d = new float[4];
-                return;
-        }
+    static {
+        String str = ghe.a;
+        a = "OpusHead".getBytes(StandardCharsets.UTF_8);
     }
 
-    public final aqa a(csa csaVar) {
-        aqa aqaVar;
-        synchronized (this.c) {
-            int d = d();
-            aqaVar = new aqa(d, csaVar);
-            if (this.b) {
-                aqaVar.o();
+    public static void a(te8 te8Var) {
+        int i = te8Var.b;
+        te8Var.O(4);
+        if (te8Var.m() != 1751411826) {
+            i += 4;
+        }
+        te8Var.N(i);
+    }
+
+    public static void b(defpackage.te8 r48, int r49, int r50, int r51, int r52, java.lang.String r53, boolean r54, defpackage.xx3 r55, defpackage.m11 r56, int r57) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r11.b(te8, int, int, int, int, java.lang.String, boolean, xx3, m11, int):void");
+    }
+
+    public static k11 c(int i, te8 te8Var) {
+        long j;
+        te8Var.N(i + 12);
+        te8Var.O(1);
+        d(te8Var);
+        te8Var.O(2);
+        int A = te8Var.A();
+        if ((A & 128) != 0) {
+            te8Var.O(2);
+        }
+        if ((A & 64) != 0) {
+            te8Var.O(te8Var.A());
+        }
+        if ((A & 32) != 0) {
+            te8Var.O(2);
+        }
+        te8Var.O(1);
+        d(te8Var);
+        String e = vt7.e(te8Var.A());
+        if (!"audio/mpeg".equals(e) && !"audio/vnd.dts".equals(e) && !"audio/vnd.dts.hd".equals(e)) {
+            te8Var.O(4);
+            long C = te8Var.C();
+            long C2 = te8Var.C();
+            te8Var.O(1);
+            int d = d(te8Var);
+            long j2 = C2;
+            byte[] bArr = new byte[d];
+            te8Var.k(0, d, bArr);
+            if (j2 <= 0) {
+                j2 = -1;
+            }
+            if (C > 0) {
+                j = C;
             } else {
-                ((ru) this.d).put(Integer.valueOf(d), aqaVar);
+                j = -1;
             }
+            return new k11(e, bArr, j2, j);
         }
-        return aqaVar;
+        return new k11(e, null, -1L, -1L);
     }
 
-    public final void b(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = g2d.v0;
-        if (i == 2) {
-            Drawable[] drawableArr = PhotoViewer.i9;
-            photoViewer.o();
-            boolean z = true;
-            if (photoViewer.g2 == 1) {
-                photoViewer.m();
-                photoViewer.f8 = -1L;
-            }
-            ls8 ls8Var = photoViewer.j0;
-            if (ls8Var != null && ls8Var.y) {
-                z = ls8Var.K;
-            } else {
-                a1d a1dVar = photoViewer.J2;
-                if (a1dVar == null || !a1dVar.c0()) {
-                    z = false;
-                }
-            }
-            this.b = z;
-            if (z) {
-                photoViewer.K2 = false;
-                photoViewer.q1();
-                photoViewer.i0.invalidate();
-            }
-        }
-    }
-
-    public final void c(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        uo8 uo8Var = (uo8) this.c;
-        if (uo8Var != null) {
-            cn.r(uo8Var);
-            ((uo8) this.c).run();
-        }
-        Drawable[] drawableArr = PhotoViewer.i9;
-        photoViewer.o();
-        int i2 = photoViewer.g2;
-        if (i2 == 1 && photoViewer.D2 != null) {
-            Object obj = g2d.v0;
-            if (i == 2) {
-                photoViewer.m();
-                photoViewer.f8 = photoViewer.F8;
-                if (photoViewer.g8 == this.a) {
-                    photoViewer.p();
-                    return;
-                }
-                return;
-            }
-        }
-        if (i2 != 1 && !this.b) {
-            return;
-        }
-        photoViewer.K2 = false;
-        photoViewer.s1();
-    }
-
-    public final int d() {
-        int i;
-        synchronized (this.c) {
-            i = this.a;
-            this.a = i + 1;
+    public static int d(te8 te8Var) {
+        int A = te8Var.A();
+        int i = A & 127;
+        while ((A & 128) == 128) {
+            A = te8Var.A();
+            i = (i << 7) | (A & 127);
         }
         return i;
     }
 
-    public final void e(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        if (photoViewer.J2 == null) {
-            return;
-        }
-        if (photoViewer.g2 == 1) {
-            i(0);
-        }
-        g(f);
+    public static int e(int i) {
+        return (i >> 24) & 255;
     }
 
-    public final void f(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        a1d a1dVar = photoViewer.J2;
-        if (a1dVar == null) {
-            return;
-        }
-        if (a1dVar.c0()) {
-            photoViewer.K2 = false;
-            photoViewer.J2.f0();
-            photoViewer.i0.invalidate();
-        }
-        i(2);
-        g(f);
-        photoViewer.t3.h(false, 1.0f);
-        photoViewer.c8.setProgress(f);
-        photoViewer.Q2();
+    public static defpackage.mt7 f(defpackage.jv7 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r11.f(jv7):mt7");
     }
 
-    public final void g(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        this.a = (int) (photoViewer.s8 * f);
-        if (xwa.o() == 2) {
-            photoViewer.D1(this.a);
-            if (photoViewer.g2 == 1) {
-                long j = this.a;
-                photoViewer.h8 = j;
-                if (photoViewer.g8 != j) {
-                    photoViewer.g8 = -1L;
-                }
-            }
-            this.c = null;
-        } else if (((uo8) this.c) == null) {
-            uo8 uo8Var = new uo8(this, (byte) 4);
-            this.c = uo8Var;
-            cn.h3(uo8Var, 100L);
+    public static rv7 g(te8 te8Var) {
+        long u;
+        long u2;
+        te8Var.N(8);
+        if (e(te8Var.m()) == 0) {
+            u = te8Var.C();
+            u2 = te8Var.C();
+        } else {
+            u = te8Var.u();
+            u2 = te8Var.u();
         }
+        return new rv7(u, u2, te8Var.C());
     }
 
-    public final int h(float[] fArr) {
-        float[] fArr2 = (float[]) this.d;
-        ByteBuffer byteBuffer = (ByteBuffer) this.c;
-        if (this.a == 0) {
-            int[] iArr = new int[1];
-            GLES20.glGenTextures(1, iArr, 0);
-            int i = iArr[0];
-            this.a = i;
-            GLES20.glBindTexture(3553, i);
-            GLES20.glTexParameteri(3553, 10241, 9728);
-            GLES20.glTexParameteri(3553, 10240, 9728);
-            GLES20.glTexParameteri(3553, 10242, 10497);
-            GLES20.glTexParameteri(3553, 10243, 33071);
-        }
-        boolean z = this.b;
-        int i2 = 0;
-        while (true) {
-            if (z) {
-                if (i2 >= 4) {
-                    break;
-                }
-                if (fArr2[i2] == fArr[i2]) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                i2++;
+    public static Pair h(te8 te8Var, int i, int i2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        Integer num;
+        t5e t5eVar;
+        Pair create;
+        int i3;
+        int i4;
+        Integer num2;
+        boolean z4;
+        int i5 = te8Var.b;
+        while (i5 - i < i2) {
+            te8Var.N(i5);
+            int m = te8Var.m();
+            boolean z5 = false;
+            if (m > 0) {
+                z = true;
             } else {
-                System.arraycopy(fArr, 0, fArr2, 0, 4);
-                byteBuffer.position(0);
-                for (int i3 = 0; i3 < 512; i3++) {
-                    int max = Math.max(0, Math.min(65535, Math.round(i6a.b(i3, fArr) * 2.0f * 65535.0f)));
-                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & 255)).put((byte) 0).put((byte) -1);
-                }
-                byteBuffer.position(0);
-                GLES20.glBindTexture(3553, this.a);
-                GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.c);
-                this.b = true;
+                z = false;
             }
-        }
-        return this.a;
-    }
-
-    public final void i(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        if (photoViewer.g2 == 1) {
-            if (i != 0) {
-                if (photoViewer.G1 != null) {
-                    if (photoViewer.c8.getLeftProgress() > photoViewer.G8 || photoViewer.c8.getRightProgress() < photoViewer.G8) {
-                        photoViewer.G1.setVideoThumbVisible(false);
-                        float f = photoViewer.s8 * 1000.0f;
-                        if (i == 1) {
-                            photoViewer.F8 = photoViewer.c8.getLeftProgress() * f;
-                        } else {
-                            photoViewer.F8 = photoViewer.c8.getRightProgress() * f;
-                        }
-                        photoViewer.f8 = -1L;
-                        return;
+            etg.a("childAtomSize must be positive", z);
+            if (te8Var.m() == 1936289382) {
+                int i6 = i5 + 8;
+                int i7 = 0;
+                int i8 = -1;
+                Integer num3 = null;
+                String str = null;
+                while (i6 - i5 < m) {
+                    te8Var.N(i6);
+                    int m2 = te8Var.m();
+                    int m3 = te8Var.m();
+                    if (m3 == 1718775137) {
+                        num3 = Integer.valueOf(te8Var.m());
+                    } else if (m3 == 1935894637) {
+                        te8Var.O(4);
+                        str = te8Var.y(4, StandardCharsets.UTF_8);
+                    } else if (m3 == 1935894633) {
+                        i8 = i6;
+                        i7 = m2;
                     }
-                    return;
+                    i6 += m2;
                 }
-                return;
+                byte[] bArr = null;
+                if (!"cenc".equals(str) && !"cbc1".equals(str) && !"cens".equals(str) && !"cbcs".equals(str)) {
+                    create = null;
+                } else {
+                    if (num3 != null) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    etg.a("frma atom is mandatory", z2);
+                    if (i8 != -1) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    etg.a("schi atom is mandatory", z3);
+                    int i9 = i8 + 8;
+                    while (true) {
+                        if (i9 - i8 < i7) {
+                            te8Var.N(i9);
+                            int m4 = te8Var.m();
+                            if (te8Var.m() == 1952804451) {
+                                int e = e(te8Var.m());
+                                te8Var.O(1);
+                                if (e == 0) {
+                                    te8Var.O(1);
+                                    i4 = 0;
+                                    i3 = 0;
+                                } else {
+                                    int A = te8Var.A();
+                                    i3 = A & 15;
+                                    i4 = (A & 240) >> 4;
+                                }
+                                if (te8Var.A() == 1) {
+                                    num2 = num3;
+                                    z4 = true;
+                                } else {
+                                    num2 = num3;
+                                    z4 = false;
+                                }
+                                int A2 = te8Var.A();
+                                byte[] bArr2 = new byte[16];
+                                te8Var.k(0, 16, bArr2);
+                                if (z4 && A2 == 0) {
+                                    int A3 = te8Var.A();
+                                    byte[] bArr3 = new byte[A3];
+                                    te8Var.k(0, A3, bArr3);
+                                    bArr = bArr3;
+                                }
+                                num = num2;
+                                t5eVar = new t5e(z4, str, A2, bArr2, i4, i3, bArr);
+                            } else {
+                                i9 += m4;
+                            }
+                        } else {
+                            num = num3;
+                            t5eVar = null;
+                            break;
+                        }
+                    }
+                    if (t5eVar != null) {
+                        z5 = true;
+                    }
+                    etg.a("tenc atom is mandatory", z5);
+                    String str2 = ghe.a;
+                    create = Pair.create(num, t5eVar);
+                }
+                if (create != null) {
+                    return create;
+                }
             }
-            float progress = photoViewer.c8.getProgress();
-            photoViewer.G8 = progress;
-            photoViewer.F8 = photoViewer.s8 * 1000.0f * progress;
+            i5 += m;
         }
+        return null;
     }
 
-    public r11(PhotoViewer photoViewer) {
-        this.d = photoViewer;
+    public static defpackage.m11 i(defpackage.te8 r66, defpackage.p11 r67, java.lang.String r68, defpackage.xx3 r69, boolean r70) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r11.i(te8, p11, java.lang.String, xx3, boolean):m11");
+    }
+
+    public static java.util.ArrayList j(defpackage.jv7 r58, defpackage.w35 r59, long r60, defpackage.xx3 r62, boolean r63, boolean r64, defpackage.g15 r65, boolean r66) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r11.j(jv7, w35, long, xx3, boolean, boolean, g15, boolean):java.util.ArrayList");
+    }
+
+    public static defpackage.mt7 k(defpackage.kv7 r24, boolean r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r11.k(kv7, boolean):mt7");
     }
 }

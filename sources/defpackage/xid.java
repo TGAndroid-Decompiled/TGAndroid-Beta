@@ -1,59 +1,34 @@
 package defpackage;
 
-import java.util.List;
-public final class xid implements rf4 {
-    public tf4 a;
-    public llc b;
-    public byte c;
-    public long d;
-    public vid e;
-    public int f;
-    public long g;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class xid extends TLMethod {
+    public ArrayList<Integer> id = new ArrayList<>();
+    public String message;
+    public byte[] option;
+    public TLRPC.InputPeer peer;
 
     @Override
-    public final int b(defpackage.sf4 r23, defpackage.u41 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xid.b(sf4, u41):int");
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return n7c.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean c(sf4 sf4Var) {
-        return b5e.a((vg3) sf4Var);
+    public final String getName() {
+        return "stories.report";
     }
 
     @Override
-    public final void d(long j, long j2) {
-        byte b;
-        if (j == 0) {
-            b = 0;
-        } else {
-            b = 4;
-        }
-        this.c = b;
-        vid vidVar = this.e;
-        if (vidVar != null) {
-            vidVar.b(j2);
-        }
-    }
-
-    @Override
-    public final List e() {
-        zv4 zv4Var = x06.b;
-        return zp9.e;
-    }
-
-    @Override
-    public final void f(tf4 tf4Var) {
-        this.a = tf4Var;
-        this.b = tf4Var.m1(0, 1);
-        tf4Var.Z();
-    }
-
-    @Override
-    public final rf4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(433646405);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeString(this.message);
     }
 }

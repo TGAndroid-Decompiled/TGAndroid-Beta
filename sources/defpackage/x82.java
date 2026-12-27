@@ -1,183 +1,130 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class x82 extends f6f {
+import android.animation.ObjectAnimator;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class x82 extends fp9 {
     public final byte a;
-    public final Object b;
+    public boolean b;
     public final Object c;
 
-    public x82(Object[] objArr, Object[] objArr2) {
-        this.a = (byte) 0;
-        this.b = objArr;
-        this.c = objArr2;
+    public x82(kxe kxeVar) {
+        this.a = (byte) 1;
+        this.c = kxeVar;
+        this.b = false;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                Object obj3 = ((Object[]) obj)[i];
-                Object obj4 = ((Object[]) obj2)[i2];
-                if (obj3 != obj4 && (!(obj3 instanceof Integer) || !obj3.equals(obj4))) {
-                    return false;
-                }
-                return true;
-            case 1:
-                if (((nq3) ((pq3) obj2).R.get(i)).a != ((nq3) ((ArrayList) obj).get(i2)).a) {
-                    return false;
-                }
-                return true;
-            case 2:
-            case 3:
-            case 4:
-                return true;
-            case 5:
-                return b(i, i2);
-            case 6:
-                return true;
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        TLRPC.TL_contact tL_contact;
-        String str;
-        byte b = this.a;
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b;
+        byte b2 = this.a;
+        boolean z = false;
         Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
+        switch (b2) {
             case 0:
-                Object obj3 = ((Object[]) obj2)[i];
-                Object obj4 = ((Object[]) obj)[i2];
-                if ((obj3 instanceof s25) && (obj4 instanceof s25)) {
-                    return ((s25) obj3).d((s25) obj4);
+                if (i == 0) {
+                    ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                    xh5 xh5Var = chatAttachAlertPhotoLayout.d1;
+                    if (xh5Var == null || (xh5Var.e == 0 && (b = xh5Var.d.e) != 1 && b != 2)) {
+                        chatAttachAlertPhotoLayout.T0();
+                        return;
+                    }
+                    return;
                 }
-                if (obj3 == obj4) {
-                    return true;
-                }
-                if ((obj3 instanceof Integer) && obj3.equals(obj4)) {
-                    return true;
-                }
-                return false;
+                return;
             case 1:
-                nq3 nq3Var = (nq3) ((pq3) obj).R.get(i);
-                nq3 nq3Var2 = (nq3) ((ArrayList) obj2).get(i2);
-                TLRPC.Dialog dialog = nq3Var.c;
-                int i3 = nq3Var.a;
-                int i4 = nq3Var2.a;
-                TLRPC.Dialog dialog2 = nq3Var2.c;
-                if (i3 == i4) {
-                    if (i3 == 0) {
-                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && nq3Var.h == nq3Var2.h && nq3Var.f == nq3Var2.f && nq3Var.g == nq3Var2.g) {
-                            return true;
-                        }
-                    } else if (i3 == 14) {
-                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
-                            return true;
-                        }
-                    } else if (i3 == 4) {
-                        TLRPC.RecentMeUrl recentMeUrl = nq3Var.d;
-                        if (recentMeUrl != null && nq3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
-                            return true;
-                        }
-                    } else if (i3 == 6) {
-                        TLRPC.TL_contact tL_contact2 = nq3Var.e;
-                        if (tL_contact2 != null && (tL_contact = nq3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
-                            return true;
-                        }
-                    } else if (i3 == 5) {
-                        if (nq3Var.j == nq3Var2.j) {
-                            return true;
-                        }
-                    } else if (i3 != 10) {
-                        return true;
+                if (i == 0 && this.b) {
+                    this.b = false;
+                    ((kxe) obj).g();
+                    return;
+                }
+                return;
+            default:
+                ktb ktbVar = (ktb) obj;
+                oo9 oo9Var = ktbVar.f;
+                if (i == 1) {
+                    ptb ptbVar = ktbVar.d0;
+                    int i2 = ptb.W1;
+                    if (ptbVar.d && ktbVar.y != null) {
+                        ptbVar.B0();
                     }
                 }
-                return false;
-            case 2:
-                return ((Integer) ((ArrayList) obj2).get(i)).equals(((y74) obj).n.get(i2));
-            case 3:
-                if (((Long) ((ArrayList) obj2).get(i)).longValue() == ((c65) ((g65) obj).m1.get(i2)).a) {
-                    return true;
+                if (i == 0) {
+                    ktbVar.W = !oo9Var.canScrollVertically(-1);
+                    oo9Var.canScrollVertically(1);
+                } else {
+                    z = true;
                 }
-                return false;
-            case 4:
-                bo5 bo5Var = (bo5) obj;
-                ArrayList arrayList = (ArrayList) obj2;
-                if (i >= arrayList.size() || i2 >= bo5Var.e.size()) {
-                    return false;
-                }
-                return ((eh2) arrayList.get(i)).equals(bo5Var.e.get(i2));
-            case 5:
-                return Objects.equals(((ArrayList) obj2).get(i), ((pn9) obj).n.get(i2));
-            case 6:
-                return ((Long) ((ArrayList) obj2).get(i)).equals(((xia) obj).z0.get(i2));
-            default:
-                if (((vjc) ((ArrayList) obj2).get(i)).a() == ((vjc) ((ujc) obj).c.get(i2)).a()) {
-                    return true;
-                }
-                return false;
+                ktbVar.Q = z;
+                return;
         }
     }
 
     @Override
-    public final int c() {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
         Object obj = this.c;
         switch (b) {
             case 0:
-                return ((Object[]) obj).length;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                t42 t42Var = chatAttachAlertPhotoLayout.d;
+                q82 q82Var = chatAttachAlertPhotoLayout.T;
+                if (q82Var.getChildCount() > 0 && !chatAttachAlertPhotoLayout.C0()) {
+                    t42Var.q1(chatAttachAlertPhotoLayout, i2);
+                    float f = 0.0f;
+                    if (chatAttachAlertPhotoLayout.V.b() > 30) {
+                        boolean z = this.b;
+                        boolean z2 = t42Var.V0;
+                        if (z != z2) {
+                            this.b = z2;
+                            if (z2) {
+                                f = 1.0f;
+                            }
+                            chatAttachAlertPhotoLayout.g0(f);
+                        }
+                    } else {
+                        ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.J1;
+                        if (objectAnimator != null) {
+                            objectAnimator.cancel();
+                        }
+                        q82Var.getFastScroll().setAlpha(0.0f);
+                    }
+                    if (i2 != 0) {
+                        chatAttachAlertPhotoLayout.m0();
+                        return;
+                    }
+                    return;
+                }
+                return;
             case 1:
-                return ((ArrayList) this.b).size();
-            case 2:
-                return ((y74) obj).n.size();
-            case 3:
-                return ((g65) obj).m1.size();
-            case 4:
-                return ((bo5) obj).e.size();
-            case 5:
-                return ((pn9) obj).n.size();
-            case 6:
-                return ((xia) obj).z0.size();
+                if (i != 0 || i2 != 0) {
+                    this.b = true;
+                    return;
+                }
+                return;
             default:
-                return ((ujc) obj).c.size();
+                ktb ktbVar = (ktb) obj;
+                ptb ptbVar = ktbVar.d0;
+                oo9 oo9Var = ktbVar.f;
+                boolean canScrollVertically = oo9Var.canScrollVertically(1);
+                if (canScrollVertically != this.b) {
+                    ktbVar.r.invalidate();
+                    this.b = canScrollVertically;
+                }
+                ktbVar.e.invalidate();
+                int i3 = ptb.W1;
+                ptbVar.b.invalidate();
+                if (ktbVar.a == 6 && oo9Var.getChildCount() > 0 && RecyclerView.U(oo9Var.getChildAt(0)) >= kq7.w1(ptbVar.a).S1().L.size()) {
+                    kq7.w1(ptbVar.a).S1().R();
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final int d() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((Object[]) obj).length;
-            case 1:
-                return ((pq3) this.c).R.size();
-            case 2:
-                return ((ArrayList) obj).size();
-            case 3:
-                return ((ArrayList) obj).size();
-            case 4:
-                return ((ArrayList) obj).size();
-            case 5:
-                return ((ArrayList) obj).size();
-            case 6:
-                return ((ArrayList) obj).size();
-            default:
-                return ((ArrayList) obj).size();
-        }
-    }
-
-    public x82(Object obj, ArrayList arrayList, byte b) {
+    public x82(FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = arrayList;
+        this.c = frameLayout;
     }
 }

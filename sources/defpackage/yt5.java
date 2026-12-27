@@ -1,191 +1,67 @@
 package defpackage;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Iterator;
-public final class yt5 implements caa {
+import android.text.TextUtils;
+public final class yt5 {
     public final int a;
-    public final cu5 b;
-    public int c = -1;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public yt5(cu5 cu5Var, int i) {
-        this.b = cu5Var;
+    public yt5(int i, String str, int i2, String str2, String str3, String str4) {
         this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    @Override
-    public final int a() {
-        return 0;
-    }
-
-    public final void b() {
-        boolean z;
-        if (this.c == -1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.f(z);
-        cu5 cu5Var = this.b;
-        cu5Var.g();
-        cu5Var.e0.getClass();
-        int[] iArr = cu5Var.e0;
-        int i = this.a;
-        int i2 = iArr[i];
-        if (i2 == -1) {
-            if (cu5Var.d0.contains(cu5Var.c0.a(i))) {
-                i2 = -3;
-            }
-            i2 = -2;
-        } else {
-            boolean[] zArr = cu5Var.h0;
-            if (!zArr[i2]) {
-                zArr[i2] = true;
-            }
-            i2 = -2;
-        }
-        this.c = i2;
-    }
-
-    public final boolean c() {
-        int i = this.c;
-        if (i != -1 && i != -3 && i != -2) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
+        }
+        if (obj != null && yt5.class == obj.getClass()) {
+            yt5 yt5Var = (yt5) obj;
+            if (this.a == yt5Var.a && this.b == yt5Var.b && TextUtils.equals(this.c, yt5Var.c) && TextUtils.equals(this.d, yt5Var.d) && TextUtils.equals(this.e, yt5Var.e) && TextUtils.equals(this.f, yt5Var.f)) {
+                return true;
+            }
         }
         return false;
     }
 
-    @Override
-    public final void g() {
-        int i = this.c;
-        cu5 cu5Var = this.b;
-        if (i != -2) {
-            if (i == -1) {
-                cu5Var.D();
-                return;
-            } else if (i != -3) {
-                cu5Var.D();
-                cu5Var.P[i].C();
-                return;
-            } else {
-                return;
-            }
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = ((this.a * 31) + this.b) * 31;
+        int i5 = 0;
+        String str = this.c;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
-        cu5Var.g();
-        throw new IOException(jz6.n("Unable to bind a sample queue to TrackGroup with MIME type ", cu5Var.c0.a(this.a).d[0].t, "."));
-    }
-
-    @Override
-    public final boolean j() {
-        if (this.c != -3) {
-            if (c()) {
-                int i = this.c;
-                cu5 cu5Var = this.b;
-                if (cu5Var.B() || !cu5Var.P[i].A(cu5Var.n0)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+        int i6 = (i4 + i) * 31;
+        String str2 = this.d;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
         }
-        return true;
-    }
-
-    @Override
-    public final int o(long j) {
-        Object next;
-        Object obj;
-        if (c()) {
-            int i = this.c;
-            cu5 cu5Var = this.b;
-            if (!cu5Var.B()) {
-                bu5 bu5Var = cu5Var.P[i];
-                int x = bu5Var.x(j, cu5Var.n0);
-                ArrayList arrayList = cu5Var.H;
-                if (arrayList != null) {
-                    if (!arrayList.isEmpty()) {
-                        obj = y50.g(1, arrayList);
-                    }
-                    obj = null;
-                } else {
-                    Iterator it = arrayList.iterator();
-                    if (it.hasNext()) {
-                        do {
-                            next = it.next();
-                        } while (it.hasNext());
-                        obj = next;
-                    }
-                    obj = null;
-                }
-                ct5 ct5Var = (ct5) obj;
-                if (ct5Var != null && !ct5Var.g()) {
-                    x = Math.min(x, ct5Var.f(i) - bu5Var.v());
-                }
-                bu5Var.L(x);
-                return x;
-            }
-            return 0;
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.e;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
         }
-        return 0;
-    }
-
-    @Override
-    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
-        gx4 gx4Var;
-        if (this.c == -3) {
-            ze3Var.addFlag(4);
-            return -4;
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.f;
+        if (str4 != null) {
+            i5 = str4.hashCode();
         }
-        if (c()) {
-            int i2 = this.c;
-            cu5 cu5Var = this.b;
-            ArrayList arrayList = cu5Var.H;
-            if (!cu5Var.B()) {
-                int i3 = 0;
-                if (!arrayList.isEmpty()) {
-                    int i4 = 0;
-                    loop0: while (i4 < arrayList.size() - 1) {
-                        int i5 = ((ct5) arrayList.get(i4)).w;
-                        int length = cu5Var.P.length;
-                        for (int i6 = 0; i6 < length; i6++) {
-                            if (cu5Var.h0[i6] && cu5Var.P[i6].E() == i5) {
-                                break loop0;
-                            }
-                        }
-                        i4++;
-                    }
-                    swc.d0(0, i4, arrayList);
-                    ct5 ct5Var = (ct5) arrayList.get(0);
-                    gx4 gx4Var2 = ct5Var.d;
-                    if (!gx4Var2.equals(cu5Var.a0)) {
-                        cu5Var.w.j(cu5Var.b, gx4Var2, ct5Var.e, ct5Var.f, ct5Var.h);
-                    }
-                    cu5Var.a0 = gx4Var2;
-                }
-                if (arrayList.isEmpty() || ((ct5) arrayList.get(0)).g()) {
-                    int F = cu5Var.P[i2].F(yi4Var, ze3Var, i, cu5Var.n0);
-                    if (F == -5) {
-                        gx4 gx4Var3 = (gx4) yi4Var.c;
-                        gx4Var3.getClass();
-                        if (i2 == cu5Var.V) {
-                            int b = hdf.b(cu5Var.P[i2].E());
-                            while (i3 < arrayList.size() && ((ct5) arrayList.get(i3)).w != b) {
-                                i3++;
-                            }
-                            if (i3 < arrayList.size()) {
-                                gx4Var = ((ct5) arrayList.get(i3)).d;
-                            } else {
-                                gx4Var = cu5Var.Z;
-                                gx4Var.getClass();
-                            }
-                            gx4Var3 = gx4Var3.e(gx4Var);
-                        }
-                        yi4Var.c = gx4Var3;
-                    }
-                    return F;
-                }
-            }
-        }
-        return -3;
+        return i8 + i5;
     }
 }

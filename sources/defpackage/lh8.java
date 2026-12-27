@@ -1,57 +1,57 @@
 package defpackage;
 
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class lh8 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class lh8 implements TextWatcher {
+    public final int a;
+    public final nh8 b;
 
-    public final void a(String str, float f) {
-        try {
-            ?? obj = new Object();
-            obj.a = new ArrayList();
-            obj.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt != 'C') {
-                    if (charAt != 'L') {
-                        if (charAt == 'M') {
-                            ?? obj2 = new Object();
-                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                            i += 2;
-                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                            obj.a.add(obj2);
-                        }
+    public lh8(nh8 nh8Var, int i) {
+        this.b = nh8Var;
+        this.a = i;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        nh8 nh8Var = this.b;
+        if (!nh8Var.L && (length = editable.length()) >= 1) {
+            int i = this.a;
+            if (length > 1) {
+                String obj = editable.toString();
+                nh8Var.L = true;
+                for (int i2 = 0; i2 < Math.min(nh8Var.S - i, length); i2++) {
+                    if (i2 == 0) {
+                        editable.replace(0, length, obj.substring(i2, i2 + 1));
                     } else {
-                        ?? obj3 = new Object();
-                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                        i += 2;
-                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                        obj.a.add(obj3);
+                        nh8Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
                     }
-                } else {
-                    ?? obj4 = new Object();
-                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    obj.a.add(obj4);
                 }
-                i++;
+                nh8Var.L = false;
             }
-            this.c.add(obj);
-        } catch (Exception e) {
-            rk4.g(e, true);
+            if (i != nh8Var.S - 1) {
+                int i3 = i + 1;
+                EditTextBoldCursor editTextBoldCursor = nh8Var.d[i3];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                nh8Var.d[i3].requestFocus();
+            }
+            int i4 = nh8Var.S;
+            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+                code = nh8Var.getCode();
+                if (code.length() == nh8Var.S) {
+                    nh8Var.h(null);
+                }
+            }
         }
     }
 
-    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lh8.b(android.graphics.Canvas, android.graphics.Paint, float):void");
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

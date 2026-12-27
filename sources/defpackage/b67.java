@@ -1,12 +1,4 @@
 package defpackage;
-
-import android.net.Uri;
-public final class b67 {
-    public Uri a;
-    public String b;
-    public String c;
-    public int d;
-    public int e;
-    public String f;
-    public String g;
+public final class b67 extends a67 {
+    public static final b67 r = new a67(new z57());
 }

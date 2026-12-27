@@ -1,8 +1,8 @@
 package defpackage;
-public abstract class u45 extends Exception {
-    public static final int a = 0;
+public final class u45 {
+    public final x63 a;
 
-    public u45(java.lang.CharSequence r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u45.<init>(java.lang.CharSequence, java.lang.String):void");
+    public u45(x63 x63Var) {
+        this.a = x63Var;
     }
 }

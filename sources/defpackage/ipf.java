@@ -1,53 +1,31 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
 import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
-public abstract class ipf {
-    public static lr a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        lr lrVar;
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i2 = typedValue.type;
-            if (i2 >= 28 && i2 <= 31) {
-                return new lr((Object) null, (Object) null, typedValue.data, (byte) 3);
-            }
-            try {
-                lrVar = lr.h(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                lrVar = null;
-            }
-            if (lrVar != null) {
-                return lrVar;
-            }
-        }
-        return new lr((Object) null, (Object) null, 0, (byte) 3);
+public final class ipf implements Runnable {
+    public final byte a;
+    public final wpf b;
+
+    public ipf(wpf wpfVar, byte b) {
+        this.a = b;
+        this.b = wpfVar;
     }
 
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wpf wpfVar = this.b;
+        switch (b) {
+            case 0:
+                lr6 lr6Var = wpf.i;
+                Log.i(lr6Var.a, lr6Var.d("transfer with type = %d has timed out", Integer.valueOf(wpfVar.e)));
+                wpfVar.b(101);
+                return;
+            default:
+                rff rffVar = new rff(wpfVar, (byte) 3);
+                psa psaVar = wpfVar.f;
+                g4h.h(psaVar);
+                psaVar.a(rffVar);
+                return;
         }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        if (theme == null) {
-            return resources.obtainAttributes(attributeSet, iArr);
-        }
-        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

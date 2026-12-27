@@ -43,9 +43,9 @@ public class TLObject {
     public boolean disableFree = false;
     public int networkType;
 
-    public static <T extends TLObject> T TLdeserialize(Class<T> cls, T t, InputSerializedData inputSerializedData, int i, boolean z) {
+    public static <T extends TLObject> T TLdeserialize(String str, T t, InputSerializedData inputSerializedData, int i, boolean z) {
         if (t == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, cls.getName(), i, z);
+            TLParseException.doThrowOrLog(inputSerializedData, str, i, z);
             return null;
         }
         t.readParams(inputSerializedData, z);
@@ -63,11 +63,15 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return pge.a(i, i2);
+        return e1g.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return pge.b(i, i2, z);
+        return e1g.b(i, i2, z);
+    }
+
+    public String getName() {
+        return getClass().getSimpleName();
     }
 
     public int getObjectSize() {
@@ -76,6 +80,10 @@ public class TLObject {
         nativeByteBuffer.rewind();
         serializeToStream(threadLocal.get());
         return nativeByteBuffer.length();
+    }
+
+    public static <T extends TLObject> T TLdeserialize(Class<T> cls, T t, InputSerializedData inputSerializedData, int i, boolean z) {
+        return (T) TLdeserialize(cls.getName(), t, inputSerializedData, i, z);
     }
 
     public void freeResources() {

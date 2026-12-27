@@ -1,37 +1,15 @@
 package defpackage;
+public final class mre implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import java.io.PrintStream;
-public abstract class mre {
-    public static final utf a;
+    public mre(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    static {
-        utf greVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            if (num != null && num.intValue() >= 19) {
-                greVar = new gre((byte) 1);
-            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
-                greVar = new cse();
-            } else {
-                greVar = new gre((byte) 0);
-            }
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = gre.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + 133);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            greVar = new gre((byte) 0);
-        }
-        a = greVar;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mre.run():void");
     }
 }

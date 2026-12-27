@@ -1,37 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-public final class zka extends ida {
-    public yka f;
-    public final mla h;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class zka extends ReplacementSpan {
+    public final byte a;
 
-    public zka(mla mlaVar, Context context, ab3 ab3Var) {
-        super(context, 13.0f, ab3Var);
-        this.h = mlaVar;
+    public zka(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(String str) {
-        yka ykaVar = this.f;
-        if (ykaVar != null) {
-            cn.r(ykaVar);
-        }
-        this.f = new yka(this, str, (byte) 0);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        yka ykaVar2 = this.f;
-        if (!isEmpty) {
-            cn.h3(ykaVar2, 300L);
-        } else {
-            ykaVar2.run();
-        }
-        if (this.f != null) {
-            mla mlaVar = this.h;
-            if (!mlaVar.U) {
-                mlaVar.U = true;
-                mlaVar.x.E();
-                mlaVar.y.g1(0, -mlaVar.r.getPaddingTop());
-            }
-        }
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(this.a);
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

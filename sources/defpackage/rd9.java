@@ -1,50 +1,40 @@
 package defpackage;
+public final class rd9 implements wc7 {
+    public final cc3 a;
+    public final ha8 b;
+    public final t63 c;
+    public final yhg d;
+    public final int e;
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class rd9 extends LinearLayout {
-    public boolean a;
-    public final ud9 b;
-
-    public rd9(ud9 ud9Var, Activity activity) {
-        super(activity);
-        this.b = ud9Var;
-        this.a = false;
+    public rd9(cc3 cc3Var, qg3 qg3Var) {
+        ha8 ha8Var = new ha8(qg3Var, (byte) 27);
+        t63 t63Var = new t63((byte) 3);
+        ?? obj = new Object();
+        this.a = cc3Var;
+        this.b = ha8Var;
+        this.c = t63Var;
+        this.d = obj;
+        this.e = 1048576;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        ud9 ud9Var = this.b;
-        t58 t58Var = ud9Var.L;
-        t58 t58Var2 = ud9Var.K;
-        this.a = true;
-        Point point = cn.q;
-        if (point.x > point.y) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        t58Var2.setItemCount(i3);
-        t58Var.setItemCount(i3);
-        t58Var2.getLayoutParams().height = cn.M(54.0f) * i3;
-        t58Var.getLayoutParams().height = cn.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        ud9Var.R = size;
-        if (size != 0) {
-            ud9Var.c(false);
-        }
-        super.onMeasure(i, i2);
+    public final sd9 d(l67 l67Var) {
+        l67Var.b.getClass();
+        return new sd9(l67Var, this.a, this.b, this.c.q(l67Var), this.d, this.e, null);
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    public final wc7 a() {
+        return this;
+    }
+
+    @Override
+    public final wc7 c() {
+        return this;
+    }
+
+    @Override
+    public final wc7 b(ceh cehVar) {
+        return this;
     }
 }

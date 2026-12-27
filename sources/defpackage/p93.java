@@ -1,20 +1,27 @@
 package defpackage;
 
-import java.util.List;
-public final class p93 {
-    public final x06 a;
-    public final long b;
-    public final long c;
-    public final long d;
+import android.database.Cursor;
+import android.widget.Filter;
+public final class p93 extends Filter {
+    public o93 a;
 
-    public p93(long j, long j2, List list) {
-        this.a = x06.q(list);
-        this.b = j;
-        this.c = j2;
-        long j3 = -9223372036854775807L;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
-            j3 = j + j2;
+    @Override
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
+    }
+
+    @Override
+    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p93.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    }
+
+    @Override
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        o93 o93Var = this.a;
+        Cursor cursor = o93Var.c;
+        Object obj = filterResults.values;
+        if (obj != null && obj != cursor) {
+            o93Var.b((Cursor) obj);
         }
-        this.d = j3;
     }
 }

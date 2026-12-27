@@ -1,28 +1,23 @@
 package defpackage;
-
-import android.graphics.Bitmap;
 public final class ij2 implements Runnable {
     public final byte a;
-    public final long b;
-    public final Bitmap c;
+    public final hk2 b;
 
-    public ij2(long j, Bitmap bitmap, byte b) {
+    public ij2(hk2 hk2Var, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = bitmap;
+        this.b = hk2Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Bitmap bitmap = this.c;
-        long j = this.b;
+        hk2 hk2Var = this.b;
         switch (b) {
             case 0:
-                kqf.d(kqf.c(j), bitmap);
+                hk2Var.C0();
                 return;
             default:
-                kqf.d("thumb_" + j, bitmap);
+                hk2Var.getMessagesController().j3(0, hk2Var.Q, true);
                 return;
         }
     }

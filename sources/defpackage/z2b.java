@@ -1,13 +1,12 @@
 package defpackage;
+public final class z2b {
+    public final String a;
+    public final String b;
+    public final t2b c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class z2b extends c4 {
-    public static final Parcelable.Creator<z2b> CREATOR = new ha7((byte) 19);
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        nlf.s(parcel, nlf.r(parcel, 20293));
+    public z2b(t2b t2bVar, String str, String str2) {
+        this.c = t2bVar;
+        this.a = str;
+        this.b = str2;
     }
 }

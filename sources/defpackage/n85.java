@@ -1,17 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-public final class n85 extends nma {
-    public final b95 t2;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class n85 extends nn {
+    public final o85 Q;
 
-    public n85(b95 b95Var, Context context, int i, s75 s75Var, long j, g85 g85Var) {
-        super(context, i, null, s75Var, j, g85Var, false, false);
-        this.t2 = b95Var;
+    public n85(o85 o85Var, View view, int i) {
+        super(i, view);
+        this.Q = o85Var;
     }
 
     @Override
-    public final b61 V0() {
-        b95 b95Var = this.t2;
-        return new b61(b95Var.c, b95Var.K0);
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.Q;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

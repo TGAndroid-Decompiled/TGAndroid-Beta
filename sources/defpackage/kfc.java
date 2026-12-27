@@ -1,42 +1,26 @@
 package defpackage;
-public enum kfc extends hgc {
-    public kfc() {
-        super("CommentEndBang", 49);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class kfc extends x9c {
+    public int id;
+    public long random_id;
+
+    @Override
+    public final String getName() {
+        return "updateStoryID";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hdc hdcVar = rdcVar.n;
-        char d = mn1Var.d();
-        gfc gfcVar = hgc.n0;
-        if (d != 0) {
-            if (d != '-') {
-                cec cecVar = hgc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        StringBuilder sb = hdcVar.e;
-                        sb.append("--!");
-                        sb.append(d);
-                        rdcVar.c = gfcVar;
-                        return;
-                    }
-                    rdcVar.l(this);
-                    rdcVar.i();
-                    rdcVar.c = cecVar;
-                    return;
-                }
-                rdcVar.i();
-                rdcVar.c = cecVar;
-                return;
-            }
-            hdcVar.e.append("--!");
-            rdcVar.c = hgc.o0;
-            return;
-        }
-        rdcVar.m(this);
-        StringBuilder sb2 = hdcVar.e;
-        sb2.append("--!");
-        sb2.append((char) 65533);
-        rdcVar.c = gfcVar;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(468923833);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

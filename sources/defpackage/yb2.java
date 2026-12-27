@@ -1,73 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.ActionBar.e;
-public final class yb2 extends yg0 {
-    public final xb2 K;
-    public final e L;
-    public final boolean M;
-    public final z6c N;
-    public final cc2 O;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class yb2 extends LinearLayout {
+    public final krd a;
+    public final TextView b;
+    public final ArrayList c;
+    public final ArrayList d;
 
-    public yb2(cc2 cc2Var, Context context, e eVar, boolean z, z6c z6cVar) {
-        super(context);
-        this.O = cc2Var;
-        this.L = eVar;
-        this.M = z;
-        this.N = z6cVar;
-        this.K = new xb2(this);
+    public yb2(android.app.Activity r24, android.view.View r25, int r26, defpackage.krd r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb2.<init>(android.app.Activity, android.view.View, int, krd):void");
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        long j;
-        cc2 cc2Var = this.O;
-        if (cc2Var.b && this.e == null) {
-            xb2 xb2Var = this.K;
-            xb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            xb2Var.a = true;
-            xb2Var.v = true;
-            xb2Var.J = this.N;
-            Integer num = cc2Var.c;
-            if (num != null) {
-                xb2Var.z = num.intValue();
+    public void setStatusText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i3 >= arrayList.size()) {
+                break;
             }
-            wx1 wx1Var = cc2Var.K;
-            if (wx1Var != null) {
-                j = wx1Var.a();
+            ((TextView) arrayList.get(i3)).setTextColor(i);
+            i3++;
+        }
+        while (true) {
+            ArrayList arrayList2 = this.d;
+            if (i2 < arrayList2.size()) {
+                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(ord.u0(ord.Tc, this.a), PorterDuff.Mode.MULTIPLY));
+                i2++;
             } else {
-                e eVar = this.L;
-                if (eVar instanceof gjc) {
-                    j = -((gjc) eVar).a;
-                } else {
-                    j = 0;
-                }
+                return;
             }
-            lpb.h(j, canvas, this.a, xb2Var);
-            return;
         }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.M && getImageReceiver().D()) {
-            accessibilityNodeInfo.setText(uo6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, uo6.M0(2131747382, null)));
-            return;
-        }
-        accessibilityNodeInfo.setVisibleToUser(false);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.O.b && this.K.a(this, motionEvent)) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

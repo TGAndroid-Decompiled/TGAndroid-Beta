@@ -1,36 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wn extends AnimatorListenerAdapter {
-    public final byte a;
-    public final co b;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class wn {
+    public ArrayList a;
+    public HashMap b;
+    public ArrayList c;
 
-    public wn(co coVar, byte b) {
-        this.a = b;
-        this.b = coVar;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((vn) arrayList.get(i)).d.spanDrawn = false;
+        }
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        co coVar = this.b;
-        switch (b) {
-            case 0:
-                co.e(coVar);
-                co.f();
+    public final void b(int i) {
+        vn vnVar = (vn) this.a.remove(i);
+        HashMap hashMap = this.b;
+        yn ynVar = (yn) hashMap.get(vnVar.c);
+        if (ynVar != null) {
+            ArrayList arrayList = ynVar.b;
+            arrayList.remove(vnVar);
+            if (arrayList.isEmpty()) {
+                hashMap.remove(vnVar.c);
+                this.c.remove(ynVar);
+            }
+            pn pnVar = vnVar.f;
+            if (pnVar != null) {
+                pnVar.n(vnVar);
                 return;
-            case 1:
-                co.e(coVar);
-                if (co.a(coVar) != null) {
-                    co.a(coVar).run();
-                    co.d(coVar);
-                    return;
-                }
-                return;
-            default:
-                co.b(coVar);
-                return;
+            }
+            return;
         }
+        ar4.i("!!!");
     }
 }

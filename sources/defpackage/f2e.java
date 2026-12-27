@@ -1,309 +1,243 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class f2e {
-    public static final int[][] a = {new int[]{1, 1, 1, 1, 1, 1, 1}, new int[]{1, 0, 0, 0, 0, 0, 1}, new int[]{1, 0, 1, 1, 1, 0, 1}, new int[]{1, 0, 1, 1, 1, 0, 1}, new int[]{1, 0, 1, 1, 1, 0, 1}, new int[]{1, 0, 0, 0, 0, 0, 1}, new int[]{1, 1, 1, 1, 1, 1, 1}};
-    public static final int[][] b = {new int[]{1, 1, 1, 1, 1}, new int[]{1, 0, 0, 0, 1}, new int[]{1, 0, 1, 0, 1}, new int[]{1, 0, 0, 0, 1}, new int[]{1, 1, 1, 1, 1}};
-    public static final int[][] c = {new int[]{-1, -1, -1, -1, -1, -1, -1}, new int[]{6, 18, -1, -1, -1, -1, -1}, new int[]{6, 22, -1, -1, -1, -1, -1}, new int[]{6, 26, -1, -1, -1, -1, -1}, new int[]{6, 30, -1, -1, -1, -1, -1}, new int[]{6, 34, -1, -1, -1, -1, -1}, new int[]{6, 22, 38, -1, -1, -1, -1}, new int[]{6, 24, 42, -1, -1, -1, -1}, new int[]{6, 26, 46, -1, -1, -1, -1}, new int[]{6, 28, 50, -1, -1, -1, -1}, new int[]{6, 30, 54, -1, -1, -1, -1}, new int[]{6, 32, 58, -1, -1, -1, -1}, new int[]{6, 34, 62, -1, -1, -1, -1}, new int[]{6, 26, 46, 66, -1, -1, -1}, new int[]{6, 26, 48, 70, -1, -1, -1}, new int[]{6, 26, 50, 74, -1, -1, -1}, new int[]{6, 30, 54, 78, -1, -1, -1}, new int[]{6, 30, 56, 82, -1, -1, -1}, new int[]{6, 30, 58, 86, -1, -1, -1}, new int[]{6, 34, 62, 90, -1, -1, -1}, new int[]{6, 28, 50, 72, 94, -1, -1}, new int[]{6, 26, 50, 74, 98, -1, -1}, new int[]{6, 30, 54, 78, 102, -1, -1}, new int[]{6, 28, 54, 80, 106, -1, -1}, new int[]{6, 32, 58, 84, 110, -1, -1}, new int[]{6, 30, 58, 86, 114, -1, -1}, new int[]{6, 34, 62, 90, 118, -1, -1}, new int[]{6, 26, 50, 74, 98, 122, -1}, new int[]{6, 30, 54, 78, 102, 126, -1}, new int[]{6, 26, 52, 78, 104, 130, -1}, new int[]{6, 30, 56, 82, 108, 134, -1}, new int[]{6, 34, 60, 86, 112, 138, -1}, new int[]{6, 30, 58, 86, 114, 142, -1}, new int[]{6, 34, 62, 90, 118, 146, -1}, new int[]{6, 30, 54, 78, 102, 126, 150}, new int[]{6, 24, 50, 76, 102, 128, 154}, new int[]{6, 28, 54, 80, 106, 132, 158}, new int[]{6, 32, 58, 84, 110, 136, 162}, new int[]{6, 26, 54, 82, 110, 138, 166}, new int[]{6, 30, 58, 86, 114, 142, 170}};
-    public static final int[][] d = {new int[]{8, 0}, new int[]{8, 1}, new int[]{8, 2}, new int[]{8, 3}, new int[]{8, 4}, new int[]{8, 5}, new int[]{8, 7}, new int[]{8, 8}, new int[]{7, 8}, new int[]{5, 8}, new int[]{4, 8}, new int[]{3, 8}, new int[]{2, 8}, new int[]{1, 8}, new int[]{0, 8}};
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class f2e {
+    public final int a;
+    public final View b;
+    public final krd c;
+    public final gra d;
+    public final boolean e;
+    public eod f;
+    public final ImageReceiver h;
+    public pn i;
+    public ix4 j;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public final Paint p;
+    private final Path q;
+    public final RectF r;
+    public final p71 s;
+    public Runnable t;
+    public long u;
+    public final je0 g = new je0((krd) null);
+    private final Path k = new Path();
 
-    public static void a(lm0 lm0Var, rb4 rb4Var, kyc kycVar, int i, nm0 nm0Var) {
-        int i2;
-        char c2;
-        byte[][] bArr;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        byte[][] bArr2 = (byte[][]) nm0Var.d;
-        int i11 = nm0Var.b;
-        int i12 = nm0Var.c;
-        for (byte[] bArr3 : bArr2) {
-            Arrays.fill(bArr3, (byte) -1);
+    public f2e(int i, View view, krd krdVar, gra graVar, boolean z) {
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Path path = new Path();
+        this.q = path;
+        this.r = new RectF();
+        this.a = i;
+        this.b = view;
+        this.c = krdVar;
+        this.d = graVar;
+        this.e = z;
+        this.s = new p71(view);
+        this.h = new ImageReceiver(view);
+        path.rewind();
+        path.moveTo(-an.M(1.75f), -an.M(4.0f));
+        path.lineTo(an.M(1.75f), 0.0f);
+        path.lineTo(-an.M(1.75f), an.M(4.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    public final void a() {
+        this.h.H();
+        pn pnVar = this.i;
+        if (pnVar != null) {
+            pnVar.b(this.b);
         }
-        int length = a[0].length;
-        d(0, 0, nm0Var);
-        int i13 = i11 - length;
-        d(i13, 0, nm0Var);
-        d(0, i13, nm0Var);
-        c(0, 7, nm0Var);
-        int i14 = i11 - 8;
-        c(i14, 7, nm0Var);
-        c(0, i14, nm0Var);
-        e(7, 0, nm0Var);
-        int i15 = i12 - 8;
-        e(i15, 0, nm0Var);
-        int i16 = i12 - 7;
-        e(7, i16, nm0Var);
-        if (nm0Var.e(8, i15) != 0) {
-            nm0Var.g(8, i15, 1);
-            byte b2 = kycVar.a;
-            if (b2 < 2) {
-                i2 = 0;
-                c2 = 1;
+    }
+
+    public final void b() {
+        this.h.J();
+        pn pnVar = this.i;
+        if (pnVar != null) {
+            pnVar.o(this.b);
+        }
+    }
+
+    public final void c(Canvas canvas, int i, float f, float f2, float f3, float f4, boolean z) {
+        float f5;
+        float f6;
+        int i2;
+        eod eodVar = this.f;
+        if (eodVar != null) {
+            eodVar.p = i - an.M(144.66f);
+            float j = this.f.j() + an.M(48.66f);
+            float f7 = i;
+            float f8 = (f7 - j) / 2.0f;
+            int i3 = this.m;
+            int i4 = (int) j;
+            boolean z2 = this.e;
+            if (i3 == i4 && this.l == i && this.o == z && this.n == z2) {
+                f6 = j;
+                f5 = 2.0f;
             } else {
-                i2 = 0;
-                int[] iArr = c[b2 - 1];
-                c2 = 1;
-                int length2 = iArr.length;
-                int i17 = 0;
-                while (i17 < length2) {
-                    int i18 = iArr[i17];
-                    if (i18 >= 0) {
-                        int length3 = iArr.length;
-                        int i19 = 0;
-                        while (i19 < length3) {
-                            int i20 = iArr[i19];
-                            if (i20 >= 0 && f(nm0Var.e(i20, i18))) {
-                                int i21 = i20 - 2;
-                                int i22 = i18 - 2;
-                                bArr = bArr2;
-                                i3 = i11;
-                                int i23 = 0;
-                                while (true) {
-                                    if (i23 >= 5) {
-                                        break;
-                                    }
-                                    int[] iArr2 = b[i23];
-                                    int i24 = i23;
-                                    int i25 = 0;
-                                    for (int i26 = 5; i25 < i26; i26 = 5) {
-                                        int i27 = i25;
-                                        nm0Var.g(i21 + i25, i22 + i24, iArr2[i27]);
-                                        i25 = i27 + 1;
-                                        length3 = length3;
-                                    }
-                                    i23 = i24 + 1;
-                                }
-                            } else {
-                                bArr = bArr2;
-                                i3 = i11;
-                            }
-                            i19++;
-                            bArr2 = bArr;
-                            i11 = i3;
-                            length3 = length3;
-                        }
+                this.k.rewind();
+                RectF rectF = an.P;
+                rectF.set(f8, an.M(4.5f), f8 + j, an.M(28.5f));
+                if (z) {
+                    f5 = 2.0f;
+                    this.k.addRoundRect(rectF, an.M(12.0f), an.M(12.0f), Path.Direction.CW);
+                } else {
+                    f5 = 2.0f;
+                }
+                if (z2) {
+                    float f9 = f7 / f5;
+                    float f10 = 1.833f;
+                    float M = f9 - an.M(1.833f);
+                    while (M > 0.0f) {
+                        RectF rectF2 = an.P;
+                        rectF2.set(M - an.M(3.66f), an.M(15.5f), M, an.M(17.5f));
+                        this.k.addRoundRect(rectF2, an.M(1.0f), an.M(1.0f), Path.Direction.CW);
+                        M -= an.M(8.33f);
+                        f10 = f10;
+                        f7 = f7;
+                        j = j;
                     }
-                    i17++;
-                    bArr2 = bArr2;
-                    i11 = i11;
-                }
-            }
-            byte[][] bArr4 = bArr2;
-            int i28 = i11;
-            int i29 = 8;
-            while (i29 < i14) {
-                int i30 = i29 + 1;
-                int i31 = i30 % 2;
-                if (f(nm0Var.e(i29, 6))) {
-                    nm0Var.g(i29, 6, i31);
-                }
-                if (f(nm0Var.e(6, i29))) {
-                    nm0Var.g(6, i29, i31);
-                }
-                i29 = i30;
-            }
-            lm0 lm0Var2 = new lm0();
-            if (i >= 0 && i < 8) {
-                int i32 = (rb4Var.a << 3) | i;
-                lm0Var2.b(i32, 5);
-                lm0Var2.b(b(i32, 1335), 10);
-                lm0 lm0Var3 = new lm0();
-                lm0Var3.b(21522, 15);
-                if (lm0Var2.b == lm0Var3.b) {
-                    int i33 = i2;
+                    float f11 = f7;
+                    f6 = j;
+                    int M2 = an.M(f10);
                     while (true) {
-                        int[] iArr3 = lm0Var2.a;
-                        if (i33 >= iArr3.length) {
+                        f9 += M2;
+                        if (f9 >= f11) {
                             break;
                         }
-                        iArr3[i33] = iArr3[i33] ^ lm0Var3.a[i33];
-                        i33++;
+                        RectF rectF3 = an.P;
+                        rectF3.set(f9, an.M(15.5f), an.M(3.66f) + f9, an.M(17.5f));
+                        this.k.addRoundRect(rectF3, an.M(1.0f), an.M(1.0f), Path.Direction.CW);
+                        M2 = an.M(8.33f);
                     }
-                    if (lm0Var2.b == 15) {
-                        int i34 = i2;
-                        while (true) {
-                            int i35 = lm0Var2.b;
-                            if (i34 >= i35) {
-                                break;
-                            }
-                            boolean d2 = lm0Var2.d((i35 - 1) - i34);
-                            int[] iArr4 = d[i34];
-                            int i36 = iArr4[i2];
-                            byte[] bArr5 = bArr4[iArr4[c2]];
-                            byte b3 = d2 ? (byte) 1 : (byte) 0;
-                            bArr5[i36] = b3;
-                            if (i34 < 8) {
-                                i10 = (i28 - i34) - 1;
-                                i9 = 8;
-                            } else {
-                                i9 = (i34 - 8) + i16;
-                                i10 = 8;
-                            }
-                            bArr4[i9][i10] = b3;
-                            i34++;
-                        }
-                        if (b2 >= 7) {
-                            lm0 lm0Var4 = new lm0();
-                            lm0Var4.b(b2, 6);
-                            lm0Var4.b(b(b2, 7973), 12);
-                            if (lm0Var4.b == 18) {
-                                int i37 = 17;
-                                for (int i38 = i2; i38 < 6; i38++) {
-                                    for (int i39 = i2; i39 < 3; i39++) {
-                                        boolean d3 = lm0Var4.d(i37);
-                                        i37--;
-                                        int i40 = (i12 - 11) + i39;
-                                        byte[] bArr6 = bArr4[i40];
-                                        byte b4 = d3 ? (byte) 1 : (byte) 0;
-                                        bArr6[i38] = b4;
-                                        bArr4[i38][i40] = b4;
-                                    }
-                                }
-                            } else {
-                                throw new Exception("should not happen but we got: " + lm0Var4.b);
-                            }
-                        }
-                        int i41 = i28 - 1;
-                        int i42 = i12 - 1;
-                        int i43 = i2;
-                        int i44 = -1;
-                        while (i41 > 0) {
-                            if (i41 == 6) {
-                                i41--;
-                            }
-                            while (i42 >= 0 && i42 < i12) {
-                                for (int i45 = i2; i45 < 2; i45++) {
-                                    int i46 = i41 - i45;
-                                    if (f(nm0Var.e(i46, i42))) {
-                                        if (i43 < lm0Var.b) {
-                                            boolean d4 = lm0Var.d(i43);
-                                            i43++;
-                                            i4 = d4;
-                                        } else {
-                                            i4 = i2;
-                                        }
-                                        if (i != -1) {
-                                            switch (i) {
-                                                case 0:
-                                                    i5 = i42 + i46;
-                                                    i6 = i5 & 1;
-                                                    break;
-                                                case 1:
-                                                    i6 = i42 & 1;
-                                                    break;
-                                                case 2:
-                                                    i6 = i46 % 3;
-                                                    break;
-                                                case 3:
-                                                    i6 = (i42 + i46) % 3;
-                                                    break;
-                                                case 4:
-                                                    i6 = ((i46 / 3) + (i42 / 2)) & 1;
-                                                    break;
-                                                case 5:
-                                                    int i47 = i42 * i46;
-                                                    i6 = (i47 % 3) + (i47 & 1);
-                                                    break;
-                                                case 6:
-                                                    int i48 = i42 * i46;
-                                                    i7 = i48 & 1;
-                                                    i8 = i48 % 3;
-                                                    i5 = i8 + i7;
-                                                    i6 = i5 & 1;
-                                                    break;
-                                                case 7:
-                                                    i8 = (i42 * i46) % 3;
-                                                    i7 = (i42 + i46) & 1;
-                                                    i5 = i8 + i7;
-                                                    i6 = i5 & 1;
-                                                    break;
-                                                default:
-                                                    to6.k(bxb.i(i, "Invalid mask pattern: "));
-                                                    return;
-                                            }
-                                            if (i6 == 0) {
-                                                i4 = ~i4 ? 1 : 0;
-                                            }
-                                        }
-                                        bArr4[i42][i46] = (byte) i4;
-                                    }
-                                }
-                                i42 += i44;
-                            }
-                            i44 = -i44;
-                            i42 += i44;
-                            i41 -= 2;
-                        }
-                        if (i43 == lm0Var.b) {
-                            return;
-                        }
-                        throw new Exception("Not all bits consumed: " + i43 + '/' + lm0Var.b);
-                    }
-                    throw new Exception("should not happen but we got: " + lm0Var2.b);
+                } else {
+                    f6 = j;
                 }
-                to6.k("Sizes don't match");
-                return;
+                this.m = i4;
+                this.l = i;
+                this.n = z2;
+                this.o = z;
             }
-            throw new Exception("Invalid mask pattern");
+            canvas.save();
+            float f12 = f / f5;
+            canvas.translate(f12, f2);
+            canvas.drawPath(this.k, this.d.b(f4 * f3, 1));
+            canvas.restore();
+            float f13 = f12 + f8;
+            float f14 = f13 + f6;
+            this.r.set(f13 - an.M(4.0f), f2 - an.M(4.0f), an.M(4.0f) + f14, an.M(32.0f) + f2);
+            if (z) {
+                pn pnVar = this.i;
+                krd krdVar = this.c;
+                if (pnVar != null) {
+                    pnVar.setBounds((int) (an.M(2.66f) + f13), (int) (an.M(6.5f) + f2), (int) (an.M(22.66f) + f13), (int) (an.M(26.5f) + f2));
+                    this.i.setAlpha((int) (255.0f * f4));
+                    this.i.draw(canvas);
+                } else {
+                    ix4 ix4Var = this.j;
+                    if (ix4Var != null) {
+                        ix4Var.a(ord.u0(ord.p8, krdVar));
+                    }
+                    ImageReceiver imageReceiver = this.h;
+                    imageReceiver.h0(an.M(2.66f) + f13, an.M(6.5f) + f2, an.M(20.0f), an.M(20.0f));
+                    imageReceiver.setAlpha(f4);
+                    imageReceiver.g(canvas);
+                }
+                if (ord.h1(krdVar)) {
+                    i2 = ord.ta;
+                } else {
+                    i2 = ord.Tc;
+                }
+                int u0 = ord.u0(i2, krdVar);
+                this.f.c(f13 + an.M(27.66f), an.M(16.5f) + f2, f4, u0, canvas);
+                canvas.save();
+                canvas.translate(f14 - an.M(11.25f), an.M(16.5f) + f2);
+                int q1 = ord.q1(0.75f * f4, u0);
+                Paint paint = this.p;
+                paint.setColor(q1);
+                paint.setStrokeWidth(an.M(1.66f));
+                canvas.drawPath(this.q, paint);
+                canvas.restore();
+            }
         }
-        throw new Exception();
     }
 
-    public static int b(int i, int i2) {
-        if (i2 != 0) {
-            int numberOfLeadingZeros = Integer.numberOfLeadingZeros(i2);
-            int i3 = 32 - numberOfLeadingZeros;
-            int i4 = i << (31 - numberOfLeadingZeros);
-            while (32 - Integer.numberOfLeadingZeros(i4) >= i3) {
-                i4 ^= i2 << ((32 - Integer.numberOfLeadingZeros(i4)) - i3);
-            }
-            return i4;
-        }
-        to6.k("0 polynomial");
-        return 0;
+    public final boolean d(android.view.MotionEvent r6, boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f2e.d(android.view.MotionEvent, boolean):boolean");
     }
 
-    public static void c(int i, int i2, nm0 nm0Var) {
-        for (int i3 = 0; i3 < 8; i3++) {
-            int i4 = i + i3;
-            if (f(nm0Var.e(i4, i2))) {
-                nm0Var.g(i4, i2, 0);
+    public final boolean e(vh7 vh7Var) {
+        pn pnVar = this.i;
+        View view = this.b;
+        eod eodVar = null;
+        if (pnVar != null) {
+            pnVar.o(view);
+            this.i = null;
+        }
+        this.m = 0;
+        this.u = 0L;
+        this.j = null;
+        if (vh7Var == null) {
+            this.f = null;
+            this.u = 0L;
+        } else {
+            int i = this.a;
+            boolean p0 = yg2.p0(kq7.w1(i).O0(Long.valueOf(-vh7.E0(vh7Var.k))));
+            ImageReceiver imageReceiver = this.h;
+            if (p0) {
+                imageReceiver.p0(an.M(10.0f));
+                long y1 = vh7.y1(vh7Var.k);
+                TLObject f2 = kq7.w1(i).f2(y1);
+                this.u = y1;
+                if (f2 == null) {
+                    this.f = null;
+                    return false;
+                }
+                je0 je0Var = this.g;
+                je0Var.k(f2);
+                imageReceiver.T(f2, je0Var, null);
+                eodVar = new eod(dm3.l(f2), 14.0f, an.o());
+                this.f = eodVar;
             } else {
-                throw new Exception();
+                imageReceiver.p0(0);
+                long f22 = vh7Var.f2();
+                this.u = f22;
+                TLRPC.TL_forumTopic g = kq7.w1(i).m4.g(-vh7.E0(vh7Var.k), f22);
+                if (g == null) {
+                    this.f = null;
+                    return false;
+                }
+                if (f22 == 1) {
+                    ix4 c = jx4.c(view.getContext(), 0.75f, ord.u0(ord.p8, this.c), false);
+                    this.j = c;
+                    imageReceiver.f0(c);
+                } else if (g.icon_emoji_id != 0) {
+                    this.i = new pn(0, i, g.icon_emoji_id);
+                    imageReceiver.J();
+                    this.i.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                } else {
+                    imageReceiver.f0(jx4.e(g));
+                }
+                eodVar = new eod(g.title, 14.0f, an.o());
+                this.f = eodVar;
             }
         }
-    }
-
-    public static void d(int i, int i2, nm0 nm0Var) {
-        for (int i3 = 0; i3 < 7; i3++) {
-            int[] iArr = a[i3];
-            for (int i4 = 0; i4 < 7; i4++) {
-                nm0Var.g(i + i4, i2 + i3, iArr[i4]);
-            }
+        if (eodVar == null) {
+            return false;
         }
-    }
-
-    public static void e(int i, int i2, nm0 nm0Var) {
-        for (int i3 = 0; i3 < 7; i3++) {
-            int i4 = i2 + i3;
-            if (f(nm0Var.e(i, i4))) {
-                nm0Var.g(i, i4, 0);
-            } else {
-                throw new Exception();
-            }
-        }
-    }
-
-    public static boolean f(int i) {
-        if (i == -1) {
-            return true;
-        }
-        return false;
+        return true;
     }
 }

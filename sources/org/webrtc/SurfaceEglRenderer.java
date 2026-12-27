@@ -113,7 +113,7 @@ public class SurfaceEglRenderer extends EglRenderer implements SurfaceHolder.Cal
     public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
         ThreadUtils.checkIsOnMainThread();
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        releaseEglSurface(new eu3(countDownLatch, (byte) 1));
+        releaseEglSurface(new au3(countDownLatch, (byte) 1));
         ThreadUtils.awaitUninterruptibly(countDownLatch);
     }
 

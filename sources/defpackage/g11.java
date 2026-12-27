@@ -1,41 +1,54 @@
 package defpackage;
-public final class g11 extends bo9 {
-    public final bo9 a;
-    public final h11 b;
 
-    public g11(h11 h11Var, bo9 bo9Var) {
-        this.b = h11Var;
-        this.a = bo9Var;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class g11 {
+    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
+
+    public static Object a(Class cls, InvocationHandler invocationHandler) {
+        if (invocationHandler == null) {
+            return null;
+        }
+        return cls.cast(Proxy.newProxyInstance(g11.class.getClassLoader(), new Class[]{cls}, invocationHandler));
     }
 
-    @Override
-    public final void a() {
-        this.a.a();
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
-    }
-
-    @Override
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((j11) this.b.f).I1 ? 1 : 0), i2, obj);
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        int i3 = !((j11) this.b.f).I1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
+    public static void b(ByteBuffer byteBuffer, boolean z) {
+        boolean z2;
+        ArrayList b = b3h.b(byteBuffer.asReadOnlyBuffer());
+        int size = b.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = b.get(i);
+            i++;
+            y68 y68Var = (y68) obj;
+            byte b2 = y68Var.a;
+            ByteBuffer byteBuffer2 = y68Var.b;
+            if (b2 == 5) {
+                if (b2 == 5) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                try {
+                    i4h.f(z2);
+                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
+                    if (b3h.a(asReadOnlyBuffer) == 4) {
+                        if (z && asReadOnlyBuffer.remaining() >= 6) {
+                            int position = asReadOnlyBuffer.position();
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
+                                }
+                            }
+                        }
+                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
+                        break;
+                    }
+                } catch (BufferUnderflowException unused) {
+                }
+            }
+        }
     }
 }

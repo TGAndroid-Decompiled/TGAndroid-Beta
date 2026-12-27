@@ -1,6 +1,12 @@
 package defpackage;
-public final class v53 extends t53 {
-    public v53(CharSequence charSequence) {
-        super(charSequence, "android.credentials.CreateCredentialException.TYPE_INTERRUPTED");
+
+import android.os.Bundle;
+public abstract class v53 {
+    public final Bundle a;
+
+    public v53(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = bundle;
     }
 }

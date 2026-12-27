@@ -1,23 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gie extends c4 {
-    public static final Parcelable.Creator<gie> CREATOR = new yge((byte) 3);
-    public final int a;
-    public final b0e b;
+import org.telegram.tgnet.InputSerializedData;
+public final class gie implements rhe {
+    public final byte a;
+    public final InputSerializedData b;
 
-    public gie(int i, b0e b0eVar) {
-        this.a = i;
-        this.b = b0eVar;
+    public gie(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.k(parcel, 3, this.b, i);
-        nlf.s(parcel, r);
+    public final Object a(Object obj) {
+        byte b = this.a;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        switch (b) {
+            case 0:
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
+            default:
+                return inputSerializedData.readByteArray(booleanValue);
+        }
     }
 }

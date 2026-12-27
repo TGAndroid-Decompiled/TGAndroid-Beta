@@ -1,49 +1,47 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class lp6 implements Runnable {
-    public final byte a;
-    public final bq6 b;
-    public final ew5 c;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class lp6 extends d6 {
+    public final xp6 a;
 
-    public lp6(bq6 bq6Var, ew5 ew5Var, byte b) {
-        this.a = b;
-        this.b = bq6Var;
-        this.c = ew5Var;
+    public lp6(xp6 xp6Var) {
+        this.a = xp6Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                bq6 bq6Var = this.b;
-                ew5 ew5Var = this.c;
-                if (bq6Var.K != null && bq6Var.getParentActivity() != null) {
-                    try {
-                        ((pq2) ew5Var).x();
-                        ((jxe) a.j()).initializeMaps(a.b);
-                        ((pq2) bq6Var.K).m(new gy(bq6Var, (byte) 9));
-                        bq6Var.A0 = true;
-                        if (bq6Var.B0) {
-                            ((pq2) bq6Var.K).B();
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        rk4.g(e, true);
-                        return;
-                    }
+    public final void b(int i) {
+        xp6 xp6Var = this.a;
+        if (i == -1) {
+            xp6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = xp6Var.M0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                xp6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+        } else if (i == 5) {
+            xp6Var.K0(false);
+        } else if (i == 6) {
+            xp6Var.J0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && xp6Var.I != null) {
+            xp6Var.L0();
+            mc5 mc5Var = xp6Var.I;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
                 }
-                return;
-            default:
-                bq6 bq6Var2 = this.b;
-                ew5 ew5Var2 = this.c;
-                try {
-                    ((pq2) ew5Var2).x();
-                } catch (Exception unused) {
-                }
-                cn.g3(new lp6(bq6Var2, ew5Var2, (byte) 0));
-                return;
+            }
+            mc5Var.j(i2);
         }
     }
 }

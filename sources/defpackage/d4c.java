@@ -1,78 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class d4c extends FrameLayout {
-    public static Paint d;
-    public final TextView a;
-    public int b;
-    public float c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class d4c extends b4c {
+    public byte[] A;
+    public byte[] M1;
+    public long srp_id;
 
-    public d4c(Context context) {
-        super(context);
-        int i;
-        int i2;
-        this.c = 1.0f;
-        if (d == null) {
-            d = new Paint(1);
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-14606047);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        if (uo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        textView.setPadding(0, 0, 0, cn.M(3.0f));
-        boolean z = uo6.a0;
-        int i3 = (z ? 5 : 3) | 48;
-        if (z) {
-            i2 = 21;
-        } else {
-            i2 = 57;
-        }
-        addView(textView, eff.d(-1, -1.0f, i3, i2, 0.0f, z ? 57 : 21, 0.0f));
+    @Override
+    public final String getName() {
+        return "inputCheckPasswordSRP";
     }
 
     @Override
-    public float getAlpha() {
-        return this.c;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.srp_id = inputSerializedData.readInt64(z);
+        this.A = inputSerializedData.readByteArray(z);
+        this.M1 = inputSerializedData.readByteArray(z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int measuredWidth;
-        int i = this.b;
-        if (i != 0) {
-            d.setColor(i);
-            d.setAlpha((int) (this.c * 255.0f));
-            if (!uo6.a0) {
-                measuredWidth = cn.M(28.0f);
-            } else {
-                measuredWidth = getMeasuredWidth() - cn.M(28.0f);
-            }
-            canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2, cn.M(10.0f), d);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), 1073741824));
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        this.c = f;
-        invalidate();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-763367294);
+        outputSerializedData.writeInt64(this.srp_id);
+        outputSerializedData.writeByteArray(this.A);
+        outputSerializedData.writeByteArray(this.M1);
     }
 }

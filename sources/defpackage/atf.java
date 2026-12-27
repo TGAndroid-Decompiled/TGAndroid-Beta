@@ -1,13 +1,18 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class atf {
-    public static boolean a(Unsafe unsafe, jbe jbeVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(jbeVar, j, obj, obj2)) {
-            if (unsafe.getObject(jbeVar, j) != obj && unsafe.getObject(jbeVar, j) != obj) {
-                return false;
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class atf extends ClassLoader {
+    @Override
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return fzf.class;
             }
+            return fzf.class;
         }
-        return true;
+        return super.loadClass(str, z);
     }
 }

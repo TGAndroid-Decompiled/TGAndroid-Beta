@@ -1,23 +1,32 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class q3d extends ViewOutlineProvider {
-    public final int a;
-    public final float b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class q3d extends TLMethod {
+    public TLRPC.InputPeer peer;
 
-    public q3d(int i, float f) {
-        this.a = i;
-        this.b = f;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1571952873 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (jlc) TLObject.TLdeserialize("messages.checkedHistoryImportPeer", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
+    public final String getName() {
+        return "messages.checkHistoryImportPeer";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1573261059);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

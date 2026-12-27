@@ -1,41 +1,56 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class epc {
-    public final nd0 a;
-    public final String b;
-    public final pa4 c;
-    public final pmc d;
-    public final fpc e;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
+public final class epc extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public int count;
+    private int flags;
+    public ArrayList<TL_stars.StarGift> gifts;
+    public String next_offset;
+    public ArrayList<TLRPC.User> users;
 
-    public epc(nd0 nd0Var, String str, pa4 pa4Var, pmc pmcVar, fpc fpcVar) {
-        this.a = nd0Var;
-        this.b = str;
-        this.c = pa4Var;
-        this.d = pmcVar;
-        this.e = fpcVar;
+    @Override
+    public final String getName() {
+        return "payments.unlistedStarGifts";
     }
 
-    public final void a(jc0 jc0Var, gpc gpcVar) {
-        pmc pmcVar = this.d;
-        if (pmcVar != null) {
-            fpc fpcVar = this.e;
-            li3 li3Var = fpcVar.c;
-            nd0 b = this.a.b(jc0Var.c);
-            ?? obj = new Object();
-            obj.h = new HashMap();
-            obj.f = Long.valueOf(fpcVar.a.u());
-            obj.g = Long.valueOf(fpcVar.b.u());
-            obj.a = this.b;
-            obj.e = new ia4(this.c, (byte[]) pmcVar.apply(jc0Var.b));
-            obj.c = jc0Var.a;
-            dd0 dd0Var = jc0Var.d;
-            if (dd0Var != null) {
-                obj.d = dd0Var.a;
-            }
-            li3Var.b.execute(new br1(li3Var, b, gpcVar, obj.b(), (byte) 12));
-            return;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.gifts = Vector.deserialize(inputSerializedData, new dld((byte) 14), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
         }
-        pod.j("Null transformer");
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-16212822);
+        int i = this.flags;
+        if (this.next_offset != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.gifts);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

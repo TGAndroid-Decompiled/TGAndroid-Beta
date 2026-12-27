@@ -1,16 +1,17 @@
 package defpackage;
-public final class ma0 implements k68 {
+public final class ma0 implements t68 {
     public static final ma0 a = new Object();
-    public static final hj4 b = hj4.c("performance");
-    public static final hj4 c = hj4.c("crashlytics");
-    public static final hj4 d = hj4.c("sessionSamplingRate");
+    public static final cj4 b = cj4.c("eventType");
+    public static final cj4 c = cj4.c("sessionData");
+    public static final cj4 d = cj4.c("applicationInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        wb3 wb3Var = (wb3) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, wb3Var.a);
-        l68Var.a(c, wb3Var.b);
-        l68Var.f(d, wb3Var.c);
+        isa isaVar = (isa) obj;
+        u68 u68Var = (u68) obj2;
+        isaVar.getClass();
+        u68Var.a(b, ec4.SESSION_START);
+        u68Var.a(c, isaVar.a);
+        u68Var.a(d, isaVar.b);
     }
 }

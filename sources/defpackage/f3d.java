@@ -1,15 +1,27 @@
 package defpackage;
-public final class f3d {
-    public static final re d = new re(20, (byte) 10);
-    public int a;
-    public gh9 b;
-    public gh9 c;
 
-    public static f3d a() {
-        f3d f3dVar = (f3d) d.a0();
-        if (f3dVar == null) {
-            return new Object();
-        }
-        return f3dVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class f3d extends TLMethod {
+    public String lang_code;
+    public String lang_pack;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return v5c.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "langpack.getLangPack";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-219008246);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

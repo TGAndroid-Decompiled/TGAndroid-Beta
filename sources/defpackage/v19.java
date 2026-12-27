@@ -1,90 +1,111 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Path;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.ui.PremiumPreviewFragment;
 public final class v19 extends LinearLayout {
-    public final TextView a;
+    public int a;
     public final TextView b;
-    public final FrameLayout c;
-    public final vg4 d;
-    public final s19 e;
-    public boolean f;
+    public final pj6 c;
+    public LinearLayout d;
+    public final jb8 e;
+    public final ViewGroup f;
     public boolean h;
-    public final PremiumPreviewFragment n;
+    public final w19 n;
 
-    public v19(PremiumPreviewFragment premiumPreviewFragment, Context context) {
+    public v19(w19 w19Var, Context context, int i) {
         super(context);
-        int i;
         int i2;
-        int i3;
-        this.n = premiumPreviewFragment;
+        ug4 ug4Var;
+        this.n = w19Var;
         setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        boolean z = premiumPreviewFragment.k0;
-        if (z) {
-            i = 175;
+        s29 s29Var = (s29) w19Var.m1.get(i);
+        byte b = s29Var.a;
+        if (b == 0) {
+            ?? ej0Var = new ej0(context, w19Var.K0);
+            ej0Var.b.setOnScrollListener(new p19(w19Var, (byte) 1));
+            ug4Var = ej0Var;
+        } else if (b != 14 && b != 28) {
+            if (b == 5) {
+                ug4Var = new d39(context, w19Var.a);
+            } else if (b == 10) {
+                ug4Var = new j19(context, w19Var.K0);
+            } else {
+                ug4Var = new ime(context, w19Var.v1, w19Var.a, s29Var.a, w19Var.K0);
+            }
         } else {
-            i = 190;
+            if (b == 28) {
+                i2 = 1;
+            } else {
+                i2 = 0;
+            }
+            ug4 ug4Var2 = new ug4(i2, w19Var.K0, context);
+            ug4Var2.b.setOnScrollListener(new p19(w19Var, (byte) 0));
+            ug4Var = ug4Var2;
         }
-        addView(frameLayout, eff.r(i, i, 1));
-        boolean z2 = premiumPreviewFragment.l0;
-        if (z) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        vg4 vg4Var = new vg4(this, context, z2 ? 1 : 0, i2, context);
-        this.d = vg4Var;
-        frameLayout.addView(vg4Var, eff.c(-1.0f, -1));
-        frameLayout.setClipChildren(false);
-        setClipChildren(false);
+        this.f = ug4Var;
+        addView(ug4Var);
+        this.e = ug4Var;
         TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 22.0f);
-        textView.setTypeface(cn.o());
+        this.b = textView;
         textView.setGravity(1);
-        if (z) {
-            i3 = 8;
-        } else {
-            i3 = 20;
+        int i3 = ord.d5;
+        kl4.w(textView, i3, w19Var.K0, 1, 20.0f);
+        addView(textView, tzg.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        pj6 pj6Var = new pj6(context, null);
+        this.c = pj6Var;
+        pj6Var.setGravity(1);
+        pj6Var.setTextSize(1, 15.0f);
+        qsd.X(pj6Var, i3, w19Var.K0);
+        if (!w19Var.x1) {
+            pj6Var.setLines(2);
         }
-        addView(textView, eff.q(-2, -2, 0.0f, 1, 16, i3, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setLineSpacing(cn.M(2.0f), 1.0f);
-        textView2.setGravity(1);
-        addView(textView2, eff.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
-        s19 s19Var = new s19(this, context);
-        this.e = s19Var;
-        s19Var.setOverScrollMode(2);
-        s19Var.setLayoutManager(new bi6());
-        s19Var.setAdapter(new u19(this, context));
-        s19Var.setOnItemClickListener(new cp4(this, (byte) 24));
-        s19Var.setSelectorTransformer(new wx0(this, new Path(), new float[8], (byte) 2));
+        addView(pj6Var, tzg.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
         setClipChildren(false);
-        setClipToPadding(false);
-        addView(s19Var, eff.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
-        a();
-        b();
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v19.a():void");
-    }
-
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v19.b():void");
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.f) {
+            if (view instanceof ej0) {
+                setTranslationY(0.0f);
+                return super.drawChild(canvas, view, j);
+            }
+            setTranslationY(this.n.E1);
+            canvas.save();
+            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof ej0;
+        w19 w19Var = this.n;
+        if (z) {
+            ((ej0) viewGroup).setTopOffset(w19Var.E1);
+        }
+        viewGroup.getLayoutParams().height = w19Var.s1;
+        pj6 pj6Var = this.c;
+        pj6Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - an.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = an.M(16.0f);
+            textView.setVisibility(8);
+            pj6Var.setVisibility(8);
+            super.onMeasure(i, i2);
+        }
     }
 }

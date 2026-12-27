@@ -1,24 +1,43 @@
 package defpackage;
-public final class bmd extends d6 {
-    public final dmd a;
+public final class bmd {
+    public final byte a;
 
-    public bmd(dmd dmdVar) {
-        this.a = dmdVar;
+    public bmd(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final void b(int i) {
-        dmd dmdVar = this.a;
-        qh7 qh7Var = dmdVar.n;
-        if (i == -1) {
-            dmdVar.finishFragment();
-        } else if (i == 1) {
-            if (qh7Var != null) {
-                qh7Var.k.with_my_score = false;
-                dmdVar.showDialog(jwa.C0(dmdVar.getParentActivity(), qh7Var, null, false, dmdVar.h));
-            }
-        } else if (i == 2) {
-            dmd.h0(dmdVar.d, qh7Var, dmdVar.getParentActivity(), dmdVar.r, dmdVar.e);
+    public final int a(imd imdVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
+        }
+    }
+
+    public final int b(imd imdVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
         }
     }
 }

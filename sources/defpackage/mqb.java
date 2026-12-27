@@ -1,10 +1,11 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface mqb {
-    void B();
-
-    void h(ArrayList arrayList);
-
-    void w(long j, long j2, boolean z);
+import android.text.StaticLayout;
+public final class mqb {
+    public wn a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 }

@@ -1,60 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class lj8 extends un9 {
-    public final boolean i3;
-    public final vj8 j3;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.p;
+public final class lj8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final p c;
 
-    public lj8(vj8 vj8Var, Context context, z6c z6cVar, int i) {
-        super(context, z6cVar);
-        this.j3 = vj8Var;
-        this.i3 = i;
+    public lj8(p pVar, boolean z, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = z;
     }
 
     @Override
-    public final Integer d1(int i) {
-        vj8 vj8Var = this.j3;
-        if ((i >= vj8Var.f0 && i < vj8Var.g0) || (i >= vj8Var.h0 && i < vj8Var.i0)) {
-            return 0;
-        }
-        return super.d1(i);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        vj8 vj8Var = this.j3;
-        bk8 bk8Var = vj8Var.I;
-        if (vj8Var.K && bk8Var != null && vj8Var.J != null) {
-            int save = canvas.save();
-            canvas.translate(bk8Var.getLeft() + vj8Var.J.getLeft(), vj8Var.J.getTop());
-            bk8Var.draw(canvas);
-            canvas.restoreToCount(save);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        qfb qfbVar;
-        super.onLayout(z, i, i2, i3, i4);
-        vj8 vj8Var = this.j3;
-        vj8Var.h();
-        if (vj8Var.O != null) {
-            if (vj8Var.N != null && vj8Var.b()) {
-                vj8Var.N.q(false);
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    pVar.w = null;
+                    return;
+                }
                 return;
-            }
-            return;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    pVar.w = null;
+                    return;
+                }
+                return;
         }
-        ck8 ck8Var = vj8Var.t0;
-        if (this.i3) {
-            qfbVar = ck8Var.c;
-        } else {
-            qfbVar = ck8Var.b;
-        }
-        if (qfbVar != null && vj8Var.b()) {
-            qfbVar.a();
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        pVar.r.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.n.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        pVar.s.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.Y.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

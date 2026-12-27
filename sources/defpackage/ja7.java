@@ -1,45 +1,26 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ja7 implements Parcelable {
-    public static final Parcelable.Creator<ja7> CREATOR = new ha7((byte) 0);
-    public final l57 a;
-    public final long b;
-    public MediaSession.QueueItem c;
-
-    public ja7(l57 l57Var, long j) {
-        if (j != -1) {
-            this.a = l57Var;
-            this.b = j;
-            this.c = null;
-            return;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+public class ja7 extends ia7 {
+    @Override
+    public final tb7 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ?? obj = new Object();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName != null) {
+            if (!TextUtils.isEmpty(packageName)) {
+                obj.a = new wb7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                return obj;
+            }
+            po6.j("packageName should be nonempty");
+            return null;
         }
-        to6.k("Id cannot be QueueItem.UNKNOWN_ID");
-        throw null;
+        yaf.i("package shouldn't be null");
+        return null;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
-        sb.append(this.a);
-        sb.append(", Id=");
-        return jz6.q(sb, this.b, " }");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        this.a.writeToParcel(parcel, i);
-        parcel.writeLong(this.b);
-    }
-
-    public ja7(Parcel parcel) {
-        this.a = l57.CREATOR.createFromParcel(parcel);
-        this.b = parcel.readLong();
+    public final void d(tb7 tb7Var) {
     }
 }

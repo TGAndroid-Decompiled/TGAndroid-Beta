@@ -1,16 +1,21 @@
 package defpackage;
-public final class iv4 extends w13 {
-    public hv4 a;
-    public y49 b;
-    public x31 c;
-    public boolean d;
-    public Object e;
-    public int f;
+public final class iv4 extends q13 {
+    public Object a;
+    public int b;
+    public final ti4 c;
+    public ti4 d;
+    public dv4 e;
+    public y9a f;
+
+    public iv4(ti4 ti4Var, p13 p13Var) {
+        super(p13Var);
+        this.c = ti4Var;
+    }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= Integer.MIN_VALUE;
-        return baf.a(null, null, false, this);
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.f(null, this);
     }
 }

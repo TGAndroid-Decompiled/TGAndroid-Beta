@@ -14,58 +14,58 @@ public final class pe implements ViewTreeObserver.OnScrollChangedListener {
     @Override
     public final void onScrollChanged() {
         boolean z;
-        w66 w66Var;
+        r66 r66Var;
         byte b = this.a;
         boolean z2 = false;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ef efVar = ((qe) obj).w;
-                if (efVar.f != null && efVar.w.getScrollY() > efVar.x.getTop()) {
+                df dfVar = ((qe) obj).w;
+                if (dfVar.f != null && dfVar.w.getScrollY() > dfVar.x.getTop()) {
                     z = true;
                 } else {
                     z = false;
                 }
-                efVar.j(0, z);
-                if (efVar.x0 != null) {
-                    if (efVar.w.getHeight() + efVar.w.getScrollY() < efVar.x.getBottom()) {
+                dfVar.j(0, z);
+                if (dfVar.x0 != null) {
+                    if (dfVar.w.getHeight() + dfVar.w.getScrollY() < dfVar.x.getBottom()) {
                         z2 = true;
                     }
                 }
-                efVar.j(1, z2);
-                efVar.w.invalidate();
+                dfVar.j(1, z2);
+                dfVar.w.invalidate();
                 return;
             case 1:
-                ((on4) obj).run();
+                ((jn4) obj).run();
                 return;
             case 2:
-                d76 d76Var = (d76) obj;
-                if (d76Var.x0 != null && (w66Var = d76Var.m) != null && w66Var.isShowing()) {
+                y66 y66Var = (y66) obj;
+                if (y66Var.x0 != null && (r66Var = y66Var.m) != null && r66Var.isShowing()) {
                     int[] iArr = new int[2];
-                    d76Var.x0.getLocationOnScreen(iArr);
+                    y66Var.x0.getLocationOnScreen(iArr);
                     int i = iArr[0];
-                    int[] iArr2 = d76Var.A0;
+                    int[] iArr2 = y66Var.A0;
                     if (i != iArr2[0] || iArr[1] != iArr2[1]) {
                         iArr2[0] = i;
                         iArr2[1] = iArr[1];
-                        d76Var.R();
+                        y66Var.R();
                         return;
                     }
                     return;
                 }
                 return;
             case 3:
-                dfd dfdVar = (dfd) obj;
-                if (dfdVar.l1) {
-                    dfdVar.h0();
+                uze uzeVar = (uze) obj;
+                if (uzeVar.l1) {
+                    uzeVar.h0();
                     return;
                 }
                 return;
             default:
-                nhd nhdVar = (nhd) obj;
-                PopupWindow popupWindow = nhdVar.s;
+                e2f e2fVar = (e2f) obj;
+                PopupWindow popupWindow = e2fVar.s;
                 if (popupWindow != null && popupWindow.isShowing()) {
-                    nhdVar.c();
+                    e2fVar.c();
                     return;
                 }
                 return;

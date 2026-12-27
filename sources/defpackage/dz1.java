@@ -1,96 +1,17 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
-public final class dz1 implements xwc {
+public final class dz1 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final byte b;
     public final Object c;
-    public final Object d;
-    public final Object e;
 
-    public dz1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public dz1(Object obj, int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
-                boolean[] zArr = (boolean[]) obj6;
-                k9d k9dVar = (k9d) obj5;
-                String str = (String) obj4;
-                Boolean bool = (Boolean) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                float f = ChatActivityEnterView.s9;
-                ky1 ky1Var = chatActivityEnterView.r6;
-                boolean z = false;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    chatActivityEnterView.Q0 = System.currentTimeMillis();
-                    k9dVar.run();
-                    long q3 = chatActivityEnterView.q3(str, new br1(chatActivityEnterView, bool, num, num2, (byte) 4));
-                    if (num.intValue() == 0) {
-                        z = true;
-                    }
-                    chatActivityEnterView.q6 = z;
-                    cn.r(ky1Var);
-                    cn.h3(ky1Var, q3 + 500);
-                    return;
-                }
-                return;
-            case 1:
-                c cVar = (c) obj7;
-                cxc cxcVar = (cxc) obj6;
-                byte[] bArr = (byte[]) obj5;
-                ue5 ue5Var = (ue5) obj4;
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
-                int i = cVar.a;
-                if (tL_error != null) {
-                    if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        if (str2 == null) {
-                            str2 = "NULL_ERROR";
-                        }
-                        cxcVar.a(str2);
-                        return;
-                    }
-                    return;
-                }
-                cVar.G0(walletState);
-                new lf5(i, c.E(), cVar.A()).q(yuc.h(i).e(), bArr, ue5Var, cxcVar);
-                cVar.f0();
-                return;
-            default:
-                tgd tgdVar = (tgd) obj7;
-                c cVar2 = (c) obj6;
-                TLRPC.User user = (TLRPC.User) obj5;
-                String str3 = (String) obj4;
-                String str4 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                cxc cxcVar2 = (cxc) obj3;
-                if (!c.b(tgdVar.f, cVar2.A())) {
-                    cxcVar2.a("WALLET_CHANGED");
-                    return;
-                } else {
-                    cVar2.u0(user, str3, 0L, str4, null, tgdVar.e, null, new gfd(tgdVar, cxcVar2, (byte) 2), null);
-                    return;
-                }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dz1.run():void");
     }
 }

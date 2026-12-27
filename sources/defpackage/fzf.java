@@ -1,41 +1,39 @@
 package defpackage;
-public final class fzf extends y5g {
-    private static final fzf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private byte zzh = 2;
 
-    static {
-        fzf fzfVar = new fzf();
-        zzb = fzfVar;
-        y5g.e(fzf.class, fzfVar);
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fzf implements Parcelable {
+    public static final Parcelable.Creator<fzf> CREATOR = new klf((byte) 17);
+    public final Messenger a;
+
+    public fzf(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            byte b = 1;
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            if (y5gVar == null) {
-                                b = 0;
-                            }
-                            this.zzh = b;
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new fzf();
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((fzf) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
             }
-            return new v7g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", jxe.r, "zzf", "zzg", xr5.y});
         }
-        return Byte.valueOf(this.zzh);
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

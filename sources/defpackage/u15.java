@@ -1,3 +1,4 @@
 package defpackage;
-public interface u15 extends p15 {
+public interface u15 extends l15 {
+    int getArity();
 }

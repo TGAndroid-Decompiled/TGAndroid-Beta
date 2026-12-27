@@ -1,29 +1,31 @@
 package defpackage;
-public final class w92 implements Runnable {
-    public final byte a;
-    public final ta2 b;
-    public final int c;
 
-    public w92(ta2 ta2Var, int i, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class w92 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final oa2 b;
+
+    public w92(oa2 oa2Var, byte b) {
         this.a = b;
-        this.b = ta2Var;
-        this.c = i;
+        this.b = oa2Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = this.c;
-        ta2 ta2Var = this.b;
+        oa2 oa2Var = this.b;
         switch (b) {
             case 0:
-                ta2Var.w0(i, null);
+                oa2Var.T.setTranslationY(0.0f);
                 return;
             case 1:
-                ta2Var.r0(i);
+                oa2Var.T.setTranslationY(0.0f);
                 return;
             default:
-                ta2Var.w0(i, null);
+                oa2Var.u1 = false;
+                oa2Var.T.setTranslationY(0.0f);
+                oa2Var.p0();
                 return;
         }
     }

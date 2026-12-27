@@ -1,90 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class jb4 extends y2 implements ib4, Serializable {
-    public final Enum[] a;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class jb4 {
+    public final hb4 a = new hb4();
+    public final hb4 b = new hb4();
+    public final ib4 c = new hb4();
+    public final ib4 d = new hb4();
+    public final ib4 e = new hb4();
 
-    public jb4(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
-    }
-
-    @Override
-    public final int c() {
-        return this.a.length;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        Enum r2;
-        if (obj instanceof Enum) {
-            Enum r3 = (Enum) obj;
-            int ordinal = r3.ordinal();
-            Enum[] enumArr = this.a;
-            enumArr.getClass();
-            if (ordinal >= 0 && ordinal < enumArr.length) {
-                r2 = enumArr[ordinal];
-            } else {
-                r2 = null;
-            }
-            if (r2 == r3) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
-        }
-        fv3.g(y50.h(i, length, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
+    public final void a(tbc tbcVar, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tbcVar.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else if (ephemeralMessage.welcome) {
+            TLRPC.TL_message b = kb4.b(ephemeralMessage);
+            vh7 vh7Var = new vh7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+            b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+            b.flags |= 32768;
+            this.b.a(ephemeralMessage, b, vh7Var);
         } else {
-            r3 = null;
+            this.d.a.add(ephemeralMessage);
         }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
     }
 
-    @Override
-    public final int lastIndexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
+    public final void b(ddc ddcVar, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = ddcVar.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else if (ephemeralMessage.welcome) {
+            TLRPC.TL_message b = kb4.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new vh7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
         } else {
-            r3 = null;
+            this.c.a.add(ephemeralMessage);
         }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
     }
 }

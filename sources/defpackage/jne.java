@@ -1,240 +1,37 @@
 package defpackage;
 
-import java.util.Locale;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class jne {
-    public static final Logger e = Logger.getLogger(jne.class.getName());
-    public static final boolean f = s6f.e;
-    public mkd a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
+public final class jne implements View.OnApplyWindowInsetsListener {
+    public w9f a = null;
+    public final View b;
+    public final s78 c;
 
-    public jne(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) >= 0) {
-            this.b = bArr;
-            this.d = 0;
-            this.c = i;
-            return;
-        }
-        Locale locale = Locale.US;
-        to6.k(y50.h(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
-        throw null;
+    public jne(View view, s78 s78Var) {
+        this.b = view;
+        this.c = s78Var;
     }
 
-    public static int a(String str) {
-        int length;
-        try {
-            length = h7f.c(str);
-        } catch (c7f unused) {
-            length = str.getBytes(oue.a).length;
-        }
-        return b(length) + length;
-    }
-
-    public static int b(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int c(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public static int r(int i, zie zieVar, g2f g2fVar) {
-        return zieVar.b(g2fVar) + (b(i << 3) << 1);
-    }
-
-    public final void d(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(this.d, this.c, i, e2);
-        }
-    }
-
-    public final void e(int i, gme gmeVar) {
-        o((i << 3) | 2);
-        o(gmeVar.h());
-        d(gmeVar.h(), gmeVar.b);
-    }
-
-    public final void f(int i, int i2) {
-        o((i << 3) | 5);
-        g(i2);
-    }
-
-    public final void g(int i) {
-        int i2 = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i2] = (byte) i;
-            bArr[i2 + 1] = (byte) (i >> 8);
-            bArr[i2 + 2] = (byte) (i >> 16);
-            bArr[i2 + 3] = (byte) (i >> 24);
-            this.d = i2 + 4;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(i2, this.c, 4, e2);
-        }
-    }
-
-    public final void h(int i, long j) {
-        o((i << 3) | 1);
-        i(j);
-    }
-
-    public final void i(long j) {
-        int i = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i] = (byte) j;
-            bArr[i + 1] = (byte) (j >> 8);
-            bArr[i + 2] = (byte) (j >> 16);
-            bArr[i + 3] = (byte) (j >> 24);
-            bArr[i + 4] = (byte) (j >> 32);
-            bArr[i + 5] = (byte) (j >> 40);
-            bArr[i + 6] = (byte) (j >> 48);
-            bArr[i + 7] = (byte) (j >> 56);
-            this.d = i + 8;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new lp2(i, this.c, 8, e2);
-        }
-    }
-
-    public final void j(int i, int i2) {
-        o(i << 3);
-        k(i2);
-    }
-
-    public final void k(int i) {
-        if (i >= 0) {
-            o(i);
-        } else {
-            q(i);
-        }
-    }
-
-    public final void l(int i, String str) {
-        o((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int b = b(str.length() * 3);
-            int b2 = b(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (b2 == b) {
-                int i4 = i2 + b2;
-                this.d = i4;
-                int b3 = h7f.b(str, bArr, i4, i3 - i4);
-                this.d = i2;
-                o((b3 - i2) - b2);
-                this.d = b3;
-                return;
-            }
-            o(h7f.c(str));
-            int i5 = this.d;
-            this.d = h7f.b(str, bArr, i5, i3 - i5);
-        } catch (c7f e2) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e2);
-            byte[] bytes = str.getBytes(oue.a);
-            try {
-                int length = bytes.length;
-                o(length);
-                d(length, bytes);
-            } catch (IndexOutOfBoundsException e3) {
-                throw new lp2(e3);
-            }
-        } catch (IndexOutOfBoundsException e4) {
-            throw new lp2(e4);
-        }
-    }
-
-    public final void m(int i, int i2) {
-        o((i << 3) | i2);
-    }
-
-    public final void n(int i, int i2) {
-        o(i << 3);
-        o(i2);
-    }
-
-    public final void o(int i) {
-        IndexOutOfBoundsException indexOutOfBoundsException;
-        int i2 = this.d;
-        while (true) {
-            int i3 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i4 = i2 + 1;
-                if (i3 == 0) {
-                    bArr[i2] = (byte) i;
-                    this.d = i4;
-                    return;
-                }
-                try {
-                    bArr[i2] = (byte) (i | 128);
-                    i >>>= 7;
-                    i2 = i4;
-                } catch (IndexOutOfBoundsException e2) {
-                    indexOutOfBoundsException = e2;
-                    i2 = i4;
-                }
-                indexOutOfBoundsException = e2;
-                i2 = i4;
-            } catch (IndexOutOfBoundsException e3) {
-                indexOutOfBoundsException = e3;
-            }
-            throw new lp2(i2, this.c, 1, indexOutOfBoundsException);
-        }
-    }
-
-    public final void p(int i, long j) {
-        o(i << 3);
-        q(j);
-    }
-
-    public final void q(long j) {
-        int i;
-        int i2 = this.d;
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i3 = this.c;
-        if (z && i3 - i2 >= 10) {
-            int i4 = i2;
-            long j2 = j;
-            while ((j2 & (-128)) != 0) {
-                s6f.c.u(bArr, s6f.f + i4, (byte) (((int) j2) | 128));
-                j2 >>>= 7;
-                i4++;
-            }
-            i = i4 + 1;
-            s6f.c.u(bArr, s6f.f + i4, (byte) j2);
-        } else {
-            int i5 = i2;
-            long j3 = j;
-            while ((j3 & (-128)) != 0) {
-                int i6 = i5 + 1;
-                try {
-                    bArr[i5] = (byte) (((int) j3) | 128);
-                    j3 >>>= 7;
-                    i5 = i6;
-                } catch (IndexOutOfBoundsException e2) {
-                    e = e2;
-                    i = i6;
-                    throw new lp2(i, i3, 1, e);
-                }
-            }
-            i = i5 + 1;
-            try {
-                bArr[i5] = (byte) j3;
-            } catch (IndexOutOfBoundsException e3) {
-                e = e3;
-                throw new lp2(i, i3, 1, e);
+    @Override
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        w9f h = w9f.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        s78 s78Var = this.c;
+        if (i < 30) {
+            kne.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return s78Var.D1(view, h).g();
             }
         }
-        this.d = i;
+        this.a = h;
+        w9f D1 = s78Var.D1(view, h);
+        if (i >= 30) {
+            return D1.g();
+        }
+        WeakHashMap weakHashMap = sne.a;
+        ine.c(view);
+        return D1.g();
     }
 }

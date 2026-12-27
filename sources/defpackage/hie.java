@@ -1,78 +1,37 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class hie extends AbstractCollection implements Serializable {
-    public static final Object[] a = new Object[0];
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.Vector;
+public final class hie implements qhe {
+    public final byte a;
+    public final OutputSerializedData b;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public hie(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
     }
 
     @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int c(Object[] objArr);
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract int g();
-
-    public int h() {
-        return 0;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public abstract Object[] l();
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] l = l();
-            if (l == null) {
-                objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
-            } else {
-                return Arrays.copyOfRange(l, h(), g(), objArr.getClass());
-            }
-        } else if (length > size) {
-            objArr[size] = null;
+    public final void a(Object obj) {
+        byte b = this.a;
+        OutputSerializedData outputSerializedData = this.b;
+        switch (b) {
+            case 0:
+                outputSerializedData.writeString((String) obj);
+                return;
+            case 1:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                return;
+            case 2:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                return;
+            case 3:
+                Vector.a(outputSerializedData, (TLEnum) obj);
+                return;
+            default:
+                outputSerializedData.writeByteArray((byte[]) obj);
+                return;
         }
-        c(objArr);
-        return objArr;
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(a);
     }
 }

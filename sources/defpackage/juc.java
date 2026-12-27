@@ -1,38 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import androidx.core.widget.NestedScrollView;
-public final class juc extends NestedScrollView {
-    public boolean c0;
-    public final kuc d0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class juc extends TLMethod {
+    public TLRPC.GlobalPrivacySettings settings;
 
-    public juc(kuc kucVar, Context context) {
-        super(context);
-        this.d0 = kucVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.GlobalPrivacySettings.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.d0.A0();
+    public final String getName() {
+        return "account.setGlobalPrivacySettings";
     }
 
     @Override
-    public final void onMeasure(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.juc.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.d0.A0();
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c0) {
-            return;
-        }
-        super.requestLayout();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(517647042);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

@@ -1,31 +1,48 @@
 package defpackage;
-public final class rt implements at7 {
-    public final int a;
-    public final String b;
 
-    public rt(int i, String str) {
-        this.a = i;
-        this.b = str;
+import android.os.Build;
+public final class rt {
+    public final String a;
+    public final rl b;
+
+    public rt(String str, rl rlVar) {
+        String str2 = Build.MODEL;
+        String str3 = Build.VERSION.RELEASE;
+        str.getClass();
+        str2.getClass();
+        str3.getClass();
+        this.a = str;
+        this.b = rlVar;
     }
 
-    @Override
-    public final gx4 a() {
-        return null;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof rt) {
+                rt rtVar = (rt) obj;
+                if (i46.a(this.a, rtVar.a)) {
+                    String str = Build.MODEL;
+                    if (i46.a(str, str)) {
+                        String str2 = Build.VERSION.RELEASE;
+                        if (!i46.a(str2, str2) || !this.b.equals(rtVar.b)) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final byte[] c() {
-        return null;
+    public final int hashCode() {
+        int k = sw2.k((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE);
+        return this.b.hashCode() + ((dr6.LOG_ENVIRONMENT_PROD.hashCode() + k) * 31);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Ait(controlCode=");
-        sb.append(this.a);
-        sb.append(",url=");
-        return y50.k(sb, this.b, ")");
-    }
-
-    @Override
-    public final void b(j67 j67Var) {
+        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + dr6.LOG_ENVIRONMENT_PROD + ", androidAppInfo=" + this.b + ')';
     }
 }

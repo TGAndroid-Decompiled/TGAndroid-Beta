@@ -1,112 +1,28 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
-public final class ytc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ytc extends TLMethod {
+    public long secure_secret_id;
+    public TLRPC.TL_inputSecureValue value;
 
-    public ytc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
-    }
-
-    public final void a() {
-        ?? r1;
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT < 28) {
-                r1 = new Object();
-            } else {
-                r1 = new Object();
-            }
-            if (r1.k(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
-        }
-        this.a = true;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
+    public final String getName() {
+        return "account.saveSecureValue";
     }
 
     @Override
-    public final IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final j$.util.stream.IntStream chars() {
-        return gk0.b(this.b);
-    }
-
-    @Override
-    public final j$.util.stream.IntStream codePoints() {
-        return gk0.c(this.b);
-    }
-
-    public ytc(Spannable spannable) {
-        this.b = spannable;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1986010339);
+        this.value.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.secure_secret_id);
     }
 }

@@ -1,6 +1,14 @@
 package defpackage;
-public abstract class a6f {
-    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a6f.a(android.content.Context, java.lang.String, java.lang.String):int");
+public class a6f extends Exception {
+    public final int a;
+
+    public a6f(int i, String str) {
+        super(str);
+        this.a = i;
+    }
+
+    public a6f(int i, String str, Throwable th) {
+        super(str, th);
+        this.a = i;
     }
 }

@@ -1,3 +1,17 @@
 package defpackage;
-public abstract class j4g {
+public final class j4g implements t68 {
+    public static final j4g a = new Object();
+
+    static {
+        ayb.w(ayb.o(ijf.class, new hif(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

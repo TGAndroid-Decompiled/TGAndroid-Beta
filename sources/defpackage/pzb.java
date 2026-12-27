@@ -1,28 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class pzb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
+import java.io.Serializable;
+public final class pzb implements ozb, Serializable {
+    public final transient Object a = new Object();
+    public final ozb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    public pzb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    public pzb(ozb ozbVar) {
+        this.b = ozbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
         }
+        return this.d;
+    }
+
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

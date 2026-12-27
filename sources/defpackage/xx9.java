@@ -1,85 +1,88 @@
 package defpackage;
 
-import android.view.View;
-public final class xx9 implements Runnable {
-    public final byte a;
-    public final az9 b;
-    public final mn0 c;
-    public final int d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+public final class xx9 extends b6b {
+    public boolean a0;
+    public final Paint b0;
+    private final Path c0;
+    public final RectF d0;
+    public final ey9 e0;
 
-    public xx9(az9 az9Var, mn0 mn0Var, int i, byte b) {
-        this.a = b;
-        this.b = az9Var;
-        this.c = mn0Var;
-        this.d = i;
+    public xx9(ey9 ey9Var, Context context) {
+        super(context, null);
+        this.e0 = ey9Var;
+        this.b0 = new Paint(1);
+        this.c0 = new Path();
+        this.d0 = new RectF();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        View view = null;
-        int i = this.d;
-        mn0 mn0Var = this.c;
-        az9 az9Var = this.b;
-        switch (b) {
-            case 0:
-                if (mn0Var != null) {
-                    view = az9Var.L1(mn0Var);
-                }
-                if (view instanceof v2a) {
-                    v2a v2aVar = (v2a) view;
-                    v2aVar.A();
-                    v2aVar.getEditText().setSelection(Math.min(i, v2aVar.getEditText().length()));
-                    return;
-                }
-                return;
-            case 1:
-                if (mn0Var != null) {
-                    view = az9Var.L1(mn0Var);
-                }
-                if (view instanceof v2a) {
-                    v2a v2aVar2 = (v2a) view;
-                    v2aVar2.A();
-                    v2aVar2.getEditText().setSelection(Math.min(i, v2aVar2.getEditText().length()));
-                    return;
-                }
-                return;
-            case 2:
-                View L1 = az9Var.L1(mn0Var);
-                if (L1 instanceof v2a) {
-                    v2a v2aVar3 = (v2a) L1;
-                    v2aVar3.A();
-                    v2aVar3.getEditText().setSelection(Math.max(0, Math.min(i, v2aVar3.getEditText().length())));
-                    return;
-                }
-                return;
-            case 3:
-                View L12 = az9Var.L1(mn0Var);
-                if (L12 instanceof v2a) {
-                    v2a v2aVar4 = (v2a) L12;
-                    v2aVar4.A();
-                    v2aVar4.getEditText().setSelection(Math.max(0, Math.min(i, v2aVar4.getEditText().length())));
-                    return;
-                }
-                return;
-            case 4:
-                View L13 = az9Var.L1(mn0Var);
-                if (L13 instanceof v2a) {
-                    v2a v2aVar5 = (v2a) L13;
-                    v2aVar5.A();
-                    v2aVar5.getEditText().setSelection(Math.max(0, Math.min(i, v2aVar5.getEditText().length())));
-                    return;
-                }
-                return;
-            default:
-                View L14 = az9Var.L1(mn0Var);
-                if (L14 instanceof v2a) {
-                    v2a v2aVar6 = (v2a) L14;
-                    v2aVar6.A();
-                    v2aVar6.getEditText().setSelection(Math.max(0, Math.min(i, v2aVar6.getEditText().length())));
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        ey9 ey9Var = this.e0;
+        Rect rect = ey9Var.x;
+        int q1 = ord.q1(ey9Var.M, ey9Var.getThemedColor(ord.X5));
+        Paint paint = this.b0;
+        paint.setColor(q1);
+        if (ey9Var.I && ey9Var.y != null) {
+            RectF rectF = this.d0;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            rectF.inset(-an.M(7.0f), -an.M(7.0f));
+            float V1 = an.V1(an.O(22.0f), 0.0f, ey9Var.M);
+            an.Z1(ey9Var.M, ey9Var.H, rectF, rectF);
+            rect.set(ey9Var.y.getBounds());
+            ey9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            ey9Var.y.s(V1);
+            ey9Var.y.setAlpha((int) ((1.0f - ey9Var.M) * 255.0f));
+            ey9Var.y.draw(canvas);
+            ey9Var.y.setBounds(rect);
+            rectF.inset(an.M(7.0f), an.M(7.0f));
+            canvas.drawRoundRect(rectF, V1, V1, paint);
+            if (ey9Var.w != null) {
+                canvas.save();
+                canvas.translate(an.Y1(ey9Var.M, ey9Var.K[0], ey9Var.L[0]), an.Y1(ey9Var.M, ey9Var.K[1], ey9Var.L[1]));
+                canvas.saveLayerAlpha(0.0f, 0.0f, ey9Var.w.getWidth(), ey9Var.w.getHeight(), (int) ((1.0f - ey9Var.M) * 255.0f), 31);
+                ey9Var.w.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+                canvas.save();
+                canvas.translate(an.V1(rectF.right, (ey9Var.C0.getX() + (ey9Var.e0.getX() + (ey9Var.d0.getX() + ey9Var.c0.getX()))) + ey9Var.C0.getWidth(), ey9Var.M) - ey9Var.w.s2.getWidth(), an.V1(rectF.bottom, (ey9Var.C0.getY() + (ey9Var.e0.getY() + (ey9Var.d0.getY() + ey9Var.c0.getY()))) + ey9Var.C0.getHeight(), ey9Var.M) - ey9Var.w.s2.getHeight());
+                canvas.saveLayerAlpha(-an.M(6.0f), -an.M(6.0f), ey9Var.w.s2.getWidth(), ey9Var.w.s2.getHeight(), (int) ((1.0f - ey9Var.M) * 255.0f), 31);
+                ey9Var.w.s2.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.save();
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
         }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        ey9 ey9Var = this.e0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (ey9Var.A0()) {
+                sw2.v(null, 2131745564, new x51(ey9Var.b0, ey9Var.getResourceProvider()), 2131623990, 36);
+                return true;
+            }
+        } else if (!ey9Var.T.m3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xx9.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 }

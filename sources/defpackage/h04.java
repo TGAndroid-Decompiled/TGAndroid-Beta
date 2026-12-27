@@ -1,58 +1,144 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
-public final class h04 implements View.OnFocusChangeListener {
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class h04 extends ActionMode.Callback2 {
     public final byte a;
-    public final KeyEvent.Callback b;
+    public final ActionMode.Callback b;
+    public final Object c;
 
-    public h04(KeyEvent.Callback callback, byte b) {
-        this.a = b;
+    public h04(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
         this.b = callback;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        ActionMode.Callback callback = this.b;
         switch (b) {
             case 0:
-                i04 i04Var = (i04) callback;
-                i04Var.n = z;
-                if (i04Var.h) {
-                    i04Var.c();
-                    return;
-                }
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((l04) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((l04) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((l04) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((l04) callback).onCreateActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.I1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.c1 = null;
                 return;
             case 1:
-                t04 t04Var = (t04) callback;
-                t04Var.s = z;
-                if (t04Var.n) {
-                    t04Var.c();
-                }
-                t04Var.a(z);
-                return;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    return;
-                }
+                ((l04) obj).onDestroyActionMode(actionMode);
                 return;
             default:
-                if (z) {
-                    cja cjaVar = (cja) callback;
-                    cjaVar.c2 = true;
-                    di6 di6Var = new di6(cjaVar.getContext(), 2);
-                    di6Var.a = 1;
-                    di6Var.p = (a.getCurrentActionBarHeight() + cn.m) - cn.M(1.0f);
-                    ((bi6) cjaVar.m1.getLayoutManager()).v0(di6Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            case 1:
+                if (callback instanceof ActionMode.Callback2) {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    return;
+                } else {
+                    super.onGetContentRect(actionMode, view, rect);
+                    return;
+                }
+            default:
+                cqd cqdVar = (cqd) this.c;
+                if (cqdVar.w()) {
+                    cqdVar.N();
+                    int[] k = cqdVar.k();
+                    int i2 = 1;
+                    if (cqdVar.W != null) {
+                        int[] A = cqdVar.A(cqdVar.u);
+                        i = A[0] + cqdVar.a;
+                        int M = (((-cqdVar.l()) / 2) + ((A[1] + cqdVar.b) + k[1])) - an.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = cqdVar.F.getWidth();
+                    cqdVar.M();
+                    if (cqdVar.W != null) {
+                        width = cqdVar.A(cqdVar.v)[0] + cqdVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
                     return;
                 }
                 return;
         }
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((l04) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((l04) callback).onPrepareActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    public h04(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

@@ -1,93 +1,88 @@
 package defpackage;
 
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yo1 implements Predicate {
+import android.content.Context;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class yo1 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final boolean b;
+    public final boolean c;
+    public final long d;
+    public final a38 e;
 
-    public yo1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+    public yo1(rx1 rx1Var, long j, boolean z, boolean z2) {
+        this.a = (byte) 0;
+        this.e = rx1Var;
+        this.d = j;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        boolean z;
+    public final void run() {
+        ArrayList arrayList;
         byte b = this.a;
-        Object obj2 = this.b;
+        int i = 2131751837;
+        long j = this.d;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        a38 a38Var = this.e;
         switch (b) {
             case 0:
-                return ((wx1) obj2).v8((TLRPC.MessageEntity) obj);
+                ((rx1) a38Var).n9(j, z2, z);
+                return;
             case 1:
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-                TLRPC.Peer peer = ((qh7) obj).k.from_id;
-                if (inputPeer == null) {
-                    if (peer != null) {
-                        return false;
-                    }
-                } else if (peer == null) {
-                    return false;
-                } else {
-                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
-                        if (inputPeer.chat_id != peer.chat_id) {
-                            return false;
-                        }
-                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
-                        if (inputPeer.channel_id != peer.channel_id) {
-                            return false;
-                        }
-                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
-                        return false;
-                    }
+                is2 is2Var = (is2) a38Var;
+                String M0 = qo6.M0(2131751838, null);
+                if (z2) {
+                    i = 2131751840;
+                } else if (z) {
+                    i = 2131751839;
                 }
-                return true;
+                dl.s0(is2Var, M0, qo6.M0(i, null), qo6.M0(2131745885, null), true, new cs2(is2Var, j, (byte) 0));
+                return;
             case 2:
-                TLObject tLObject = (TLObject) obj2;
-                qh7 qh7Var = (qh7) obj;
-                if (tLObject instanceof TLRPC.User) {
-                    if (qh7Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
-                        return false;
-                    }
-                } else if (!(tLObject instanceof TLRPC.Chat) || qh7Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
-                    return false;
+                it2 it2Var = (it2) a38Var;
+                Context context = it2Var.getContext();
+                krd krdVar = it2Var.K0;
+                String M02 = qo6.M0(2131751838, null);
+                if (z2) {
+                    i = 2131751840;
+                } else if (z) {
+                    i = 2131751839;
                 }
-                return true;
+                df M = dl.M(context, krdVar, M02, qo6.M0(i, null), qo6.M0(2131745885, null), new hv(it2Var, j, (byte) 10));
+                M.show();
+                TextView textView = (TextView) M.d(-1);
+                if (textView != null) {
+                    qsd.X(textView, ord.k7, null);
+                    return;
+                }
+                return;
             default:
-                b95 b95Var = (b95) obj2;
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    z = b95Var.U1.disallow_unique_stargifts;
+                kq7 kq7Var = (kq7) a38Var;
+                if (z2) {
+                    arrayList = kq7Var.r0;
                 } else {
-                    boolean z2 = starGift.limited;
-                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = b95Var.U1;
-                    if (z2) {
-                        if (disallowedGiftsSettings.disallow_limited_stargifts && (!starGift.can_upgrade || disallowedGiftsSettings.disallow_unique_stargifts)) {
-                            return false;
-                        }
-                        return true;
-                    }
-                    z = disallowedGiftsSettings.disallow_unlimited_stargifts;
+                    arrayList = kq7Var.q0;
                 }
-                return !z;
+                if (z) {
+                    if (!arrayList.contains(Long.valueOf(j))) {
+                        arrayList.add(Long.valueOf(j));
+                        return;
+                    }
+                    return;
+                }
+                arrayList.remove(Long.valueOf(j));
+                return;
         }
+    }
+
+    public yo1(a38 a38Var, boolean z, boolean z2, long j, byte b) {
+        this.a = b;
+        this.e = a38Var;
+        this.b = z;
+        this.c = z2;
+        this.d = j;
     }
 }

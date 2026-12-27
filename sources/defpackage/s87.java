@@ -1,35 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class s87 implements Runnable {
-    public final byte a;
-    public final ci3 b;
-    public final z77 c;
-    public final ArrayList d;
-    public final u87 e;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+public final class s87 extends pp9 {
+    public l97 A;
+    public final x87 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public s87(u87 u87Var, ci3 ci3Var, z77 z77Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = u87Var;
-        this.b = ci3Var;
-        this.c = z77Var;
-        this.d = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        z77 z77Var = this.c;
-        u87 u87Var = this.e;
-        ci3 ci3Var = this.b;
-        switch (b) {
-            case 0:
-                ci3Var.N0(u87Var, z77Var, arrayList);
-                return;
-            default:
-                ci3Var.N0(u87Var, z77Var, arrayList);
-                return;
-        }
+    public s87(x87 x87Var, View view) {
+        super(view);
+        this.B = x87Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(2131296522);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296524);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(2131296523);
+        z87 z87Var = x87Var.x;
+        this.z = k1h.c(z87Var.H);
+        k1h.i(z87Var.H, progressBar);
     }
 }

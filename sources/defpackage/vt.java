@@ -1,145 +1,84 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class vt implements Application.ActivityLifecycleCallbacks {
-    public static vt f;
-    public int a;
-    public boolean b = true;
-    public long c = 0;
-    public final CopyOnWriteArrayList d = new CopyOnWriteArrayList();
-    public final ArrayList e = new ArrayList();
+import java.util.Arrays;
+public final class vt extends c4 {
+    public static final Parcelable.Creator<vt> CREATOR = new gsf((byte) 27);
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final Boolean n;
+    public final Boolean r;
 
-    public vt(a aVar) {
-        f = this;
-        aVar.registerActivityLifecycleCallbacks(this);
+    public vt(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = uri;
+        this.f = str4;
+        this.h = str5;
+        this.n = bool;
+        this.r = bool2;
     }
 
-    public final void a(Activity activity) {
-        int i = this.a + 1;
-        this.a = i;
-        if (i == 1) {
-            if (SystemClock.elapsedRealtime() - this.c < 200) {
-                this.b = false;
-            }
-            if (e41.a) {
-                rk4.b("switch to foreground");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((ex4) it.next()).b();
-                } catch (Exception e) {
-                    rk4.g(e, true);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof vt) {
+                vt vtVar = (vt) obj;
+                if (pg1.d(this.a, vtVar.a) && pg1.d(this.b, vtVar.b) && pg1.d(this.c, vtVar.c) && pg1.d(this.d, vtVar.d) && pg1.d(this.e, vtVar.e) && pg1.d(this.f, vtVar.f) && pg1.d(this.h, vtVar.h)) {
+                    return true;
                 }
+                return false;
             }
+            return false;
         }
+        return true;
     }
 
-    public final void b(Activity activity) {
-        int i = this.a - 1;
-        this.a = i;
-        if (i == 0) {
-            this.c = SystemClock.elapsedRealtime();
-            this.b = true;
-            if (e41.a) {
-                rk4.b("switch to background");
-            }
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                try {
-                    ((ex4) it.next()).a();
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
     }
 
-    public final void c(Activity activity) {
-        ArrayList arrayList = this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Activity activity2 = (Activity) ((WeakReference) arrayList.get(size)).get();
-            if (activity2 == null || activity2 == activity) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-        c(activity);
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        c(activity);
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        c(activity);
-        this.e.add(new WeakReference(activity));
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        boolean z;
-        int max;
-        if (this.a == 0) {
-            z = true;
+    public final String toString() {
+        int size;
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            size = 0;
         } else {
-            z = false;
+            size = arrayList.size();
         }
-        a(activity);
-        if (z) {
-            a.c(true);
-            long j = k3b.b0;
-            if (j == 0) {
-                max = -1;
-            } else {
-                max = (int) Math.max(0L, (SystemClock.elapsedRealtime() - j) / 1000);
-            }
-            for (int i = 0; i < 4; i++) {
-                if (yuc.h(i).o()) {
-                    Utilities.d.b(new pr7(k3b.n(i), max, (byte) 22));
-                }
-            }
-        }
+        String valueOf = String.valueOf(this.e);
+        StringBuilder m = ayb.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        m.append(size);
+        m.append(", senderAppIdentifier: ");
+        m.append(this.d);
+        m.append(", senderAppLaunchUrl: ");
+        qz6.w(m, valueOf, ", iconUrl: ", this.f, ", type: ");
+        m.append(this.h);
+        return m.toString();
     }
 
     @Override
-    public final void onActivityStopped(Activity activity) {
-        boolean z;
-        if (this.a == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b(activity);
-        if (!z && this.a == 0) {
-            k3b.b0 = SystemClock.elapsedRealtime();
-            for (int i = 0; i < 4; i++) {
-                if (yuc.h(i).o()) {
-                    Utilities.d.b(new f3b(k3b.n(i), (byte) 9));
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        g6h.l(parcel, 6, this.d);
+        g6h.k(parcel, 7, this.e, i);
+        g6h.l(parcel, 8, this.f);
+        g6h.l(parcel, 9, this.h);
+        g6h.a(parcel, 10, this.n);
+        g6h.a(parcel, 11, this.r);
+        g6h.s(parcel, r);
     }
 }

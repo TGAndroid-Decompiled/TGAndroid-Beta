@@ -1,14 +1,19 @@
 package defpackage;
-public final class wv4 extends w13 {
-    public fp9 a;
-    public vv4 b;
-    public Object c;
-    public int d;
+
+import java.util.Iterator;
+public final class wv4 extends xv4 {
+    public final Iterable[] a;
+
+    public wv4(Iterable[] iterableArr) {
+        this.a = iterableArr;
+    }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= Integer.MIN_VALUE;
-        return gaf.a(null, this);
+    public final Iterator iterator() {
+        vv4 vv4Var = new vv4(this, this.a.length);
+        ?? obj = new Object();
+        obj.b = i76.e;
+        obj.c = vv4Var;
+        return obj;
     }
 }

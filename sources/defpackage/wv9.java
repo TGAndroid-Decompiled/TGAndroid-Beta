@@ -1,10 +1,18 @@
 package defpackage;
-public interface wv9 {
-    boolean a(int i, int i2);
+public final class wv9 extends d86 {
+    public final td1 e;
 
-    void b();
+    public wv9(td1 td1Var) {
+        this.e = td1Var;
+    }
 
-    pw9 getCaptionEditText();
+    @Override
+    public final boolean k() {
+        return false;
+    }
 
-    mn0 getRow();
+    @Override
+    public final void l(Throwable th) {
+        this.e.resumeWith(rde.a);
+    }
 }

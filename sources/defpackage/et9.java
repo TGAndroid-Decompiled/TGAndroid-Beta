@@ -1,36 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class et9 extends LinearLayout {
-    public final TextView a;
+import java.util.ArrayList;
+public final class et9 extends gt9 implements gb3 {
+    public final kha f;
 
-    public et9(Context context, z6c z6cVar) {
-        super(context);
-        setOrientation(1);
-        yg0 yg0Var = new yg0(context);
-        yg0Var.setImageDrawable(new vi9(2131624332, cn.M(130.0f), cn.M(130.0f)));
-        addView(yg0Var, eff.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        f8c.X(textView, d7c.u6, z6cVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, eff.t(-1, -2, 7, 12, 12, 12, 24));
+    public et9(cx4 cx4Var, t06 t06Var, kha khaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(cx4Var, t06Var, khaVar, arrayList, arrayList2, arrayList3);
+        this.f = khaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = cn.M(250.0f);
+    public final long C(long j, long j2) {
+        kha khaVar = this.f;
+        if (khaVar.f != null) {
+            return -9223372036854775807L;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        long c = khaVar.c(j, j2) + khaVar.d(j, j2);
+        return (khaVar.f(c, j) + khaVar.h(c)) - khaVar.i;
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override
+    public final long C0(long j, long j2) {
+        return this.f.g(j, j2);
+    }
+
+    @Override
+    public final dk9 N(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override
+    public final long R1() {
+        return this.f.d;
+    }
+
+    @Override
+    public final long Z1(long j) {
+        return this.f.e(j);
+    }
+
+    @Override
+    public final long b2(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override
+    public final long f(long j) {
+        return this.f.h(j);
+    }
+
+    @Override
+    public final long t(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override
+    public final boolean t1() {
+        return this.f.j();
+    }
+
+    @Override
+    public final long y(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override
+    public final gb3 b() {
+        return this;
     }
 }

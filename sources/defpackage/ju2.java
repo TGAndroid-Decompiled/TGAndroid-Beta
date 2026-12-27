@@ -1,8 +1,15 @@
 package defpackage;
+public class ju2 {
+    public static final long b = cz.a.objectFieldOffset(ju2.class.getDeclaredField("_handled$volatile"));
+    private volatile int _handled$volatile;
+    public final Throwable a;
 
-import android.animation.ObjectAnimator;
-public abstract class ju2 {
-    public static void a(ObjectAnimator objectAnimator, boolean z) {
-        objectAnimator.setAutoCancel(z);
+    public ju2(Throwable th, boolean z) {
+        this.a = th;
+        this._handled$volatile = z ? 1 : 0;
+    }
+
+    public final String toString() {
+        return getClass().getSimpleName() + '[' + this.a + ']';
     }
 }

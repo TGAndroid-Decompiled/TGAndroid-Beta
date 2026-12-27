@@ -1,14 +1,17 @@
 package defpackage;
-public final class a9g {
-    public final Integer a;
-    public final long b = System.currentTimeMillis();
-    public final Boolean c;
-    public long d;
-    public final byte e;
+public final class a9g implements t68 {
+    public static final a9g a = new Object();
 
-    public a9g(ou8 ou8Var) {
-        this.e = ou8Var.a;
-        this.a = (Integer) ou8Var.b;
-        this.c = (Boolean) ou8Var.c;
+    static {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

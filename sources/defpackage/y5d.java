@@ -1,20 +1,43 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class y5d implements RendererCommon.RendererEvents {
-    public final h6d a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y5d extends TLMethod {
+    public boolean exclude_pinned;
+    public int flags;
+    public int folder_id;
+    public long hash;
+    public int limit;
+    public int offset_date;
+    public int offset_id;
+    public TLRPC.InputPeer offset_peer;
 
-    public y5d(h6d h6dVar) {
-        this.a = h6dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_Dialogs.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        cn.g3(new ulc(this, (byte) 29));
+    public final String getName() {
+        return "messages.getDialogs";
     }
 
     @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        cn.g3(new ebb((byte) 13));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1594569905);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.folder_id);
+        }
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

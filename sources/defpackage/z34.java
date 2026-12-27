@@ -5,269 +5,248 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Arrays;
 public final class z34 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public final ArrayList c;
-    public float[] d;
-    public x24 e;
-    public final b44 f;
+    public final krd H;
+    public jhe I;
+    public int J;
+    public boolean K;
+    public long L;
+    public boolean M;
+    public final int a;
+    public final Drawable[] b;
+    public final Drawable c;
+    public final Drawable d;
+    public String e;
+    public boolean f;
+    public int h;
+    public final int[] n;
+    public final int[] r;
+    public final Paint s;
+    public final RectF w;
+    public final go x;
+    public final go y;
 
-    public z34(b44 b44Var, Context context) {
+    public z34(Context context, krd krdVar) {
         super(context);
-        String str;
-        String a;
-        this.f = b44Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        paint.setColor(436207615);
-        textPaint.setTypeface(cn.r1("fonts/rcondensedbold.ttf"));
-        textPaint.setTextSize(cn.O(21.3f));
-        textPaint.setColor(-1);
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        setPadding(0, 0, 0, 0);
-        if (b44Var.A0(4)) {
-            w34 w34Var = new w34(this, 4, 2131232215, uo6.M0(2131743892, null));
-            int i = b44.B1;
-            if (!yuc.h(b44Var.a).p()) {
-                Drawable mutate = getContext().getResources().getDrawable(2131232258).mutate();
-                w34Var.j = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(d7c.q1(0.6f, -1), PorterDuff.Mode.SRC_IN));
-                Paint paint2 = new Paint(1);
-                w34Var.n = paint2;
-                paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-            }
-            arrayList.add(w34Var);
-        }
-        if (b44Var.A0(0)) {
-            arrayList.add(new w34(this, 0, 2131231658, uo6.M0(2131743891, null)));
-        }
-        if (b44Var.A0(5)) {
-            kjd kjdVar = ljd.b;
-            w34[] w34VarArr = {null};
-            StringBuilder sb = new StringBuilder();
-            if (kjdVar == null) {
-                str = "🌤";
-            } else {
-                str = kjdVar.c;
-            }
-            sb.append(str);
-            sb.append(" ");
-            if (kjdVar == null) {
-                if (ljd.a()) {
-                    a = "24°C";
-                } else {
-                    a = "72°F";
-                }
-            } else {
-                a = kjdVar.a();
-            }
-            sb.append(a);
-            CharSequence m = s24.m(sb.toString(), textPaint.getFontMetricsInt(), false, null, 0);
-            SpannableStringBuilder spannableStringBuilder = m;
-            if (cq7.w1(b44Var.a).r4.K2.f) {
-                spannableStringBuilder = m;
-                spannableStringBuilder = m;
-                if (zif.d("android.permission.ACCESS_COARSE_LOCATION") && kjdVar == null) {
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("___");
-                    spannableStringBuilder2.setSpan(new do6(cn.M(68.0f), this), 0, spannableStringBuilder2.length(), 33);
-                    w34VarArr[0] = new w34(this, spannableStringBuilder2);
-                    zif.c(2131624140, 2131746867, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new uw1(this, w34VarArr, (byte) 18), false), false));
-                    spannableStringBuilder = spannableStringBuilder2;
-                }
-            }
-            w34 w34Var2 = w34VarArr[0];
-            arrayList.add(w34Var2 == null ? new w34(this, spannableStringBuilder) : w34Var2);
-        }
-        if (b44Var.A0(6)) {
-            arrayList.add(new w34(this, 6, 2131231196, uo6.M0(2131743893, null)));
-        }
-        if (b44Var.A0(1)) {
-            arrayList.add(new w34(this, 1, 2131231197, uo6.M0(2131743894, null)));
-        }
-        if (b44Var.A0(2)) {
-            arrayList.add(new w34(this, 2, 2131231152, uo6.M0(2131743890, null)));
-        }
-        if (b44Var.A0(3)) {
-            arrayList.add(new y34(this));
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ArrayList arrayList = this.c;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            try {
-                float[] fArr = this.d;
-                if (i2 >= fArr.length) {
-                    break;
-                }
-                fArr[i2] = 0.0f;
-                i2++;
-            } catch (Exception e) {
-                rk4.g(e, true);
-            }
-        }
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            v34 v34Var = (v34) obj;
-            int i4 = v34Var.e - 1;
-            float[] fArr2 = this.d;
-            float f = fArr2[i4];
-            if (f > 0.0f) {
-                fArr2[i4] = f + cn.M(10.0f);
-            }
-            float[] fArr3 = this.d;
-            fArr3[i4] = fArr3[i4] + v34Var.h.f(false, v34Var.b);
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            v34 v34Var2 = (v34) obj2;
-            v34Var2.a(canvas, bs1.x((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), this.d[v34Var2.e - 1], 2.0f, getPaddingLeft()) + v34Var2.d, hd9.x(48.0f, v34Var2.e - 1, cn.M(12.0f)));
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((v34) obj).b(true);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((v34) obj).b(false);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        ArrayList arrayList = this.c;
-        int size2 = arrayList.size();
-        int i3 = 0;
-        int i4 = 1;
-        float f = 0.0f;
-        int i5 = 0;
-        while (i5 < size2) {
-            Object obj = arrayList.get(i5);
-            i5++;
-            v34 v34Var = (v34) obj;
-            v34Var.d = f;
-            float M = v34Var.b + cn.M(10.0f) + f;
-            if (M > paddingLeft) {
-                i4++;
-                v34Var.d = 0.0f;
-                f = v34Var.b + cn.M(10.0f) + 0.0f;
-            } else {
-                f = M;
-            }
-            v34Var.e = i4;
-        }
-        float[] fArr = this.d;
-        if (fArr != null && fArr.length == i4) {
-            Arrays.fill(fArr, 0.0f);
+        float f;
+        if (an.S1()) {
+            f = 40.0f;
         } else {
-            this.d = new float[i4];
+            f = 32.0f;
         }
-        int size3 = arrayList.size();
-        while (i3 < size3) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            v34 v34Var2 = (v34) obj2;
-            int i6 = v34Var2.e - 1;
-            float[] fArr2 = this.d;
-            float f2 = fArr2[i6];
-            if (f2 > 0.0f) {
-                fArr2[i6] = f2 + cn.M(10.0f);
+        this.a = an.M(f);
+        this.b = new Drawable[11];
+        this.n = new int[]{0, 0};
+        this.r = new int[]{0, 0};
+        this.s = new Paint(1);
+        this.w = new RectF();
+        d93 d93Var = d93.h;
+        this.x = new go(125L, this, d93Var);
+        this.y = new go(125L, this, d93Var);
+        this.J = -1;
+        this.K = true;
+        this.H = krdVar;
+        this.c = getResources().getDrawable(2131232795);
+        this.d = getResources().getDrawable(2131232796);
+        a();
+    }
+
+    public final void a() {
+        int i = ord.b5;
+        krd krdVar = this.H;
+        ord.B1(ord.u0(i, krdVar), this.c);
+        ord.B1(ord.u0(i, krdVar), this.d);
+        aw2.b.setColorFilter(new PorterDuffColorFilter(ord.u0(ord.yf, krdVar), PorterDuff.Mode.SRC_IN));
+    }
+
+    public String getEmoji() {
+        return this.e;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int M;
+        go goVar;
+        float f;
+        int M2;
+        int Y1;
+        z34 z34Var = this;
+        int measuredWidth = z34Var.getMeasuredWidth();
+        int measuredHeight = z34Var.getMeasuredHeight() - an.M(2.0f);
+        Drawable drawable = z34Var.c;
+        boolean z = false;
+        drawable.setBounds(0, 0, measuredWidth, measuredHeight);
+        drawable.draw(canvas);
+        int M3 = z34Var.h - an.M(9.0f);
+        int measuredHeight2 = z34Var.getMeasuredHeight() - an.M(6.34f);
+        int M4 = an.M(9.0f) + z34Var.h;
+        int measuredHeight3 = z34Var.getMeasuredHeight();
+        Drawable drawable2 = z34Var.d;
+        drawable2.setBounds(M3, measuredHeight2, M4, measuredHeight3);
+        drawable2.draw(canvas);
+        if (z34Var.e != null) {
+            boolean z2 = z34Var.f;
+            krd krdVar = z34Var.H;
+            int[] iArr = z34Var.n;
+            go goVar2 = z34Var.x;
+            Paint paint = z34Var.s;
+            Drawable[] drawableArr = z34Var.b;
+            RectF rectF = z34Var.w;
+            float f2 = 1.0f;
+            int i = z34Var.a;
+            if (z2) {
+                int i2 = 0;
+                while (i2 < 2) {
+                    if (i2 == 0) {
+                        goVar = goVar2;
+                    } else {
+                        goVar = z34Var.y;
+                    }
+                    float f3 = goVar.f(z, iArr[i2]);
+                    boolean z3 = z;
+                    float max = Math.max(0.0f, Math.min(f2, -f3));
+                    rectF.set((int) ((i * (f3 + f2)) + an.M((f * 4.0f) + (Math.max(0.0f, Math.min(f2, f)) * 3.0f) + 5.0f)), an.Y1(max, ((an.M(f2) + i) * i2) + an.M(3.0f), (z34Var.getMeasuredHeight() - i) / 2), M2 + i, Y1 + i);
+                    rectF.inset(an.M(-2.0f), an.M(max * (-2.0f)));
+                    paint.setColor(ord.q1(an.V1(f2, 0.5f, max), ord.u0(ord.c6, krdVar)));
+                    canvas.drawRoundRect(rectF, an.M(4.0f), an.M(4.0f), paint);
+                    int i3 = z3;
+                    while (i3 < 5) {
+                        i3++;
+                        int i4 = (i2 * 5) + i3;
+                        int M5 = an.M((i3 << 2) + 8) + (i * i3);
+                        int M6 = ((an.M(f2) + i) * i2) + an.M(3.0f);
+                        drawableArr[i4].setBounds(M5, M6, M5 + i, M6 + i);
+                        drawableArr[i4].draw(canvas);
+                        f2 = f2;
+                    }
+                    i2++;
+                    z34Var = this;
+                    z = z3;
+                }
+                boolean z4 = z;
+                drawableArr[z4 ? 1 : 0].setBounds(an.M(5.0f), (getMeasuredHeight() - i) / 2, an.M(5.0f) + i, (getMeasuredHeight() + i) / 2);
+                drawableArr[z4 ? 1 : 0].draw(canvas);
+                canvas.drawRect(an.M(8.45f) + i, an.M(2.0f), de9.v(8.45f, i, 1), getMeasuredHeight() - an.M(6.0f), ord.h0);
+                return;
             }
-            float[] fArr3 = this.d;
-            fArr3[i6] = fArr3[i6] + v34Var2.b;
+            float f4 = goVar2.f(false, iArr[0]);
+            float f5 = i;
+            int M7 = an.M(5.0f);
+            float f6 = M7;
+            int i5 = M7 + i;
+            rectF.set((int) ((f5 * f4) + an.M((f4 * 4.0f) + 5.0f)), f6, M + i, i5);
+            rectF.inset(an.M(-2.0f), an.M(-2.0f));
+            paint.setColor(ord.u0(ord.c6, krdVar));
+            canvas.drawRoundRect(rectF, an.M(4.0f), an.M(4.0f), paint);
+            for (int i6 = 0; i6 < 6; i6++) {
+                Drawable drawable3 = drawableArr[i6];
+                if (drawable3 != null) {
+                    int M8 = an.M((i6 << 2) + 5) + (i * i6);
+                    float min = ((1.0f - (Math.min(0.5f, Math.abs(i6 - f4)) * 2.0f)) * 0.1f) + 0.9f;
+                    canvas.save();
+                    float f7 = f5 / 2.0f;
+                    canvas.scale(min, min, M8 + f7, f7 + f6);
+                    drawable3.setBounds(M8, M7, M8 + i, i5);
+                    drawable3.draw(canvas);
+                    canvas.restore();
+                }
+            }
         }
-        setMeasuredDimension(size, hd9.x(12.0f, i4 - 1, hd9.x(36.0f, i4, cn.M(24.0f))));
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        v34 v34Var;
-        x24 x24Var;
         boolean z;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                v34Var = (v34) obj;
-                if (v34Var.f.contains(motionEvent.getX(), motionEvent.getY())) {
+        int i;
+        int i2;
+        boolean z2;
+        int i3;
+        if (this.M) {
+            this.M = false;
+            return false;
+        } else if (!this.f) {
+            return super.onTouchEvent(motionEvent);
+        } else {
+            int i4 = 0;
+            while (true) {
+                Drawable[] drawableArr = this.b;
+                if (i4 < drawableArr.length) {
+                    if (drawableArr[i4].getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) || ((i3 = this.J) != -1 && ((i4 == 0 || ((i3 == 0 && i4 >= 1 && i4 <= 5) || (i3 == 1 && i4 >= 6 && i4 <= 10))) && ((int) motionEvent.getX()) >= drawableArr[i4].getBounds().left && ((int) motionEvent.getX()) <= drawableArr[i4].getBounds().right))) {
+                        break;
+                    }
+                    i4++;
+                } else {
+                    i4 = -1;
                     break;
                 }
-            } else {
-                v34Var = null;
-                break;
             }
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList.get(i2);
-            i2++;
-            v34 v34Var2 = (v34) obj2;
-            if (v34Var2 != v34Var) {
-                v34Var2.g.c(false);
+            if (motionEvent.getAction() != 0 && motionEvent.getAction() != 2 && motionEvent.getAction() != 1) {
+                return false;
             }
-        }
-        if (v34Var != null) {
-            t71 t71Var = v34Var.g;
-            if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+            int action = motionEvent.getAction();
+            int[] iArr = this.n;
+            if (action == 0) {
+                this.J = -1;
+                this.L = System.currentTimeMillis();
+                if (iArr[0] == iArr[1]) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                this.K = z2;
+            }
+            int i5 = iArr[0];
+            int[] iArr2 = this.r;
+            iArr2[0] = i5;
+            iArr2[1] = iArr[1];
+            if (System.currentTimeMillis() - this.L > 300 && motionEvent.getAction() == 2) {
                 z = true;
             } else {
                 z = false;
             }
-            t71Var.c(z);
+            if (i4 == 0) {
+                iArr[0] = -1;
+                iArr[1] = -1;
+            } else if (i4 >= 1 && i4 <= 5 && ((i2 = this.J) == -1 || i2 == 0)) {
+                this.J = 0;
+                int i6 = i4 - 1;
+                iArr[0] = i6;
+                if (iArr[1] == -1 || (this.K && z)) {
+                    iArr[1] = i6;
+                }
+            } else if (i4 >= 6 && i4 <= 10 && ((i = this.J) == -1 || i == 1)) {
+                this.J = 1;
+                int i7 = i4 - 6;
+                iArr[1] = i7;
+                if (iArr[0] == -1 || (this.K && z)) {
+                    iArr[0] = i7;
+                }
+            }
+            if (iArr2[0] != iArr[0] || iArr2[1] != iArr[1]) {
+                an.c4(this);
+                jhe jheVar = this.I;
+                if (jheVar != null) {
+                    jheVar.a(Integer.valueOf(iArr[0]), Integer.valueOf(iArr[1]));
+                }
+            }
+            invalidate();
+            if (motionEvent.getAction() == 1) {
+                this.J = -1;
+            }
+            return true;
         }
-        if (motionEvent.getAction() == 1 && v34Var != null && (x24Var = this.e) != null) {
-            byte b = v34Var.a;
-            b44 b44Var = x24Var.b;
-            int i3 = b44.B1;
-            b44Var.D0(b);
-        }
-        if (v34Var == null) {
-            return false;
-        }
-        return true;
+    }
+
+    public void setArrowX(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    public void setOnSelectionUpdateListener(jhe jheVar) {
+        this.I = jheVar;
     }
 }

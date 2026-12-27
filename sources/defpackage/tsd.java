@@ -1,47 +1,35 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.concurrent.locks.ReentrantLock;
-public final class tsd implements bc5, cc5 {
-    public final usd a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
+public final class tsd extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ThemeEditorView b;
 
-    public tsd(usd usdVar) {
-        this.a = usdVar;
+    public tsd(ThemeEditorView themeEditorView, byte b) {
+        this.a = b;
+        this.b = themeEditorView;
     }
 
     @Override
-    public final void onConnected(Bundle bundle) {
-        usd usdVar = this.a;
-        rjf.h(usdVar.L);
-        t2b t2bVar = usdVar.w;
-        rjf.h(t2bVar);
-        t2bVar.B(new ssd(usdVar));
-    }
-
-    @Override
-    public final void onConnectionFailed(tx2 tx2Var) {
-        boolean z;
-        usd usdVar = this.a;
-        ReentrantLock reentrantLock = usdVar.b;
-        reentrantLock.lock();
-        try {
-            if (usdVar.x && !tx2Var.b()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                usdVar.g();
-                usdVar.a();
-            } else {
-                usdVar.h(tx2Var);
-            }
-        } finally {
-            reentrantLock.unlock();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ThemeEditorView themeEditorView = this.b;
+        switch (b) {
+            case 0:
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
+                    return;
+                }
+                return;
+            default:
+                ord.w1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
+                return;
         }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
     }
 }

@@ -1,221 +1,143 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.os.StatFs;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.tl.TL_account;
+import android.app.Activity;
+import android.content.Context;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class pu0 implements Runnable {
-    public final byte a;
-    public final Object b;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class pu0 implements RequestDelegate {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public pu0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public pu0(int i, df dfVar, Context context, long j, krd krdVar, sw0 sw0Var, o oVar) {
+        this.b = i;
+        this.d = dfVar;
+        this.e = context;
+        this.c = j;
+        this.f = krdVar;
+        this.g = sw0Var;
+        this.h = oVar;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        boolean z = true;
-        Object obj = this.b;
+        int i = this.b;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
+        Object obj4 = this.f;
+        Object obj5 = this.d;
         switch (b) {
             case 0:
-                ((ou0) obj).c();
+                an.h3(new ru0(tLObject, this.b, (df) obj5, (Context) obj3, this.c, (krd) obj4, (sw0) obj2, (o) obj));
                 return;
             case 1:
-                ((qu0) obj).a();
+                an.h3(new ru0(this.b, tL_error, (iv0) obj5, (d4c) obj3, (TwoStepVerificationActivity) obj4, (k10) obj2, (e) obj, this.c));
                 return;
             case 2:
-                ((ru0) obj).a();
+                pl5 pl5Var = (pl5) obj5;
+                HashSet hashSet = (HashSet) obj3;
+                AtomicInteger atomicInteger = (AtomicInteger) obj4;
+                wg2 wg2Var = (wg2) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                long j = this.c;
+                if (z) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    kq7.w1(pl5Var.a).f4(updates, false);
+                    an.h3(new zi2(pl5Var, updates, j, (byte) 26));
+                } else {
+                    pl5Var.getClass();
+                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
+                        hashSet.add(Long.valueOf(j));
+                    }
+                }
+                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
+                    an.h3(new oi5(pl5Var, hashSet, wg2Var, str, (byte) 0));
+                    return;
+                }
                 return;
             case 3:
-                uv0 uv0Var = (uv0) obj;
-                if (uv0Var.isAttachedToWindow() && !uv0Var.c.canScrollVertically(1)) {
-                    uv0Var.a();
-                    return;
-                }
-                return;
-            case 4:
-                ((r04) obj).requestFocus();
-                return;
-            case 5:
-                k31.u(((cy0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                return;
-            case 6:
-                ((qz0) obj).invalidate();
-                return;
-            case 7:
-                ((rp) obj).e();
-                return;
-            case 8:
-                h01 h01Var = (h01) ((fp) obj).c;
-                DialogInterface.OnDismissListener onDismissListener = h01Var.J0;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(h01Var);
-                }
-                try {
-                    h01Var.D();
-                    return;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-            case 9:
-                try {
-                    ((a01) obj).b.D();
-                    return;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                    return;
-                }
-            case 10:
-                z01 z01Var = (z01) obj;
-                if (z01Var.d() != null) {
-                    z01Var.d().setDrawingFromOverlay(true);
-                    return;
-                }
-                return;
-            case 11:
-                ((c11) obj).f();
-                return;
-            case 12:
-                d31 d31Var = (d31) obj;
-                d31Var.d.C();
-                d31Var.a.quitSafely();
-                return;
-            case 13:
-                u51 u51Var = ((l41) obj).b;
-                y41 y41Var = u51Var.e;
-                y41Var.transitionRunningEnter = false;
-                y41Var.onEnterTransitionEnd();
-                if (u51Var.v) {
-                    u51Var.i(true);
-                    return;
-                }
-                return;
-            case 14:
-                cn.g(((TL_account.TL_businessChatLink) obj).link);
-                b61.b0(LaunchActivity.R()).k(false).j();
-                return;
-            case 15:
-                e91 e91Var = (e91) obj;
-                e91Var.d.clear();
-                e91Var.getMessagesController().n4.h(e91Var.e, e91Var.d);
-                e91Var.g0();
-                e91Var.finishFragment();
-                return;
-            case 16:
-                nc2 nc2Var = (nc2) obj;
-                ArrayList g1 = cn.g1();
-                File file = (File) g1.get(0);
-                file.getAbsolutePath();
-                if (!TextUtils.isEmpty(xwa.c0)) {
-                    int size = g1.size();
-                    for (int i = 0; i < size; i++) {
-                        File file2 = (File) g1.get(i);
-                        if (file2.getAbsolutePath().startsWith(xwa.c0) && file2.canWrite()) {
-                            file = file2;
-                        }
-                    }
-                }
-                try {
-                    StatFs statFs = new StatFs(file.getPath());
-                    cn.g3(new xs0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), nc2Var));
-                    return;
-                } catch (Exception e3) {
-                    rk4.g(e3, true);
-                    return;
-                }
-            case 17:
-                ((r91) obj).dismiss();
-                return;
-            case 18:
-                ((kc1) ((u8) obj).b).s0(true);
-                return;
-            case 19:
-                ((CameraController) obj).lambda$initCamera$1();
-                return;
-            case 20:
-                nd1 nd1Var = (nd1) ((o1) obj).b;
-                try {
-                    CameraView cameraView = nd1Var.d;
-                    cameraView.focusToPoint(cameraView.getWidth() / 2, nd1Var.d.getHeight() / 2, false);
-                } catch (Exception unused) {
-                }
-                CameraView cameraView2 = nd1Var.d;
-                if (cameraView2 != null) {
-                    nd1Var.o0(cameraView2.getTextureView().getBitmap());
-                    return;
-                }
-                return;
-            case 21:
-                ee1 ee1Var = (ee1) obj;
-                if (ml6.e(512)) {
-                    ee1Var.invalidateSelf();
-                    return;
-                }
-                return;
-            case 22:
-                ((me1) obj).c.d0 = false;
-                return;
-            case 23:
-                ((qe1) obj).invalidateSelf();
-                return;
-            case 24:
-                Runnable runnable = ((if1) obj).d;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 25:
-                jf1 jf1Var = (jf1) obj;
-                jf1Var.h = null;
-                jf1Var.g = null;
-                ((Runnable) jf1Var.f).run();
-                return;
-            case 26:
-                yh1 yh1Var = (yh1) obj;
-                String str = yh1Var.r;
-                if (str == null || str.length() > 0) {
-                    yh1Var.n = true;
-                    if (yh1Var.w.size() > 0) {
-                        z = false;
-                    }
-                    yh1Var.k0(z);
-                    yh1Var.n = false;
-                    return;
-                }
-                return;
-            case 27:
-                qi1 qi1Var = (qi1) obj;
-                if (qi1Var.W != -1) {
-                    qi1Var.Y.getNotificationCenter().j(qi1Var.W);
-                    qi1Var.W = -1;
-                }
-                if (e41.a) {
-                    rk4.b("admin logs chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            case 28:
-                yi1 yi1Var = ((xi1) obj).f;
-                yi1Var.getNotificationCenter().j(yi1Var.O0);
+                String str2 = LaunchActivity.I1;
+                an.h3(new ru0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
                 return;
             default:
-                k20 k20Var = (k20) obj;
-                Runnable runnable2 = (Runnable) k20Var.w;
-                k20Var.w = null;
-                if (runnable2 != null) {
-                    runnable2.run();
+                Activity activity = (Activity) obj5;
+                krd krdVar = (krd) obj4;
+                byte[] bArr = (byte[]) obj3;
+                rx1 rx1Var = (rx1) obj2;
+                vh7 vh7Var = (vh7) obj;
+                if (tLObject != null) {
+                    if (tLObject instanceof tic) {
+                        an.h3(new w27((tic) tLObject, activity, krdVar, this.c, bArr, rx1Var, vh7Var, (byte) 4));
+                        return;
+                    } else if (tLObject instanceof uic) {
+                        an.i3(new qs9(rx1Var, activity, krdVar, vh7Var, (byte) 0), 200L);
+                        return;
+                    } else if (tLObject instanceof sic) {
+                        an.i3(new po1(rx1Var, i, vh7Var), 200L);
+                        return;
+                    } else {
+                        return;
+                    }
+                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                    an.i3(new qs9(rx1Var, activity, krdVar, vh7Var, (byte) 1), 200L);
+                    return;
+                } else {
                     return;
                 }
-                return;
         }
+    }
+
+    public pu0(int i, iv0 iv0Var, d4c d4cVar, TwoStepVerificationActivity twoStepVerificationActivity, k10 k10Var, e eVar, long j) {
+        this.b = i;
+        this.d = iv0Var;
+        this.e = d4cVar;
+        this.f = twoStepVerificationActivity;
+        this.g = k10Var;
+        this.h = eVar;
+        this.c = j;
+    }
+
+    public pu0(pl5 pl5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, wg2 wg2Var, String str) {
+        this.d = pl5Var;
+        this.c = j;
+        this.e = hashSet;
+        this.f = atomicInteger;
+        this.b = i;
+        this.g = wg2Var;
+        this.h = str;
+    }
+
+    public pu0(Activity activity, krd krdVar, long j, byte[] bArr, rx1 rx1Var, vh7 vh7Var, int i) {
+        this.d = activity;
+        this.f = krdVar;
+        this.c = j;
+        this.e = bArr;
+        this.g = rx1Var;
+        this.h = vh7Var;
+        this.b = i;
+    }
+
+    public pu0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.d = launchActivity;
+        this.b = i;
+        this.e = str;
+        this.f = str2;
+        this.g = user;
+        this.h = str3;
+        this.c = j;
     }
 }

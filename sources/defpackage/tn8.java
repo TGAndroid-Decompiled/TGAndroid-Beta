@@ -1,46 +1,40 @@
 package defpackage;
+public final class tn8 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class tn8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        if (View.MeasureSpec.getMode(i) == 1073741824) {
-            i3 = View.MeasureSpec.getSize(i);
-        } else {
-            i3 = this.d;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+    public tn8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+        this.a = f;
+        this.b = f4;
+        this.c = f7;
+        this.d = f2;
+        this.e = f5;
+        this.f = f8;
+        this.g = f3;
+        this.h = f6;
+        this.i = f9;
     }
 
-    public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(2131232545);
-            imageView.setImageResource(2131232546);
-            textView.setText(uo6.M0(2131752536, null));
-            imageView2.setLayoutParams(eff.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(eff.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
+    public static tn8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        float f9 = ((f - f3) + f5) - f7;
+        float f10 = ((f2 - f4) + f6) - f8;
+        if (f9 == 0.0f && f10 == 0.0f) {
+            return new tn8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
         }
-        imageView2.setImageResource(2131232547);
-        imageView.setImageResource(2131232548);
-        textView.setText(uo6.M0(2131750356, null));
-        imageView2.setLayoutParams(eff.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(eff.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        float f11 = f3 - f5;
+        float f12 = f7 - f5;
+        float f13 = f4 - f6;
+        float f14 = f8 - f6;
+        float f15 = (f11 * f14) - (f12 * f13);
+        float c = w50.c(f12, f10, f14 * f9, f15);
+        float c2 = w50.c(f9, f13, f11 * f10, f15);
+        return new tn8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

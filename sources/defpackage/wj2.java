@@ -1,37 +1,62 @@
 package defpackage;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wj2 extends bi2 {
-    public final boolean[] g1;
-    public final long h1;
-    public final ok2 i1;
+public final class wj2 implements ak2 {
+    public final hk2 a;
 
-    public wj2(ok2 ok2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = ok2Var;
-        this.g1 = zArr;
-        this.h1 = j3;
+    public wj2(hk2 hk2Var) {
+        this.a = hk2Var;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            ok2 ok2Var = this.i1;
-            if (b61.a(ok2Var)) {
-                long j = this.h1;
-                if (j > 0) {
-                    TLRPC.User b2 = getMessagesController().b2(Long.valueOf(j));
-                    if (b2 != null) {
-                        b61.C(b2.first_name, ok2Var).j();
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat O0 = getMessagesController().O0(Long.valueOf(-j));
-                if (O0 != null) {
-                    b61.C(O0.title, ok2Var).j();
-                }
-            }
+    public final void c(long j, TLObject tLObject) {
+        hk2 hk2Var = this.a;
+        fv6 fv6Var = hk2Var.N;
+        ArrayList arrayList = hk2Var.I;
+        if (fv6Var.f(j) == null) {
+            bk2 I0 = hk2Var.I0();
+            arrayList.add(tLObject);
+            hk2Var.N.k(j, tLObject);
+            Collections.sort(arrayList, new nj2(hk2Var, hk2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            hk2Var.L0(I0);
         }
+    }
+
+    @Override
+    public final void d(long j) {
+        hk2 hk2Var = this.a;
+        fv6 fv6Var = hk2Var.N;
+        ArrayList arrayList = hk2Var.I;
+        if (fv6Var.f(j) == null) {
+            bk2 I0 = hk2Var.I0();
+            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
+            if (j > 0) {
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_channelParticipantBanned.peer = tL_peerUser;
+                tL_peerUser.user_id = j;
+            } else {
+                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                tL_channelParticipantBanned.peer = tL_peerChannel;
+                tL_peerChannel.channel_id = -j;
+            }
+            tL_channelParticipantBanned.date = hk2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantBanned.kicked_by = mfe.h(hk2Var.getAccountInstance().a).n;
+            hk2Var.r.kicked_count++;
+            arrayList.add(tL_channelParticipantBanned);
+            hk2Var.N.k(j, tL_channelParticipantBanned);
+            Collections.sort(arrayList, new nj2(hk2Var, hk2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
+            hk2Var.L0(I0);
+        }
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
+    }
+
+    @Override
+    public final void b(long j) {
     }
 }

@@ -1,50 +1,114 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_requestSimBind;
-import org.telegram.ui.ActionBar.e;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
 public final class as7 implements Runnable {
-    public final byte a = 1;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Cloneable h;
-    public final Object n;
-    public final Object r;
-    public final Object s;
+    public final byte a;
+    public final at7 b;
+    public final long c;
+    public final ts7 d;
 
-    public as7(qs7 qs7Var, int i, ArrayList arrayList, int i2, jv6 jv6Var, jv6 jv6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
-        this.d = qs7Var;
-        this.c = i;
-        this.e = arrayList;
-        this.b = i2;
-        this.n = jv6Var;
-        this.r = jv6Var2;
-        this.f = arrayList2;
-        this.h = arrayList3;
-        this.s = countDownLatch;
+    public as7(at7 at7Var, long j, ts7 ts7Var, byte b) {
+        this.a = b;
+        this.b = at7Var;
+        this.c = j;
+        this.d = ts7Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as7.run():void");
-    }
-
-    public as7(Runnable runnable, TLObject tLObject, TLRPC.User user, Bundle bundle, e eVar, boolean z, TLRPC.TL_error tL_error, int i, TLMethod_account_requestSimBind tLMethod_account_requestSimBind) {
-        this.d = runnable;
-        this.e = tLObject;
-        this.f = user;
-        this.h = bundle;
-        this.n = eVar;
-        this.b = z;
-        this.r = tL_error;
-        this.c = i;
-        this.s = tLMethod_account_requestSimBind;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor = null;
+        final ts7 ts7Var = this.d;
+        long j = this.c;
+        at7 at7Var = this.b;
+        final int i = 0;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = at7Var.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + j, new Object[0]);
+                        if (sQLiteCursor.next()) {
+                            i = sQLiteCursor.intValue(0);
+                        }
+                        sQLiteCursor.dispose();
+                        an.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i2 = i;
+                                ts7 ts7Var2 = ts7Var;
+                                switch (b2) {
+                                    case 0:
+                                        ts7Var2.a(i2);
+                                        return;
+                                    default:
+                                        ts7Var2.a(i2);
+                                        return;
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        at7Var.p(e, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th;
+                }
+            default:
+                try {
+                    try {
+                        final int i2 = -1;
+                        if (at7Var.N.f(j) == null) {
+                            sQLiteCursor = at7Var.b.queryFinalized("SELECT folder_id FROM dialogs WHERE did = ?", Long.valueOf(j));
+                            if (sQLiteCursor.next()) {
+                                i2 = sQLiteCursor.intValue(0);
+                            }
+                            sQLiteCursor.dispose();
+                        }
+                        an.h3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r3;
+                                int i22 = i2;
+                                ts7 ts7Var2 = ts7Var;
+                                switch (b2) {
+                                    case 0:
+                                        ts7Var2.a(i22);
+                                        return;
+                                    default:
+                                        ts7Var2.a(i22);
+                                        return;
+                                }
+                            }
+                        });
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    } catch (Exception e2) {
+                        at7Var.p(e2, true);
+                        if (sQLiteCursor == null) {
+                            return;
+                        }
+                    }
+                    sQLiteCursor.dispose();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    throw th2;
+                }
+        }
     }
 }

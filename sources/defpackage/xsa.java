@@ -1,18 +1,27 @@
 package defpackage;
-public final class xsa extends w13 {
-    public Object a;
-    public final ysa b;
-    public int c;
+public final class xsa {
+    public final String a;
 
-    public xsa(ysa ysaVar, w13 w13Var) {
-        super(w13Var);
-        this.b = ysaVar;
+    public xsa(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof xsa) && i46.a(this.a, ((xsa) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

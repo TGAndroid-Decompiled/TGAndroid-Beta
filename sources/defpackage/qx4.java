@@ -1,69 +1,43 @@
 package defpackage;
+public abstract class qx4 implements z5e {
+    public final z5e a;
 
-import android.view.View;
-import android.view.ViewConfiguration;
-public abstract class qx4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public px4 e;
-    public px4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
-
-    public qx4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
-    }
-
-    public final void a() {
-        px4 px4Var = this.f;
-        View view = this.d;
-        if (px4Var != null) {
-            view.removeCallbacks(px4Var);
-        }
-        px4 px4Var2 = this.e;
-        if (px4Var2 != null) {
-            view.removeCallbacks(px4Var2);
-        }
-    }
-
-    public abstract i2b b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        i2b b = b();
-        if (b != null && b.a()) {
-            b.dismiss();
-            return true;
-        }
-        return true;
+    public qx4(z5e z5eVar) {
+        this.a = z5eVar;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx4.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    public void a(long j, int i, int i2, int i3, y5e y5eVar) {
+        this.a.a(j, i, i2, i3, y5eVar);
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        px4 px4Var = this.e;
-        if (px4Var != null) {
-            this.d.removeCallbacks(px4Var);
-        }
+    public void b(te8 te8Var, int i, int i2) {
+        this.a.b(te8Var, i, i2);
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
+    public int c(wb3 wb3Var, int i, boolean z) {
+        return this.a.c(wb3Var, i, z);
+    }
+
+    @Override
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override
+    public void e(int i, te8 te8Var) {
+        this.a.e(i, te8Var);
+    }
+
+    @Override
+    public int f(wb3 wb3Var, int i, boolean z) {
+        return this.a.f(wb3Var, i, z);
+    }
+
+    @Override
+    public void g(cx4 cx4Var) {
+        this.a.g(cx4Var);
     }
 }

@@ -1,33 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class dr1 implements View.OnClickListener {
+import org.telegram.tgnet.TLRPC;
+public final class dr1 implements Runnable {
     public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public dr1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public dr1(jhe jheVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        this.a = (byte) 26;
+        this.b = jheVar;
+        this.d = updates;
+        this.c = tL_error;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr1.run():void");
+    }
+
+    public dr1(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

@@ -1,270 +1,176 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-import org.telegram.ui.ActionBar.e;
-public class u51 {
-    public static u51 x;
-    public int a;
-    public int b;
-    public h41 c;
-    public h8b d;
-    public final y41 e;
-    public final k41 f;
-    public final e g;
-    public final FrameLayout h;
-    public final Runnable i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public q41 q;
-    public x41 r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public Runnable w;
+import java.util.HashSet;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class u51 extends ClickableSpan {
+    public final byte a;
+    public final Object b;
 
-    public u51(e eVar, FrameLayout frameLayout, y41 y41Var, int i) {
-        this.i = new j41(this, (byte) 2);
-        this.s = true;
-        this.v = true;
-        this.e = y41Var;
-        this.o = !(y41Var instanceof z41);
-        this.f = new k41(this, y41Var, frameLayout);
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = i;
+    public u51(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void a(FrameLayout frameLayout, q41 q41Var) {
-        if (frameLayout != null) {
-            frameLayout.setTag(2131296353, q41Var);
-        }
-    }
-
-    public static void d(FrameLayout frameLayout) {
-        u51 u51Var;
-        int childCount = frameLayout.getChildCount();
-        int i = 0;
-        while (true) {
-            if (i < childCount) {
-                View childAt = frameLayout.getChildAt(i);
-                if (childAt instanceof y41) {
-                    u51Var = ((y41) childAt).bulletin;
-                    break;
-                }
-                i++;
-            } else {
-                u51Var = null;
-                break;
-            }
-        }
-        if (u51Var != null) {
-            u51Var.c(0L, cq7.g1().getBoolean("view_animations", true));
-        }
-    }
-
-    public static void e() {
-        u51 u51Var = x;
-        if (u51Var != null) {
-            u51Var.b();
-        }
-    }
-
-    public static u51 f(FrameLayout frameLayout, y41 y41Var, int i) {
-        if (frameLayout == null) {
-            return new u51();
-        }
-        return new u51(null, frameLayout, y41Var, i);
-    }
-
-    public static u51 g(e eVar, y41 y41Var, int i) {
-        if (eVar == null) {
-            return new u51();
-        }
-        if (eVar instanceof wx1) {
-            pt4 pt4Var = y41.IN_OUT_OFFSET_Y;
-            y41Var.e(-2, 1);
-        } else if (eVar instanceof eq3) {
-            pt4 pt4Var2 = y41.IN_OUT_OFFSET_Y;
-            y41Var.e(-1, 0);
-        }
-        return new u51(eVar, eVar.getBulletinLayoutContainer(), y41Var, i);
-    }
-
-    public static void h(FrameLayout frameLayout) {
-        if (frameLayout != null) {
-            frameLayout.setTag(2131296353, null);
-        }
-    }
-
-    public final void b() {
-        c(0L, cq7.g1().getBoolean("view_animations", true));
-    }
-
-    public final void c(long j, boolean z) {
-        y41 y41Var = this.e;
-        if (y41Var != null && this.m) {
-            this.m = false;
-            if (x == this) {
-                x = null;
-            }
-            WeakHashMap weakHashMap = b3d.a;
-            if (y41Var.isLaidOut() || this.u) {
-                y41Var.removeCallbacks(this.i);
-                if (z) {
-                    y41Var.transitionRunningExit = true;
-                    y41Var.delegate = this.q;
-                    y41Var.invalidate();
-                    if (j >= 0 && !this.l) {
-                        ?? obj = new Object();
-                        obj.a = j;
-                        this.r = obj;
-                    } else if (y41Var != null && this.r == null) {
-                        this.r = y41Var.createTransition();
-                    }
-                    x41 x41Var = this.r;
-                    Objects.requireNonNull(y41Var);
-                    x41Var.p(y41Var, new i41(y41Var, (byte) 0), new j41(this, (byte) 0), new gy(this, (byte) 2));
-                    return;
-                }
-            }
-            q41 q41Var = this.q;
-            if (q41Var != null && !y41Var.top) {
-                q41Var.b(0.0f);
-                this.q.c(this);
-            }
-            y41Var.onExitTransitionStart();
-            y41Var.onExitTransitionEnd();
-            y41Var.onHide();
-            if (this.h != null) {
-                cn.g3(new j41(this, (byte) 1));
-            }
-            y41Var.onDetach();
-            Runnable runnable = this.w;
-            if (runnable != null) {
-                runnable.run();
-            }
-        }
-    }
-
-    public final void i(boolean z) {
-        boolean z2;
-        y41 y41Var;
-        if (z && this.o) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (this.n != z2 && (y41Var = this.e) != null) {
-            this.n = z2;
-            Runnable runnable = this.i;
-            if (z2) {
-                int i = this.j;
-                if (i >= 0) {
-                    y41Var.postDelayed(runnable, i);
-                    return;
-                }
+    @Override
+    public final void onClick(View view) {
+        vh7 vh7Var;
+        GroupCallMessage groupCallMessage;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((x51) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 return;
-            }
-            y41Var.removeCallbacks(runnable);
-        }
-    }
-
-    public u51 j() {
-        k(false);
-        return this;
-    }
-
-    public final void k(final boolean z) {
-        FrameLayout frameLayout;
-        if (!this.m && (frameLayout = this.h) != 0) {
-            this.m = true;
-            y41 y41Var = this.e;
-            y41Var.setTop(z);
-            CharSequence accessibilityText = y41Var.getAccessibilityText();
-            if (accessibilityText != null) {
-                cn.k2(accessibilityText);
-            }
-            ViewParent parent = y41Var.getParent();
-            k41 k41Var = this.f;
-            if (parent == k41Var) {
-                u51 u51Var = x;
-                if (u51Var != null) {
-                    u51Var.b();
-                }
-                x = this;
-                y41Var.onAttach(this);
-                ?? r2 = new View.OnLayoutChangeListener() {
-                    @Override
-                    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                        int i9;
-                        u51 u51Var2 = u51.this;
-                        q41 q41Var = u51Var2.q;
-                        if ((q41Var == null || q41Var.a()) && !z) {
-                            q41 q41Var2 = u51Var2.q;
-                            if (q41Var2 != null) {
-                                i9 = q41Var2.e(u51Var2.a);
-                            } else {
-                                i9 = 0;
-                            }
-                            int i10 = u51Var2.p;
-                            if (i10 != i9) {
-                                h8b h8bVar = u51Var2.d;
-                                if (h8bVar != null && h8bVar.f) {
-                                    h8bVar.m.i = i9;
-                                } else {
-                                    h8b h8bVar2 = new h8b(new rt4(i10));
-                                    i8b i8bVar = new i8b();
-                                    i8bVar.i = i9;
-                                    i8bVar.b(900.0f);
-                                    i8bVar.a(1.0f);
-                                    h8bVar2.m = i8bVar;
-                                    u51Var2.d = h8bVar2;
-                                    h8bVar2.b(new a40(u51Var2, (byte) 1));
-                                    u51Var2.d.a(new cz0(u51Var2, (byte) 1));
-                                }
-                                u51Var2.d.h();
-                            }
+            case 1:
+                sh1 sh1Var = (sh1) obj;
+                Context context = sh1Var.getContext();
+                g31.u(context, "https://fragment.com/username/" + ((th1) sh1Var.Q).e.r);
+                return;
+            case 2:
+                ((ui1) obj).finishFragment();
+                return;
+            case 3:
+                ((fy0) obj).run();
+                return;
+            case 4:
+                m72 m72Var = (m72) obj;
+                pxe.Y0(m72Var.M, m72Var.c, m72Var.getContext());
+                return;
+            case 5:
+                qh4 qh4Var = (qh4) obj;
+                mh4 mh4Var = qh4Var.T;
+                if (mh4Var != null && (vh7Var = qh4Var.U) != null) {
+                    t08 t08Var = (t08) mh4Var;
+                    if (t08Var.q3 == 0) {
+                        e28 e28Var = t08Var.F3.u0;
+                        TLRPC.Message message = vh7Var.k;
+                        e28Var.getClass();
+                        String g = e28.g(message);
+                        HashSet hashSet = e28Var.h;
+                        if (!hashSet.remove(g)) {
+                            hashSet.add(g);
                         }
+                        e28Var.b.a(message);
+                        return;
                     }
-                };
-                this.c = r2;
-                frameLayout.addOnLayoutChangeListener(r2);
-                y41Var.addOnLayoutChangeListener(new l41(this, z));
-                if (!this.u) {
-                    y41Var.addOnAttachStateChangeListener(new ke(this, (byte) 4));
+                    return;
                 }
-                frameLayout.addView(k41Var);
                 return;
-            }
-            qac.g("Layout has incorrect parent");
+            case 6:
+                bm5 bm5Var = (bm5) obj;
+                yl5 yl5Var = bm5Var.M;
+                if (yl5Var != null && (groupCallMessage = bm5Var.L) != null) {
+                    ((sj5) yl5Var).a(groupCallMessage);
+                    return;
+                }
+                return;
+            case 7:
+                ((ActionBarLayout) ((LaunchActivity) obj).O()).S(new PremiumPreviewFragment(0, "gift"));
+                return;
+            case 8:
+                kh6 kh6Var = ((ch6) obj).c;
+                yp0.z0(kh6Var.q1, kh6Var.K0, kh6Var.U1, null);
+                return;
+            case 9:
+                ((jt6) obj).p(false);
+                return;
+            case 10:
+                return;
+            case 11:
+                ((cvb) obj).V1.T();
+                return;
+            case 12:
+                c1f c1fVar = (c1f) obj;
+                pxe.Y0(c1f.m0(c1fVar), c1fVar.getResourceProvider(), c1fVar.getParentActivity());
+                return;
+            default:
+                r1f r1fVar = (r1f) obj;
+                pxe.Y0(r1f.l0(r1fVar), r1fVar.getResourceProvider(), r1fVar.getParentActivity());
+                return;
         }
     }
 
-    public final void l() {
-        y41 y41Var = this.e;
-        if (y41Var != null) {
-            y41Var.updatePosition();
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 3:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 4:
+                textPaint.setColor(ord.u0(ord.xi, ((m72) obj).c));
+                textPaint.setUnderlineText(false);
+                return;
+            case 5:
+                textPaint.setColor(ord.u0(ord.D6, ((qh4) obj).b));
+                textPaint.setUnderlineText(false);
+                return;
+            case 6:
+                return;
+            case 7:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 8:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                int i = ord.Rc;
+                kh6 kh6Var = ((ch6) obj).c;
+                int i2 = kh6.Q2;
+                textPaint.setColor(ord.u0(i, kh6Var.K0));
+                return;
+            case 9:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 10:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                Integer num = ((j29) obj).o2;
+                if (num != null) {
+                    textPaint.setColor(num.intValue());
+                    return;
+                }
+                return;
+            case 11:
+                textPaint.setUnderlineText(false);
+                return;
+            case 12:
+                textPaint.setColor(((c1f) obj).getThemedColor(ord.xi));
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setColor(((r1f) obj).getThemedColor(ord.xi));
+                textPaint.setUnderlineText(false);
+                return;
         }
     }
 
-    public u51() {
-        this.i = new j41(this, (byte) 2);
-        this.o = true;
-        this.s = true;
-        this.v = true;
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.h = null;
+    private final void a(View view) {
+    }
+
+    private final void b(TextPaint textPaint) {
     }
 }

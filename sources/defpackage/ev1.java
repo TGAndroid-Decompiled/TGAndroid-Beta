@@ -1,37 +1,52 @@
 package defpackage;
-public final class ev1 implements Runnable {
-    public final byte a;
-    public final fv1 b;
 
-    public ev1(fv1 fv1Var, byte b) {
-        this.a = b;
-        this.b = fv1Var;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class ev1 extends vg0 {
+    public final r8b K;
+    private Path L;
+    public final float[] M;
+
+    public ev1(Activity activity) {
+        super(activity);
+        this.K = new r8b();
+        this.L = new Path();
+        this.M = new float[8];
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fv1 fv1Var = this.b;
-        switch (b) {
-            case 0:
-                ju1 ju1Var = fv1Var.L.e0;
-                if (ju1Var != null) {
-                    ju1Var.X0 = false;
-                    o12 o12Var = ju1Var.Y0;
-                    if (o12Var != null) {
-                        o12Var.s(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ju1 ju1Var2 = fv1Var.L.e0;
-                if (ju1Var2 != null) {
-                    ju1Var2.u1();
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.a1;
+            float f = iArr[0];
+            float[] fArr = this.M;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.L.rewind();
+            this.L.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.L);
+            int p = gr2.p(-1, 82);
+            r8b r8bVar = this.K;
+            r8bVar.h(p);
+            r8bVar.setBounds(0, 0, getWidth(), getHeight());
+            r8bVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 }

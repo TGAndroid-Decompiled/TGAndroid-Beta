@@ -1,40 +1,28 @@
 package defpackage;
 
+import android.app.Activity;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class yea implements Runnable {
-    public final byte a;
-    public final bfa b;
-    public final ArrayList c;
+public final class yea extends rq3 {
+    public final gp3 o0;
 
-    public yea(bfa bfaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = bfaVar;
-        this.c = arrayList;
+    public yea(gp3 gp3Var, oo9 oo9Var, Activity activity, int i, int i2) {
+        super(oo9Var, activity, i, i2, false, null);
+        this.o0 = gp3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        bfa bfaVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    qh7 qh7Var = new qh7(bfaVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    qh7Var.C0 = true;
-                    bfaVar.getSendMessagesHelper().j0(0L, qh7Var, true);
-                }
-                return;
-            default:
-                bfaVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    qh7 qh7Var2 = (qh7) bfaVar.getMessagesController().Y.f(((Long) arrayList.get(i2)).longValue());
-                    if (qh7Var2 != null) {
-                        qh7Var2.Z = true;
-                    }
-                }
-                return;
+    public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
+        super.O(z);
+        xea xeaVar = this.o0.r0;
+        if (!this.f0 && !this.g0 && (arrayList = this.Z) != null && arrayList.isEmpty()) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
+        xeaVar.e(z2, z);
+        xeaVar.d.setText(qo6.M0(2131747736, null));
+        xeaVar.e.setVisibility(8);
     }
 }

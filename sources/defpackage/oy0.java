@@ -1,48 +1,55 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-public final class oy0 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.PasscodeActivity;
+public final class oy0 implements a6b {
     public final byte a;
-    public final rz0 b;
-    public final int c;
-    public final int d;
+    public final Object b;
 
-    public oy0(rz0 rz0Var, int i, int i2, byte b) {
+    public oy0(Object obj, byte b) {
         this.a = b;
-        this.b = rz0Var;
-        this.c = i;
-        this.d = i2;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
+    public final void Q(int i, boolean z) {
+        nu6 nu6Var;
+        bf8 bf8Var;
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        rz0 rz0Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Paint paint = rz0Var.U;
-                paint.setColor(mr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                rz0Var.F();
-                rz0Var.f.invalidate();
-                cy cyVar = rz0Var.c1;
-                if (cyVar != null) {
-                    if (cn.B(paint.getColor()) <= 0.721f) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    cyVar.b(z, false);
-                    rz0Var.c1.setBackgroundColor(paint.getColor());
+                ez0 ez0Var = ((nz0) obj).x;
+                if (i > an.M(20.0f)) {
+                    ez0Var.d(ez0Var.getTopActionBarOffsetY() + (-ez0Var.getOffsetY()));
+                    return;
                 }
-                rz0Var.K();
+                return;
+            case 1:
+                xu6 xu6Var = (xu6) obj;
+                if (i > an.M(20.0f) && xu6Var.H1()) {
+                    an.x1(xu6Var.fragmentView);
+                }
+                if (i <= an.M(20.0f) && (nu6Var = xu6Var.X) != null) {
+                    nu6Var.run();
+                    xu6Var.X = null;
+                    return;
+                }
+                return;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (i >= an.M(20.0f) && (bf8Var = passcodeActivity.X) != null) {
+                    bf8Var.run();
+                    passcodeActivity.X = null;
+                    return;
+                }
                 return;
             default:
-                rz0Var.W = mr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                rz0Var.h();
+                x1f x1fVar = (x1f) obj;
+                if (i <= an.M(20.0f)) {
+                    i = 0;
+                }
+                x1fVar.n = i;
+                x1fVar.onInsets(x1fVar.r, x1fVar.s, x1fVar.w, x1fVar.x);
                 return;
         }
     }

@@ -1,87 +1,48 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
 public final class cj4 {
-    public final ng3 a;
-    public vi4 b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public e g;
+    public final String a;
+    public final Map b;
 
-    public cj4(fv3 fv3Var, ng3 ng3Var) {
-        this.a = ng3Var;
+    public cj4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    public final void a(vi4 vi4Var, boolean z, boolean z2) {
-        boolean z3;
-        b();
-        this.b = vi4Var;
-        this.c = SystemClock.uptimeMillis();
-        this.d = z;
-        if (z && z2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.e = z3;
-        this.g = null;
-        this.f = true;
+    public static sl2 a(String str) {
+        return new sl2(str);
     }
 
-    public final void b() {
-        Integer num;
-        vi4 vi4Var = this.b;
-        if (vi4Var != null) {
-            this.b = null;
-            if (this.e) {
-                num = Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c));
-            } else {
-                num = null;
-            }
-            String str = this.a.b;
-            if (vi4Var == si4.i) {
-                si4.i = null;
-            }
-            vi4Var.i = num;
-            if (str != null) {
-                si4.e.postRunnable(new mi4(str, vi4Var, (byte) 0));
-            }
-        }
+    public static cj4 c(String str) {
+        return new cj4(str, Collections.EMPTY_MAP);
     }
 
-    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
-        boolean z4;
-        boolean z5 = false;
-        if (this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        vi4 vi4Var = this.b;
-        if (vi4Var != null && (!z || z4)) {
-            this.e = true;
-        }
-        if (vi4Var != null && !z && this.g == null) {
-            this.g = eVar;
-        }
-        e eVar2 = this.g;
-        if (eVar2 != null && eVar != eVar2) {
-            z5 = true;
-        }
-        if (vi4Var != null && this.e && (z4 || (!this.d ? !((!z2 || this.f) && !z5) : !z3))) {
-            b();
-        }
-        this.f = z2;
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
     }
 
-    public final void d(long j) {
-        if (this.b != null) {
-            if ((!this.d || !this.e) && j >= this.c + 1000) {
-                b();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof cj4) {
+                cj4 cj4Var = (cj4) obj;
+                if (this.a.equals(cj4Var.a) && this.b.equals(cj4Var.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

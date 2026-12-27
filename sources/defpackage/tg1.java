@@ -1,74 +1,195 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.AbstractCollection;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
-import java.util.regex.Pattern;
-import org.json.JSONObject;
-public abstract class tg1 {
-    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
-    public static final Random b = new Random(SystemClock.elapsedRealtime());
+public final class tg1 {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final StringBuilder c;
+    public int d;
+    public int e;
+    public int f;
+    public byte g;
+    public byte h;
 
-    public static String a(String str, JSONObject jSONObject) {
-        if (jSONObject != null && jSONObject.has(str)) {
-            return jSONObject.optString(str);
-        }
-        return null;
+    public tg1(int i, int i2) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        StringBuilder sb = new StringBuilder();
+        this.c = sb;
+        this.g = i;
+        arrayList.clear();
+        arrayList2.clear();
+        sb.setLength(0);
+        this.d = 15;
+        this.e = 0;
+        this.f = 0;
+        this.h = i2;
     }
 
-    public static void b(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            if (str.length() <= 128) {
-                if (str.startsWith("urn:x-cast:")) {
-                    if (str.length() != 11) {
-                        return;
-                    }
-                    to6.k("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
+    public final void a(char c) {
+        StringBuilder sb = this.c;
+        if (sb.length() < 32) {
+            sb.append(c);
+        }
+    }
+
+    public final void b() {
+        StringBuilder sb = this.c;
+        int length = sb.length();
+        if (length > 0) {
+            sb.delete(length - 1, length);
+            ArrayList arrayList = this.a;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                sg1 sg1Var = (sg1) arrayList.get(size);
+                int i = sg1Var.c;
+                if (i == length) {
+                    sg1Var.c = i - 1;
+                } else {
                     return;
                 }
-                to6.k("Namespace must begin with the prefix \"urn:x-cast:\"");
-                return;
             }
-            to6.k("Invalid namespace length");
-            return;
         }
-        to6.k("Namespace cannot be null or empty");
     }
 
-    public static ArrayList c(int[] iArr) {
-        ArrayList arrayList = new ArrayList();
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = jz6.f(iArr[i], i, 1, arrayList);
-        }
-        return arrayList;
-    }
-
-    public static boolean d(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
+    public final f93 c(int i) {
+        float f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i2 >= arrayList.size()) {
+                break;
             }
-            return false;
-        } else if (obj2 != null && obj.equals(obj2)) {
-            return true;
+            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
+            spannableStringBuilder.append('\n');
+            i2++;
+        }
+        spannableStringBuilder.append((CharSequence) d());
+        if (spannableStringBuilder.length() == 0) {
+            return null;
+        }
+        int i3 = this.e + this.f;
+        int length = (32 - i3) - spannableStringBuilder.length();
+        int i4 = i3 - length;
+        int i5 = i;
+        if (i5 == Integer.MIN_VALUE) {
+            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
+                i5 = 1;
+            } else if (this.g == 2 && i4 > 0) {
+                i5 = 2;
+            } else {
+                i5 = 0;
+            }
+        }
+        if (i5 != 1) {
+            if (i5 != 2) {
+                f = w50.B(i3, 32.0f, 0.8f, 0.1f);
+            } else {
+                f = w50.B(32 - length, 32.0f, 0.8f, 0.1f);
+            }
         } else {
-            return false;
+            f = 0.5f;
         }
+        int i6 = this.d;
+        if (i6 > 7) {
+            i6 -= 17;
+        } else if (this.g == 1) {
+            i6 -= this.h - 1;
+        }
+        return new f93(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
     }
 
-    public static int[] e(AbstractCollection abstractCollection) {
-        int[] iArr = new int[abstractCollection.size()];
-        Iterator it = abstractCollection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            iArr[i] = ((Integer) it.next()).intValue();
-            i++;
+    public final SpannableString d() {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
+        int length = spannableStringBuilder.length();
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        int i6 = -1;
+        int i7 = 0;
+        int i8 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i7 >= arrayList.size()) {
+                break;
+            }
+            sg1 sg1Var = (sg1) arrayList.get(i7);
+            boolean z2 = sg1Var.b;
+            int i9 = sg1Var.a;
+            if (i9 != 8) {
+                if (i9 == 7) {
+                    z = true;
+                } else {
+                    i6 = ug1.B[i9];
+                    z = false;
+                }
+            }
+            int i10 = sg1Var.c;
+            i7++;
+            if (i7 < arrayList.size()) {
+                i = ((sg1) arrayList.get(i7)).c;
+            } else {
+                i = length;
+            }
+            if (i10 != i) {
+                if (i3 != -1) {
+                    if (!z2) {
+                        i2 = 33;
+                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
+                        i3 = -1;
+                    } else {
+                        i2 = 33;
+                    }
+                } else {
+                    i2 = 33;
+                    if (z2) {
+                        i3 = i10;
+                    }
+                }
+                if (i4 != -1) {
+                    if (!z) {
+                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
+                        i4 = -1;
+                    }
+                } else if (z) {
+                    i4 = i10;
+                }
+                if (i6 != i5) {
+                    if (i5 != -1) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
+                    }
+                    i5 = i6;
+                    i8 = i10;
+                }
+            }
         }
-        return iArr;
+        if (i3 != -1 && i3 != length) {
+            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
+        }
+        if (i4 != -1 && i4 != length) {
+            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
+        }
+        if (i8 != length && i5 != -1) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
+        }
+        return new SpannableString(spannableStringBuilder);
+    }
+
+    public final boolean e() {
+        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
+            return true;
+        }
+        return false;
     }
 }

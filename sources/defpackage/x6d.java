@@ -1,13 +1,29 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class x6d implements RendererCommon.RendererEvents {
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class x6d extends TLMethod {
+    public ArrayList<Long> roots;
+    public int version;
+
     @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        cn.g3(new ebb((byte) 13));
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new akd((byte) 24));
     }
 
     @Override
-    public final void onFirstFrameRendered() {
+    public final String getName() {
+        return "messages.getMapPacks";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-530863222);
+        outputSerializedData.writeInt32(this.version);
+        Vector.serializeLong(outputSerializedData, this.roots);
     }
 }

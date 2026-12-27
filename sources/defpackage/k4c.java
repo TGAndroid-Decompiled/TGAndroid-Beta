@@ -1,22 +1,23 @@
 package defpackage;
-public final class k4c {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
 
-    static {
-        String str = swc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class k4c extends h4c {
+    public int folder_id;
+
+    @Override
+    public final String getName() {
+        return "inputDialogPeerFolder";
     }
 
-    public k4c(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.folder_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1684014375);
+        outputSerializedData.writeInt32(this.folder_id);
     }
 }

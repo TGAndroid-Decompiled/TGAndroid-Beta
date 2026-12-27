@@ -1,10 +1,6 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 public abstract class lo9 {
-    public void a(RecyclerView recyclerView, int i) {
-    }
-
-    public void b(RecyclerView recyclerView, int i, int i2) {
-    }
+    public static final ArrayList a = new ArrayList();
 }

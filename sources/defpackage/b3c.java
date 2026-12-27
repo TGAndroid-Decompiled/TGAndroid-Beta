@@ -1,34 +1,24 @@
 package defpackage;
-public final class b3c extends y2c {
-    public final Runnable c;
 
-    public b3c(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class b3c extends TLObject {
+    public String link;
+
+    @Override
+    public final String getName() {
+        return "exportedStoryLink";
     }
 
     @Override
-    public final void run() {
-        this.c.run();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.link = inputSerializedData.readString(z);
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(oe3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
-        }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1070138683);
+        outputSerializedData.writeString(this.link);
     }
 }

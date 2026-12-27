@@ -1,78 +1,53 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.media.AudioManager;
-import android.os.PowerManager;
-import org.telegram.messenger.a;
-public final class wz3 implements SensorEventListener {
-    public byte H;
-    public int I;
-    public int J;
-    public long K;
-    public boolean M;
-    public boolean N;
-    public float P;
-    public final SensorManager a;
-    public final AudioManager b;
-    public final Sensor c;
-    public final Sensor d;
-    public final Sensor e;
-    public final Sensor f;
-    public final PowerManager.WakeLock h;
-    public boolean n;
-    public boolean r;
-    public a1d s;
-    public boolean w;
-    public long x;
-    public int y;
-    public long L = 0;
-    public float O = -100.0f;
-    public final float[] Q = new float[3];
-    public final float[] R = new float[3];
-    public final float[] S = new float[3];
+import java.util.ArrayList;
+public final class wz3 {
+    public final byte a;
+    public final Object b;
 
-    public wz3() {
-        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = sensorManager.getDefaultSensor(8);
-        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
-        this.e = defaultSensor;
-        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
-        this.f = defaultSensor2;
-        if (defaultSensor == null || defaultSensor2 == null) {
-            if (e41.a) {
-                rk4.b("gravity or linear sensor not found");
-            }
-            this.d = sensorManager.getDefaultSensor(1);
-            this.e = null;
-            this.f = null;
-        }
-        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
-        this.b = (AudioManager) a.b.getSystemService("audio");
+    public wz3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        int i;
-        a1d a1dVar = this.s;
-        if (a1dVar == null) {
-            return;
+    public final void a(int i, boolean z) {
+        za zaVar;
+        byte b = this.a;
+        int i2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((yz3) obj).b;
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    ((wz3) obj2).a(i, z);
+                }
+                return;
+            case 1:
+                ea5 ea5Var = (ea5) obj;
+                ea5Var.h++;
+                int i4 = ea5Var.j;
+                if (!z) {
+                    i2 = -1;
+                }
+                ea5Var.j = i4 + i2;
+                return;
+            case 2:
+                ((Runnable) obj).run();
+                return;
+            default:
+                pxe pxeVar = (pxe) obj;
+                d3b d3bVar = pxeVar.w;
+                if ((i == 1 || i == 3) && (zaVar = pxeVar.a) != null) {
+                    pxeVar.s = z;
+                    zaVar.removeCallbacks(d3bVar);
+                    d3bVar.run();
+                    return;
+                }
+                return;
         }
-        if (this.r) {
-            i = 0;
-        } else {
-            i = 3;
-        }
-        a1dVar.w0(i);
-    }
-
-    @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz3.onSensorChanged(android.hardware.SensorEvent):void");
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

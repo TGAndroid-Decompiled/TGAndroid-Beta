@@ -1,8 +1,18 @@
 package defpackage;
-public abstract class vv3 {
-    public static final ki3 a = ki3.d;
+public final class vv3 extends d86 {
+    public final uv3 e;
 
-    static {
-        int i = msc.c;
+    public vv3(uv3 uv3Var) {
+        this.e = uv3Var;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

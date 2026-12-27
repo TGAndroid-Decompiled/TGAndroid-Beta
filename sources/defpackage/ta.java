@@ -15,23 +15,23 @@ public final class ta extends ReplacementSpan {
     public float d;
     public float e;
     public int f;
-    public final z6c h;
+    public final krd h;
 
-    public ta(z6c z6cVar) {
+    public ta(krd krdVar) {
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         this.b = new RectF();
-        this.h = z6cVar;
-        textPaint.setTextSize(cn.M(15.0f));
-        textPaint.setColor(d7c.u0(d7c.w6, z6cVar));
+        this.h = krdVar;
+        textPaint.setTextSize(an.M(15.0f));
+        textPaint.setColor(ord.u0(ord.w6, krdVar));
     }
 
     public final void a() {
         Layout.Alignment alignment;
         if (this.c == null) {
-            String M0 = uo6.M0(2131745972, null);
-            int i = cn.q.x;
-            if (uo6.a0) {
+            String M0 = qo6.M0(2131745972, null);
+            int i = an.q.x;
+            if (qo6.a0) {
                 alignment = Layout.Alignment.ALIGN_OPPOSITE;
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
@@ -46,12 +46,12 @@ public final class ta extends ReplacementSpan {
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         a();
-        this.a.setColor(d7c.u0(d7c.w6, this.h));
+        this.a.setColor(ord.u0(ord.w6, this.h));
         Rect clipBounds = canvas.getClipBounds();
         RectF rectF = this.b;
         rectF.set(clipBounds);
         canvas.saveLayerAlpha(rectF, this.f, 31);
-        canvas.translate(f + cn.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
+        canvas.translate(f + an.M(4.0f), (((i5 - i3) / 2.0f) + i3) - (this.e / 2.0f));
         this.c.draw(canvas);
         canvas.restore();
     }
@@ -59,6 +59,6 @@ public final class ta extends ReplacementSpan {
     @Override
     public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         a();
-        return (int) (cn.M(8.0f) + this.d);
+        return (int) (an.M(8.0f) + this.d);
     }
 }

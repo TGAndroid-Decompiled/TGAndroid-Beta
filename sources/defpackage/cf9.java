@@ -1,54 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class cf9 extends FrameLayout {
-    public final byte a = 1;
-    public float b;
-    public final ImageView c;
-    public final KeyEvent.Callback d;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class cf9 implements TextWatcher {
+    public final byte a;
+    public final df9 b;
 
-    public cf9(Context context) {
-        super(context);
-        this.b = 12.0f;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, eff.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTypeface(cn.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        addView(textView, eff.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
-    }
-
-    public final void a(int i, CharSequence charSequence, boolean z) {
-        ImageView imageView = this.c;
-        if (z) {
-            cn.P3(imageView, i);
-        } else {
-            imageView.setImageResource(i);
-        }
-        ((TextView) this.d).setText(charSequence);
-        requestLayout();
+    public cf9(df9 df9Var, byte b) {
+        this.a = b;
+        this.b = df9Var;
     }
 
     @Override
-    public final void onMeasure(int r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cf9.onMeasure(int, int):void");
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        df9 df9Var = this.b;
+        switch (b) {
+            case 0:
+                df9Var.h0(true);
+                return;
+            case 1:
+                if (!df9Var.O) {
+                    EditTextBoldCursor editTextBoldCursor = df9Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    df9Var.O = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
+                        if (selectionStart >= 0) {
+                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                        }
+                    } else if (intValue < 0) {
+                        editTextBoldCursor.setText("0");
+                    } else if (intValue > 65535) {
+                        editTextBoldCursor.setText("65535");
+                    } else {
+                        editTextBoldCursor.setText(sb.toString());
+                    }
+                    df9Var.O = false;
+                    df9Var.h0(true);
+                    return;
+                }
+                return;
+            default:
+                df9Var.h0(true);
+                return;
+        }
     }
 
-    public cf9(df9 df9Var, Context context, b71 b71Var) {
-        super(context);
-        this.d = df9Var;
-        this.c = b71Var;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

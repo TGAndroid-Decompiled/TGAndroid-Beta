@@ -1,57 +1,107 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
-public final class fz0 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final rz0 d;
+import android.content.Context;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+public final class fz0 extends hy0 {
+    public final byte X0;
+    public final Object Y0;
 
-    public fz0(rz0 rz0Var, boolean z, float f, float f2) {
-        this.d = rz0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
+    public fz0(Object obj, Context context, krd krdVar, int i, byte b) {
+        super(i, krdVar, context, true);
+        this.X0 = b;
+        this.Y0 = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        rz0 rz0Var = this.d;
-        jz0 jz0Var = rz0Var.H;
-        oz0 oz0Var = rz0Var.b0;
-        iz0 iz0Var = rz0Var.x;
-        rz0Var.m0 = false;
-        boolean z = this.a;
-        if (!z) {
-            rz0Var.I();
-            rz0Var.L();
-            float f2 = this.b;
-            iz0Var.setForceOffsetY(f2 - cn.M(24.0f));
-            iz0Var.setTopActionBarOffsetY(f2 - cn.M(24.0f));
-            iz0Var.setSwipeOffsetY(0.0f);
-            f = 1.0f - rz0Var.l0;
-        } else {
-            iz0Var.setForceOffsetY(-cn.M(24.0f));
-            iz0Var.setTopActionBarOffsetY(-cn.M(24.0f));
-            iz0Var.setSwipeOffsetY(0.0f);
-            f = rz0Var.l0;
+    public final void B(boolean z, String str) {
+        String r;
+        boolean z2;
+        switch (this.X0) {
+            case 0:
+                nz0 nz0Var = (nz0) this.Y0;
+                Paint paint = nz0Var.U;
+                if (z) {
+                    nz0Var.j();
+                    zx zxVar = nz0Var.c1;
+                    if (nz0Var.o()) {
+                        r = nz0Var.A0.e;
+                    } else {
+                        r = zfe.r(kq7.w1(nz0Var.L).b2(Long.valueOf(nz0Var.M)));
+                    }
+                    zxVar.a(r, str);
+                    zx zxVar2 = nz0Var.c1;
+                    if (an.B(paint.getColor()) <= 0.721f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    zxVar2.b(z2, false);
+                    nz0Var.c1.setBackgroundColor(paint.getColor());
+                    nz0Var.b1 = str;
+                }
+                zx zxVar3 = nz0Var.c1;
+                nz0Var.a1 = z;
+                an.Y3(zxVar3, z, 1.0f, true, false);
+                invalidate();
+                return;
+            default:
+                return;
         }
-        rz0Var.k0 = f;
-        oz0Var.setAlpha(1.0f - f);
-        oz0Var.setTranslationY((-a.getCurrentActionBarHeight()) * rz0Var.k0);
-        rz0Var.r0.setAlpha(rz0Var.k0);
-        if (z) {
-            oz0Var.setVisibility(8);
+    }
+
+    @Override
+    public final void H(cy0 cy0Var) {
+        byte b = this.X0;
+        Object obj = this.Y0;
+        switch (b) {
+            case 0:
+                nz0 nz0Var = (nz0) obj;
+                nz0Var.x.setWebView(cy0Var);
+                ou0 ou0Var = nz0Var.G0;
+                if (ou0Var != null) {
+                    ou0Var.k = cy0Var;
+                }
+                nz0Var.r0.setWebView(cy0Var);
+                nz0Var.K();
+                return;
+            default:
+                ((n52) obj).a0.setWebView(cy0Var);
+                return;
         }
-        iz0Var.setSwipeOffsetAnimationDisallowed(false);
-        iz0Var.setTranslationX(cn.V1(this.c, 0.0f, rz0Var.l0));
-        rz0Var.q0.setTranslationX(0.0f);
-        rz0Var.f.invalidate();
-        jz0Var.setViewPortHeightOffset(0.0f);
-        jz0Var.l(true, true);
-        rz0Var.H();
+    }
+
+    @Override
+    public final void I(cy0 cy0Var) {
+        switch (this.X0) {
+            case 0:
+                nz0 nz0Var = (nz0) this.Y0;
+                ou0 ou0Var = nz0Var.G0;
+                if (ou0Var != null && ou0Var.k == cy0Var) {
+                    ou0Var.k = null;
+                    ou0Var.b();
+                }
+                nz0Var.r0.setWebView(null);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.X0) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    n52 n52Var = (n52) this.Y0;
+                    if (!n52Var.f0) {
+                        n52Var.f0 = true;
+                        n52Var.M.O();
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 }

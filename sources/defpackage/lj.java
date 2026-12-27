@@ -1,23 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class lj extends FrameLayout {
-    public final hl2[] a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+public final class lj extends vg0 {
+    final Path K;
 
-    public lj(Activity activity, hl2[] hl2VarArr) {
-        super(activity);
-        this.a = hl2VarArr;
+    public lj(Context context) {
+        super(context);
+        this.K = new Path();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        hl2[] hl2VarArr = this.a;
-        if (hl2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, cn.M(7.0f) + hl2VarArr[0].getMeasuredHeight() + measuredHeight);
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.K.rewind();
+        this.K.addCircle(an.M(54.0f), an.M(53.0f), an.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.K, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

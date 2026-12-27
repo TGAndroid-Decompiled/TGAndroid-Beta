@@ -1,3 +1,5 @@
 package defpackage;
-public final class jz extends nc3 {
+public final class jz {
+    public int a;
+    public boolean b;
 }

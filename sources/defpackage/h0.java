@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
-public final class h0 extends a4c {
+public final class h0 extends lod {
     public boolean O;
     public float P;
     public float Q;
@@ -17,10 +17,10 @@ public final class h0 extends a4c {
         if (childAt != null && valueTextView != null) {
             int measuredHeight = childAt.getMeasuredHeight();
             int measuredHeight2 = valueTextView.getMeasuredHeight();
-            int M = cn.M(3.0f);
-            float M2 = (cn.M(60.0f) - ((measuredHeight + M) + measuredHeight2)) / 2.0f;
-            childAt.setTranslationY(cn.V1((cn.M(50.0f) - measuredHeight) / 2.0f, M2, this.P) - childAt.getTop());
-            valueTextView.setTranslationY((((1.0f - this.P) * cn.M(5.0f)) + ((M2 + measuredHeight) + M)) - valueTextView.getTop());
+            int M = an.M(3.0f);
+            float M2 = (an.M(60.0f) - ((measuredHeight + M) + measuredHeight2)) / 2.0f;
+            childAt.setTranslationY(an.V1((an.M(50.0f) - measuredHeight) / 2.0f, M2, this.P) - childAt.getTop());
+            valueTextView.setTranslationY((((1.0f - this.P) * an.M(5.0f)) + ((M2 + measuredHeight) + M)) - valueTextView.getTop());
             valueTextView.setAlpha(this.P);
         }
     }
@@ -28,6 +28,6 @@ public final class h0 extends a4c {
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        setMeasuredDimension(getMeasuredWidth(), Math.round(cn.Y1(this.P, cn.M(50.0f), cn.M(60.0f))));
+        setMeasuredDimension(getMeasuredWidth(), Math.round(an.Y1(this.P, an.M(50.0f), an.M(60.0f))));
     }
 }

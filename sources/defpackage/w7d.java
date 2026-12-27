@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class w7d implements Runnable {
-    public final byte a;
-    public final AudioManager b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class w7d extends TLMethod {
+    public int id;
+    public TLRPC.InputPeer peer;
 
-    public w7d(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_Messages.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                return;
-            default:
-                VoipAudioManager.a(audioManager);
-                return;
-        }
+    public final String getName() {
+        return "messages.getRichMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1343580623);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

@@ -1,20 +1,23 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class lx2 extends kv6 {
-    public final TimeUnit j;
+import java.util.ArrayDeque;
+public final class lx2 {
+    public final Object a;
+    public final m11 b;
+    public wra d;
+    public vw8 e;
+    public boolean f;
+    public awd h;
+    public g6e i;
+    public final ArrayDeque c = new ArrayDeque();
+    public vw8 g = vw8.b;
 
-    public lx2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
-    }
-
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
-    }
-
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    public lx2(Object obj, m11 m11Var, wra wraVar, vw8 vw8Var, awd awdVar, g6e g6eVar) {
+        this.a = obj;
+        this.b = m11Var;
+        this.d = wraVar;
+        this.e = vw8Var;
+        this.h = awdVar;
+        this.i = g6eVar;
     }
 }

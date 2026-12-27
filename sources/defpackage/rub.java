@@ -1,163 +1,43 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.MotionEvent;
-public final class rub extends p45 {
-    public final tub a;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+public final class rub extends qy3 {
+    public final lvb f0;
 
-    public rub(tub tubVar) {
-        this.a = tubVar;
+    public rub(lvb lvbVar, Context context, boolean z) {
+        super(context, z);
+        this.f0 = lvbVar;
     }
 
     @Override
-    public final boolean a() {
-        ztb ztbVar;
-        uub uubVar = this.a.i0;
-        if (uubVar.j0 == 0 && (ztbVar = uubVar.F0) != null && !uubVar.W1 && ztbVar.isInited() && !uubVar.T1 && !uubVar.S0.B0) {
-            hba hbaVar = uubVar.H0;
-            if ((hbaVar == null || (!hbaVar.y.i && !hbaVar.P)) && !uubVar.I() && uubVar.t2 == null) {
-                return true;
-            }
-            return false;
+    public final void k0(boolean z) {
+        lvb lvbVar = this.f0;
+        lvbVar.s1.b(lvbVar.g1.getText());
+        lvbVar.s1.a(false, z, lvbVar.o0);
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        hn9 hn9Var = this.f0.S0;
+        if (hn9Var != null) {
+            hn9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        return false;
     }
 
     @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        uub uubVar = this.a.i0;
-        ztb ztbVar = uubVar.F0;
-        if (ztbVar != null && !uubVar.W1 && !uubVar.T1 && ztbVar.isInited() && uubVar.j0 == 0 && uubVar.S1 != -1) {
-            uubVar.F0.switchCamera();
-            uubVar.S0.d(180.0f);
-            cq7.g1().edit().putBoolean("stories_camera", uubVar.F0.isFrontface()).apply();
-            if (uubVar.q0()) {
-                uubVar.s.c(null);
-                return true;
-            }
-            uubVar.s.d();
-            return true;
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        lvb lvbVar = this.f0;
+        lvbVar.J0.setValue(isDual());
+        rxd rxdVar = lvbVar.J0;
+        if (isDual()) {
+            i = 2131754882;
+        } else {
+            i = 2131754883;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean onDoubleTapEvent(MotionEvent motionEvent) {
-        ztb ztbVar = this.a.i0.F0;
-        if (ztbVar != null) {
-            ztbVar.R = null;
-            ztbVar.O = -1L;
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        tub tubVar = this.a;
-        tubVar.g0 = 0.0f;
-        tubVar.h0 = 0.0f;
-        return false;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        hba hbaVar;
-        ztb ztbVar;
-        lqd lqdVar;
-        iub iubVar;
-        boolean z;
-        boolean z2;
-        tub tubVar = this.a;
-        uub uubVar = tubVar.i0;
-        ValueAnimator valueAnimator = uubVar.I;
-        if ((valueAnimator != null && valueAnimator.isRunning()) || (((hbaVar = uubVar.H0) != null && (hbaVar.y.i || hbaVar.P)) || uubVar.S0.B0 || (((ztbVar = uubVar.F0) != null && ztbVar.s) || tubVar.e0 || (((lqdVar = uubVar.Z0) != null && (lqdVar.J || lqdVar.K)) || uubVar.H())))) {
-            return false;
-        }
-        boolean z3 = true;
-        tubVar.c0 = true;
-        if (uubVar.a0) {
-            if (Math.abs(uubVar.r.a) >= cn.M(1.0f)) {
-                if ((f2 > 0.0f && Math.abs(f2) > 2000.0f && Math.abs(f2) > Math.abs(f)) || uubVar.O > 0.4f) {
-                    uubVar.p(true);
-                } else {
-                    uubVar.c();
-                }
-            } else if (uubVar.Q0 != null && !uubVar.P0 && uubVar.S1 != -1) {
-                if (Math.abs(f2) > 200.0f && (!uubVar.Q0.d.canScrollVertically(-1) || !uubVar.O0)) {
-                    if (!uubVar.U1 && f2 < 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    uubVar.d(z2);
-                } else {
-                    if (!uubVar.U1 && uubVar.Q0.getTranslationY() < uubVar.Q0.getPadding()) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    uubVar.d(z);
-                }
-            }
-            uubVar.P0 = false;
-            uubVar.a0 = false;
-            uubVar.b0 = false;
-            if (z3 && (iubVar = uubVar.E0) != null) {
-                iubVar.a();
-            }
-            return z3;
-        }
-        z3 = false;
-        uubVar.P0 = false;
-        uubVar.a0 = false;
-        uubVar.b0 = false;
-        if (z3) {
-            iubVar.a();
-        }
-        return z3;
-    }
-
-    @Override
-    public final boolean onScroll(android.view.MotionEvent r6, android.view.MotionEvent r7, float r8, float r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rub.onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float):boolean");
-    }
-
-    @Override
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        ztb ztbVar = this.a.i0.F0;
-        if (ztbVar != null) {
-            ty3 ty3Var = ztbVar.R;
-            if (ty3Var != null) {
-                ty3Var.run();
-                ztbVar.R = null;
-                return true;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        uub uubVar = this.a.i0;
-        uubVar.a0 = false;
-        uubVar.b0 = false;
-        if (!a() && onSingleTapConfirmed(motionEvent)) {
-            return true;
-        }
-        if (!uubVar.I() || motionEvent.getY() >= uubVar.Q0.h()) {
-            return false;
-        }
-        uubVar.d(false);
-        return true;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override
-    public final void onShowPress(MotionEvent motionEvent) {
+        rxdVar.setContentDescription(qo6.M0(i, null));
+        lvbVar.e0(lvbVar.B());
     }
 }

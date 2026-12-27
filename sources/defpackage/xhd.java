@@ -1,13 +1,26 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.RectF;
-public final class xhd {
-    public final RectF a;
-    public final Matrix b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xhd extends TLMethod {
+    public TLRPC.InputDocument sticker;
 
-    public xhd(RectF rectF, Matrix matrix) {
-        this.a = rectF;
-        this.b = matrix;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "stickers.removeStickerFromSet";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-143257775);
+        this.sticker.serializeToStream(outputSerializedData);
     }
 }

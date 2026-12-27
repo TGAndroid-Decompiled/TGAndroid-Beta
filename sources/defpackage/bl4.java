@@ -1,22 +1,32 @@
 package defpackage;
 
-import java.io.FileInputStream;
-public final class bl4 extends w13 {
-    public Object a;
-    public FileInputStream b;
-    public Object c;
-    public final cl4 d;
-    public int e;
+import java.util.ArrayList;
+public final class bl4 implements Runnable {
+    public final byte a;
+    public final jl4 b;
+    public final abd c;
+    public final Object[] d;
 
-    public bl4(cl4 cl4Var, w13 w13Var) {
-        super(w13Var);
-        this.d = cl4Var;
+    public bl4(jl4 jl4Var, abd abdVar, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = jl4Var;
+        this.c = abdVar;
+        this.d = objArr;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return cl4.a(this.d, this);
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        jl4 jl4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                jl4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (ipa) objArr[4], booleanValue);
+                return;
+            default:
+                jl4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (ipa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
+        }
     }
 }

@@ -1,31 +1,30 @@
 package defpackage;
+public final class di3 extends jc4 {
+    public static final di3 d;
+    public j23 c;
 
-import java.nio.ByteBuffer;
-public final class di3 implements jx7 {
-    public static final String b = w05.a;
-    public final p16 a;
-
-    public di3(p16 p16Var) {
-        this.a = p16Var;
+    static {
+        int i = nnd.c;
+        int i2 = nnd.d;
+        long j = nnd.e;
+        String str = nnd.a;
+        ?? f23Var = new f23();
+        f23Var.c = new j23(i, j, str, i2);
+        d = f23Var;
     }
 
     @Override
     public final void close() {
-        this.a.close();
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
     }
 
     @Override
-    public final void g(at7 at7Var) {
-        this.a.g(at7Var);
+    public final void d(c23 c23Var, Runnable runnable) {
+        this.c.b(runnable, false);
     }
 
     @Override
-    public final void h(int i, ByteBuffer byteBuffer, v31 v31Var) {
-        this.a.h(i, byteBuffer, v31Var);
-    }
-
-    @Override
-    public final int k(gx4 gx4Var) {
-        return this.a.k(gx4Var);
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

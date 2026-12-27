@@ -1,87 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class rla extends FrameLayout implements sy7 {
-    public final gh9 a;
-    public final tla b;
+import android.text.TextUtils;
+public final class rla extends aea {
+    public tja f;
+    public final ema h;
 
-    public rla(tla tlaVar, Context context) {
-        super(context);
-        this.b = tlaVar;
-        this.a = new gh9((byte) 3);
+    public rla(ema emaVar, Context context, ua3 ua3Var) {
+        super(context, 13.0f, ua3Var);
+        this.h = emaVar;
     }
 
     @Override
-    public final void k(int i, View view) {
-        this.a.b = 0;
-    }
-
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        tla tlaVar = this.b;
-        nvb nvbVar = tlaVar.r;
-        if (tlaVar.y <= 0 && i4 != 0 && i2 == 0) {
-            float f = nvbVar.i0;
-            float f2 = i4 + f;
-            if (f2 <= f) {
-                f = f2;
-            }
-            tlaVar.setOffset(f);
-            nvbVar.i0 = f;
-            jm8 currentPeerView = nvbVar.r0.getCurrentPeerView();
-            if (currentPeerView != null) {
-                currentPeerView.invalidate();
-            }
-            cvb cvbVar = nvbVar.w;
-            if (cvbVar != null) {
-                cvbVar.invalidate();
+    public final void a(String str) {
+        tja tjaVar = this.f;
+        if (tjaVar != null) {
+            an.r(tjaVar);
+        }
+        this.f = new tja(this, str, (byte) 2);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        tja tjaVar2 = this.f;
+        if (!isEmpty) {
+            an.i3(tjaVar2, 300L);
+        } else {
+            tjaVar2.run();
+        }
+        if (this.f != null) {
+            ema emaVar = this.h;
+            if (!emaVar.U) {
+                emaVar.U = true;
+                emaVar.x.E();
+                emaVar.y.g1(0, -emaVar.r.getPaddingTop());
             }
         }
-    }
-
-    @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (this.b.y <= 0 && i == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.a.b = i;
-    }
-
-    @Override
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        tla tlaVar = this.b;
-        nvb nvbVar = tlaVar.r;
-        if (tlaVar.y <= 0) {
-            float f = nvbVar.i0;
-            float f2 = tlaVar.c;
-            if (f < f2 && i2 > 0) {
-                float f3 = f + i2;
-                iArr[1] = i2;
-                if (f3 <= f2) {
-                    f2 = f3;
-                }
-                tlaVar.setOffset(f2);
-                nvbVar.i0 = f2;
-                jm8 currentPeerView = nvbVar.r0.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                }
-                cvb cvbVar = nvbVar.w;
-                if (cvbVar != null) {
-                    cvbVar.invalidate();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

@@ -1,65 +1,34 @@
 package defpackage;
 
-import android.util.Range;
-public final class uzc {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uzc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    private int flags;
+    public boolean profiles_enabled;
+    public boolean signatures_enabled;
 
-    public uzc() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a(long j, long j2) {
-        boolean z;
-        double doubleValue;
-        long j3;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.f(z);
-        if (j2 != -9223372036854775807L) {
-            z2 = true;
-        }
-        tjf.f(z2);
-        long j4 = this.a;
-        if (j4 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j4) {
-                doubleValue = (j2 - j3) / (j - j4);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
-            }
-        }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
+    @Override
+    public final String getName() {
+        return "channels.toggleSignatures";
     }
 
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.f(z);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1099781276);
+        int flag = TLObject.setFlag(this.flags, 1, this.signatures_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.profiles_enabled);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

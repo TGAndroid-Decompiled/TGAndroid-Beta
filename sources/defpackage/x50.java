@@ -1,15 +1,16 @@
 package defpackage;
 
-import java.io.File;
-public final class x50 {
-    public final long a;
-    public final File b;
-    public long c;
-    public boolean d = true;
-    public boolean e;
+import android.content.Context;
+public final class x50 implements jz3 {
+    public int a;
 
-    public x50(long j, File file) {
-        this.a = j;
-        this.b = file;
+    @Override
+    public final int a(Context context, String str, boolean z) {
+        return 0;
+    }
+
+    @Override
+    public final int b(Context context, String str) {
+        return this.a;
     }
 }

@@ -1,16 +1,15 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class dvd extends nx5 {
-    public final TaskCompletionSource b;
+import android.os.Handler;
+import android.os.Looper;
+public abstract class dvd {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    public dvd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override
-    public final void T(Status status) {
-        fnf.a(status, null, this.b);
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
+        }
     }
 }

@@ -1,168 +1,30 @@
 package defpackage;
-
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class lj9 extends FrameLayout {
-    public final yi9 a;
-    public final yi9 b;
-    public final k3a c;
-    public nk8 d;
-    public kj9 e;
-    public int f;
-
-    public lj9(Activity activity) {
-        super(activity);
-        this.f = 0;
-        setWillNotDraw(false);
-        ?? imageView = new ImageView(activity);
-        this.a = imageView;
-        ?? imageView2 = new ImageView(activity);
-        this.b = imageView2;
-        imageView.f(2131624236, 37, 37, null);
-        imageView2.f(2131624226, 37, 37, null);
-        imageView2.setAlpha(0.0f);
-        addView((View) imageView, eff.c(37.0f, 37));
-        addView((View) imageView2, eff.c(37.0f, 37));
-        k3a g0 = d7c.g0(cn.M(37.0f), 0, mr2.p(-1, 76));
-        this.c = g0;
-        g0.setCallback(this);
-        setClickable(true);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        kj9 kj9Var;
-        int action = motionEvent.getAction();
-        int i2 = 0;
-        if (action != 0) {
-            if (action != 1) {
-                if (action == 3 && (kj9Var = this.e) != null) {
-                    lj9[] lj9VarArr = (lj9[]) ((hr0) ((dc8) kj9Var).b).d;
-                    int length = lj9VarArr.length;
-                    while (i2 < length) {
-                        lj9 lj9Var = lj9VarArr[i2];
-                        yi9 yi9Var = lj9Var.a;
-                        yi9 yi9Var2 = lj9Var.b;
-                        yi9Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                        yi9Var2.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                        i2++;
-                    }
-                }
-            } else {
-                kj9 kj9Var2 = this.e;
-                if (kj9Var2 != null) {
-                    lj9[] lj9VarArr2 = (lj9[]) ((hr0) ((dc8) kj9Var2).b).d;
-                    for (int i3 = 0; i3 <= this.f; i3++) {
-                        lj9 lj9Var2 = lj9VarArr2[i3];
-                        yi9 yi9Var3 = lj9Var2.a;
-                        yi9 yi9Var4 = lj9Var2.b;
-                        yi9Var3.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                        yi9Var4.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    }
-                }
-                if (this.d != null) {
-                    int[] iArr = new int[2];
-                    getLocationOnScreen(iArr);
-                    int i4 = iArr[0];
-                    int i5 = iArr[1];
-                    nk8 nk8Var = this.d;
-                    float width = (getWidth() / 2.0f) + i4;
-                    float height = (getHeight() / 2.0f) + i5;
-                    int i6 = this.f + 1;
-                    hr0 hr0Var = (hr0) nk8Var.b;
-                    Activity activity = (Activity) nk8Var.c;
-                    if (i6 >= 4) {
-                        ?? imageView = new ImageView(activity);
-                        int M = cn.M(133.0f);
-                        imageView.f(2131624194, 133, 133, null);
-                        int[] iArr2 = new int[2];
-                        hr0Var.getLocationOnScreen(iArr2);
-                        int i7 = iArr2[0];
-                        int i8 = iArr2[1];
-                        hr0Var.addView((View) imageView, eff.c(133.0f, 133));
-                        float f = M / 2.0f;
-                        imageView.setTranslationX((width - i7) - f);
-                        imageView.setTranslationY((height - i8) - f);
-                        imageView.setOnAnimationEndListener(new jj9(hr0Var, imageView, (byte) 0));
-                        imageView.d();
-                    }
-                    q5d q5dVar = (q5d) hr0Var.e;
-                    if (q5dVar != null) {
-                        q5dVar.b.P = i6;
-                    }
-                }
-            }
-        } else {
-            kj9 kj9Var3 = this.e;
-            if (kj9Var3 != null) {
-                lj9[] lj9VarArr3 = (lj9[]) ((hr0) ((dc8) kj9Var3).b).d;
-                while (true) {
-                    i = this.f;
-                    if (i2 > i) {
-                        break;
-                    }
-                    lj9 lj9Var3 = lj9VarArr3[i2];
-                    yi9 yi9Var5 = lj9Var3.a;
-                    yi9 yi9Var6 = lj9Var3.b;
-                    yi9Var5.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    yi9Var6.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    i2++;
-                }
-                for (int i9 = i + 1; i9 < lj9VarArr3.length; i9++) {
-                    lj9 lj9Var4 = lj9VarArr3[i9];
-                    yi9 yi9Var7 = lj9Var4.a;
-                    yi9 yi9Var8 = lj9Var4.b;
-                    yi9Var7.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    yi9Var8.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                }
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        k3a k3aVar = this.c;
-        if (k3aVar != null) {
-            k3aVar.setState(getDrawableState());
-        }
-    }
-
-    @Override
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        k3a k3aVar = this.c;
-        if (k3aVar != null) {
-            k3aVar.jumpToCurrentState();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        k3a k3aVar = this.c;
-        k3aVar.setBounds(0, 0, width, height);
-        k3aVar.draw(canvas);
-    }
-
-    public void setAllStarsProvider(kj9 kj9Var) {
-        this.e = kj9Var;
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
+public abstract class lj9 {
+    public static final int[] a = {2130968630, 2130968632, 2130968633, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968747, 2130968756, 2130968757, 2130968777, 2130968802, 2130968803, 2130968804, 2130968805, 2130968806, 2130968813, 2130968818, 2130968849, 2130968883, 2130968899, 2130968902, 2130968903, 2130968945, 2130968948, 2130968976, 2130968985};
+    public static final int[] b = {16842931};
+    public static final int[] c = {16843071};
+    public static final int[] d = {2130968630, 2130968632, 2130968720, 2130968802, 2130968948, 2130968985};
+    public static final int[] e = {16842994, 2130968645, 2130968646, 2130968837, 2130968838, 2130968880, 2130968933, 2130968934};
+    public static final int[] f = {16843033, 2130968940, 2130968974, 2130968975};
+    public static final int[] g = {16843074, 2130968971, 2130968972, 2130968973};
+    public static final int[] h = {16842804, 16843117, 16843118, 16843119, 16843120, 16843666, 16843667};
+    public static final int[] i = {16842804, 2130968625, 2130968626, 2130968627, 2130968628, 2130968629, 2130968762, 2130968763, 2130968764, 2130968765, 2130968767, 2130968768, 2130968769, 2130968770, 2130968778, 2130968784, 2130968786, 2130968796, 2130968826, 2130968832, 2130968954, 2130968965};
+    public static final int[] j = {16842839, 16842926, 2130968576, 2130968577, 2130968578, 2130968579, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968590, 2130968591, 2130968592, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968611, 2130968612, 2130968613, 2130968614, 2130968615, 2130968624, 2130968637, 2130968638, 2130968639, 2130968640, 2130968641, 2130968642, 2130968648, 2130968649, 2130968716, 2130968717, 2130968724, 2130968725, 2130968726, 2130968727, 2130968728, 2130968729, 2130968730, 2130968731, 2130968732, 2130968734, 2130968744, 2130968753, 2130968754, 2130968755, 2130968758, 2130968760, 2130968772, 2130968773, 2130968774, 2130968775, 2130968776, 2130968804, 2130968812, 2130968833, 2130968834, 2130968835, 2130968836, 2130968839, 2130968840, 2130968841, 2130968842, 2130968843, 2130968844, 2130968845, 2130968846, 2130968847, 2130968892, 2130968893, 2130968894, 2130968898, 2130968900, 2130968907, 2130968908, 2130968909, 2130968910, 2130968918, 2130968924, 2130968925, 2130968926, 2130968937, 2130968938, 2130968952, 2130968955, 2130968956, 2130968957, 2130968958, 2130968959, 2130968960, 2130968961, 2130968962, 2130968963, 2130968964, 2130968987, 2130968988, 2130968990, 2130968991, 2130969010, 2130969018, 2130969019, 2130969020, 2130969021, 2130969022, 2130969023, 2130969024, 2130969025, 2130969026, 2130969027};
+    public static final int[] k = {2130968617};
+    public static final int[] l = {16843016, 2130968713, 2130968714, 2130968715};
+    public static final int[] m = {16843015, 2130968643, 2130968650, 2130968651};
+    public static final int[] n = {16842927, 16842948, 16843046, 16843047, 16843048, 2130968757, 2130968759, 2130968861, 2130968931};
+    public static final int[] o = {16843436, 16843437};
+    public static final int[] p = {16842766, 16842960, 16843156, 16843230, 16843231, 16843232};
+    public static final int[] q = {16842754, 16842766, 16842960, 16843014, 16843156, 16843230, 16843231, 16843233, 16843234, 16843235, 16843236, 16843237, 16843375, 2130968589, 2130968609, 2130968610, 2130968619, 2130968736, 2130968807, 2130968808, 2130968886, 2130968930, 2130968992};
+    public static final int[] r = {16842926, 16843052, 16843053, 16843054, 16843055, 16843056, 16843057, 2130968901, 2130968942};
+    public static final int[] s = {16843126, 16843465, 2130968887};
+    public static final int[] t = {2130968888, 2130968891};
+    public static final int[] u = {16842970, 16843039, 16843296, 16843364, 2130968719, 2130968735, 2130968752, 2130968801, 2130968809, 2130968831, 2130968904, 2130968905, 2130968915, 2130968916, 2130968943, 2130968949, 2130969011};
+    public static final int[] v = {16842930, 16843126, 16843131, 16843362, 2130968899};
+    public static final int[] w = {16842901, 16842902, 16842903, 16842904, 16842906, 16842907, 16843105, 16843106, 16843107, 16843108, 16843692, 16844165, 2130968786, 2130968796, 2130968954, 2130968965};
+    public static final int[] x = {16842927, 16843072, 2130968644, 2130968721, 2130968722, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968849, 2130968850, 2130968860, 2130968879, 2130968881, 2130968882, 2130968899, 2130968945, 2130968946, 2130968947, 2130968976, 2130968977, 2130968978, 2130968979, 2130968980, 2130968981, 2130968982, 2130968983, 2130968984};
+    public static final int[] y = {16842752, 16842970, 2130968889, 2130968890, 2130968966};
+    public static final int[] z = {16842964, 2130968634, 2130968635};
+    public static final int[] A = {16842960, 16842994, 16842995};
 }

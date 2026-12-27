@@ -1,17 +1,20 @@
 package defpackage;
-public final class fp2 {
-    public static final fp2 d = new fp2(0, 0, false);
-    public final int a;
-    public final int b;
-    public final boolean c;
 
-    public fp2(int i, int i2, boolean z) {
-        this.c = z;
-        this.a = i;
-        this.b = i2;
+import java.io.IOException;
+public final class fp2 extends IOException {
+    public fp2(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fp2.<init>(int, int):void");
     }
 
-    public static fp2 a(int i) {
-        return new fp2(i, -1, false);
+    public fp2(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
+    }
+
+    public fp2(long r3, long r5, int r7, java.lang.IndexOutOfBoundsException r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fp2.<init>(long, long, int, java.lang.IndexOutOfBoundsException):void");
+    }
+
+    public fp2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
     }
 }

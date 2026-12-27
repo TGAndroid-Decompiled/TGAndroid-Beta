@@ -1,26 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class ar0 implements cxc {
-    public final byte a;
-    public final jr0 b;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class ar0 extends View {
+    public final byte a = 0;
+    public final lm2 b;
 
-    public ar0(jr0 jr0Var, byte b) {
-        this.a = b;
-        this.b = jr0Var;
+    public ar0(Activity activity) {
+        super(activity);
+        this.b = new lm2(an.M(30.0f), an.M(3.0f), ord.v0(null, ord.g5, false));
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        jr0 jr0Var = this.b;
+        lm2 lm2Var = this.b;
         switch (b) {
             case 0:
-                jr0Var.Y = (yj1) obj;
+                lm2Var.setBounds(0, 0, getWidth(), getHeight());
+                lm2Var.b(ord.v0(null, ord.g5, false));
+                lm2Var.setAlpha(255);
+                lm2Var.draw(canvas);
+                invalidate();
+                super.onDraw(canvas);
                 return;
             default:
-                cn.g3(new a30(jr0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 17));
+                int M = an.M(1.0f);
+                lm2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                lm2Var.draw(canvas);
+                invalidate();
                 return;
         }
+    }
+
+    public ar0(Context context) {
+        super(context);
+        this.b = new lm2(an.M(36.0f), an.M(2.0f), -13522392);
     }
 }

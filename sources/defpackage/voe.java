@@ -1,17 +1,29 @@
 package defpackage;
-public final class voe implements k68 {
-    public static final voe a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, new nyd(1)));
+import android.content.Context;
+public final class voe extends epe {
+    public final fpe y0;
+
+    public voe(fpe fpeVar, Context context, boolean z, int i, krd krdVar) {
+        super(i, krdVar, context, z);
+        this.y0 = fpeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void g(float f, int i, int i2) {
+        int i3;
+        boolean z;
+        super.g(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
         }
-        throw new ClassCastException();
+        if (i < i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.y0.y(i3, z);
     }
 }

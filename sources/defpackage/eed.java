@@ -1,39 +1,26 @@
 package defpackage;
 
-import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class eed implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final vwc c;
-    public final TLMethod_wallet_sendTransfer d;
-    public final String e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class eed extends TLMethod {
+    public long gift_id;
 
-    public eed(WalletEngine2 walletEngine2, vwc vwcVar, TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = vwcVar;
-        this.d = tLMethod_wallet_sendTransfer;
-        this.e = str;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.starGiftUpgradePreview.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = this.d;
-        vwc vwcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(vwcVar, tLMethod_wallet_sendTransfer, str);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(vwcVar, tLMethod_wallet_sendTransfer, str);
-                return;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(vwcVar, tLMethod_wallet_sendTransfer, str);
-                return;
-        }
+    public final String getName() {
+        return "payments.getStarGiftUpgradePreview";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1667580751);
+        outputSerializedData.writeInt64(this.gift_id);
     }
 }

@@ -1,10 +1,11 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ep9 implements Serializable {
-    public long a;
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public interface ep9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    void c(boolean z);
 }

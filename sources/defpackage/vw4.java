@@ -1,17 +1,18 @@
 package defpackage;
-
-import android.graphics.Typeface;
 public final class vw4 {
-    public final Typeface a;
+    public final String a;
     public final int b;
+    public final boolean c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public vw4(int i) {
-        this.a = null;
+    public vw4(String str, int i, boolean z, String str2, int i2, int i3) {
+        this.a = str;
         this.b = i;
-    }
-
-    public vw4(Typeface typeface) {
-        this.a = typeface;
-        this.b = 0;
+        this.c = z;
+        this.d = str2;
+        this.e = i2;
+        this.f = i3;
     }
 }

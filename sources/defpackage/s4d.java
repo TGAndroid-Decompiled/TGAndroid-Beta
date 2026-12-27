@@ -1,50 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import java.lang.ref.WeakReference;
-public final class s4d {
-    public final WeakReference a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class s4d extends TLMethod {
+    public long chat_id;
+    public boolean is_admin;
+    public TLRPC.InputUser user_id;
 
-    public s4d(View view) {
-        this.a = new WeakReference(view);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
+    @Override
+    public final String getName() {
+        return "messages.editChatAdmin";
     }
 
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(v4d v4dVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (v4dVar != null) {
-                view.animate().setListener(new fg8((Object) v4dVar, view, (byte) 23));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1470377534);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.is_admin);
     }
 }

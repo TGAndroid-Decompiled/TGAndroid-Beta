@@ -1,36 +1,36 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class wdb implements Runnable {
-    public final byte a;
-    public final zdb b;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+public final class wdb extends v71 {
+    public final krd T;
+    public String U;
+    public int V;
 
-    public wdb(zdb zdbVar, byte b) {
-        this.a = b;
-        this.b = zdbVar;
+    public wdb(Context context, krd krdVar) {
+        super(context);
+        this.T = krdVar;
+        qsd.X(this, ord.A6, krdVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, an.M(4.0f), 0, an.M(4.0f));
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        zdb zdbVar = this.b;
-        switch (b) {
-            case 0:
-                zdbVar.invalidate();
-                cn.g3(new wdb(zdbVar, (byte) 1));
-                return;
-            default:
-                ydb ydbVar = zdbVar.e;
-                if (ydbVar != null) {
-                    zdbVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((h59) ydbVar).b;
-                    RectF rectF = ProfileActivity.o7;
-                    profileActivity.r.setTranslationX(profileActivity.u2(profileActivity.Q6, profileActivity.S6));
-                    profileActivity.r.setTranslationY(profileActivity.v2(profileActivity.T6));
-                    return;
-                }
-                return;
+    public final void f(String str, int i, tab tabVar) {
+        p89 p89Var;
+        if (str == this.U && this.V == i) {
+            return;
         }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(p24.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
+        String R0 = fc.R0(i);
+        if (tabVar != null) {
+            p89Var = new p89(this, tabVar, i, (byte) 18);
+        } else {
+            p89Var = null;
+        }
+        append.append((CharSequence) w71.b(R0, p89Var, this.T, null));
+        setText(spannableStringBuilder);
+        this.U = str;
+        this.V = i;
     }
 }

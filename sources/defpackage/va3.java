@@ -1,24 +1,31 @@
 package defpackage;
-public final class va3 {
-    public final eh9 a;
-    public final boolean b;
+public final class va3 extends ji8 {
+    public final byte c;
+    public final float d;
 
-    public va3(eh9 eh9Var, boolean z) {
-        this.a = eh9Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof va3) {
-            va3 va3Var = (va3) obj;
-            if (va3Var.a.equals(this.a) && va3Var.b == this.b) {
-                return true;
-            }
+    public va3(float f, byte b) {
+        super(0, Float.valueOf(Math.max(f, 0.0f)));
+        this.c = b;
+        switch (b) {
+            case 1:
+                super(2, Float.valueOf(Math.max(f, 0.0f)));
+                this.d = Math.max(f, 0.0f);
+                return;
+            default:
+                this.d = Math.max(f, 0.0f);
+                return;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    @Override
+    public final String toString() {
+        byte b = this.c;
+        float f = this.d;
+        switch (b) {
+            case 0:
+                return "[Dash: length=" + f + "]";
+            default:
+                return "[Gap: length=" + f + "]";
+        }
     }
 }

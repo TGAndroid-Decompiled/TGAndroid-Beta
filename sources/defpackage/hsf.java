@@ -1,54 +1,45 @@
 package defpackage;
+
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class hsf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
+    public static final int a = 0;
+
+    static {
+        hsf.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
             return;
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                to6.k(bxb.i(i2, "negative size: "));
-                return;
-            }
-            a = jsf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        throw new BadParcelableException(ayb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
+
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
+    }
+
+    public static void d(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
         } else {
-            a = jsf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        fv3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = jsf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return jsf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return jsf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        to6.k(bxb.i(i2, "negative size: "));
-        return null;
     }
 }

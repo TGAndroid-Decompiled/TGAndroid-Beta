@@ -1,134 +1,96 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-public final class xo6 implements yo6 {
-    public static final Locale[] c = new Locale[0];
-    public final Locale[] a;
-    public final String b;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.tgnet.SerializedData;
+public final class xo6 {
+    public static SparseIntArray b;
+    public static final xo6 c = new xo6();
+    public final SparseArray a;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-        wo6 wo6Var = wo6.b;
-        String[] split = "en-Latn".split("-", -1);
-        if (split.length > 2) {
-            new Locale(split[0], split[1], split[2]);
-        } else if (split.length > 1) {
-            new Locale(split[0], split[1]);
-        } else if (split.length == 1) {
-            new Locale(split[0]);
-        } else {
-            to6.k("Can not parse language tag: [en-Latn]");
-        }
+    public xo6(wo6 wo6Var) {
+        SparseArray sparseArray = wo6Var.a;
+        this.a = sparseArray == null ? new SparseArray() : sparseArray;
     }
 
-    public xo6(Locale... localeArr) {
-        if (localeArr.length == 0) {
-            this.a = c;
-            this.b = "";
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < localeArr.length; i++) {
-            Locale locale = localeArr[i];
-            if (locale != null) {
-                if (!hashSet.contains(locale)) {
-                    Locale locale2 = (Locale) locale.clone();
-                    arrayList.add(locale2);
-                    sb.append(locale2.getLanguage());
-                    String country = locale2.getCountry();
-                    if (country != null && !country.isEmpty()) {
-                        sb.append('-');
-                        sb.append(locale2.getCountry());
-                    }
-                    if (i < localeArr.length - 1) {
-                        sb.append(',');
-                    }
-                    hashSet.add(locale2);
+    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
+        try {
+            SerializedData serializedData = new SerializedData(bufferedInputStream);
+            int readInt32 = serializedData.readInt32(true);
+            int i = 0;
+            if (sparseArray == null) {
+                sparseArray = new SparseArray(readInt32);
+                while (i < readInt32) {
+                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
                 }
             } else {
-                pod.j(pl4.p(i, "list[", "] is null"));
-                throw null;
+                while (i < readInt32) {
+                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
+                }
             }
+            bufferedInputStream.close();
+            return sparseArray;
+        } catch (Throwable th) {
+            try {
+                bufferedInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
-        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
-        this.b = sb.toString();
     }
 
-    @Override
-    public final String a() {
-        return this.b;
-    }
-
-    @Override
-    public final Object b() {
+    public final String a(String str) {
+        if (str != null) {
+            return (String) this.a.get(str.hashCode());
+        }
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final String b(int i, Context context, String str) {
+        String str2;
+        if (str != null) {
+            str2 = a(str);
+        } else {
+            str2 = null;
         }
-        if (!(obj instanceof xo6)) {
-            return false;
-        }
-        Locale[] localeArr = ((xo6) obj).a;
-        Locale[] localeArr2 = this.a;
-        if (localeArr2.length != localeArr.length) {
-            return false;
-        }
-        for (int i = 0; i < localeArr2.length; i++) {
-            if (!localeArr2[i].equals(localeArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final Locale get(int i) {
-        if (i >= 0) {
-            Locale[] localeArr = this.a;
-            if (i < localeArr.length) {
-                return localeArr[i];
+        if (str2 == null && i != 0) {
+            if (context != null && i != 0) {
+                SparseIntArray sparseIntArray = b;
+                if (sparseIntArray == null) {
+                    try {
+                        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
+                        SerializedData serializedData = new SerializedData(bufferedInputStream);
+                        int readInt32 = serializedData.readInt32(true);
+                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
+                        for (int i2 = 0; i2 < readInt32; i2++) {
+                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
+                        }
+                        bufferedInputStream.close();
+                        b = sparseIntArray2;
+                        sparseIntArray = sparseIntArray2;
+                    } catch (IOException e) {
+                        zwd.j(e);
+                        return null;
+                    }
+                }
+                int i3 = sparseIntArray.get(i);
+                if (i3 != 0) {
+                    return (String) this.a.get(i3);
+                }
             }
             return null;
         }
-        return null;
+        return str2;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (Locale locale : this.a) {
-            i = (i * 31) + locale.hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int i = 0;
-        while (true) {
-            Locale[] localeArr = this.a;
-            if (i < localeArr.length) {
-                sb.append(localeArr[i]);
-                if (i < localeArr.length - 1) {
-                    sb.append(',');
-                }
-                i++;
-            } else {
-                sb.append("]");
-                return sb.toString();
-            }
-        }
+    public xo6() {
+        this.a = new SparseArray();
     }
 }

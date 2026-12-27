@@ -1,102 +1,39 @@
 package defpackage;
+public final class d4e implements Runnable {
+    public final byte a;
+    public final n4e b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-public final class d4e extends c4 {
-    public static final Parcelable.Creator<d4e> CREATOR = new u0e((byte) 24);
-    public final w5e a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public d4e(w5e w5eVar, int i, int i2, int i3) {
-        this.a = w5eVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public final void b(qj1 qj1Var) {
-        w5e w5eVar = this.a;
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
-                        return;
-                    }
-                    qj1Var.d(w5eVar);
-                    return;
-                }
-                qj1Var.c(w5eVar);
-                return;
-            }
-            qj1Var.b(w5eVar);
-            return;
-        }
-        qj1Var.a(w5eVar);
-    }
-
-    public final String toString() {
-        String str;
-        String str2;
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = Integer.toString(i);
-                    } else {
-                        str = "OUTPUT_CLOSED";
-                    }
-                } else {
-                    str = "INPUT_CLOSED";
-                }
-            } else {
-                str = "CHANNEL_CLOSED";
-            }
-        } else {
-            str = "CHANNEL_OPENED";
-        }
-        int i2 = this.c;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        str2 = Integer.toString(i2);
-                    } else {
-                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
-                    }
-                } else {
-                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
-                }
-            } else {
-                str2 = "CLOSE_REASON_DISCONNECTED";
-            }
-        } else {
-            str2 = "CLOSE_REASON_NORMAL";
-        }
-        StringBuilder m = bxb.m("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
-        m.append(str2);
-        m.append(", appErrorCode=");
-        m.append(this.d);
-        m.append("]");
-        return m.toString();
+    public d4e(n4e n4eVar, byte b) {
+        this.a = b;
+        this.b = n4eVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 2, this.a, i);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        nlf.s(parcel, r);
+    public final void run() {
+        xh6 xh6Var;
+        byte b = this.a;
+        n4e n4eVar = this.b;
+        switch (b) {
+            case 0:
+                n4eVar.S = null;
+                n4eVar.j();
+                return;
+            default:
+                long j = n4eVar.b;
+                if (!n4eVar.d && n4eVar.y > 0.0f && (xh6Var = (xh6) n4eVar.r.getLayoutManager()) != null && xh6Var.M0() >= n4eVar.s.c.size() - 3) {
+                    if (n4eVar.i()) {
+                        n4eVar.j();
+                        return;
+                    }
+                    u2e u2eVar = kq7.w1(n4eVar.a).m4;
+                    long j2 = -j;
+                    if (!u2eVar.f(j2)) {
+                        u2eVar.p(j2);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,85 +1,1389 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.util.TypedValue;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class ns5 extends EditTextBoldCursor {
-    public final TextPaint Q1;
-    public String R1;
-    public final Rect S1;
+import android.text.TextUtils;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public class ns5 extends View {
+    public final int[] A0;
+    public final oi B0;
+    public ValueAnimator C0;
+    public float D0;
+    public final p71 E0;
+    public final Rect F0;
+    public final RectF G0;
+    public float H;
+    public final RectF H0;
+    public float I;
+    protected final Path I0;
+    public final Paint J;
+    public float J0;
+    public CharSequence K;
+    public float K0;
+    public final hp L;
+    public float L0;
+    public boolean M;
+    public float M0;
+    public final TextPaint N;
+    public boolean N0;
+    public Layout.Alignment O;
+    public boolean O0;
+    public StaticLayout P;
+    public boolean P0;
+    public wn Q;
+    private Path Q0;
+    public float R;
+    public float R0;
+    public float S;
+    public Paint S0;
+    public float T;
+    public Paint T0;
+    public final mj6 U;
+    public LinearGradient U0;
+    public float V;
+    public Matrix V0;
+    public float W;
+    public LinearGradient W0;
+    public long X0;
+    public t08 Y0;
+    public RenderNode Z0;
+    public byte a;
+    public boolean a0;
+    public float a1;
+    public float b;
+    public boolean b0;
+    public final int[] b1;
+    public float c;
+    public boolean c0;
+    public final int[] c1;
+    public long d;
+    public final go d0;
+    public Paint d1;
+    public boolean e;
+    public e4a e0;
+    public Paint e1;
+    public final boolean f;
+    public Paint f0;
+    public Paint f1;
+    public Drawable g0;
+    public Paint g1;
+    public int h;
+    public float h0;
+    public Paint h1;
+    public int i0;
+    private final Path i1;
+    public int j0;
+    public float j1;
+    public int k0;
+    public float k1;
+    public boolean l0;
+    public float l1;
+    public float m0;
+    public final RectF m1;
+    public Drawable n;
+    public float n0;
+    public qj6 n1;
+    public int o0;
+    public eo0 p0;
+    public final float q0;
+    public boolean r;
+    public final float r0;
+    public boolean s;
+    public final float s0;
+    public final float t0;
+    public Runnable u0;
+    public View v0;
+    public float w;
+    public float w0;
+    public final RectF x;
+    public float x0;
+    public float y;
+    public float y0;
+    public float z0;
 
-    public ns5(Context context) {
+    public ns5(Context context, int i) {
         super(context);
+        this.b = 0.5f;
+        this.c = 0.0f;
+        this.d = 3500L;
+        this.e = true;
+        this.f = true;
+        this.h = -1;
+        this.s = true;
+        this.w = an.M(8.0f);
+        this.x = new RectF(an.M(11.0f), an.M(6.0f), an.M(11.0f), an.M(7.0f));
+        this.y = an.M(2.0f);
+        this.H = an.M(7.0f);
+        this.I = an.M(6.0f);
+        Paint paint = new Paint(1);
+        this.J = paint;
         TextPaint textPaint = new TextPaint(1);
-        this.Q1 = textPaint;
-        this.S1 = new Rect();
-        textPaint.setColor(d7c.v0(null, d7c.B6, false));
+        this.N = textPaint;
+        this.O = Layout.Alignment.ALIGN_NORMAL;
+        this.U = new mj6();
+        this.a0 = true;
+        this.b0 = true;
+        d93 d93Var = d93.h;
+        this.d0 = new go(350L, this, d93Var);
+        this.i0 = an.M(2.0f);
+        this.q0 = an.O(4.0f);
+        this.r0 = an.O(4.0f);
+        this.s0 = an.O(5.0f);
+        this.t0 = an.O(2.0f);
+        this.w0 = Float.NaN;
+        this.A0 = new int[2];
+        this.B0 = new oi(this, (byte) 4);
+        this.D0 = 1.0f;
+        this.E0 = new p71(this, 2.0f, 5.0f);
+        this.F0 = new Rect();
+        this.G0 = new RectF();
+        this.H0 = new RectF();
+        this.I0 = new Path();
+        this.O0 = true;
+        this.a1 = -1.0f;
+        this.b1 = new int[2];
+        this.c1 = new int[2];
+        this.i1 = new Path();
+        this.k1 = an.O(2.5f);
+        this.l1 = an.O(4.0f);
+        this.m1 = new RectF();
+        this.a = i;
+        paint.setColor(-433575896);
+        paint.setPathEffect(new CornerPathEffect(this.w));
+        hp hpVar = new hp(true, true, false);
+        this.L = hpVar;
+        hpVar.n(0.4f, 320L, d93Var);
+        hpVar.setCallback(this);
+        x(14.0f);
+        hpVar.u(-1);
+        textPaint.setColor(-1);
     }
 
-    public String getHintText() {
-        return this.R1;
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        float measureText;
-        Rect rect;
-        Canvas canvas2;
-        if (this.R1 != null && length() < this.R1.length()) {
-            int i = 0;
-            float f = 0.0f;
-            while (i < this.R1.length()) {
-                int length = length();
-                TextPaint textPaint = this.Q1;
-                if (i < length) {
-                    measureText = getPaint().measureText(getText(), i, i + 1);
+    public static int a(CharSequence charSequence, TextPaint textPaint) {
+        if (TextUtils.indexOf(charSequence, '\n') >= 0) {
+            return Integer.MAX_VALUE;
+        }
+        int length = charSequence.length() / 2;
+        float f = 0.0f;
+        int i = 0;
+        int i2 = -1;
+        float f2 = 0.0f;
+        float f3 = Float.MAX_VALUE;
+        float f4 = 0.0f;
+        while (i < 10) {
+            while (length > 0 && length < charSequence.length() && charSequence.charAt(length) != ' ') {
+                length += i2;
+            }
+            f4 = h(charSequence.subSequence(0, length), textPaint);
+            f2 = h(an.q1(charSequence.subSequence(length, charSequence.length())), textPaint);
+            if (f4 != f || f2 != f3) {
+                if (f4 < f2) {
+                    length++;
+                    i2 = 1;
                 } else {
-                    measureText = textPaint.measureText(this.R1, i, i + 1);
+                    length--;
+                    i2 = -1;
                 }
-                if (i < length()) {
-                    f += measureText;
-                    canvas2 = canvas;
-                } else {
-                    int color = textPaint.getColor();
-                    canvas.save();
-                    String str = this.R1;
-                    textPaint.getTextBounds(str, 0, str.length(), this.S1);
-                    B(i);
-                    canvas2 = canvas;
-                    canvas2.drawText(this.R1, i, i + 1, f, (rect.height() + getHeight()) / 2.0f, (Paint) textPaint);
-                    f += measureText;
-                    canvas2.restore();
-                    textPaint.setColor(color);
+                if (length <= 0 || length >= charSequence.length()) {
+                    break;
                 }
                 i++;
-                canvas = canvas2;
+                f = f4;
+                f3 = f2;
+            } else {
+                break;
             }
         }
-        super.onDraw(canvas);
+        return (int) Math.ceil(Math.max(f4, f2));
+    }
+
+    public static CharSequence b(CharSequence charSequence, TextPaint textPaint) {
+        int i;
+        if (TextUtils.indexOf(charSequence, '\n') < 0) {
+            int length = charSequence.length() / 2;
+            float f = Float.MAX_VALUE;
+            int i2 = 0;
+            int i3 = -1;
+            int i4 = -1;
+            float f2 = 0.0f;
+            float f3 = Float.MAX_VALUE;
+            while (i2 < 10) {
+                while (length > 0 && length < charSequence.length() && charSequence.charAt(length) != ' ') {
+                    length += i3;
+                }
+                float h = h(charSequence.subSequence(0, length), textPaint);
+                float h2 = h(an.q1(charSequence.subSequence(length, charSequence.length())), textPaint);
+                if (length > 0 && length < charSequence.length() && Math.max(h, h2) < f) {
+                    f = Math.max(h, h2);
+                    i4 = length;
+                }
+                if (h != f2 || h2 != f3) {
+                    if (h < h2) {
+                        length++;
+                        i = 1;
+                    } else {
+                        length--;
+                        i = -1;
+                    }
+                    if (length <= 0 || length >= charSequence.length()) {
+                        break;
+                    }
+                    i2++;
+                    f2 = h;
+                    i3 = i;
+                    f3 = h2;
+                } else {
+                    break;
+                }
+            }
+            if (i4 >= 0) {
+                return TextUtils.concat(an.q1(charSequence.subSequence(0, i4)), "\n", an.q1(charSequence.subSequence(i4, charSequence.length())));
+            }
+        }
+        return charSequence;
+    }
+
+    private int getTextMaxWidth() {
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        RectF rectF = this.x;
+        int i = measuredWidth - ((int) (rectF.left + rectF.right));
+        int i2 = this.h;
+        if (i2 > 0) {
+            i = Math.min(i2, i);
+        }
+        return Math.max(0, i);
+    }
+
+    public static float h(CharSequence charSequence, TextPaint textPaint) {
+        int spanStart;
+        int spanEnd;
+        CharSequence charSequence2;
+        float f = 0.0f;
+        if (charSequence == null) {
+            return 0.0f;
+        }
+        if (!(charSequence instanceof Spanned)) {
+            return textPaint.measureText(charSequence.toString());
+        }
+        Spanned spanned = (Spanned) charSequence;
+        ice[] iceVarArr = (ice[]) spanned.getSpans(0, charSequence.length(), ice.class);
+        ReplacementSpan[] replacementSpanArr = (ReplacementSpan[]) spanned.getSpans(0, charSequence.length(), ReplacementSpan.class);
+        int i = 0;
+        int i2 = 0;
+        while (i < replacementSpanArr.length) {
+            ReplacementSpan replacementSpan = replacementSpanArr[i];
+            TextPaint textPaint2 = textPaint;
+            i2 = (int) (Math.max(0.0f, replacementSpan.getSize(textPaint2, charSequence2, spanStart, spanEnd, textPaint.getFontMetricsInt()) - textPaint2.measureText(spanned, spanned.getSpanStart(replacementSpan), spanned.getSpanEnd(replacementSpan))) + i2);
+            i++;
+            textPaint = textPaint2;
+            charSequence = charSequence;
+        }
+        CharSequence charSequence3 = charSequence;
+        TextPaint textPaint3 = textPaint;
+        if (iceVarArr != null && iceVarArr.length != 0) {
+            int i3 = 0;
+            for (int i4 = 0; i4 < iceVarArr.length; i4++) {
+                int spanStart2 = spanned.getSpanStart(iceVarArr[i4]);
+                int spanEnd2 = spanned.getSpanEnd(iceVarArr[i4]);
+                int max = Math.max(i3, spanStart2);
+                if (max - i3 > 0) {
+                    f += textPaint3.measureText(spanned, i3, max);
+                }
+                i3 = Math.max(max, spanEnd2);
+                if (i3 - max > 0) {
+                    Typeface typeface = textPaint3.getTypeface();
+                    textPaint3.setTypeface(iceVarArr[i4].a);
+                    textPaint3.setTypeface(typeface);
+                    f = textPaint3.measureText(spanned, max, i3) + f;
+                }
+            }
+            int max2 = Math.max(i3, charSequence3.length());
+            if (max2 - i3 > 0) {
+                f += textPaint3.measureText(spanned, i3, max2);
+            }
+            return f + i2;
+        }
+        return textPaint3.measureText(charSequence3.toString()) + i2;
+    }
+
+    public final void A(View view, boolean z) {
+        boolean z2;
+        if (this.c0 && this.v0 == view) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.v0 = view;
+        this.w0 = Float.NaN;
+        B();
+        if (!z2) {
+            y();
+            if (!z) {
+                this.d0.a(true);
+            }
+        }
+    }
+
+    public final void B() {
+        float f;
+        float f2;
+        if (getParent() instanceof View) {
+            if (this.v0 != null || !Float.isNaN(this.w0)) {
+                if (!isLaidOut()) {
+                    post(new oi(this, (byte) 5));
+                    return;
+                }
+                View view = this.v0;
+                if (view != null) {
+                    int[] iArr = this.A0;
+                    view.getLocationInWindow(iArr);
+                    ((View) getParent()).getLocationInWindow(iArr);
+                    float f3 = iArr[0] - iArr[0];
+                    float f4 = iArr[1] - iArr[1];
+                    int width = this.v0.getWidth();
+                    int height = this.v0.getHeight();
+                    float f5 = f3 + this.z0;
+                    byte b = this.a;
+                    if (b != 0) {
+                        float f6 = this.y0;
+                        if (b != 1) {
+                            if (b != 2) {
+                                f = (width / 2.0f) + f5;
+                                f2 = f4 - f6;
+                            } else {
+                                f = f5 - f6;
+                            }
+                        } else {
+                            f = (width / 2.0f) + f5;
+                            f2 = f4 + height + f6;
+                        }
+                    } else {
+                        f = this.y0 + f5 + width;
+                    }
+                    f2 = f4 + (height / 2.0f);
+                } else {
+                    f = this.w0;
+                    f2 = this.x0;
+                }
+                byte b2 = this.a;
+                if (b2 != 0) {
+                    if (b2 != 1) {
+                        if (b2 != 2) {
+                            setTranslationY(f2 - ((getHeight() + getTop()) - getPaddingBottom()));
+                            q(0.0f, (f - getLeft()) - getPaddingLeft());
+                            return;
+                        }
+                        setTranslationX(f - ((getWidth() + getLeft()) - getPaddingRight()));
+                        q(0.0f, (f2 - getTop()) - getPaddingTop());
+                        return;
+                    }
+                    setTranslationY(f2 - (getPaddingTop() + getTop()));
+                    q(0.0f, (f - getLeft()) - getPaddingLeft());
+                    return;
+                }
+                setTranslationX(f - (getPaddingLeft() + getLeft()));
+                q(0.0f, (f2 - getTop()) - getPaddingTop());
+            }
+        }
+    }
+
+    public void c(Canvas canvas, float f) {
+        int[] iArr;
+        int[] iArr2;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        if (this.Y0 != null && Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && this.Y0.getWidth() > 0 && getWidth() > 0) {
+            Rect rect = this.F0;
+            if (!rect.isEmpty()) {
+                float O = an.O(12.0f);
+                RenderNode renderNode = this.Z0;
+                if (renderNode == null) {
+                    renderNode = new RenderNode("hintFrosted");
+                    this.Z0 = renderNode;
+                }
+                if (this.a1 != O) {
+                    this.a1 = O;
+                    renderNode.setRenderEffect(RenderEffect.createBlurEffect(O, O, Shader.TileMode.CLAMP));
+                }
+                int i5 = ((int) (O * 2.0f)) + 1;
+                int i6 = rect.left - i5;
+                int i7 = rect.top - i5;
+                int i8 = i5 << 1;
+                int width = rect.width() + i8;
+                int height = rect.height() + i8;
+                this.Y0.getLocationInWindow(this.b1);
+                getLocationInWindow(this.c1);
+                this.Z0.setPosition(0, 0, width, height);
+                RecordingCanvas beginRecording = this.Z0.beginRecording(width, height);
+                beginRecording.drawColor(ord.v0(null, ord.X5, false));
+                beginRecording.translate((iArr[0] - iArr2[0]) - i6, (iArr[1] - iArr2[1]) - i7);
+                this.Y0.draw(beginRecording);
+                this.Z0.endRecording();
+                if (this.d1 == null) {
+                    this.d1 = new Paint(1);
+                    Paint paint = new Paint();
+                    this.e1 = paint;
+                    paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+                    this.f1 = new Paint(1);
+                    Paint paint2 = new Paint(1);
+                    this.g1 = paint2;
+                    paint2.setStyle(Paint.Style.STROKE);
+                    this.h1 = new Paint(1);
+                }
+                Path path = this.i1;
+                path.rewind();
+                float f5 = this.w;
+                Path.Direction direction = Path.Direction.CW;
+                RectF rectF = this.G0;
+                path.addRoundRect(rectF, f5, f5, direction);
+                byte b = this.a;
+                if (b != 1) {
+                    if (b != 3) {
+                        i3 = height;
+                        i4 = i6;
+                        i2 = i7;
+                        i = width;
+                        f4 = 255.0f;
+                        this.h1.setPathEffect(null);
+                        this.h1.setColor(16777216);
+                        this.h1.setShadowLayer(an.O(8.0f), 0.0f, an.O(4.0f), ord.q1(f, 520093696));
+                        canvas.drawPath(this.i1, this.h1);
+                        this.d1.setPathEffect(null);
+                        this.d1.setColor(-16777216);
+                        this.d1.setAlpha((int) (f * f4));
+                        int i9 = i4;
+                        float f6 = i9;
+                        int i10 = i2;
+                        float f7 = i10;
+                        float f8 = i9 + i;
+                        float f9 = i10 + i3;
+                        int saveLayer = canvas.saveLayer(f6, f7, f8, f9, null);
+                        canvas.drawPath(this.i1, this.d1);
+                        canvas.saveLayer(f6, f7, f8, f9, this.e1);
+                        canvas.translate(f6, f7);
+                        canvas.drawRenderNode(this.Z0);
+                        canvas.restoreToCount(saveLayer);
+                        this.f1.setPathEffect(null);
+                        this.f1.setColor(ord.q1(f, Integer.MIN_VALUE));
+                        canvas.drawPath(this.i1, this.f1);
+                        this.g1.setStrokeWidth(an.O(0.66f) * 2.0f);
+                        this.g1.setColor(ord.q1(f, 536870911));
+                        canvas.save();
+                        canvas.clipPath(this.i1);
+                        canvas.drawPath(this.i1, this.g1);
+                        canvas.restore();
+                        d(canvas);
+                        return;
+                    }
+                    f2 = rectF.bottom;
+                    f3 = 1.0f;
+                } else {
+                    f2 = rectF.top;
+                    f3 = -1.0f;
+                }
+                float f10 = this.J0;
+                float f11 = this.I;
+                float f12 = (f3 * f11) + f2;
+                f4 = 255.0f;
+                float f13 = this.H;
+                float f14 = f10 - f13;
+                float f15 = f10 + f13;
+                i = width;
+                float f16 = f3;
+                i2 = i7;
+                float hypot = (float) Math.hypot(f13, f11);
+                float f17 = this.H / hypot;
+                float f18 = this.I / hypot;
+                float f19 = hypot / 2.0f;
+                float min = Math.min(this.l1, f19);
+                float min2 = Math.min(this.k1, f19);
+                Path path2 = new Path();
+                i3 = height;
+                float f20 = f14 - min;
+                path2.moveTo(f20, f2);
+                float f21 = f17 * min;
+                i4 = i6;
+                float f22 = f18 * f16;
+                float f23 = (f22 * min) + f2;
+                path2.quadTo(f14, f2, f14 + f21, f23);
+                float f24 = f17 * min2;
+                float f25 = f12 - (f22 * min2);
+                path2.lineTo(f10 - f24, f25);
+                path2.quadTo(f10, f12, f24 + f10, f25);
+                path2.lineTo(f15 - f21, f23);
+                float f26 = min + f15;
+                path2.quadTo(f15, f2, f26, f2);
+                path2.lineTo(f26, f2 - (an.O(2.0f) * f16));
+                path2.lineTo(f20, f2 - (an.O(2.0f) * f16));
+                path2.close();
+                path.op(path2, Path.Op.UNION);
+                this.h1.setPathEffect(null);
+                this.h1.setColor(16777216);
+                this.h1.setShadowLayer(an.O(8.0f), 0.0f, an.O(4.0f), ord.q1(f, 520093696));
+                canvas.drawPath(this.i1, this.h1);
+                this.d1.setPathEffect(null);
+                this.d1.setColor(-16777216);
+                this.d1.setAlpha((int) (f * f4));
+                int i92 = i4;
+                float f62 = i92;
+                int i102 = i2;
+                float f72 = i102;
+                float f82 = i92 + i;
+                float f92 = i102 + i3;
+                int saveLayer2 = canvas.saveLayer(f62, f72, f82, f92, null);
+                canvas.drawPath(this.i1, this.d1);
+                canvas.saveLayer(f62, f72, f82, f92, this.e1);
+                canvas.translate(f62, f72);
+                canvas.drawRenderNode(this.Z0);
+                canvas.restoreToCount(saveLayer2);
+                this.f1.setPathEffect(null);
+                this.f1.setColor(ord.q1(f, Integer.MIN_VALUE));
+                canvas.drawPath(this.i1, this.f1);
+                this.g1.setStrokeWidth(an.O(0.66f) * 2.0f);
+                this.g1.setColor(ord.q1(f, 536870911));
+                canvas.save();
+                canvas.clipPath(this.i1);
+                canvas.drawPath(this.i1, this.g1);
+                canvas.restore();
+                d(canvas);
+                return;
+            }
+        }
+        eo0 eo0Var = this.p0;
+        if (eo0Var != null) {
+            eo0Var.setAlpha(Math.max(1, (int) (f * 255.0f)));
+            this.p0.draw(canvas);
+            d(canvas);
+            return;
+        }
+        int i11 = this.o0;
+        Paint paint3 = this.J;
+        if (i11 != 0) {
+            paint3.setShadowLayer(this.m0, 0.0f, this.n0, ord.q1(f, i11));
+        }
+        int alpha = paint3.getAlpha();
+        paint3.setAlpha((int) (alpha * f));
+        canvas.drawPath(this.I0, paint3);
+        paint3.setAlpha(alpha);
+        d(canvas);
+    }
+
+    public final void d(Canvas canvas) {
+        if (this.P0) {
+            int M = an.M(64.0f);
+            float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.X0) % 4000)) / 4000.0f;
+            float f = ayb.f(this.L0 * 4.0f, M << 1, currentTimeMillis, -M);
+            this.V0.reset();
+            this.V0.postTranslate(this.G0.left + f, 0.0f);
+            this.U0.setLocalMatrix(this.V0);
+            this.W0.setLocalMatrix(this.V0);
+            canvas.drawPath(this.I0, this.S0);
+            canvas.drawPath(this.Q0, this.T0);
+            invalidate();
+        }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    public void dispatchDraw(Canvas canvas) {
+        boolean z;
+        float c;
+        float f;
+        RectF rectF;
+        RectF rectF2;
+        boolean z2;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        ns5 ns5Var;
+        RectF rectF3;
+        float f6;
+        float f7;
+        float f8;
+        float f9;
+        Canvas canvas2;
+        Drawable drawable;
+        float f10;
+        int paddingBottom;
+        int paddingRight;
+        if (!this.M || this.P != null) {
+            if (this.c0 && !this.O0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            float e = this.d0.e(z);
+            if (this.O0) {
+                this.O0 = false;
+                invalidate();
+            }
+            if (e <= 0.0f) {
+                eo0 eo0Var = this.p0;
+                if (eo0Var != null) {
+                    eo0Var.setAlpha(0);
+                    return;
+                }
+                return;
+            }
+            boolean z3 = this.M;
+            hp hpVar = this.L;
+            if (z3) {
+                c = this.S;
+            } else {
+                c = hpVar.c();
+            }
+            if (this.M) {
+                f = this.T;
+            } else {
+                f = hpVar.e;
+            }
+            if (this.r) {
+                if (this.n == null) {
+                    Drawable mutate = getContext().getResources().getDrawable(2131232250).mutate();
+                    this.n = mutate;
+                    mutate.setColorFilter(new PorterDuffColorFilter(2113929215, PorterDuff.Mode.MULTIPLY));
+                }
+                c += this.y + this.n.getIntrinsicWidth();
+                f = Math.max(this.n.getIntrinsicHeight(), f);
+            }
+            if (this.g0 != null) {
+                c += this.j0 + this.i0;
+                f = Math.max(this.k0, f);
+            }
+            float f11 = c;
+            RectF rectF4 = this.x;
+            float f12 = rectF4.left + f11 + rectF4.right;
+            float f13 = rectF4.top + f + rectF4.bottom;
+            boolean z4 = this.N0;
+            RectF rectF5 = this.G0;
+            if (z4 && Math.abs(f12 - this.L0) <= 0.1f && Math.abs(f13 - this.M0) <= 0.1f) {
+                ns5Var = this;
+                rectF = rectF4;
+                f6 = f13;
+                rectF3 = rectF5;
+                f5 = f11;
+            } else {
+                Path path = this.I0;
+                this.L0 = f12;
+                this.M0 = f13;
+                rectF = rectF4;
+                e(path, f12, f13, 0.0f, rectF5, this.F0);
+                if (this.p0 == null) {
+                    rectF2 = rectF5;
+                    f3 = f12;
+                    f4 = f13;
+                    f5 = f11;
+                } else {
+                    int round = Math.round(this.I);
+                    int round2 = Math.round(rectF5.left);
+                    int round3 = Math.round(rectF5.top);
+                    int round4 = Math.round(rectF5.right);
+                    int round5 = Math.round(rectF5.bottom);
+                    byte b = this.a;
+                    rectF2 = rectF5;
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b != 2) {
+                                round5 += round;
+                            } else {
+                                round4 += round;
+                            }
+                        } else {
+                            round3 -= round;
+                        }
+                    } else {
+                        round2 -= round;
+                    }
+                    if (b != 0 && b != 2) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    eo0 eo0Var2 = this.p0;
+                    if (z2) {
+                        f2 = this.K0;
+                    } else {
+                        f2 = this.J0;
+                    }
+                    float f14 = round;
+                    f3 = f12;
+                    do0 do0Var = eo0Var2.V;
+                    int i = do0Var.n;
+                    f4 = f13;
+                    float f15 = this.q0;
+                    f5 = f11;
+                    float f16 = this.r0;
+                    if (i != b || do0Var.o != f2 || do0Var.p != f14 || do0Var.q != f15 || do0Var.r != f16) {
+                        do0Var.n = b;
+                        do0Var.o = f2;
+                        do0Var.p = f14;
+                        do0Var.q = f15;
+                        do0Var.r = f16;
+                        do0Var.a();
+                        eo0Var2.o();
+                        eo0Var2.invalidateSelf();
+                    }
+                    this.p0.setBounds(round2, round3, round4, round5);
+                }
+                if (this.P0) {
+                    rectF3 = rectF2;
+                    f6 = f4;
+                    e(this.Q0, f3, f6, this.R0, this.H0, null);
+                    ns5Var = this;
+                } else {
+                    ns5Var = this;
+                    rectF3 = rectF2;
+                    f6 = f4;
+                }
+            }
+            if (ns5Var.f) {
+                f7 = e;
+            } else {
+                f7 = 1.0f;
+            }
+            canvas.save();
+            if (e < 1.0f && ns5Var.e) {
+                float V1 = an.V1(0.75f, 1.0f, e);
+                canvas.scale(V1, V1, ns5Var.J0, ns5Var.K0);
+            }
+            float a = ns5Var.E0.a(0.025f);
+            if (a != 1.0f) {
+                canvas.scale(a, a, ns5Var.J0, ns5Var.K0);
+            }
+            if (ns5Var.D0 != 1.0f) {
+                byte b2 = ns5Var.a;
+                int i2 = -1;
+                if (b2 != 3) {
+                    if (b2 == 1) {
+                        paddingBottom = ns5Var.getPaddingTop();
+                    } else {
+                        if (b2 == 0) {
+                            paddingRight = ns5Var.getPaddingLeft();
+                        } else {
+                            paddingRight = ns5Var.getPaddingRight();
+                        }
+                        float max = (ns5Var.D0 - 1.0f) * Math.max(paddingRight, an.M(24.0f));
+                        if (ns5Var.a != 0) {
+                            i2 = 1;
+                        }
+                        canvas.translate(max * i2, 0.0f);
+                    }
+                } else {
+                    paddingBottom = ns5Var.getPaddingBottom();
+                }
+                float max2 = (ns5Var.D0 - 1.0f) * Math.max(paddingBottom, an.M(24.0f));
+                if (ns5Var.a != 1) {
+                    i2 = 1;
+                }
+                canvas.translate(0.0f, max2 * i2);
+            }
+            RectF rectF6 = an.P;
+            rectF6.set(rectF3);
+            float f17 = -ns5Var.I;
+            rectF6.inset(f17, f17);
+            ns5Var.c(canvas, f7);
+            e4a e4aVar = ns5Var.e0;
+            if (e4aVar != null) {
+                e4aVar.setAlpha((int) (f7 * 255.0f));
+                ns5Var.e0.setBounds(ns5Var.F0);
+                ns5Var.e0.draw(canvas);
+            }
+            float f18 = ((rectF3.top + rectF.top) + (rectF3.bottom - rectF.bottom)) / 2.0f;
+            Drawable drawable2 = ns5Var.g0;
+            if (drawable2 != null) {
+                if (ns5Var.l0) {
+                    float f19 = (rectF.left / 2.0f) + 0.0f + rectF3.left;
+                    float f20 = ns5Var.h0 + f18;
+                    float f21 = ns5Var.k0 / 2.0f;
+                    f8 = 255.0f;
+                    drawable2.setBounds((int) f19, (int) (f20 - f21), (int) (f19 + ns5Var.j0), (int) (f21 + f20));
+                    f10 = ns5Var.j0 + ns5Var.i0 + 0.0f;
+                } else {
+                    f8 = 255.0f;
+                    float f22 = (0.0f + rectF3.right) - (rectF.right / 2.0f);
+                    float f23 = ns5Var.h0 + f18;
+                    float f24 = ns5Var.k0 / 2.0f;
+                    drawable2.setBounds((int) (f22 - ns5Var.j0), (int) (f23 - f24), (int) f22, (int) (f24 + f23));
+                    f10 = 0.0f;
+                }
+                ns5Var.g0.setAlpha((int) (f7 * f8));
+                ns5Var.g0.draw(canvas);
+                f9 = f10;
+            } else {
+                f8 = 255.0f;
+                f9 = 0.0f;
+            }
+            if (ns5Var.M) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, ns5Var.getWidth(), Math.max(ns5Var.getHeight(), f6), (int) (f7 * f8), 31);
+                float f25 = ((f9 + rectF3.left) + rectF.left) - ns5Var.R;
+                ns5Var.V = f25;
+                float f26 = f18 - (ns5Var.T / 2.0f);
+                ns5Var.W = f26;
+                canvas2.translate(f25, f26);
+                if (ns5Var.U.g(canvas2)) {
+                    ns5Var.invalidate();
+                }
+                ns5Var.P.draw(canvas2);
+                ao.drawAnimatedEmojis(canvas2, ns5Var.P, ns5Var.Q, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+                CharSequence charSequence = ns5Var.K;
+                if (charSequence != null) {
+                    hpVar.t(charSequence, ns5Var.c0, true);
+                    ns5Var.K = null;
+                }
+                float f27 = rectF3.left;
+                float f28 = rectF.left;
+                float f29 = ns5Var.T / 2.0f;
+                hpVar.setBounds((int) (f9 + f27 + f28), (int) (f18 - f29), (int) (f27 + f28 + f5), (int) (f29 + f18));
+                hpVar.C = (int) (f7 * f8);
+                hpVar.draw(canvas2);
+            }
+            if (ns5Var.r) {
+                if (ns5Var.n == null) {
+                    Drawable mutate2 = ns5Var.getContext().getResources().getDrawable(2131232250).mutate();
+                    ns5Var.n = mutate2;
+                    mutate2.setColorFilter(new PorterDuffColorFilter(2113929215, PorterDuff.Mode.MULTIPLY));
+                }
+                ns5Var.n.setAlpha((int) (f7 * f8));
+                ns5Var.n.setBounds((int) ((rectF3.right - (rectF.right * 0.66f)) - drawable.getIntrinsicWidth()), (int) (rectF3.centerY() - (ns5Var.n.getIntrinsicHeight() / 2.0f)), (int) (rectF3.right - (rectF.right * 0.66f)), (int) ((ns5Var.n.getIntrinsicHeight() / 2.0f) + rectF3.centerY()));
+                ns5Var.n.draw(canvas2);
+            }
+            canvas2.restore();
+        }
+    }
+
+    public final void e(Path path, float f, float f2, float f3, RectF rectF, Rect rect) {
+        float f4;
+        float f5 = f / 2.0f;
+        float f6 = f2 / 2.0f;
+        float min = Math.min(this.w, Math.min(f5, f6));
+        byte b = this.a;
+        if (b != 1 && b != 3) {
+            float i = Utilities.i(an.Y1(this.b, getPaddingTop(), getMeasuredHeight() - getPaddingBottom()) + this.c, getMeasuredHeight() - getPaddingBottom(), getPaddingTop());
+            float min2 = Math.min(Math.max(getPaddingTop(), i - f6) + f2, getMeasuredHeight() - getPaddingBottom());
+            float f7 = min2 - f2;
+            float f8 = this.H;
+            f4 = Utilities.i(i, (min2 - min) - f8, f7 + min + f8);
+            if (this.a == 0) {
+                rectF.set(getPaddingLeft() + this.I, f7, getPaddingLeft() + this.I + f, min2);
+            } else {
+                rectF.set(((getMeasuredWidth() - getPaddingRight()) - this.I) - f, f7, (getMeasuredWidth() - getPaddingRight()) - this.I, min2);
+            }
+        } else {
+            float i2 = Utilities.i(an.Y1(this.b, getPaddingLeft(), getMeasuredWidth() - getPaddingRight()) + this.c, getMeasuredWidth() - getPaddingRight(), getPaddingLeft());
+            float min3 = Math.min(Math.max(getPaddingLeft(), i2 - f5) + f, getMeasuredWidth() - getPaddingRight());
+            float f9 = min3 - f;
+            float f10 = this.H;
+            float i3 = Utilities.i(i2, (min3 - min) - f10, f9 + min + f10);
+            if (this.a == 1) {
+                rectF.set(f9, getPaddingTop() + this.I, min3, getPaddingTop() + this.I + f2);
+            } else {
+                rectF.set(f9, ((getMeasuredHeight() - this.I) - getPaddingBottom()) - f2, min3, (getMeasuredHeight() - this.I) - getPaddingBottom());
+            }
+            f4 = i3;
+        }
+        float f11 = -f3;
+        rectF.inset(f11, f11);
+        if (rect != null) {
+            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        }
+        path.rewind();
+        boolean z = this.s;
+        float f12 = rectF.left;
+        RectF rectF2 = this.m1;
+        if (z) {
+            path.moveTo(f12, rectF.bottom);
+        } else {
+            float f13 = rectF.bottom;
+            float f14 = min * 2.0f;
+            rectF2.set(f12, f13 - f14, f14 + f12, f13);
+            path.arcTo(rectF2, 90.0f, 90.0f);
+        }
+        if (this.a == 0) {
+            path.lineTo(rectF.left, this.H + f4 + an.M(2.0f));
+            path.lineTo(rectF.left, this.H + f4);
+            path.lineTo(rectF.left - this.I, an.M(1.0f) + f4);
+            float f15 = rectF.left - this.I;
+            this.J0 = f15;
+            this.K0 = f4;
+            path.lineTo(f15, f4 - an.M(1.0f));
+            path.lineTo(rectF.left, f4 - this.H);
+            path.lineTo(rectF.left, (f4 - this.H) - an.M(2.0f));
+            if (rect != null) {
+                rect.left = (int) (rect.left - this.I);
+            }
+        }
+        boolean z2 = this.s;
+        float f16 = rectF.left;
+        if (z2) {
+            path.lineTo(f16, rectF.top);
+        } else {
+            float f17 = rectF.top;
+            float f18 = min * 2.0f;
+            rectF2.set(f16, f17, f16 + f18, f18 + f17);
+            path.arcTo(rectF2, 180.0f, 90.0f);
+        }
+        if (this.a == 1) {
+            path.lineTo((f4 - this.H) - an.M(2.0f), rectF.top);
+            path.lineTo(f4 - this.H, rectF.top);
+            path.lineTo(f4 - an.M(1.0f), rectF.top - this.I);
+            this.J0 = f4;
+            this.K0 = rectF.top - this.I;
+            path.lineTo(an.M(1.0f) + f4, rectF.top - this.I);
+            path.lineTo(this.H + f4, rectF.top);
+            path.lineTo(this.H + f4 + an.M(2.0f), rectF.top);
+            if (rect != null) {
+                rect.top = (int) (rect.top - this.I);
+            }
+        }
+        boolean z3 = this.s;
+        float f19 = rectF.right;
+        if (z3) {
+            path.lineTo(f19, rectF.top);
+        } else {
+            float f20 = min * 2.0f;
+            float f21 = rectF.top;
+            rectF2.set(f19 - f20, f21, f19, f20 + f21);
+            path.arcTo(rectF2, 270.0f, 90.0f);
+        }
+        if (this.a == 2) {
+            path.lineTo(rectF.right, (f4 - this.H) - an.M(2.0f));
+            path.lineTo(rectF.right, f4 - this.H);
+            path.lineTo(rectF.right + this.I, f4 - an.M(1.0f));
+            float f22 = rectF.right + this.I;
+            this.J0 = f22;
+            this.K0 = f4;
+            path.lineTo(f22, an.M(1.0f) + f4);
+            path.lineTo(rectF.right, this.H + f4);
+            path.lineTo(rectF.right, this.H + f4 + an.M(2.0f));
+            if (rect != null) {
+                rect.right = (int) (rect.right + this.I);
+            }
+        }
+        boolean z4 = this.s;
+        float f23 = rectF.right;
+        if (z4) {
+            path.lineTo(f23, rectF.bottom);
+        } else {
+            float f24 = min * 2.0f;
+            float f25 = rectF.bottom;
+            rectF2.set(f23 - f24, f25 - f24, f23, f25);
+            path.arcTo(rectF2, 0.0f, 90.0f);
+        }
+        if (this.a == 3) {
+            path.lineTo(this.H + f4 + an.M(2.0f), rectF.bottom);
+            path.lineTo(this.H + f4, rectF.bottom);
+            path.lineTo(an.M(1.0f) + f4, rectF.bottom + this.I);
+            this.J0 = f4;
+            this.K0 = rectF.bottom + this.I;
+            path.lineTo(f4 - an.M(1.0f), rectF.bottom + this.I);
+            path.lineTo(f4 - this.H, rectF.bottom);
+            path.lineTo((f4 - this.H) - an.M(2.0f), rectF.bottom);
+            if (rect != null) {
+                rect.bottom = (int) (rect.bottom + this.I);
+            }
+        }
+        path.close();
+        this.N0 = true;
+    }
+
+    public final void f(boolean z) {
+        an.r(this.B0);
+        Runnable runnable = this.u0;
+        if (runnable != null) {
+            an.r(runnable);
+        }
+        this.c0 = false;
+        go goVar = this.d0;
+        if (!z) {
+            goVar.getClass();
+            goVar.f(false, 0.0f);
+        }
+        invalidate();
+        Runnable runnable2 = this.u0;
+        if (runnable2 != null) {
+            an.i3(runnable2, goVar.c * ((float) goVar.g));
+        }
+        this.U.e(true);
+    }
+
+    public final void g(int i, CharSequence charSequence) {
+        float f;
+        int i2 = (this.j1 > 0.0f ? 1 : (this.j1 == 0.0f ? 0 : -1));
+        TextPaint textPaint = this.N;
+        if (i2 > 0) {
+            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+            f = this.j1 - (fontMetrics.descent - fontMetrics.ascent);
+        } else {
+            f = 0.0f;
+        }
+        this.P = new StaticLayout(charSequence, textPaint, i, this.O, 1.0f, f, false);
+        float f2 = i;
+        float f3 = 0.0f;
+        for (int i3 = 0; i3 < this.P.getLineCount(); i3++) {
+            f2 = Math.min(f2, this.P.getLineLeft(i3));
+            f3 = Math.max(f3, this.P.getLineRight(i3));
+        }
+        this.S = Math.max(0.0f, f3 - f2);
+        this.T = this.P.getHeight();
+        this.R = f2;
+        this.Q = ao.update(0, this, this.Q, this.P);
+    }
+
+    public View getAnchorView() {
+        return this.v0;
+    }
+
+    public CharSequence getText() {
+        CharSequence charSequence = this.K;
+        if (charSequence != null) {
+            return charSequence;
+        }
+        if (!this.M) {
+            return this.L.i;
+        }
+        StaticLayout staticLayout = this.P;
+        if (staticLayout != null) {
+            return staticLayout.getText();
+        }
+        return null;
+    }
+
+    public TextPaint getTextPaint() {
+        if (this.M) {
+            return this.N;
+        }
+        return this.L.a;
+    }
+
+    public final void i(int i) {
+        Paint paint = this.J;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidate();
+        }
+    }
+
+    public final void j(boolean z) {
+        this.r = z;
+        if (!this.M) {
+            float f = 11.0f;
+            float M = an.M(11.0f);
+            float M2 = an.M(6.0f);
+            if (this.r) {
+                f = 15.0f;
+            }
+            this.x.set(M, M2, an.M(f), an.M(7.0f));
+        }
+    }
+
+    public final void k(int i) {
+        this.P0 = true;
+        this.X0 = System.currentTimeMillis();
+        this.Q0 = new Path();
+        this.R0 = an.O(0.66f) / 2.0f;
+        this.S0 = new Paint(1);
+        this.T0 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, an.M(64.0f), 0.0f, new int[]{ord.q1(0.0f, i), ord.q1(1.0f, i), ord.q1(0.0f, i)}, new float[]{0.0f, 0.5f, 1.0f}, tileMode);
+        this.W0 = linearGradient;
+        this.T0.setShader(linearGradient);
+        this.U0 = new LinearGradient(0.0f, 0.0f, an.M(64.0f), 0.0f, new int[]{ord.q1(0.0f, i), ord.q1(0.5f, i), ord.q1(0.0f, i)}, new float[]{0.0f, 0.5f, 1.0f}, tileMode);
+        this.V0 = new Matrix();
+        this.S0.setShader(this.U0);
+        this.T0.setStyle(Paint.Style.STROKE);
+        this.T0.setStrokeJoin(Paint.Join.ROUND);
+        this.T0.setStrokeCap(Paint.Cap.ROUND);
+        this.T0.setStrokeWidth(an.O(0.66f));
+    }
+
+    public final void l(go0 go0Var, jo0 jo0Var) {
+        if (jo0Var == null) {
+            jo0Var = new jo0(null);
+            jo0Var.e = new yz((byte) 13);
+            jo0Var.f(872415231, 872415231);
+            jo0Var.e(452984831, 452984831);
+            jo0Var.d(808661811, 805306368);
+            jo0Var.n = an.O(6.0f);
+            jo0Var.r = 0.0f;
+            jo0Var.f = 1.0f;
+            jo0Var.h = 1.0f;
+        }
+        eo0 c = go0Var.c(this, jo0Var, false);
+        this.p0 = c;
+        c.setCallback(this);
+        this.p0.s(this.w + this.t0);
+        this.p0.v((int) this.s0);
+        eo0 eo0Var = this.p0;
+        eo0Var.V.g = 1.0f;
+        eo0Var.o();
+        eo0 eo0Var2 = this.p0;
+        if (!eo0Var2.U) {
+            eo0Var2.U = true;
+            eo0Var2.T = null;
+            eo0Var2.invalidateSelf();
+        }
+        this.p0.setAlpha(0);
+        this.N0 = false;
+        invalidate();
+    }
+
+    public final void m() {
+        qj9 qj9Var = new qj9(2131624021, an.M(34.0f), an.M(34.0f));
+        qj9Var.start();
+        n(qj9Var);
+    }
+
+    public final void n(Drawable drawable) {
+        Drawable drawable2 = this.g0;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.g0 = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+            Drawable drawable3 = this.g0;
+            if (drawable3 instanceof qj9) {
+                this.d = Math.max(this.d, ((qj9) drawable3).n());
+            }
+            this.j0 = this.g0.getIntrinsicWidth();
+            this.k0 = this.g0.getIntrinsicHeight();
+            this.l0 = true;
+        }
+    }
+
+    public final void o(float f, float f2, float f3, float f4) {
+        this.x.set(an.O(f), an.O(f2), an.O(f3), an.O(f4));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ao.release(this, this.Q);
+    }
+
+    @Override
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        invalidate();
-    }
-
-    public void setHintText(String str) {
-        this.R1 = str;
-        invalidate();
-        setText(getText());
+        if (z && this.c0) {
+            B();
+        }
     }
 
     @Override
-    public void setTextSize(int i, float f) {
-        super.setTextSize(i, f);
-        this.Q1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        this.N0 = false;
+        int textMaxWidth = getTextMaxWidth();
+        hp hpVar = this.L;
+        hpVar.N = textMaxWidth;
+        boolean z = this.M;
+        CharSequence charSequence = this.K;
+        if (z) {
+            if (charSequence == null) {
+                StaticLayout staticLayout = this.P;
+                if (staticLayout != null) {
+                    charSequence = staticLayout.getText();
+                } else {
+                    return;
+                }
+            }
+            StaticLayout staticLayout2 = this.P;
+            if (staticLayout2 == null || staticLayout2.getWidth() != textMaxWidth) {
+                g(textMaxWidth, charSequence);
+            }
+        } else if (charSequence != null) {
+            hpVar.t(charSequence, false, true);
+        }
+        this.K = null;
     }
 
-    public void B(int i) {
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ns5.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public final void p(float f, float f2) {
+        if (Math.abs(this.b - f) >= 1.0f || Math.abs(this.c - an.M(f2)) >= 1.0f) {
+            this.N0 = false;
+            invalidate();
+        }
+        this.b = f;
+        this.c = an.M(f2);
+    }
+
+    public void q(float f, float f2) {
+        if (Math.abs(this.b - f) >= 1.0f || Math.abs(this.c - f2) >= 1.0f) {
+            this.N0 = false;
+            invalidate();
+        }
+        this.b = f;
+        this.c = f2;
+    }
+
+    public final void r(boolean z) {
+        this.M = z;
+        float f = 15.0f;
+        RectF rectF = this.x;
+        if (z) {
+            rectF.set(an.M(15.0f), an.M(8.0f), an.M(15.0f), an.M(8.0f));
+            this.y = an.M(6.0f);
+            return;
+        }
+        float M = an.M(11.0f);
+        float M2 = an.M(6.0f);
+        if (!this.r) {
+            f = 11.0f;
+        }
+        rectF.set(M, M2, an.M(f), an.M(7.0f));
+        this.y = an.M(2.0f);
+    }
+
+    public final void s(float f) {
+        CornerPathEffect cornerPathEffect;
+        float M = an.M(f);
+        this.w = M;
+        eo0 eo0Var = this.p0;
+        if (eo0Var != null) {
+            eo0Var.s(M + this.t0);
+        }
+        CornerPathEffect cornerPathEffect2 = null;
+        if (this.s) {
+            cornerPathEffect = new CornerPathEffect(this.w);
+        } else {
+            cornerPathEffect = null;
+        }
+        this.J.setPathEffect(cornerPathEffect);
+        Paint paint = this.f0;
+        if (paint != null) {
+            if (this.s) {
+                cornerPathEffect2 = new CornerPathEffect(this.w);
+            }
+            paint.setPathEffect(cornerPathEffect2);
+        }
+    }
+
+    public final void t() {
+        this.s = false;
+        this.J.setPathEffect(null);
+    }
+
+    public final void u(float f, float f2, int i) {
+        this.m0 = f;
+        this.n0 = f2;
+        this.o0 = i;
+        this.J.setShadowLayer(f, 0.0f, f2, i);
+    }
+
+    public final void v(CharSequence charSequence) {
+        if (getMeasuredWidth() < 0) {
+            this.K = charSequence;
+        } else if (!this.M) {
+            this.L.t(charSequence, false, true);
+        } else {
+            g(getTextMaxWidth(), charSequence);
+        }
+    }
+
+    @Override
+    public boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.L && drawable != this.e0 && drawable != this.g0 && drawable != this.p0 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void w(String str, boolean z) {
+        boolean z2;
+        if (getMeasuredWidth() < 0) {
+            this.K = str;
+            return;
+        }
+        if (!qo6.a0 && z) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.L.t(str, z2, true);
+    }
+
+    public final void x(float f) {
+        this.L.w(an.O(f));
+        this.N.setTextSize(an.O(f));
+    }
+
+    public final void y() {
+        if (this.c0 && this.b0) {
+            ValueAnimator valueAnimator = this.C0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.C0 = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.C0 = ofFloat;
+            ofFloat.addUpdateListener(new gh4(this, (byte) 23));
+            this.C0.addListener(new jo4(this, (byte) 13));
+            this.C0.setInterpolator(d93.k);
+            this.C0.setDuration(300L);
+            this.C0.start();
+        }
+        an.k2(getText());
+        this.c0 = true;
+        invalidate();
+        oi oiVar = this.B0;
+        an.r(oiVar);
+        long j = this.d;
+        if (j > 0) {
+            an.i3(oiVar, j);
+        }
+        Runnable runnable = this.u0;
+        if (runnable != null) {
+            an.r(runnable);
+        }
+    }
+
+    public final void z(float f, float f2, boolean z) {
+        this.v0 = null;
+        this.w0 = f;
+        this.x0 = f2;
+        B();
+        if (!this.c0) {
+            y();
+            if (!z) {
+                this.d0.a(true);
+            }
+        }
     }
 }

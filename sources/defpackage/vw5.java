@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
-public interface vw5 extends IInterface {
-    void C(rw5 rw5Var);
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class vw5 {
+    public e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
+    public boolean e;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    void F(rw5 rw5Var);
-
-    PlaybackStateCompat h();
+    public vw5(e eVar) {
+        this.a = eVar;
+    }
 }

@@ -1,14 +1,19 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class ncf {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ncf extends tbf {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            ybf.b(parcel);
+            b((Bundle) ybf.a(parcel));
+            return true;
         }
+        return false;
     }
+
+    public abstract void b(Bundle bundle);
 }

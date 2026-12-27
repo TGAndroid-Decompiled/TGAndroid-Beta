@@ -1,20 +1,26 @@
 package defpackage;
-public final class p2d {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final byte e;
 
-    public p2d(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class p2d extends TLMethod {
+    public l2c id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a(android.view.View r7, java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p2d.a(android.view.View, java.lang.Object):void");
+    @Override
+    public final String getName() {
+        return "help.acceptTermsOfService";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-294455398);
+        this.id.serializeToStream(outputSerializedData);
     }
 }

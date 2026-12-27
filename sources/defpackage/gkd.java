@@ -1,41 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gkd implements cxc {
-    public final byte a;
-    public final hkd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class gkd extends TLMethod {
+    private int flags;
+    public boolean inbound;
+    public int limit;
+    public String offset;
+    public boolean outbound;
 
-    public gkd(hkd hkdVar, byte b) {
-        this.a = b;
-        this.b = hkdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return crc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        hkd hkdVar = this.b;
-        jkd jkdVar = (jkd) obj;
-        switch (b) {
-            case 0:
-                hkdVar.l = null;
-                hkdVar.i = true;
-                TLRPC.TL_webPage tL_webPage = hkdVar.j;
-                if (tL_webPage != null) {
-                    jkd.o(tL_webPage);
-                }
-                hkdVar.j = jkdVar.c;
-                hkdVar.c();
-                return;
-            default:
-                hkdVar.l = null;
-                hkdVar.i = true;
-                TLRPC.TL_webPage tL_webPage2 = hkdVar.j;
-                if (tL_webPage2 != null) {
-                    jkd.o(tL_webPage2);
-                }
-                hkdVar.j = jkdVar.c;
-                hkdVar.c();
-                return;
-        }
+    public final String getName() {
+        return "wallet.getTransactions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1467807101);
+        int flag = TLObject.setFlag(this.flags, 1, this.inbound);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.outbound);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

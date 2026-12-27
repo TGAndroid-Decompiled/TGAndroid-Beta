@@ -1,15 +1,10 @@
 package defpackage;
 public final class eg3 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final Object d;
-    public int e;
+    public final int a;
+    public final long b;
 
-    public eg3(long j, boolean z, long j2, Object obj) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = obj;
+    public eg3(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 }

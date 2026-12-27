@@ -1,50 +1,39 @@
 package defpackage;
-public final class bae implements whe {
-    public static final bae b = new bae((byte) 0);
-    public final byte a;
+public final class bae {
+    public final kae a;
+    public final nae b;
 
-    public bae(byte b2) {
-        this.a = b2;
+    public bae(nae naeVar, kae kaeVar) {
+        this.b = naeVar;
+        this.a = kaeVar;
     }
 
-    @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return eae.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        nae naeVar = this.b;
+        dae daeVar = naeVar.n;
+        if (z) {
+            to9 adapter = daeVar.getAdapter();
+            iob iobVar = naeVar.w;
+            if (adapter != iobVar) {
+                daeVar.setAdapter(iobVar);
+            } else {
+                return;
+            }
+        } else {
+            to9 adapter2 = daeVar.getAdapter();
+            mae maeVar = naeVar.s;
+            if (adapter2 != maeVar) {
+                daeVar.setAdapter(maeVar);
+            } else {
+                return;
+            }
         }
-    }
-
-    @Override
-    public final nle zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!eae.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (nle) eae.d(cls.asSubclass(eae.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+        if (daeVar.getAdapter().b() > 0) {
+            naeVar.r.h1(0, an.M(58.0f) + (-daeVar.getPaddingTop()) + naeVar.I, false);
         }
     }
 }

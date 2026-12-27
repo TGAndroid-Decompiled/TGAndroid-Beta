@@ -1,28 +1,36 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class r7d implements vwc {
-    public final byte a;
-    public final VoIPService b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class r7d extends TLMethod {
+    public int flags;
+    public long hash;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public int shortcut_id;
 
-    public r7d(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_Messages.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
-                return;
-            default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
-                return;
+    public final String getName() {
+        return "messages.getQuickReplyMessages";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1801153085);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.shortcut_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serializeInt(outputSerializedData, this.id);
         }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

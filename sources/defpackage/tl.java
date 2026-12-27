@@ -1,50 +1,122 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.ArrayList;
-public final class tl {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final s49 d;
-    public final ArrayList e;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.media.AudioDeviceInfo;
+import android.view.KeyEvent;
+import j$.util.Objects;
+import java.util.concurrent.Executor;
+import org.telegram.messenger.a;
+public final class tl extends BroadcastReceiver {
+    public final byte a;
+    public final Object b;
 
-    public tl(String str, String str2, String str3, s49 s49Var, ArrayList arrayList) {
-        String str4 = Build.MANUFACTURER;
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = s49Var;
-        this.e = arrayList;
+    public tl(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof tl) {
-                tl tlVar = (tl) obj;
-                if (this.a.equals(tlVar.a) && n46.a(this.b, tlVar.b) && n46.a(this.c, tlVar.c)) {
-                    String str = Build.MANUFACTURER;
-                    if (!n46.a(str, str) || !this.d.equals(tlVar.d) || !this.e.equals(tlVar.e)) {
-                        return false;
-                    }
-                    return true;
+    @Override
+    public final void onReceive(Context context, Intent intent) {
+        String str;
+        String str2;
+        KeyEvent a;
+        switch (this.a) {
+            case 0:
+                ul ulVar = (ul) this.b;
+                ulVar.c.execute(new sl(ulVar, (byte) 2));
+                return;
+            case 1:
+                ((xq) this.b).k();
+                return;
+            case 2:
+                i20 i20Var = (i20) this.b;
+                if (!isInitialStickyBroadcast()) {
+                    i20Var.p(f20.b(context, intent, (c20) i20Var.w, (AudioDeviceInfo) i20Var.s, i20Var.o()));
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            case 3:
+                tq1 tq1Var = new tq1(this, (byte) 25);
+                if ("android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
+                    ((z62) this.b).N.postDelayed(tq1Var, 1000L);
+                    return;
+                } else {
+                    tq1Var.run();
+                    return;
+                }
+            case 4:
+                ((cx3) this.b).g();
+                return;
+            case 5:
+                if (a41.a) {
+                    mk4.b("file system changed");
+                }
+                lb5 lb5Var = new lb5(this, (byte) 25);
+                if ("android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
+                    an.i3(lb5Var, 1000L);
+                    return;
+                } else {
+                    lb5Var.run();
+                    return;
+                }
+            case 6:
+                if (intent.getStringExtra("mode") != null) {
+                    str = intent.getStringExtra("mode");
+                } else {
+                    str = "toggle";
+                }
+                if (intent.getStringExtra("style") != null) {
+                    str2 = intent.getStringExtra("style");
+                } else {
+                    str2 = "reveal";
+                }
+                an.h3(new c56(this, str, str2, (byte) 12));
+                return;
+            case 7:
+                a.d.post(new m46(this, (byte) 14));
+                return;
+            case 8:
+                if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
+                    ((s77) this.b).dismiss();
+                    return;
+                }
+                return;
+            case 9:
+                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = ypg.a(intent)) != null) {
+                    ((d27) ((zo4) ((sb7) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
+                    return;
+                }
+                return;
+            case 10:
+                ((Executor) ((o03) this.b).b).execute(new vq7(this, context, (byte) 17));
+                return;
+            case 11:
+                ((fl3) this.b).c();
+                return;
+            case 12:
+                try {
+                    ((IntentSender) this.b).sendIntent(context, 0, null, null, null);
+                    return;
+                } catch (IntentSender.SendIntentException unused) {
+                    return;
+                }
+            default:
+                if ("org.telegram.utils.pip.ACTION".equals(intent.getAction())) {
+                    c1c c1cVar = (c1c) this.b;
+                    hv8 hv8Var = c1cVar.f;
+                    if (hv8Var == null) {
+                        hv8Var = c1cVar.e;
+                    }
+                    if (hv8Var != null) {
+                        hv8Var.a.H0(intent.getIntExtra("action_id", -1));
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int k = yw2.k(yw2.k(yw2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER);
-        return this.e.hashCode() + ((this.d.hashCode() + k) * 31);
-    }
-
-    public final String toString() {
-        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
     }
 }

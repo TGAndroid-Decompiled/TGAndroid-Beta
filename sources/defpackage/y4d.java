@@ -1,39 +1,30 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
-import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
-public abstract class y4d {
-    public static final Method a;
-    public static final boolean b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y4d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public TLRPC.TL_textWithEntities text;
 
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 27) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (!declaredMethod.isAccessible()) {
-                declaredMethod.setAccessible(true);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = b3d.a;
-        if (view.getLayoutDirection() == 1) {
-            return true;
-        }
-        return false;
+    @Override
+    public final String getName() {
+        return "messages.editFactCheck";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(92925557);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.text.serializeToStream(outputSerializedData);
     }
 }

@@ -1,133 +1,16 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-import android.view.inputmethod.InputMethodManager;
-import android.window.OnBackInvokedDispatcher;
-import java.lang.reflect.Field;
-public final class bv2 implements hg6 {
-    public static byte c = 0;
-    public static Field d;
-    public static Field e;
-    public static Field f;
-    public final byte a;
-    public gv2 b;
+import java.util.Set;
+public interface bv2 {
+    Object a(Class cls);
 
-    public bv2(gv2 gv2Var, byte b) {
-        this.a = b;
-        this.b = gv2Var;
-    }
+    Set b(yh9 yh9Var);
 
-    @Override
-    public final void b(kg6 kg6Var, ag6 ag6Var) {
-        View view = null;
-        switch (this.a) {
-            case 0:
-                if (ag6Var == ag6.ON_STOP) {
-                    Window window = this.b.getWindow();
-                    if (window != null) {
-                        view = window.peekDecorView();
-                    }
-                    if (view != null) {
-                        view.cancelPendingInputEvents();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                if (ag6Var == ag6.ON_DESTROY) {
-                    this.b.b.c = null;
-                    if (!this.b.isChangingConfigurations()) {
-                        this.b.f().a();
-                    }
-                    ev2 ev2Var = this.b.r;
-                    gv2 gv2Var = ev2Var.d;
-                    gv2Var.getWindow().getDecorView().removeCallbacks(ev2Var);
-                    gv2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(ev2Var);
-                    return;
-                }
-                return;
-            case 2:
-                gv2 gv2Var2 = this.b;
-                if (gv2Var2.f == null) {
-                    dv2 dv2Var = (dv2) gv2Var2.getLastNonConfigurationInstance();
-                    if (dv2Var != null) {
-                        gv2Var2.f = dv2Var.a;
-                    }
-                    if (gv2Var2.f == null) {
-                        gv2Var2.f = new l3d();
-                    }
-                }
-                gv2Var2.d.b(this);
-                return;
-            case 3:
-                if (ag6Var == ag6.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
-                    i78 i78Var = this.b.n;
-                    OnBackInvokedDispatcher a = cv2.a((gv2) kg6Var);
-                    i78Var.getClass();
-                    a.getClass();
-                    i78Var.e = a;
-                    i78Var.b(i78Var.g);
-                    return;
-                }
-                return;
-            default:
-                if (ag6Var == ag6.ON_DESTROY) {
-                    if (c == 0) {
-                        try {
-                            c = (byte) 2;
-                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
-                            e = declaredField;
-                            declaredField.setAccessible(true);
-                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
-                            f = declaredField2;
-                            declaredField2.setAccessible(true);
-                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
-                            d = declaredField3;
-                            declaredField3.setAccessible(true);
-                            c = (byte) 1;
-                        } catch (NoSuchFieldException unused) {
-                        }
-                    }
-                    if (c == 1) {
-                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
-                        try {
-                            Object obj = d.get(inputMethodManager);
-                            if (obj != null) {
-                                synchronized (obj) {
-                                    try {
-                                        try {
-                                            View view2 = (View) e.get(inputMethodManager);
-                                            if (view2 != null) {
-                                                if (!view2.isAttachedToWindow()) {
-                                                    try {
-                                                        f.set(inputMethodManager, null);
-                                                        inputMethodManager.isActive();
-                                                    } catch (IllegalAccessException unused2) {
-                                                    }
-                                                }
-                                            }
-                                        } catch (IllegalAccessException unused3) {
-                                        }
-                                    } catch (ClassCastException unused4) {
-                                    }
-                                }
-                                return;
-                            }
-                            return;
-                        } catch (IllegalAccessException unused5) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-        }
-    }
+    ke9 c(Class cls);
 
-    public bv2() {
-        this.a = (byte) 4;
-    }
+    ma8 e(yh9 yh9Var);
+
+    ke9 f(yh9 yh9Var);
+
+    Object g(yh9 yh9Var);
 }

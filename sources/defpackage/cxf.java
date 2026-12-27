@@ -1,35 +1,17 @@
 package defpackage;
-public final class cxf extends y5g {
-    private static final cxf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+public final class cxf implements t68 {
+    public static final cxf a = new Object();
 
     static {
-        cxf cxfVar = new cxf();
-        zzb = cxfVar;
-        y5g.e(cxf.class, cxfVar);
+        ayb.w(ayb.p(kkf.class, new djf(1)));
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new cxf();
-            }
-            return new v7g(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

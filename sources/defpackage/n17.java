@@ -1,32 +1,61 @@
 package defpackage;
+public final class n17 implements Runnable {
+    public final byte a;
+    public final p17 b;
+    public final int c;
 
-import android.graphics.PointF;
-public final class n17 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public int n;
-    public float o;
-    public w35 p = new w35();
-    public float q;
-    public PointF r;
-    public float s;
-    public float t;
+    public n17(p17 p17Var, int i, byte b) {
+        this.a = b;
+        this.b = p17Var;
+        this.c = i;
+    }
 
-    public final boolean a() {
-        if (Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        p17 p17Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    p17Var.b.o(i);
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    p17Var.b.o(i);
+                    return;
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    p17Var.b.o(i);
+                    return;
+                } catch (Exception e3) {
+                    mk4.g(e3, true);
+                    return;
+                }
+            case 3:
+                try {
+                    p17Var.b.o(i);
+                    return;
+                } catch (Exception e4) {
+                    mk4.g(e4, true);
+                    return;
+                }
+            default:
+                try {
+                    p17Var.b.o(i);
+                    return;
+                } catch (Exception e5) {
+                    mk4.g(e5, true);
+                    return;
+                }
         }
-        return false;
     }
 }

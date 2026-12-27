@@ -1,377 +1,294 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.RectF;
-import android.text.Editable;
-import android.view.MotionEvent;
+import android.util.SparseIntArray;
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-public abstract class m42 extends FrameLayout {
-    public boolean H;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class m42 extends no9 {
+    public int H;
     public int I;
-    public final l42 J;
-    public final l42 K;
-    public final l42 L;
-    public CharSequence a;
-    public int b;
-    public final z6c c;
-    public final y42 d;
-    public un9 e;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int N;
+    public j42 P;
+    public int Q;
+    public int R;
+    public int S;
+    public final t42 T;
+    public final Context c;
+    public int d;
+    public int e;
     public int f;
-    public int h;
-    public boolean n;
-    public boolean r;
-    public final ArrayList s;
-    public final ArrayList w;
-    public final RectF x;
-    public View y;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
+    public final ArrayList h = new ArrayList();
+    public final SparseIntArray O = new SparseIntArray();
 
-    public m42(y42 y42Var, z6c z6cVar, Context context) {
-        super(context);
-        this.s = new ArrayList();
-        this.w = new ArrayList();
-        this.x = new RectF();
-        this.J = new l42(this, (byte) 0);
-        this.K = new l42(this, (byte) 1);
-        this.L = new l42(this, (byte) 2);
-        this.c = z6cVar;
-        this.d = y42Var;
+    public m42(t42 t42Var, Context context) {
+        this.T = t42Var;
+        this.c = context;
     }
 
-    public boolean A() {
-        return true;
-    }
-
-    public abstract void M(int i, int i2);
-
-    public boolean P(int i) {
+    @Override
+    public final boolean D(pp9 pp9Var) {
         return false;
     }
 
-    public boolean W(boolean z, int i, int i2, long j, boolean z2) {
-        return false;
-    }
-
-    public boolean X() {
-        return !(this instanceof f82);
-    }
-
-    public boolean Y() {
-        return true;
-    }
-
-    public boolean Z() {
-        return !(this instanceof ya2);
-    }
-
-    public final void a(un9 un9Var) {
-        y42 y42Var = this.d;
-        if (y42Var.K4 != null) {
-            y42Var.e.b(un9Var);
+    public final int E(int i) {
+        int i2;
+        int i3;
+        if (i >= 0 && i < (i2 = this.S)) {
+            int i4 = this.Q;
+            if (i == i2 - 1) {
+                i3 = this.R;
+            } else {
+                i3 = 0;
+            }
+            return i4 + i3;
         }
+        return this.Q;
     }
 
-    public boolean a0() {
-        return !(this instanceof r72);
-    }
-
-    public boolean b() {
-        if (getImeMode() == 0) {
-            return true;
+    @Override
+    public final int b() {
+        int i = this.N;
+        t42 t42Var = this.T;
+        if (t42Var.O2 == null && (t42Var.n1 instanceof rx1) && !t42Var.L0) {
+            return q57.e0(t42Var.Q2).n1.size() + i;
         }
-        return false;
+        return i;
     }
 
-    public boolean d() {
-        return true;
+    @Override
+    public final int d(int i) {
+        if (i >= this.N) {
+            return 1;
+        }
+        if (i >= this.e && i < this.f) {
+            return 1;
+        }
+        return 0;
     }
 
-    public boolean e() {
-        return true;
-    }
-
-    public void f(Canvas canvas, RectF rectF) {
-        ArrayList arrayList = this.s;
-        arrayList.clear();
-        j(arrayList);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            h(canvas, rectF, (View) arrayList.get(i), false);
-        }
-        arrayList.clear();
-    }
-
-    public final void g(Canvas canvas, RectF rectF) {
-        int i = this.I;
-        if (i >= 0) {
-            this.I = i - 1;
-            un0.c(canvas, rectF, (View) this.w.get(i), this.J);
-            return;
-        }
-        View view = this.y;
-        RectF rectF2 = this.x;
-        rectF2.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        Matrix matrix = view.getMatrix();
-        if (!matrix.isIdentity()) {
-            matrix.mapRect(rectF2);
-        }
-        rectF2.offset(view.getLeft(), view.getTop());
-        if (!RectF.intersects(rectF2, rectF)) {
-            return;
-        }
-        if (this.H) {
-            un0.c(canvas, rectF, view, this.K);
+    @Override
+    public final void f() {
+        TLRPC.Chat chat;
+        int i = 0;
+        this.N = 0;
+        this.d = -1;
+        this.n = -1;
+        this.s = -1;
+        this.w = -1;
+        this.x = -1;
+        this.y = -1;
+        this.H = -1;
+        this.I = -1;
+        this.J = -1;
+        this.L = -1;
+        this.M = -1;
+        this.K = -1;
+        this.e = -1;
+        this.f = -1;
+        this.r = -1;
+        t42 t42Var = this.T;
+        boolean z = true;
+        if (t42Var.L0) {
+            this.N = 1;
+            this.d = 0;
+            int i2 = t42Var.M0;
+            if (i2 == 0 || e1g.a(i2, 16)) {
+                int i3 = this.N;
+                this.N = i3 + 1;
+                this.n = i3;
+            }
+            int i4 = this.T.M0;
+            if (i4 == 0 || e1g.a(i4, 8192)) {
+                int i5 = this.N;
+                this.N = i5 + 1;
+                this.J = i5;
+            }
+            int i6 = this.T.M0;
+            if (i6 == 0 || e1g.a(i6, 16384)) {
+                int i7 = this.N;
+                this.N = i7 + 1;
+                this.K = i7;
+            }
+            int i8 = this.T.M0;
+            if (i8 == 0 || e1g.a(i8, 8)) {
+                int i9 = this.N;
+                this.N = i9 + 1;
+                this.s = i9;
+            }
+            int i10 = this.T.M0;
+            if (i10 == 0 || e1g.a(i10, 64)) {
+                int i11 = this.N;
+                this.N = i11 + 1;
+                this.I = i11;
+            }
+            int i12 = this.T.M0;
+            if (i12 == 0 || e1g.a(i12, 32768)) {
+                int i13 = this.N;
+                this.N = i13 + 1;
+                this.L = i13;
+            }
         } else {
-            drawChild(canvas, view, getDrawingTime());
+            e eVar = t42Var.n1;
+            if (!(eVar instanceof rx1)) {
+                this.d = 0;
+                this.N = 2;
+                this.n = 1;
+                if (t42Var.a1) {
+                    this.N = 3;
+                    this.s = 2;
+                }
+            } else if (t42Var.O2 != null) {
+                int i14 = t42Var.N2;
+                if (i14 == -1) {
+                    this.d = 0;
+                    this.n = 1;
+                    this.N = 3;
+                    this.s = 2;
+                } else {
+                    if (i14 == 0) {
+                        this.N = 1;
+                        this.d = 0;
+                        i = 1;
+                    }
+                    if (i14 == 1) {
+                        int i15 = i + 1;
+                        this.N = i15;
+                        this.n = i;
+                        i = i15;
+                    }
+                    if (i14 == 2) {
+                        this.N = i + 1;
+                        this.s = i;
+                    }
+                }
+            } else {
+                TLRPC.User j = ((rx1) eVar).j();
+                e eVar2 = this.T.n1;
+                if (eVar2 instanceof rx1) {
+                    chat = ((rx1) eVar2).e;
+                } else {
+                    chat = null;
+                }
+                if (j == null || ((rx1) eVar2).getMessagesController().Q1(j.id) <= 0) {
+                    z = false;
+                }
+                int i16 = this.N;
+                this.d = i16;
+                this.N = i16 + 2;
+                this.n = i16 + 1;
+                if (kq7.w1(this.T.Q2).r4.D0.f && ((rx1) this.T.n1).k4 == 0 && t42.z0(j)) {
+                    int i17 = this.N;
+                    this.N = i17 + 1;
+                    this.r = i17;
+                }
+                t42 t42Var2 = this.T;
+                if (t42Var2.X2) {
+                    int i18 = this.N;
+                    this.N = i18 + 1;
+                    this.I = i18;
+                    kq7.w1(t42Var2.Q2);
+                    boolean z2 = a41.a;
+                    int i19 = this.N;
+                    this.N = i19 + 1;
+                    this.M = i19;
+                }
+                t42 t42Var3 = this.T;
+                if (t42Var3.V2) {
+                    int i20 = this.N;
+                    this.N = i20 + 1;
+                    this.w = i20;
+                }
+                if (t42Var3.X2) {
+                    int i21 = this.N;
+                    this.N = i21 + 1;
+                    this.y = i21;
+                }
+                int i22 = this.N;
+                int i23 = i22 + 1;
+                this.N = i23;
+                this.s = i22;
+                if (t42Var3.W2) {
+                    this.N = i22 + 2;
+                    this.x = i23;
+                }
+                e eVar3 = t42Var3.n1;
+                if ((eVar3 instanceof rx1) && ((rx1) eVar3).k4 == 0 && j != null && !z && !j.bot && !pi9.f(t42Var3.Q2).b.isEmpty()) {
+                    int i24 = this.N;
+                    this.N = i24 + 1;
+                    this.H = i24;
+                }
+                t42 t42Var4 = this.T;
+                if ((t42Var4.S2 || t42Var4.T2) && !z && (chat == null || !yg2.p0(chat))) {
+                    e eVar4 = this.T.n1;
+                    if ((eVar4 instanceof rx1) && !((rx1) eVar4).f8() && !((rx1) this.T.n1).B()) {
+                        rx1 rx1Var = (rx1) this.T.n1;
+                        if (rx1Var.k4 != 5) {
+                            this.e = this.N;
+                            this.h.clear();
+                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = q57.e0(this.T.Q2).b.bots;
+                            int size = arrayList.size();
+                            while (i < size) {
+                                TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i);
+                                i++;
+                                TLRPC.TL_attachMenuBot tL_attachMenuBot2 = tL_attachMenuBot;
+                                if (tL_attachMenuBot2.show_in_attach_menu) {
+                                    TLObject tLObject = rx1Var.e;
+                                    if (tLObject == null) {
+                                        tLObject = rx1Var.j();
+                                    }
+                                    if (q57.w(tL_attachMenuBot2, tLObject)) {
+                                        this.h.add(tL_attachMenuBot2);
+                                    }
+                                }
+                            }
+                            int size2 = this.h.size() + this.N;
+                            this.N = size2;
+                            this.f = size2;
+                        }
+                    }
+                }
+            }
         }
+        this.O.clear();
+        super.f();
     }
 
-    public int getButtonsHideOffset() {
-        float f;
-        if (r() != 0) {
-            f = 12.0f;
+    @Override
+    public final void t(defpackage.pp9 r20, int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m42.t(pp9, int):void");
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View j42Var;
+        Context context = this.c;
+        t42 t42Var = this.T;
+        if (i != 0) {
+            j42Var = new i42(t42Var, context);
         } else {
-            f = 17.0f;
+            j42Var = new j42(t42Var, context);
         }
-        return cn.M(f);
+        j42Var.setImportantForAccessibility(1);
+        j42Var.setFocusable(true);
+        j42Var.setLayoutParams(new bp9(-2, -1));
+        return new pp9(j42Var);
     }
 
-    public int getCurrentItemTop() {
-        return 0;
-    }
-
-    public int getCustomActionBarBackground() {
-        return 0;
-    }
-
-    public int getCustomBackground() {
-        return 0;
-    }
-
-    public int getFirstOffset() {
-        return 0;
-    }
-
-    public t42 getHeaderSpec() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.f = this.b;
-        obj.j = this instanceof ta2;
-        obj.k = p();
-        return obj;
-    }
-
-    public final CharSequence getHeaderTitle() {
-        return this.a;
-    }
-
-    public int getImeMode() {
-        return 0;
-    }
-
-    public RecyclerView getKeyboardList() {
-        return this.e;
-    }
-
-    public int getListTopPadding() {
-        return 0;
-    }
-
-    public int getOwnEmojiPadding() {
-        return 0;
-    }
-
-    public View getOwnEmojiPanelView() {
-        return null;
-    }
-
-    public int getOwnEmojiSearchPadding() {
-        return 0;
-    }
-
-    public int getSelectedItemsCount() {
-        return 0;
-    }
-
-    public int getSheetTopMoveDelta() {
-        return cn.M(4.0f);
-    }
-
-    public ArrayList<h8c> getThemeDescriptions() {
-        return null;
-    }
-
-    public final void h(Canvas canvas, RectF rectF, View view, boolean z) {
-        if (view != null && view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            ViewParent parent = view.getParent();
-            while ((parent instanceof View) && parent != this) {
-                arrayList.add((View) parent);
-                parent = parent.getParent();
-            }
-            if (parent != this) {
-                arrayList.clear();
-                return;
-            }
-            boolean z2 = e41.a;
-            this.y = view;
-            this.H = z;
-            this.I = arrayList.size() - 1;
-            try {
-                g(canvas, rectF);
-            } finally {
-                this.y = null;
-                arrayList.clear();
-            }
-        }
-    }
-
-    public void j(ArrayList arrayList) {
-        un9 un9Var = this.e;
-        if (un9Var != null) {
-            arrayList.add(un9Var);
-        }
-    }
-
-    public boolean k() {
-        return this instanceof r72;
-    }
-
-    public boolean l() {
-        return this instanceof r72;
-    }
-
-    public boolean m() {
-        return false;
-    }
-
-    public final void o() {
-        this.d.e.g();
-    }
-
-    public boolean p() {
-        return false;
-    }
-
-    public boolean q() {
-        return false;
-    }
-
-    public int r() {
-        return 0;
-    }
-
-    public boolean s() {
-        return false;
-    }
-
-    public void setBlur3Capture(un9 un9Var) {
-        y42 y42Var = this.d;
-        if (y42Var.K4 != null) {
-            y42Var.e.b(un9Var);
-        }
-        this.e = un9Var;
-    }
-
-    public final void setHeaderBackIcon(int i) {
-        this.b = i;
-        this.d.E(true);
-    }
-
-    public final void setHeaderTitle(CharSequence charSequence) {
-        this.a = charSequence;
-        this.d.E(true);
-    }
-
-    public boolean v(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean y() {
-        return false;
-    }
-
-    public void C() {
-    }
-
-    public void D() {
-    }
-
-    public void F() {
-    }
-
-    public void H() {
-    }
-
-    public void K() {
-    }
-
-    public void L() {
-    }
-
-    public void N() {
-    }
-
-    public void S() {
-    }
-
-    public void U() {
-    }
-
-    public void V() {
-    }
-
-    public void i() {
-    }
-
-    public void n() {
-    }
-
-    public void t() {
-    }
-
-    public void u() {
-    }
-
-    public void x() {
-    }
-
-    public void B(boolean z) {
-    }
-
-    public void E(float f) {
-    }
-
-    public void I(boolean z) {
-    }
-
-    public void J(int i) {
-    }
-
-    public void O(int i) {
-    }
-
-    public void R(p00 p00Var) {
-    }
-
-    public void T(m42 m42Var) {
-    }
-
-    public void b0(js jsVar) {
-    }
-
-    public void c(Editable editable) {
-    }
-
-    public void z(int i) {
-    }
-
-    public void G(float f, float f2) {
+    @Override
+    public final void y(pp9 pp9Var) {
     }
 }

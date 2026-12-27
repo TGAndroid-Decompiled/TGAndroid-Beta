@@ -1,17 +1,31 @@
 package defpackage;
-public final class l7f implements k68 {
-    public static final l7f a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+import android.graphics.Canvas;
+public abstract class l7f {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public l7f(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
+        return true;
+    }
+
+    public void f() {
     }
 }

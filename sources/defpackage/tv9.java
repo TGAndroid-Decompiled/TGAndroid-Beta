@@ -1,60 +1,46 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class tv9 implements p5c {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final vv9 d;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tv9 extends Binder implements ex5 {
+    public static final int b = 0;
+    public final uv9 a;
 
-    public tv9(vv9 vv9Var, Layout layout, int i, int i2) {
-        this.d = vv9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public tv9(uv9 uv9Var) {
+        this.a = uv9Var;
+        attachInterface(this, ex5.h);
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        mn0 Z0 = this.d.c.Z0();
-        if (Z0 != null && (pageBlock = Z0.b) != null && (pageCaption = pageBlock.caption) != null && (richText = pageCaption.text) != null) {
-            return x2a.r(richText, null, true);
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        Object obj;
+        String str = ex5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
         }
-        return "";
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        } else if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        } else {
+            int readInt = parcel.readInt();
+            Parcelable.Creator creator = Bundle.CREATOR;
+            if (parcel.readInt() != 0) {
+                obj = creator.createFromParcel(parcel);
+            } else {
+                obj = null;
+            }
+            this.a.a(readInt, (Bundle) obj);
+            return true;
+        }
     }
 
     @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+    public final IBinder asBinder() {
+        return this;
     }
 }

@@ -1,25 +1,23 @@
 package defpackage;
+public final class nc3 extends q13 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public zp9 d;
+    public ld3 e;
+    public Object f;
+    public final oc3 h;
+    public int n;
 
-import java.io.IOException;
-public class nc3 extends IOException {
-    public final int a;
-
-    public nc3(int i) {
-        this.a = i;
+    public nc3(oc3 oc3Var, q13 q13Var) {
+        super(q13Var);
+        this.h = oc3Var;
     }
 
-    public nc3(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
-
-    public nc3(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public nc3(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= Integer.MIN_VALUE;
+        return this.h.a(null, this);
     }
 }

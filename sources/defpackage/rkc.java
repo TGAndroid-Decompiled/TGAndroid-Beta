@@ -1,30 +1,27 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rkc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final tkc b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class rkc extends qkc {
+    public int expires;
+    public TLRPC.TL_help_termsOfService terms_of_service;
 
-    public rkc(tkc tkcVar, byte b) {
-        this.a = b;
-        this.b = tkcVar;
+    @Override
+    public final String getName() {
+        return "help.termsOfServiceUpdate";
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tkc tkcVar = this.b;
-        switch (b) {
-            case 0:
-                dd ddVar = tkcVar.f;
-                ddVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ddVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ddVar.invalidate();
-                return;
-            default:
-                tkcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tkcVar.h();
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.expires = inputSerializedData.readInt32(z);
+        this.terms_of_service = TLRPC.TL_help_termsOfService.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(686618977);
+        outputSerializedData.writeInt32(this.expires);
+        this.terms_of_service.serializeToStream(outputSerializedData);
     }
 }

@@ -1,36 +1,44 @@
 package defpackage;
 
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ContactsActivity;
-public final class az2 implements js7 {
-    public final byte a;
-    public final ContactsActivity b;
+public final class az2 extends fp9 {
+    public boolean a;
+    public boolean b;
+    public final ContactsActivity c;
 
-    public az2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public az2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
     @Override
-    public final void a(int i) {
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            ContactsActivity contactsActivity = this.c;
+            if (contactsActivity.H && contactsActivity.y) {
+                an.x1(contactsActivity.getParentActivity().getCurrentFocus());
+            }
+            this.b = true;
+            return;
+        }
+        this.b = false;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         boolean z;
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                contactsActivity.b0 = z;
-                if (i != 0) {
-                    contactsActivity.i0(false);
-                    return;
-                }
-                return;
-            default:
-                contactsActivity.p0(i);
-                return;
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s != null && !contactsActivity.H) {
+            if (i2 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (i2 != 0 && this.a && (z || this.b)) {
+                contactsActivity.w = !z;
+                contactsActivity.m0();
+            }
+            this.a = true;
         }
     }
 }

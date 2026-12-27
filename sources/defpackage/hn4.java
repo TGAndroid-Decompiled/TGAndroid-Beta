@@ -1,29 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hn4 implements RequestDelegate {
-    public final byte a;
-    public final eo4 b;
-
-    public hn4(eo4 eo4Var, byte b) {
-        this.a = b;
-        this.b = eo4Var;
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+public final class hn4 extends ImageSpan {
+    public int a;
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        eo4 eo4Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new jn4(eo4Var, tLObject, (byte) 2));
-                return;
-            default:
-                eo4Var.getClass();
-                cn.g3(new v33(eo4Var, tL_error, tLObject, (byte) 29));
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (paint.getColor() != this.a && getDrawable() != null) {
+            Drawable drawable = getDrawable();
+            int color = paint.getColor();
+            this.a = color;
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
         }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

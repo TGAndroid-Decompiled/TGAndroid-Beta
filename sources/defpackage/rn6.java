@@ -1,18 +1,8 @@
 package defpackage;
-public final class rn6 {
-    public final byte a;
-    public final long b;
 
-    public rn6(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean a() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            return true;
-        }
-        return false;
+import java.io.IOException;
+public final class rn6 extends IOException {
+    public rn6(java.lang.Throwable r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rn6.<init>(java.lang.Throwable):void");
     }
 }

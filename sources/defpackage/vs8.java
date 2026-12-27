@@ -1,12 +1,15 @@
 package defpackage;
+public final class vs8 implements Runnable {
+    public final byte a;
+    public final h61 b;
 
-import java.util.ArrayList;
-public final class vs8 {
-    public String a;
-    public String b;
-    public d17 c;
-    public n17 d;
-    public ArrayList e;
-    public ArrayList f;
-    public long g;
+    public vs8(h61 h61Var, byte b) {
+        this.a = b;
+        this.b = h61Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vs8.run():void");
+    }
 }

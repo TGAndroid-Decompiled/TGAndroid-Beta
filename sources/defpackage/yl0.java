@@ -1,8 +1,10 @@
 package defpackage;
+public final class yl0 {
+    public final zl0 a;
+    public final int b;
 
-import android.hardware.biometrics.BiometricManager;
-public abstract class yl0 {
-    public static int a(BiometricManager biometricManager, int i) {
-        return biometricManager.canAuthenticate(i);
+    public yl0(zl0 zl0Var, int i) {
+        this.a = zl0Var;
+        this.b = i;
     }
 }

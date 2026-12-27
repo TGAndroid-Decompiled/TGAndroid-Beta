@@ -1,66 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mm4 implements RequestDelegate {
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
+public final class mm4 implements PopupWindow.OnDismissListener {
     public final byte a;
-    public final bn4 b;
+    public final FrameLayout b;
+    public final View c;
+    public final ViewTreeObserver.OnPreDrawListener d;
+    public final ViewGroup e;
 
-    public mm4(bn4 bn4Var, byte b) {
+    public mm4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
         this.a = b;
-        this.b = bn4Var;
+        this.e = viewGroup;
+        this.c = view;
+        this.b = frameLayout;
+        this.d = onPreDrawListener;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void onDismiss() {
         byte b = this.a;
-        final bn4 bn4Var = this.b;
+        View view = this.c;
+        ViewGroup viewGroup = this.e;
         switch (b) {
             case 0:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        bn4 bn4Var2 = bn4Var;
-                        switch (b2) {
-                            case 0:
-                                bn4Var2.I = 0;
-                                if (tL_error2 == null) {
-                                    yw2.v(null, 2131750665, b61.b0(bn4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                bn4Var2.n0(tL_error2);
-                                return;
-                        }
-                    }
-                });
+                ((um4) viewGroup).y = null;
+                ya1 ya1Var = (ya1) view;
+                ya1Var.animate().cancel();
+                ya1Var.animate().alpha(0.0f).setDuration(150L).setListener(new qi2(this, (byte) 29));
                 return;
             default:
-                bn4Var.getClass();
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        bn4 bn4Var2 = bn4Var;
-                        switch (b2) {
-                            case 0:
-                                bn4Var2.I = 0;
-                                if (tL_error2 == null) {
-                                    yw2.v(null, 2131750665, b61.b0(bn4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                bn4Var2.n0(tL_error2);
-                                return;
-                        }
-                    }
-                });
+                ((ji6) viewGroup).s = null;
+                ya1 ya1Var2 = (ya1) view;
+                ya1Var2.animate().cancel();
+                ya1Var2.animate().alpha(0.0f).setDuration(150L).setListener(new jo4(this, (byte) 21));
                 return;
         }
     }

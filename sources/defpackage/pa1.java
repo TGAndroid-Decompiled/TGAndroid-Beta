@@ -1,58 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class pa1 extends FrameLayout {
-    public final dl2 a;
-    public final FrameLayout b;
-    public final TextView c;
-    public boolean d;
-    public byte e;
-    public final byte f;
-    public final la1 h;
+import android.graphics.drawable.ColorDrawable;
+import android.view.ViewGroup;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+public final class pa1 extends ha1 {
+    public iv2 n;
+    public final ArrayList r;
+    public kr2 s;
+    public final ua1 w;
 
-    public pa1(la1 la1Var, Context context, byte b) {
-        super(context);
-        this.f = b;
-        this.h = la1Var;
-        dl2 dl2Var = new dl2(21, null, context);
-        this.a = dl2Var;
-        dl2Var.setDrawBackgroundAsArc(14);
-        dl2Var.b(d7c.c7, d7c.a7, d7c.e7);
-        View view = new View(getContext());
-        view.setOnClickListener(new x91(this, (byte) 1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        f8c.X(textView, d7c.h6, null);
-        if (uo6.a0) {
-            addView(dl2Var, eff.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-            addView(view, eff.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-            addView(frameLayout, eff.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
-            addView(textView, eff.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-            return;
-        }
-        addView(dl2Var, eff.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        addView(view, eff.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, eff.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
-        addView(textView, eff.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
+    public pa1(ua1 ua1Var) {
+        super(ua1Var, 1);
+        this.w = ua1Var;
+        this.r = new ArrayList();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            if (uo6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - cn.M(48.0f), getMeasuredHeight() - 1, d7c.h0);
+    public final void F() {
+        boolean z;
+        super.F();
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i < arrayList2.size()) {
+                String path = ((na1) arrayList2.get(i)).d.a.getPath();
+                if (((na1) arrayList2.get(i)).d.d == 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                arrayList.add(new t17(0, path, 0, z, 0, 0));
+                i++;
             } else {
-                canvas.drawLine(getMeasuredWidth() - cn.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, d7c.h0);
+                return;
             }
         }
+    }
+
+    @Override
+    public final void t(pp9 pp9Var, int i) {
+        boolean z;
+        if (this.s == null) {
+            kr2 kr2Var = new kr2(new ColorDrawable(ord.v0(null, ord.R9, false)), ord.L4);
+            this.s = kr2Var;
+            kr2Var.x = true;
+        }
+        v1b v1bVar = (v1b) pp9Var.a;
+        aa1 aa1Var = ((na1) this.e.get(i)).d;
+        Object tag = v1bVar.getTag();
+        ImageReceiver imageReceiver = v1bVar.c;
+        if (aa1Var == tag) {
+            z = true;
+        } else {
+            z = false;
+        }
+        v1bVar.setTag(aa1Var);
+        int max = (int) Math.max(100.0f, an.f1().x / an.p);
+        byte b = aa1Var.d;
+        File file = aa1Var.a;
+        if (b == 1) {
+            imageReceiver.c0(oz5.g("vthumb://0:" + file.getAbsolutePath()), kl4.o(max, max, "_"), this.s, null, null, 0);
+            v1bVar.m(an.j0(aa1Var.c, false, false), true);
+        } else {
+            imageReceiver.c0(oz5.g("thumb://0:" + file.getAbsolutePath()), kl4.o(max, max, "_"), this.s, null, null, 0);
+            v1bVar.m(an.j0(aa1Var.c, false, false), false);
+        }
+        v1bVar.j(this.w.h.j.contains(aa1Var), z);
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        if (this.n == null) {
+            this.n = new iv2(viewGroup.getContext(), (krd) null);
+        }
+        oa1 oa1Var = new oa1(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
+        oa1Var.setStyle(1);
+        return new pp9(oa1Var);
     }
 }

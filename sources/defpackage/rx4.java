@@ -1,168 +1,76 @@
 package defpackage;
-public final class rx4 implements cw8 {
-    public final cw8 a;
 
-    public rx4(pw8 pw8Var, cw8 cw8Var) {
-        this.a = cw8Var;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
+public final class rx4 extends z71 implements ag4 {
+    public final bp0 p0;
+    public final krd q0;
+    public boolean r0;
+
+    public rx4(Context context, krd krdVar) {
+        super(krdVar, context, true);
+        this.p0 = new bp0(0, this, d93.h, 320L, true);
+        this.q0 = krdVar;
+        f();
+        setOutlineProvider(joe.b);
     }
 
     @Override
-    public final void A(tlc tlcVar) {
-        this.a.A(tlcVar);
+    public final void P(int i, float f, float f2, bg4 bg4Var) {
+        boolean o;
+        this.r0 = true;
+        krd krdVar = this.q0;
+        if (krdVar != null) {
+            o = krdVar.a();
+        } else {
+            o = ord.I.o();
+        }
+        float f3 = this.p0.e;
+        setElevation((1.0f - f3) * an.M(1.0f));
+        setColor(gr2.f(f3, m(ord.X5), m(ord.xi)));
+        setTextColor(gr2.f(f3, m(ord.k7), m(ord.Bi)));
+        if (Build.VERSION.SDK_INT >= 28) {
+            if (o) {
+                setOutlineAmbientShadowColor(553648127);
+                setOutlineSpotShadowColor(553648127);
+                return;
+            }
+            setOutlineAmbientShadowColor(1610612736);
+            setOutlineSpotShadowColor(1610612736);
+        }
+    }
+
+    public final int m(int i) {
+        krd krdVar = this.q0;
+        if (krdVar != null) {
+            return krdVar.h(i);
+        }
+        return ord.v0(null, i, false);
     }
 
     @Override
-    public final void B(int i, dw8 dw8Var, dw8 dw8Var2) {
-        this.a.B(i, dw8Var, dw8Var2);
+    public final void updateColors() {
+        super.updateColors();
+        bp0 bp0Var = this.p0;
+        if (bp0Var != null && this.r0) {
+            try {
+                float f = bp0Var.e;
+                int f2 = gr2.f(f, m(ord.X5), m(ord.xi));
+                Drawable background = getBackground();
+                if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
+                    ((ShapeDrawable) background).getPaint().setColor(f2);
+                    background.invalidateSelf();
+                }
+                setTextColor(gr2.f(f, m(ord.k7), m(ord.Bi)));
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+        }
     }
 
     @Override
-    public final void C(l67 l67Var) {
-        this.a.C(l67Var);
-    }
-
-    @Override
-    public final void D(l67 l67Var) {
-        this.a.D(l67Var);
-    }
-
-    @Override
-    public final void E(lbc lbcVar, int i) {
-        this.a.E(lbcVar, i);
-    }
-
-    @Override
-    public final void F(hd4 hd4Var) {
-        this.a.F(hd4Var);
-    }
-
-    @Override
-    public final void G(hd4 hd4Var) {
-        this.a.G(hd4Var);
-    }
-
-    @Override
-    public final void H(zp9 zp9Var) {
-        this.a.H(zp9Var);
-    }
-
-    @Override
-    public final void I(int i, boolean z) {
-        this.a.I(i, z);
-    }
-
-    @Override
-    public final void K(ov8 ov8Var) {
-        this.a.K(ov8Var);
-    }
-
-    @Override
-    public final void L(aw8 aw8Var) {
-        this.a.L(aw8Var);
-    }
-
-    @Override
-    public final void M(ct7 ct7Var) {
-        this.a.M(ct7Var);
-    }
-
-    @Override
-    public final void N(int i, int i2) {
-        this.a.N(i, i2);
-    }
-
-    @Override
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override
-    public final void b(a2d a2dVar) {
-        this.a.b(a2dVar);
-    }
-
-    @Override
-    public final void c(int i) {
-        this.a.c(i);
-    }
-
-    @Override
-    public final void d(bw8 bw8Var) {
-        this.a.d(bw8Var);
-    }
-
-    @Override
-    public final void e(boolean z) {
-        this.a.p(z);
-    }
-
-    @Override
-    public final void f(int i) {
-        this.a.f(i);
-    }
-
-    @Override
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override
-    public final void h(int i) {
-        this.a.h(i);
-    }
-
-    @Override
-    public final void j(boolean z) {
-        this.a.j(z);
-    }
-
-    @Override
-    public final void l(e20 e20Var) {
-        this.a.l(e20Var);
-    }
-
-    @Override
-    public final void n(qlc qlcVar) {
-        this.a.n(qlcVar);
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override
-    public final void p(boolean z) {
-        this.a.p(z);
-    }
-
-    @Override
-    public final void q(int i, boolean z) {
-        this.a.q(i, z);
-    }
-
-    @Override
-    public final void r(float f) {
-        this.a.r(f);
-    }
-
-    @Override
-    public final void s(int i, d67 d67Var) {
-        this.a.s(i, d67Var);
-    }
-
-    @Override
-    public final void u(int i) {
-        this.a.u(i);
-    }
-
-    @Override
-    public final void w(boolean z) {
-        this.a.w(z);
-    }
-
-    @Override
-    public final void y(n93 n93Var) {
-        this.a.y(n93Var);
+    public final void e0(float f, int i) {
     }
 }

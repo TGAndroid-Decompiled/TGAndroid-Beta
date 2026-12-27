@@ -1,36 +1,71 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class yo2 extends MetricAffectingSpan {
-    public static final Typeface[] c;
-    public final int a;
-    public final int b;
+import android.media.MediaFormat;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+public final class yo2 {
+    public static final yo2 b = new yo2(new HashMap());
+    public final Map a;
 
-    static {
-        Typeface typeface = Typeface.MONOSPACE;
-        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
+    public yo2(HashMap hashMap) {
+        this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public yo2(int i) {
-        int i2;
-        this.b = i;
-        if ((i & 256) != 0) {
-            i2 = 1;
-        } else {
-            i2 = 0;
+    public static mgf a(MediaFormat mediaFormat, Set set) {
+        mgf mgfVar = new mgf((byte) 22);
+        HashMap hashMap = (HashMap) mgfVar.b;
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (mediaFormat.containsKey(str)) {
+                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
+                if (valueTypeForKey != 1) {
+                    if (valueTypeForKey != 2) {
+                        if (valueTypeForKey != 3) {
+                            if (valueTypeForKey != 4) {
+                                if (valueTypeForKey == 5) {
+                                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                                    if (byteBuffer == null) {
+                                        hashMap.put(str, null);
+                                    } else {
+                                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
+                                        allocate.put(byteBuffer.duplicate());
+                                        allocate.flip();
+                                        hashMap.put(str, allocate);
+                                    }
+                                }
+                            } else {
+                                hashMap.put(str, mediaFormat.getString(str));
+                            }
+                        } else {
+                            hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
+                        }
+                    } else {
+                        hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
+                    }
+                } else {
+                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
+                }
+            }
         }
-        this.a = i2 | ((i & 512) != 0 ? 2 : 0);
+        return mgfVar;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        updateMeasureState(textPaint);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yo2)) {
+            return false;
+        }
+        return this.a.equals(((yo2) obj).a);
     }
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTypeface(c[this.a]);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class n7e implements k68 {
-    public static final n7e a = new Object();
+public final class n7e extends lh3 {
+    public final a8e F;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public n7e(a8e a8eVar) {
+        this.F = a8eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void O() {
+        this.F.b.invalidate();
+    }
+
+    @Override
+    public final void P(pp9 pp9Var) {
+        this.F.b.invalidate();
     }
 }

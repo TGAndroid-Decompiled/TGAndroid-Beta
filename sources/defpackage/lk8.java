@@ -1,26 +1,35 @@
 package defpackage;
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class lk8 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStreamTrack.MediaType b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class lk8 extends fp9 {
+    public final boolean a;
+    public final rk8 b;
 
-    public lk8(MediaStreamTrack.MediaType mediaType, byte b) {
-        this.a = b;
-        this.b = mediaType;
+    public lk8(rk8 rk8Var, int i) {
+        this.b = rk8Var;
+        this.a = i;
     }
 
     @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
-            case 0:
-                return PeerConnectionFactory.f(mediaType, j);
-            default:
-                return PeerConnectionFactory.b(mediaType, j);
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        jgb jgbVar;
+        rk8 rk8Var = this.b;
+        rk8Var.h();
+        if (rk8Var.O != null) {
+            if (rk8Var.N != null && rk8Var.b()) {
+                rk8Var.N.q(false);
+                return;
+            }
+            return;
+        }
+        yk8 yk8Var = rk8Var.t0;
+        if (this.a) {
+            jgbVar = yk8Var.c;
+        } else {
+            jgbVar = yk8Var.b;
+        }
+        if (jgbVar != null && rk8Var.b()) {
+            jgbVar.a();
         }
     }
 }

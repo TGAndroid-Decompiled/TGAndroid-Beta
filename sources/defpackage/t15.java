@@ -1,3 +1,4 @@
 package defpackage;
-public interface t15 extends p15 {
+public interface t15 {
+    q51 a(x51 x51Var);
 }

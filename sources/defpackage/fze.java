@@ -1,17 +1,31 @@
 package defpackage;
-public final class fze implements k68 {
-    public static final fze a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, new lae(1)));
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class fze implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final FutureTask c;
+
+    public fze(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.W(atomicBoolean, futureTask);
+                return;
+            default:
+                WalletEngine2.G(atomicBoolean, futureTask);
+                return;
         }
-        throw new ClassCastException();
     }
 }

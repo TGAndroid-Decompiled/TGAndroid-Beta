@@ -1,18 +1,17 @@
 package defpackage;
-public final class huf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class huf implements t68 {
+    public static final huf a = new Object();
 
-    public huf(mgf mgfVar) {
-        this.a = mgfVar.a;
-        this.b = mgfVar.b;
-        this.c = mgfVar.c;
-        this.d = mgfVar.d;
-        this.e = mgfVar.e;
-        this.f = mgfVar.f;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

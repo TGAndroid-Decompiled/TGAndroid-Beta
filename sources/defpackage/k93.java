@@ -1,91 +1,104 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.view.animation.Interpolator;
-import android.view.animation.PathInterpolator;
-public final class k93 implements Interpolator {
-    public static final k93 f = new k93(0.25d, 0.1d, 0.25d, 1.0d);
-    public static final k93 g = new k93(0.0d, 0.0d, 0.58d, 1.0d);
-    public static final k93 h = new k93(0.23d, 1.0d, 0.32d, 1.0d);
-    public static final k93 i = new k93(0.42d, 0.0d, 1.0d, 1.0d);
-    public static final k93 j = new k93(0.42d, 0.0d, 0.58d, 1.0d);
-    public static final k93 k = new k93(0.34d, 1.56d, 0.64d, 1.0d);
-    public static final PathInterpolator l;
-    public final PointF a;
-    public final PointF b;
-    public final PointF c;
-    public final PointF d;
-    public final PointF e;
+import java.io.InputStream;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class k93 implements Runnable {
+    public final byte a;
+    public final l93 b;
+    public final coc c;
 
-    static {
-        new PathInterpolator(xif.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
-        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
-        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
-        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
-    }
-
-    public k93(float f2, float f3, float f4, float f5) {
-        PointF pointF = new PointF(f2, f3);
-        PointF pointF2 = new PointF(f4, f5);
-        this.c = new PointF();
-        this.d = new PointF();
-        this.e = new PointF();
-        float f6 = pointF.x;
-        if (f6 >= 0.0f && f6 <= 1.0f) {
-            float f7 = pointF2.x;
-            if (f7 >= 0.0f && f7 <= 1.0f) {
-                this.a = pointF;
-                this.b = pointF2;
-                return;
-            }
-            to6.k("endX value must be in the range [0, 1]");
-            throw null;
-        }
-        to6.k("startX value must be in the range [0, 1]");
-        throw null;
+    public k93(l93 l93Var, coc cocVar, byte b) {
+        this.a = b;
+        this.b = l93Var;
+        this.c = cocVar;
     }
 
     @Override
-    public final float getInterpolation(float f2) {
-        PointF pointF;
-        PointF pointF2;
-        PointF pointF3;
-        PointF pointF4;
-        PointF pointF5;
-        int i2 = 1;
-        float f3 = f2;
-        while (true) {
-            pointF = this.b;
-            pointF2 = this.a;
-            pointF3 = this.c;
-            pointF4 = this.d;
-            pointF5 = this.e;
-            if (i2 >= 14) {
-                break;
-            }
-            float f4 = pointF2.x * 3.0f;
-            pointF5.x = f4;
-            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
-            pointF4.x = f5;
-            float f6 = (1.0f - pointF5.x) - f5;
-            pointF3.x = f6;
-            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
-            if (Math.abs(f7) < 0.001d) {
-                break;
-            }
-            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
-            i2++;
+    public final void run() {
+        byte b;
+        boolean z;
+        String str;
+        switch (this.a) {
+            case 0:
+                l93 l93Var = this.b;
+                coc cocVar = this.c;
+                boolean z2 = true;
+                if (cocVar != null && cocVar.rates != null) {
+                    try {
+                        InputStream open = a.b.getAssets().open("currencies.json");
+                        String str2 = ghe.a;
+                        JSONObject jSONObject = new JSONObject(new String(g81.b(open), ln1.a));
+                        ArrayList<TL_wallet.currencyRate> arrayList = cocVar.rates;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            TL_wallet.currencyRate currencyrate = arrayList.get(i);
+                            i++;
+                            TL_wallet.currencyRate currencyrate2 = currencyrate;
+                            if (currencyrate2 != null) {
+                                JSONObject optJSONObject = jSONObject.optJSONObject(currencyrate2.currency);
+                                if (optJSONObject == null) {
+                                    String str3 = currencyrate2.currency;
+                                    currencyrate2.title = str3;
+                                    currencyrate2.symbol = str3;
+                                    currencyrate2.thousandsSeparator = ",";
+                                    currencyrate2.decimalSeparator = ".";
+                                    currencyrate2.spaceBetween = z2;
+                                    currencyrate2.exp = 2;
+                                } else {
+                                    currencyrate2.title = optJSONObject.optString("title", currencyrate2.currency);
+                                    String optString = optJSONObject.optString("native", currencyrate2.currency);
+                                    String optString2 = optJSONObject.optString("symbol", currencyrate2.currency);
+                                    if (("$".equals(optString) && !"USD".equals(currencyrate2.currency)) || "kr".equals(optString)) {
+                                        z = true;
+                                    } else {
+                                        z = false;
+                                    }
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        str = "\u20c3";
+                                    } else if ("GEL".equals(currencyrate2.currency)) {
+                                        str = "₾";
+                                    } else if (z) {
+                                        str = optString2;
+                                    } else {
+                                        str = optString;
+                                    }
+                                    currencyrate2.symbol = str;
+                                    currencyrate2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
+                                    currencyrate2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
+                                    currencyrate2.symbolLeft = optJSONObject.optBoolean("symbol_left");
+                                    currencyrate2.spaceBetween = optJSONObject.optBoolean("space_between");
+                                    currencyrate2.dropZeros = optJSONObject.optBoolean("drop_zeros");
+                                    currencyrate2.exp = optJSONObject.optInt("exp", 2);
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United Arab Emirates", "UAE");
+                                    } else if ("USD".equalsIgnoreCase(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United States", "US");
+                                    }
+                                    z2 = true;
+                                }
+                            }
+                        }
+                        open.close();
+                        b = 1;
+                    } catch (Exception e) {
+                        b = 1;
+                        mk4.g(e, true);
+                    }
+                } else {
+                    b = 1;
+                }
+                an.h3(new k93(l93Var, cocVar, b));
+                return;
+            default:
+                l93 l93Var2 = this.b;
+                l93Var2.d = this.c;
+                l93Var2.c = false;
+                l93Var2.b.Z();
+                return;
         }
-        float f8 = pointF2.y * 3.0f;
-        pointF5.y = f8;
-        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
-        pointF4.y = f9;
-        float f10 = (1.0f - pointF5.y) - f9;
-        pointF3.y = f10;
-        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
-    }
-
-    public k93(double d, double d2, double d3, double d4) {
-        this((float) d, (float) d2, (float) d3, (float) d4);
     }
 }

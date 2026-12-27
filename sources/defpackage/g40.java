@@ -1,30 +1,50 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class g40 extends yi9 {
-    public final a50 H;
-    public float r;
-    public float s;
-    public boolean w;
-    public final o1 x;
-    public final float y;
+public final class g40 extends oo9 {
+    public boolean i3;
+    public final y40 j3;
 
-    public g40(a50 a50Var, Activity activity, float f) {
-        super(activity);
-        this.H = a50Var;
-        this.y = f;
-        this.x = new o1(this, (byte) 4);
+    public g40(y40 y40Var, Activity activity) {
+        super(activity, null);
+        this.j3 = y40Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
+    public final boolean L0(float f) {
+        y40 y40Var = this.j3;
+        if (f < y40Var.w1.getY() - y40Var.q1.getTop()) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g40.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        y40 y40Var = this.j3;
+        int i5 = y40Var.k2;
+        if (i5 != -1 && !y40Var.l1.r0) {
+            this.i3 = true;
+            y40Var.r1.g1(i5, y40Var.l2 - y40Var.q1.getPaddingTop());
+            super.onLayout(false, i, i2, i3, i4);
+            this.i3 = false;
+            y40Var.k2 = -1;
+        } else if (y40Var.j2) {
+            y40Var.j2 = false;
+            this.i3 = true;
+            if (y40Var.I0(true)) {
+                super.onLayout(false, i, i2, i3, i4);
+            }
+            this.i3 = false;
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.i3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

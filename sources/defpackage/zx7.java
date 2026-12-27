@@ -1,34 +1,10 @@
 package defpackage;
+public final class zx7 {
+    public final int a;
+    public final int b;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class zx7 implements Iterable {
-    public final HashMap a = new HashMap();
-    public final ArrayList b = new ArrayList();
-
-    public zx7(HashMap hashMap) {
-        String str = (String) hashMap.get("cookie");
-        if (str != null) {
-            for (String str2 : str.split(";")) {
-                String[] split = str2.trim().split("=");
-                if (split.length == 2) {
-                    this.a.put(split[0], split[1]);
-                }
-            }
-        }
-    }
-
-    public final void c() {
-        Iterator it = this.b.iterator();
-        if (!it.hasNext()) {
-            return;
-        }
-        throw jz6.k(it);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.a.keySet().iterator();
+    public zx7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

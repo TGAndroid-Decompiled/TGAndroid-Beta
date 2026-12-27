@@ -1,44 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class i85 implements cxc {
-    public final byte a;
-    public final e b;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
+public final class i85 extends fna {
+    public final x85 t2;
 
-    public i85(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public i85(x85 x85Var, Context context, int i, TL_stars.StarGift starGift, long j, d85 d85Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, d85Var, z, z2);
+        this.t2 = x85Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
-                return;
-            case 1:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.m3(l.longValue()), true);
-                        return;
-                    } else {
-                        cn.g3(new sy6((byte) 16));
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (((Integer) obj).intValue() == 1) {
-                    e3b.l0(eVar, new wd((byte) 10));
-                    return;
-                }
-                return;
-        }
+    public final x51 V0() {
+        x85 x85Var = this.t2;
+        return new x51(x85Var.c, x85Var.K0);
     }
 }

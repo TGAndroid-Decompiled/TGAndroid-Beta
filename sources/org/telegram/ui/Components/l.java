@@ -31,7 +31,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.l;
-public final class l extends FrameLayout implements w6c {
+public final class l extends FrameLayout implements hrd {
     private final Path A0;
     public final Matrix B0;
     public float C0;
@@ -39,8 +39,8 @@ public final class l extends FrameLayout implements w6c {
     public final Paint E0;
     public final Paint F0;
     public final RectF G0;
-    public final qe1 H;
-    public ho0 H0;
+    public final me1 H;
+    public eo0 H0;
     public final Drawable I;
     public final RectF I0;
     public final Drawable J;
@@ -50,35 +50,35 @@ public final class l extends FrameLayout implements w6c {
     public boolean L;
     private final Path L0;
     public int M;
-    public final io M0;
+    public final go M0;
     public final RectF N;
-    public final io N0;
+    public final go N0;
     public final RectF O;
-    public final io O0;
-    public q0d P;
+    public final go O0;
+    public hle P;
     public int P0;
     public dd Q;
     public final int[] Q0;
     public final int[] R;
     public final int[] R0;
     public final int[] S;
-    public ao0 S0;
+    public xn0 S0;
     public final int[] T;
     public boolean T0;
     public long U;
-    public ho0 U0;
+    public eo0 U0;
     private final Path V;
-    public ho0 V0;
+    public eo0 V0;
     public final float[] W;
     public boolean W0;
     public int X0;
     public final Paint Y0;
     public final Paint Z0;
-    public g22 a;
+    public b22 a;
     public final float[] a0;
     public final Paint a1;
-    public ss5 b;
-    public final io b0;
+    public ns5 b;
+    public final go b0;
     private final Path b1;
     public ShapeDrawable c;
     public final int[] c0;
@@ -93,13 +93,13 @@ public final class l extends FrameLayout implements w6c {
     public final RectF f0;
     public boolean f1;
     public float g0;
-    public final ho0[] g1;
+    public final eo0[] g1;
     public float h;
     public boolean h0;
-    public final twf h1;
+    public final ihh h1;
     public final RectF i0;
     public int i1;
-    public ho0 j0;
+    public eo0 j0;
     public int j1;
     public final Paint k0;
     public boolean k1;
@@ -108,11 +108,11 @@ public final class l extends FrameLayout implements w6c {
     public final Paint m0;
     public boolean m1;
     public final TextPaint n;
-    public final io n0;
+    public final go n0;
     public final ChatActivityEnterView n1;
-    public final io o0;
-    public final io p0;
-    public final io q0;
+    public final go o0;
+    public final go p0;
+    public final go q0;
     public final Paint r;
     public boolean r0;
     public final Paint s;
@@ -121,9 +121,9 @@ public final class l extends FrameLayout implements w6c {
     private final Path u0;
     public final Paint v0;
     public final Paint w;
-    public final io w0;
+    public final go w0;
     Path x;
-    public final io x0;
+    public final go x0;
     public final Paint y;
     public final Paint y0;
     public final Paint z0;
@@ -147,8 +147,8 @@ public final class l extends FrameLayout implements w6c {
         this.V = new Path();
         this.W = r13;
         this.a0 = r14;
-        k93 k93Var = k93.h;
-        this.b0 = new io(this, 0L, 350L, k93Var);
+        d93 d93Var = d93.h;
+        this.b0 = new go(this, 0L, 350L, d93Var);
         this.c0 = new int[2];
         this.d0 = new int[2];
         this.e0 = new Paint(1);
@@ -157,16 +157,16 @@ public final class l extends FrameLayout implements w6c {
         this.k0 = new Paint(1);
         this.l0 = new Paint(1);
         this.m0 = new Paint(1);
-        this.n0 = new io(this, 0L, 320L, k93Var);
-        this.o0 = new io(this, 0L, 260L, k93.k);
-        this.p0 = new io(this, 0L, 60L, k93Var);
-        this.q0 = new io(this, 0L, 180L, k93Var);
+        this.n0 = new go(this, 0L, 320L, d93Var);
+        this.o0 = new go(this, 0L, 260L, d93.k);
+        this.p0 = new go(this, 0L, 60L, d93Var);
+        this.q0 = new go(this, 0L, 180L, d93Var);
         this.s0 = new Path();
         this.t0 = new Path();
         this.u0 = new Path();
         this.v0 = new Paint(1);
-        this.w0 = new io(this, 0L, 220L, k93Var);
-        this.x0 = new io(this, 0L, 220L, k93Var);
+        this.w0 = new go(this, 0L, 220L, d93Var);
+        this.x0 = new go(this, 0L, 220L, d93Var);
         this.y0 = new Paint(1);
         this.z0 = new Paint(1);
         this.A0 = new Path();
@@ -184,9 +184,9 @@ public final class l extends FrameLayout implements w6c {
         this.J0 = new Paint(1);
         this.K0 = new Path();
         this.L0 = new Path();
-        this.M0 = new io(this, 0L, 380L, k93Var);
-        this.N0 = new io(this, 0L, 300L, k93Var);
-        this.O0 = new io(this, 0L, 180L, k93Var);
+        this.M0 = new go(this, 0L, 380L, d93Var);
+        this.N0 = new go(this, 0L, 300L, d93Var);
+        this.O0 = new go(this, 0L, 180L, d93Var);
         this.P0 = -1;
         this.Q0 = new int[2];
         this.R0 = new int[2];
@@ -196,30 +196,30 @@ public final class l extends FrameLayout implements w6c {
         this.b1 = new Path();
         this.c1 = new Matrix();
         this.d1 = new RectF();
-        this.g1 = new ho0[3];
-        this.h1 = new twf((byte) 15);
+        this.g1 = new eo0[3];
+        this.h1 = new ihh((byte) 15);
         k kVar = new k(this, this);
         this.K = kVar;
-        b3d.l(this, kVar);
-        qe1 qe1Var = new qe1(5);
-        this.H = qe1Var;
-        qe1Var.setCallback(this);
-        qe1Var.p = true;
-        qe1Var.f(1, chatActivityEnterView.S, false);
+        sne.l(this, kVar);
+        me1 me1Var = new me1(5);
+        this.H = me1Var;
+        me1Var.setCallback(this);
+        me1Var.p = true;
+        me1Var.f(1, chatActivityEnterView.S, false);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(cn.O(1.7f));
+        paint.setStrokeWidth(an.O(1.7f));
         Drawable drawable = getResources().getDrawable(2131231651);
         chatActivityEnterView.M4 = drawable;
-        f8c.x(this, drawable, d7c.Me, chatActivityEnterView.N4, PorterDuff.Mode.MULTIPLY);
-        this.c = d7c.Z(cn.M(5.0f), chatActivityEnterView.M0(d7c.bg));
-        textPaint.setTextSize(cn.M(14.0f));
+        qsd.x(this, drawable, ord.Me, chatActivityEnterView.N4, PorterDuff.Mode.MULTIPLY);
+        this.c = ord.Z(an.M(5.0f), chatActivityEnterView.M0(ord.bg));
+        textPaint.setTextSize(an.M(14.0f));
         this.d = context.getDrawable(2131232823);
-        this.e = uo6.M0(2131744839, "SlideUpToLock");
-        float M = cn.M(3.0f);
+        this.e = qo6.M0(2131744839, "SlideUpToLock");
+        float M = an.M(3.0f);
         float[] fArr = {M, M, 0.0f, 0.0f, 0.0f, 0.0f, M, M};
         float[] fArr2 = {0.0f, 0.0f, r2, r2, r2, r2, 0.0f, 0.0f};
-        float M2 = cn.M(3.0f);
+        float M2 = an.M(3.0f);
         this.I = getResources().getDrawable(2131231516).mutate();
         this.J = getResources().getDrawable(2131231524).mutate();
         setWillNotDraw(false);
@@ -238,16 +238,16 @@ public final class l extends FrameLayout implements w6c {
         int M0;
         Paint.Style style = Paint.Style.STROKE;
         Paint paint = this.v0;
-        bs1.r(paint, style, 1.6f);
+        xr1.r(paint, style, 1.6f);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        int i = d7c.X5;
+        int i = ord.X5;
         float f2 = ChatActivityEnterView.s9;
         ChatActivityEnterView chatActivityEnterView = this.n1;
-        if (cn.B(chatActivityEnterView.M0(i)) < 0.5f) {
+        if (an.B(chatActivityEnterView.M0(i)) < 0.5f) {
             M0 = this.s.getColor();
         } else {
-            M0 = chatActivityEnterView.M0(d7c.Yf);
+            M0 = chatActivityEnterView.M0(ord.Yf);
         }
         paint.setColor(M0);
         paint.setAlpha((int) (Color.alpha(M0) * f));
@@ -257,35 +257,35 @@ public final class l extends FrameLayout implements w6c {
         if (!this.s0.isEmpty()) {
             return;
         }
-        float O = cn.O(0.3f);
-        float O2 = cn.O(3.9f) + O;
-        float O3 = cn.O(6.2f);
-        float O4 = cn.O(4.6f);
+        float O = an.O(0.3f);
+        float O2 = an.O(3.9f) + O;
+        float O3 = an.O(6.2f);
+        float O4 = an.O(4.6f);
         Path path = this.s0;
         path.moveTo(O2 - O4, O3);
-        path.lineTo(O2, -cn.O(6.2f));
+        path.lineTo(O2, -an.O(6.2f));
         path.lineTo(O2 + O4, O3);
         float f = O4 * 0.6f;
-        path.moveTo(O2 - f, cn.O(2.1f));
-        path.lineTo(O2 + f, cn.O(2.1f));
-        float f2 = -cn.O(0.6f);
-        float O5 = O - cn.O(2.6f);
+        path.moveTo(O2 - f, an.O(2.1f));
+        path.lineTo(O2 + f, an.O(2.1f));
+        float f2 = -an.O(0.6f);
+        float O5 = O - an.O(2.6f);
         Path path2 = this.t0;
-        path2.moveTo(O - cn.O(9.2f), f2);
+        path2.moveTo(O - an.O(9.2f), f2);
         path2.lineTo(O5, f2);
-        path2.moveTo(O5 - cn.O(3.2f), f2 - cn.O(4.0f));
+        path2.moveTo(O5 - an.O(3.2f), f2 - an.O(4.0f));
         path2.lineTo(O5, f2);
-        path2.lineTo(O5 - cn.O(3.2f), cn.O(4.0f) + f2);
-        this.u0.moveTo(-cn.O(5.0f), cn.O(4.0f));
+        path2.lineTo(O5 - an.O(3.2f), an.O(4.0f) + f2);
+        this.u0.moveTo(-an.O(5.0f), an.O(4.0f));
         this.u0.lineTo(0.0f, 0.0f);
-        this.u0.lineTo(cn.O(5.0f), cn.O(4.0f));
+        this.u0.lineTo(an.O(5.0f), an.O(4.0f));
     }
 
     public final void b(float r33, float r34, float r35, float r36, android.graphics.Canvas r37) {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.l.b(float, float, float, float, android.graphics.Canvas):void");
     }
 
-    public final void c(Canvas canvas, RectF rectF, float f, float f2, float f3, float f4, ho0 ho0Var) {
+    public final void c(Canvas canvas, RectF rectF, float f, float f2, float f3, float f4, eo0 eo0Var) {
         boolean z;
         float f5;
         int i;
@@ -294,17 +294,17 @@ public final class l extends FrameLayout implements w6c {
         int i4;
         int i5;
         int i6;
-        zn0 zn0Var;
+        wn0 wn0Var;
         int i7;
         int i8;
-        ho0 ho0Var2;
+        eo0 eo0Var2;
         float f6;
         byte b;
         float f7;
-        int i9 = d7c.X5;
+        int i9 = ord.X5;
         float f8 = ChatActivityEnterView.s9;
         ChatActivityEnterView chatActivityEnterView = this.n1;
-        if (cn.B(chatActivityEnterView.M0(i9)) < 0.5f) {
+        if (an.B(chatActivityEnterView.M0(i9)) < 0.5f) {
             z = true;
         } else {
             z = false;
@@ -327,24 +327,24 @@ public final class l extends FrameLayout implements w6c {
             }
             Paint paint = this.a1;
             paint.setColor(-16777216);
-            u9d u9dVar = chatActivityEnterView.u1;
-            if (u9dVar != null && (((b = u9dVar.c) == 2 || b == 3) && !u9dVar.Q)) {
-                float O = cn.O(1.2f);
+            lue lueVar = chatActivityEnterView.u1;
+            if (lueVar != null && (((b = lueVar.c) == 2 || b == 3) && !lueVar.Q)) {
+                float O = an.O(1.2f);
                 if (z) {
                     f7 = 0.36f;
                 } else {
                     f7 = 0.12f;
                 }
-                paint.setShadowLayer(O, 0.0f, 0.0f, d7c.q1(f7 * 1.0f, -16777216));
+                paint.setShadowLayer(O, 0.0f, 0.0f, ord.q1(f7 * 1.0f, -16777216));
             } else {
-                float O2 = cn.O(8.0f);
-                float O3 = cn.O(2.0f);
+                float O2 = an.O(8.0f);
+                float O3 = an.O(2.0f);
                 if (z) {
                     f6 = 0.4f;
                 } else {
                     f6 = 0.16f;
                 }
-                paint.setShadowLayer(O2, 0.0f, O3, d7c.q1(f6 * 1.0f, -16777216));
+                paint.setShadowLayer(O2, 0.0f, O3, ord.q1(f6 * 1.0f, -16777216));
             }
             canvas.drawPath(this.b1, paint);
             canvas.restore();
@@ -352,27 +352,27 @@ public final class l extends FrameLayout implements w6c {
         canvas.save();
         canvas.clipPath(this.b1);
         RectF rectF2 = this.d1;
-        if (ho0Var != null) {
+        if (eo0Var != null) {
             this.b1.computeBounds(rectF2, true);
             f5 = 0.5f;
-            ho0Var.setBounds(((int) rectF2.left) - cn.M(3.0f), ((int) rectF2.top) - cn.M(3.0f), cn.M(3.0f) + ((int) rectF2.right), cn.M(3.0f) + ((int) rectF2.bottom));
-            ho0Var.setAlpha(255);
-            ho0Var.draw(canvas);
+            eo0Var.setBounds(((int) rectF2.left) - an.M(3.0f), ((int) rectF2.top) - an.M(3.0f), an.M(3.0f) + ((int) rectF2.right), an.M(3.0f) + ((int) rectF2.bottom));
+            eo0Var.setAlpha(255);
+            eo0Var.draw(canvas);
         } else {
             f5 = 0.5f;
         }
         if (this.e1) {
-            de2 I0 = chatActivityEnterView.I0();
-            if (I0 != null && (ho0Var2 = I0.r) != null) {
-                zn0Var = ho0Var2.w;
+            wd2 I0 = chatActivityEnterView.I0();
+            if (I0 != null && (eo0Var2 = I0.r) != null) {
+                wn0Var = eo0Var2.w;
             } else {
-                zn0Var = null;
+                wn0Var = null;
             }
-            if (zn0Var instanceof i22) {
-                zn0Var = ((i22) zn0Var).a;
+            if (wn0Var instanceof d22) {
+                wn0Var = ((d22) wn0Var).a;
             }
-            if (zn0Var != null) {
-                i7 = zn0Var.i();
+            if (wn0Var != null) {
+                i7 = wn0Var.l();
             } else if (z) {
                 i7 = -484038096;
             } else {
@@ -384,13 +384,13 @@ public final class l extends FrameLayout implements w6c {
             } else {
                 i8 = 232;
             }
-            i = mr2.p(i7, Math.max(alpha, i8));
+            i = gr2.p(i7, Math.max(alpha, i8));
         } else if (z) {
             i = -1943655888;
         } else {
             i = -989855745;
         }
-        if (chatActivityEnterView.p3()) {
+        if (chatActivityEnterView.o3()) {
             float f9 = ChatActivityEnterView.s9;
             if (f9 > 0.0f) {
                 if (z) {
@@ -398,7 +398,7 @@ public final class l extends FrameLayout implements w6c {
                 } else {
                     i6 = -253104912;
                 }
-                i = mr2.f(Math.min(1.0f, f9), i, i6);
+                i = gr2.f(Math.min(1.0f, f9), i, i6);
             }
         }
         Paint paint2 = this.Y0;
@@ -408,7 +408,7 @@ public final class l extends FrameLayout implements w6c {
         boolean z2 = this.e1;
         Paint paint3 = this.Z0;
         if (z2) {
-            bs1.r(paint3, Paint.Style.STROKE, 2.0f);
+            xr1.r(paint3, Paint.Style.STROKE, 2.0f);
             LinearGradient linearGradient = ChatActivityEnterView.v9;
             if (linearGradient == null || ChatActivityEnterView.w9 != rectF2.top || ChatActivityEnterView.x9 != rectF2.bottom || ChatActivityEnterView.y9 != z) {
                 ChatActivityEnterView.w9 = rectF2.top;
@@ -436,7 +436,7 @@ public final class l extends FrameLayout implements w6c {
         }
         canvas.restore();
         paint3.setStyle(Paint.Style.STROKE);
-        paint3.setStrokeWidth(Math.max(1.0f, cn.O(f5)));
+        paint3.setStrokeWidth(Math.max(1.0f, an.O(f5)));
         if (z) {
             i2 = 620756991;
         } else {
@@ -463,7 +463,7 @@ public final class l extends FrameLayout implements w6c {
         }
         RectF rectF = this.G0;
         path.computeBounds(rectF, true);
-        rectF.inset(-cn.M(3.0f), -cn.M(3.0f));
+        rectF.inset(-an.M(3.0f), -an.M(3.0f));
         Paint paint3 = this.E0;
         paint3.set(paint);
         int saveLayer = canvas.saveLayer(rectF, paint3);
@@ -494,9 +494,9 @@ public final class l extends FrameLayout implements w6c {
         }
         a();
         setupHintPaint(i);
-        float M = (f2 + f3) - cn.M(17.0f);
+        float M = (f2 + f3) - an.M(17.0f);
         canvas.save();
-        canvas.translate(Math.round(f), M - (i() * cn.O(2.5f)));
+        canvas.translate(Math.round(f), M - (i() * an.O(2.5f)));
         d(canvas);
         canvas.restore();
         invalidate();
@@ -510,9 +510,9 @@ public final class l extends FrameLayout implements w6c {
         float f;
         Paint paint;
         Canvas canvas2 = canvas;
-        io ioVar = this.M0;
-        ioVar.getClass();
-        float f2 = ioVar.f(false, 0.0f);
+        go goVar = this.M0;
+        goVar.getClass();
+        float f2 = goVar.f(false, 0.0f);
         ChatActivityEnterView chatActivityEnterView = this.n1;
         RectF rectF = chatActivityEnterView.J4;
         float e = this.N0.e(chatActivityEnterView.W1);
@@ -528,16 +528,16 @@ public final class l extends FrameLayout implements w6c {
             float width = rectF.width();
             float measuredWidth = getMeasuredWidth() - rectF.right;
             rectF2.set(measuredWidth, rectF.top, width + measuredWidth, rectF.bottom);
-            float V1 = (1.0f - (e2 * 0.06f)) * cn.V1(0.6f, 1.0f, f2);
+            float V1 = (1.0f - (e2 * 0.06f)) * an.V1(0.6f, 1.0f, f2);
             canvas2.save();
             canvas2.scale(V1, V1, rectF2.centerX(), rectF2.centerY());
             float f3 = f2 * 255.0f;
             int i2 = (int) f3;
-            ho0 ho0Var = this.H0;
-            if (ho0Var != null) {
+            eo0 eo0Var = this.H0;
+            if (eo0Var != null) {
                 c = 0;
                 f = 0.0f;
-                ho0Var.setBounds((int) (rectF2.left - cn.O(3.0f)), (int) (rectF2.top - cn.O(3.0f)), (int) (cn.O(3.0f) + rectF2.right), (int) (cn.O(3.0f) + rectF2.bottom));
+                eo0Var.setBounds((int) (rectF2.left - an.O(3.0f)), (int) (rectF2.top - an.O(3.0f)), (int) (an.O(3.0f) + rectF2.right), (int) (an.O(3.0f) + rectF2.bottom));
                 this.H0.setAlpha(i2);
                 this.H0.draw(canvas2);
             } else {
@@ -554,32 +554,32 @@ public final class l extends FrameLayout implements w6c {
             if (e < 1.0f) {
                 Paint.Style style = Paint.Style.STROKE;
                 Paint paint3 = this.J0;
-                bs1.r(paint3, style, 1.66f);
+                xr1.r(paint3, style, 1.66f);
                 paint3.setStrokeCap(Paint.Cap.ROUND);
                 paint3.setStrokeJoin(Paint.Join.ROUND);
                 paint3.setColor(this.s.getColor());
                 paint3.setAlpha((int) ((1.0f - e) * Color.alpha(paint.getColor()) * f2));
                 canvas2.save();
-                float V12 = cn.V1(1.0f, 0.6f, e);
+                float V12 = an.V1(1.0f, 0.6f, e);
                 canvas2.scale(V12, V12, centerX, centerY);
-                float O = cn.O(3.6f) + centerX;
-                float O2 = centerY - cn.O(5.85f);
-                float O3 = cn.O(5.85f) + centerY;
-                float O4 = cn.O(4.3f);
+                float O = an.O(3.6f) + centerX;
+                float O2 = centerY - an.O(5.85f);
+                float O3 = an.O(5.85f) + centerY;
+                float O4 = an.O(4.3f);
                 canvas2.drawLine(O - O4, O3, O, O2, paint3);
                 canvas.drawLine(O, O2, O + O4, O3, paint3);
                 float f4 = O4 * 0.6f;
-                canvas.drawLine(O - f4, cn.O(1.9f) + centerY, O + f4, cn.O(1.9f) + centerY, paint3);
-                float O5 = centerY - cn.O(0.6f);
-                float O6 = centerX - cn.O(2.6f);
-                canvas.drawLine(centerX - cn.O(9.4f), O5, O6, O5, paint3);
-                canvas.drawLine(O6 - cn.O(2.6f), O5 - cn.O(2.6f), O6, O5, paint3);
+                canvas.drawLine(O - f4, an.O(1.9f) + centerY, O + f4, an.O(1.9f) + centerY, paint3);
+                float O5 = centerY - an.O(0.6f);
+                float O6 = centerX - an.O(2.6f);
+                canvas.drawLine(centerX - an.O(9.4f), O5, O6, O5, paint3);
+                canvas.drawLine(O6 - an.O(2.6f), O5 - an.O(2.6f), O6, O5, paint3);
                 canvas2 = canvas;
-                canvas2.drawLine(O6 - cn.O(2.6f), cn.O(2.6f) + O5, O6, O5, paint3);
+                canvas2.drawLine(O6 - an.O(2.6f), an.O(2.6f) + O5, O6, O5, paint3);
                 canvas2.restore();
             }
             if (e > f) {
-                float V13 = cn.V1(0.6f, 1.0f, e) * 0.9285f;
+                float V13 = an.V1(0.6f, 1.0f, e) * 0.9285f;
                 Drawable drawable = this.I;
                 int intrinsicWidth = (int) ((drawable.getIntrinsicWidth() / 2.0f) * V13);
                 int intrinsicHeight = (int) ((drawable.getIntrinsicHeight() / 2.0f) * V13);
@@ -600,32 +600,32 @@ public final class l extends FrameLayout implements w6c {
         chatActivityEnterView.A0(this, canvas2, iArr[c], iArr[1], -100000.0f, iArr2[1]);
     }
 
-    public final ho0 g(int i) {
-        jo0 jo0Var = this.n1.N1;
-        if (jo0Var == null) {
+    public final eo0 g(int i) {
+        go0 go0Var = this.n1.N1;
+        if (go0Var == null) {
             return null;
         }
-        ho0[] ho0VarArr = this.g1;
-        if (ho0VarArr[i] == null) {
-            ho0 c = jo0Var.c(this, this.h1, false);
-            ho0VarArr[i] = c;
+        eo0[] eo0VarArr = this.g1;
+        if (eo0VarArr[i] == null) {
+            eo0 c = go0Var.c(this, this.h1, false);
+            eo0VarArr[i] = c;
             c.s(0.0f);
-            ho0VarArr[i].a0 = 0.0f;
+            eo0VarArr[i].a0 = 0.0f;
         }
-        return ho0VarArr[i];
+        return eo0VarArr[i];
     }
 
     public final void h() {
-        g22 g22Var = this.a;
-        if (g22Var != null) {
-            g22Var.u0 = new a22(this, g22Var, (byte) 1);
-            g22Var.f(true);
+        b22 b22Var = this.a;
+        if (b22Var != null) {
+            b22Var.u0 = new v12(this, b22Var, (byte) 1);
+            b22Var.f(true);
             this.a = null;
         }
-        ss5 ss5Var = this.b;
-        if (ss5Var != null) {
-            ss5Var.u0 = new b22(this, ss5Var, (byte) 2);
-            ss5Var.f(true);
+        ns5 ns5Var = this.b;
+        if (ns5Var != null) {
+            ns5Var.u0 = new w12(this, ns5Var, (byte) 2);
+            ns5Var.f(true);
             this.b = null;
         }
     }
@@ -633,9 +633,9 @@ public final class l extends FrameLayout implements w6c {
     public final int j(float f, float f2) {
         RectF rectF = this.I0;
         if (!rectF.isEmpty() && this.M0.c >= 0.8f) {
-            RectF rectF2 = cn.P;
+            RectF rectF2 = an.P;
             rectF2.set(rectF);
-            rectF2.inset(-cn.M(6.0f), -cn.M(6.0f));
+            rectF2.inset(-an.M(6.0f), -an.M(6.0f));
             if (rectF2.contains(f, f2)) {
                 return 0;
             }
@@ -647,53 +647,53 @@ public final class l extends FrameLayout implements w6c {
         int i;
         h();
         ChatActivityEnterView chatActivityEnterView = this.n1;
-        wx1 wx1Var = chatActivityEnterView.H3;
+        rx1 rx1Var = chatActivityEnterView.H3;
         int i2 = 2131743029;
-        if (chatActivityEnterView.p3()) {
-            ss5 ss5Var = new ss5(getContext(), 3);
-            ss5Var.s(13.0f);
-            if (wx1Var == null || cn.B(chatActivityEnterView.M0(d7c.X5)) >= 0.5f) {
-                chatActivityEnterView.setHintGlass(ss5Var);
+        if (chatActivityEnterView.o3()) {
+            ns5 ns5Var = new ns5(getContext(), 3);
+            ns5Var.s(13.0f);
+            if (rx1Var == null || an.B(chatActivityEnterView.M0(ord.X5)) >= 0.5f) {
+                chatActivityEnterView.setHintGlass(ns5Var);
             } else {
-                jo0 jo0Var = wx1Var.P;
-                mo0 mo0Var = new mo0(chatActivityEnterView.N4);
-                mo0Var.e = new zz1((byte) 1);
-                mo0Var.f(872415231, 872415231);
-                mo0Var.e(452984831, 452984831);
-                mo0Var.d(808661811, 805306368);
-                mo0Var.n = cn.O(6.0f);
-                mo0Var.r = 0.0f;
-                mo0Var.f = 1.0f;
-                mo0Var.h = 1.0f;
-                ss5Var.l(jo0Var, mo0Var);
+                go0 go0Var = rx1Var.P;
+                jo0 jo0Var = new jo0(chatActivityEnterView.N4);
+                jo0Var.e = new uz1((byte) 1);
+                jo0Var.f(872415231, 872415231);
+                jo0Var.e(452984831, 452984831);
+                jo0Var.d(808661811, 805306368);
+                jo0Var.n = an.O(6.0f);
+                jo0Var.r = 0.0f;
+                jo0Var.f = 1.0f;
+                jo0Var.h = 1.0f;
+                ns5Var.l(go0Var, jo0Var);
             }
-            ss5Var.r(true);
-            if (chatActivityEnterView.f3()) {
+            ns5Var.r(true);
+            if (chatActivityEnterView.e3()) {
                 i2 = 2131743028;
             }
-            ss5Var.v(cn.W2(uo6.M0(i2, null)));
-            ss5Var.h = ss5.a(ss5Var.getText(), ss5Var.getTextPaint());
-            if (chatActivityEnterView.f3()) {
-                ss5Var.m();
+            ns5Var.v(an.X2(qo6.M0(i2, null)));
+            ns5Var.h = ns5.a(ns5Var.getText(), ns5Var.getTextPaint());
+            if (chatActivityEnterView.e3()) {
+                ns5Var.m();
             }
-            if (!chatActivityEnterView.f3()) {
-                cq7.g1().edit().putInt("voiceoncehint", cq7.g1().getInt("voiceoncehint", 0) + 1).apply();
+            if (!chatActivityEnterView.e3()) {
+                kq7.g1().edit().putInt("voiceoncehint", kq7.g1().getInt("voiceoncehint", 0) + 1).apply();
             }
-            addView(ss5Var, eff.e(-1, 200, 48));
-            this.b = ss5Var;
+            addView(ns5Var, tzg.e(-1, 200, 48));
+            this.b = ns5Var;
             this.L = true;
-            ss5Var.u0 = new b22(this, ss5Var, (byte) 1);
+            ns5Var.u0 = new w12(this, ns5Var, (byte) 1);
             RectF rectF = this.O;
-            m(ss5Var, rectF.centerX(), rectF.top - cn.M(4.0f));
+            m(ns5Var, rectF.centerX(), rectF.top - an.M(4.0f));
             return;
         }
-        g22 g22Var = new g22(getContext());
-        this.b = g22Var;
-        g22Var.p(1.0f, 0.0f);
+        b22 b22Var = new b22(getContext());
+        this.b = b22Var;
+        b22Var.p(1.0f, 0.0f);
         this.b.r(true);
         this.b.o(15.0f, 8.0f, 8.0f, 8.0f);
         if (chatActivityEnterView.g1) {
-            if (chatActivityEnterView.f3()) {
+            if (chatActivityEnterView.e3()) {
                 i2 = 2131743028;
             }
         } else {
@@ -704,18 +704,18 @@ public final class l extends FrameLayout implements w6c {
             }
             i2 = i;
         }
-        this.b.v(cn.W2(uo6.M0(i2, null)));
-        ss5 ss5Var2 = this.b;
-        ss5Var2.h = ss5.a(ss5Var2.getText(), this.b.getTextPaint());
-        if (chatActivityEnterView.f3()) {
+        this.b.v(an.X2(qo6.M0(i2, null)));
+        ns5 ns5Var2 = this.b;
+        ns5Var2.h = ns5.a(ns5Var2.getText(), this.b.getTextPaint());
+        if (chatActivityEnterView.e3()) {
             this.b.m();
         } else {
-            cq7.g1().edit().putInt("voiceoncehint", cq7.g1().getInt("voiceoncehint", 0) + 1).apply();
+            kq7.g1().edit().putInt("voiceoncehint", kq7.g1().getInt("voiceoncehint", 0) + 1).apply();
         }
-        addView(this.b, eff.d(-1, -1.0f, 119, 0.0f, 0.0f, 54.0f, 58.0f));
-        ss5 ss5Var3 = this.b;
-        ss5Var3.u0 = new b22(this, ss5Var3, (byte) 0);
-        ss5Var3.y();
+        addView(this.b, tzg.d(-1, -1.0f, 119, 0.0f, 0.0f, 54.0f, 58.0f));
+        ns5 ns5Var3 = this.b;
+        ns5Var3.u0 = new w12(this, ns5Var3, (byte) 0);
+        ns5Var3.y();
     }
 
     public final void l(Canvas canvas) {
@@ -734,32 +734,32 @@ public final class l extends FrameLayout implements w6c {
         float f3;
         float f4;
         float f5;
-        f02 f02Var = this.n1.j1;
-        if (f02Var != null) {
-            o0d o0dVar = f02Var.c0;
-            if (f02Var.a0 && o0dVar.a()) {
+        a02 a02Var = this.n1.j1;
+        if (a02Var != null) {
+            fle fleVar = a02Var.c0;
+            if (a02Var.a0 && fleVar.a()) {
                 int[] iArr = this.R;
-                f02Var.getLocationInWindow(iArr);
+                a02Var.getLocationInWindow(iArr);
                 int[] iArr2 = this.S;
                 getLocationInWindow(iArr2);
                 int i9 = 0;
                 float f6 = iArr[0] - iArr2[0];
                 int i10 = 1;
                 float f7 = iArr[1] - iArr2[1];
-                Paint paint = o0dVar.j;
-                RectF rectF = o0dVar.a;
-                if (o0dVar.e != null && o0dVar.d != null) {
-                    float uptimeMillis = ((float) (SystemClock.uptimeMillis() - o0dVar.g)) / 1000.0f;
-                    float f8 = cn.p;
-                    float width = rectF.width() / o0dVar.b;
-                    float f9 = o0dVar.k;
+                Paint paint = fleVar.j;
+                RectF rectF = fleVar.a;
+                if (fleVar.e != null && fleVar.d != null) {
+                    float uptimeMillis = ((float) (SystemClock.uptimeMillis() - fleVar.g)) / 1000.0f;
+                    float f8 = an.p;
+                    float width = rectF.width() / fleVar.b;
+                    float f9 = fleVar.k;
                     if (f9 >= 0.0f) {
                         height = Math.min(f9, rectF.height() / 2.0f);
                     } else {
                         height = rectF.height() / 2.0f;
                     }
                     float f10 = height;
-                    int i11 = o0dVar.b * o0dVar.c;
+                    int i11 = fleVar.b * fleVar.c;
                     if (Build.VERSION.SDK_INT < 29 && canvas.isHardwareAccelerated()) {
                         z = false;
                     } else {
@@ -773,10 +773,10 @@ public final class l extends FrameLayout implements w6c {
                         int i16 = i13;
                         int i17 = i9;
                         while (i17 < i11) {
-                            int i18 = o0dVar.b;
+                            int i18 = fleVar.b;
                             int i19 = i10;
-                            float f11 = bxb.f(i17 % i18, 0.5f, width, rectF.left);
-                            float height2 = (rectF.height() * (((i17 / i18) + 0.5f) / o0dVar.c)) + rectF.top;
+                            float f11 = ayb.f(i17 % i18, 0.5f, width, rectF.left);
+                            float height2 = (rectF.height() * (((i17 / i18) + 0.5f) / fleVar.c)) + rectF.top;
                             float max = Math.max(0.0f, Math.abs(height2 - ((rectF.height() / 2.0f) + rectF.top)) - ((rectF.height() / 2.0f) - f10));
                             float f12 = f7;
                             float sqrt = f10 - ((float) Math.sqrt(Math.max((f10 * f10) - (max * max), 0.0f)));
@@ -784,18 +784,18 @@ public final class l extends FrameLayout implements w6c {
                                 sqrt = -sqrt;
                             }
                             RectF rectF2 = rectF;
-                            int max2 = (((o0dVar.b * i14) + ((int) Math.max(0.0d, Math.min(o0dVar.b - 1, Math.floor(((sqrt + f11) - rectF.left) / width))))) * 3) + i15;
-                            float f13 = o0dVar.e[max2];
-                            if (f13 >= -1000000.0f && (i7 = (i6 = o0dVar.d[i17]) >>> 24) >= 3) {
+                            int max2 = (((fleVar.b * i14) + ((int) Math.max(0.0d, Math.min(fleVar.b - 1, Math.floor(((sqrt + f11) - rectF.left) / width))))) * 3) + i15;
+                            float f13 = fleVar.e[max2];
+                            if (f13 >= -1000000.0f && (i7 = (i6 = fleVar.d[i17]) >>> 24) >= 3) {
                                 int floatToIntBits = ((-1640531535) * i17) ^ Float.floatToIntBits(f13);
-                                float b = o0d.b(floatToIntBits, i19);
-                                float b2 = o0d.b(floatToIntBits, 2);
-                                float b3 = o0d.b(floatToIntBits, 3);
-                                float b4 = o0d.b(floatToIntBits, 4);
-                                float b5 = o0d.b(floatToIntBits, 5);
-                                float b6 = o0d.b(floatToIntBits, 6);
+                                float b = fle.b(floatToIntBits, i19);
+                                float b2 = fle.b(floatToIntBits, 2);
+                                float b3 = fle.b(floatToIntBits, 3);
+                                float b4 = fle.b(floatToIntBits, 4);
+                                float b5 = fle.b(floatToIntBits, 5);
+                                float b6 = fle.b(floatToIntBits, 6);
                                 float f14 = (0.08f * b) + f13 + 0.012f;
-                                float f15 = o0dVar.f[max2];
+                                float f15 = fleVar.f[max2];
                                 if (f15 >= 0.0f && f14 > f15) {
                                     i = i11;
                                     i3 = i17;
@@ -818,9 +818,9 @@ public final class l extends FrameLayout implements w6c {
                                                 f2 = 1.0f;
                                             }
                                             i8 = i6;
-                                            f11 = (((46.0f * b5) + 24.0f) * f2 * f8 * 0.5f * f16 * f16) + (((b3 * 30.0f) + 4.0f) * f2 * f8 * f16) + f11 + bxb.C((float) Math.sin((b5 * 6.283f) + (7.0f * f16)), 6.0f, f18, f8);
-                                            height2 = ((-((70.0f * b6) + 40.0f)) * f8 * 0.5f * f16 * f16) + ((-((b4 * 40.0f) + 12.0f)) * f8 * f16) + height2 + bxb.C((float) Math.cos((6.283f * b6) + (5.0f * f16)), 6.0f, f18, f8);
-                                            float A = bxb.A(f18, -0.6999999f, 1.05f, width);
+                                            f11 = (((46.0f * b5) + 24.0f) * f2 * f8 * 0.5f * f16 * f16) + (((b3 * 30.0f) + 4.0f) * f2 * f8 * f16) + f11 + ayb.C((float) Math.sin((b5 * 6.283f) + (7.0f * f16)), 6.0f, f18, f8);
+                                            height2 = ((-((70.0f * b6) + 40.0f)) * f8 * 0.5f * f16 * f16) + ((-((b4 * 40.0f) + 12.0f)) * f8 * f16) + height2 + ayb.C((float) Math.cos((6.283f * b6) + (5.0f * f16)), 6.0f, f18, f8);
+                                            float A = ayb.A(f18, -0.6999999f, 1.05f, width);
                                             if (b > 0.93f) {
                                                 f3 = 1.6f;
                                             } else {
@@ -829,7 +829,7 @@ public final class l extends FrameLayout implements w6c {
                                             float f19 = A * f3;
                                             f = f6;
                                             f4 = 1.0f;
-                                            float j = yw2.j(f18, 0.4f, 0.6f, 1.0f, 0.0f);
+                                            float j = sw2.j(f18, 0.4f, 0.6f, 1.0f, 0.0f);
                                             f17 = 1.0f - ((3.0f - (j * 2.0f)) * (j * j));
                                             f5 = f19;
                                         }
@@ -851,7 +851,7 @@ public final class l extends FrameLayout implements w6c {
                                             float f23 = height2;
                                             i2 = i12;
                                             i3 = i17;
-                                            float[] fArr = o0dVar.h;
+                                            float[] fArr = fleVar.h;
                                             if (fArr != null && fArr.length >= (i16 + 1) * 12) {
                                                 i5 = 0;
                                                 i4 = 1;
@@ -860,16 +860,16 @@ public final class l extends FrameLayout implements w6c {
                                                 int max3 = Math.max(4096, (i16 + 1) << 1);
                                                 float[] fArr2 = new float[max3 * 12];
                                                 int[] iArr3 = new int[max3 * 6];
-                                                float[] fArr3 = o0dVar.h;
+                                                float[] fArr3 = fleVar.h;
                                                 if (fArr3 != null) {
                                                     i5 = 0;
                                                     System.arraycopy(fArr3, 0, fArr2, 0, i16 * 12);
-                                                    System.arraycopy(o0dVar.i, 0, iArr3, 0, i16 * 6);
+                                                    System.arraycopy(fleVar.i, 0, iArr3, 0, i16 * 6);
                                                 } else {
                                                     i5 = 0;
                                                 }
-                                                o0dVar.h = fArr2;
-                                                o0dVar.i = iArr3;
+                                                fleVar.h = fArr2;
+                                                fleVar.i = iArr3;
                                                 fArr = fArr2;
                                             }
                                             float f24 = f5 / 2.0f;
@@ -892,7 +892,7 @@ public final class l extends FrameLayout implements w6c {
                                             fArr[i22 + 11] = f28;
                                             int i23 = i16 * 6;
                                             for (int i24 = i5; i24 < 6; i24++) {
-                                                o0dVar.i[i23 + i24] = i21;
+                                                fleVar.i[i23 + i24] = i21;
                                             }
                                             i16++;
                                             i17 = i3 + 1;
@@ -945,7 +945,7 @@ public final class l extends FrameLayout implements w6c {
                         f6 = f6;
                     }
                     if (z && i13 > 0) {
-                        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i13 * 12, o0dVar.h, 0, null, 0, o0dVar.i, 0, null, 0, 0, paint);
+                        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, i13 * 12, fleVar.h, 0, null, 0, fleVar.i, 0, null, 0, 0, paint);
                     }
                 }
                 invalidate();
@@ -953,17 +953,17 @@ public final class l extends FrameLayout implements w6c {
         }
     }
 
-    public final void m(ss5 ss5Var, float f, float f2) {
+    public final void m(ns5 ns5Var, float f, float f2) {
         int M;
         if (getMeasuredWidth() > 0) {
-            M = Math.max(cn.M(2.0f), Math.round((getMeasuredWidth() - f) - cn.O(25.0f)));
+            M = Math.max(an.M(2.0f), Math.round((getMeasuredWidth() - f) - an.O(25.0f)));
         } else {
-            M = cn.M(8.0f);
+            M = an.M(8.0f);
         }
-        if (ss5Var.getPaddingRight() != M || ss5Var.getPaddingLeft() != cn.M(8.0f)) {
-            ss5Var.setPadding(cn.M(8.0f), 0, M, 0);
+        if (ns5Var.getPaddingRight() != M || ns5Var.getPaddingLeft() != an.M(8.0f)) {
+            ns5Var.setPadding(an.M(8.0f), 0, M, 0);
         }
-        ss5Var.z(f, f2, true);
+        ns5Var.z(f, f2, true);
     }
 
     @Override
@@ -974,10 +974,10 @@ public final class l extends FrameLayout implements w6c {
     @Override
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        int M = cn.M(250.0f);
+        int M = an.M(250.0f);
         if (this.M != size) {
             this.M = size;
-            StaticLayout staticLayout = new StaticLayout(this.e, this.n, cn.M(220.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
+            StaticLayout staticLayout = new StaticLayout(this.e, this.n, an.M(220.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
             this.f = staticLayout;
             int lineCount = staticLayout.getLineCount();
             this.h = 0.0f;
@@ -1003,7 +1003,7 @@ public final class l extends FrameLayout implements w6c {
         int x = (int) motionEvent.getX();
         int y = (int) motionEvent.getY();
         ChatActivityEnterView chatActivityEnterView = this.n1;
-        wx1 wx1Var = chatActivityEnterView.H3;
+        rx1 rx1Var = chatActivityEnterView.H3;
         RectF rectF = chatActivityEnterView.J4;
         if (chatActivityEnterView.M1) {
             int actionMasked = motionEvent.getActionMasked();
@@ -1039,9 +1039,9 @@ public final class l extends FrameLayout implements w6c {
         RectF rectF2 = this.O;
         if (action == 0) {
             if (chatActivityEnterView.m5) {
-                RectF rectF3 = cn.P;
+                RectF rectF3 = an.P;
                 rectF3.set(rectF);
-                rectF3.inset(-cn.M(10.0f), -cn.M(10.0f));
+                rectF3.inset(-an.M(10.0f), -an.M(10.0f));
                 if (!rectF.isEmpty() && rectF3.contains(x, y)) {
                     z = true;
                 } else {
@@ -1050,19 +1050,19 @@ public final class l extends FrameLayout implements w6c {
                 this.m1 = z;
             }
             if (chatActivityEnterView.T && chatActivityEnterView.F2 != null && chatActivityEnterView.e5 > 0.1f) {
-                RectF rectF4 = cn.P;
+                RectF rectF4 = an.P;
                 rectF4.set(rectF2);
-                if (chatActivityEnterView.p3()) {
-                    rectF4.inset(-cn.M(4.0f), -cn.M(4.0f));
+                if (chatActivityEnterView.o3()) {
+                    rectF4.inset(-an.M(4.0f), -an.M(4.0f));
                 }
                 boolean contains = rectF4.contains(x, y);
                 this.l1 = contains;
-                if (contains && this.P != null && chatActivityEnterView.p3()) {
-                    q0d q0dVar = this.P;
-                    if (!q0dVar.H) {
-                        q0dVar.H = true;
-                        q0dVar.a.invalidate();
-                        dd ddVar = q0dVar.b;
+                if (contains && this.P != null && chatActivityEnterView.o3()) {
+                    hle hleVar = this.P;
+                    if (!hleVar.H) {
+                        hleVar.H = true;
+                        hleVar.a.invalidate();
+                        dd ddVar = hleVar.b;
                         if (ddVar != null) {
                             ddVar.invalidate();
                         }
@@ -1070,28 +1070,28 @@ public final class l extends FrameLayout implements w6c {
                 }
             }
         } else if (motionEvent.getAction() == 1) {
-            RectF rectF5 = cn.P;
+            RectF rectF5 = an.P;
             rectF5.set(rectF);
-            rectF5.inset(-cn.M(10.0f), -cn.M(10.0f));
+            rectF5.inset(-an.M(10.0f), -an.M(10.0f));
             if (this.m1 && rectF5.contains(x, y)) {
                 if (chatActivityEnterView.o1 && !chatActivityEnterView.g1) {
                     this.l1 = false;
                     this.m1 = false;
                     if (chatActivityEnterView.x3) {
                         if (!chatActivityEnterView.T6) {
-                            u02 u02Var = chatActivityEnterView.I0;
-                            if (u02Var != null && u02Var.length() != 0) {
-                                chatActivityEnterView.r0(true, true);
-                                st3 st3Var = chatActivityEnterView.m1;
-                                if (st3Var != null && st3Var.s0 && st3Var.r == 1) {
-                                    st3Var.w();
+                            p02 p02Var = chatActivityEnterView.I0;
+                            if (p02Var != null && p02Var.length() != 0) {
+                                chatActivityEnterView.s0(true, true);
+                                nt3 nt3Var = chatActivityEnterView.m1;
+                                if (nt3Var != null && nt3Var.s0 && nt3Var.r == 1) {
+                                    nt3Var.w();
                                 }
                             } else {
-                                chatActivityEnterView.p0();
+                                chatActivityEnterView.q0();
                                 return true;
                             }
                         } else {
-                            chatActivityEnterView.r0(false, true);
+                            chatActivityEnterView.s0(false, true);
                             chatActivityEnterView.F0().M(true);
                         }
                         try {
@@ -1107,11 +1107,11 @@ public final class l extends FrameLayout implements w6c {
                     if (slideTextView != null) {
                         slideTextView.setEnabled(false);
                     }
-                    if (chatActivityEnterView.p3() && !chatActivityEnterView.H7) {
-                        chatActivityEnterView.U2(true);
-                        Choreographer.getInstance().postFrameCallback(new c22(this, (byte) 0));
+                    if (chatActivityEnterView.o3() && !chatActivityEnterView.H7) {
+                        chatActivityEnterView.T2(true);
+                        Choreographer.getInstance().postFrameCallback(new x12(this, (byte) 0));
                     } else {
-                        chatActivityEnterView.R3.D0();
+                        chatActivityEnterView.R3.C0();
                     }
                 } else {
                     Runnable runnable = new Runnable(this) {
@@ -1128,7 +1128,7 @@ public final class l extends FrameLayout implements w6c {
                             switch (b) {
                                 case 0:
                                     ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
-                                    if (chatActivityEnterView2.f3() && chatActivityEnterView2.T) {
+                                    if (chatActivityEnterView2.e3() && chatActivityEnterView2.T) {
                                         if (chatActivityEnterView2.c1() || (chatActivityEnterView2.G7 && chatActivityEnterView2.H7)) {
                                             lVar.k();
                                             return;
@@ -1139,13 +1139,13 @@ public final class l extends FrameLayout implements w6c {
                                 default:
                                     ChatActivityEnterView chatActivityEnterView3 = lVar.n1;
                                     if (!MediaController.x().J()) {
-                                        cq7.g1().edit().putInt("voicepausehint", 3).apply();
+                                        kq7.g1().edit().putInt("voicepausehint", 3).apply();
                                     }
                                     if (chatActivityEnterView3.m5) {
                                         chatActivityEnterView3.A4 = true;
                                     }
                                     MediaController.x().B0(chatActivityEnterView3.S);
-                                    chatActivityEnterView3.R3.u0(0);
+                                    chatActivityEnterView3.R3.m0(0);
                                     ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView3.c2;
                                     if (slideTextView2 != null) {
                                         slideTextView2.setEnabled(false);
@@ -1155,32 +1155,32 @@ public final class l extends FrameLayout implements w6c {
                             }
                         }
                     };
-                    g22 g22Var = this.a;
-                    if (g22Var != null && g22Var.c0) {
+                    b22 b22Var = this.a;
+                    if (b22Var != null && b22Var.c0) {
                         h();
                     }
                     if (chatActivityEnterView.M1) {
                         chatActivityEnterView.i2(false, false);
-                        cn.r(chatActivityEnterView.Z1);
+                        an.r(chatActivityEnterView.Z1);
                         chatActivityEnterView.b2(true);
                     }
-                    pm9 pm9Var = chatActivityEnterView.l1;
-                    if (pm9Var != null) {
-                        pm9Var.setPlaying(false);
+                    jn9 jn9Var = chatActivityEnterView.l1;
+                    if (jn9Var != null) {
+                        jn9Var.setPlaying(false);
                     }
                     if (MediaController.x().J() && (chatActivityEnterView.l1.getAudioLeft() > 0.01f || chatActivityEnterView.l1.getAudioRight() < 0.99f)) {
-                        a12 a12Var = new a12(this, runnable, (byte) 4);
-                        if (cq7.g1().getBoolean("trimvoicehint", true)) {
+                        v02 v02Var = new v02(this, runnable, (byte) 4);
+                        if (kq7.g1().getBoolean("trimvoicehint", true)) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, chatActivityEnterView.N4, getContext());
-                            String M0 = uo6.M0(2131745912, null);
-                            ef efVar = alertDialog$Builder.a;
-                            efVar.V = M0;
-                            efVar.X = uo6.M0(2131745913, null);
-                            alertDialog$Builder.j(uo6.M0(2131747396, null), new ye1(a12Var, (byte) 16));
-                            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+                            String M0 = qo6.M0(2131745912, null);
+                            df dfVar = alertDialog$Builder.a;
+                            dfVar.V = M0;
+                            dfVar.X = qo6.M0(2131745913, null);
+                            alertDialog$Builder.j(qo6.M0(2131747396, null), new ue1(v02Var, (byte) 16));
+                            alertDialog$Builder.g(qo6.M0(2131752532, null), null);
                             alertDialog$Builder.o();
                         } else {
-                            a12Var.run();
+                            v02Var.run();
                         }
                     } else {
                         runnable.run();
@@ -1192,27 +1192,27 @@ public final class l extends FrameLayout implements w6c {
             }
             boolean z2 = this.l1;
             long j2 = 0;
-            qe1 qe1Var = this.H;
-            if (z2 && rectF2.contains(x, y) && chatActivityEnterView.p3()) {
-                q0d q0dVar2 = this.P;
-                if (q0dVar2 != null && q0dVar2.H) {
-                    q0dVar2.H = false;
-                    q0dVar2.a.invalidate();
-                    dd ddVar2 = q0dVar2.b;
+            me1 me1Var = this.H;
+            if (z2 && rectF2.contains(x, y) && chatActivityEnterView.o3()) {
+                hle hleVar2 = this.P;
+                if (hleVar2 != null && hleVar2.H) {
+                    hleVar2.H = false;
+                    hleVar2.a.invalidate();
+                    dd ddVar2 = hleVar2.b;
                     if (ddVar2 != null) {
                         ddVar2.invalidate();
                     }
                 }
-                if (chatActivityEnterView.e3()) {
+                if (chatActivityEnterView.d3()) {
                     chatActivityEnterView.w7 = !chatActivityEnterView.w7;
                 } else {
                     boolean z3 = !chatActivityEnterView.S;
                     chatActivityEnterView.S = z3;
-                    qe1Var.f(1, z3, false);
-                    i57 e0 = i57.e0(chatActivityEnterView.U);
+                    me1Var.f(1, z3, false);
+                    q57 e0 = q57.e0(chatActivityEnterView.U);
                     long j3 = chatActivityEnterView.I3;
-                    if (wx1Var != null && wx1Var.B4) {
-                        j2 = wx1Var.c();
+                    if (rx1Var != null && rx1Var.B4) {
+                        j2 = rx1Var.c();
                     }
                     e0.i2(j3, j2, chatActivityEnterView.S);
                 }
@@ -1221,15 +1221,15 @@ public final class l extends FrameLayout implements w6c {
                 } catch (Exception unused3) {
                 }
                 h();
-                SharedPreferences g1 = cq7.g1();
-                if (chatActivityEnterView.f3() && g1.getInt("vmonceonhint", 0) < 1) {
+                SharedPreferences g1 = kq7.g1();
+                if (chatActivityEnterView.e3() && g1.getInt("vmonceonhint", 0) < 1) {
                     i = 1;
                 } else {
                     i = 0;
                 }
                 g1.edit().putInt("voiceoncehint", Math.max(3, g1.getInt("voiceoncehint", 0))).putInt("vmonceonhint", g1.getInt("vmonceonhint", 0) + i).apply();
                 if (i != 0) {
-                    cn.h3(new Runnable(this) {
+                    an.i3(new Runnable(this) {
                         public final l b;
 
                         {
@@ -1243,7 +1243,7 @@ public final class l extends FrameLayout implements w6c {
                             switch (b) {
                                 case 0:
                                     ChatActivityEnterView chatActivityEnterView2 = lVar.n1;
-                                    if (chatActivityEnterView2.f3() && chatActivityEnterView2.T) {
+                                    if (chatActivityEnterView2.e3() && chatActivityEnterView2.T) {
                                         if (chatActivityEnterView2.c1() || (chatActivityEnterView2.G7 && chatActivityEnterView2.H7)) {
                                             lVar.k();
                                             return;
@@ -1254,13 +1254,13 @@ public final class l extends FrameLayout implements w6c {
                                 default:
                                     ChatActivityEnterView chatActivityEnterView3 = lVar.n1;
                                     if (!MediaController.x().J()) {
-                                        cq7.g1().edit().putInt("voicepausehint", 3).apply();
+                                        kq7.g1().edit().putInt("voicepausehint", 3).apply();
                                     }
                                     if (chatActivityEnterView3.m5) {
                                         chatActivityEnterView3.A4 = true;
                                     }
                                     MediaController.x().B0(chatActivityEnterView3.S);
-                                    chatActivityEnterView3.R3.u0(0);
+                                    chatActivityEnterView3.R3.m0(0);
                                     ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView3.c2;
                                     if (slideTextView2 != null) {
                                         slideTextView2.setEnabled(false);
@@ -1278,11 +1278,11 @@ public final class l extends FrameLayout implements w6c {
             } else if (this.l1 && rectF2.contains(x, y)) {
                 boolean z4 = !chatActivityEnterView.S;
                 chatActivityEnterView.S = z4;
-                qe1Var.f(1, z4, true);
-                i57 e02 = i57.e0(chatActivityEnterView.U);
+                me1Var.f(1, z4, true);
+                q57 e02 = q57.e0(chatActivityEnterView.U);
                 long j4 = chatActivityEnterView.I3;
-                if (wx1Var != null && wx1Var.B4) {
-                    j2 = wx1Var.c();
+                if (rx1Var != null && rx1Var.B4) {
+                    j2 = rx1Var.c();
                 }
                 e02.i2(j4, j2, chatActivityEnterView.S);
                 if (chatActivityEnterView.S) {
@@ -1297,11 +1297,11 @@ public final class l extends FrameLayout implements w6c {
             } else {
                 this.l1 = false;
                 this.m1 = false;
-                q0d q0dVar3 = this.P;
-                if (q0dVar3 != null && q0dVar3.H) {
-                    q0dVar3.H = false;
-                    q0dVar3.a.invalidate();
-                    dd ddVar3 = q0dVar3.b;
+                hle hleVar3 = this.P;
+                if (hleVar3 != null && hleVar3.H) {
+                    hleVar3.H = false;
+                    hleVar3.a.invalidate();
+                    dd ddVar3 = hleVar3.b;
                     if (ddVar3 != null) {
                         ddVar3.invalidate();
                     }
@@ -1310,11 +1310,11 @@ public final class l extends FrameLayout implements w6c {
         } else if (motionEvent.getAction() == 3) {
             this.l1 = false;
             this.m1 = false;
-            q0d q0dVar4 = this.P;
-            if (q0dVar4 != null && q0dVar4.H) {
-                q0dVar4.H = false;
-                q0dVar4.a.invalidate();
-                dd ddVar4 = q0dVar4.b;
+            hle hleVar4 = this.P;
+            if (hleVar4 != null && hleVar4.H) {
+                hleVar4.H = false;
+                hleVar4.a.invalidate();
+                dd ddVar4 = hleVar4.b;
                 if (ddVar4 != null) {
                     ddVar4.invalidate();
                 }
@@ -1331,33 +1331,33 @@ public final class l extends FrameLayout implements w6c {
         super.setAlpha(f);
     }
 
-    public void setBlurredBackgroundFactory(jo0 jo0Var) {
+    public void setBlurredBackgroundFactory(go0 go0Var) {
         this.T0 = true;
         ChatActivityEnterView chatActivityEnterView = this.n1;
-        chatActivityEnterView.N1 = jo0Var;
-        ao0 ao0Var = this.S0;
-        if (ao0Var == null) {
-            ao0Var = new ao0(d7c.Le, chatActivityEnterView.N4);
-            this.S0 = ao0Var;
+        chatActivityEnterView.N1 = go0Var;
+        xn0 xn0Var = this.S0;
+        if (xn0Var == null) {
+            xn0Var = new xn0(ord.Le, chatActivityEnterView.N4);
+            this.S0 = xn0Var;
         }
-        ho0 c = jo0Var.c(this, ao0Var, false);
+        eo0 c = go0Var.c(this, xn0Var, false);
         this.U0 = c;
-        c.s(cn.M(18.0f));
-        this.U0.r(cn.M(3.0f));
-        ho0 c2 = jo0Var.c(this, this.S0, false);
+        c.s(an.M(18.0f));
+        this.U0.r(an.M(3.0f));
+        eo0 c2 = go0Var.c(this, this.S0, false);
         this.V0 = c2;
-        c2.s(cn.M(18.0f));
-        this.V0.r(cn.M(3.0f));
-        ho0 c3 = jo0Var.c(this, this.S0, false);
+        c2.s(an.M(18.0f));
+        this.V0.r(an.M(3.0f));
+        eo0 c3 = go0Var.c(this, this.S0, false);
         this.H0 = c3;
-        c3.s(cn.M(18.0f));
-        this.H0.r(cn.M(3.0f));
-        ho0 c4 = jo0Var.c(this, this.S0, false);
+        c3.s(an.M(18.0f));
+        this.H0.r(an.M(3.0f));
+        eo0 c4 = go0Var.c(this, this.S0, false);
         this.j0 = c4;
-        c4.s(cn.M(18.0f));
-        ho0 ho0Var = this.j0;
-        ho0Var.a0 = 0.0f;
-        ho0Var.r(cn.M(3.0f));
+        c4.s(an.M(18.0f));
+        eo0 eo0Var = this.j0;
+        eo0Var.a0 = 0.0f;
+        eo0Var.r(an.M(3.0f));
         this.W0 = false;
         updateColors();
     }
@@ -1372,45 +1372,45 @@ public final class l extends FrameLayout implements w6c {
         int i3;
         int i4;
         int i5;
-        qe1 qe1Var = this.H;
-        if (qe1Var != null && (textPaint = this.n) != null && (drawable = this.I) != null && (drawable2 = this.J) != null) {
-            ao0 ao0Var = this.S0;
-            if (ao0Var != null) {
-                ao0Var.d();
+        me1 me1Var = this.H;
+        if (me1Var != null && (textPaint = this.n) != null && (drawable = this.I) != null && (drawable2 = this.J) != null) {
+            xn0 xn0Var = this.S0;
+            if (xn0Var != null) {
+                xn0Var.d();
             }
-            ho0 ho0Var = this.U0;
-            if (ho0Var != null) {
-                ho0Var.updateColors();
+            eo0 eo0Var = this.U0;
+            if (eo0Var != null) {
+                eo0Var.updateColors();
             }
-            ho0 ho0Var2 = this.V0;
-            if (ho0Var2 != null) {
-                ho0Var2.updateColors();
+            eo0 eo0Var2 = this.V0;
+            if (eo0Var2 != null) {
+                eo0Var2.updateColors();
             }
-            ho0 ho0Var3 = this.H0;
-            if (ho0Var3 != null) {
-                ho0Var3.updateColors();
+            eo0 eo0Var3 = this.H0;
+            if (eo0Var3 != null) {
+                eo0Var3.updateColors();
             }
-            ho0 ho0Var4 = this.j0;
-            if (ho0Var4 != null) {
-                ho0Var4.updateColors();
+            eo0 eo0Var4 = this.j0;
+            if (eo0Var4 != null) {
+                eo0Var4.updateColors();
             }
             if (this.T0) {
-                i = d7c.Fl;
+                i = ord.Fl;
             } else {
-                i = d7c.Ke;
+                i = ord.Ke;
             }
             float f = ChatActivityEnterView.s9;
             ChatActivityEnterView chatActivityEnterView = this.n1;
-            qe1Var.g(chatActivityEnterView.M0(i), chatActivityEnterView.M0(d7c.Of), -1);
-            textPaint.setColor(chatActivityEnterView.M0(d7c.ag));
+            me1Var.g(chatActivityEnterView.M0(i), chatActivityEnterView.M0(ord.Of), -1);
+            textPaint.setColor(chatActivityEnterView.M0(ord.ag));
             ShapeDrawable shapeDrawable = this.c;
             if (shapeDrawable != null) {
-                i2 = d7c.bg;
-                d7c.B1(chatActivityEnterView.M0(i2), shapeDrawable);
+                i2 = ord.bg;
+                ord.B1(chatActivityEnterView.M0(i2), shapeDrawable);
             } else {
-                int M = cn.M(5.0f);
-                i2 = d7c.bg;
-                this.c = d7c.Z(M, chatActivityEnterView.M0(i2));
+                int M = an.M(5.0f);
+                i2 = ord.bg;
+                this.c = ord.Z(M, chatActivityEnterView.M0(i2));
             }
             int M0 = chatActivityEnterView.M0(i2);
             Drawable drawable3 = this.d;
@@ -1418,23 +1418,23 @@ public final class l extends FrameLayout implements w6c {
                 this.i1 = M0;
                 drawable3.setColorFilter(new PorterDuffColorFilter(M0, PorterDuff.Mode.SRC_IN));
             }
-            this.r.setColor(chatActivityEnterView.M0(d7c.Le));
+            this.r.setColor(chatActivityEnterView.M0(ord.Le));
             if (this.T0) {
-                i3 = d7c.Fl;
+                i3 = ord.Fl;
             } else {
-                i3 = d7c.Ke;
+                i3 = ord.Ke;
             }
             this.s.setColor(chatActivityEnterView.M0(i3));
             if (this.T0) {
-                i4 = d7c.Fl;
+                i4 = ord.Fl;
             } else {
-                i4 = d7c.Ke;
+                i4 = ord.Ke;
             }
             this.w.setColor(chatActivityEnterView.M0(i4));
             if (this.T0) {
-                i5 = d7c.Fl;
+                i5 = ord.Fl;
             } else {
-                i5 = d7c.Ke;
+                i5 = ord.Ke;
             }
             int M02 = chatActivityEnterView.M0(i5);
             if (!this.k1 || M02 != this.j1) {

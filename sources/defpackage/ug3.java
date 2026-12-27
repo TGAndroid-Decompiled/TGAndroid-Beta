@@ -1,74 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.media.metrics.LogSessionId;
-public final class ug3 {
-    public final Context a;
-    public final bw2 b;
-    public final mmc c;
-    public final twf d;
-    public final wj3 e;
-    public final rg3 f;
-    public final zp9 g;
-    public final r29 h;
-    public final pq2 i;
-    public final a0c j;
-    public final LogSessionId k;
-    public final boolean l;
-    public final ci3 m;
-    public final String n;
-    public final we4 o = new we4();
-    public final m3a p = new m3a(this, (byte) 29);
-    public umc q;
+import android.os.Build;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class ug3 implements tr5, ur5 {
+    public final ff6 a;
+    public final Context b;
+    public final ke9 c;
+    public final Set d;
+    public final Executor e;
 
-    public ug3(Context context, bw2 bw2Var, mmc mmcVar, twf twfVar, wj3 wj3Var, rg3 rg3Var, zp9 zp9Var, r29 r29Var, pq2 pq2Var, a0c a0cVar, LogSessionId logSessionId, boolean z, ci3 ci3Var, String str) {
-        this.a = context;
-        this.b = bw2Var;
-        this.c = mmcVar;
-        this.d = twfVar;
-        this.e = wj3Var;
-        this.f = rg3Var;
-        this.g = zp9Var;
-        this.h = r29Var;
-        this.i = pq2Var;
-        this.j = a0cVar;
-        this.k = logSessionId;
-        this.m = ci3Var;
-        this.n = str;
-        this.l = z;
+    public ug3(Context context, String str, Set set, ke9 ke9Var, Executor executor) {
+        this.a = new ff6(new hv2(context, str, (byte) 1));
+        this.d = set;
+        this.e = executor;
+        this.c = ke9Var;
+        this.b = context;
     }
 
-    public final void a() {
-        umc umcVar = this.q;
-        if (umcVar != null) {
-            synchronized (umcVar.s) {
-                if (!umcVar.B) {
-                    umcVar.e();
-                    umcVar.i.d(null, 4, 1, 0).b();
-                    umcVar.o.b();
-                    umcVar.o.d();
-                    RuntimeException runtimeException = umcVar.y;
-                    if (runtimeException == null) {
-                        return;
-                    }
-                    throw runtimeException;
-                }
-            }
+    public final synchronized int a() {
+        long currentTimeMillis = System.currentTimeMillis();
+        wr5 wr5Var = (wr5) this.a.get();
+        if (wr5Var.g(currentTimeMillis)) {
+            wr5Var.e();
+            return 3;
         }
+        return 1;
     }
 
-    public final int b(z50 z50Var) {
-        int i;
-        umc umcVar = this.q;
-        if (umcVar == null) {
-            return 0;
+    public final Task b() {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = dk0.k(this.b);
+        } else {
+            z = true;
         }
-        synchronized (umcVar.q) {
-            i = umcVar.z;
-            if (i == 2) {
-                z50Var.a = umcVar.A;
-            }
+        if (!z) {
+            return Tasks.forResult("");
         }
-        return i;
+        return Tasks.call(this.e, new tg3(this, (byte) 0));
+    }
+
+    public final void c() {
+        boolean z;
+        if (this.d.size() <= 0) {
+            Tasks.forResult(null);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = dk0.k(this.b);
+        } else {
+            z = true;
+        }
+        if (!z) {
+            Tasks.forResult(null);
+            return;
+        }
+        Tasks.call(this.e, new tg3(this, (byte) 1));
     }
 }

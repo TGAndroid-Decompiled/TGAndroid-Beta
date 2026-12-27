@@ -1,117 +1,32 @@
 package defpackage;
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.text.Layout;
-public final class bac {
-    public final RenderNode[] a = new RenderNode[10];
-    public final RectF[] b = new RectF[10];
-    public final RectF c = new RectF();
-    public int d;
-    public Layout e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
-    public final cac m;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class bac extends x9c {
+    public long bot_id;
+    public ArrayList<TLRPC.BotCommand> commands;
+    public TLRPC.Peer peer;
 
-    public bac(cac cacVar) {
-        this.m = cacVar;
-        for (int i = 0; i < 10; i++) {
-            this.a[i] = yx1.t();
-            this.b[i] = new RectF();
-        }
+    @Override
+    public final String getName() {
+        return "updateBotCommands";
     }
 
-    public final void a(dg2 dg2Var) {
-        boolean z;
-        float f;
-        float f2;
-        int width = dg2Var.getWidth();
-        int height = dg2Var.getHeight();
-        this.h = dg2Var.getLeft();
-        this.i = dg2Var.getTop();
-        if (xwa.B0 && !dg2Var.getMessageObject().a4()) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.l = z;
-        for (int i = 0; i < 10; i++) {
-            RenderNode renderNode = this.a[i];
-            renderNode.setPosition(0, 0, width, height);
-            RecordingCanvas beginRecording = renderNode.beginRecording(width, height);
-            dg2Var.P6 = this.m.a[i];
-            if (i != 0 && i != 7) {
-                try {
-                    dg2Var.draw(beginRecording);
-                } catch (Throwable th) {
-                    dg2Var.P6 = 511;
-                    renderNode.endRecording();
-                    throw th;
-                }
-            } else {
-                dg2Var.N0(beginRecording, true, false);
-            }
-            dg2Var.P6 = 511;
-            renderNode.endRecording();
-            RectF rectF = this.b[i];
-            switch (i) {
-                case 0:
-                    if (dg2Var.R1(false) != null) {
-                        rectF.set(dg2Var.R1(false).getBounds());
-                        break;
-                    } else {
-                        rectF.setEmpty();
-                        break;
-                    }
-                case 1:
-                    rectF.set(dg2Var.Q6.a);
-                    break;
-                case 2:
-                    rectF.set(dg2Var.Q6.b);
-                    this.e = dg2Var.Q6.h;
-                    break;
-                case 3:
-                    rectF.set(dg2Var.Q6.c);
-                    break;
-                case 4:
-                    rectF.set(dg2Var.Q6.d);
-                    break;
-                case 5:
-                    if (Float.isNaN(dg2Var.Q6.i.x)) {
-                        f = dg2Var.r0;
-                    } else {
-                        f = dg2Var.Q6.i.x;
-                    }
-                    this.j = f;
-                    if (Float.isNaN(dg2Var.Q6.i.y)) {
-                        f2 = dg2Var.x0;
-                    } else {
-                        f2 = dg2Var.Q6.i.y;
-                    }
-                    this.k = f2;
-                    break;
-                case 6:
-                    rectF.set(dg2Var.Q6.e);
-                    break;
-                case 8:
-                    this.c.set(dg2Var.Q6.f);
-                    this.d = dg2Var.Q6.g;
-                    break;
-            }
-        }
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.commands = Vector.deserialize(inputSerializedData, new cld((byte) 21), z);
     }
 
-    public final void b(int i) {
-        float primaryHorizontal = this.e.getPrimaryHorizontal(0);
-        float primaryHorizontal2 = this.e.getPrimaryHorizontal(i);
-        float lineLeft = this.b[2].left - this.e.getLineLeft(0);
-        this.f = Math.min(primaryHorizontal, primaryHorizontal2) + lineLeft;
-        this.g = Math.max(primaryHorizontal, primaryHorizontal2) + lineLeft;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1299263278);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.bot_id);
+        Vector.serialize(outputSerializedData, this.commands);
     }
 }

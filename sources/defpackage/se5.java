@@ -1,184 +1,209 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.ByteArrayOutputStream;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class se5 {
-    public final String a;
-    public final long b;
-    public final byte[] c;
-    public final byte[] d;
-    public final int e;
-    public se5 f;
-    public List g;
-    public TL_wallet.WalletOnchainGiftAction h;
-    public TL_stars.StarGift i;
-    public boolean j;
-    public TL_wallet.WalletStakingAction k;
-    public long l;
-    public volatile boolean m;
+import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.c;
+public final class se5 implements jhe {
+    public final byte a;
+    public final b b;
+    public final gkd c;
 
-    public se5(String str, long j, byte[] bArr, byte[] bArr2, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = bArr;
-        this.d = bArr2;
-        this.e = i;
+    public se5(b bVar, gkd gkdVar, byte b) {
+        this.a = b;
+        this.b = bVar;
+        this.c = gkdVar;
     }
 
-    public static se5 a(ArrayList arrayList) {
-        if (arrayList != null && !arrayList.isEmpty() && arrayList.size() <= 255) {
-            if (arrayList.size() == 1) {
-                return b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) arrayList.get(0));
-            }
-            ArrayList arrayList2 = new ArrayList(arrayList.size());
-            int size = arrayList.size();
-            long j = 0;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                se5 b = b((TL_stars.TL_payments_starGiftOnchainOfferTxMessage) obj);
-                arrayList2.add(b);
-                j += b.b;
-            }
-            se5 se5Var = (se5) arrayList2.get(0);
-            se5 se5Var2 = new se5(se5Var.a, j, se5Var.c, se5Var.d, se5Var.e);
-            se5Var2.g = DesugarCollections.unmodifiableList(arrayList2);
-            return se5Var2;
-        }
-        to6.k("Invalid prepared message count");
-        return null;
-    }
-
-    public static se5 b(TL_stars.TL_payments_starGiftOnchainOfferTxMessage tL_payments_starGiftOnchainOfferTxMessage) {
-        byte[] bArr;
-        re reVar;
-        int i;
-        int i2;
-        int[] iArr;
-        TL_stars.TL_payments_starGiftOnchainOfferTxInitState tL_payments_starGiftOnchainOfferTxInitState = tL_payments_starGiftOnchainOfferTxMessage.init_state;
-        re reVar2 = null;
-        if (tL_payments_starGiftOnchainOfferTxInitState != null) {
-            byte[] bArr2 = tL_payments_starGiftOnchainOfferTxInitState.code;
-            byte[] bArr3 = tL_payments_starGiftOnchainOfferTxInitState.data;
-            if (bArr2 != null && bArr2.length > 0) {
-                reVar = vof.b(bArr2);
-            } else {
-                reVar = null;
-            }
-            if (bArr3 != null && bArr3.length > 0) {
-                reVar2 = vof.b(bArr3);
-            }
-            ArrayList arrayList = new ArrayList();
-            ?? obj = new Object();
-            arrayList.add(obj);
-            ArrayList arrayList2 = new ArrayList();
-            if (reVar != null) {
-                arrayList2.add(Integer.valueOf(vof.a(arrayList, reVar)));
-            }
-            if (reVar2 != null) {
-                arrayList2.add(Integer.valueOf(vof.a(arrayList, reVar2)));
-            }
-            if (reVar != null) {
-                i = 4;
-            } else {
-                i = 0;
-            }
-            if (reVar2 != null) {
-                i2 = 2;
-            } else {
-                i2 = 0;
-            }
-            obj.c = new byte[]{(byte) (((i | i2) << 3) | 4)};
-            obj.d = new int[arrayList2.size()];
-            int i3 = 0;
-            while (true) {
-                iArr = obj.d;
-                if (i3 >= iArr.length) {
-                    break;
-                }
-                iArr[i3] = ((Integer) arrayList2.get(i3)).intValue();
-                i3++;
-            }
-            obj.a = iArr.length;
-            obj.b = 1;
-            int size = arrayList.size();
-            int i4 = 1;
-            while (i4 < 4 && (size >>> (i4 << 3)) != 0) {
-                i4++;
-            }
-            int size2 = arrayList.size();
-            int i5 = 0;
-            int i6 = 0;
-            while (i6 < size2) {
-                Object obj2 = arrayList.get(i6);
-                i6++;
-                jgc jgcVar = (jgc) obj2;
-                i5 += (jgcVar.d.length * i4) + jgcVar.c.length + 2;
-            }
-            int i7 = 1;
-            while (i7 < 4 && (i5 >>> (i7 << 3)) != 0) {
-                i7++;
-            }
-            int max = Math.max(1, i7);
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            vof.d(byteArrayOutputStream, -1242653582, 4);
-            byteArrayOutputStream.write(i4 | 64);
-            byteArrayOutputStream.write(max);
-            vof.d(byteArrayOutputStream, arrayList.size(), i4);
-            vof.d(byteArrayOutputStream, 1, i4);
-            vof.d(byteArrayOutputStream, 0, i4);
-            vof.d(byteArrayOutputStream, i5, max);
-            vof.d(byteArrayOutputStream, 0, i4);
-            int size3 = arrayList.size();
-            int i8 = 0;
-            while (i8 < size3) {
-                Object obj3 = arrayList.get(i8);
-                i8++;
-                jgc jgcVar2 = (jgc) obj3;
-                byteArrayOutputStream.write(jgcVar2.a);
-                byteArrayOutputStream.write(jgcVar2.b);
-                byte[] bArr4 = jgcVar2.c;
-                byteArrayOutputStream.write(bArr4, 0, bArr4.length);
-                for (int i9 : jgcVar2.d) {
-                    vof.d(byteArrayOutputStream, i9, i4);
-                }
-            }
-            byte[] byteArray = byteArrayOutputStream.toByteArray();
-            if (vof.a == null) {
-                int[] iArr2 = new int[256];
-                for (int i10 = 0; i10 < 256; i10++) {
-                    int i11 = i10;
-                    for (int i12 = 0; i12 < 8; i12++) {
-                        int i13 = i11 & 1;
-                        i11 >>>= 1;
-                        if (i13 != 0) {
-                            i11 ^= -2097792136;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        byte b = this.a;
+        gkd gkdVar = this.c;
+        b bVar = this.b;
+        switch (b) {
+            case 0:
+                crc crcVar = (crc) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                int i = bVar.n.a;
+                bVar.m = -1;
+                int i2 = 0;
+                bVar.l = false;
+                if (crcVar != null) {
+                    kq7.w1(i).q4(crcVar.users, false);
+                    kq7.w1(i).j4(crcVar.chats, false);
+                    int size = crcVar.transactions.size();
+                    c.q(crcVar.transactions);
+                    ArrayList<TL_wallet.walletTransaction> arrayList = crcVar.transactions;
+                    int size2 = arrayList.size();
+                    while (i2 < size2) {
+                        TL_wallet.walletTransaction wallettransaction = arrayList.get(i2);
+                        i2++;
+                        TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
+                        if (wallettransaction2 != null) {
+                            TL_wallet.walletTransaction c = bVar.c(wallettransaction2);
+                            bVar.e(wallettransaction2);
+                            if (c != null) {
+                                c.set(wallettransaction2);
+                                if (!TextUtils.equals(c.id, wallettransaction2.id)) {
+                                    c.id = wallettransaction2.id;
+                                }
+                            } else {
+                                bVar.b.add(wallettransaction2);
+                            }
                         }
                     }
-                    iArr2[i10] = i11;
+                    String str = crcVar.next_offset;
+                    bVar.h = str;
+                    if (size < gkdVar.limit || TextUtils.isEmpty(str)) {
+                        bVar.i = true;
+                    }
+                } else {
+                    bVar.i = true;
                 }
-                vof.a = iArr2;
-            }
-            int i14 = -1;
-            for (byte b : byteArray) {
-                i14 = (i14 >>> 8) ^ vof.a[(b ^ i14) & 255];
-            }
-            int i15 = ~i14;
-            byte[] bArr5 = new byte[byteArray.length + 4];
-            System.arraycopy(byteArray, 0, bArr5, 0, byteArray.length);
-            bArr5[byteArray.length] = (byte) i15;
-            bArr5[byteArray.length + 1] = (byte) (i15 >>> 8);
-            bArr5[byteArray.length + 2] = (byte) (i15 >>> 16);
-            bArr5[byteArray.length + 3] = (byte) (i15 >>> 24);
-            bArr = bArr5;
-        } else {
-            bArr = null;
+                bVar.l();
+                bVar.j();
+                return;
+            default:
+                HashMap hashMap = bVar.f;
+                HashSet hashSet = bVar.d;
+                crc crcVar2 = (crc) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                ArrayList arrayList2 = bVar.b;
+                c cVar = bVar.n;
+                int i3 = cVar.a;
+                od5 od5Var = cVar.J;
+                bVar.k = -1;
+                bVar.j = false;
+                if (crcVar2 != null) {
+                    kq7.w1(i3).q4(crcVar2.users, false);
+                    kq7.w1(i3).j4(crcVar2.chats, false);
+                    int size3 = crcVar2.transactions.size();
+                    c.q(crcVar2.transactions);
+                    ArrayList<TL_wallet.walletTransaction> arrayList3 = crcVar2.transactions;
+                    int size4 = arrayList3.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size4) {
+                            TL_wallet.walletTransaction wallettransaction3 = arrayList3.get(i4);
+                            i4++;
+                            if (bVar.c(wallettransaction3) != null) {
+                                boolean z4 = false;
+                                for (int size5 = crcVar2.transactions.size() - 1; size5 >= 0; size5--) {
+                                    TL_wallet.walletTransaction wallettransaction4 = crcVar2.transactions.get(size5);
+                                    TL_wallet.walletTransaction c2 = bVar.c(wallettransaction4);
+                                    bVar.e(wallettransaction4);
+                                    if (c2 != null) {
+                                        boolean A0 = c.A0(c2);
+                                        boolean z5 = c2.set(wallettransaction4);
+                                        if (!TextUtils.equals(c2.id, wallettransaction4.id)) {
+                                            c2.id = wallettransaction4.id;
+                                            z5 = true;
+                                        }
+                                        if (z5) {
+                                            z4 = true;
+                                        }
+                                        if (!A0 && c.A0(c2)) {
+                                            an.r(od5Var);
+                                            an.i3(od5Var, 300L);
+                                        }
+                                    } else {
+                                        arrayList2.add(0, wallettransaction4);
+                                        if (c.A0(wallettransaction4)) {
+                                            an.r(od5Var);
+                                            an.i3(od5Var, 300L);
+                                        }
+                                        z4 = true;
+                                    }
+                                }
+                                z = z4;
+                            }
+                        } else {
+                            if (arrayList2.isEmpty() && !bVar.i) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            boolean z6 = bVar.l;
+                            if (z6) {
+                                bVar.a();
+                            }
+                            ArrayList arrayList4 = new ArrayList();
+                            int size6 = arrayList2.size();
+                            int i5 = 0;
+                            while (i5 < size6) {
+                                Object obj3 = arrayList2.get(i5);
+                                i5++;
+                                TL_wallet.walletTransaction wallettransaction5 = (TL_wallet.walletTransaction) obj3;
+                                Iterator it = hashSet.iterator();
+                                while (true) {
+                                    if (!it.hasNext()) {
+                                        break;
+                                    } else if (hashMap.get((String) it.next()) == wallettransaction5) {
+                                        arrayList4.add(wallettransaction5);
+                                    }
+                                }
+                            }
+                            ArrayList<TL_wallet.walletTransaction> arrayList5 = crcVar2.transactions;
+                            int size7 = arrayList5.size();
+                            int i6 = 0;
+                            while (i6 < size7) {
+                                TL_wallet.walletTransaction wallettransaction6 = arrayList5.get(i6);
+                                i6++;
+                                TL_wallet.walletTransaction wallettransaction7 = wallettransaction6;
+                                bVar.e(wallettransaction7);
+                                if (z2 && c.A0(wallettransaction7)) {
+                                    an.r(od5Var);
+                                    an.i3(od5Var, 300L);
+                                }
+                            }
+                            arrayList2.clear();
+                            arrayList2.addAll(crcVar2.transactions);
+                            int size8 = arrayList4.size();
+                            int i7 = 0;
+                            while (i7 < size8) {
+                                Object obj4 = arrayList4.get(i7);
+                                i7++;
+                                TL_wallet.walletTransaction wallettransaction8 = (TL_wallet.walletTransaction) obj4;
+                                Iterator it2 = hashSet.iterator();
+                                while (true) {
+                                    if (!it2.hasNext()) {
+                                        break;
+                                    } else if (hashMap.get((String) it2.next()) == wallettransaction8) {
+                                        bVar.g(wallettransaction8);
+                                    }
+                                }
+                            }
+                            String str2 = crcVar2.next_offset;
+                            bVar.h = str2;
+                            if (size3 >= gkdVar.limit && !TextUtils.isEmpty(str2)) {
+                                z3 = false;
+                            } else {
+                                z3 = true;
+                            }
+                            bVar.i = z3;
+                            if (z6) {
+                                bVar.i();
+                            }
+                            z = true;
+                        }
+                    }
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    bVar.l();
+                    bVar.j();
+                    return;
+                }
+                return;
         }
-        return new se5(tL_payments_starGiftOnchainOfferTxMessage.destination, tL_payments_starGiftOnchainOfferTxMessage.value, tL_payments_starGiftOnchainOfferTxMessage.body, bArr, tL_payments_starGiftOnchainOfferTxMessage.mode);
     }
 }

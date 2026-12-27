@@ -1,30 +1,14 @@
 package defpackage;
 
-import org.json.JSONObject;
-import org.telegram.ui.p;
-public final class xs7 extends JSONObject {
-    public xs7(p pVar, byte b) {
-        switch (b) {
-            case 4:
-                put("type", "PAYMENT_GATEWAY");
-                Object obj = pVar.Q0;
-                if (obj != null) {
-                    put("parameters", obj);
-                    return;
-                }
-                JSONObject jSONObject = new JSONObject();
-                jSONObject.put("gateway", "stripe");
-                jSONObject.put("stripe:publishableKey", pVar.n0);
-                jSONObject.put("stripe:version", "3.5.0");
-                put("parameters", jSONObject);
-                return;
-            default:
-                put("type", "DIRECT");
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("protocolVersion", "ECv2");
-                jSONObject2.put("publicKey", pVar.O0);
-                put("parameters", jSONObject2);
-                return;
-        }
+import org.telegram.tgnet.TLRPC;
+public final class xs7 {
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
+
+    public xs7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = vh7.X1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

@@ -1,17 +1,29 @@
 package defpackage;
-public final class sye implements k68 {
-    public static final sye a = new Object();
+public final class sye implements Runnable {
+    public final byte a;
+    public final vye b;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+    public sye(vye vyeVar, byte b) {
+        this.a = b;
+        this.b = vyeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        vye vyeVar = this.b;
+        switch (b) {
+            case 0:
+                vyeVar.i();
+                return;
+            default:
+                Runnable runnable = vyeVar.g0;
+                vyeVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        throw new ClassCastException();
     }
 }

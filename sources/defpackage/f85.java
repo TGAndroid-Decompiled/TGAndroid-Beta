@@ -1,66 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public final class f85 implements fg4, fa5, xk0 {
-    public final b95 a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class f85 implements qhe {
+    public final byte a;
+    public final e b;
 
-    public f85(b95 b95Var) {
-        this.a = b95Var;
+    public f85(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final void b(bl0 bl0Var, List list) {
-        int i;
-        b95 b95Var = this.a;
-        ArrayList arrayList = b95Var.f2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
-                break;
-            }
-            c59 c59Var = (c59) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    s75 s75Var = (s75) obj;
-                    if (s75Var.h() != null && s75Var.h().equals(c59Var.c)) {
-                        s75Var.h = c59Var;
-                        if (s75Var.f() > j) {
-                            j = s75Var.f();
-                        }
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            case 1:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.m3(l.longValue()), true);
+                        return;
+                    } else {
+                        an.h3(new w07((byte) 15));
+                        return;
                     }
                 }
-            }
+                return;
+            default:
+                if (((Integer) obj).intValue() == 1) {
+                    w3b.m0(eVar, new wd((byte) 10));
+                    return;
+                }
+                return;
         }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((s75) obj2).g = j;
-        }
-        cn.g3(new yo4(b95Var, (byte) 28));
-    }
-
-    @Override
-    public final int i() {
-        return d7c.u0(d7c.V5, this.a.K0);
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        v3b v3bVar = this.a.u2;
-        if (v3bVar != null) {
-            v3bVar.setTitlesAlpha(f);
-        }
-    }
-
-    @Override
-    public final void u0(float f, int i) {
     }
 }

@@ -1,30 +1,33 @@
 package defpackage;
-public final class sk9 extends na {
-    public final pl9 c;
 
-    public sk9(int i, pl9 pl9Var) {
-        super(i, false);
-        this.c = pl9Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class sk9 extends vg0 {
+    public final boolean K;
+    public final tk9 L;
+
+    public sk9(tk9 tk9Var, Context context, int i) {
+        super(context);
+        this.L = tk9Var;
+        this.K = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        tk9 tk9Var = this.L;
+        rb2 rb2Var = tk9Var.I;
+        bj7 bj7Var = tk9.L;
+        if (this.K) {
+            rb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            dqb.h(tk9Var.H, canvas, getImageReceiver(), rb2Var);
+            return;
         }
-        if (obj != null && sk9.class == obj.getClass()) {
-            sk9 sk9Var = (sk9) obj;
-            int i = this.a;
-            int i2 = sk9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                pl9 pl9Var = this.c;
-                if (pl9Var != null && pl9Var.equals(sk9Var.c)) {
-                    return true;
-                }
-                return false;
-            } else if (i == i2) {
-                return true;
-            }
-        }
-        return false;
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.L.I.a(this, motionEvent);
     }
 }

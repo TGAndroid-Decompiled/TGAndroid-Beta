@@ -1,17 +1,7 @@
 package defpackage;
 
-import android.os.Process;
-public final class os9 extends Thread {
-    public final byte a;
-
-    public os9(Runnable runnable) {
-        super(runnable, "fonts-androidx");
-        this.a = (byte) 10;
-    }
-
-    @Override
-    public final void run() {
-        Process.setThreadPriority(this.a);
-        super.run();
-    }
+import org.telegram.ui.Components.EditTextBoldCursor;
+public abstract class os9 extends d01 {
+    public ns9 k1;
+    public EditTextBoldCursor l1;
 }

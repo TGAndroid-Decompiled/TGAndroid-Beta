@@ -1,42 +1,83 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class e29 extends tn9 {
-    public final u09 c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class e29 implements co9 {
+    public final byte a;
+    public final int b;
+    public final e c;
+    public final Object d;
 
-    public e29(u09 u09Var) {
-        this.c = u09Var;
+    public e29(Object obj, int i, e eVar, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = eVar;
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return Integer.MAX_VALUE;
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        u09 u09Var = this.c;
-        ArrayList arrayList = u09Var.i3;
-        if (arrayList.isEmpty()) {
-            return;
+    public final void e(int i, View view) {
+        jm9 jm9Var;
+        byte b = this.a;
+        e eVar = this.c;
+        int i2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                j29 j29Var = (j29) obj;
+                if (view instanceof x19) {
+                    x19 x19Var = (x19) view;
+                    PremiumPreviewFragment.D0(i2, x19Var.f.a);
+                    j29Var.t(new w19(eVar, (int) x19Var.f.a, false));
+                    return;
+                }
+                return;
+            default:
+                mea meaVar = (mea) obj;
+                ArrayList arrayList = meaVar.r;
+                tda tdaVar = meaVar.d;
+                if (i >= 0 && i < arrayList.size()) {
+                    if (!mfe.h(i2).p()) {
+                        new w19(eVar, 24, true).show();
+                        return;
+                    }
+                    long j = ((jea) arrayList.get(i)).a.h;
+                    if (meaVar.h == j) {
+                        jm9Var = null;
+                    } else {
+                        jm9Var = ((jea) arrayList.get(i)).a;
+                    }
+                    if (meaVar.f(jm9Var)) {
+                        for (int i3 = 0; i3 < tdaVar.getChildCount(); i3++) {
+                            if (tdaVar.getChildAt(i3) == view) {
+                                float f = 50.0f;
+                                if (i3 <= 1) {
+                                    if (i3 == 0) {
+                                        f = 90.0f;
+                                    }
+                                    tdaVar.C0(-an.M(f), 0, null);
+                                } else if (i3 >= tdaVar.getChildCount() - 2) {
+                                    if (i3 == tdaVar.getChildCount() - 1) {
+                                        f = 80.0f;
+                                    }
+                                    tdaVar.C0(an.M(f), 0, null);
+                                }
+                            }
+                        }
+                        tdaVar.P(new b82((byte) 3));
+                        if (meaVar.h == j) {
+                            meaVar.h = 0L;
+                            return;
+                        }
+                        meaVar.h = j;
+                        ((lea) view).a(true, true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        g29 g29Var = (g29) vo9Var.a;
-        g29Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        g29Var.s = true;
-        g29Var.a(!u09Var.n3, false, false);
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        g29 g29Var = new g29(this.c, viewGroup.getContext());
-        g29Var.setLayoutParams(new ho9(-1, -2));
-        return new vo9(g29Var);
     }
 }

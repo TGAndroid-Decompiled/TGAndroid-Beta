@@ -1,48 +1,32 @@
 package defpackage;
-public final class yac {
-    public static final xac Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public yac(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
-            } else {
-                this.c = j3;
-                return;
-            }
-        }
-        pjf.a(i, 1, wac.a.d());
-        throw null;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class yac extends x9c {
+    public long chat_id;
+    public String rank;
+    public long user_id;
+    public int version;
+
+    @Override
+    public final String getName() {
+        return "updateChatParticipantRank";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof yac) && this.a == ((yac) obj).a) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.rank = inputSerializedData.readString(z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public yac(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1115461703);
+        outputSerializedData.writeInt64(this.chat_id);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.rank);
+        outputSerializedData.writeInt32(this.version);
     }
 }

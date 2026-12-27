@@ -1,48 +1,50 @@
 package defpackage;
-public final class cyf extends y5g {
-    private static final cyf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private b6g zzg;
-    private b6g zzh;
-    private g6g zzi;
-    private g6g zzj;
-    private int zzk;
 
-    static {
-        cyf cyfVar = new cyf();
-        zzb = cyfVar;
-        y5g.e(cyf.class, cyfVar);
+import android.os.Parcel;
+import com.google.android.gms.location.LocationAvailability;
+import com.google.android.gms.location.LocationResult;
+public final class cyf extends dbf implements tmh {
+    public static final int c = 0;
+    public final rz b;
+
+    public cyf(rz rzVar) {
+        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
+        this.b = rzVar;
     }
 
-    public cyf() {
-        z5g z5gVar = z5g.d;
-        this.zzg = z5gVar;
-        this.zzh = z5gVar;
-        u7g u7gVar = u7g.d;
-        this.zzi = u7gVar;
-        this.zzj = u7gVar;
+    public final void T() {
+        this.b.j().a(new tee(this, (byte) 10));
+    }
+
+    public final void U(al6 al6Var) {
+        rz rzVar = this.b;
+        synchronized (rzVar) {
+            al6 al6Var2 = (al6) rzVar.c;
+            if (al6Var2 != al6Var) {
+                al6Var2.b = null;
+                rzVar.c = al6Var;
+            }
+        }
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
+    public final boolean e(Parcel parcel, int i) {
+        rz rzVar = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    return false;
                 }
-                return new cyf();
+                T();
+                return true;
             }
-            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", h5g.s, "zzg", "zzh", "zzi", "zzj", "zzk", zt7.n});
+            LocationAvailability locationAvailability = (LocationAvailability) psf.a(parcel, LocationAvailability.CREATOR);
+            psf.b(parcel);
+            rzVar.j().a(new q7f((byte) 2));
+            return true;
         }
-        return (byte) 1;
+        psf.b(parcel);
+        rzVar.j().a(new tgf((LocationResult) psf.a(parcel, LocationResult.CREATOR), (byte) 2));
+        return true;
     }
 }

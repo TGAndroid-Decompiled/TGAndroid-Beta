@@ -1,45 +1,18 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class r7e {
-    public static final int a = 0;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class r7e extends a8e {
+    public final bq1 S1;
 
-    static {
-        r7e.class.getClassLoader();
+    public r7e(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, r7c r7cVar, bq1 bq1Var) {
+        super(activity, str, str2, null, inputPeer, i, false, r7cVar);
+        this.S1 = bq1Var;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(bxb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
-
-    public static void d(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        this.S1.run();
     }
 }

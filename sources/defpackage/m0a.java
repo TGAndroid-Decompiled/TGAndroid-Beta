@@ -1,12 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class m0a {
-    public final TL_iv.RichText a;
-    public final int b;
+import android.content.Context;
+import android.view.View;
+public final class m0a extends kce {
+    public static final int b = 0;
 
-    public m0a(TL_iv.RichText richText, int i) {
-        this.a = richText;
-        this.b = i;
+    static {
+        kce.h(new kce());
+    }
+
+    @Override
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        ((n0a) view).h((jn0) lceVar.H, (az9) lceVar.I);
+    }
+
+    @Override
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new n0a(context, krdVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

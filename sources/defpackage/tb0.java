@@ -1,39 +1,31 @@
 package defpackage;
-public final class tb0 extends j43 {
-    public final String a;
-    public final String b;
-    public final long c;
+public final class tb0 {
+    public long a;
+    public String b;
+    public String c;
+    public long d;
+    public int e;
+    public byte f;
 
-    public tb0(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ub0 a() {
+        String str;
+        if (this.f == 7 && (str = this.b) != null) {
+            return new ub0(str, this.e, this.c, this.a, this.d);
         }
-        if (obj instanceof j43) {
-            tb0 tb0Var = (tb0) ((j43) obj);
-            if (this.a.equals(tb0Var.a) && this.b.equals(tb0Var.b) && this.c == tb0Var.c) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.c;
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Signal{name=");
-        sb.append(this.a);
-        sb.append(", code=");
-        sb.append(this.b);
-        sb.append(", address=");
-        return jz6.q(sb, this.c, "}");
+        if (this.b == null) {
+            sb.append(" symbol");
+        }
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
+        }
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
+        }
+        dld.b(sw2.o("Missing required properties:", sb));
+        return null;
     }
 }

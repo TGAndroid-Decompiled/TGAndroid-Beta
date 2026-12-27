@@ -1,21 +1,15 @@
 package defpackage;
+public abstract class zud {
+    public static final ThreadLocal a = new ThreadLocal();
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
-public final class zud implements mm8 {
-    public final BasePendingResult a;
-    public final t7b b;
-
-    public zud(t7b t7bVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(t7bVar);
-        this.b = t7bVar;
-    }
-
-    @Override
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    public static ub4 a() {
+        ThreadLocal threadLocal = a;
+        ub4 ub4Var = (ub4) threadLocal.get();
+        if (ub4Var == null) {
+            nn0 nn0Var = new nn0(Thread.currentThread());
+            threadLocal.set(nn0Var);
+            return nn0Var;
+        }
+        return ub4Var;
     }
 }

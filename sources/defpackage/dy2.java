@@ -1,48 +1,19 @@
 package defpackage;
-
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.ConnectionsManager;
-public final class dy2 implements Runnable {
+public final class dy2 {
     public final byte a;
-    public final Runnable b;
+    public String b;
 
-    public dy2(Runnable runnable, byte b) {
+    public dy2(String str, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = str;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
+    public final String toString() {
+        switch (this.a) {
             case 3:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                return;
-            case 4:
-                cn.r(runnable);
-                cn.g3(runnable);
-                return;
-            case 5:
-                cn.r(runnable);
-                cn.g3(runnable);
-                return;
+                return "<" + this.b + '>';
             default:
-                cn.r(runnable);
-                cn.g3(runnable);
-                return;
+                return super.toString();
         }
     }
 }

@@ -1,17 +1,25 @@
 package defpackage;
-public final class yte implements k68 {
-    public static final yte a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class yte extends CharacterStyle implements UpdateAppearance {
+    public final byte a;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(bue.S3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                return;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(oue.e2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                return;
         }
-        throw new ClassCastException();
     }
 }

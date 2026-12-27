@@ -1,52 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
-public final class bed extends o25 {
-    public final ded m0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_payments;
+public final class bed extends TLMethod {
+    public b5c auction;
+    public int version;
 
-    public bed(ded dedVar, Context context) {
-        super(context, 1, 4);
-        this.m0 = dedVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_payments.TL_StarGiftAuctionState.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void h() {
-        ded dedVar = this.m0;
-        if (dedVar.e == this) {
-            dedVar.h();
-        }
+    public final String getName() {
+        return "payments.getStarGiftAuctionState";
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.H = round;
-        this.y = round;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.m0.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1553986774);
+        this.auction.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.version);
     }
 }

@@ -1,178 +1,73 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-import android.view.Choreographer;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.EglBase10Impl;
-import org.webrtc.EglBase14Impl;
-import org.webrtc.EglRenderer;
-public final class hg3 implements Runnable {
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaCodecInfo;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class hg3 implements jg3, Continuation, NativeLifecycleLock.NativePointerCallable, srb {
     public final byte a;
-    public final Object b;
+    public final String b;
 
-    public hg3(yj3 yj3Var, xj3 xj3Var) {
+    public hg3(jq2 jq2Var, String str) {
         this.a = (byte) 3;
-        this.b = yj3Var;
+        this.b = str;
     }
 
     @Override
-    public final void run() {
-        y6b y6bVar;
-        ie4 ie4Var;
+    public final int a(MediaCodecInfo mediaCodecInfo) {
+        ku kuVar = ka4.a;
+        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
+        encoderCapabilities.getClass();
+        if (encoderCapabilities.isBitrateModeSupported(1)) {
+            return 0;
+        }
+        return Integer.MAX_VALUE;
+    }
+
+    @Override
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
+    }
+
+    @Override
+    public final Bitmap i(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override
+    public final Object then(Task task) {
         byte b = this.a;
-        Object obj = this.b;
+        String str = this.b;
         switch (b) {
-            case 0:
-                ig3 ig3Var = (ig3) obj;
-                if (!ig3Var.c) {
-                    dy3 dy3Var = ig3Var.b;
-                    if (dy3Var != null) {
-                        dy3Var.c(ig3Var.a);
-                    }
-                    ig3Var.d.y.remove(ig3Var);
-                    ig3Var.c = true;
-                    return;
-                }
-                return;
-            case 1:
-                ((fg3) obj).c(null);
-                return;
             case 2:
-                ij3 ij3Var = (ij3) obj;
-                if (ij3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (y6bVar = ij3Var.i) != null && y6bVar.b && (ie4Var = ij3Var.a) != null) {
-                    ie4Var.h.c(10, null).b();
-                    return;
+                if (task.isSuccessful()) {
+                    String str2 = (String) task.getResult();
+                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
+                        return str;
+                    }
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
                 }
-                return;
-            case 3:
-                ((yj3) obj).h.W();
-                return;
-            case 4:
-                ((rzc) obj).e0();
-                return;
-            case 5:
-                ((ck3) obj).i.l0();
-                return;
-            case 6:
-                h01[] h01VarArr = (h01[]) obj;
-                h01 h01Var = h01VarArr[0];
-                if (h01Var != null) {
-                    h01Var.dismiss();
-                    h01VarArr[0] = null;
-                    return;
-                }
-                return;
-            case 7:
-                gx3 q = gx3.q(((k5) obj).a);
-                q.getMessagesStorage().a.b(new cx3(q, (byte) 0));
-                return;
-            case 8:
-                ((dr3) obj).updateColors();
-                return;
-            case 9:
-                ((usc) obj).updateColors();
-                return;
-            case 10:
-                ((o9) obj).updateColors();
-                return;
-            case 11:
-                ((eq3) ((zk2) obj).b).j0.setAlpha(1.0f);
-                return;
-            case 12:
-                Bundle bundle = new Bundle();
-                eq3 eq3Var = ((pp3) obj).a;
-                bundle.putLong("user_id", yuc.h(eq3.M0(eq3Var)).e());
-                bundle.putBoolean("my_profile", true);
-                eq3Var.presentFragment(new ProfileActivity(bundle, null));
-                return;
-            case 13:
-                eq3 eq3Var2 = ((sp3) obj).L0;
-                eq3Var2.showDialog(new a19((e) eq3Var2, 9, true));
-                eq3Var2.D0.setIsEditing(false);
-                eq3Var2.l5(false);
-                return;
-            case 14:
-                eq3 eq3Var3 = ((vp3) obj).b;
-                eq3Var3.D0.setIsEditing(true);
-                eq3Var3.l5(true);
-                return;
-            case 15:
-                fq3 fq3Var = (fq3) obj;
-                ep0 ep0Var = fq3Var.a;
-                ep0Var.a(!ep0Var.f, true);
-                cn.h3(fq3Var.f, 3000L);
-                return;
-            case 16:
-                ((nea) obj).W(false);
-                return;
-            case 17:
-                lea leaVar = (lea) obj;
-                kp4 kp4Var = leaVar.E0;
-                if (kp4Var != null) {
-                    ((kn3) kp4Var).h(false, null, leaVar.C0, leaVar.D0);
-                    return;
-                }
-                return;
-            case 18:
-                cs3 cs3Var = (cs3) obj;
-                cs3Var.c = zr3.d;
-                cs3Var.M.clear();
-                int i = cs3Var.J0;
-                if (i >= 0 && i < cs3Var.b()) {
-                    cs3Var.g(cs3Var.J0);
-                }
-                cs3Var.P();
-                return;
-            case 19:
-                is3 is3Var = ((gs3) obj).d;
-                is3Var.s = false;
-                is3Var.w = null;
-                Choreographer.getInstance().removeFrameCallback(is3Var);
-                is3Var.J = 0L;
-                ced cedVar = (ced) is3Var;
-                ded dedVar = cedVar.P;
-                if (dedVar.d == cedVar) {
-                    dedVar.h();
-                    return;
-                }
-                return;
-            case 20:
-                ((ks3) obj).d(null, null);
-                return;
-            case 21:
-                cn.I3((u02) obj);
-                return;
-            case 22:
-                ((qx3) obj).a(false);
-                return;
-            case 23:
-                ((b04) obj).a();
-                return;
-            case 24:
-                cn.x1(((ima) obj).b.getEditText());
-                return;
-            case 25:
-                ((e14) obj).e();
-                return;
-            case 26:
-                ((m14) obj).removeSelfFromStack();
-                return;
-            case 27:
-                ((EglBase10Impl.EglConnection) obj).lambda$new$0();
-                return;
-            case 28:
-                EglBase14Impl.EglConnection.a((EglBase14Impl.EglConnection) obj);
-                return;
+                throw new ExecutionException(task.getException());
             default:
-                EglRenderer.h((EglRenderer) obj);
-                return;
+                if (!task.isSuccessful()) {
+                    return Tasks.forException(jq2.m(task));
+                }
+                return Tasks.forResult(new Pair((String) task.getResult(), str));
         }
     }
 
-    public hg3(Object obj, byte b) {
+    public hg3(String str, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = str;
     }
 }

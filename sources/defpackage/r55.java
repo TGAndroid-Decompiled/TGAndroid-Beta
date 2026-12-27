@@ -1,89 +1,95 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class r55 extends tn9 {
-    public final z6c c;
-    public boolean d;
-    public e e;
-    public TLRPC.TL_payments_checkedGiftCode f;
-    public String h;
-    public yz0 n;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import android.graphics.Shader;
+public final class r55 {
+    public static String f;
+    public final Paint a;
+    public final Paint b;
+    public final RuntimeShader c;
+    public final RuntimeShader d;
+    public final RenderNode e;
 
-    public r55(z6c z6cVar) {
-        this.c = z6cVar;
+    public r55(RuntimeShader runtimeShader, RuntimeShader runtimeShader2) {
+        BlendMode blendMode;
+        Paint paint = new Paint();
+        this.a = paint;
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        this.e = new RenderNode("giftClub");
+        this.c = runtimeShader;
+        this.d = runtimeShader2;
+        paint.setShader(runtimeShader);
+        paint2.setShader(runtimeShader2);
+        blendMode = BlendMode.PLUS;
+        paint2.setBlendMode(blendMode);
     }
 
-    @Override
-    public final boolean D(vo9 vo9Var) {
-        return false;
-    }
-
-    public abstract void E();
-
-    public abstract void F(TLObject tLObject);
-
-    @Override
-    public final int b() {
-        return 5;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
+    public static r55 a() {
+        try {
+            if (f == null) {
+                f = an.z2(null, 2131624052);
             }
-            if (i == 2) {
-                return 2;
+            id.c();
+            RuntimeShader e = id.e(f);
+            id.c();
+            RuntimeShader e2 = id.e(f);
+            e.setFloatUniform("mode", 0.0f);
+            e2.setFloatUniform("mode", 1.0f);
+            RuntimeShader[] runtimeShaderArr = {e, e2};
+            for (int i = 0; i < 2; i++) {
+                RuntimeShader runtimeShader = runtimeShaderArr[i];
+                runtimeShader.setFloatUniform("music", 0.0f, 0.0f);
+                runtimeShader.setFloatUniform("fallback", 1.0f, 1.0f, 1.0f);
+                runtimeShader.setFloatUniform("dropCount", 0.0f);
             }
-            if (i == 3) {
-                return 3;
-            }
-            if (i == 4) {
-                return 4;
-            }
-            return 5;
+            return new r55(e, e2);
+        } catch (Exception e3) {
+            mk4.g(e3, true);
+            return null;
         }
-        return 0;
     }
 
-    @Override
-    public final void t(defpackage.vo9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r55.t(vo9, int):void");
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View pi6Var;
-        Context context = viewGroup.getContext();
-        z6c z6cVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            pi6Var = new sr5(context, z6cVar);
-                        } else {
-                            pi6Var = new View(context);
-                        }
-                    } else {
-                        pi6Var = new p8(context, z6cVar);
-                        pi6Var.setPadding(0, 0, 0, cn.M(14.0f));
-                    }
-                } else {
-                    pi6Var = new l4c(context, z6cVar);
-                }
-            } else {
-                pi6Var = new m1c(context, z6cVar);
-            }
-        } else {
-            pi6Var = new pi6(context, z6cVar);
+    public final void b(Canvas canvas, float f2, float f3, float f4) {
+        int ceil = (int) Math.ceil(f2 * 0.25f);
+        int ceil2 = (int) Math.ceil(f3 * 0.25f);
+        if (ceil > 0 && ceil2 > 0) {
+            this.e.setPosition(0, 0, ceil, ceil2);
+            this.e.setUseCompositingLayer(true, null);
+            RecordingCanvas beginRecording = this.e.beginRecording(ceil, ceil2);
+            float f5 = 0.25f * f4;
+            beginRecording.scale(f5, f5);
+            beginRecording.drawRect(0.0f, 0.0f, f2 / f4, f3 / f4, this.a);
+            this.e.endRecording();
+            canvas.save();
+            canvas.scale(4.0f, 4.0f);
+            canvas.drawRenderNode(this.e);
+            canvas.restore();
         }
-        return jz6.h(pi6Var, pi6Var, -1, -2);
+    }
+
+    public final void c(float f2, float f3, float f4, float f5, float f6, float f7, int i, float[] fArr, int i2) {
+        this.c.setFloatUniform("avatar", f2, f3, f4, f5);
+        this.c.setFloatUniform("music", f6, f7);
+        this.c.setFloatUniform("fallback", Color.red(i) / 255.0f, Color.green(i) / 255.0f, Color.blue(i) / 255.0f);
+        this.c.setFloatUniform("drops", fArr);
+        this.c.setFloatUniform("dropCount", i2);
+        this.a.setShader(this.c);
+    }
+
+    public final void d(float f2, float f3, float f4, float f5, int i, float[] fArr) {
+        this.d.setFloatUniform("avatar", f2, f3, f4, 0.0f);
+        this.d.setFloatUniform("drops", fArr);
+        this.d.setFloatUniform("dropCount", i);
+        Shader shader = this.d;
+        Paint paint = this.b;
+        paint.setShader(shader);
+        paint.setAlpha((int) (f5 * 255.0f));
     }
 }

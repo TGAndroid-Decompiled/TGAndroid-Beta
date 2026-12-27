@@ -1,45 +1,62 @@
 package defpackage;
 
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class d7b implements Runnable {
-    public final byte a;
-    public final h7b b;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import javax.net.SocketFactory;
+public final class d7b {
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public final int d;
+    public final short e;
 
-    public d7b(h7b h7bVar, byte b) {
-        this.a = b;
-        this.b = h7bVar;
+    public d7b(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = uaVar;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
     }
 
-    @Override
-    public final void run() {
-        za zaVar;
-        jtc jtcVar;
-        byte b = this.a;
-        h7b h7bVar = this.b;
-        switch (b) {
-            case 0:
-                if (!Arrays.equals(h7bVar.f, DictationAsr.c0()) && h7bVar.getParentActivity() != null && h7bVar.a != null) {
-                    h7bVar.m0(h7bVar.getParentActivity());
-                    h7bVar.a.j3.O(true);
-                    h7bVar.n0();
-                    h7bVar.o0();
-                    return;
-                } else if (h7bVar.y != DictationAsr.s() && (zaVar = h7bVar.a) != null && (jtcVar = zaVar.j3) != null) {
-                    jtcVar.O(true);
-                    h7bVar.o0();
-                    return;
-                } else {
-                    h7bVar.q0();
-                    return;
-                }
-            case 1:
-                h7bVar.showDialog(new a19((e) h7bVar, 8, true));
-                return;
-            default:
-                h7bVar.q0();
-                return;
+    public final Socket a(InetAddress[] inetAddressArr) {
+        int i = 0;
+        t5f t5fVar = new t5f((byte) 16, false);
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        re reVar = null;
+        short s = 0;
+        for (InetAddress inetAddress : inetAddressArr) {
+            int i2 = this.d;
+            if ((i2 != 2 || (inetAddress instanceof Inet4Address)) && (i2 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i3 = s + this.e;
+                re reVar2 = new re(i3, (byte) 15);
+                arrayList.add(new c7b(t5fVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, reVar, reVar2));
+                reVar = reVar2;
+                s = i3;
+            }
         }
+        t5fVar.c = arrayList;
+        t5fVar.b = new CountDownLatch(((ArrayList) t5fVar.c).size());
+        ArrayList arrayList2 = (ArrayList) t5fVar.c;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ((c7b) obj).start();
+        }
+        ((CountDownLatch) t5fVar.b).await();
+        Socket socket = (Socket) t5fVar.d;
+        if (socket != null) {
+            return socket;
+        }
+        Exception exc = (Exception) t5fVar.e;
+        if (exc != null) {
+            throw exc;
+        }
+        throw new a6f(44, "No viable interface to connect");
     }
 }

@@ -1,33 +1,32 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class med implements Runnable {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final vwc c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class med extends TLMethod {
+    private int flags;
+    public TLRPC.InputPeer peer;
+    public boolean ton;
 
-    public med(AtomicBoolean atomicBoolean, vwc vwcVar, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = vwcVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.StarsStatus.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vwc vwcVar = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$20(atomicBoolean, vwcVar);
-                return;
-            case 1:
-                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, vwcVar);
-                return;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, vwcVar);
-                return;
-        }
+    public final String getName() {
+        return "payments.getStarsStatus";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1319744447);
+        int flag = TLObject.setFlag(this.flags, 1, this.ton);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

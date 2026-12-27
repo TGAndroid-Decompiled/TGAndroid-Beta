@@ -1,30 +1,24 @@
 package defpackage;
 
-import android.window.BackEvent;
-public final class aq {
-    public static final aq a = new Object();
+import com.google.android.gms.common.api.Status;
+public class aq extends Exception {
+    @Deprecated
+    protected final Status mStatus;
 
-    public final BackEvent a(float f, float f2, float f3, int i) {
-        return new BackEvent(f, f2, f3, i);
+    public aq(com.google.android.gms.common.api.Status r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aq.<init>(com.google.android.gms.common.api.Status):void");
     }
 
-    public final float b(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getProgress();
+    public Status getStatus() {
+        return this.mStatus;
     }
 
-    public final int c(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getSwipeEdge();
+    public int getStatusCode() {
+        return this.mStatus.a;
     }
 
-    public final float d(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchX();
-    }
-
-    public final float e(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchY();
+    @Deprecated
+    public String getStatusMessage() {
+        return this.mStatus.b;
     }
 }

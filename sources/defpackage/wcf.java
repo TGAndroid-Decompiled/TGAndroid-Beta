@@ -1,20 +1,29 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-public abstract class wcf {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, q26 q26Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new o26(inputConnection, q26Var);
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class wcf extends scf {
+    public final TaskCompletionSource h;
+    public final scf n;
+    public final hbf r;
+
+    public wcf(hbf hbfVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, scf scfVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = scfVar;
+        this.r = hbfVar;
+    }
+
+    @Override
+    public final void b() {
+        synchronized (this.r.f) {
+            hbf hbfVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            hbfVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new x5b(hbfVar, taskCompletionSource, (byte) 10));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
             }
-            if (t14.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new p26(inputConnection, q26Var);
+            hbf.b(this.r, this.n);
         }
-        pod.j("editorInfo must be non-null");
-        return null;
     }
 }

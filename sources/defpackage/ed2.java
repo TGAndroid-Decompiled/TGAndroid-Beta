@@ -1,45 +1,42 @@
 package defpackage;
+public final class ed2 implements Runnable {
+    public final byte a;
+    public final qd2 b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_photos_updateProfilePhoto;
-public final class ed2 extends ws8 {
-    public final id2 a;
-
-    public ed2(id2 id2Var) {
-        this.a = id2Var;
+    public ed2(qd2 qd2Var, byte b) {
+        this.a = b;
+        this.b = qd2Var;
     }
 
     @Override
-    public final void F() {
-        this.a.e.getImageReceiver().u0(true, true);
-    }
-
-    @Override
-    public final defpackage.dt8 M(defpackage.qh7 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed2.M(qh7, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):dt8");
-    }
-
-    @Override
-    public final boolean N() {
-        id2 id2Var = this.a;
-        long j = id2Var.G0;
-        if (j == 0) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        qd2 qd2Var = this.b;
+        switch (b) {
+            case 0:
+                qd2Var.g0 = true;
+                qd2Var.q0();
+                return;
+            case 1:
+                qd2Var.b0 = qd2Var.getMessagesController().O0(Long.valueOf(qd2Var.d0));
+                qd2Var.n0();
+                return;
+            case 2:
+                qd2Var.p0(false);
+                return;
+            case 3:
+                qd2Var.g0 = true;
+                if (qd2Var.b.length() > 0) {
+                    qd2Var.k0(qd2Var.b.getText().toString());
+                }
+                qd2Var.q0();
+                return;
+            case 4:
+                qd2Var.n0();
+                return;
+            default:
+                qd2Var.p0(true);
+                return;
         }
-        TLMethod_photos_updateProfilePhoto tLMethod_photos_updateProfilePhoto = new TLMethod_photos_updateProfilePhoto();
-        tLMethod_photos_updateProfilePhoto.bot = id2Var.getMessagesController().s1(j);
-        tLMethod_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
-        id2Var.getConnectionsManager().sendRequest(tLMethod_photos_updateProfilePhoto, new ug(this, (byte) 12));
-        return false;
-    }
-
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.s.p(str, str2, z);
-    }
-
-    @Override
-    public final int x() {
-        return 1;
     }
 }

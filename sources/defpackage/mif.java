@@ -1,49 +1,59 @@
 package defpackage;
 
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public abstract class mif {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
-            }
-        }
-        return i;
+import java.util.List;
+import java.util.ListIterator;
+public final class mif extends d3 implements ListIterator {
+    public final m3 e;
+
+    public mif(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
     }
 
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        int remaining;
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
-            try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
-                }
-                if (((b >> 1) & 1) != 0) {
-                    remaining = a(asReadOnlyBuffer);
-                } else {
-                    remaining = asReadOnlyBuffer.remaining();
-                }
-                if (asReadOnlyBuffer.position() + remaining > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + remaining);
-                arrayList.add(new p68(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + remaining);
-            } catch (BufferUnderflowException unused) {
-            }
+    @Override
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((ljf) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
         }
-        return arrayList;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
+    }
+
+    @Override
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    public mif(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
     }
 }

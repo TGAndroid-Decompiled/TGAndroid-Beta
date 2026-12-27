@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.util.Log;
-public abstract class uz4 {
-    public static final tz4 a = tz4.a;
+import android.app.Activity;
+public final class uz4 implements Runnable {
+    public final byte a;
+    public final Activity b;
+    public final int c;
+    public final wz4 d;
+    public final String e;
+    public final krd f;
 
-    public static tz4 a(cy4 cy4Var) {
-        while (cy4Var != null) {
-            if (cy4Var.t()) {
-                cy4Var.p();
-            }
-            cy4Var = cy4Var.Q;
-        }
-        return a;
+    public uz4(Activity activity, int i, wz4 wz4Var, String str, krd krdVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = i;
+        this.d = wz4Var;
+        this.e = str;
+        this.f = krdVar;
     }
 
-    public static void b(kz4 kz4Var) {
-        if (fz4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(kz4Var.a.getClass().getName()), kz4Var);
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                krd krdVar = this.f;
+                wz4 wz4Var = this.d;
+                tge.g(this.b, this.c, wz4Var, this.e, wz4Var.k1, krdVar);
+                return;
+            default:
+                krd krdVar2 = this.f;
+                wz4 wz4Var2 = this.d;
+                tge.g(this.b, this.c, wz4Var2, this.e, wz4Var2.k1, krdVar2);
+                return;
         }
-    }
-
-    public static final void c(cy4 cy4Var, String str) {
-        str.getClass();
-        b(new kz4(cy4Var, "Attempting to reuse fragment " + cy4Var + " with previous ID " + str));
-        a(cy4Var).getClass();
     }
 }

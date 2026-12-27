@@ -1,51 +1,44 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class h25 implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class h25 extends AnimatorListenerAdapter {
     public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final Object e;
+    public final k25 b;
 
-    public h25(Object obj, float f, float f2, float f3, byte b) {
+    public h25(k25 k25Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+        this.b = k25Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
+        k25 k25Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e25 e25Var = ((o25) obj).b;
-                e25Var.d = f3 * floatValue;
-                e25Var.e = f2 * floatValue;
-                e25Var.i = floatValue * f;
+                super.onAnimationEnd(animator);
+                k25Var.b.d = 0.0f;
+                k25Var.h0 = null;
+                k25Var.j(k25Var.P);
                 return;
             case 1:
-                vn5 vn5Var = (vn5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vn5Var.C0 = pl4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                vn5Var.v0 = f2 * floatValue2;
-                vn5Var.w0 = f * floatValue2;
-                vn5Var.invalidate();
+                super.onAnimationEnd(animator);
+                k25Var.b.d = 0.0f;
+                k25Var.h0 = null;
+                k25Var.j(k25Var.P);
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                k25Var.b.d = 0.0f;
+                k25Var.h0 = null;
+                k25Var.j(k25Var.P);
                 return;
             default:
-                h6d h6dVar = (h6d) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h6dVar.i1 = pl4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                h6dVar.b1 = f2 * floatValue3;
-                h6dVar.c1 = f * floatValue3;
-                h6dVar.s.invalidate();
+                super.onAnimationEnd(animator);
+                k25Var.b.d = 0.0f;
+                k25Var.h0 = null;
+                k25Var.j(k25Var.P);
                 return;
         }
     }

@@ -1,3 +1,8 @@
 package defpackage;
-public final class bud extends pqd {
+public interface bud {
+    void N0(boolean z);
+
+    boolean a();
+
+    boolean c0();
 }

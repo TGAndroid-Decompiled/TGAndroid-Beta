@@ -1,26 +1,11 @@
 package defpackage;
-public final class c30 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
+public final class c30 extends Exception {
+    public final int a;
+    public final boolean b;
 
-    public c30() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
-    }
-
-    public final d30 a() {
-        if (!this.a && (this.b || this.c)) {
-            qac.g("Secondary offload attribute fields are true but primary isFormatSupported is false");
-            return null;
-        }
-        return new d30(this);
-    }
-
-    public c30(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public c30(int i, boolean z) {
+        super(ayb.i(i, "AudioOutput write failed: "));
+        this.b = z;
+        this.a = i;
     }
 }

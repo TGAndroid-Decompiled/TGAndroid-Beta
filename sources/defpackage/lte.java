@@ -1,17 +1,26 @@
 package defpackage;
-public final class lte implements k68 {
-    public static final lte a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class lte extends Drawable {
+    public final int a = -15130842;
+
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

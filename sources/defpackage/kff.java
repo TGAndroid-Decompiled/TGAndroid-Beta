@@ -1,44 +1,64 @@
 package defpackage;
-public final class kff extends jte {
-    private static final kff zzb;
-    private int zzd;
-    private hue zze = u1f.e;
-    private String zzf = "";
-    private boolean zzg;
 
-    static {
-        kff kffVar = new kff();
-        zzb = kffVar;
-        jte.k(kff.class, kffVar);
-    }
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class kff extends sb5 {
+    public final wnd F;
 
-    public static void n(kff kffVar, boolean z) {
-        kffVar.zzd |= 2;
-        kffVar.zzg = z;
-    }
-
-    public static kff o() {
-        return zzb;
+    public kff(Context context, Looper looper, tl4 tl4Var, wnd wndVar, yb5 yb5Var, zb5 zb5Var) {
+        super(270, tl4Var, yb5Var, zb5Var, context, looper);
+        this.F = wndVar;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
-                }
-                return new kff();
-            }
-            return new a2f(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", aff.class, "zzf", "zzg"});
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return (byte) 1;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        if (queryLocalInterface instanceof aff) {
+            return (aff) queryLocalInterface;
+        }
+        return new ebf(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override
+    public final ig4[] f() {
+        return cqf.c;
+    }
+
+    @Override
+    public final Bundle h() {
+        wnd wndVar = this.F;
+        wndVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = wndVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

@@ -1,32 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-public final class g1e implements Runnable {
-    public final byte a;
-    public final c2e b;
-
-    public g1e(c2e c2eVar, byte b) {
-        this.a = b;
-        this.b = c2eVar;
+import android.view.View;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
+public abstract class g1e {
+    public static OnBackInvokedDispatcher a(View view) {
+        return view.findOnBackInvokedDispatcher();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        c2e c2eVar = this.b;
-        switch (b) {
-            case 0:
-                f5b f5bVar = c2eVar.e;
-                g97 g97Var = (g97) f5bVar.c;
-                if (g97Var == null) {
-                    g97Var = g97.d((Context) f5bVar.b);
-                    f5bVar.c = g97Var;
-                }
-                g97Var.h(c2eVar);
-                return;
-            default:
-                c2eVar.n();
-                return;
-        }
+    public static OnBackInvokedCallback b(Runnable runnable) {
+        Objects.requireNonNull(runnable);
+        return new tq(runnable, (byte) 5);
+    }
+
+    public static void c(Object obj, Object obj2) {
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
+    }
+
+    public static void d(Object obj, Object obj2) {
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

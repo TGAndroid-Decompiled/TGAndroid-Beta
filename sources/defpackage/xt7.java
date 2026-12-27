@@ -1,34 +1,63 @@
 package defpackage;
-public enum xt7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
+public final class xt7 {
+    public final hu7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final xt7 e;
+    public final int f;
 
-    xt7(int[] iArr, int i) {
-        this.a = iArr;
+    public xt7(mq4 mq4Var, hu7 hu7Var, int i, int i2, int i3, xt7 xt7Var, bje bjeVar) {
+        int i4;
+        int i5;
+        this.a = hu7Var;
         this.b = i;
-    }
-
-    public final int a(kyc kycVar) {
-        char c;
-        byte b = kycVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
+        hu7 hu7Var2 = hu7.BYTE;
+        if (hu7Var != hu7Var2 && xt7Var != null) {
+            i4 = xt7Var.c;
         } else {
-            c = 2;
+            i4 = i2;
         }
-        return this.a[c];
+        this.c = i4;
+        this.d = i3;
+        this.e = xt7Var;
+        boolean z = false;
+        if (xt7Var != null) {
+            i5 = xt7Var.f;
+        } else {
+            i5 = 0;
+        }
+        if ((hu7Var == hu7Var2 && xt7Var == null && i4 != 0) || (xt7Var != null && i4 != xt7Var.c)) {
+            z = true;
+        }
+        int i6 = 4;
+        i5 = (xt7Var == null || hu7Var != xt7Var.a || z) ? i5 + hu7Var.a(bjeVar) + 4 : i5;
+        int ordinal = hu7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal != 2) {
+                if (ordinal != 4) {
+                    if (ordinal == 6) {
+                        i5 += 13;
+                    }
+                } else {
+                    i5 += ((String) mq4Var.b).substring(i, i3 + i).getBytes(((nz3) mq4Var.c).a[i2].charset()).length << 3;
+                    if (z) {
+                        i5 += 12;
+                    }
+                }
+            } else {
+                i5 += i3 != 1 ? 11 : 6;
+            }
+        } else {
+            if (i3 != 1) {
+                if (i3 == 2) {
+                    i6 = 7;
+                } else {
+                    i6 = 10;
+                }
+            }
+            i5 += i6;
+        }
+        this.f = i5;
     }
 }

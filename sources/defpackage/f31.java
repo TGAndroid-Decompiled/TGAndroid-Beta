@@ -1,17 +1,33 @@
 package defpackage;
-public final class f31 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public class f31 {
+    public Runnable a;
+    public Runnable b;
+    public Runnable c;
 
-    public f31(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void a(boolean z) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
+        c(z);
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f31.run():void");
+    public void b() {
+        c(false);
+    }
+
+    public void c(boolean z) {
+        Runnable runnable = this.c;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public void d() {
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+            this.a = null;
+        }
     }
 }

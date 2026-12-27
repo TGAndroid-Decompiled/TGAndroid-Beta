@@ -1,17 +1,44 @@
 package defpackage;
-public final class gfe implements k68 {
-    public static final gfe a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+import j$.util.Objects;
+public final class gfe extends zx5 {
+    public final String b;
+    public final String c;
+
+    public gfe(String str, String str2, String str3) {
+        super(str);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && gfe.class == obj.getClass()) {
+                gfe gfeVar = (gfe) obj;
+                if (this.a.equals(gfeVar.a) && Objects.equals(this.b, gfeVar.b) && this.c.equals(gfeVar.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int k = sw2.k(527, 31, this.a);
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return this.c.hashCode() + ((k + i) * 31);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return this.a + ": url=" + this.c;
     }
 }

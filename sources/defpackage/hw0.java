@@ -1,38 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.Date;
-import org.telegram.ui.Components.RadioButton;
-public final class hw0 extends FrameLayout {
-    public final String a;
-    public final RadioButton b;
-    public final boolean c;
+import android.graphics.Point;
+import android.text.SpannableStringBuilder;
+import java.util.Arrays;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class hw0 implements qhe {
+    public final byte a = 1;
+    public final int b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public hw0(iw0 iw0Var, boolean z, Context context) {
-        super(context);
-        this.a = iw0Var.a;
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(cn.M(20.0f));
-        f8c.O(radioButton, d7c.x5, d7c.y5, null);
-        addView(radioButton, eff.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
-        TextView b = eof.b(context, 16.0f, d7c.A6, true, null);
-        b.setText(iw0Var.c);
-        addView(b, eff.t(-1, -2, 7, 62, 9, 8, 0));
-        TextView b2 = eof.b(context, 14.0f, d7c.s6, false, null);
-        b2.setText(uo6.a0(null, null, 2131752936, uo6.a0(null, null, 2131742129, uo6.T(iw0Var.d / 1000), uo6.D0().o0().format(new Date(iw0Var.d / 1000)))));
-        addView(b2, eff.t(-1, -2, 7, 62, 32, 8, 0));
-        this.c = z;
-        setWillNotDraw(!z);
+    public hw0(int i, long j, qhe qheVar, TLRPC.WallPaper wallPaper) {
+        this.d = qheVar;
+        this.e = wallPaper;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(cn.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, d7c.h0);
+    public final void a(Object obj) {
+        String str;
+        TLRPC.User user;
+        int i;
+        byte b = this.a;
+        int i2 = this.b;
+        long j = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                u3e u3eVar = (u3e) obj3;
+                zp3 zp3Var = (zp3) obj2;
+                Boolean bool = (Boolean) obj;
+                if (u3eVar != null) {
+                    u3eVar.finishFragment();
+                    zp3Var.removeSelfFromStack();
+                } else {
+                    zp3Var.finishFragment();
+                }
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (j >= 0) {
+                        TLRPC.User b2 = kq7.w1(i2).b2(Long.valueOf(j));
+                        str = zfe.l(b2);
+                        user = b2;
+                    } else {
+                        TLRPC.Chat O0 = kq7.w1(i2).O0(Long.valueOf(-j));
+                        if (O0 == null) {
+                            str = "";
+                            user = O0;
+                        } else {
+                            str = O0.title;
+                            user = O0;
+                        }
+                    }
+                    x51 b0 = x51.b0(T);
+                    if (bool.booleanValue()) {
+                        i = 2131752931;
+                    } else {
+                        i = 2131752930;
+                    }
+                    SpannableStringBuilder X2 = an.X2(qo6.a0(null, null, i, str));
+                    b0.getClass();
+                    b0.V(Arrays.asList(user), X2, null, null).k(false);
+                    return;
+                }
+                return;
+            case 1:
+                qhe qheVar = (qhe) obj3;
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
+                f2f f2fVar = (f2f) obj;
+                if (f2fVar != null) {
+                    qheVar.a(f2fVar);
+                    return;
+                }
+                oz5 b3 = oz5.b(wallPaper.document);
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.C1 = false;
+                Point point = an.q;
+                int min = Math.min(point.x, point.y);
+                int max = Math.max(point.x, point.y);
+                imageReceiver.c0(b3, (min / an.p) + "_" + (max / an.p) + "_f", null, ".jpg", wallPaper, 1);
+                imageReceiver.k1 = new fh(qheVar, this.b, this.c, (byte) 3);
+                nz5.z().J(imageReceiver, null);
+                return;
+            default:
+                String str2 = (String) obj3;
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    q51 G = b98.h().G(2131623990, 3, qo6.a0(null, null, 2131749472, str2));
+                    G.u = true;
+                    G.j();
+                    return;
+                }
+                b98.g(j);
+                b98.d.remove(b98.a(i2, j));
+                b98.c();
+                b98.s(2131749432, tL_messageActionStarGiftOnchainOffer.gift);
+                return;
         }
+    }
+
+    public hw0(u3e u3eVar, zp3 zp3Var, long j, int i) {
+        this.d = u3eVar;
+        this.e = zp3Var;
+        this.c = j;
+        this.b = i;
+    }
+
+    public hw0(String str, long j, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        this.d = str;
+        this.c = j;
+        this.b = i;
+        this.e = tL_messageActionStarGiftOnchainOffer;
     }
 }

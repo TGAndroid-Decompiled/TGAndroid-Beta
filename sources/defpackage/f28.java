@@ -1,11 +1,9 @@
 package defpackage;
+public final class f28 extends RuntimeException {
+    public Throwable a;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class f28 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    @Override
+    public final Throwable getCause() {
+        return this.a;
+    }
 }

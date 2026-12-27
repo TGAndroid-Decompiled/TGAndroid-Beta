@@ -1,39 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class gv0 extends qh7 {
-    public TL_iv.RichMessage C3;
-    public final boolean D3;
-    public final TLRPC.BotInlineResult E3;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class gv0 implements Runnable {
+    public final byte a;
+    public final rv0 b;
+    public final TwoStepVerificationActivity c;
 
-    public gv0(int i, TLRPC.TL_message tL_message, boolean z, TLRPC.BotInlineResult botInlineResult) {
-        super(i, tL_message, true, true);
-        this.D3 = z;
-        this.E3 = botInlineResult;
+    public gv0(rv0 rv0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = rv0Var;
+        this.c = twoStepVerificationActivity;
     }
 
     @Override
-    public final TL_iv.RichMessage H0() {
-        if (this.D3) {
-            TL_iv.RichMessage richMessage = this.C3;
-            if (richMessage == null) {
-                TL_iv.RichMessage n = gnd.n(gnd.w(this.K1, this.E3));
-                this.C3 = n;
-                return n;
-            }
-            return richMessage;
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        rv0 rv0Var = this.b;
+        switch (b) {
+            case 0:
+                rv0Var.l0.setLoading(false);
+                rv0Var.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                rv0Var.e0.setLoading(false);
+                rv0Var.presentFragment(twoStepVerificationActivity);
+                return;
         }
-        return super.H0();
-    }
-
-    @Override
-    public final boolean Z3() {
-        return false;
-    }
-
-    @Override
-    public final boolean a4() {
-        return false;
     }
 }

@@ -1,43 +1,55 @@
 package defpackage;
+public final class rv7 implements kt7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class rv7 implements View.OnClickListener {
-    public final byte a;
-    public final wv7 b;
-
-    public rv7(wv7 wv7Var, byte b) {
-        this.a = b;
-        this.b = wv7Var;
+    public rv7(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = -1L;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        wv7 wv7Var = this.b;
-        switch (b) {
-            case 0:
-                vv7 vv7Var = wv7Var.k2;
-                HashSet hashSet = wv7Var.X1;
-                if (hashSet.size() != 0 && vv7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : wv7Var.c2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    vv7Var.a(arrayList);
-                    wv7Var.dismiss();
-                    return;
-                }
-                return;
-            default:
-                wv7Var.X1.clear();
-                wv7Var.S1.d.b(true);
-                wv7Var.X0(true, false);
-                return;
+    public final cx4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof rv7)) {
+            return false;
+        }
+        rv7 rv7Var = (rv7) obj;
+        if (this.a == rv7Var.a && this.b == rv7Var.b && this.c == rv7Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = q0h.b(this.b);
+        return q0h.b(this.c) + ((b + ((q0h.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+    }
+
+    public rv7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+    }
+
+    @Override
+    public final void b(r67 r67Var) {
     }
 }

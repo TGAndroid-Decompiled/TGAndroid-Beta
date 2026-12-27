@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public abstract class g4d {
-    public void b(View view, int i, int i2) {
-        mi7 mi7Var = (mi7) view;
-        mi7Var.i();
-        mi7Var.l(false);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class g4d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer participant;
+    public TLRPC.InputPeer peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public boolean c(int i) {
-        return false;
+    @Override
+    public final String getName() {
+        return "messages.deleteParticipantReaction";
     }
 
-    public abstract View d(int i);
-
-    public abstract int e();
-
-    public CharSequence g(int i) {
-        return "";
-    }
-
-    public int h(int i) {
-        return 0;
-    }
-
-    public void a(ArrayList arrayList) {
-    }
-
-    public int f(int i) {
-        return i;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-474482644);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

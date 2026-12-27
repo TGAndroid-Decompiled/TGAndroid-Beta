@@ -1,54 +1,67 @@
 package defpackage;
 
-import android.view.View;
-public final class cl1 implements View.OnClickListener {
-    public final byte a;
-    public final jl1 b;
+import android.content.Context;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class cl1 extends RadialProgressView {
+    public final byte R;
+    public final Object S;
 
-    public cl1(jl1 jl1Var, byte b) {
-        this.a = b;
-        this.b = jl1Var;
+    public cl1(d06 d06Var, Context context, byte b) {
+        super(context, null);
+        this.R = b;
+        this.S = d06Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        byte b = this.a;
-        jl1 jl1Var = this.b;
+    public final void invalidate() {
+        switch (this.R) {
+            case 3:
+                super.invalidate();
+                ut8 ut8Var = ((PhotoViewer) this.S).i0;
+                if (ut8Var != null) {
+                    ut8Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        byte b = this.R;
+        Object obj = this.S;
         switch (b) {
             case 0:
-                jl1Var.m0(view);
+                super.setAlpha(f);
+                ((fl1) obj).f.invalidate();
                 return;
             case 1:
-                i06 i06Var = jl1Var.w;
-                if (jl1Var.y != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                i06Var.n(z, new zk1(jl1Var, (byte) 1), new n1(jl1Var, (byte) 11), 0);
-                jl1Var.N.I(0);
-                jl1Var.N.L(43);
-                jl1Var.h.d();
+                super.setAlpha(f);
+                ((ap5) obj).e.invalidate();
                 return;
             case 2:
-                if (!jl1Var.n0) {
-                    jl1Var.r0();
-                    return;
-                } else if (jl1Var.e0) {
-                    jl1Var.e0 = false;
-                    jl1Var.t0();
-                    return;
-                } else {
-                    return;
-                }
+                super.setAlpha(f);
+                ((jt6) obj).h.invalidate();
+                return;
             default:
-                if (!jl1Var.e0) {
-                    jl1Var.e0 = true;
-                    jl1Var.t0();
+                super.setAlpha(f);
+                ut8 ut8Var = ((PhotoViewer) obj).i0;
+                if (ut8Var != null) {
+                    ut8Var.invalidate();
                     return;
                 }
                 return;
         }
+    }
+
+    public cl1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, krd krdVar) {
+        super(contextThemeWrapper, krdVar);
+        this.R = (byte) 3;
+        this.S = photoViewer;
     }
 }

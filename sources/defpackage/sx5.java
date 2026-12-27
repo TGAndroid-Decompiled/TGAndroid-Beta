@@ -1,235 +1,107 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-public final class sx5 implements tx5 {
-    public IBinder a;
+import android.net.Uri;
+import java.util.Map;
+public final class sx5 implements ec3 {
+    public final ec3 a;
+    public final int b;
+    public final nd9 c;
+    public final byte[] d;
+    public int e;
 
-    @Override
-    public final void B(int i, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeByteArray(bArr);
-            this.a.transact(9, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public sx5(ec3 ec3Var, int i, nd9 nd9Var) {
+        boolean z;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        i4h.f(z);
+        this.a = ec3Var;
+        this.b = i;
+        this.c = nd9Var;
+        this.d = new byte[1];
+        this.e = i;
     }
 
     @Override
-    public final void E(int i, int i2, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeByteArray(bArr);
-            this.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public final void addTransferListener(w6e w6eVar) {
+        w6eVar.getClass();
+        this.a.addTransferListener(w6eVar);
     }
 
     @Override
-    public final void I(byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeByteArray(bArr);
-            this.a.transact(5, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public final void close() {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void J(int i, float f) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeFloat(f);
-            this.a.transact(10, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
     }
 
     @Override
-    public final void O(int i) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public final Uri getUri() {
+        return this.a.getUri();
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final long open(kc3 kc3Var) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void m(int i, int i2, int i3, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeInt(i3);
-            obtain.writeByteArray(bArr);
-            this.a.transact(4, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public final int read(byte[] bArr, int i, int i2) {
+        long max;
+        int i3 = this.e;
+        ec3 ec3Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (ec3Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & 255) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = ec3Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
+                        }
+                    }
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
+                        } else if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            te8 te8Var = new te8(i5, bArr3);
+                            nd9 nd9Var = this.c;
+                            if (!nd9Var.y) {
+                                max = nd9Var.s;
+                            } else {
+                                max = Math.max(nd9Var.H.n(true), nd9Var.s);
+                            }
+                            long j = max;
+                            int a = te8Var.a();
+                            z5e z5eVar = nd9Var.x;
+                            z5eVar.getClass();
+                            z5eVar.e(a, te8Var);
+                            z5eVar.a(j, 1, a, 0, null);
+                            nd9Var.y = true;
+                        }
+                    }
+                }
+                i3 = this.b;
+                this.e = i3;
+            }
+            return -1;
         }
-    }
-
-    @Override
-    public final byte[] n(int i, int i2, int i3, int i4, int i5) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeInt(i3);
-            obtain.writeInt(i4);
-            obtain.writeInt(i5);
-            this.a.transact(12, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.createByteArray();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+        int read2 = ec3Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
         }
-    }
-
-    @Override
-    public final void o(int i) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            this.a.transact(13, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeByteArray(bArr);
-            obtain.writeByteArray(bArr2);
-            obtain.writeDouble(d);
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeFloat(f);
-            obtain.writeFloat(f2);
-            obtain.writeInt(i3);
-            obtain.writeInt(i4);
-            this.a.transact(6, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeByteArray(bArr);
-            obtain.writeFloat(f);
-            obtain.writeInt(i2);
-            obtain.writeInt(z ? 1 : 0);
-            obtain.writeByteArray(bArr2);
-            this.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.createFloatArray();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void w(byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeByteArray(bArr);
-            this.a.transact(8, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final float y(int i, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeByteArray(bArr);
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.readFloat();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void z(int i, int i2, int i3, int[] iArr) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngineCallback");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeInt(i3);
-            obtain.writeIntArray(iArr);
-            this.a.transact(11, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+        return read2;
     }
 }

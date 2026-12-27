@@ -1,17 +1,28 @@
 package defpackage;
-public final class zwe implements k68 {
-    public static final zwe a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+public final class zwe extends cq3 {
+    public final ShapeDrawable K;
+    public final pxe L;
+
+    public zwe(pxe pxeVar, Context context) {
+        super(context);
+        this.L = pxeVar;
+        this.K = ord.Z(an.M(22.0f), pxeVar.getThemedColor(ord.X5));
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.K;
+            shapeDrawable.getPaint().setColor(this.L.getThemedColor(ord.X5));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
-        throw new ClassCastException();
+        super.dispatchDraw(canvas);
     }
 }

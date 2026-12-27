@@ -1,21 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class eq7 extends xrc {
-    public static final int b = 0;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class eq7 {
+    public final int a;
+    public final HashSet b = new HashSet();
+    public boolean c;
+    public boolean d;
 
-    static {
-        xrc.h(new xrc());
-    }
-
-    @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ((fq7) view).a((iob) yrcVar.H);
-    }
-
-    @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new fq7(context, z6cVar);
+    public eq7(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.c = true;
+            ?? tLMethod = new TLMethod();
+            tLMethod.hash = 0L;
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod, new lk5(this, (byte) 12));
+        }
     }
 }

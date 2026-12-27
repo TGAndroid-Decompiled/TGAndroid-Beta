@@ -1,8 +1,10 @@
 package defpackage;
-public final class zd3 extends z81 {
-    public int d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
+
+import android.view.MotionEvent;
+import android.view.View;
+public final class zd3 implements View.OnTouchListener {
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        return true;
+    }
 }

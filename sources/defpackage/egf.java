@@ -1,3 +1,3 @@
 package defpackage;
-public interface egf extends pgf {
+public final class egf extends ebf {
 }

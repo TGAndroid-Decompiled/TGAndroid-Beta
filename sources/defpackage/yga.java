@@ -1,104 +1,255 @@
 package defpackage;
 
-import java.util.List;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
 public final class yga {
-    public final byte a;
-    public final List b;
-    public final llc[] c;
-    public final w35 d;
+    public static Paint N;
+    public static Paint O;
+    public long A;
+    public go B;
+    public Paint C;
+    public float D;
+    public int E;
+    public int F;
+    public float[] G;
+    public float[] H;
+    public float[] I;
+    public boolean J;
+    public float K;
+    public float L;
+    public xga M;
+    public int a;
+    public int b;
+    public float c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public wf2 k;
+    public byte[] l;
+    public vh7 m;
+    public wf2 n;
+    public boolean o;
+    public int p;
+    public int q;
+    public int r;
+    public float s;
+    public float t;
+    public boolean u;
+    public go v;
+    public float w;
+    private Path x;
+    private Path y;
+    public boolean z;
 
-    public yga(List list, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = list;
-                this.c = new llc[list.size()];
-                w35 w35Var = new w35(new p0c(this, (byte) 17));
-                this.d = w35Var;
-                w35Var.o(3);
-                return;
-            default:
-                this.b = list;
-                this.c = new llc[list.size()];
-                this.d = new w35(new zj9(this, (byte) 28));
-                return;
-        }
+    public final void a(float f, float f2, Path path) {
+        float O2 = an.O(2.0f);
+        int E = g19.E(14.0f, this.h, 2);
+        float f3 = f2 * this.w;
+        RectF rectF = an.P;
+        float f4 = O2 / 2.0f;
+        rectF.set((an.O(1.0f) + f) - f4, ((-f3) - f4) + an.M(7.0f) + E, an.O(1.0f) + f + f4, f3 + f4 + an.M(7.0f) + E);
+        path.addRoundRect(rectF, O2, O2, Path.Direction.CW);
     }
 
-    public final void a(long j, yd8 yd8Var) {
-        if (yd8Var.a() >= 9) {
-            int m = yd8Var.m();
-            int m2 = yd8Var.m();
-            int A = yd8Var.A();
-            if (m == 434 && m2 == 1195456820 && A == 3) {
-                this.d.a(j, yd8Var);
+    public final float[] b(int i) {
+        int i2;
+        byte[] bArr = this.l;
+        if (bArr != null && i > 0) {
+            float[] fArr = new float[i];
+            int i3 = 5;
+            int length = (bArr.length << 3) / 5;
+            float f = length / i;
+            float f2 = 0.0f;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            loop0: while (i4 < length) {
+                if (i4 == i5) {
+                    int i7 = i5;
+                    int i8 = 0;
+                    while (i5 == i7) {
+                        f2 += f;
+                        i7 = (int) f2;
+                        i8++;
+                    }
+                    int i9 = i4 * 5;
+                    int i10 = i9 / 8;
+                    int i11 = i9 - (i10 << 3);
+                    int i12 = 5 - (8 - i11);
+                    byte min = (byte) ((this.l[i10] >> i11) & ((2 << (Math.min(i3, i2) - 1)) - 1));
+                    if (i12 > 0) {
+                        int i13 = i10 + 1;
+                        byte[] bArr2 = this.l;
+                        if (i13 < bArr2.length) {
+                            min = (byte) (((byte) (min << i12)) | (bArr2[i13] & ((2 << (4 - i2)) - 1)));
+                        }
+                    }
+                    int i14 = 0;
+                    while (i14 < i8) {
+                        if (i6 >= i) {
+                            break loop0;
+                        }
+                        fArr[i6] = Math.max(0.0f, (min * 7) / 31.0f);
+                        i14++;
+                        i6++;
+                    }
+                    i5 = i7;
+                }
+                i4++;
+                i3 = 5;
+            }
+            return fArr;
+        }
+        return null;
+    }
+
+    public final void c(android.graphics.Canvas r21, defpackage.wf2 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yga.c(android.graphics.Canvas, wf2):void");
+    }
+
+    public final void d(Canvas canvas, float f) {
+        boolean z;
+        int i;
+        float f2;
+        Paint paint;
+        Paint paint2;
+        go goVar = this.B;
+        float O2 = an.O(2.0f);
+        vh7 vh7Var = this.m;
+        if (vh7Var != null && vh7Var.k.media_unread && !vh7Var.Z3() && this.c <= 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.u = z;
+        Paint paint3 = N;
+        if (z) {
+            i = this.q;
+        } else if (this.o) {
+            i = this.r;
+        } else {
+            i = this.p;
+        }
+        paint3.setColor(i);
+        O.setColor(this.q);
+        goVar.a = this.n;
+        boolean H = MediaController.x().H(this.m);
+        if (this.z && !H) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        float f3 = goVar.f(false, f2);
+        Paint paint4 = N;
+        paint4.setColor(gr2.f(f3, paint4.getColor(), this.p));
+        float f4 = 1.0f - f3;
+        O.setAlpha((int) (paint.getAlpha() * f4 * f));
+        N.setAlpha((int) (paint2.getAlpha() * f));
+        canvas.drawRect(0.0f, 0.0f, this.g + O2, this.h, N);
+        if (f3 < 1.0f) {
+            canvas.drawRect(0.0f, 0.0f, (this.g + O2) * this.c * f4, this.h, O);
+        }
+        if (f3 > 0.0f) {
+            if (this.C == null || Math.abs(this.D - this.g) > an.M(8.0f) || this.E != this.p || this.F != this.q) {
+                Paint paint5 = this.C;
+                if (paint5 == null) {
+                    paint5 = new Paint(1);
+                    this.C = paint5;
+                }
+                this.E = this.p;
+                this.F = this.q;
+                float f5 = this.g;
+                this.D = f5;
+                int i2 = this.E;
+                paint5.setShader(new LinearGradient(0.0f, 0.0f, f5, 0.0f, new int[]{i2, this.F, i2}, new float[]{0.0f, 0.2f, 0.4f}, Shader.TileMode.CLAMP));
+            }
+            this.C.setAlpha((int) (f3 * 255.0f * f));
+            canvas.save();
+            float pow = ((((float) Math.pow(((float) (SystemClock.elapsedRealtime() - this.A)) / 270.0f, 0.75d)) % 1.6f) - 0.6f) * this.D;
+            canvas.translate(pow, 0.0f);
+            canvas.drawRect(-pow, 0.0f, (this.g + 5) - pow, this.h, this.C);
+            canvas.restore();
+            wf2 wf2Var = this.n;
+            if (wf2Var != null) {
+                wf2Var.invalidate();
             }
         }
     }
 
-    public final void b(tf4 tf4Var, iqc iqcVar) {
-        boolean z;
-        boolean z2;
-        byte b = this.a;
-        List list = this.b;
-        llc[] llcVarArr = this.c;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < llcVarArr.length; i++) {
-                    iqcVar.a();
-                    iqcVar.b();
-                    llc m1 = tf4Var.m1(iqcVar.d, 3);
-                    gx4 gx4Var = (gx4) list.get(i);
-                    String str = gx4Var.t;
-                    if (!"application/cea-608".equals(str) && !"application/cea-708".equals(str)) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    tjf.h(z, "Invalid closed caption MIME type provided: %s", str);
-                    String str2 = gx4Var.a;
-                    if (str2 == null) {
-                        iqcVar.b();
-                        str2 = iqcVar.e;
-                    }
-                    fx4 fx4Var = new fx4();
-                    fx4Var.a = str2;
-                    fx4Var.r = lt7.n("video/mp2t");
-                    fx4Var.s = lt7.n(str);
-                    fx4Var.e = gx4Var.e;
-                    fx4Var.d = gx4Var.d;
-                    fx4Var.S = gx4Var.T;
-                    fx4Var.v = gx4Var.w;
-                    bxb.t(fx4Var, m1);
-                    llcVarArr[i] = m1;
-                }
-                return;
-            default:
-                for (int i2 = 0; i2 < llcVarArr.length; i2++) {
-                    iqcVar.a();
-                    iqcVar.b();
-                    llc m12 = tf4Var.m1(iqcVar.d, 3);
-                    gx4 gx4Var2 = (gx4) list.get(i2);
-                    String str3 = gx4Var2.t;
-                    if (!"application/cea-608".equals(str3) && !"application/cea-708".equals(str3)) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    tjf.h(z2, "Invalid closed caption MIME type provided: %s", str3);
-                    fx4 fx4Var2 = new fx4();
-                    iqcVar.b();
-                    fx4Var2.a = iqcVar.e;
-                    fx4Var2.r = lt7.n("video/mp2t");
-                    fx4Var2.s = lt7.n(str3);
-                    fx4Var2.e = gx4Var2.e;
-                    fx4Var2.d = gx4Var2.d;
-                    fx4Var2.S = gx4Var2.T;
-                    fx4Var2.v = gx4Var2.w;
-                    bxb.t(fx4Var2, m12);
-                    llcVarArr[i2] = m12;
-                }
-                return;
+    public final void e(int i, int i2, int i3) {
+        this.p = i;
+        this.q = i2;
+        this.r = i3;
+    }
+
+    public final void f() {
+        g(false, 0.0f);
+    }
+
+    public final void g(boolean z, float f) {
+        float f2;
+        int i;
+        if (!this.k.Y2()) {
+            this.c = 1.0f;
+            return;
         }
+        boolean z2 = this.u;
+        if (z2) {
+            f2 = 1.0f;
+        } else {
+            f2 = f;
+        }
+        this.c = f2;
+        if (z2) {
+            i = this.g;
+        } else {
+            i = this.a;
+        }
+        if (z && i != 0 && f == 0.0f) {
+            this.t = 0.0f;
+        } else if (!z) {
+            this.t = 1.0f;
+        }
+        int ceil = (int) Math.ceil(this.g * f);
+        this.a = ceil;
+        if (ceil < 0) {
+            this.a = 0;
+            return;
+        }
+        int i2 = this.g;
+        if (ceil > i2) {
+            this.a = i2;
+        }
+    }
+
+    public final void h(int i, int i2, int i3, int i4) {
+        this.g = i;
+        this.h = i2;
+        float[] fArr = this.G;
+        if (fArr == null || fArr.length != ((int) (i / an.O(3.0f)))) {
+            this.G = b((int) (this.g / an.O(3.0f)));
+        }
+        if (i3 != i4) {
+            if (this.i == i3 && this.j == i4) {
+                return;
+            }
+            this.i = i3;
+            this.j = i4;
+            this.H = b((int) (i3 / an.O(3.0f)));
+            this.I = b((int) (this.j / an.O(3.0f)));
+            return;
+        }
+        this.I = null;
+        this.H = null;
     }
 }

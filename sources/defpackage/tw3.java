@@ -1,38 +1,81 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class tw3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+import org.telegram.tgnet.TLRPC;
+public final class tw3 implements a38 {
+    public final int a;
+    public final File b;
+    public vh7 c;
+    public final rw3 d;
+    public final sw3 e;
+    public final qw3 f;
 
-    public tw3(Context context, z6c z6cVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(cn.M(6.0f), 0, cn.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        yw2.t(textView, 1, 15.0f);
-        f8c.X(textView, d7c.A6, z6cVar);
-        addView(textView, eff.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        f8c.X(textView2, d7c.s6, z6cVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, eff.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, z6cVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, eff.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    public tw3(int i, urb urbVar, File file, rw3 rw3Var, sw3 sw3Var, qw3 qw3Var) {
+        this.a = i;
+        this.b = file;
+        this.d = rw3Var;
+        this.e = sw3Var;
+        this.f = qw3Var;
+        if (this.c != null) {
+            return;
+        }
+        e38.f(i).a(this, e38.c2);
+        e38.f(i).a(this, e38.d2);
+        e38.f(i).a(this, e38.e2);
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = 1;
+        tL_message.attachPath = file.getAbsolutePath();
+        this.c = new vh7(i, tL_message, null, false, false);
+        urbVar.s(new eq3(this, (byte) 4));
     }
 
-    public final void a(sw3 sw3Var) {
-        this.a.setText(sw3Var.a);
-        this.b.setText(sw3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(sw3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(sw3Var.c)));
+    public final void a(boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        int i = this.a;
+        e38.f(i).n(this, e38.c2);
+        e38.f(i).n(this, e38.d2);
+        e38.f(i).n(this, e38.e2);
+        if (z) {
+            MediaController.x().c(this.c);
+        }
+        this.c = null;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.c2) {
+            vh7 vh7Var = (vh7) objArr[0];
+        } else if (i == e38.d2) {
+            if (((vh7) objArr[0]) == this.c) {
+                String str = (String) objArr[1];
+                ((Long) objArr[2]).getClass();
+                long longValue = ((Long) objArr[3]).longValue();
+                Float f = (Float) objArr[4];
+                f.getClass();
+                this.e.a(f);
+                if (longValue > 0) {
+                    this.d.run();
+                    VideoEncodingService videoEncodingService = VideoEncodingService.e;
+                    if (videoEncodingService != null) {
+                        videoEncodingService.stopSelf();
+                    }
+                    a(false);
+                }
+            }
+        } else if (i == e38.e2 && ((vh7) objArr[0]) == this.c) {
+            a(false);
+            try {
+                File file = this.b;
+                if (file != null) {
+                    file.delete();
+                }
+            } catch (Exception unused) {
+            }
+            this.f.run();
+        }
     }
 }

@@ -1,50 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class njc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final zjc b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class njc extends mjc {
+    public ArrayList<v9c> categories;
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TLRPC.User> users;
 
-    public njc(zjc zjcVar, byte b) {
-        this.a = b;
-        this.b = zjcVar;
+    @Override
+    public final String getName() {
+        return "contacts.topPeers";
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        zjc zjcVar = this.b;
-        switch (b) {
-            case 0:
-                zjcVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zjcVar.d0 = floatValue;
-                t7c t7cVar = zjcVar.V;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                t7cVar.setVisibility(i);
-                t7cVar.setAlpha(floatValue);
-                t7cVar.setTranslationY((1.0f - floatValue) * (-cn.M(8.0f)));
-                zjcVar.b(floatValue);
-                int M = cn.M(100.0f) + cn.m + ((int) (cn.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) zjcVar.r.getLayoutParams()).topMargin = M;
-                View view = zjcVar.I;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                zjcVar.h.requestLayout();
-                return;
-            default:
-                zjcVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.categories = Vector.deserialize(inputSerializedData, new fjc((byte) 2), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1891070632);
+        Vector.serialize(outputSerializedData, this.categories);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

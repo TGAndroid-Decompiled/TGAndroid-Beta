@@ -1,65 +1,147 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 public final class cr7 implements Runnable {
-    public final int H;
-    public final boolean I;
-    public final boolean J;
-    public final qs7 a;
-    public final fcc b;
-    public final gcc c;
+    public final byte a;
+    public final at7 b;
+    public final int c;
     public final long d;
-    public final long e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final long y;
 
-    public cr7(qs7 qs7Var, fcc fccVar, gcc gccVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
-        this.a = qs7Var;
-        this.b = fccVar;
-        this.c = gccVar;
+    public cr7(at7 at7Var, int i, long j, byte b) {
+        this.a = b;
+        this.b = at7Var;
+        this.c = i;
         this.d = j;
-        this.e = j2;
-        this.f = i;
-        this.h = i2;
-        this.n = i3;
-        this.r = i4;
-        this.s = i5;
-        this.w = i6;
-        this.x = i7;
-        this.y = j3;
-        this.H = i8;
-        this.I = z;
-        this.J = z2;
     }
 
     @Override
     public final void run() {
-        qs7 qs7Var = this.a;
-        fcc fccVar = this.b;
-        gcc gccVar = this.c;
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
         long j = this.d;
-        long j2 = this.e;
-        int i = this.f;
-        int i2 = this.h;
-        int i3 = this.n;
-        int i4 = this.r;
-        int i5 = this.s;
-        int i6 = this.w;
-        int i7 = this.x;
-        long j3 = this.y;
-        int i8 = this.H;
-        boolean z = this.I;
-        boolean z2 = this.J;
-        gcc.a(fccVar);
-        fcc d = gcc.d(gccVar, "MessagesStorage.getMessages");
-        ur7 f0 = qs7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, gccVar);
-        gcc.a(d);
-        Utilities.d.b(new wq7(gcc.d(gccVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 6));
+        int i = this.c;
+        at7 at7Var = this.b;
+        try {
+            try {
+                try {
+                    switch (b) {
+                        case 0:
+                            at7Var.D0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = at7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                at7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = at7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e2) {
+                                at7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = at7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e3) {
+                                at7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        case 4:
+                            at7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = at7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                at7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = at7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                at7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = at7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                at7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = at7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            } catch (Exception e7) {
+                                at7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                    }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
+        }
     }
 }

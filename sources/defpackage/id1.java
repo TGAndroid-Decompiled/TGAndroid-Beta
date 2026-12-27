@@ -1,20 +1,12 @@
 package defpackage;
-public final class id1 extends nd1 {
-    public final jd1 l0;
+public interface id1 {
+    boolean C(String str, bd1 bd1Var);
 
-    public id1(jd1 jd1Var, int i) {
-        super(i);
-        this.l0 = jd1Var;
-    }
+    void C0(xv7 xv7Var);
 
-    @Override
-    public final void finishFragment() {
-        setFinishing(true);
-        this.l0.dismiss();
-    }
+    String Y();
 
-    @Override
-    public final void removeSelfFromStack() {
-        this.l0.dismiss();
-    }
+    void onDismiss();
+
+    void t(String str);
 }

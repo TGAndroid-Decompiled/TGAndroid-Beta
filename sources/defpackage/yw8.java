@@ -1,195 +1,166 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class yw8 extends FrameLayout implements ViewTreeObserver.OnPreDrawListener, w6c {
-    public final int[] H;
-    public final Rect I;
-    public ViewTreeObserver J;
-    public int K;
-    public final ep0 L;
-    public final ep0 M;
-    public final g10 a;
-    public final dd b;
-    public final zw8 c;
-    public final wx1 d;
-    public final FrameLayout.LayoutParams e;
-    public final q4b f;
-    public ax8 h;
-    public dg2 n;
-    public int r;
-    public fq1 s;
-    public final b6 w;
-    public final b6 x;
-    public final int y;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class yw8 {
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final l67 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
-    public yw8(wx1 wx1Var, z6c z6cVar, Activity activity) {
-        super(activity);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(0, -2);
-        this.e = layoutParams;
-        this.H = new int[2];
-        this.I = new Rect();
-        dc8 dc8Var = new dc8(this, (byte) 12);
-        k93 k93Var = k93.h;
-        this.L = new ep0(0, dc8Var, k93Var, 380L, false);
-        this.M = new ep0(0, new dc8(this, (byte) 12), k93Var, 380L, false);
-        this.d = wx1Var;
-        this.y = wx1Var.getMessagesController().r4.a0.f();
-        g10 g10Var = new g10(this, activity, z6cVar, (byte) 1);
-        this.a = g10Var;
-        g10Var.setAllowTextEntitiesIntersection(true);
-        f8c.X(g10Var, d7c.A6, z6cVar);
-        f8c.G(g10Var, d7c.Rc, z6cVar);
-        f8c.D(g10Var, d7c.B6, z6cVar);
-        g10Var.setHint(uo6.M0(2131746747, null));
-        g10Var.setTextSize(1, 15.0f);
-        g10Var.setMaxLines(Integer.MAX_VALUE);
-        g10Var.setBackground(null);
-        g10Var.setImeOptions(268435462);
-        g10Var.setInputType(g10Var.getInputType() | 16384);
-        g10Var.addTextChangedListener(new ms6(this, (byte) 10));
-        dd ddVar = new dd(activity);
-        this.b = ddVar;
-        int i = d7c.Ei;
-        k3a d0 = d7c.d0(d7c.u0(i, z6cVar), 1, -1);
-        b8c M = f8c.M(i);
-        ddVar.setBackground(d0);
-        f8c.j(ddVar, d0, null, M, z6cVar);
-        slf.a(ddVar);
-        zw8 zw8Var = new zw8(getContext(), 36);
-        this.c = zw8Var;
-        k3a d02 = d7c.d0(d7c.u0(i, z6cVar), 1, -1);
-        b8c M2 = f8c.M(i);
-        zw8Var.setBackground(d02);
-        f8c.j(zw8Var, d02, null, M2, z6cVar);
-        zw8Var.setOnClickListener(new o46(this, wx1Var, (byte) 26));
-        slf.a(zw8Var);
-        q4b q4bVar = new q4b(getContext());
-        this.f = q4bVar;
-        q4bVar.setTextSize(13);
-        q4bVar.setGravity(17);
-        q4bVar.setTranslationY(cn.M(44.0f));
-        q4bVar.setVisibility(8);
-        b6 b6Var = new b6(activity, (byte) 28);
-        this.x = b6Var;
-        addView(b6Var, layoutParams);
-        b6 b6Var2 = new b6(activity, (byte) 27);
-        this.w = b6Var2;
-        b6Var.addView(b6Var2, eff.c(-2.0f, -1));
-        b6Var2.addView(q4bVar, eff.e(54, 24, 53));
-        b6Var2.addView(ddVar, eff.e(44, 44, 51));
-        b6Var2.addView(zw8Var, eff.d(44, 44.0f, 53, 0.0f, 0.0f, 5.0f, 0.0f));
-        b6Var2.addView(g10Var, eff.d(-1, -2.0f, 119, 39.0f, 0.0f, 47.0f, 0.0f));
-        g10Var.setPadding(cn.M(5.0f), cn.M(11.0f), cn.M(5.0f), cn.M(11.0f));
+    static {
+        String str = ghe.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.u6));
-        hashSet.add(Integer.valueOf(d7c.j7));
-    }
-
-    public ax8 getAttachedMedia() {
-        return this.h;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ViewTreeObserver viewTreeObserver = getViewTreeObserver();
-        this.J = viewTreeObserver;
-        viewTreeObserver.addOnPreDrawListener(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        ViewTreeObserver viewTreeObserver = this.J;
-        if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
-            this.J.removeOnPreDrawListener(this);
+    public yw8(Object obj, int i, l67 l67Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+        boolean z;
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.J = null;
-        super.onDetachedFromWindow();
+        i4h.f(z);
+        i4h.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = l67Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
     }
 
-    @Override
-    public final boolean onPreDraw() {
-        jg2 jg2Var;
-        xw8 xw8Var;
-        dg2 dg2Var = this.n;
-        if (dg2Var != null) {
-            int i1 = dg2Var.getMessageObject().i1();
-            if (this.n.isAttachedToWindow() && this.r == i1 && (jg2Var = this.n.A2) != null && (xw8Var = jg2Var.l) != null && jg2Var.s) {
-                Rect bounds = xw8Var.getBounds();
-                Rect rect = this.I;
-                rect.set(bounds);
-                dg2 dg2Var2 = this.n;
-                int[] iArr = this.H;
-                dg2Var2.getLocationInWindow(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                getLocationInWindow(iArr);
-                rect.offset(i - iArr[0], i2 - iArr[1]);
-                int width = rect.width();
-                FrameLayout.LayoutParams layoutParams = this.e;
-                int i3 = layoutParams.width;
-                b6 b6Var = this.x;
-                if (i3 != width) {
-                    layoutParams.width = width;
-                    b6Var.setLayoutParams(layoutParams);
-                }
-                b6Var.setTranslationX(rect.left);
-                b6Var.setTranslationY(cn.M(0.66f) + rect.top);
+    public final boolean a(yw8 yw8Var) {
+        if (this.b == yw8Var.b && this.e == yw8Var.e && this.f == yw8Var.f && this.g == yw8Var.g && this.h == yw8Var.h && this.i == yw8Var.i && Objects.equals(this.c, yw8Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final yw8 b(boolean z, boolean z2) {
+        int i;
+        l67 l67Var;
+        long j2;
+        long j3;
+        int i2;
+        int i3;
+        if (z && z2) {
+            return this;
+        }
+        int i4 = 0;
+        if (z2) {
+            i = this.b;
+        } else {
+            i = 0;
+        }
+        if (z) {
+            l67Var = this.c;
+        } else {
+            l67Var = null;
+        }
+        if (z2) {
+            i4 = this.e;
+        }
+        int i5 = i4;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i2 = this.h;
+            i3 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i2 = -1;
+            i3 = -1;
+        }
+        return new yw8(this.a, i, l67Var, this.d, i5, j2, j3, i2, i3);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        l67 l67Var = this.c;
+        if (l67Var != null) {
+            bundle.putBundle(k, l67Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && yw8.class == obj.getClass()) {
+            yw8 yw8Var = (yw8) obj;
+            if (a(yw8Var) && Objects.equals(this.a, yw8Var.a) && Objects.equals(this.d, yw8Var.d)) {
                 return true;
             }
-            fq1 fq1Var = this.s;
-            if (fq1Var != null) {
-                fq1Var.run();
-                this.s = null;
-            }
         }
-        return true;
+        return false;
     }
 
-    public void setAnimatedVisibility(float f) {
-        this.w.setAlpha(f);
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
     }
 
-    public void setCellToWatch(dg2 dg2Var) {
-        this.n = dg2Var;
-        this.r = dg2Var.getMessageObject().i1();
-    }
-
-    public void setColor(int i) {
-        if (this.K != i) {
-            this.K = i;
-            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-            dd ddVar = this.b;
-            ((Drawable) ddVar.b).setColorFilter(porterDuffColorFilter);
-            ((Drawable) ddVar.d).setColorFilter(porterDuffColorFilter);
-            this.c.a.setColorFilter(porterDuffColorFilter);
-            g10 g10Var = this.a;
-            g10Var.setCursorColor(i);
-            g10Var.setHandlesColor(i);
-            g10Var.setHintTextColor(i);
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
         }
-    }
-
-    @Override
-    public final void updateColors() {
-        wx1 wx1Var;
-        try {
-            q4b q4bVar = this.f;
-            if (q4bVar != null && (wx1Var = this.d) != null) {
-                q4bVar.setTextColor(mr2.f(this.M.e, d7c.u0(d7c.u6, wx1Var.getResourceProvider()), d7c.u0(d7c.j7, wx1Var.getResourceProvider())));
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+        StringBuilder l2 = w50.l(str, ", contentPos=");
+        l2.append(this.g);
+        l2.append(", adGroup=");
+        l2.append(i);
+        l2.append(", ad=");
+        l2.append(this.i);
+        return l2.toString();
     }
 }

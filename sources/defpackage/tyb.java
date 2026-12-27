@@ -1,41 +1,29 @@
 package defpackage;
+public final class tyb {
+    public static final tyb c = new tyb(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
-public final class tyb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final byte a = 0;
-    public Object b;
-    public Object c;
-
-    public tyb(jf7 jf7Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = jf7Var;
-        this.b = onMenuItemClickListener;
+    public tyb(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 
-    @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    qac.k(e);
-                }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((jf7) this.c).f(menuItem));
+    public final void a(long j) {
+        this.a = q57.s(this.a, j);
+    }
+
+    public final void b(boolean z) {
+        long j;
+        if (z) {
+            j = 1;
+        } else {
+            j = 0;
         }
+        a(j);
     }
 
-    public tyb() {
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
     }
 }

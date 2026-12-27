@@ -1,29 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-public final class uq6 extends c4 {
-    public static final Parcelable.Creator<uq6> CREATOR = new a7g((byte) 15);
-    public final ArrayList a;
-    public final boolean b;
-    public final boolean c;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
+public final class uq6 implements Runnable {
+    public final byte a;
+    public final LocationSharingService b;
 
-    public uq6(ArrayList arrayList, boolean z, boolean z2) {
-        this.a = arrayList;
-        this.b = z;
-        this.c = z2;
+    public uq6(LocationSharingService locationSharingService, byte b) {
+        this.a = b;
+        this.b = locationSharingService;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        nlf.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        LocationSharingService locationSharingService = this.b;
+        switch (b) {
+            case 0:
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.b(new xt3((byte) 25));
+                return;
+            default:
+                if (LocationSharingService.a().isEmpty()) {
+                    locationSharingService.stopSelf();
+                    return;
+                } else {
+                    locationSharingService.c(true);
+                    return;
+                }
+        }
     }
 }

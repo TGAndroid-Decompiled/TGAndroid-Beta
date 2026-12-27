@@ -1,3 +1,8 @@
 package defpackage;
-public final class jxf extends x5g {
+
+import java.util.Comparator;
+public abstract class jxf implements Comparator {
+    public jxf a() {
+        return new hyf(this);
+    }
 }

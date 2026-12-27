@@ -1,77 +1,37 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.tl.TL_stars;
-public final class acb implements View.OnClickListener {
+public final class acb implements ve {
     public final byte a;
-    public final mcb b;
+    public final geb b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public acb(mcb mcbVar, byte b) {
+    public acb(geb gebVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = mcbVar;
+        this.b = gebVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final void onClick(View view) {
-        kcb kcbVar;
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        mcb mcbVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        geb gebVar = this.b;
         switch (b) {
             case 0:
-                if (mcbVar.T.getAlpha() >= 1.0f) {
-                    mcbVar.k0.run();
-                    return;
-                }
-                return;
-            case 1:
-                if (mcbVar.T.getAlpha() >= 1.0f) {
-                    mcbVar.k0.run();
-                    return;
-                }
-                return;
-            case 2:
-                mcbVar.c((ccb) view);
-                return;
-            case 3:
-                mcbVar.c((ccb) view);
+                f31 h = dfVar.h(-1, true, true);
+                h.d();
+                ?? tLMethod = new TLMethod();
+                tLMethod.stargift = gebVar.t1();
+                tLMethod.resell_amount = TL_stars.StarsAmount.ofStars(0L);
+                ConnectionsManager.getInstance(gebVar.a).sendRequest(tLMethod, new ui8(gebVar, h, tL_starGiftUnique, (byte) 19));
                 return;
             default:
-                kcb kcbVar2 = (kcb) view;
-                if (kcbVar2.n) {
-                    Runnable runnable = mcbVar.l0;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                TL_stars.StarGift starGift = kcbVar2.r;
-                if (starGift == null) {
-                    starGift = null;
-                }
-                boolean z = true;
-                if (starGift != null && !kcbVar2.s) {
-                    kcbVar2.a(null, true);
-                    mcbVar.e(true);
-                    return;
-                }
-                int i = 0;
-                while (true) {
-                    kcb[] kcbVarArr = mcbVar.n;
-                    if (i < kcbVarArr.length && (kcbVar = kcbVarArr[i]) != view) {
-                        if (kcbVar != null) {
-                            TL_stars.StarGift starGift2 = kcbVar.r;
-                            if (starGift2 == null) {
-                                starGift2 = null;
-                            }
-                            if (starGift2 != null) {
-                                z = false;
-                            }
-                        }
-                        i++;
-                    }
-                }
-                mcbVar.j0.a(new ut9(mcbVar, kcbVar2, (byte) 18), Boolean.valueOf(z));
+                Context context = gebVar.getContext();
+                g31.w(context, "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
                 return;
         }
     }

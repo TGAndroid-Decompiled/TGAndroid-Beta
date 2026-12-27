@@ -1,33 +1,36 @@
 package defpackage;
-public class j31 {
-    public Runnable a;
-    public Runnable b;
-    public Runnable c;
-
-    public final void a(boolean z) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
-        c(z);
+public final class j31 extends p31 {
+    @Override
+    public final float a() {
+        return 1.0f;
     }
 
-    public void b() {
-        c(false);
+    @Override
+    public final float c() {
+        return 1.0f;
     }
 
-    public void c(boolean z) {
-        Runnable runnable = this.c;
-        if (runnable != null) {
-            runnable.run();
-        }
+    @Override
+    public final int d() {
+        return 2131624147;
     }
 
-    public void d() {
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-            this.a = null;
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskBlurer";
         }
+        return "blitWithMaskBlurer";
     }
 }

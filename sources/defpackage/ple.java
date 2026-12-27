@@ -1,17 +1,22 @@
 package defpackage;
-public final class ple implements k68 {
-    public static final ple a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, new nyd(1)));
-    }
+import android.graphics.SurfaceTexture;
+public interface ple {
+    void onError(rle rleVar, Exception exc);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void onRenderedFirstFrame();
+
+    void onRenderedFirstFrame(nl nlVar);
+
+    void onSeekFinished(nl nlVar);
+
+    void onSeekStarted(nl nlVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

@@ -1,15 +1,20 @@
 package defpackage;
-public final class cd3 implements hv4 {
-    public final byte a;
-    public final Object b;
+public final class cd3 extends q13 {
+    public ld3 a;
+    public int b;
+    public Object c;
+    public final ld3 d;
+    public int e;
 
-    public cd3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public cd3(ld3 ld3Var, q13 q13Var) {
+        super(q13Var);
+        this.d = ld3Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r9, defpackage.v13 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd3.c(java.lang.Object, v13):java.lang.Object");
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.f(this);
     }
 }

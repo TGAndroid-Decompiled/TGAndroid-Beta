@@ -1,45 +1,41 @@
 package defpackage;
-public final class ss9 {
-    public static final Throwable a;
-    public static final ss9 b;
 
-    static {
-        try {
-            b = new Object();
-        } catch (Throwable th) {
-            a = th;
-        }
+import android.content.Context;
+public final class ss9 implements Runnable {
+    public final byte a;
+    public final Runnable b;
+    public final x51 c;
+    public final Context d;
+    public final krd e;
+
+    public ss9(Runnable runnable, x51 x51Var, Context context, krd krdVar, byte b) {
+        this.a = b;
+        this.b = runnable;
+        this.c = x51Var;
+        this.d = context;
+        this.e = krdVar;
     }
 
-    public static ss9 a() {
-        String stringBuffer;
-        ss9 ss9Var = b;
-        if (ss9Var == null) {
-            Throwable th = a;
-            if (th == null) {
-                stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-            } else {
-                StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-                stringBuffer2.append(th);
-                stringBuffer = stringBuffer2.toString();
-            }
-            ?? runtimeException = new RuntimeException(stringBuffer);
-            runtimeException.a = th;
-            throw runtimeException;
-        }
-        return ss9Var;
-    }
-
-    public static void b(qqa qqaVar) {
-        Object obj = qqaVar.c;
-        if (obj instanceof y1) {
-            if (!((y1) obj).isParsed()) {
-                ((y1) obj).parseDetails();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        krd krdVar = this.e;
+        Context context = this.d;
+        x51 x51Var = this.c;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                x51Var.c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 10), krdVar)).j();
                 return;
-            }
-            return;
+            case 1:
+                runnable.run();
+                x51Var.c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 12), krdVar)).j();
+                return;
+            default:
+                runnable.run();
+                x51Var.c(an.S2(qo6.M0(2131754480, null), -1, 2, new cj1(context, (byte) 13), krdVar)).j();
+                return;
         }
-        String name = y1.class.getName();
-        throw new RuntimeException("Only methods in subclasses of " + name + " can  be annotated with ParseDetail");
     }
 }

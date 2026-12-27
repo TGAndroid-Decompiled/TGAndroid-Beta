@@ -1,63 +1,26 @@
 package defpackage;
 
-import android.widget.ImageView;
-public final class hu4 implements Runnable {
-    public final byte a;
-    public final qu4 b;
+import java.util.ArrayList;
+public final class hu4 implements fz3 {
+    public final ArrayList a;
+    public final f83 b;
 
-    public hu4(qu4 qu4Var, byte b) {
-        this.a = b;
-        this.b = qu4Var;
+    public hu4(f83 f83Var, ArrayList arrayList) {
+        this.b = f83Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        qu4 qu4Var = this.b;
-        switch (b) {
-            case 0:
-                ImageView imageView = qu4Var.o;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    qu4Var.o.setImageDrawable(null);
-                    return;
-                }
-                return;
-            case 1:
-                ImageView imageView2 = qu4Var.o;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    qu4Var.o.setImageDrawable(null);
-                    return;
-                }
-                return;
-            case 2:
-                if (qu4Var.b() && qu4Var.c()) {
-                    float f = qu4Var.T[0];
-                    if (f >= qu4Var.B * 0.5f) {
-                        z = true;
-                    }
-                    if (qu4Var.b.z(z, f, qu4Var.K) && !qu4Var.y) {
-                        qu4Var.y = true;
-                        qu4Var.q(true);
-                        if (!qu4Var.A) {
-                            qu4Var.A = true;
-                            cn.h3(qu4Var.W, 1500L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                cn.g3(new hu4(qu4Var, (byte) 0));
-                return;
-            default:
-                qu4Var.getClass();
-                cn.g3(new hu4(qu4Var, (byte) 1));
-                return;
+    public final void a(z8b z8bVar, boolean z, float f, float f2) {
+        ArrayList arrayList = z8bVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(z8bVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

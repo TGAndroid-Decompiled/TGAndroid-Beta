@@ -1,64 +1,86 @@
 package defpackage;
 
-import android.view.View;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class qt extends un9 implements r28 {
-    public ArrayList i3;
-    public bi6 j3;
-    public int k3;
+public final class qt extends b7h {
+    public final byte a;
 
-    public final void I1() {
-        ArrayList arrayList = this.i3;
-        arrayList.clear();
-        arrayList.addAll(Arrays.asList(if6.values()));
-        if (cq7.w1(this.k3).S3()) {
-            int i = 0;
-            while (i < arrayList.size()) {
-                if (((if6) arrayList.get(i)).e) {
-                    arrayList.remove(i);
-                    i--;
+    public qt(byte b) {
+        this.a = b;
+    }
+
+    public static ac4 c(te8 te8Var) {
+        String v = te8Var.v();
+        v.getClass();
+        String v2 = te8Var.v();
+        v2.getClass();
+        return new ac4(v, v2, te8Var.u(), te8Var.u(), Arrays.copyOfRange(te8Var.a, te8Var.b, te8Var.c));
+    }
+
+    @Override
+    public final mt7 b(ot7 ot7Var, ByteBuffer byteBuffer) {
+        switch (this.a) {
+            case 0:
+                if (byteBuffer.get() != 116) {
+                    return null;
                 }
-                i++;
-            }
+                xg1 xg1Var = new xg1(byteBuffer.limit(), byteBuffer.array());
+                xg1Var.n(12);
+                int d = (xg1Var.d() + xg1Var.f(12)) - 4;
+                xg1Var.n(44);
+                xg1Var.o(xg1Var.f(12));
+                xg1Var.n(16);
+                ArrayList arrayList = new ArrayList();
+                while (xg1Var.d() < d) {
+                    xg1Var.n(48);
+                    int f = xg1Var.f(8);
+                    xg1Var.n(4);
+                    int d2 = xg1Var.d() + xg1Var.f(12);
+                    String str = null;
+                    String str2 = null;
+                    while (xg1Var.d() < d2) {
+                        int f2 = xg1Var.f(8);
+                        int f3 = xg1Var.f(8);
+                        int d3 = xg1Var.d() + f3;
+                        if (f2 == 2) {
+                            int f4 = xg1Var.f(16);
+                            xg1Var.n(8);
+                            if (f4 == 3) {
+                                while (xg1Var.d() < d3) {
+                                    int f5 = xg1Var.f(8);
+                                    Charset charset = StandardCharsets.US_ASCII;
+                                    byte[] bArr = new byte[f5];
+                                    xg1Var.i(f5, bArr);
+                                    String str3 = new String(bArr, charset);
+                                    int f6 = xg1Var.f(8);
+                                    for (int i = 0; i < f6; i++) {
+                                        xg1Var.o(xg1Var.f(8));
+                                    }
+                                    str = str3;
+                                }
+                            }
+                        } else if (f2 == 21) {
+                            Charset charset2 = StandardCharsets.US_ASCII;
+                            byte[] bArr2 = new byte[f3];
+                            xg1Var.i(f3, bArr2);
+                            str2 = new String(bArr2, charset2);
+                        }
+                        xg1Var.l(d3 << 3);
+                    }
+                    xg1Var.l(d2 << 3);
+                    if (str != null && str2 != null) {
+                        arrayList.add(new pt(f, str.concat(str2)));
+                    }
+                }
+                if (arrayList.isEmpty()) {
+                    return null;
+                }
+                return new mt7(arrayList);
+            default:
+                return new mt7(c(new te8(byteBuffer.limit(), byteBuffer.array())));
         }
-        getAdapter().f();
-        e0();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (dff.a((if6) arrayList.get(i2))) {
-                this.j3.g1(i2, cn.M(16.0f));
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.q5) {
-            I1();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v28.e().b(this, v28.q5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v28.e().n(this, v28.q5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        e0();
     }
 }

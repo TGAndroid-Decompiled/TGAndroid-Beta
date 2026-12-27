@@ -1,32 +1,41 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class lg0 {
-    public static ExecutorService a;
-    public static final int[] b = {16842755, 16843041, 16843093, 16843097, 16843551, 16843754, 16843771, 16843778, 16843779};
-    public static final int[] c = {16842755, 16843189, 16843190, 16843556, 16843557, 16843558, 16843866, 16843867};
-    public static final int[] d = {16842755, 16843780, 16843781, 16843782, 16843783, 16843784, 16843785, 16843786, 16843787, 16843788, 16843789, 16843979, 16843980, 16844062};
-    public static final int[] e = {16842755, 16843781, 16844062};
-    public static final int[] f = {16843161};
-    public static final int[] g = {16842755, 16843213};
-    public static final int[] h = {16843073, 16843160, 16843198, 16843199, 16843200, 16843486, 16843487, 16843488};
-    public static final int[] i = {16843490};
-    public static final int[] j = {16843486, 16843487, 16843488, 16843489};
-    public static final int[] k = {16842788, 16843073, 16843488, 16843992};
-    public static final int[] l = {16843489, 16843781, 16843892, 16843893};
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+public final class lg0 implements og0 {
+    public final pg0 a;
+    public final k0g[] b;
+    public final Runnable[] c;
+    public final z36[] d;
 
-    public static synchronized Executor a() {
-        ExecutorService executorService;
-        synchronized (lg0.class) {
-            executorService = a;
-            if (executorService == null) {
-                String str = swc.a;
-                executorService = Executors.newSingleThreadExecutor(new iw2("ExoPlayer:BackgroundExecutor", (byte) 1));
-                a = executorService;
+    public lg0(pg0 pg0Var, k0g[] k0gVarArr, Runnable[] runnableArr, z36[] z36VarArr) {
+        this.a = pg0Var;
+        this.b = k0gVarArr;
+        this.c = runnableArr;
+        this.d = z36VarArr;
+    }
+
+    @Override
+    public final void dispose() {
+        pg0 pg0Var = this.a;
+        k0g[] k0gVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        z36[] z36VarArr = this.d;
+        k0gVarArr[0] = null;
+        if (pg0Var.e.contains(runnableArr)) {
+            jv3 jv3Var = Utilities.e;
+            jv3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                jv3Var.a(runnable);
+            }
+            pg0Var.e.remove(runnableArr);
+        }
+        for (z36 z36Var : z36VarArr) {
+            Bitmap bitmap = (Bitmap) pg0Var.b.remove(z36Var);
+            pg0Var.c.remove(z36Var);
+            if (bitmap != null) {
+                bitmap.recycle();
             }
         }
-        return executorService;
     }
 }

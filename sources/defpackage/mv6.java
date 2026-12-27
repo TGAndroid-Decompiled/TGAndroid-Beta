@@ -1,63 +1,19 @@
 package defpackage;
-public final class mv6 extends tx4 {
-    public final byte f;
 
-    public mv6(lbc lbcVar, byte b) {
-        super(lbcVar);
-        this.f = b;
-    }
-
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                lbc lbcVar = this.e;
-                int e = lbcVar.e(i, i2, z);
-                if (e == -1) {
-                    return lbcVar.a(z);
-                }
-                return e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mv6 extends c4 {
+    public static final Parcelable.Creator<mv6> CREATOR = new ltg((byte) 10);
+    public String a;
+    public nv6 b;
+    public ovd c;
 
     @Override
-    public final ibc f(int i, ibc ibcVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, ibcVar, z);
-                ibcVar.f = true;
-                return ibcVar;
-            default:
-                return super.f(i, ibcVar, z);
-        }
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                lbc lbcVar = this.e;
-                int k = lbcVar.k(i, i2, z);
-                if (k == -1) {
-                    return lbcVar.c(z);
-                }
-                return k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override
-    public final kbc m(int i, kbc kbcVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, kbcVar, j);
-                kbcVar.j = true;
-                return kbcVar;
-            default:
-                return super.m(i, kbcVar, j);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.k(parcel, 3, this.b, i);
+        g6h.k(parcel, 5, this.c, i);
+        g6h.s(parcel, r);
     }
 }

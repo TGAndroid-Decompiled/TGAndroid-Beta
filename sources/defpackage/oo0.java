@@ -1,157 +1,84 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.scilab.forge.jlatexmath.ParseException;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.webrtc.CallSessionFileRotatingLogSink;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.audio.JavaAudioDeviceModule;
-public final class oo0 implements lo0, p58, we, bxc, l4b, m4b, i21, l5b, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, uq9, q2b, hn9, p4d, cl {
-    public final byte a;
+import android.view.ViewGroup;
+public abstract class oo0 extends oo9 {
+    public int i3;
+    public int j3;
+    public boolean k3;
+    public int l3;
+    public boolean m3;
 
-    public static RenderNode f(Object obj) {
-        return (RenderNode) obj;
+    public int I1() {
+        return an.M(203.0f);
     }
 
-    public static void k(String str) {
-        throw new ParseException(str);
-    }
-
-    @Override
-    public final void B(int i, int i2, boolean z) {
-        MediaController.x().A0(1, i, z, false);
-    }
-
-    @Override
-    public final void a(View view, RectF rectF) {
-        view.invalidate();
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        rz0 rz0Var = (rz0) obj;
-        rz0Var.c = f;
-        rz0Var.f.invalidate();
-        rz0Var.b0.setAlpha(f);
-        rz0Var.J();
-        rz0Var.H();
-    }
-
-    @Override
-    public final String c(int i) {
-        switch (this.a) {
-            case 1:
-                return String.valueOf(i);
-            default:
-                return String.format("%02d", Integer.valueOf(i * 5));
+    public final void J1() {
+        if (getLayoutParams() == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void mo17call() {
-        throw null;
-    }
-
-    @Override
-    public final void dispose(long j) {
-        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
-    }
-
-    @Override
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final float g(RecyclerView recyclerView) {
-        return s2b.j(recyclerView);
-    }
-
-    @Override
-    public final float get(Object obj) {
-        return ((rz0) obj).c;
-    }
-
-    @Override
-    public final RecyclerView h(View view) {
-        return ((hm1) view).a;
-    }
-
-    @Override
-    public final void j(int i) {
-        if (i == 0) {
-            xwa.B(3);
-        } else if (i == 1) {
-            xwa.B(0);
-        } else if (i == 2) {
-            xwa.B(1);
-        } else if (i == 3) {
-            xwa.B(2);
+        if (pxa.f()) {
+            this.i3 = I1();
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.i3;
+            return;
         }
+        this.i3 = 0;
+        ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = 0;
     }
 
     @Override
-    public final int n(z6c z6cVar, boolean z) {
-        switch (this.a) {
-            case 0:
-                return d7c.q1(0.7f, d7c.u0(d7c.X5, z6cVar));
-            default:
-                return Integer.MIN_VALUE;
+    public void dispatchDraw(Canvas canvas) {
+        if (this.i3 != 0 && !f1()) {
+            canvas.clipRect(0, this.i3, getMeasuredWidth(), getMeasuredHeight() + this.l3);
+            super.dispatchDraw(canvas);
+            return;
         }
+        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
-        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView) {
-        hd9.a(recyclerView);
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        switch (this.a) {
-            case 3:
-                efVar.dismiss();
-                return;
-            case 4:
-                efVar.dismiss();
-                return;
-            case 8:
-                efVar.dismiss();
-                return;
-            case 9:
-                efVar.dismiss();
-                return;
-            case 16:
-                efVar.dismiss();
-                return;
-            default:
-                efVar.dismiss();
-                return;
+    public boolean drawChild(Canvas canvas, View view, long j) {
+        if (view.getY() + view.getMeasuredHeight() < this.i3 && !this.m3 && !f1()) {
+            return true;
         }
-    }
-
-    public oo0(byte b) {
-        this.a = b;
-    }
-
-    public oo0(Object obj, byte b) {
-        this.a = b;
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void cancel() {
+    public final void e(Canvas canvas, RectF rectF) {
+        this.m3 = true;
+        super.e(canvas, rectF);
+        this.m3 = false;
     }
 
     @Override
-    public final void o() {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        J1();
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        this.k3 = true;
+        J1();
+        super.setPadding(getPaddingLeft(), this.j3 + this.i3, getPaddingRight(), getPaddingBottom());
+        this.k3 = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public void requestLayout() {
+        if (this.k3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.j3 = i2;
+        super.setPadding(i, i2 + this.i3, i3, i4);
     }
 }

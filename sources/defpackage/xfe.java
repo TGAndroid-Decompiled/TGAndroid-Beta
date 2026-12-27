@@ -1,17 +1,9 @@
 package defpackage;
-public final class xfe implements k68 {
-    public static final xfe a = new Object();
+public final class xfe {
+    public final long a;
+    public final long b = System.currentTimeMillis();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public xfe(long j) {
+        this.a = j;
     }
 }

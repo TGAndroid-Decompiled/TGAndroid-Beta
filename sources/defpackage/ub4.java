@@ -1,43 +1,59 @@
 package defpackage;
+public abstract class ub4 extends f23 {
+    public static final int f = 0;
+    public long c;
+    public boolean d;
+    public ju e;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public abstract class ub4 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final xr5 d;
-
-    static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new Object();
-    }
-
-    public static String a(String str) {
-        if (a.matcher(str).find()) {
-            Matcher matcher = b.matcher(str);
-            if (matcher.find()) {
-                StringBuilder sb = new StringBuilder(str.length() + 16);
-                int i = 0;
-                do {
-                    sb.append((CharSequence) str, i, matcher.start());
-                    String group = matcher.group();
-                    d.getClass();
-                    if (group.charAt(0) == '\\') {
-                        sb.append((CharSequence) group, 1, group.length());
-                    } else {
-                        sb.append(ku5.a(group));
-                    }
-                    i = matcher.end();
-                } while (matcher.find());
-                if (i != str.length()) {
-                    sb.append((CharSequence) str, i, str.length());
-                }
-                return sb.toString();
-            }
-            return str;
+    public final void i(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
         }
-        return str;
+        long j3 = j2 - j;
+        this.c = j3;
+        if (j3 <= 0 && this.d) {
+            shutdown();
+        }
     }
+
+    public final void j(boolean z) {
+        long j;
+        long j2 = this.c;
+        if (z) {
+            j = 4294967296L;
+        } else {
+            j = 1;
+        }
+        this.c = j + j2;
+        if (!z) {
+            this.d = true;
+        }
+    }
+
+    public abstract long l();
+
+    public final boolean m() {
+        Object removeFirst;
+        ju juVar = this.e;
+        if (juVar == null) {
+            return false;
+        }
+        if (juVar.isEmpty()) {
+            removeFirst = null;
+        } else {
+            removeFirst = juVar.removeFirst();
+        }
+        qv3 qv3Var = (qv3) removeFirst;
+        if (qv3Var == null) {
+            return false;
+        }
+        qv3Var.run();
+        return true;
+    }
+
+    public abstract void shutdown();
 }

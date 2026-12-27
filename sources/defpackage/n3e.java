@@ -1,77 +1,25 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class n3e implements Iterator {
-    public final byte a;
-    public Iterator b;
+import org.telegram.tgnet.TLRPC;
+public final class n3e extends na {
+    public final TLRPC.TL_forumTopic c;
 
-    public n3e(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                return;
-            default:
-                it.getClass();
-                this.b = it;
-                return;
-        }
+    public n3e(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            case 2:
-                return this.b.hasNext();
-            case 3:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 1:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 2:
-                return (String) this.b.next();
-            case 3:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
+        if (obj != null && n3e.class == obj.getClass()) {
+            n3e n3eVar = (n3e) obj;
+            int i = this.a;
+            if (i == n3eVar.a && i == 0 && this.c.id == n3eVar.c.id) {
+                return true;
+            }
         }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public n3e(h8g h8gVar) {
-        this.a = (byte) 4;
-        this.b = h8gVar.a.iterator();
+        return false;
     }
 }

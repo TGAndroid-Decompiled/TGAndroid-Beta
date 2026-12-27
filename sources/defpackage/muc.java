@@ -1,12 +1,26 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class muc extends d81 {
-    public SpannableStringBuilder p0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class muc extends TLMethod {
+    public TL_account.TL_reactionsNotifySettings settings;
 
-    public void setLvlRequiredState(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) this.p0).append((CharSequence) uo6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
-        g(spannableStringBuilder, true);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.TL_reactionsNotifySettings.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "account.setReactionsNotifySettings";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(829220168);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

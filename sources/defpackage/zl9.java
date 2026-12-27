@@ -2,51 +2,73 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class zl9 extends FrameLayout implements w6c {
-    public final yg0 a;
-    public final jx b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final le0 e;
+import org.telegram.ui.ActionBar.e;
+public final class zl9 extends FrameLayout {
+    public final nn a;
+    public final am9 b;
 
-    public zl9(Context context) {
+    public zl9(am9 am9Var, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new le0((z6c) null);
-        yg0 yg0Var = new yg0(getContext());
-        this.a = yg0Var;
-        yg0Var.setRoundRadius(cn.M(30.0f));
-        jx jxVar = new jx(context);
-        Paint paint2 = new Paint(1);
-        jxVar.b = paint2;
-        jxVar.c = jxVar.getContext().getDrawable(2131231945);
-        int i = d7c.b5;
-        paint2.setColor(d7c.v0(null, i, false));
-        this.b = jxVar;
-        jxVar.setAlpha(0.0f);
-        addView(yg0Var, eff.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(jxVar, eff.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(d7c.v0(null, i, false));
+        this.b = am9Var;
+        TextView k = de9.k(context, 1, 16.0f);
+        qsd.X(k, ord.A6, am9Var.getResourceProvider());
+        k.setText(qo6.M0(2131751273, null));
+        addView(k, tzg.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new nn(an.M(24.0f), this);
+    }
+
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        am9 am9Var = this.b;
+        i = ((e) am9Var).currentAccount;
+        String T = q57.e0(i).T();
+        nn nnVar = this.a;
+        if (T != null && T.startsWith("animated_")) {
+            try {
+                nnVar.j(Long.parseLong(T.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        i2 = ((e) am9Var).currentAccount;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) q57.e0(i2).r.get(T);
+        if (tL_availableReaction != null) {
+            nnVar.i(tL_availableReaction.static_icon, z);
+        }
+    }
+
+    public final void b() {
+        int width = getWidth();
+        nn nnVar = this.a;
+        nnVar.setBounds((width - nnVar.s) - an.M(21.0f), (getHeight() - nnVar.s) / 2, getWidth() - an.M(21.0f), (getHeight() + nnVar.s) / 2);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - cn.M(2.0f), this.c);
         super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
     }
 
     @Override
-    public final void updateColors() {
-        this.c.setColor(d7c.v0(null, d7c.b5, false));
-        invalidate();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
     }
 }

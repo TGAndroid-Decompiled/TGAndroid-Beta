@@ -1,17 +1,26 @@
 package defpackage;
-public final class oye implements k68 {
-    public static final oye a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
-    }
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+public final class oye {
+    public final pye a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile nye e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public oye(pye pyeVar, Surface surface, int i) {
+        this.a = pyeVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

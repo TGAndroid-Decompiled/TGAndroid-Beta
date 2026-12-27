@@ -1,71 +1,53 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ym4 implements TextWatcher {
+import java.util.Comparator;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class ym4 implements Comparator {
     public final byte a;
-    public boolean b;
-    public final EditTextBoldCursor c;
+    public final LongSparseIntArray b;
 
-    public ym4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public ym4(LongSparseIntArray longSparseIntArray, byte b) {
         this.a = b;
-        this.c = editTextBoldCursor;
+        this.b = longSparseIntArray;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
+        LongSparseIntArray longSparseIntArray = this.b;
+        Long l = (Long) obj;
+        Long l2 = (Long) obj2;
         switch (b) {
             case 0:
-                if (!this.b && editable.length() > 32) {
-                    this.b = true;
-                    editable.delete(32, editable.length());
-                    cn.D3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    this.b = false;
-                    return;
+                int i = longSparseIntArray.get(l.longValue());
+                int i2 = longSparseIntArray.get(l2.longValue());
+                if (i > i2) {
+                    return 1;
                 }
-                return;
+                if (i >= i2) {
+                    return 0;
+                }
+                return -1;
+            case 1:
+                int i3 = longSparseIntArray.get(l.longValue());
+                int i4 = longSparseIntArray.get(l2.longValue());
+                if (i3 > i4) {
+                    return 1;
+                }
+                if (i3 >= i4) {
+                    return 0;
+                }
+                return -1;
             default:
-                if (!this.b && editable.length() > 40) {
-                    this.b = true;
-                    editable.delete(40, editable.length());
-                    cn.D3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    this.b = false;
-                    return;
+                int i5 = longSparseIntArray.get(l.longValue());
+                int i6 = longSparseIntArray.get(l2.longValue());
+                if (i5 < i6) {
+                    return 1;
                 }
-                return;
+                if (i5 <= i6) {
+                    return 0;
+                }
+                return -1;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

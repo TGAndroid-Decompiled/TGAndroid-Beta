@@ -1,35 +1,62 @@
 package defpackage;
+public final class ub0 extends e43 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final long d;
+    public final int e;
 
-import java.util.List;
-public final class ub0 extends l43 {
-    public final String a;
-    public final int b;
-    public final List c;
-
-    public ub0(String str, int i, List list) {
-        this.a = str;
-        this.b = i;
-        this.c = list;
+    public ub0(String str, int i, String str2, long j, long j2) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = j2;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof l43) {
-            ub0 ub0Var = (ub0) ((l43) obj);
-            if (this.a.equals(ub0Var.a) && this.b == ub0Var.b && this.c.equals(ub0Var.c)) {
-                return true;
+        if (obj instanceof e43) {
+            ub0 ub0Var = (ub0) ((e43) obj);
+            if (this.a == ub0Var.a && this.b.equals(ub0Var.b)) {
+                String str = ub0Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == ub0Var.d && this.e == ub0Var.e) {
+                        return true;
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c.hashCode();
+        int hashCode;
+        long j = this.a;
+        int hashCode2 = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        long j2 = this.d;
+        return ((((hashCode2 ^ hashCode) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "Thread{name=" + this.a + ", importance=" + this.b + ", frames=" + this.c + "}";
+        StringBuilder sb = new StringBuilder("Frame{pc=");
+        sb.append(this.a);
+        sb.append(", symbol=");
+        sb.append(this.b);
+        sb.append(", file=");
+        sb.append(this.c);
+        sb.append(", offset=");
+        sb.append(this.d);
+        sb.append(", importance=");
+        return ayb.j(sb, this.e, "}");
     }
 }

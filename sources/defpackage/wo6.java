@@ -1,52 +1,31 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.Locale;
+import android.util.SparseArray;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 public final class wo6 {
-    public static final wo6 b = a(new Locale[0]);
-    public final yo6 a;
+    public SparseArray a;
 
-    public wo6(yo6 yo6Var) {
-        this.a = yo6Var;
-    }
-
-    public static wo6 a(Locale... localeArr) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new wo6(new zo6(gk0.e(localeArr)));
-        }
-        return new wo6(new xo6(localeArr));
-    }
-
-    public static wo6 b(String str) {
-        if (str != null && !str.isEmpty()) {
-            String[] split = str.split(",", -1);
-            int length = split.length;
-            Locale[] localeArr = new Locale[length];
-            for (int i = 0; i < length; i++) {
-                String str2 = split[i];
-                int i2 = vo6.a;
-                localeArr[i] = Locale.forLanguageTag(str2);
+    public final void a(HashMap hashMap) {
+        if (this.a == null) {
+            this.a = new SparseArray(hashMap.size());
+            ArrayList arrayList = new ArrayList(hashMap.entrySet());
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new ho((byte) 6)));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                Map.Entry entry = (Map.Entry) obj;
+                this.a.append(((String) entry.getKey()).hashCode(), (String) entry.getValue());
             }
-            return a(localeArr);
+            return;
         }
-        return b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof wo6) {
-            if (this.a.equals(((wo6) obj).a)) {
-                return true;
-            }
-            return false;
+        for (Map.Entry entry2 : hashMap.entrySet()) {
+            this.a.put(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

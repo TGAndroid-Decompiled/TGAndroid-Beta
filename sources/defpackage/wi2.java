@@ -1,40 +1,59 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
+import android.content.Context;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wi2 implements ResultCallback {
-    public final mj2 a;
-    public final aj2 b;
+public final class wi2 implements Runnable {
+    public final byte a = 1;
+    public final Object b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public wi2(aj2 aj2Var, mj2 mj2Var) {
-        this.b = aj2Var;
-        this.a = mj2Var;
+    public wi2(y40 y40Var, long j, boolean z, TLRPC.Document document, Runnable runnable) {
+        this.e = y40Var;
+        this.c = j;
+        this.d = z;
+        this.f = document;
+        this.b = runnable;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        mj2 mj2Var = this.a;
-        if (mj2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        ArrayList d = mj2Var.d(i | 5);
-        aj2 aj2Var = this.b;
-        v28.f(aj2Var.a).d(new je2(this, d, (byte) 10));
-        aj2Var.T1 = false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi2.run():void");
     }
 
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    public wi2(fj2 fj2Var, TLObject tLObject, long j, boolean z, String str, wd wdVar) {
+        this.e = fj2Var;
+        this.f = tLObject;
+        this.c = j;
+        this.d = z;
+        this.b = str;
     }
 
-    @Override
-    public final void onError(Throwable th) {
+    public wi2(hf5 hf5Var, long j, String str, boolean z, qhe qheVar) {
+        this.e = hf5Var;
+        this.c = j;
+        this.b = str;
+        this.d = z;
+        this.f = qheVar;
+    }
+
+    public wi2(at7 at7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = at7Var;
+        this.d = z;
+        this.c = j;
+        this.f = numArr;
+        this.b = countDownLatch;
+    }
+
+    public wi2(Context context, String str, long j, boolean z, f31 f31Var) {
+        this.e = context;
+        this.b = str;
+        this.c = j;
+        this.d = z;
+        this.f = f31Var;
     }
 }

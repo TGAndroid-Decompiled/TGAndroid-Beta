@@ -1,56 +1,72 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class i73 extends c4 {
-    public static final Parcelable.Creator<i73> CREATOR = new e61((byte) 13);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final String f;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+public final class i73 implements u05 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public i73(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
-        boolean z;
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
-        boolean z2 = true;
-        if (!fwb.h(str3) && !fwb.h(str4)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        z2 = (!fwb.h(str) && str3.length() == 0 && str4.length() == 0) ? z2 : false;
-        if (!z && !z2) {
-            StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
-            jz6.w(sb, "Either type: ", str, ", or requestType: ", str3);
-            to6.k(jz6.p(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
-            throw null;
-        }
+    public i73(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 1, this.a);
-        nlf.b(parcel, 2, this.b);
-        nlf.b(parcel, 3, this.c);
-        nlf.l(parcel, 4, this.d);
-        nlf.l(parcel, 5, this.e);
-        nlf.l(parcel, 6, this.f);
-        nlf.s(parcel, r);
+    public final Object invoke() {
+        Object obj;
+        String[] names;
+        String str;
+        byte b = this.a;
+        rde rdeVar = rde.a;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                ((w05) obj3).invoke(((zp9) obj2).a);
+                return rdeVar;
+            case 1:
+                ((w05) obj3).invoke(((zp9) obj2).a);
+                return rdeVar;
+            default:
+                xqa xqaVar = (xqa) obj3;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                qmf.a((j96) obj2, xqaVar);
+                int f = xqaVar.f();
+                for (int i = 0; i < f; i++) {
+                    ArrayList arrayList = new ArrayList();
+                    for (Object obj4 : xqaVar.h(i)) {
+                        if (obj4 instanceof s96) {
+                            arrayList.add(obj4);
+                        }
+                    }
+                    if (arrayList.size() == 1) {
+                        obj = arrayList.get(0);
+                    } else {
+                        obj = null;
+                    }
+                    s96 s96Var = (s96) obj;
+                    if (s96Var != null && (names = s96Var.names()) != null) {
+                        for (String str2 : names) {
+                            if (i46.a(xqaVar.e(), zqa.c)) {
+                                str = "enum value";
+                            } else {
+                                str = "property";
+                            }
+                            if (!linkedHashMap.containsKey(str2)) {
+                                linkedHashMap.put(str2, Integer.valueOf(i));
+                            } else {
+                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + xqaVar.g(i) + " is already one of the names for " + str + ' ' + xqaVar.g(((Number) ny6.a(linkedHashMap, str2)).intValue()) + " in " + xqaVar);
+                            }
+                        }
+                        continue;
+                    }
+                }
+                if (linkedHashMap.isEmpty()) {
+                    return t94.a;
+                }
+                return linkedHashMap;
+        }
     }
 }

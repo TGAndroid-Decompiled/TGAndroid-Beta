@@ -1,43 +1,21 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.View;
-public final class g71 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final View b;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
+public final class g71 {
+    public TL_account.TL_businessChatLink a;
 
-    public g71(View view, byte b) {
-        this.a = b;
-        this.b = view;
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                l71.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
-                return;
-            case 1:
-                dg4.i = null;
-                view.requestFocus();
-                return;
-            case 2:
-                rh9.f = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
-                return;
-            default:
-                uda.L = null;
-                view.requestFocus();
-                return;
+    public final boolean equals(Object obj) {
+        TL_account.TL_businessChatLink tL_businessChatLink = this.a;
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && g71.class == obj.getClass()) {
+            TL_account.TL_businessChatLink tL_businessChatLink2 = ((g71) obj).a;
+            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && q57.N(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,6 +1,12 @@
 package defpackage;
-
-import android.content.Context;
 public interface oz3 {
-    lf0 a(Context context, String str, nz3 nz3Var);
+    int a(int i);
+
+    boolean b(int i);
+
+    char charAt(int i);
+
+    int length();
+
+    CharSequence subSequence(int i, int i2);
 }

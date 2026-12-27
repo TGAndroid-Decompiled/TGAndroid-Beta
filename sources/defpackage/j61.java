@@ -1,21 +1,13 @@
 package defpackage;
-public final class j61 {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final byte[] a;
-    public final g61 b = new g61(this);
-    public h61 c;
-    public i61 d;
+public final class j61 implements g15 {
+    public final byte a;
 
-    static {
-        String str = swc.a;
-        e = "0";
-        f = "1";
-        g = "2";
+    public j61(byte b) {
+        this.a = b;
     }
 
-    public j61(byte[] bArr) {
-        this.a = bArr;
+    @Override
+    public final java.lang.Object apply(java.lang.Object r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j61.apply(java.lang.Object):java.lang.Object");
     }
 }

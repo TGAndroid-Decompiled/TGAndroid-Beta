@@ -1,16 +1,17 @@
 package defpackage;
+public final class z3g implements t68 {
+    public static final z3g a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class z3g implements IInterface {
-    public final IBinder a;
-
-    public z3g(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

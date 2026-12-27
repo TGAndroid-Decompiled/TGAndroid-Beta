@@ -1,10 +1,9 @@
 package defpackage;
-public final class in0 {
-    public final byte[] a;
-    public final byte[] b;
+public final class in0 extends x1 {
+    public final gn0 a = new ew6();
 
-    public in0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    @Override
+    public final en0 e() {
+        return this.a;
     }
 }

@@ -1,159 +1,161 @@
 package defpackage;
 
-import android.content.ActivityNotFoundException;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.p;
-public final class ii8 extends WebViewClient {
-    public final byte a;
-    public final Context b;
-    public final p c;
-
-    public ii8(p pVar, Context context, byte b) {
-        this.a = b;
-        this.c = pVar;
-        this.b = context;
-    }
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class ii8 extends vg0 implements ax3 {
+    public RectF K;
+    public RadialProgress2 L;
+    public TLRPC.TL_wallPaper M;
+    public int N;
+    public LinearGradient O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public Paint U;
+    public zu7 V;
+    public int W;
+    public gud a0;
+    public int b0;
 
     @Override
-    public final void onPageFinished(WebView webView, String str) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                super.onPageFinished(webView, str);
-                pVar.D0 = false;
-                pVar.V0(true, false);
-                pVar.Y0();
-                return;
-            default:
-                super.onPageFinished(webView, str);
-                pVar.D0 = false;
-                pVar.V0(true, false);
-                pVar.Y0();
-                return;
+    public final void F(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            if (z) {
+                this.L.setIcon(4, false, true);
+            } else {
+                v(tL_wallPaper2, true, z);
+            }
         }
     }
 
     @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    if (!cn.O1(pVar.getParentActivity())) {
-                        return true;
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.c1, pVar.getParentActivity());
-                    ef efVar = alertDialog$Builder.a;
-                    efVar.V = uo6.M0(2131752027, null);
-                    efVar.X = cn.R2(uo6.M0(2131752028, null), -1, 0, new p18(this, (byte) 20), null);
-                    alertDialog$Builder.j(uo6.M0(2131747396, null), null);
-                    alertDialog$Builder.o();
-                    return true;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return false;
-                }
-            default:
-                try {
-                    if (!cn.O1(pVar.getParentActivity())) {
-                        return true;
-                    }
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.c1, pVar.getParentActivity());
-                    ef efVar2 = alertDialog$Builder2.a;
-                    efVar2.V = uo6.M0(2131752027, null);
-                    efVar2.X = cn.R2(uo6.M0(2131752028, null), -1, 0, new p18(this, (byte) 22), null);
-                    alertDialog$Builder2.j(uo6.M0(2131747396, null), null);
-                    alertDialog$Builder2.o();
-                    return true;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                    return false;
-                }
+    public final void S(String str) {
+        this.L.n(true, 1.0f);
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            v(tL_wallPaper2, false, true);
         }
     }
 
     @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        boolean z;
-        Uri parse;
-        byte b = this.a;
-        Context context = this.b;
-        boolean z2 = false;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                try {
-                    Uri parse2 = Uri.parse(str);
-                    if ("t.me".equals(parse2.getHost())) {
-                        pVar.p0();
-                    } else if (!p.l1.contains(parse2.getScheme())) {
-                        if (p.k1.contains(parse2.getScheme())) {
-                            return false;
-                        }
-                        try {
-                            if (pVar.getParentActivity() != null) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
-                            }
-                        } catch (ActivityNotFoundException unused) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                            ef efVar = alertDialog$Builder.a;
-                            efVar.V = pVar.t0;
-                            efVar.X = uo6.M0(2131746994, null);
-                            alertDialog$Builder.j(uo6.M0(2131747396, null), null);
-                            alertDialog$Builder.o();
-                        }
-                    }
-                    return true;
-                } catch (Exception unused2) {
-                    return false;
-                }
-            default:
-                pVar.H = !str.equals(pVar.y);
-                try {
-                    parse = Uri.parse(str);
-                } catch (Exception unused3) {
-                }
-                if ("t.me".equals(parse.getHost())) {
-                    pVar.p0();
-                    return true;
-                } else if (p.l1.contains(parse.getScheme())) {
-                    return true;
+    public int getObserverTag() {
+        return this.W;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        RadialProgress2 radialProgress2 = this.L;
+        radialProgress2.n(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if (((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) && radialProgress2.i.q != 10) {
+            v(tL_wallPaper2, false, true);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        w(false);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(an.M(100.0f), an.M(100.0f));
+    }
+
+    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
+        ii8 ii8Var;
+        this.M = tL_wallPaper;
+        if (tL_wallPaper != null) {
+            ii8Var = this;
+            ii8Var.h(1, 0L, oz5.c(hk4.y(tL_wallPaper.document.thumbs, an.M(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
+        } else {
+            ii8Var = this;
+            ii8Var.setImageDrawable(null);
+        }
+        ii8Var.w(false);
+    }
+
+    public final void v(Object obj, boolean z, boolean z2) {
+        File M;
+        String str;
+        int i = this.N;
+        RadialProgress2 radialProgress2 = this.L;
+        if (!(obj instanceof TLRPC.TL_wallPaper)) {
+            if (obj instanceof x17) {
+                x17 x17Var = (x17) obj;
+                TLRPC.Photo photo = x17Var.K;
+                if (photo != null) {
+                    TLRPC.PhotoSize y = hk4.y(photo.sizes, this.b0, true, null, false);
+                    hk4.I(i);
+                    M = hk4.M(y, null, true, true);
+                    str = hk4.t(null, y);
                 } else {
-                    if (!p.k1.contains(parse.getScheme())) {
-                        try {
-                            if (pVar.getParentActivity() != null) {
-                                z2 = true;
-                            }
-                            if (!z2) {
-                                return true;
-                            }
-                            pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
-                            return true;
-                        } catch (ActivityNotFoundException unused4) {
-                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
-                            ef efVar2 = alertDialog$Builder2.a;
-                            efVar2.V = pVar.t0;
-                            efVar2.X = uo6.M0(2131746994, null);
-                            alertDialog$Builder2.j(uo6.M0(2131747396, null), null);
-                            alertDialog$Builder2.o();
-                            return true;
-                        }
-                    }
-                    return super.shouldOverrideUrlLoading(webView, str);
+                    M = nz5.w(x17Var.C);
+                    str = M.getName();
                 }
+                if (TextUtils.isEmpty(str)) {
+                    return;
+                }
+            } else {
+                radialProgress2.setIcon(6, z, z2);
+                return;
+            }
+        } else {
+            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
+            String t = hk4.t(null, tL_wallPaper.document);
+            if (TextUtils.isEmpty(t)) {
+                return;
+            }
+            hk4.I(i);
+            M = hk4.M(tL_wallPaper.document, null, true, true);
+            str = t;
         }
+        if (M.exists()) {
+            cx3.q(i).v(this);
+            radialProgress2.n(z2, 1.0f);
+            radialProgress2.setIcon(6, z, z2);
+            return;
+        }
+        cx3.q(i).a(str, null, this);
+        hk4.I(i).V(str);
+        Float s = nz5.z().s(str);
+        if (s != null) {
+            radialProgress2.n(z2, s.floatValue());
+        } else {
+            radialProgress2.n(z2, 0.0f);
+        }
+        radialProgress2.setIcon(10, z, z2);
+    }
+
+    public final void w(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            v(tL_wallPaper, false, z);
+        } else {
+            this.L.setIcon(4, false, z);
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void n(long j, long j2) {
     }
 }

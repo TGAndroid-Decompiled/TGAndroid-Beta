@@ -1,13 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class soc {
-    public wxa a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class soc extends TLObject {
+    public byte[] code;
+    public byte[] data;
+
+    @Override
+    public final String getName() {
+        return "payments.starGiftOnchainOfferTxInitState";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.code = inputSerializedData.readByteArray(z);
+        this.data = inputSerializedData.readByteArray(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(148300917);
+        outputSerializedData.writeByteArray(this.code);
+        outputSerializedData.writeByteArray(this.data);
+    }
 }

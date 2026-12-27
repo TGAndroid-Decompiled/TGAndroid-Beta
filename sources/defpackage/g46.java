@@ -1,12 +1,15 @@
 package defpackage;
-public interface g46 {
-    Object a(qd3 qd3Var);
 
-    Object b(v13 v13Var);
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class g46 extends dbf implements IInterface {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    Object c(a15 a15Var, v13 v13Var);
-
-    gv4 d();
-
-    Object e(o15 o15Var, v13 v13Var);
+    public g46(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 7, false);
+        this.b = b;
+        this.c = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    }
 }

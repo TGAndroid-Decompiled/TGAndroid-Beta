@@ -1,46 +1,47 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
-public final class w0d implements kc3 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class w0d extends TLMethod {
+    public boolean add_phone_privacy_exception;
+    public String first_name;
+    private int flags;
+    public TLRPC.InputUser id;
+    public String last_name;
+    public TLRPC.TL_textWithEntities note;
+    public String phone;
 
-    public w0d(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void addTransferListener(kmc kmcVar) {
-        this.a.addTransferListener(kmcVar);
+    public final String getName() {
+        return "contacts.addContact";
     }
 
     @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(qc3 qc3Var) {
-        pc3 a = qc3Var.a();
-        a.e = qc3Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-642109868);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.add_phone_privacy_exception);
+        this.flags = flag;
+        if (this.note == null) {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
+        outputSerializedData.writeString(this.phone);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.note.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,15 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.view.View;
-public abstract class x2d {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class x2d extends TLMethod {
+    public int hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return lkc.a(inputSerializedData, i, z);
     }
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
+    @Override
+    public final String getName() {
+        return "help.getPeerProfileColors";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1412453891);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

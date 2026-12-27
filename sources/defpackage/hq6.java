@@ -1,41 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hq6 implements RequestDelegate {
+import java.util.ArrayList;
+public final class hq6 implements Runnable {
     public final byte a;
-    public final pq6 b;
+    public final lq6 b;
+    public final ArrayList c;
 
-    public hq6(pq6 pq6Var, byte b) {
+    public hq6(lq6 lq6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = pq6Var;
+        this.b = lq6Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        pq6 pq6Var = this.b;
+        ArrayList arrayList = this.c;
+        lq6 lq6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    pq6Var.getMessagesController().e4((TLRPC.Updates) tLObject, false);
-                    return;
+                ArrayList arrayList2 = lq6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    kq6 kq6Var = (kq6) arrayList2.get(i);
+                    lq6Var.a.k(kq6Var.a, kq6Var);
                 }
-                return;
-            case 1:
-                if (tL_error == null) {
-                    pq6Var.getMessagesController().e4((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                an.h3(new hq6(lq6Var, arrayList, (byte) 1));
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    pq6Var.getMessagesController().c4(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
-                    return;
+                lq6Var.M.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    kq6 kq6Var2 = (kq6) arrayList.get(i2);
+                    lq6Var.N.k(kq6Var2.a, kq6Var2);
                 }
-                pq6Var.getClass();
+                lq6.q();
+                e38.e().k(290, new Object[0]);
                 return;
         }
     }

@@ -1,49 +1,34 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class a46 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class a46 implements Parcelable {
+    public static final Parcelable.Creator<a46> CREATOR = new a61((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    public a46(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
-        }
-        this.c = z;
-        this.d = z ? i : i2;
+    public a46(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.c;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i == this.b) {
-            if (this.c) {
-                this.c = false;
-                return i;
-            }
-            bf5.n();
-            return 0;
-        }
-        this.d = this.a + i;
-        return i;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

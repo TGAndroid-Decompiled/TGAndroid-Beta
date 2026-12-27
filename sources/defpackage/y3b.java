@@ -1,285 +1,153 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-public final class y3b extends View implements fg4 {
-    public final ep0 H;
-    public int I;
-    public int J;
-    public int K;
-    public final v3b a;
-    public final int b;
-    public final x3b c;
-    public final w3b d;
-    public final Drawable e;
-    public final rm2 f;
-    public final TextPaint h;
-    public final Paint n;
-    public final RectF r;
-    public CharSequence s;
-    public float w;
-    public final ep0 x;
-    public final ep0 y;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class y3b implements Runnable {
+    public final byte a;
+    public final c4b b;
 
-    public y3b(Context context, v3b v3bVar, int i, String str, x3b x3bVar, w3b w3bVar) {
-        super(context);
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        this.n = new Paint(1);
-        this.r = new RectF();
-        k93 k93Var = k93.h;
-        this.x = new ep0(0, this, k93Var, 380L, true);
-        this.y = new ep0(1, this, k93Var, 250L, false);
-        this.H = new ep0(2, this, k93Var, 380L, true);
-        this.a = v3bVar;
-        this.b = i;
-        this.c = x3bVar;
-        this.d = w3bVar;
-        this.s = str;
-        this.e = context.getDrawable(2131231251).mutate();
-        rm2 rm2Var = new rm2(cn.M(18.0f), cn.M(2.0f), -1);
-        this.f = rm2Var;
-        rm2Var.setCallback(this);
-        textPaint.setTypeface(cn.o());
-        textPaint.setTextSize(cn.M(15.0f));
-        d();
-        CharSequence charSequence = this.s;
-        if (charSequence != null) {
-            f = textPaint.measureText(charSequence, 0, charSequence.length());
-        } else {
-            f = 0.0f;
-        }
-        this.w = f;
-        setContentDescription(str);
-        setOnClickListener(new usa(this, (byte) 6));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        boolean z3;
-        gg4 gg4Var;
-        ep0 ep0Var = this.x;
-        if (ep0Var.f == z && (z2 || (gg4Var = ep0Var.h) == null || !gg4Var.h)) {
-            return;
-        }
-        v3b v3bVar = this.a;
-        if (z2 && v3bVar.O()) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        ep0Var.a(z, z3);
-        w(0, ep0Var.e, 0.0f, null);
-        v3bVar.requestLayout();
-    }
-
-    public final void b(boolean z) {
-        this.y.a(z, this.a.O());
-        invalidate();
-    }
-
-    public final void c(boolean z, boolean z2) {
-        boolean z3;
-        gg4 gg4Var;
-        ep0 ep0Var = this.H;
-        if (ep0Var.f == z && (z2 || (gg4Var = ep0Var.h) == null || !gg4Var.h)) {
-            return;
-        }
-        v3b v3bVar = this.a;
-        if (z2 && v3bVar.O()) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        ep0Var.a(z, z3);
-        w(2, ep0Var.e, 0.0f, null);
-        v3bVar.requestLayout();
-    }
-
-    public final void d() {
-        int i;
-        v3b v3bVar = this.a;
-        z6c z6cVar = v3bVar.a;
-        this.I = d7c.u0(d7c.xi, z6cVar);
-        this.J = mr2.f(0.5f, d7c.u0(d7c.U6, z6cVar), this.I);
-        int u0 = d7c.u0(d7c.Bi, z6cVar);
-        this.K = u0;
-        int i2 = v3bVar.u0;
-        x3b x3bVar = this.c;
-        x3b x3bVar2 = x3b.b;
-        if (x3bVar != x3bVar2) {
-            u0 = i2;
-        }
-        this.e.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-        this.f.b(u0);
-        this.h.setColor(u0);
-        if (x3bVar == x3bVar2) {
-            i = d7c.q1(0.2f, this.K);
-        } else {
-            i = v3bVar.w0;
-        }
-        setBackground(d7c.W(i, cn.M(23.0f), cn.M(23.0f)));
-        invalidate();
-    }
-
-    public int getButtonId() {
-        return this.b;
-    }
-
-    public int getButtonWidth() {
-        if (this.d != w3b.a && !TextUtils.isEmpty(this.s)) {
-            return jz6.d(32.0f, (int) Math.ceil(this.w), cn.M(46.0f));
-        }
-        return cn.M(46.0f);
-    }
-
-    public w3b getShape() {
-        return this.d;
-    }
-
-    public float getShownFactor() {
-        return this.H.e;
-    }
-
-    public x3b getStyle() {
-        return this.c;
-    }
-
-    public float getTargetVisibleFactor() {
-        if (this.H.f) {
-            if (this.c == x3b.b || this.x.f) {
-                return 1.0f;
-            }
-            return 0.0f;
-        }
-        return 0.0f;
-    }
-
-    public float getVisibleFactor() {
-        float f;
-        float f2 = this.H.e;
-        if (this.c == x3b.b) {
-            f = 1.0f;
-        } else {
-            f = this.x.e;
-        }
-        return f2 * f;
+    public y3b(c4b c4bVar, byte b) {
+        this.a = b;
+        this.b = c4bVar;
     }
 
     @Override
-    public final boolean isShown() {
-        return this.H.f;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        if (this.c == x3b.b) {
-            int f2 = mr2.f(this.x.e, this.J, this.I);
-            Paint paint = this.n;
-            paint.setColor(f2);
-            RectF rectF = this.r;
-            rectF.set(0.0f, 0.0f, width, height);
-            float f3 = height / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
+    public final void run() {
+        byte b = this.a;
+        c4b c4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (c4bVar.a) {
+                    ConnectionsManager.native_setSimBindFrozen(c4bVar.currentAccount, false);
+                }
+                c4bVar.a = false;
+                c4bVar.c = null;
+                c4bVar.Q = -1;
+                c4bVar.d = -1;
+                synchronized (c4bVar) {
+                    c4bVar.e = 0L;
+                }
+                c4bVar.f.clear();
+                c4bVar.w = 0;
+                c4bVar.s = 0;
+                c4bVar.r = 0;
+                c4bVar.h = 0;
+                c4bVar.n = null;
+                c4bVar.b = false;
+                c4bVar.M = false;
+                c4bVar.V = false;
+                c4bVar.H = false;
+                c4bVar.y = false;
+                c4bVar.x = false;
+                c4bVar.K = 0L;
+                c4bVar.L = null;
+                c4bVar.U = null;
+                c4bVar.S = null;
+                c4bVar.T = 0;
+                if (c4bVar.W != null) {
+                    Utilities.d.a(c4bVar.W);
+                    c4bVar.W = null;
+                }
+                if (c4bVar.J != null) {
+                    Utilities.d.a(c4bVar.J);
+                    c4bVar.J = null;
+                }
+                e4b e4bVar = c4bVar.R;
+                e4bVar.i = null;
+                e4bVar.f = 0;
+                e4bVar.e = 0;
+                if (!e4bVar.g) {
+                    e4bVar.b();
+                }
+                qz6.i(c4bVar.z().edit().remove("simb_frozen").remove("simb_state").remove("simb_anchor").remove("simb_seq"), "simb_outbox", "simb_last_report", "simb_next_check_done", "simb_prompted").remove("simb_outcome").remove("simb_state_time").remove("simb_corr").apply();
+                an.h3(new y3b(c4bVar, (byte) 4));
+                return;
+            case 1:
+                c4bVar.v("frozen by server");
+                c4bVar.F(true);
+                return;
+            case 2:
+                e4b e4bVar2 = c4bVar.R;
+                if (!e4bVar2.g) {
+                    if (e4bVar2.f()) {
+                        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = e4bVar2.i;
+                        if (inputsimbinddiagnosticevent != null) {
+                            e4bVar2.d(inputsimbinddiagnosticevent);
+                            e4bVar2.i = null;
+                        }
+                        e4bVar2.l();
+                    } else {
+                        e4bVar2.i = null;
+                        e4bVar2.e();
+                        if (!e4bVar2.b.isEmpty()) {
+                            e4bVar2.b();
+                        }
+                    }
+                }
+                if (c4bVar.getMessagesController().r4.C.f) {
+                    an.h3(new w07((byte) 26));
+                    if (c4bVar.x && c4bVar.c == null && !c4bVar.H) {
+                        c4bVar.u(null);
+                        return;
+                    } else {
+                        c4bVar.y();
+                        return;
+                    }
+                }
+                return;
+            case 3:
+                c4bVar.getMessagesController().Z0();
+                e38.f(c4bVar.currentAccount).k(205, new Object[0]);
+                return;
+            case 4:
+                e38.f(c4bVar.currentAccount).k(204, new Object[0]);
+                return;
+            case 5:
+                e38.f(c4bVar.currentAccount).k(206, new Object[0]);
+                return;
+            case 6:
+                c4bVar.W = null;
+                c4bVar.h("subscription_changed", null, null);
+                return;
+            case 7:
+                c4bVar.y();
+                return;
+            case 8:
+                if (!c4bVar.a && !c4bVar.b) {
+                    c4bVar.b = true;
+                    c4bVar.v("401 while unfrozen, reading the state");
+                    c4bVar.u(new y3b(c4bVar, (byte) 1));
+                    return;
+                }
+                return;
+            case 9:
+                c4bVar.h("background", null, null);
+                return;
+            case 10:
+                c4bVar.u(null);
+                return;
+            case 11:
+                if (c4bVar.getUserConfig().o()) {
+                    if (c4bVar.r()) {
+                        c4bVar.d("push", true);
+                        return;
+                    } else {
+                        c4bVar.u(null);
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (c4bVar.U == null) {
+                    String format = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
+                    c4bVar.U = format;
+                    c4bVar.h("recovery", "verify_shown", format);
+                    c4bVar.D();
+                    return;
+                }
+                return;
         }
-        float f4 = this.y.e;
-        if (f4 < 1.0f) {
-            float V1 = cn.V1(1.0f, 0.6f, f4);
-            canvas.save();
-            canvas.scale(V1, V1, width / 2.0f, height / 2.0f);
-            float f5 = 1.0f - f4;
-            int i = (int) (f5 * 255.0f);
-            if (this.d != w3b.a && !TextUtils.isEmpty(this.s)) {
-                TextPaint textPaint = this.h;
-                int alpha = textPaint.getAlpha();
-                textPaint.setAlpha((int) (alpha * f5));
-                float descent = ((height - textPaint.descent()) - textPaint.ascent()) / 2.0f;
-                CharSequence charSequence = this.s;
-                f = 0.0f;
-                canvas.drawText(charSequence, 0, charSequence.length(), (width - this.w) / 2.0f, descent, textPaint);
-                textPaint.setAlpha(alpha);
-            } else {
-                f = 0.0f;
-                Drawable drawable = this.e;
-                float intrinsicWidth = drawable.getIntrinsicWidth();
-                float intrinsicHeight = drawable.getIntrinsicHeight();
-                drawable.setBounds((int) ((width - intrinsicWidth) / 2.0f), (int) ((height - intrinsicHeight) / 2.0f), (int) ((intrinsicWidth + width) / 2.0f), (int) ((intrinsicHeight + height) / 2.0f));
-                drawable.setAlpha(i);
-                drawable.draw(canvas);
-            }
-            canvas.restore();
-        } else {
-            f = 0.0f;
-        }
-        if (f4 > f) {
-            float V12 = cn.V1(0.6f, 1.0f, f4);
-            canvas.save();
-            canvas.scale(V12, V12, width / 2.0f, height / 2.0f);
-            rm2 rm2Var = this.f;
-            rm2Var.setBounds(0, 0, (int) width, (int) height);
-            rm2Var.setAlpha((int) (f4 * 255.0f));
-            rm2Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(getButtonWidth(), cn.M(46.0f));
-    }
-
-    public void setText(CharSequence charSequence) {
-        float f;
-        if (TextUtils.equals(this.s, charSequence)) {
-            return;
-        }
-        this.s = charSequence;
-        setContentDescription(charSequence);
-        CharSequence charSequence2 = this.s;
-        if (charSequence2 != null) {
-            f = this.h.measureText(charSequence2, 0, charSequence2.length());
-        } else {
-            f = 0.0f;
-        }
-        this.w = f;
-        requestLayout();
-        this.a.requestLayout();
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        this.a.invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void w(int i, float f, float f2, gg4 gg4Var) {
-        if (i == 0 || i == 2) {
-            this.a.t();
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void u0(float f, int i) {
     }
 }

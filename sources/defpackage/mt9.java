@@ -1,33 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-public final class mt9 extends c8 {
-    public final int e0;
-    public long f0;
-    public kt9 g0;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+public abstract class mt9 {
+    public static final long[] a;
 
-    public mt9(int i, z6c z6cVar, Context context) {
-        super(0, z6cVar, context, false, false);
-        this.e0 = i;
-        setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
-        int i2 = d7c.y8;
-        int i3 = d7c.z8;
-        c(i2, i3);
-        h(d7c.u0(i3, z6cVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(cn.M(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new ke(this, (byte) 16));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = cn.M(250.0f);
+    static {
+        try {
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
+            try {
+                int available = bufferedInputStream.available();
+                if (available % 8 == 0) {
+                    int i = available / 8;
+                    long[] jArr = new long[i];
+                    SerializedData serializedData = new SerializedData(bufferedInputStream);
+                    for (int i2 = 0; i2 < i; i2++) {
+                        jArr[i2] = serializedData.readInt64(true);
+                    }
+                    bufferedInputStream.close();
+                    a = jArr;
+                    return;
+                }
+                throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
+            } catch (Throwable th) {
+                try {
+                    bufferedInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        } catch (IOException e) {
+            zwd.h("Unable to load lottie_meta.bin", e);
+        } catch (RuntimeException e2) {
+            if (a41.a) {
+                mk4.e("Unable to load lottie_meta.bin", e2);
+            }
+            throw e2;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

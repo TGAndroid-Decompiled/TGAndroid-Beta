@@ -1,55 +1,67 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class kxd extends c4 {
-    public static final Parcelable.Creator<kxd> CREATOR = new jwd((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class kxd implements View.OnClickListener {
+    public final fj7 a;
+    public final rx1 b;
+    public final oo9 c;
+    public final LinearLayout d;
+    public final y66 e;
+    public final y66 f;
+    public final nxd h;
 
-    public kxd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof kxd) {
-            kxd kxdVar = (kxd) obj;
-            if (this.a == kxdVar.a && this.b == kxdVar.b && this.c == kxdVar.c && this.d == kxdVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder p = yw2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
+    public kxd(nxd nxdVar, fj7 fj7Var, rx1 rx1Var, oo9 oo9Var, LinearLayout linearLayout, y66 y66Var, y66 y66Var2) {
+        this.h = nxdVar;
+        this.a = fj7Var;
+        this.b = rx1Var;
+        this.c = oo9Var;
+        this.d = linearLayout;
+        this.e = y66Var;
+        this.f = y66Var2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        nlf.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        nlf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        nlf.s(parcel, r);
+    public final void onClick(View view) {
+        fj7 fj7Var = this.a;
+        ArrayList arrayList = fj7Var.b;
+        ArrayList arrayList2 = fj7Var.c;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            nxd nxdVar = this.h;
+            rx1 rx1Var = this.b;
+            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject == null) {
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                rx1Var.presentFragment(new ProfileActivity(bundle, null));
+                nxdVar.b(false);
+                return;
+            }
+            if (pxa.Y0 > 0 && rx1Var.q1.getKeyboardHeight() < an.M(20.0f)) {
+                q51 t = new x51(j41.a(nxdVar.getContext()), nxdVar.a).t(an.X2(qo6.M0(2131748127, null)), null);
+                rx1Var.G1 = t;
+                t.j = 4000;
+                t.j();
+                pxa.Q(pxa.Y0 - 1);
+            }
+            oo9 oo9Var = this.c;
+            oo9Var.requestLayout();
+            this.d.requestLayout();
+            oo9Var.getAdapter().f();
+            this.e.N(this.f);
+        }
     }
 }

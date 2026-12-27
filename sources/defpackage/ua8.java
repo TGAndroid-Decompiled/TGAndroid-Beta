@@ -1,156 +1,259 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
-public final class ua8 extends View {
-    public long H;
-    public float I;
-    public final int[] J;
-    public final float K;
-    public final ta8 a;
-    public final RectF b;
-    private final Path c;
-    public final pib d;
-    public final io e;
-    public final io f;
-    public final jp h;
-    public final Paint n;
-    public final Paint r;
-    public final Drawable s;
-    public final uwb w;
-    public int x;
-    public boolean y;
+import android.view.animation.DecelerateInterpolator;
+public final class ua8 extends on9 implements ax3 {
+    public static final Paint L;
+    public static final Paint M;
+    public static final TextPaint N;
+    public static final TextPaint O;
+    public static final TextPaint P;
+    public static final TextPaint Q;
+    public static final TextPaint R;
+    public static final TextPaint S;
+    public static final DecelerateInterpolator T;
+    public String H;
+    public String I;
+    public String J;
+    public String K;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public boolean h;
+    public View n;
+    public vh7 r;
+    public int s;
+    public boolean w;
+    public boolean x;
+    public Drawable y;
 
-    public ua8(Context context, ta8 ta8Var, ao0 ao0Var) {
-        super(context);
-        this.b = new RectF();
-        this.c = new Path();
-        k93 k93Var = k93.h;
-        this.e = new io(320L, this, k93Var);
-        this.f = new io(320L, this, k93Var);
-        Paint paint = new Paint(1);
-        this.n = paint;
+    static {
+        Paint paint = new Paint();
+        L = paint;
         Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.J = new int[2];
-        this.K = 1.0f;
-        this.a = ta8Var;
-        slf.a(this);
-        this.s = context.getResources().getDrawable(2131232787).mutate();
-        uwb uwbVar = new uwb();
-        this.w = uwbVar;
-        uwbVar.a = ao0Var;
-        uwbVar.a();
-        jp jpVar = new jp(false, true, true);
-        this.h = jpVar;
-        jpVar.u(-9866632);
-        jpVar.w(cn.M(9.0f));
-        jpVar.setCallback(this);
-        jpVar.x(cn.r1("fonts/num.otf"));
-        jpVar.K = true;
-        paint.setColor(-14670806);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        nr2 nr2Var = new nr2(2131232787, 0);
-        nr2Var.L = 1.8f;
-        nr2Var.M = 1.8f;
-        setCount(0);
-        this.d = new pib(1, 50);
+        M = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        N = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        O = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        P = textPaint3;
+        TextPaint textPaint4 = new TextPaint(1);
+        Q = textPaint4;
+        TextPaint textPaint5 = new TextPaint(1);
+        R = textPaint5;
+        TextPaint textPaint6 = new TextPaint(1);
+        S = textPaint6;
+        T = new DecelerateInterpolator();
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(-14209998);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        textPaint3.setColor(-10327179);
+        textPaint4.setColor(-10327179);
+        textPaint5.setColor(-1);
+        textPaint6.setColor(-1);
+        textPaint.setTypeface(an.o());
+        textPaint2.setTypeface(an.o());
+        textPaint4.setTypeface(an.o());
+        textPaint5.setTypeface(an.o());
+        textPaint6.setTypeface(an.o());
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        float M = cn.M(38.0f);
-        float e = this.e.e(this.y);
-        if (this.x > 0) {
-            z = true;
+    public final void F(boolean z) {
+        a();
+    }
+
+    @Override
+    public final void S(String str) {
+        b(true, 1.0f);
+        a();
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ua8.a():void");
+    }
+
+    public final void b(boolean z, float f) {
+        if (!z) {
+            this.e = f;
+            this.c = f;
         } else {
-            z = false;
+            this.c = this.e;
         }
-        float e2 = this.f.e(z);
-        RectF rectF = this.b;
-        rectF.set((getWidth() - M) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + M) / 2.0f, (getHeight() + M) / 2.0f);
-        int f = mr2.f(e, -14670806, -548067);
-        Paint paint = this.n;
-        paint.setColor(f);
-        uwb uwbVar = this.w;
-        uwbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        uwbVar.g.setColor(f);
-        uwbVar.invalidateSelf();
-        uwbVar.draw(canvas);
-        int M2 = cn.M(20.0f);
-        Drawable drawable = this.s;
-        drawable.setBounds((getWidth() - M2) / 2, (getHeight() - M2) / 2, (getWidth() + M2) / 2, (getHeight() + M2) / 2);
-        drawable.draw(canvas);
+        this.K = String.format("%d%%", Integer.valueOf((int) (100.0f * f)));
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        this.n.invalidate();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        String str;
+        TextPaint textPaint;
+        String str2;
+        TextPaint textPaint2;
+        String str3;
+        TextPaint textPaint3;
+        String M0;
+        int M2;
+        TextPaint textPaint4;
+        String str4;
+        TextPaint textPaint5;
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
         canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        float V1 = cn.V1(5.0f, 15.0f, e);
-        pib pibVar = this.d;
-        pibVar.h = V1;
-        pibVar.g(rectF);
-        pibVar.d();
-        pibVar.b(canvas, -1, cn.V1(0.5f, 1.0f, e));
-        invalidate();
-        canvas.restore();
-        if (e2 > 0.0f) {
-            jp jpVar = this.h;
-            float max = Math.max(cn.M(12.0f), jpVar.c() + cn.M(6.0f));
-            float i = jpVar.i() * this.K * e2;
-            canvas.save();
-            RectF rectF2 = cn.P;
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), cn.M(13.0f));
-            canvas.scale(i, i, rectF2.centerX(), rectF2.centerY());
-            rectF2.inset(-cn.M(2.0f), -cn.M(2.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, this.r);
-            rectF2.set(getWidth() - max, 0.0f, getWidth(), cn.M(13.0f));
-            canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
-            canvas.translate(((max - jpVar.c()) / 2.0f) + rectF2.left, cn.M(6.33f));
-            jpVar.u(mr2.f(e, -9866632, -1));
-            jpVar.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.c(this);
-    }
-
-    public void setCount(int i) {
-        this.x = i;
-        jp jpVar = this.h;
-        if (i > 50000) {
-            jpVar.t(cn.p0(i, 0), true, true);
+        canvas.translate(bounds.left, bounds.top);
+        canvas.drawRect(0.0f, 0.0f, width, height, L);
+        int E = g19.E(240.0f, height, 2);
+        int E2 = g19.E(48.0f, width, 2);
+        Drawable drawable = this.y;
+        drawable.setBounds(E2, E, an.M(48.0f) + E2, an.M(48.0f) + E);
+        drawable.draw(canvas);
+        canvas.drawText(this.H, (width - ((int) Math.ceil(textPaint.measureText(str)))) / 2, an.M(31.0f) + E, N);
+        canvas.drawText(this.I, (width - ((int) Math.ceil(textPaint2.measureText(str2)))) / 2, an.M(96.0f) + E, O);
+        canvas.drawText(this.J, (width - ((int) Math.ceil(textPaint3.measureText(str3)))) / 2, an.M(125.0f) + E, P);
+        if (this.x) {
+            M0 = qo6.M0(2131747371, null);
+            textPaint4 = S;
+            M2 = 0;
         } else {
-            jpVar.t(uo6.E(i, ','), true, true);
+            if (this.w) {
+                M0 = qo6.M0(2131752532, null).toUpperCase();
+            } else {
+                M0 = qo6.M0(2131743707, null);
+            }
+            M2 = an.M(28.0f);
+            textPaint4 = Q;
         }
-        invalidate();
-        requestLayout();
-    }
-
-    public void setFilled(boolean z) {
-        if (this.y == z) {
-            return;
+        canvas.drawText(M0, (width - ((int) Math.ceil(textPaint4.measureText(M0)))) / 2, de9.v(235.0f, E, M2), textPaint4);
+        if (this.h) {
+            if (this.K != null) {
+                canvas.drawText(this.K, (width - ((int) Math.ceil(textPaint5.measureText(str4)))) / 2, an.M(210.0f) + E, R);
+            }
+            int E3 = g19.E(240.0f, width, 2);
+            int M3 = an.M(232.0f) + E;
+            Paint paint = M;
+            paint.setColor(-10327179);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f = M3;
+            canvas.drawRect(((int) (an.M(240.0f) * this.e)) + E3, f, an.M(240.0f) + E3, an.M(2.0f) + M3, paint);
+            paint.setColor(-1);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f2 = E3;
+            canvas.drawRect(f2, f, (an.M(240.0f) * this.e) + f2, an.M(2.0f) + M3, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            float f3 = this.e;
+            if (f3 != 1.0f) {
+                float f4 = this.b;
+                if (f3 != f4) {
+                    float f5 = this.c;
+                    float f6 = f4 - f5;
+                    if (f6 > 0.0f) {
+                        long j2 = this.d + j;
+                        this.d = j2;
+                        if (j2 >= 300) {
+                            this.e = f4;
+                            this.c = f4;
+                            this.d = 0L;
+                        } else {
+                            this.e = (T.getInterpolation(((float) j2) / 300.0f) * f6) + f5;
+                        }
+                    }
+                    this.n.invalidate();
+                }
+            }
+            int i = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
+            if (i >= 0 && i == 0) {
+                float f7 = this.f;
+                if (f7 != 0.0f) {
+                    float f8 = f7 - (((float) j) / 200.0f);
+                    this.f = f8;
+                    if (f8 <= 0.0f) {
+                        this.f = 0.0f;
+                    }
+                    this.n.invalidate();
+                }
+            }
         }
-        this.y = z;
-        invalidate();
+        canvas.restore();
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.h != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final int getIntrinsicHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override
+    public final int getObserverTag() {
+        return this.s;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -1;
+    }
+
+    @Override
+    public final void i(long j, long j2) {
+        if (!this.h) {
+            a();
         }
-        return true;
+        b(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        Drawable drawable = this.y;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+        L.setAlpha(i);
+        N.setAlpha(i);
+        O.setAlpha(i);
+        P.setAlpha(i);
+        Q.setAlpha(i);
+        R.setAlpha(i);
+        S.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    @Override
+    public final void n(long j, long j2) {
     }
 }

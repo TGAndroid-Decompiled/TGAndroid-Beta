@@ -1,30 +1,29 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class tzd extends dyd {
-    public final xzd r;
-
-    public tzd(xzd xzdVar) {
-        super((byte) 2);
-        this.r = xzdVar;
+public enum tzd extends u0e {
+    public tzd() {
+        super("Comment", 46);
     }
 
     @Override
-    public final Object get(int i) {
-        xzd xzdVar = this.r;
-        wxf.a(i, xzdVar.w);
-        Object[] objArr = xzdVar.s;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.w;
+    public final void c(eyd eydVar, in1 in1Var) {
+        uxd uxdVar = eydVar.n;
+        char i = in1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    uxdVar.e.append(in1Var.g('-', 0));
+                    return;
+                }
+                eydVar.l(this);
+                eydVar.i();
+                eydVar.c = u0e.a;
+                return;
+            }
+            eydVar.a(u0e.o0);
+            return;
+        }
+        eydVar.m(this);
+        in1Var.a();
+        uxdVar.e.append((char) 65533);
     }
 }

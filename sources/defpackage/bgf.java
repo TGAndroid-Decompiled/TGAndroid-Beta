@@ -1,28 +1,37 @@
 package defpackage;
-public abstract class bgf {
-    public static long[] a(long[]... jArr) {
-        boolean z;
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+
+import java.util.Arrays;
+public final class bgf implements wp {
+    public static final bgf c;
+    public final boolean a;
+    public final String b;
+
+    static {
+        l8b l8bVar = new l8b((byte) 14, false);
+        l8bVar.b = Boolean.FALSE;
+        c = new bgf(l8bVar);
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public bgf(l8b l8bVar) {
+        this.a = ((Boolean) l8bVar.b).booleanValue();
+        this.b = (String) l8bVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof bgf)) {
+            return false;
+        }
+        bgf bgfVar = (bgf) obj;
+        if (a3h.a(null, null) && this.a == bgfVar.a && a3h.a(this.b, bgfVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

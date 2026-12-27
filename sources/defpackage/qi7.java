@@ -1,208 +1,482 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
+import android.text.style.CharacterStyle;
+import android.text.style.URLSpan;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class qi7 extends View implements w6c {
-    public final ArrayList a;
-    public float b;
-    public final z6c c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public Drawable h;
-    public float n;
-    public float r;
-    public final RectF s;
-    public cxc w;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class qi7 implements pf2 {
+    public final jt a;
 
-    public qi7(Context context, z6c z6cVar) {
-        super(context);
-        this.a = new ArrayList();
-        this.d = new Paint(1);
-        this.n = cn.M(14.0f);
-        this.r = cn.M(0.0f);
-        this.s = new RectF();
-        this.c = z6cVar;
-        b();
-    }
-
-    public final void a(int i, String str) {
-        this.a.add(new pi7(i, str));
+    public qi7(jt jtVar) {
+        this.a = jtVar;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.ye));
-    }
-
-    public final void b() {
-        int[] iArr;
-        boolean o = d7c.I.o();
-        Paint paint = this.d;
-        if (o) {
-            this.e = -1862270977;
-            this.f = -1325400065;
-            paint.setColor(285212671);
-            return;
-        }
-        int i = d7c.ye;
-        z6c z6cVar = this.c;
-        int u0 = d7c.u0(i, z6cVar);
-        if ((z6cVar instanceof ux1) && (((ux1) z6cVar).m() instanceof pu7) && (iArr = ((pu7) ((ux1) z6cVar).m()).a) != null) {
-            u0 = cn.y0(cn.y0(iArr[0], iArr[1]), cn.y0(iArr[2], iArr[3]));
-        }
-        this.e = d7c.b(-1606201797, u0);
-        this.f = d7c.b(-448573893, u0);
-        paint.setColor(d7c.b(814980216, u0));
+    public final boolean B1(ao aoVar) {
+        return false;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList = this.a;
-        boolean z2 = true;
-        if (arrayList.size() > 1) {
-            float f = this.b;
-            double d = f;
-            int floor = (int) Math.floor(d);
-            if (floor >= 0 && floor < arrayList.size()) {
-                z = true;
-            } else {
-                z = false;
+    public final boolean J() {
+        return true;
+    }
+
+    @Override
+    public final void K(wf2 wf2Var, CharacterStyle characterStyle, boolean z) {
+        ri7 ri7Var = (ri7) this.a.d;
+        if (ri7Var.a == 2 && ri7Var.g0.d.w != characterStyle && wf2Var.getMessageObject() != null && (characterStyle instanceof URLSpan)) {
+            URLSpan uRLSpan = (URLSpan) characterStyle;
+            String url = uRLSpan.getURL();
+            xi7 xi7Var = ri7Var.g0;
+            zh7 zh7Var = xi7Var.d;
+            zh7Var.w = uRLSpan;
+            zh7Var.v = null;
+            rx1 rx1Var = xi7Var.c;
+            if (rx1Var != null && url != null) {
+                rx1Var.Fb(url, true);
             }
-            int ceil = (int) Math.ceil(d);
-            z2 = (ceil < 0 || ceil >= arrayList.size()) ? false : false;
-            RectF rectF = this.s;
-            if (z) {
-                if (z2) {
-                    cn.Z1(f - floor, ((pi7) arrayList.get(floor)).c, ((pi7) arrayList.get(ceil)).c, rectF);
-                } else {
-                    rectF.set(((pi7) arrayList.get(floor)).c);
-                }
-            } else if (z2) {
-                rectF.set(((pi7) arrayList.get(ceil)).c);
-            }
-            Drawable drawable = this.h;
-            if (drawable != null) {
-                drawable.draw(canvas);
-            }
-            if (z || z2) {
-                canvas.drawRoundRect(rectF, cn.M(13.0f), cn.M(13.0f), this.d);
-            }
-            for (int i = 0; i < arrayList.size(); i++) {
-                pi7 pi7Var = (pi7) arrayList.get(i);
-                pi7Var.b.c(pi7Var.c.left + this.n, getMeasuredHeight() / 2.0f, 1.0f, mr2.f(1.0f - Math.abs(f - i), this.e, this.f), canvas);
-            }
+            ri7Var.h(wf2Var);
         }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b;
-        cxc cxcVar;
-        ArrayList arrayList = this.a;
-        if (arrayList.size() > 1) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            int i = 0;
-            while (true) {
-                if (i < arrayList.size()) {
-                    if (((pi7) arrayList.get(i)).d.contains(x, y)) {
-                        b = ((pi7) arrayList.get(i)).a;
-                        break;
-                    }
-                    i++;
-                } else {
-                    b = -1;
-                    break;
-                }
+    public final yu8 K1() {
+        return null;
+    }
+
+    @Override
+    public final boolean L() {
+        return false;
+    }
+
+    @Override
+    public final boolean M1(long j) {
+        return false;
+    }
+
+    @Override
+    public final int O() {
+        return 0;
+    }
+
+    @Override
+    public final boolean O0(wf2 wf2Var, q9c q9cVar) {
+        return false;
+    }
+
+    @Override
+    public final String P0(wf2 wf2Var) {
+        return null;
+    }
+
+    @Override
+    public final int Q(wf2 wf2Var) {
+        return 0;
+    }
+
+    @Override
+    public final boolean R0(wf2 wf2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override
+    public final boolean S1(vh7 vh7Var) {
+        return true;
+    }
+
+    @Override
+    public final by1 T() {
+        return null;
+    }
+
+    @Override
+    public final boolean W1(wf2 wf2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override
+    public final boolean Y1(wf2 wf2Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        ri7 ri7Var = (ri7) this.a.d;
+        if (ri7Var.a == 2) {
+            zh7 zh7Var = ri7Var.g0.d;
+            if (!zh7Var.n && !zh7Var.i) {
+                return true;
             }
-            if (motionEvent.getAction() == 0) {
-                if (b != -1) {
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 && b != -1 && (cxcVar = this.w) != null) {
-                cxcVar.a(Integer.valueOf(b));
-            }
+            return false;
         }
         return false;
     }
 
-    public int getColor() {
-        return this.e;
-    }
-
     @Override
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        super.onMeasure(i, i2);
-        this.n = cn.M(14.0f);
-        float f = 0.0f;
-        this.r = cn.M(0.0f);
-        int i3 = 0;
-        while (true) {
-            arrayList = this.a;
-            if (i3 >= arrayList.size()) {
-                break;
+    public final CharacterStyle b0(wf2 wf2Var) {
+        ri7 ri7Var = (ri7) this.a.d;
+        if (ri7Var.a == 2) {
+            zh7 zh7Var = ri7Var.g0.d;
+            if (!zh7Var.n) {
+                return zh7Var.w;
             }
-            if (i3 > 0) {
-                f += this.r;
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean d0() {
+        return b();
+    }
+
+    @Override
+    public final boolean h1(wf2 wf2Var, q9c q9cVar, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean j1(vh7 vh7Var) {
+        return xr1.a(vh7Var);
+    }
+
+    @Override
+    public final boolean j2(wf2 wf2Var, vh7 vh7Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean k0(wf2 wf2Var, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean k1(wf2 wf2Var, int i) {
+        ri7 ri7Var = (ri7) this.a.d;
+        if (ri7Var.a == 2 && i == 1) {
+            zh7 zh7Var = ri7Var.g0.d;
+            if (!zh7Var.n) {
+                TLRPC.WebPage webPage = zh7Var.v;
+                if (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) {
+                    return true;
+                }
+                return false;
             }
-            f += ((pi7) arrayList.get(i3)).b.j() + this.n + this.n;
-            i3++;
+            return false;
         }
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        float M = (measuredHeight - cn.M(26.0f)) / 2.0f;
-        float M2 = (cn.M(26.0f) + measuredHeight) / 2.0f;
-        float f2 = measuredWidth;
-        float f3 = (f2 - f) / 2.0f;
-        float f4 = f3;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            float j = ((pi7) arrayList.get(i4)).b.j() + this.n + this.n;
-            ((pi7) arrayList.get(i4)).c.set(f4, M, f4 + j, M2);
-            ((pi7) arrayList.get(i4)).d.set(((pi7) arrayList.get(i4)).c);
-            ((pi7) arrayList.get(i4)).d.inset((-this.r) / 2.0f, -M);
-            f4 += j + this.r;
-        }
-        Drawable drawable = this.h;
-        if (drawable != null) {
-            Rect rect = cn.Q;
-            drawable.getPadding(rect);
-            int i5 = measuredHeight / 2;
-            this.h.setBounds((((int) f3) - cn.M(3.0f)) - rect.left, (i5 - cn.M(16.0f)) - rect.top, cn.M(3.0f) + ((int) ((f2 + f) / 2.0f)) + rect.right, cn.M(16.0f) + i5 + rect.bottom);
-        }
+        return false;
     }
 
     @Override
-    public void setBackground(Drawable drawable) {
-        this.h = drawable;
-    }
-
-    public void setOnTabClick(cxc cxcVar) {
-        this.w = cxcVar;
-    }
-
-    public void setSelectedTab(float f) {
-        this.b = f;
-        invalidate();
+    public final rpd l2() {
+        return ((ri7) this.a.d).e;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            b();
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    public final boolean o0(wf2 wf2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override
+    public final boolean r0(wf2 wf2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override
+    public final String u(long j) {
+        return null;
+    }
+
+    @Override
+    public final boolean u0(wf2 wf2Var) {
+        return false;
+    }
+
+    @Override
+    public final int v0() {
+        return 0;
+    }
+
+    @Override
+    public final void v1(wf2 wf2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        g31.u(wf2Var.getContext(), str);
+    }
+
+    @Override
+    public final boolean x1() {
+        return false;
+    }
+
+    @Override
+    public final boolean y0(long j) {
+        return false;
+    }
+
+    @Override
+    public final void A1() {
+    }
+
+    @Override
+    public final void S0() {
+    }
+
+    @Override
+    public final void d2() {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void k2() {
+    }
+
+    @Override
+    public final void q0() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void B(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void D0(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void F(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void H1(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void J1(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void L0(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void P(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void P1(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void Q0(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void R(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void T0(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void U(vh7 vh7Var) {
+    }
+
+    @Override
+    public final void W0(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void Z(int i) {
+    }
+
+    @Override
+    public final void Z0(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void e0(vh7 vh7Var) {
+    }
+
+    @Override
+    public final void e2(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void f0(String str) {
+    }
+
+    @Override
+    public final void g1(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void i0(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void m1(sh7 sh7Var) {
+    }
+
+    @Override
+    public final void m2(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void n(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void w1(wf2 wf2Var) {
+    }
+
+    @Override
+    public final void B0(wf2 wf2Var, boolean z) {
+    }
+
+    @Override
+    public final void I0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void L1(String str, String str2) {
+    }
+
+    @Override
+    public final void V(wf2 wf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override
+    public final void V1(wf2 wf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override
+    public final void W(wf2 wf2Var, vc8 vc8Var) {
+    }
+
+    @Override
+    public final void g0(wf2 wf2Var, int i) {
+    }
+
+    @Override
+    public final void l0(wf2 wf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void l1(wf2 wf2Var, boolean z) {
+    }
+
+    @Override
+    public final void r1(wf2 wf2Var, int i) {
+    }
+
+    @Override
+    public final void t0(wf2 wf2Var, long j) {
+    }
+
+    @Override
+    public final void y1(wf2 wf2Var, ct0 ct0Var) {
+    }
+
+    @Override
+    public final void E(wf2 wf2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override
+    public final void F1(wf2 wf2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override
+    public final void M0(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void c2(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void f1(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void h2(wf2 wf2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void n0(wf2 wf2Var, int i, int i2) {
+    }
+
+    @Override
+    public final void s1(wf2 wf2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void w(wf2 wf2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void A(wf2 wf2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override
+    public final void X(wf2 wf2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override
+    public final void p0(wf2 wf2Var, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void q(wf2 wf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override
+    public final void H(wf2 wf2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void U0(wf2 wf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override
+    public final void b1(wf2 wf2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void U1(wf2 wf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void u1(vh7 vh7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

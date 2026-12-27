@@ -1,20 +1,11 @@
 package defpackage;
 
-import java.util.HashSet;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 public final class uh9 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public qh7 e;
-    public int f;
-    public boolean g;
-    public final HashSet h = new HashSet();
-
-    public final int a() {
-        if (this.g) {
-            return this.h.size();
-        }
-        return this.f;
-    }
+    public nn a;
+    public long b;
+    public Bitmap c;
+    public Paint d;
+    public int e;
 }

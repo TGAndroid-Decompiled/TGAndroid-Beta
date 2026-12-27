@@ -1,34 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
-public final class de6 implements RequestDelegate {
+public final class de6 implements ve {
     public final byte a;
-    public final LaunchActivity b;
+    public final int b;
+    public final HashMap c;
+    public final boolean d;
+    public final boolean e;
 
-    public de6(LaunchActivity launchActivity, byte b) {
+    public de6(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
+    public final void o(df dfVar, int i) {
+        switch (this.a) {
             case 0:
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
                 String str = LaunchActivity.I1;
-                if (tLObject != null) {
-                    cn.g3(new mc6(launchActivity, (TL_account.Password) tLObject, (byte) 6));
-                    return;
-                }
+                Utilities.e.b(new mz2(b03.r(i2), hashMap, z, z2, false, (byte) 0));
+                return;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.I1;
+                Utilities.e.b(new mz2(b03.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 return;
             default:
-                String str2 = LaunchActivity.I1;
-                cn.g3(new mc6(launchActivity, tLObject, (byte) 1));
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.I1;
+                Utilities.e.b(new mz2(b03.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 return;
         }
     }

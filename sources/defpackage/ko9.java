@@ -1,11 +1,6 @@
 package defpackage;
-
-import android.view.MotionEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public interface ko9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
-
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
-
-    void c(boolean z);
+public final class ko9 {
+    public float a;
+    public float b;
+    public float c;
 }

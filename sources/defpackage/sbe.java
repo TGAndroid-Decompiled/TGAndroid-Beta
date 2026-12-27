@@ -1,17 +1,33 @@
 package defpackage;
-public final class sbe implements k68 {
-    public static final sbe a = new Object();
+public final class sbe implements Runnable {
+    public final byte a;
+    public final ybe b;
+    public final byte[] c;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+    public sbe(ybe ybeVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = ybeVar;
+        this.c = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        ybe ybeVar = this.b;
+        switch (b) {
+            case 0:
+                ybeVar.u0(bArr);
+                return;
+            default:
+                ybeVar.E0();
+                ybeVar.Y = bArr;
+                ybeVar.getMessagesController().C4(0L, "VALIDATE_PASSWORD");
+                ybe ybeVar2 = new ybe(9, ybeVar.X);
+                ybeVar2.N = ybeVar.N;
+                ybeVar2.M = ybeVar.M;
+                ybeVar.presentFragment(ybeVar2, true);
+                return;
         }
-        throw new ClassCastException();
     }
 }

@@ -1,42 +1,32 @@
 package defpackage;
+public final class zsd implements qhe {
+    public final byte a;
+    public final jud b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class zsd extends vb5 {
+    public zsd(jud judVar, byte b) {
+        this.a = b;
+        this.b = judVar;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Object obj) {
+        byte b = this.a;
+        jud judVar = this.b;
+        switch (b) {
+            case 0:
+                judVar.s1 = ((Float) obj).floatValue();
+                judVar.C0.invalidate();
+                judVar.f1();
+                return;
+            case 1:
+                judVar.a2 = (opc) obj;
+                judVar.Z1 = true;
+                judVar.u1(true);
+                judVar.Y1 = false;
+                return;
+            default:
+                judVar.g1((uj1) obj);
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        if (queryLocalInterface instanceof jud) {
-            return (jud) queryLocalInterface;
-        }
-        return new pqd(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
-    }
-
-    @Override
-    public final ng4[] f() {
-        return m5e.c;
-    }
-
-    @Override
-    public final int i() {
-        return 253600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
     }
 }

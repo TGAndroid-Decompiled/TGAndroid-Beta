@@ -1,77 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Handler;
-import android.os.RemoteCallbackList;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.d;
-import java.util.ArrayList;
-public class z97 {
-    public final MediaSession a;
-    public final d b;
-    public final MediaSessionCompat$Token c;
-    public final Object d = new Object();
-    public final RemoteCallbackList e = new RemoteCallbackList();
-    public PlaybackStateCompat f;
-    public ArrayList g;
-    public MediaMetadataCompat h;
-    public byte i;
-    public int j;
-    public y97 k;
-    public nb7 l;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class z97 {
+    public final tb7 a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final y97 e;
+    public final Bundle f;
 
-    public z97(Context context, String str) {
-        MediaSession a = a(context, str);
-        this.a = a;
-        d dVar = new d(this);
-        this.b = dVar;
-        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
-        a.setFlags(3);
+    public z97(tb7 tb7Var, int i, int i2, boolean z, y97 y97Var, Bundle bundle) {
+        this.a = tb7Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = y97Var;
+        this.f = bundle;
     }
 
-    public MediaSession a(Context context, String str) {
-        return new MediaSession(context, str);
-    }
-
-    public final y97 b() {
-        y97 y97Var;
-        synchronized (this.d) {
-            y97Var = this.k;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof z97)) {
+            return false;
         }
-        return y97Var;
+        if (this == obj) {
+            return true;
+        }
+        z97 z97Var = (z97) obj;
+        y97 y97Var = z97Var.e;
+        y97 y97Var2 = this.e;
+        if (y97Var2 == null && y97Var == null) {
+            return this.a.equals(z97Var.a);
+        }
+        return Objects.equals(y97Var2, y97Var);
     }
 
-    public nb7 c() {
-        nb7 nb7Var;
-        synchronized (this.d) {
-            nb7Var = this.l;
-        }
-        return nb7Var;
+    public final int hashCode() {
+        return Objects.hash(this.e, this.a);
     }
 
-    public final void d(y97 y97Var, Handler handler) {
-        x97 x97Var;
-        synchronized (this.d) {
-            this.k = y97Var;
-            MediaSession mediaSession = this.a;
-            if (y97Var == null) {
-                x97Var = null;
-            } else {
-                x97Var = (x97) y97Var.e;
-            }
-            mediaSession.setCallback(x97Var, handler);
-            if (y97Var != null) {
-                y97Var.c0(this, handler);
-            }
-        }
-    }
-
-    public void e(nb7 nb7Var) {
-        synchronized (this.d) {
-            this.l = nb7Var;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
+        tb7 tb7Var = this.a;
+        sb.append(tb7Var.a.a);
+        sb.append(", uid=");
+        return ayb.j(sb, tb7Var.a.c, "}");
     }
 }

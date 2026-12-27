@@ -1,18 +1,23 @@
 package defpackage;
-public final class bnc extends rh3 {
-    public final onc F;
 
-    public bnc(onc oncVar) {
-        this.F = oncVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class bnc extends zmc {
+    public int count;
+
+    @Override
+    public final String getName() {
+        return "messages.savedDialogsNotModified";
     }
 
     @Override
-    public final void O() {
-        this.F.b.invalidate();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final void P(vo9 vo9Var) {
-        this.F.b.invalidate();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1071681560);
+        outputSerializedData.writeInt32(this.count);
     }
 }

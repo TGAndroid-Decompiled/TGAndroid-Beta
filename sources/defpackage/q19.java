@@ -1,34 +1,14 @@
 package defpackage;
-
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class q19 extends xia {
-    public final ym7 i2;
-    public final oia[] j2;
-    public final PremiumPreviewFragment k2;
-
-    public q19(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, z6c z6cVar, int i2, ym7 ym7Var, oia[] oiaVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, z6cVar, i2);
-        this.k2 = premiumPreviewFragment;
-        this.i2 = ym7Var;
-        this.j2 = oiaVarArr;
-    }
-
+public final class q19 extends d39 {
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.i2.a(l, num);
-        oia oiaVar = this.j2[0];
-        if (oiaVar != null) {
-            this.k2.y0 = null;
-            oiaVar.dismiss();
+    public final void setOffset(float f) {
+        boolean z;
+        if (f == 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
+        setAutoPlayEnabled(z);
+        super.setOffset(f);
     }
 }

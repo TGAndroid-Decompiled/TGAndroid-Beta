@@ -1,17 +1,15 @@
 package defpackage;
-public final class t7f implements k68 {
-    public static final t7f a = new Object();
+public final class t7f implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    static {
-        bxb.w(u9e.i(tbe.class, new lae(1)));
+    public t7f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t7f.run():void");
     }
 }

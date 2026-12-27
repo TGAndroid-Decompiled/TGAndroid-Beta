@@ -1,17 +1,34 @@
 package defpackage;
-public final class xoe implements k68 {
-    public static final xoe a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)));
+import android.view.View;
+import java.util.ArrayList;
+public abstract class xoe {
+    public void b(View view, int i, int i2) {
+        ri7 ri7Var = (ri7) view;
+        ri7Var.i();
+        ri7Var.l(false);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public boolean c(int i) {
+        return false;
+    }
+
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

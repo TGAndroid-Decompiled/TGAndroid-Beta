@@ -1,44 +1,17 @@
 package defpackage;
-public final class v7g {
-    public final m4g a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class v7g implements t68 {
+    public static final v7g a = new Object();
 
-    public v7g(m4g m4gVar, String str, Object[] objArr) {
-        this.a = m4gVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            } else {
-                this.d = i | (charAt2 << i3);
-                return;
-            }
-        }
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        if ((i & 4) == 4) {
-            return 3;
-        }
-        return 2;
+        throw new ClassCastException();
     }
 }

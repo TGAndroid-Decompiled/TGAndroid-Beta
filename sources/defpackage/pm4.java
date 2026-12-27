@@ -1,16 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class pm4 extends FrameLayout {
-    public f8b a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class pm4 implements ve {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public f8b getSubtitleTextView() {
-        return this.a;
+    public pm4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                an.x1(editTextBoldCursor);
+                return;
+            case 1:
+                an.x1(editTextBoldCursor);
+                return;
+            case 2:
+                an.x1(editTextBoldCursor);
+                return;
+            case 3:
+                an.x1(editTextBoldCursor);
+                return;
+            case 4:
+                an.x1(editTextBoldCursor);
+                return;
+            default:
+                an.x1(editTextBoldCursor);
+                return;
+        }
     }
 }

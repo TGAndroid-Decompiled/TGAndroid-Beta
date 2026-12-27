@@ -1,15 +1,52 @@
 package defpackage;
-public final class dae {
-    static {
-        int i = j6e.a;
-        Class cls = c6e.a;
-        if (cls != null) {
-            try {
-                j6e j6eVar = (j6e) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
+
+import android.content.Context;
+import android.view.MotionEvent;
+public final class dae extends oo9 {
+    public final kae i3;
+    public final nae j3;
+
+    public dae(nae naeVar, Context context, kae kaeVar) {
+        super(context, null);
+        this.j3 = naeVar;
+        this.i3 = kaeVar;
+    }
+
+    @Override
+    public final boolean L0(float f) {
+        if (f >= an.M(58.0f) + this.j3.I) {
+            return true;
         }
-        int i2 = j6e.a;
+        return false;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.j3.J = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean d = this.i3.d(this, motionEvent);
+        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.j3.P != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.j3.L) {
+            super.requestLayout();
+        }
     }
 }

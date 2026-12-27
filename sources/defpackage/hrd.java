@@ -1,4 +1,8 @@
 package defpackage;
-public abstract class hrd {
-    public static final bq a = new bq("Fpnv.API", new k46((byte) 1), new Object());
+
+import java.util.HashSet;
+public interface hrd {
+    void addColorKeys(HashSet hashSet);
+
+    void updateColors();
 }

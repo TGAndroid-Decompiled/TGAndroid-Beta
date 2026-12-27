@@ -1,142 +1,71 @@
 package defpackage;
-public final class xy6 extends dqd {
-    public final boolean l;
-    public final kbc m;
-    public final ibc n;
-    public vy6 o;
-    public uy6 p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
 
-    public xy6(nj0 nj0Var, boolean z) {
-        super(nj0Var);
-        boolean z2;
-        if (z && nj0Var.j()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.l = z2;
-        this.m = new kbc();
-        this.n = new ibc();
-        lbc h = nj0Var.h();
-        if (h != null) {
-            this.o = new vy6(h, null, null);
-            this.s = true;
-            return;
-        }
-        this.o = new vy6(new wy6(nj0Var.i()), kbc.p, vy6.h);
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+public final class xy6 {
+    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
+    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
+    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
+    public final ArrayList a = new ArrayList(0);
+    public ju5 b = new ju5("", 0, Collections.EMPTY_MAP, null);
+    public boolean c;
+    public boolean d;
+
+    public xy6(ceh cehVar, vqh vqhVar) {
     }
 
-    @Override
-    public final void A(defpackage.lbc r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy6.A(lbc):void");
-    }
-
-    @Override
-    public final void B() {
-        if (!this.l) {
-            this.q = true;
-            y(null, this.k);
-        }
-    }
-
-    @Override
-    public final uy6 c(qc7 qc7Var, z63 z63Var, long j) {
+    public static Map a(yxd yxdVar) {
         boolean z;
-        uy6 uy6Var = new uy6(qc7Var, z63Var, j);
-        if (uy6Var.d == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.q(z);
-        nj0 nj0Var = this.k;
-        uy6Var.d = nj0Var;
-        if (this.r) {
-            Object obj = qc7Var.a;
-            if (this.o.g != null && obj.equals(vy6.h)) {
-                obj = this.o.g;
+        u00 u00Var = yxdVar.m;
+        int i = u00Var.a;
+        if (i > 0) {
+            HashMap hashMap = new HashMap(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 < u00Var.a) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    String str = u00Var.c[i2];
+                    String str2 = u00Var.b[i2];
+                    if (str == null) {
+                        str = "";
+                    }
+                    ?? obj = new Object();
+                    if (str2 != null) {
+                        obj.a = str2.trim();
+                        if (str2.length() != 0) {
+                            obj.b = str;
+                            obj.c = u00Var;
+                            i2++;
+                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
+                        } else {
+                            po6.j("String must not be empty");
+                            return null;
+                        }
+                    } else {
+                        po6.j("Object must not be null");
+                        return null;
+                    }
+                } else {
+                    return DesugarCollections.unmodifiableMap(hashMap);
+                }
             }
-            uy6Var.a(qc7Var.a(obj));
-            return uy6Var;
-        }
-        this.p = uy6Var;
-        if (!this.q) {
-            this.q = true;
-            y(null, nj0Var);
-        }
-        return uy6Var;
-    }
-
-    public final boolean D(long j) {
-        uy6 uy6Var = this.p;
-        int b = this.o.b(uy6Var.a.a);
-        if (b == -1) {
-            return false;
-        }
-        vy6 vy6Var = this.o;
-        ibc ibcVar = this.n;
-        vy6Var.f(b, ibcVar, false);
-        long j2 = ibcVar.d;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            j = Math.max(0L, j2 - 1);
-        }
-        uy6Var.h = j;
-        return true;
-    }
-
-    @Override
-    public final boolean a(d67 d67Var) {
-        return this.k.a(d67Var);
-    }
-
-    @Override
-    public final void o(u67 u67Var) {
-        uy6 uy6Var = (uy6) u67Var;
-        if (uy6Var.e != null) {
-            nj0 nj0Var = uy6Var.d;
-            nj0Var.getClass();
-            nj0Var.o(uy6Var.e);
-        }
-        if (u67Var == this.p) {
-            this.p = null;
-        }
-    }
-
-    @Override
-    public final void q() {
-        this.r = false;
-        this.q = false;
-        super.q();
-    }
-
-    @Override
-    public final void t(d67 d67Var) {
-        bcc bccVar;
-        if (this.s) {
-            vy6 vy6Var = this.o;
-            lbc lbcVar = vy6Var.e;
-            if (lbcVar instanceof bcc) {
-                bccVar = new bcc(((bcc) lbcVar).e, d67Var);
-            } else {
-                bccVar = new bcc(lbcVar, d67Var);
-            }
-            this.o = new vy6(bccVar, vy6Var.f, vy6Var.g);
         } else {
-            this.o = new vy6(new wy6(d67Var), kbc.p, vy6.h);
+            return Collections.EMPTY_MAP;
         }
-        this.k.t(d67Var);
     }
 
-    @Override
-    public final qc7 z(qc7 qc7Var) {
-        Object obj = qc7Var.a;
-        Object obj2 = this.o.g;
-        if (obj2 != null && obj2.equals(obj)) {
-            obj = vy6.h;
-        }
-        return qc7Var.a(obj);
+    public final void b(java.lang.Appendable r17, java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy6.b(java.lang.Appendable, java.lang.String):void");
     }
 }

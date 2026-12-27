@@ -1,10 +1,8 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class ew0 {
-    public final ArrayList[] a = {new ArrayList(), new ArrayList(), new ArrayList()};
-    public final boolean[] b = new boolean[3];
-    public final String[] c = new String[3];
-    public final boolean[] d = new boolean[3];
-    public final boolean[] e = new boolean[3];
+    public String a;
+    public long b;
+    public String c;
+    public long d;
+    public long e;
 }

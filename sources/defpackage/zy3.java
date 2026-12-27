@@ -1,18 +1,10 @@
 package defpackage;
+public final class zy3 {
+    public final int a;
+    public final int b;
 
-import java.util.concurrent.TimeUnit;
-public enum zy3 {
-    NANOSECONDS(TimeUnit.NANOSECONDS),
-    MICROSECONDS(TimeUnit.MICROSECONDS),
-    MILLISECONDS(TimeUnit.MILLISECONDS),
-    SECONDS(TimeUnit.SECONDS),
-    MINUTES(TimeUnit.MINUTES),
-    HOURS(TimeUnit.HOURS),
-    DAYS(TimeUnit.DAYS);
-    
-    public final TimeUnit a;
-
-    zy3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+    public zy3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

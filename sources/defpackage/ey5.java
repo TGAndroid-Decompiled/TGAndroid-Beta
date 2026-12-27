@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class ey5 implements at7 {
-    public final String a;
-
-    public ey5(String str) {
-        this.a = str;
+public final class ey5 extends sb5 {
+    @Override
+    public final ig4[] f() {
+        return vqf.c;
     }
 
     @Override
-    public final gx4 a() {
-        return null;
+    public final boolean p() {
+        return true;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return this.a;
-    }
-
-    @Override
-    public void b(j67 j67Var) {
+    public final boolean x() {
+        return true;
     }
 }

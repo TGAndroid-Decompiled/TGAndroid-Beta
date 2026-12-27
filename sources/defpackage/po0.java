@@ -1,79 +1,138 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class po0 extends mo0 {
-    public final z6c s;
+import android.graphics.Bitmap;
+import android.graphics.RecordingCanvas;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
+import android.view.View;
+import java.util.ArrayList;
+import javax.microedition.khronos.egl.EGLContext;
+public final class po0 {
+    public boolean a;
+    public final View b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final Object f;
+    public EGLContext g;
+    public final Object h;
+    public int i;
+    public zub j;
+    public Object k;
+    public Object l;
+    public uo0 m;
+    public final xk0 n;
+    public Bitmap o;
+    public int p;
 
-    public po0(z6c z6cVar, z6c z6cVar2) {
-        super(z6cVar);
-        this.s = z6cVar2;
-    }
-
-    @Override
-    public final int A1() {
-        z6c z6cVar = this.s;
-        if (d7c.h1(z6cVar)) {
-            return d7c.u0(d7c.ra, z6cVar);
+    public po0(View view) {
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.h = new Object();
+        this.n = new xk0(0, new f00(this, (byte) 16));
+        this.p = 0;
+        this.b = view;
+        if (view.isAttachedToWindow()) {
+            arrayList.clear();
+            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
+                arrayList.add(0, view2);
+                if (!(view2.getParent() instanceof View)) {
+                    break;
+                }
+            }
         }
-        return a(this.b);
+        view.addOnAttachStateChangeListener(new ke(this, (byte) 3));
     }
 
-    @Override
-    public final int E0() {
-        int a = a(this.d);
-        z6c z6cVar = this.s;
-        if (d7c.h1(z6cVar) && Color.alpha(d7c.u0(d7c.qa, z6cVar)) != 0) {
-            return 0;
+    public final void a(EGLContext eGLContext) {
+        synchronized (this.f) {
+            if (this.g == null) {
+                this.g = eGLContext;
+            }
         }
-        return a;
     }
 
-    @Override
-    public final float b() {
-        if (d7c.h1(this.s)) {
-            return cn.O(1.0f);
+    public final Bitmap b() {
+        Bitmap bitmap;
+        uo0 uo0Var = this.m;
+        if (uo0Var == null) {
+            return this.o;
         }
-        return this.r;
-    }
-
-    @Override
-    public final float c() {
-        if (d7c.h1(this.s)) {
-            return cn.O(2.25f);
+        synchronized (uo0Var.n) {
+            if (!uo0Var.q) {
+                bitmap = null;
+            } else {
+                bitmap = uo0Var.p;
+            }
         }
-        return this.n;
-    }
-
-    @Override
-    public final int j0() {
-        int a = a(this.c);
-        z6c z6cVar = this.s;
-        if (d7c.h1(z6cVar) && Color.alpha(d7c.u0(d7c.qa, z6cVar)) != 0) {
-            return 0;
+        if (bitmap == null) {
+            return this.o;
         }
-        return a;
+        return bitmap;
     }
 
-    @Override
-    public final float k1() {
-        return cn.O(0.6f);
-    }
-
-    @Override
-    public final int l1() {
-        z6c z6cVar = this.s;
-        if (d7c.h1(z6cVar)) {
-            return d7c.u0(d7c.sa, z6cVar);
+    public final boolean c() {
+        if (this.l != null) {
+            return true;
         }
-        return 0;
+        return false;
     }
 
-    @Override
-    public final int x0() {
-        z6c z6cVar = this.s;
-        if (d7c.h1(z6cVar)) {
-            return d7c.u0(d7c.qa, z6cVar);
+    public final void d() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((to0) obj).b.invalidate();
         }
-        return 0;
+        ArrayList arrayList2 = this.e;
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((Runnable) obj2).run();
+        }
+    }
+
+    public final void e() {
+        uo0 uo0Var = this.m;
+        if (uo0Var != null) {
+            synchronized (uo0Var.n) {
+                uo0Var.q = false;
+            }
+        }
+    }
+
+    public final void f(Bitmap bitmap, boolean z) {
+        int i = this.p;
+        this.p = i + 1;
+        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
+    }
+
+    public final void g(zub zubVar, Object obj) {
+        this.j = zubVar;
+        this.k = obj;
+        this.i = -14737633;
+        if (obj != null && Build.VERSION.SDK_INT >= 31) {
+            RenderNode renderNode = (RenderNode) obj;
+            RenderNode renderNode2 = new RenderNode("blurRenderNode");
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(an.M(35.0f), an.M(35.0f), Shader.TileMode.CLAMP));
+            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
+            RecordingCanvas beginRecording = renderNode2.beginRecording();
+            beginRecording.drawColor(-14737633);
+            beginRecording.drawRenderNode(renderNode);
+            renderNode2.endRecording();
+            this.l = renderNode2;
+            return;
+        }
+        this.l = null;
     }
 }

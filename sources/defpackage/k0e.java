@@ -1,5 +1,36 @@
 package defpackage;
-public abstract class k0e {
-    public static final a36 a = new a36("REMOVED_TASK", (byte) 2);
-    public static final a36 b = new a36("CLOSED_EMPTY", (byte) 2);
+public enum k0e extends u0e {
+    public k0e() {
+        super("BeforeDoctypeSystemIdentifier", 61);
+    }
+
+    @Override
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    pyd pydVar = u0e.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            eydVar.m(this);
+                            eydVar.c = u0e.G0;
+                            return;
+                        }
+                        eydVar.l(this);
+                        eydVar.j();
+                        eydVar.c = pydVar;
+                        return;
+                    }
+                    eydVar.m(this);
+                    eydVar.j();
+                    eydVar.c = pydVar;
+                    return;
+                }
+                eydVar.c = u0e.E0;
+                return;
+            }
+            eydVar.c = u0e.D0;
+        }
+    }
 }

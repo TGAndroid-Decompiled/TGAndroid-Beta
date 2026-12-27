@@ -1,12 +1,38 @@
 package defpackage;
-public interface md1 {
-    void C(String str);
 
-    void J0(nv7 nv7Var);
+import org.telegram.messenger.camera.CameraView;
+public final class md1 implements Runnable {
+    public final byte a;
+    public final CameraView.CameraGLThread b;
 
-    boolean L(String str, fd1 fd1Var);
+    public md1(CameraView.CameraGLThread cameraGLThread, byte b) {
+        this.a = b;
+        this.b = cameraGLThread;
+    }
 
-    void onDismiss();
-
-    String v0();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        CameraView.CameraGLThread cameraGLThread = this.b;
+        switch (b) {
+            case 0:
+                cameraGLThread.lambda$onDraw$4();
+                return;
+            case 1:
+                cameraGLThread.lambda$onDraw$5();
+                return;
+            case 2:
+                cameraGLThread.lambda$new$0();
+                return;
+            case 3:
+                cameraGLThread.lambda$new$1();
+                return;
+            case 4:
+                cameraGLThread.lambda$new$2();
+                return;
+            default:
+                cameraGLThread.lambda$new$3();
+                return;
+        }
+    }
 }

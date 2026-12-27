@@ -1,50 +1,32 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class rcc extends zh0 {
-    public final byte i;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class rcc extends x9c {
+    public ArrayList<TLRPC.MessageExtendedMedia> extended_media;
+    public int msg_id;
+    public TLRPC.Peer peer;
 
-    public rcc(byte b) {
-        this.i = b;
-    }
-
-    public static void m(int i, ByteBuffer byteBuffer) {
-        int floatToIntBits;
-        float f = (float) (i * 4.656612875245797E-10d);
-        if (Float.isNaN(f)) {
-            floatToIntBits = 0;
-        } else {
-            floatToIntBits = Float.floatToIntBits(f);
-        }
-        byteBuffer.putInt(floatToIntBits);
+    @Override
+    public final String getName() {
+        return "updateMessageExtendedMedia";
     }
 
     @Override
-    public final d50 a(d50 d50Var) {
-        switch (this.i) {
-            case 0:
-                int i = d50Var.c;
-                if (swc.P(i)) {
-                    if (i != 4) {
-                        return new d50(d50Var.a, d50Var.b, 4);
-                    }
-                    return d50.e;
-                }
-                throw new g50(d50Var);
-            default:
-                int i2 = d50Var.c;
-                if (swc.P(i2)) {
-                    if (i2 != 2) {
-                        return new d50(d50Var.a, d50Var.b, 2);
-                    }
-                    return d50.e;
-                }
-                throw new g50(d50Var);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.extended_media = Vector.deserialize(inputSerializedData, new ald((byte) 6), z);
     }
 
     @Override
-    public final void f(java.nio.ByteBuffer r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rcc.f(java.nio.ByteBuffer):void");
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-710666460);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        Vector.serialize(outputSerializedData, this.extended_media);
     }
 }

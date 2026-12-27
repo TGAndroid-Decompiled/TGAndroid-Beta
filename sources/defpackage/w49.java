@@ -1,34 +1,48 @@
 package defpackage;
+public final class w49 implements noe {
+    public int a = 0;
+    public byte b;
+    public final y49 c;
 
-import android.os.Handler;
-public final class w49 implements kg6 {
-    public static final w49 r = new w49();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final mg6 f = new mg6(this);
-    public final uo8 h = new uo8(this, (byte) 26);
-    public final ap8 n = new ap8(this, (byte) 5);
+    public w49(y49 y49Var) {
+        this.c = y49Var;
+    }
 
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(ag6.ON_RESUME);
-                this.c = false;
-                return;
+    @Override
+    public final void a(int i) {
+        int i2 = this.a;
+        y49 y49Var = this.c;
+        ?? r2 = y49Var.H;
+        if (i2 == 0) {
+            if (i <= r2) {
+                y49Var.n = (byte) 1;
+            } else {
+                y49Var.n = (byte) 2;
             }
-            Handler handler = this.e;
-            handler.getClass();
-            handler.removeCallbacks(this.h);
+            y49Var.b();
+        } else if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
         }
     }
 
     @Override
-    public final mg6 m() {
-        return this.f;
+    public final void b(float f, int i, int i2) {
+        y49 y49Var = this.c;
+        y49Var.y = i;
+        y49Var.x = f;
+        y49Var.d();
+    }
+
+    @Override
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            y49 y49Var = this.c;
+            y49Var.n = b;
+            y49Var.b();
+        }
     }
 }

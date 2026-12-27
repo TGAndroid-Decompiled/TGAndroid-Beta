@@ -1,67 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
-public final class yzc {
-    public final Context a;
-    public boolean b;
-    public vzc c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class yzc extends TLMethod {
+    public long background_emoji_id;
+    public TLRPC.InputChannel channel;
+    public int color;
+    public int flags;
+    public boolean for_profile;
 
-    public yzc(Context context) {
-        this.a = context;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && this.g != 0.0f && surface.isValid()) {
-            this.g = 0.0f;
-            g2b.x(this.e, 0.0f);
+    @Override
+    public final String getName() {
+        return "channels.updateColor";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-659933583);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.color);
         }
-    }
-
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT >= 30 && (surface = this.e) != null && this.i != Integer.MIN_VALUE && surface.isValid()) {
-            if (this.d) {
-                float f2 = this.f;
-                if (f2 != -1.0f) {
-                    f = f2 * this.h;
-                    if (!z || this.g != f) {
-                        this.g = f;
-                        g2b.x(this.e, f);
-                    }
-                    return;
-                }
-            }
-            f = 0.0f;
-            if (!z) {
-            }
-            this.g = f;
-            g2b.x(this.e, f);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.background_emoji_id);
         }
     }
 }

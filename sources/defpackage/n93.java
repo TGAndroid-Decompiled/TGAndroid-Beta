@@ -1,24 +1,78 @@
 package defpackage;
 
-import java.util.List;
-public final class n93 {
-    public static final e81 c = new e81(new n61((byte) 2), gy7.b);
-    public static final n93 d;
-    public static final String e;
-    public static final String f;
-    public final zp9 a;
-    public final long b;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
+public final class n93 extends DataSetObserver {
+    public final byte a;
+    public final Object b;
 
-    static {
-        zv4 zv4Var = x06.b;
-        d = new n93(0L, zp9.e);
-        String str = swc.a;
-        e = "0";
-        f = "1";
+    public n93(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public n93(long j, List list) {
-        this.a = x06.x(c, list);
-        this.b = j;
+    @Override
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                izb izbVar = (izb) obj;
+                izbVar.a = true;
+                izbVar.notifyDataSetChanged();
+                return;
+            case 1:
+                sk6 sk6Var = (sk6) obj;
+                if (sk6Var.S.isShowing()) {
+                    sk6Var.f();
+                    return;
+                }
+                return;
+            case 2:
+                e99 e99Var = (e99) obj;
+                ProfileActivity profileActivity = e99Var.n;
+                int realCount = profileActivity.r0.getRealCount();
+                if (profileActivity.E0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.Q.I) {
+                    profileActivity.E0 = (byte) 1;
+                }
+                e99Var.a(false);
+                e99Var.b(1.0f);
+                if (profileActivity.u0 != null) {
+                    if (profileActivity.W0.y()) {
+                        an.i3(new d99(e99Var, (byte) 0), 500L);
+                        return;
+                    } else {
+                        e99Var.c();
+                        return;
+                    }
+                }
+                return;
+            default:
+                ((poe) obj).f();
+                return;
+        }
+    }
+
+    @Override
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                izb izbVar = (izb) obj;
+                izbVar.a = false;
+                izbVar.notifyDataSetInvalidated();
+                return;
+            case 1:
+                ((sk6) obj).dismiss();
+                return;
+            case 2:
+            default:
+                super.onInvalidated();
+                return;
+            case 3:
+                ((poe) obj).f();
+                return;
+        }
     }
 }

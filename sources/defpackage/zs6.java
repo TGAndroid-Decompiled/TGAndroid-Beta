@@ -1,56 +1,60 @@
 package defpackage;
-
-import org.telegram.messenger.Utilities;
 public final class zs6 implements Runnable {
     public final byte a;
-    public final ct6 b;
+    public final bt6 b;
 
-    public zs6(ct6 ct6Var, byte b) {
+    public zs6(bt6 bt6Var, byte b) {
         this.a = b;
-        this.b = ct6Var;
+        this.b = bt6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = 1;
-        ct6 ct6Var = this.b;
+        int i = 0;
+        bt6 bt6Var = this.b;
         switch (b) {
             case 0:
-                n7 n7Var = ct6Var.c;
-                n7Var.requestFocus();
-                String str = ct6Var.O;
-                if (str != null && str.length() > 1) {
-                    String obj = n7Var.getText().toString();
-                    int length = obj.length();
-                    int i2 = 0;
-                    while (i2 < length && obj.charAt(i2) <= ' ') {
-                        i2++;
-                    }
-                    int length2 = ct6Var.O.length() + i2;
-                    if (length2 < 0 || length2 >= obj.length() || obj.charAt(length2) != ' ') {
-                        i = 0;
-                    }
-                    n7Var.setSelection(Utilities.j(length2 + i, obj.length(), 0), n7Var.getText().length());
+                tj9 tj9Var = bt6Var.e;
+                tj9Var.getAnimatedDrawable().J(0, false, false);
+                tj9Var.d();
+                gs6 gs6Var = bt6Var.a;
+                if (gs6Var != null) {
+                    gs6Var.f[0].requestFocus();
                     return;
                 }
-                n7Var.setSelection(0, n7Var.getText().length());
                 return;
             case 1:
-                ct6Var.p(true);
-                return;
+                bt6Var.x = false;
+                while (true) {
+                    wo2[] wo2VarArr = bt6Var.a.f;
+                    if (i < wo2VarArr.length) {
+                        wo2VarArr[i].B(0.0f);
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
             case 2:
-                ct6Var.n(false);
+                bt6Var.postDelayed(new zs6(bt6Var, (byte) 3), 150L);
+                zs6 zs6Var = bt6Var.y;
+                bt6Var.removeCallbacks(zs6Var);
+                bt6Var.postDelayed(zs6Var, 3000L);
+                bt6Var.x = true;
                 return;
             default:
-                n7 n7Var2 = ct6Var.c;
-                if (n7Var2 != null) {
-                    n7Var2.requestFocus();
-                    n7Var2.setSelection(n7Var2.length());
-                    cn.I3(n7Var2);
-                    return;
+                gs6 gs6Var2 = bt6Var.a;
+                gs6Var2.e = false;
+                gs6Var2.f[0].requestFocus();
+                while (true) {
+                    wo2[] wo2VarArr2 = gs6Var2.f;
+                    if (i < wo2VarArr2.length) {
+                        wo2VarArr2[i].B(0.0f);
+                        i++;
+                    } else {
+                        return;
+                    }
                 }
-                return;
         }
     }
 }

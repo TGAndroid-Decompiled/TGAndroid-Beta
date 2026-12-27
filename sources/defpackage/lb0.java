@@ -1,71 +1,87 @@
 package defpackage;
-public final class lb0 extends g43 {
-    public final int a;
+public final class lb0 extends o43 {
+    public final long a;
     public final String b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final int g;
-    public final String h;
-    public final String i;
+    public final nb0 c;
+    public final xb0 d;
+    public final yb0 e;
+    public final cc0 f;
 
-    public lb0(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
-        this.a = i;
+    public lb0(long j, String str, nb0 nb0Var, xb0 xb0Var, yb0 yb0Var, cc0 cc0Var) {
+        this.a = j;
         this.b = str;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.g = i3;
-        this.h = str2;
-        this.i = str3;
+        this.c = nb0Var;
+        this.d = xb0Var;
+        this.e = yb0Var;
+        this.f = cc0Var;
+    }
+
+    public final kb0 a() {
+        ?? obj = new Object();
+        obj.b = this.a;
+        obj.c = this.b;
+        obj.d = this.c;
+        obj.e = this.d;
+        obj.f = this.e;
+        obj.g = this.f;
+        obj.a = (byte) 1;
+        return obj;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof g43) {
-            lb0 lb0Var = (lb0) ((g43) obj);
-            if (this.a == lb0Var.a && this.b.equals(lb0Var.b) && this.c == lb0Var.c && this.d == lb0Var.d && this.e == lb0Var.e && this.f == lb0Var.f && this.g == lb0Var.g && this.h.equals(lb0Var.h) && this.i.equals(lb0Var.i)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof o43) {
+                lb0 lb0Var = (lb0) ((o43) obj);
+                if (this.a == lb0Var.a && this.b.equals(lb0Var.b) && this.c.equals(lb0Var.c) && this.d.equals(lb0Var.d)) {
+                    yb0 yb0Var = lb0Var.e;
+                    yb0 yb0Var2 = this.e;
+                    if (yb0Var2 == null) {
+                        if (yb0Var != null) {
+                            return false;
+                        }
+                    } else if (!yb0Var2.equals(yb0Var)) {
+                        return false;
+                    }
+                    cc0 cc0Var = lb0Var.f;
+                    cc0 cc0Var2 = this.f;
+                    if (cc0Var2 == null) {
+                        if (cc0Var == null) {
+                            return true;
+                        }
+                        return false;
+                    } else if (cc0Var2.equals(cc0Var)) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int i;
-        long j = this.d;
-        long j2 = this.e;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.f) {
-            i = 1231;
+        int hashCode;
+        long j = this.a;
+        int hashCode2 = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
+        int i = 0;
+        yb0 yb0Var = this.e;
+        if (yb0Var == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = yb0Var.hashCode();
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.g) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode();
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        cc0 cc0Var = this.f;
+        if (cc0Var != null) {
+            i = cc0Var.hashCode();
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Device{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", cores=");
-        sb.append(this.c);
-        sb.append(", ram=");
-        sb.append(this.d);
-        sb.append(", diskSpace=");
-        sb.append(this.e);
-        sb.append(", simulator=");
-        sb.append(this.f);
-        sb.append(", state=");
-        sb.append(this.g);
-        sb.append(", manufacturer=");
-        sb.append(this.h);
-        sb.append(", modelClass=");
-        return y50.k(sb, this.i, "}");
+        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
     }
 }

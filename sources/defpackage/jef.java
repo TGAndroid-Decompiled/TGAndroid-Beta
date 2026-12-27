@@ -1,17 +1,16 @@
 package defpackage;
-public final class jef implements k68 {
-    public static final jef a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class jef extends lnd {
+    public final knd d;
+
+    public jef(knd kndVar, ig4[] ig4VarArr, boolean z, int i) {
+        super(ig4VarArr, z, i);
+        this.d = kndVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void c(sb5 sb5Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(sb5Var, taskCompletionSource);
     }
 }

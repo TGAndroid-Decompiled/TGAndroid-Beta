@@ -1,29 +1,18 @@
 package defpackage;
+public final class lsa extends q13 {
+    public Object a;
+    public final msa b;
+    public int c;
 
-import org.telegram.ui.SessionsActivity;
-public final class lsa implements Runnable {
-    public final byte a;
-    public final SessionsActivity b;
-    public final boolean c;
-
-    public lsa(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    public lsa(msa msaVar, q13 q13Var) {
+        super(q13Var);
+        this.b = msaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.x0(z);
-                return;
-            default:
-                sessionsActivity.x0(z);
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.a(this);
     }
 }

@@ -1,20 +1,23 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class qtc extends ni0 {
-    public ByteBuffer d;
-
-    static {
-        Logger.getLogger(qtc.class.getName());
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qtc extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    public final String getName() {
+        return "account.resetNotifySettings";
     }
 
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-612493497);
     }
 }

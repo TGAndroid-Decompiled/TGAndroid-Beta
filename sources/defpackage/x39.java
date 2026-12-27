@@ -1,23 +1,211 @@
 package defpackage;
-public final class x39 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public x39(jwa jwaVar, jv6 jv6Var, int i, byte b) {
-        this.a = b;
-        this.b = jwaVar;
-        this.c = jv6Var;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class x39 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public lo2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new o50((byte) 4));
+
+    public x39(uz1 uz1Var, uz1 uz1Var2) {
+    }
+
+    public static String b(String str) {
+        if (str == null) {
+            return "";
+        }
+        String lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        char c = 65535;
+        switch (lowerCase.hashCode()) {
+            case 3104:
+                if (lowerCase.equals("c#")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 3261:
+                if (lowerCase.equals("fc")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 96515:
+                if (lowerCase.equals("c++")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 101379:
+                if (lowerCase.equals("fif")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 3561037:
+                if (lowerCase.equals("tl-b")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                return "csharp";
+            case 1:
+                return "func";
+            case 2:
+                return "cpp";
+            case 3:
+                return "fift";
+            case 4:
+                return "tlb";
+            default:
+                return lowerCase;
+        }
+    }
+
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
+            }
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        lo2 a = uz1.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            mk4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    mk4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    mk4.g(e, true);
+                    return false;
+                }
+            }
+            return false;
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x39.run():void");
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (it.hasNext()) {
+                    ArrayList arrayList = (ArrayList) it.next();
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((w39) obj).a = null;
+                    }
+                } else {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new s39(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+            }
+        }
     }
 
-    public x39(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void d(v39 v39Var, us4 us4Var) {
+        t39 t39Var = new t39(v39Var, us4Var);
+        long j = t39Var.b;
+        if (j <= 8388608) {
+            LinkedHashMap linkedHashMap = this.c;
+            linkedHashMap.put(v39Var, t39Var);
+            this.e += j;
+            while (true) {
+                if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                this.e -= ((t39) entry.getValue()).b;
+                linkedHashMap.remove(entry.getKey());
+            }
+        }
+    }
+
+    public final w39 e(String str, String str2, u39 u39Var) {
+        if (str != null) {
+            v39 v39Var = new v39(str, b(str2));
+            ?? obj = new Object();
+            obj.a = u39Var;
+            synchronized (this.a) {
+                if (!this.f) {
+                    ArrayList arrayList = (ArrayList) this.d.get(v39Var);
+                    if (arrayList != null) {
+                        arrayList.add(obj);
+                        return obj;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    arrayList2.add(obj);
+                    this.d.put(v39Var, arrayList2);
+                    this.b.execute(new wi8(this, v39Var, (byte) 28));
+                    return obj;
+                }
+                throw new IllegalStateException("Service is closed");
+            }
+        }
+        throw null;
     }
 }

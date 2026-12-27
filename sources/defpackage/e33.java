@@ -1,58 +1,49 @@
 package defpackage;
 
-import java.util.Timer;
-import java.util.TimerTask;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-public final class e33 extends TimerTask {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class e33 implements co9 {
+    public final krd a;
+    public final Context b;
+    public final h33 c;
 
-    public e33(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public e33(h33 h33Var, krd krdVar, Context context) {
+        this.c = h33Var;
+        this.a = krdVar;
+        this.b = context;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                try {
-                    ((Timer) ((w62) this.c).h).cancel();
-                    ((w62) this.c).h = null;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-                Utilities.g.b(new yz2((w62) this.c, (String) this.b, (byte) 3));
-                return;
-            case 1:
-                a56 a56Var = (a56) this.c;
-                try {
-                    a56Var.f.cancel();
-                    a56Var.f = null;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                }
-                cn.g3(new z46(this, (String) this.b, (byte) 0));
-                return;
-            case 2:
-                synchronized (((MediaController) this.c).u1) {
-                    cn.g3(new ht6(this, (qh7) this.b, (byte) 17));
-                }
-                return;
-            default:
-                ez2 ez2Var = (ez2) this.c;
-                try {
-                    ez2Var.n.cancel();
-                    ez2Var.n = null;
-                } catch (Exception e3) {
-                    rk4.g(e3, true);
-                }
-                ez2Var.getClass();
-                cn.g3(new qy9(ez2Var, (String) this.b, (byte) 19));
-                return;
+    public final void e(int i, View view) {
+        TLRPC.TL_help_country tL_help_country;
+        h33 h33Var = this.c;
+        mz4 mz4Var = h33Var.b2;
+        HashMap hashMap = h33Var.d2;
+        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) h33Var.X1.G(i - 1).H) == null) {
+            return;
         }
+        boolean z = false;
+        if (hashMap.containsKey(tL_help_country.iso2)) {
+            mz4Var.c((cp5) hashMap.remove(tL_help_country.iso2));
+        } else {
+            int size = hashMap.size();
+            int i2 = h33Var.g2;
+            if (size >= i2) {
+                w50.w(qo6.a0(null, null, 2131746676, Integer.valueOf(i2)), new x51(h33Var.h2, this.a), 2131624084, 36);
+                return;
+            }
+            cp5 cp5Var = new cp5(this.b, tL_help_country);
+            cp5Var.setOnClickListener(new b33(h33Var, (byte) 4));
+            mz4Var.a(cp5Var);
+            hashMap.put(tL_help_country.iso2, cp5Var);
+            z = true;
+        }
+        if (view instanceof ala) {
+            ((ala) view).c(z, true);
+        }
+        h33Var.X1.O(true);
+        h33Var.Y1.c(hashMap.size(), true);
     }
 }

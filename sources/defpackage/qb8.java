@@ -2,67 +2,32 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
 import android.view.View;
-public final class qb8 extends un9 implements r28 {
-    private Path i3;
-    public my2 j3;
+public final class qb8 extends View {
+    public final Paint a;
+    public float b;
 
     public qb8(Context context) {
-        super(context, null);
-        this.i3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new bi6());
-        setAdapter(new zn9());
-        setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
-        setClipToPadding(false);
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(an.M(2.0f));
     }
 
     @Override
-    public final Integer d1(int i) {
-        return 285212671;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + an.M(an.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + an.M(an.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + an.M(an.V1(-5.33f, 0.0f, this.b)), paint);
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.L5) {
-            getAdapter().f();
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        my2 my2Var = this.j3;
-        if (my2Var != null) {
-            my2Var.accept(this.i3);
-            canvas.save();
-            canvas.clipPath(this.i3);
-        }
-        super.draw(canvas);
-        if (this.j3 != null) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v28.e().b(this, v28.L5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v28.e().n(this, v28.L5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(16.0f) + (cn.M(48.0f) * Math.min(ob8.a().size(), 6)), 1073741824));
-    }
-
-    public void setMaskProvider(my2 my2Var) {
-        this.j3 = my2Var;
+    public void setProgress(float f) {
+        this.b = f;
         invalidate();
     }
 }

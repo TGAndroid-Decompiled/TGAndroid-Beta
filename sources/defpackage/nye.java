@@ -1,17 +1,14 @@
 package defpackage;
-public final class nye implements k68 {
-    public static final nye a = new Object();
+public final class nye {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public nye(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

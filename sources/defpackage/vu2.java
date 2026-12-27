@@ -1,82 +1,133 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.HashSet;
-public final class vu2 {
-    public String a = null;
-    public final HashSet b;
-    public final HashSet c;
-    public byte d;
-    public boolean e;
-    public kv2 f;
-    public final HashSet g;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.window.OnBackInvokedDispatcher;
+import java.lang.reflect.Field;
+public final class vu2 implements cg6 {
+    public static byte c = 0;
+    public static Field d;
+    public static Field e;
+    public static Field f;
+    public final byte a;
+    public av2 b;
 
-    public vu2(Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(eh9.a(cls));
-        for (Class cls2 : clsArr) {
-            vjf.a(cls2, "Null interface");
-            this.b.add(eh9.a(cls2));
+    public vu2(av2 av2Var, byte b) {
+        this.a = b;
+        this.b = av2Var;
+    }
+
+    @Override
+    public final void b(fg6 fg6Var, vf6 vf6Var) {
+        View view = null;
+        switch (this.a) {
+            case 0:
+                if (vf6Var == vf6.ON_STOP) {
+                    Window window = this.b.getWindow();
+                    if (window != null) {
+                        view = window.peekDecorView();
+                    }
+                    if (view != null) {
+                        view.cancelPendingInputEvents();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                if (vf6Var == vf6.ON_DESTROY) {
+                    this.b.b.c = null;
+                    if (!this.b.isChangingConfigurations()) {
+                        this.b.f().a();
+                    }
+                    yu2 yu2Var = this.b.r;
+                    av2 av2Var = yu2Var.d;
+                    av2Var.getWindow().getDecorView().removeCallbacks(yu2Var);
+                    av2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(yu2Var);
+                    return;
+                }
+                return;
+            case 2:
+                av2 av2Var2 = this.b;
+                if (av2Var2.f == null) {
+                    xu2 xu2Var = (xu2) av2Var2.getLastNonConfigurationInstance();
+                    if (xu2Var != null) {
+                        av2Var2.f = xu2Var.a;
+                    }
+                    if (av2Var2.f == null) {
+                        av2Var2.f = new coe();
+                    }
+                }
+                av2Var2.d.b(this);
+                return;
+            case 3:
+                if (vf6Var == vf6.ON_CREATE && Build.VERSION.SDK_INT >= 33) {
+                    a88 a88Var = this.b.n;
+                    OnBackInvokedDispatcher a = wu2.a((av2) fg6Var);
+                    a88Var.getClass();
+                    a.getClass();
+                    a88Var.e = a;
+                    a88Var.b(a88Var.g);
+                    return;
+                }
+                return;
+            default:
+                if (vf6Var == vf6.ON_DESTROY) {
+                    if (c == 0) {
+                        try {
+                            c = (byte) 2;
+                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
+                            e = declaredField;
+                            declaredField.setAccessible(true);
+                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
+                            f = declaredField2;
+                            declaredField2.setAccessible(true);
+                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
+                            d = declaredField3;
+                            declaredField3.setAccessible(true);
+                            c = (byte) 1;
+                        } catch (NoSuchFieldException unused) {
+                        }
+                    }
+                    if (c == 1) {
+                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
+                        try {
+                            Object obj = d.get(inputMethodManager);
+                            if (obj != null) {
+                                synchronized (obj) {
+                                    try {
+                                        try {
+                                            View view2 = (View) e.get(inputMethodManager);
+                                            if (view2 != null) {
+                                                if (!view2.isAttachedToWindow()) {
+                                                    try {
+                                                        f.set(inputMethodManager, null);
+                                                        inputMethodManager.isActive();
+                                                    } catch (IllegalAccessException unused2) {
+                                                    }
+                                                }
+                                            }
+                                        } catch (IllegalAccessException unused3) {
+                                        }
+                                    } catch (ClassCastException unused4) {
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        } catch (IllegalAccessException unused5) {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    public final void a(dl3 dl3Var) {
-        if (!this.b.contains(dl3Var.a)) {
-            this.c.add(dl3Var);
-        } else {
-            to6.k("Components are not allowed to depend on interfaces they themselves provide.");
-        }
-    }
-
-    public final wu2 b() {
-        boolean z;
-        if (this.f != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            String str = this.a;
-            HashSet hashSet = new HashSet(this.b);
-            HashSet hashSet2 = new HashSet(this.c);
-            byte b = this.d;
-            boolean z2 = this.e;
-            return new wu2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
-        }
-        qac.g("Missing required property: factory.");
-        return null;
-    }
-
-    public final void c(int i) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            this.d = i;
-        } else {
-            qac.g("Instantiation type has already been set.");
-        }
-    }
-
-    public vu2(eh9 eh9Var, eh9... eh9VarArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(eh9Var);
-        for (eh9 eh9Var2 : eh9VarArr) {
-            vjf.a(eh9Var2, "Null interface");
-        }
-        Collections.addAll(this.b, eh9VarArr);
+    public vu2() {
+        this.a = (byte) 4;
     }
 }

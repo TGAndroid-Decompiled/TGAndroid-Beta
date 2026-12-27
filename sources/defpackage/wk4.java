@@ -1,23 +1,22 @@
 package defpackage;
-public final class wk4 implements Runnable {
-    public final zk4 a;
-    public final long b;
-    public final int c;
-    public final byte d;
-    public final String e;
-    public final boolean f;
 
-    public wk4(zk4 zk4Var, long j, int i, int i2, String str, int i3) {
-        this.a = zk4Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
-        this.f = i3;
+import java.io.FileInputStream;
+public final class wk4 extends q13 {
+    public Object a;
+    public FileInputStream b;
+    public Object c;
+    public final xk4 d;
+    public int e;
+
+    public wk4(xk4 xk4Var, q13 q13Var) {
+        super(q13Var);
+        this.d = xk4Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk4.run():void");
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return xk4.a(this.d, this);
     }
 }

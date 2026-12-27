@@ -1,43 +1,50 @@
 package defpackage;
-public final class mx2 extends y31 {
-    public final w31 J;
 
-    public mx2(int i, w31 w31Var) {
-        super(i);
-        this.J = w31Var;
-        if (w31Var != w31.a) {
-            if (i >= 1) {
-                return;
-            }
-            wfa.n(pl4.p(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
+import android.os.Bundle;
+public final class mx2 {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final int a;
+    public final int b;
+    public final String c;
+    public final int d;
+    public final Bundle e;
+
+    static {
+        String str = ghe.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+    }
+
+    public mx2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
+        this.a = i2;
+        this.b = i3;
+        this.c = str;
+        this.d = i4;
+        this.e = bundle;
+    }
+
+    public static mx2 a(Bundle bundle) {
+        int i2 = bundle.getInt(f, 0);
+        int i3 = bundle.getInt(j, 0);
+        String string = bundle.getString(g);
+        string.getClass();
+        String str = h;
+        i4h.f(bundle.containsKey(str));
+        int i4 = bundle.getInt(str);
+        Bundle bundle2 = bundle.getBundle(i);
+        int i5 = bundle.getInt(k, 0);
+        if (bundle2 == null) {
+            bundle2 = Bundle.EMPTY;
         }
-        String b = ip9.a(y31.class).b();
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
-    }
-
-    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mx2.G(java.lang.Object, boolean):java.lang.Object");
-    }
-
-    @Override
-    public final Object a(v13 v13Var, Object obj) {
-        if (!(G(obj, true) instanceof rm1)) {
-            return etc.a;
-        }
-        throw n();
-    }
-
-    @Override
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override
-    public final boolean u() {
-        if (this.J == w31.b) {
-            return true;
-        }
-        return false;
+        return new mx2(i2, i3, string, i4, bundle2, i5);
     }
 }

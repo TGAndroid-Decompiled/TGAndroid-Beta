@@ -1,6 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public interface bxc {
-    Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bxc extends TLMethod {
+    public TLRPC.InputUser bot;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "bots.canSendMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(324662502);
+        this.bot.serializeToStream(outputSerializedData);
+    }
 }

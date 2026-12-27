@@ -1,25 +1,36 @@
 package defpackage;
-public final class wfb implements Runnable {
-    public final byte a;
-    public final xfb b;
-    public final long c;
 
-    public wfb(xfb xfbVar, long j, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wfb implements RequestDelegate {
+    public final byte a;
+    public final sgb b;
+
+    public wfb(sgb sgbVar, byte b) {
         this.a = b;
-        this.b = xfbVar;
-        this.c = j;
+        this.b = sgbVar;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        xfb xfbVar = this.b;
+        sgb sgbVar = this.b;
         switch (b) {
             case 0:
-                xfbVar.q.c0(xfbVar.b, xfbVar.c, this.c, true, true, xfbVar.n);
+                an.h3(new xeb(sgbVar, tLObject, (byte) 1));
+                return;
+            case 1:
+                an.h3(new xeb(sgbVar, tLObject, (byte) 2));
+                return;
+            case 2:
+                an.h3(new xeb(sgbVar, tLObject, (byte) 3));
+                return;
+            case 3:
+                an.h3(new xeb(sgbVar, tLObject, (byte) 4));
                 return;
             default:
-                xfbVar.q.c0(xfbVar.b, xfbVar.c, this.c, true, true, xfbVar.n);
+                an.h3(new xeb(sgbVar, tLObject, (byte) 0));
                 return;
         }
     }

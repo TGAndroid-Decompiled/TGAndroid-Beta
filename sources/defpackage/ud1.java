@@ -1,4 +1,12 @@
 package defpackage;
-public interface ud1 {
-    void cancel();
+
+import android.os.CancellationSignal;
+public abstract class ud1 {
+    public static void a(CancellationSignal cancellationSignal) {
+        cancellationSignal.cancel();
+    }
+
+    public static CancellationSignal b() {
+        return new CancellationSignal();
+    }
 }

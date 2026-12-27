@@ -1,212 +1,185 @@
 package defpackage;
 
-import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class y0a extends o0a {
-    public static Paint j0;
-    public final TL_iv.pageBlockMap c0;
-    public final ImageReceiver d0;
-    public final int e0;
-    public final int f0;
-    public final int g0;
-    public boolean h0;
-    public Drawable i0;
-
-    public y0a(s1a s1aVar, Rect rect, int i, TL_iv.pageBlockMap pageblockmap) {
-        super(s1aVar, rect, i);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d0 = imageReceiver;
-        this.c0 = pageblockmap;
-        imageReceiver.C1 = true;
-        int i2 = pageblockmap.w;
-        i2 = i2 <= 0 ? 100 : i2;
-        int i3 = pageblockmap.h;
-        int i4 = i3 > 0 ? i3 : 100;
-        int i5 = this.c;
-        int max = (int) ((i5 / Math.max(1, i2)) * i4);
-        Point point = cn.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i5 = (int) ((max2 / Math.max(1, i4)) * i2);
-            max = max2;
+import org.telegram.tgnet.tl.TL_keyboard;
+public abstract class y0a {
+    public static ArrayList a(int i, ArrayList arrayList) {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            b((TL_iv.PageBlock) obj, linkedHashSet);
         }
-        this.e0 = i5;
-        this.f0 = max;
-        float f = i5;
-        float f2 = max;
-        imageReceiver.h0(0.0f, 0.0f, f, f2);
-        s1a s1aVar2 = this.a;
-        if (pageblockmap.geo == null) {
-            return;
-        }
-        int i6 = s1aVar2.a;
-        int i7 = cq7.w1(i6).k3;
-        this.g0 = i7;
-        float f3 = cn.p;
-        int i8 = (int) (f / f3);
-        int i9 = (int) (f2 / f3);
-        int i10 = pageblockmap.zoom;
-        int i11 = i10 <= 0 ? 15 : i10;
-        TLRPC.GeoPoint geoPoint = pageblockmap.geo;
-        if (i7 == 2) {
-            imageReceiver.c0(tz5.p(bkd.b(geoPoint, i8, i9, i11, Math.min(2, (int) Math.ceil(f3)))), null, null, null, s1aVar2.b, 0);
-        } else {
-            imageReceiver.d0(cn.f0(i6, geoPoint.lat, geoPoint._long, i8, i9, true, i11, -1), null, null, null, 0L);
-        }
-    }
-
-    @Override
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.f0 + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        return L();
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        return rect.left + this.e0 + rect.right;
-    }
-
-    @Override
-    public final void U() {
-        View view = this.b0;
-        ImageReceiver imageReceiver = this.d0;
-        imageReceiver.o0(view);
-        imageReceiver.H();
-    }
-
-    @Override
-    public final void W() {
-        this.d0.J();
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        int i;
-        Canvas canvas2;
-        View view;
-        Paint paint = j0;
-        if (paint == null) {
-            paint = new Paint(1);
-            j0 = paint;
-        }
-        int i2 = d7c.af;
-        s1a s1aVar = this.a;
-        paint.setColor(d7c.u0(i2, s1aVar.D));
-        boolean R = R();
-        boolean C = s1aVar.C();
-        int i3 = 0;
-        if (!R && !C) {
-            i = s1aVar.S;
-        } else {
-            i = 0;
-        }
-        if (!R && !C) {
-            i3 = s1aVar.T;
-        }
-        ImageReceiver imageReceiver = this.d0;
-        int i4 = this.f0;
-        int i5 = this.e0;
-        if (C) {
-            RectF rectF = cn.P;
-            rectF.set(0.0f, 0.0f, i5, i4);
-            canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), j0);
-            imageReceiver.p0(cn.M(12.0f));
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.drawRect(-i, 0.0f, i5 + i3, i4, j0);
-        }
-        Drawable drawable = d7c.M4[s1aVar.D() ? 1 : 0];
-        if (drawable != null) {
-            int intrinsicWidth = drawable.getIntrinsicWidth();
-            int intrinsicHeight = drawable.getIntrinsicHeight();
-            int i6 = (i5 - intrinsicWidth) / 2;
-            int i7 = (i4 - intrinsicHeight) / 2;
-            drawable.setBounds(i6, i7, intrinsicWidth + i6, intrinsicHeight + i7);
-            drawable.draw(canvas2);
-        }
-        imageReceiver.h0(-i, 0.0f, i + i5 + i3, i4);
-        imageReceiver.g(canvas2);
-        if (this.g0 == 2 && imageReceiver.D()) {
-            Drawable drawable2 = this.i0;
-            if (drawable2 == null && (view = this.b0) != null) {
-                drawable2 = view.getContext().getDrawable(2131231656).mutate();
-                this.i0 = drawable2;
-            }
-            if (drawable2 != null) {
-                int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
-                int intrinsicHeight2 = (int) (this.i0.getIntrinsicHeight() * 0.8f);
-                int i8 = (i5 - intrinsicWidth2) / 2;
-                int i9 = (i4 / 2) - intrinsicHeight2;
-                this.i0.setAlpha((int) (imageReceiver.l1 * 255.0f));
-                this.i0.setBounds(i8, i9, intrinsicWidth2 + i8, intrinsicHeight2 + i9);
-                this.i0.draw(canvas2);
+        ArrayList arrayList2 = new ArrayList(linkedHashSet.size());
+        kq7 w1 = kq7.w1(i);
+        Iterator it = linkedHashSet.iterator();
+        while (it.hasNext()) {
+            Long l = (Long) it.next();
+            l.getClass();
+            TLRPC.User b2 = w1.b2(l);
+            if (b2 != null) {
+                TLRPC.InputUser u1 = w1.u1(b2);
+                if (!(u1 instanceof TLRPC.TL_inputUserEmpty)) {
+                    arrayList2.add(u1);
+                }
             }
         }
+        return arrayList2;
     }
 
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        boolean z;
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        Rect rect = this.b;
-        float f = x - rect.left;
-        float y = motionEvent.getY() - rect.top;
-        if (f >= 0.0f && f <= this.e0 && y >= 0.0f && y <= this.f0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (actionMasked == 0) {
-            if (z) {
-                this.h0 = true;
-                return true;
+    public static void b(TL_iv.PageBlock pageBlock, LinkedHashSet linkedHashSet) {
+        ArrayList<TL_iv.pageTableCell> arrayList;
+        if (pageBlock != null) {
+            d(pageBlock.text, linkedHashSet);
+            k6c k6cVar = pageBlock.caption;
+            if (k6cVar != null) {
+                d(k6cVar.text, linkedHashSet);
+                d(k6cVar.credit, linkedHashSet);
             }
-        } else if (actionMasked == 1) {
-            if (this.h0) {
-                this.h0 = false;
-                if (z) {
-                    TL_iv.pageBlockMap pageblockmap = this.c0;
-                    if (pageblockmap.geo != null && (view = this.b0) != null) {
-                        view.playSoundEffect(0);
-                        try {
-                            TLRPC.GeoPoint geoPoint = pageblockmap.geo;
-                            double d = geoPoint.lat;
-                            double d2 = geoPoint._long;
-                            this.b0.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-                            return true;
-                        } catch (Exception e) {
-                            rk4.g(e, true);
-                            return true;
+            int i = 0;
+            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+                ArrayList<TL_keyboard.PageButton> arrayList2 = ((TL_iv.pageBlockButtonRow) pageBlock).buttons;
+                if (arrayList2 != null) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        TL_keyboard.PageButton pageButton = arrayList2.get(i);
+                        i++;
+                        TL_keyboard.PageButton pageButton2 = pageButton;
+                        if (pageButton2 != null) {
+                            TL_keyboard.InlineButtonType inlineButtonType = pageButton2.type;
+                            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                                long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
+                                if (j != 0) {
+                                    linkedHashSet.add(Long.valueOf(j));
+                                }
+                            }
+                            d(pageButton2.text, linkedHashSet);
                         }
                     }
                 }
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                d(((TL_iv.pageBlockBlockquote) pageBlock).caption, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                d(((TL_iv.pageBlockPullquote) pageBlock).caption, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
+                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
+                d(pageblockblockquoteblocks.caption, linkedHashSet);
+                c(pageblockblockquoteblocks.blocks, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+                d(pageblockdetails.title, linkedHashSet);
+                c(pageblockdetails.blocks, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockList) {
+                ArrayList<TL_iv.PageListItem> arrayList3 = ((TL_iv.pageBlockList) pageBlock).items;
+                if (arrayList3 != null) {
+                    int size2 = arrayList3.size();
+                    while (i < size2) {
+                        TL_iv.PageListItem pageListItem = arrayList3.get(i);
+                        i++;
+                        TL_iv.PageListItem pageListItem2 = pageListItem;
+                        if (pageListItem2 instanceof TL_iv.TL_pageListItemText) {
+                            d(((TL_iv.TL_pageListItemText) pageListItem2).text, linkedHashSet);
+                        } else if (pageListItem2 instanceof TL_iv.TL_pageListItemBlocks) {
+                            c(((TL_iv.TL_pageListItemBlocks) pageListItem2).blocks, linkedHashSet);
+                        }
+                    }
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
+                ArrayList<TL_iv.PageListOrderedItem> arrayList4 = ((TL_iv.pageBlockOrderedList) pageBlock).items;
+                if (arrayList4 != null) {
+                    int size3 = arrayList4.size();
+                    while (i < size3) {
+                        TL_iv.PageListOrderedItem pageListOrderedItem = arrayList4.get(i);
+                        i++;
+                        TL_iv.PageListOrderedItem pageListOrderedItem2 = pageListOrderedItem;
+                        if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemText) {
+                            d(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem2).text, linkedHashSet);
+                        } else if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemBlocks) {
+                            c(((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem2).blocks, linkedHashSet);
+                        }
+                    }
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
+                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
+                d(pageblocktable.title, linkedHashSet);
+                ArrayList<l6c> arrayList5 = pageblocktable.rows;
+                if (arrayList5 != null) {
+                    int size4 = arrayList5.size();
+                    int i2 = 0;
+                    while (i2 < size4) {
+                        l6c l6cVar = arrayList5.get(i2);
+                        i2++;
+                        l6c l6cVar2 = l6cVar;
+                        if (l6cVar2 != null && (arrayList = l6cVar2.cells) != null) {
+                            int size5 = arrayList.size();
+                            int i3 = 0;
+                            while (i3 < size5) {
+                                TL_iv.pageTableCell pagetablecell = arrayList.get(i3);
+                                i3++;
+                                TL_iv.pageTableCell pagetablecell2 = pagetablecell;
+                                if (pagetablecell2 != null) {
+                                    d(pagetablecell2.text, linkedHashSet);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
+                c(((TL_iv.pageBlockCollage) pageBlock).items, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
+                c(((TL_iv.pageBlockSlideshow) pageBlock).items, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockEmbedPost) {
+                c(((TL_iv.pageBlockEmbedPost) pageBlock).blocks, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockCover) {
+                b(((TL_iv.pageBlockCover) pageBlock).cover, linkedHashSet);
+            } else if (pageBlock instanceof TL_iv.pageBlockRelatedArticles) {
+                d(((TL_iv.pageBlockRelatedArticles) pageBlock).title, linkedHashSet);
             }
-        } else {
-            if (actionMasked == 3) {
-                this.h0 = false;
-            }
-            return this.h0;
         }
-        return false;
+    }
+
+    public static void c(ArrayList arrayList, LinkedHashSet linkedHashSet) {
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                b((TL_iv.PageBlock) obj, linkedHashSet);
+            }
+        }
+    }
+
+    public static void d(TL_iv.RichText richText, LinkedHashSet linkedHashSet) {
+        if (richText != null) {
+            if (richText instanceof TL_iv.textButton) {
+                TL_keyboard.InlineButtonType inlineButtonType = ((TL_iv.textButton) richText).type;
+                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
+                    long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
+                    if (j != 0) {
+                        linkedHashSet.add(Long.valueOf(j));
+                    }
+                }
+            } else if (richText instanceof TL_iv.textDiff) {
+                d(((TL_iv.textDiff) richText).old_text, linkedHashSet);
+            }
+            d(richText.text, linkedHashSet);
+            ArrayList<TL_iv.RichText> arrayList = richText.texts;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    TL_iv.RichText richText2 = arrayList.get(i);
+                    i++;
+                    d(richText2, linkedHashSet);
+                }
+            }
+        }
     }
 }

@@ -1,17 +1,29 @@
 package defpackage;
-public final class rte implements k68 {
-    public static final rte a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rte extends AnimatorListenerAdapter {
+    public final byte a;
+    public final tte b;
+
+    public rte(tte tteVar, byte b) {
+        this.a = b;
+        this.b = tteVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tte tteVar = this.b;
+        switch (b) {
+            case 0:
+                tteVar.r = 0;
+                tteVar.invalidate();
+                return;
+            default:
+                tteVar.s = 0;
+                tteVar.invalidate();
+                return;
         }
-        throw new ClassCastException();
     }
 }

@@ -1,19 +1,14 @@
 package defpackage;
-public final class tv4 extends w13 {
-    public Object a;
-    public int b;
-    public final at4 c;
-    public qv4 d;
-
-    public tv4(at4 at4Var, v13 v13Var) {
-        super(v13Var);
-        this.c = at4Var;
-    }
+public final class tv4 extends q13 {
+    public zp9 a;
+    public rv4 b;
+    public Object c;
+    public int d;
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.e(null, this);
+        this.c = obj;
+        this.d |= Integer.MIN_VALUE;
+        return vug.b(null, this);
     }
 }

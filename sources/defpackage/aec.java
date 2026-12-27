@@ -1,17 +1,25 @@
 package defpackage;
-public enum aec extends hgc {
-    public aec() {
-        super("ScriptDataEndTagOpen", 17);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class aec extends x9c {
+    public ArrayList<i7c> quick_replies;
+
+    @Override
+    public final String getName() {
+        return "updateQuickReplies";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        if (mn1Var.o()) {
-            rdcVar.d(false);
-            rdcVar.c = hgc.L;
-            return;
-        }
-        rdcVar.h("</");
-        rdcVar.c = hgc.f;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.quick_replies = Vector.deserialize(inputSerializedData, new b1c((byte) 11), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-112784718);
+        Vector.serialize(outputSerializedData, this.quick_replies);
     }
 }

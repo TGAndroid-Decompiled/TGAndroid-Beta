@@ -1,17 +1,11 @@
 package defpackage;
-public final class kue implements k68 {
-    public static final kue a = new Object();
+public final class kue {
+    public String a;
+    public long b;
+    public long c = -1;
 
-    static {
-        bxb.w(bxb.p(uzd.class, new nyd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public kue(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

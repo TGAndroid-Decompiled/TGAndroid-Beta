@@ -1,47 +1,95 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.maps.model.LatLng;
-import java.util.ArrayList;
-public final class nm2 extends c4 {
-    public static final Parcelable.Creator<nm2> CREATOR = new q7e((byte) 2);
-    public LatLng a;
-    public double b;
-    public float c;
-    public int d;
-    public int e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public ArrayList r;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class nm2 implements noe {
+    public final byte a;
+    public int b;
+    public final View c;
+
+    public nm2(View view, byte b) {
+        this.a = b;
+        this.c = view;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 2, this.a, i);
-        double d = this.b;
-        nlf.q(parcel, 3, 8);
-        parcel.writeDouble(d);
-        float f = this.c;
-        nlf.q(parcel, 4, 4);
-        parcel.writeFloat(f);
-        int i2 = this.d;
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(i2);
-        int i3 = this.e;
-        nlf.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        float f2 = this.f;
-        nlf.q(parcel, 7, 4);
-        parcel.writeFloat(f2);
-        boolean z = this.h;
-        nlf.q(parcel, 8, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.n;
-        nlf.q(parcel, 9, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        nlf.p(parcel, 10, this.r);
-        nlf.s(parcel, r);
+    public final void a(int i) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                e99 e99Var = (e99) this.c;
+                ProfileActivity profileActivity = e99Var.n;
+                int k = profileActivity.r0.H0.k(i);
+                if (this.b != k) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                e99Var.a(z);
+                this.b = k;
+                if (profileActivity.u0 != null) {
+                    if (profileActivity.W0.y()) {
+                        an.i3(new d99(e99Var, (byte) 0), 500L);
+                        return;
+                    } else {
+                        e99Var.c();
+                        return;
+                    }
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        ea5 ea5Var;
+        byte b = this.a;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                if (i == ((la9) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                    d();
+                    return;
+                }
+                return;
+            default:
+                ea5Var = ((e) ((e99) view).n).glassEngine;
+                ea5Var.g();
+                return;
+        }
+    }
+
+    @Override
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    d();
+                }
+                this.b = i;
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void d() {
+        la9 la9Var = (la9) this.c;
+        if (la9Var.A0 != null) {
+            int currentItem = la9Var.getCurrentItem();
+            int k = la9Var.A0.k(currentItem) + la9Var.A0.j();
+            if (currentItem != k) {
+                la9Var.x(k, false);
+            }
+        }
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
     }
 }

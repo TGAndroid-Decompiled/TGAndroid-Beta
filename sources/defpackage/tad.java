@@ -1,37 +1,32 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class tad implements do2, SuccessContinuation, t8f, OnFailureListener {
-    public static final tad a = new Object();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class tad extends TLMethod {
+    public boolean exclude_featured;
+    private int flags;
+    public long hash;
+    public String q;
 
     @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return bmc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    public final String getName() {
+        return "messages.searchStickerSets";
     }
 
     @Override
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = w6a.h;
-        if (bundle != null && bundle.containsKey("google.messenger")) {
-            return Tasks.forResult(null);
-        }
-        return Tasks.forResult(bundle);
-    }
-
-    @Override
-    public final long u() {
-        return System.currentTimeMillis();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(896555914);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_featured);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.q);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

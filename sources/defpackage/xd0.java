@@ -1,10 +1,17 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.q;
-public final class xd0 extends q {
+import android.app.Activity;
+public final class xd0 extends fe0 {
+    public final wd0 T;
+
+    public xd0(ge0 ge0Var, Activity activity, wd0 wd0Var) {
+        super(ge0Var, activity);
+        this.T = wd0Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(300.0f), 1073741824));
+    public final void invalidate() {
+        super.invalidate();
+        this.T.invalidate();
     }
 }

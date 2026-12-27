@@ -1,14 +1,32 @@
 package defpackage;
-public final class b1d {
-    public final qs7 a;
-    public final long b;
-    public final int c;
-    public final long d;
 
-    public b1d(qs7 qs7Var, long j, int i, long j2) {
-        this.a = qs7Var;
-        this.b = j;
-        this.c = i;
-        this.d = j2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class b1d extends TLMethod {
+    private int flags;
+    public boolean revoke;
+    public boolean temporary;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_exportedNoPaidMessagesToken.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "contacts.exportNoPaidMessagesToken";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2084206930);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.temporary);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

@@ -1,5 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ej9 extends fj9 implements Serializable {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class ej9 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+    }
 }

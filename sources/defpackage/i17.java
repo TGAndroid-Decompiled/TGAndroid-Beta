@@ -1,88 +1,185 @@
 package defpackage;
 
-import android.util.Pair;
+import android.graphics.SurfaceTexture;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_reportMusicListen;
-public final class i17 {
-    public final int a;
-    public TLRPC.TL_inputDocument b;
-    public long c = -9223372036854775807L;
-    public final ArrayList d = new ArrayList();
-    public final q46 e = new q46(this, (byte) 28);
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
+public final class i17 implements ple {
+    public final byte a;
+    public final int b;
+    public final vh7 c;
+    public final MediaController d;
 
-    public i17(int i) {
-        this.a = i;
+    public i17(MediaController mediaController, int i, vh7 vh7Var, byte b) {
+        this.a = b;
+        this.d = mediaController;
+        this.b = i;
+        this.c = vh7Var;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            return;
-        }
-        d();
-        this.b = null;
-    }
-
-    public final long b() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        long j = 0;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Pair pair = (Pair) obj;
-            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
-        }
-        return j;
-    }
-
-    public final void c(long j, long j2) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
-                break;
-            }
-            i++;
-        }
-        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
-        int max = Math.max(0, i - 1);
-        while (max < arrayList.size() - 1) {
-            Pair pair = (Pair) arrayList.get(max);
-            int i2 = max + 1;
-            Pair pair2 = (Pair) arrayList.get(i2);
-            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
-                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
-                arrayList.remove(i2);
-            } else {
-                max = i2;
-            }
+    @Override
+    public final void onError(rle rleVar, Exception exc) {
+        switch (this.a) {
+            case 0:
+                mk4.g(exc, true);
+                return;
+            default:
+                return;
         }
     }
 
-    public final void d() {
-        cn.r(this.e);
-        if (this.b == null || b() < 3000) {
-            return;
+    @Override
+    public final void onRenderedFirstFrame() {
+        switch (this.a) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                MediaController mediaController = this.d;
+                mediaController.E();
+                gz gzVar = mediaController.P0;
+                if (gzVar != null && !gzVar.d) {
+                    mediaController.Q0 = true;
+                    gzVar.setDrawingReady(true);
+                    mediaController.R0.setTag(1);
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        TLMethod_messages_reportMusicListen tLMethod_messages_reportMusicListen = new TLMethod_messages_reportMusicListen();
-        tLMethod_messages_reportMusicListen.id = this.b;
-        tLMethod_messages_reportMusicListen.listened_duration = (int) Math.round(b() / 1000.0d);
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_messages_reportMusicListen, null);
-        this.c = -9223372036854775807L;
-        this.d.clear();
     }
 
-    public final void e(TLRPC.TL_inputDocument tL_inputDocument) {
-        cn.r(this.e);
-        if (tL_inputDocument.id == 0) {
-            tL_inputDocument = null;
+    @Override
+    public final void onSeekFinished(nl nlVar) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onSeekStarted(nl nlVar) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                MediaController mediaController = this.d;
+                if (i2 == mediaController.q0) {
+                    mediaController.F0(this.c, null, true, z, i);
+                    return;
+                }
+                return;
+            default:
+                MediaController mediaController2 = this.d;
+                ArrayList arrayList = mediaController2.V0;
+                if (i2 == mediaController2.q0) {
+                    vh7 vh7Var = this.c;
+                    if (i != 4 && ((i != 1 && i != 2) || !z || vh7Var.b0 < 0.999f)) {
+                        rle rleVar = mediaController2.m0;
+                        if (rleVar != null && mediaController2.x0 != 0.0f && (i == 3 || i == 1)) {
+                            mediaController2.m0.p0((int) (((float) rleVar.U()) * mediaController2.x0), false);
+                            mediaController2.x0 = 0.0f;
+                        }
+                    } else {
+                        vh7Var.b0 = 1.0f;
+                        e38.f(vh7Var.K1).k(151, Integer.valueOf(vh7Var.i1()), 0);
+                        if (!mediaController2.Y()) {
+                            if (!arrayList.isEmpty() && (arrayList.size() > 1 || !vh7.d5(vh7Var.k))) {
+                                mediaController2.S(true);
+                            } else {
+                                mediaController2.l(true, mediaController2.C(), vh7.d5(vh7Var.k), false);
+                            }
+                        }
+                    }
+                    if (mediaController2.m0 != null && fq.w()) {
+                        mediaController2.m0.s0(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        this.b = tL_inputDocument;
-        this.c = -9223372036854775807L;
-        this.d.clear();
+    }
+
+    @Override
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        switch (this.a) {
+            case 0:
+                if (this.d.I0 == null || !PhotoViewer.D0() || PhotoViewer.s0().V2 == null) {
+                    return false;
+                }
+                PhotoViewer.s0().W2 = surfaceTexture;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2;
+        switch (this.a) {
+            case 0:
+                if (i2 == 0) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = (i * f) / i2;
+                }
+                MediaController mediaController = this.d;
+                mediaController.S0 = f2;
+                gz gzVar = mediaController.P0;
+                if (gzVar != null) {
+                    gzVar.a(f2, 0);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void c() {
+    }
+
+    private final void b(nl nlVar) {
+    }
+
+    private final void d(nl nlVar) {
+    }
+
+    private final void e(nl nlVar) {
+    }
+
+    private final void f(nl nlVar) {
+    }
+
+    private final void g(nl nlVar) {
+    }
+
+    private final void h(nl nlVar) {
+    }
+
+    private final void i(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void j(SurfaceTexture surfaceTexture) {
+    }
+
+    private final void a(rle rleVar, Exception exc) {
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(nl nlVar) {
+        byte b = this.a;
+    }
+
+    private final void k(int i, int i2, float f, int i3) {
     }
 }

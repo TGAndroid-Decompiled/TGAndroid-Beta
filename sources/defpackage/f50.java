@@ -1,13 +1,25 @@
 package defpackage;
-public final class f50 {
-    public static final f50 d = new e50().a();
-    public final long a;
-    public final lbc b;
-    public final Object c;
 
-    public f50(e50 e50Var) {
-        this.a = e50Var.a;
-        this.b = (lbc) e50Var.b;
-        this.c = e50Var.c;
-    }
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public interface f50 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+
+    boolean c();
+
+    ByteBuffer d();
+
+    void e(d50 d50Var);
+
+    void f(ByteBuffer byteBuffer);
+
+    b50 g(b50 b50Var);
+
+    void h();
+
+    long i(long j);
+
+    boolean isActive();
+
+    void reset();
 }

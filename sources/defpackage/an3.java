@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class an3 implements Runnable {
+import org.telegram.tgnet.tl.TL_account;
+public final class an3 implements qhe {
     public final byte a;
-    public final bn3 b;
+    public final zp3 b;
 
-    public an3(bn3 bn3Var, byte b) {
+    public an3(zp3 zp3Var, byte b) {
         this.a = b;
-        this.b = bn3Var;
+        this.b = zp3Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        bn3 bn3Var = this.b;
+        zp3 zp3Var = this.b;
         switch (b) {
             case 0:
-                to3 to3Var = bn3Var.f0;
-                ValueAnimator valueAnimator = to3Var.n0;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                }
-                to3Var.o0 = null;
+                zp3Var.T1 = (Long) obj;
+                zp3Var.y5();
                 return;
             default:
-                bn3Var.x = false;
-                bn3Var.invalidate();
+                zp3Var.y4((TL_account.TL_birthday) obj);
                 return;
         }
     }

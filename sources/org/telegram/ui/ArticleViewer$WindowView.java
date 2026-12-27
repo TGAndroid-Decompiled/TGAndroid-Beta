@@ -21,7 +21,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
-public class ArticleViewer$WindowView extends FrameLayout implements w6c {
+public class ArticleViewer$WindowView extends FrameLayout implements hrd {
     public int H;
     public int I;
     public int J;
@@ -55,7 +55,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
         boolean z2;
         m mVar;
         o oVar = this.L;
-        sy syVar = oVar.O;
+        qy qyVar = oVar.O;
         if (oVar.z0 == null && !oVar.Y0 && oVar.T.getVisibility() != 0 && !oVar.T0.w()) {
             if (motionEvent != null && motionEvent.getAction() == 0 && !this.d && !this.c) {
                 this.b = motionEvent.getPointerId(0);
@@ -80,18 +80,18 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                     z2 = true;
                 }
                 this.K = z2;
-                if ((syVar == null || !syVar.L) && this.c && !this.d && max >= cn.d1(true, 0.4f) && Math.abs(max) / 3 > abs && this.K) {
+                if ((qyVar == null || !qyVar.L) && this.c && !this.d && max >= an.d1(true, 0.4f) && Math.abs(max) / 3 > abs && this.K) {
                     b(motionEvent);
                 } else if (this.d) {
                     oVar.d = null;
                     oVar.f = null;
                     if (this.e && (mVar = oVar.y0[0]) != null) {
                         mVar.setTranslationX(max);
-                    } else if (syVar != null) {
-                        syVar.M = max / getWidth();
-                        syVar.c.invalidate();
-                        syVar.u();
-                        syVar.r();
+                    } else if (qyVar != null) {
+                        qyVar.M = max / getWidth();
+                        qyVar.c.invalidate();
+                        qyVar.u();
+                        qyVar.r();
                     } else {
                         a aVar = oVar.k0;
                         float f = max;
@@ -108,7 +108,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                 velocityTracker2.computeCurrentVelocity(1000);
                 float xVelocity = this.s.getXVelocity();
                 float yVelocity = this.s.getYVelocity();
-                if ((syVar == null || !syVar.L) && !this.d && xVelocity >= 3500.0f && xVelocity > Math.abs(yVelocity)) {
+                if ((qyVar == null || !qyVar.L) && !this.d && xVelocity >= 3500.0f && xVelocity > Math.abs(yVelocity)) {
                     b(motionEvent);
                 }
                 if (this.d) {
@@ -118,8 +118,8 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                     } else {
                         view = oVar.k0;
                     }
-                    if (!z3 && syVar != null) {
-                        x = syVar.M * syVar.c.getWidth();
+                    if (!z3 && qyVar != null) {
+                        x = qyVar.M * qyVar.c.getWidth();
                     } else {
                         x = view.getX();
                     }
@@ -134,20 +134,20 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                         x = view.getMeasuredWidth() - x;
                         if (this.e) {
                             animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.y0[0], property, view.getMeasuredWidth()));
-                        } else if (syVar != null) {
-                            animatorSet.playTogether(syVar.l(1.0f));
+                        } else if (qyVar != null) {
+                            animatorSet.playTogether(qyVar.l(1.0f));
                         } else {
                             animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.k0, property, view.getMeasuredWidth()), ObjectAnimator.ofFloat(this, o.i1, view.getMeasuredWidth()));
                         }
                     } else if (this.e) {
                         animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.y0[0], property, 0.0f));
-                    } else if (syVar != null) {
-                        animatorSet.playTogether(syVar.l(0.0f));
+                    } else if (qyVar != null) {
+                        animatorSet.playTogether(qyVar.l(0.0f));
                     } else {
                         animatorSet.playTogether(ObjectAnimator.ofFloat(oVar.k0, property, 0.0f), ObjectAnimator.ofFloat(this, o.i1, 0.0f));
                     }
                     animatorSet.setDuration(Math.max((int) ((420.0f / view.getMeasuredWidth()) * x), 250));
-                    animatorSet.setInterpolator(k93.h);
+                    animatorSet.setInterpolator(d93.h);
                     animatorSet.addListener(new n(this, z));
                     animatorSet.start();
                     oVar.Y0 = true;
@@ -170,8 +170,8 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                     velocityTracker4.recycle();
                     this.s = null;
                 }
-                f5c f5cVar = oVar.T0;
-                if (f5cVar != null && !f5cVar.w()) {
+                qpd qpdVar = oVar.T0;
+                if (qpdVar != null && !qpdVar.w()) {
                     oVar.T0.e(false);
                 }
             }
@@ -184,27 +184,27 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.yl));
-        hashSet.add(Integer.valueOf(d7c.X5));
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.s6));
-        hashSet.add(Integer.valueOf(d7c.D6));
-        hashSet.add(Integer.valueOf(d7c.E6));
-        hashSet.add(Integer.valueOf(d7c.e6));
-        hashSet.add(Integer.valueOf(d7c.X6));
-        hashSet.add(Integer.valueOf(d7c.G6));
-        hashSet.add(Integer.valueOf(d7c.Fd));
+        hashSet.add(Integer.valueOf(ord.yl));
+        hashSet.add(Integer.valueOf(ord.X5));
+        hashSet.add(Integer.valueOf(ord.A6));
+        hashSet.add(Integer.valueOf(ord.s6));
+        hashSet.add(Integer.valueOf(ord.D6));
+        hashSet.add(Integer.valueOf(ord.E6));
+        hashSet.add(Integer.valueOf(ord.e6));
+        hashSet.add(Integer.valueOf(ord.X6));
+        hashSet.add(Integer.valueOf(ord.G6));
+        hashSet.add(Integer.valueOf(ord.Fd));
     }
 
     public final void b(MotionEvent motionEvent) {
-        vv vvVar;
+        tv tvVar;
         int color;
         this.c = false;
         this.d = true;
         this.n = (int) motionEvent.getX();
         o oVar = this.L;
         ArrayList arrayList = oVar.h0;
-        if (arrayList.size() > 1 && ((vvVar = oVar.l0) == null || (!vvVar.a0 && !vvVar.d0))) {
+        if (arrayList.size() > 1 && ((tvVar = oVar.l0) == null || (!tvVar.a0 && !tvVar.d0))) {
             this.e = true;
             this.h = oVar.N0;
             oVar.y0[1].setVisibility(0);
@@ -276,17 +276,17 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
         if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
             o oVar = this.L;
             boolean isFocused = oVar.l0.c0.isFocused();
-            vv vvVar = oVar.l0;
+            tv tvVar = oVar.l0;
             if (isFocused) {
-                vvVar.c0.clearFocus();
-                cn.x1(oVar.l0.c0);
+                tvVar.c0.clearFocus();
+                an.x1(oVar.l0.c0);
                 return true;
-            } else if (vvVar.f0.isFocused()) {
+            } else if (tvVar.f0.isFocused()) {
                 oVar.l0.f0.clearFocus();
-                cn.x1(oVar.l0.f0);
+                an.x1(oVar.l0.f0);
                 return true;
             } else if (oVar.s0) {
-                cn.x1(this);
+                an.x1(this);
                 return true;
             } else {
                 m mVar = oVar.y0[0];
@@ -310,7 +310,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
             motionEvent.offsetLocation(-oVar.k0.getX(), -oVar.k0.getY());
             return oVar.V0.h(motionEvent);
         }
-        q5c m = oVar.T0.m(getContext());
+        bqd m = oVar.T0.m(getContext());
         MotionEvent obtain = MotionEvent.obtain(motionEvent);
         obtain.offsetLocation(-oVar.k0.getX(), -oVar.k0.getY());
         if (!oVar.T0.w() || !oVar.T0.m(getContext()).onTouchEvent(obtain)) {
@@ -351,7 +351,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                 }
                 oVar.r0.setColor(((int) (min * 153.0f)) << 24);
                 canvas.drawRect(0.0f, 0.0f, i, getHeight(), oVar.r0);
-                float max = Math.max(0.0f, Math.min(f / cn.M(20.0f), 1.0f));
+                float max = Math.max(0.0f, Math.min(f / an.M(20.0f), 1.0f));
                 Drawable drawable = oVar.q0;
                 drawable.setBounds(i - drawable.getIntrinsicWidth(), view.getTop(), i, view.getBottom());
                 oVar.q0.setAlpha((int) (max * 255.0f));
@@ -482,12 +482,12 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
         if (oVar.X != null) {
             setMeasuredDimension(size, size2);
             WindowInsets windowInsets = oVar.X;
-            if (cn.y) {
-                int i3 = cn.q.y;
+            if (an.y) {
+                int i3 = an.q.y;
                 if (size2 > i3) {
                     size2 = i3;
                 }
-                size2 += cn.m;
+                size2 += an.m;
             }
             int systemWindowInsetBottom = size2 - windowInsets.getSystemWindowInsetBottom();
             size -= windowInsets.getSystemWindowInsetLeft() + windowInsets.getSystemWindowInsetRight();
@@ -506,7 +506,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
             setMeasuredDimension(size, size2);
         }
         if (oVar.O == null) {
-            if (size2 < cn.q.y - cn.M(100.0f)) {
+            if (size2 < an.q.y - an.M(100.0f)) {
                 z = true;
             } else {
                 z = false;
@@ -539,14 +539,14 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
         oVar.p0.setAlpha(i);
         oVar.B0.setAlpha(i);
         this.x = f;
-        gf6 gf6Var = oVar.Z0;
-        if (gf6Var != null) {
+        bf6 bf6Var = oVar.Z0;
+        if (bf6Var != null) {
             if (oVar.Z && f == 1.0f && this.w == 0.0f) {
                 z = true;
             } else {
                 z = false;
             }
-            gf6Var.b(z);
+            bf6Var.b(z);
         }
         invalidate();
     }
@@ -555,23 +555,23 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
         boolean z;
         this.w = f;
         o oVar = this.L;
-        gf6 gf6Var = oVar.Z0;
-        if (gf6Var != null) {
+        bf6 bf6Var = oVar.Z0;
+        if (bf6Var != null) {
             if (oVar.Z && this.x == 1.0f && f == 0.0f) {
                 z = true;
             } else {
                 z = false;
             }
-            gf6Var.b(z);
+            bf6Var.b(z);
         }
         invalidate();
     }
 
     @Override
     public final void updateColors() {
-        hy hyVar;
-        n01 n01Var;
-        m01 m01Var;
+        fy fyVar;
+        i01 i01Var;
+        h01 h01Var;
         Paint paint;
         int v0;
         int i;
@@ -580,13 +580,13 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
         m mVar2;
         m[] mVarArr;
         int i3;
-        cy cyVar;
+        zx zxVar;
         boolean z;
         HashSet hashSet = o.g1;
         o oVar = this.L;
-        sy syVar = oVar.O;
+        qy qyVar = oVar.O;
         try {
-            int v02 = d7c.v0(null, d7c.yl, false);
+            int v02 = ord.v0(null, ord.yl, false);
             m[] mVarArr2 = oVar.y0;
             if (mVarArr2 != null) {
                 int i4 = 0;
@@ -604,50 +604,50 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                             mVar3.y = v02;
                         }
                         mVar3.H = v02;
-                        if (mVar3.n && (cyVar = mVar3.r) != null) {
-                            if (cn.B(v02) <= 0.721f) {
+                        if (mVar3.n && (zxVar = mVar3.r) != null) {
+                            if (an.B(v02) <= 0.721f) {
                                 z = true;
                             } else {
                                 z = false;
                             }
-                            cyVar.b(z, false);
+                            zxVar.b(z, false);
                         }
                     }
                     i4++;
                 }
                 mVarArr2 = mVarArr;
             }
-            vv vvVar = oVar.l0;
-            if (vvVar != null) {
-                if (mVarArr2 != null && (mVar2 = mVarArr2[0]) != null && xwa.q0) {
+            tv tvVar = oVar.l0;
+            if (tvVar != null) {
+                if (mVarArr2 != null && (mVar2 = mVarArr2[0]) != null && pxa.q0) {
                     i = mVar2.getBackgroundColor();
                 } else {
                     i = v02;
                 }
-                vvVar.setMenuColors(i);
-                vv vvVar2 = oVar.l0;
+                tvVar.setMenuColors(i);
+                tv tvVar2 = oVar.l0;
                 m[] mVarArr3 = oVar.y0;
-                if (mVarArr3 != null && (mVar = mVarArr3[0]) != null && xwa.q0) {
+                if (mVarArr3 != null && (mVar = mVarArr3[0]) != null && pxa.q0) {
                     i2 = mVar.getActionBarColor();
                 } else {
                     i2 = v02;
                 }
-                vvVar2.d(i2, false);
+                tvVar2.d(i2, false);
             }
             Paint paint2 = oVar.p0;
             if (paint2 != null) {
                 paint2.setColor(v02);
             }
             if (oVar.D0 && (paint = oVar.C0) != null) {
-                if (syVar == null) {
-                    v0 = d7c.v0(null, d7c.U6, true);
+                if (qyVar == null) {
+                    v0 = ord.v0(null, ord.U6, true);
                 } else {
-                    v0 = d7c.v0(null, d7c.U6, false);
+                    v0 = ord.v0(null, ord.U6, false);
                 }
                 paint.setColor(v0);
             }
-            if (syVar != null && (n01Var = syVar.e) != null && (m01Var = n01Var.b) != null) {
-                cn.q3(m01Var, syVar.f());
+            if (qyVar != null && (i01Var = qyVar.e) != null && (h01Var = i01Var.b) != null) {
+                an.r3(h01Var, qyVar.f());
             }
             if (oVar.p0 != null && o.v1 != null) {
                 o.e0(oVar);
@@ -660,11 +660,11 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                         break;
                     }
                     m mVar4 = mVarArr4[i5];
-                    if (mVar4 != null && (hyVar = mVar4.b) != null) {
-                        for (int i6 = 0; i6 < hyVar.getChildCount(); i6++) {
-                            View childAt = hyVar.getChildAt(i6);
-                            if ((childAt instanceof tx) && ((tx) childAt).e != null) {
-                                ((tx) childAt).e.invalidate();
+                    if (mVar4 != null && (fyVar = mVar4.b) != null) {
+                        for (int i6 = 0; i6 < fyVar.getChildCount(); i6++) {
+                            View childAt = fyVar.getChildAt(i6);
+                            if ((childAt instanceof rx) && ((rx) childAt).e != null) {
+                                ((rx) childAt).e.invalidate();
                             }
                             childAt.invalidate();
                         }
@@ -677,7 +677,7 @@ public class ArticleViewer$WindowView extends FrameLayout implements w6c {
                 articleViewer$WindowView.invalidate();
             }
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 }

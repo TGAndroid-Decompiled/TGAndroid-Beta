@@ -1,17 +1,14 @@
 package defpackage;
-public final class bpe implements k68 {
-    public static final bpe a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)));
-    }
+import android.text.TextPaint;
+public final class bpe {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(ns5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kgc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final lgc b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class kgc extends hgc {
+    public int x;
+    public int y;
 
-    public kgc(lgc lgcVar, byte b) {
-        this.a = b;
-        this.b = lgcVar;
+    @Override
+    public final String getName() {
+        return "videoMessageTrackEventDataPipMove";
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lgc lgcVar = this.b;
-        switch (b) {
-            case 0:
-                lgcVar.b.s.setVisibility(8);
-                return;
-            default:
-                lgcVar.b.a.setVisibility(8);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.x = inputSerializedData.readInt32(z);
+        this.y = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-789430660);
+        outputSerializedData.writeInt32(this.x);
+        outputSerializedData.writeInt32(this.y);
     }
 }

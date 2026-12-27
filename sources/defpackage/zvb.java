@@ -1,4 +1,7 @@
 package defpackage;
-public final class zvb implements cf4 {
-    public final byte a;
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface zvb {
+    void k(Canvas canvas, RectF rectF, float f);
 }

@@ -1,35 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-public final class e74 extends ImageView {
-    public final n94 a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class e74 extends i54 {
+    public final TLRPC.StickerSet P1;
+    public final j94 Q1;
 
-    public e74(n94 n94Var, Context context) {
-        super(context);
-        this.a = n94Var;
+    public e74(j94 j94Var, e eVar, Context context, krd krdVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, krdVar, arrayList);
+        this.Q1 = j94Var;
+        this.P1 = stickerSet;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        o84 o84Var;
-        int action = motionEvent.getAction();
-        n94 n94Var = this.a;
-        if (action == 0) {
-            n94Var.T1 = true;
-            n94Var.U1 = false;
-            cn.h3(new l53(n94Var, 350, (byte) 6), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            n94Var.T1 = false;
-            if (!n94Var.U1 && (o84Var = n94Var.x1) != null && o84Var.l()) {
-                try {
-                    n94Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
+    public final void B0(boolean z) {
+        j94 j94Var = this.Q1;
+        ArrayList arrayList = j94Var.t1;
+        TLRPC.StickerSet stickerSet = this.P1;
+        if (z) {
+            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+                arrayList.add(Long.valueOf(stickerSet.id));
             }
+        } else {
+            arrayList.remove(Long.valueOf(stickerSet.id));
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+        j94Var.T();
+    }
+
+    @Override
+    public final void dismiss() {
+        this.Q1.y2 = false;
+        super.dismiss();
     }
 }

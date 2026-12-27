@@ -1,19 +1,20 @@
 package defpackage;
-public final class u5e extends ryd {
-    public final transient Object[] e;
-
-    public u5e(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u5e.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
+public final class u5e {
+    public ci3 a;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public boolean k;
+    public t5e m;
+    public boolean o;
+    public long p;
+    public boolean q;
+    public long[] f = new long[0];
+    public int[] g = new int[0];
+    public int[] h = new int[0];
+    public long[] i = new long[0];
+    public boolean[] j = new boolean[0];
+    public boolean[] l = new boolean[0];
+    public final te8 n = new te8();
 }

@@ -1,15 +1,40 @@
 package defpackage;
 
-import android.os.StrictMode;
-import java.util.concurrent.Callable;
-public abstract class ctf {
-    public static Object a(Callable callable) {
-        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
-        try {
-            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
-            return callable.call();
-        } finally {
-            StrictMode.setThreadPolicy(threadPolicy);
+import android.os.Handler;
+import android.os.Looper;
+import android.util.SparseArray;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class ctf implements OnCompleteListener, Runnable {
+    public static final lq9 d = new Handler(Looper.getMainLooper());
+    public static final SparseArray e = new SparseArray(2);
+    public static final AtomicInteger f = new AtomicInteger();
+    public int a;
+    public ezf b;
+    public Task c;
+
+    public final void a() {
+        if (this.c != null && this.b != null) {
+            e.delete(this.a);
+            d.removeCallbacks(this);
+            ezf ezfVar = this.b;
+            if (ezfVar != null) {
+                Task task = this.c;
+                int i = ezf.d;
+                ezfVar.a(task);
+            }
         }
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        this.c = task;
+        a();
+    }
+
+    @Override
+    public final void run() {
+        e.delete(this.a);
     }
 }

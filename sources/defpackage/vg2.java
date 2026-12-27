@@ -1,14 +1,13 @@
 package defpackage;
-public interface vg2 {
-    void a();
+public final class vg2 {
+    public int a;
+    public boolean b;
+    public long c;
 
-    void dismiss();
-
-    void q();
-
-    void r();
-
-    void w();
-
-    void x(int i);
+    public final boolean a() {
+        if (this.b && (System.currentTimeMillis() - this.c) / 1000 <= kq7.w1(mfe.w0).f3) {
+            return true;
+        }
+        return false;
+    }
 }

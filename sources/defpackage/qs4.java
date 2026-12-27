@@ -1,12 +1,23 @@
 package defpackage;
-public final class qs4 extends js {
-    public static final qs4 e;
 
-    static {
-        int[] iArr = new int[32];
-        for (int i = 0; i < 32; i++) {
-            iArr[i] = 5;
-        }
-        e = new js(iArr);
+import java.util.List;
+public final class qs4 extends oj0 {
+    @Override
+    public final int d() {
+        return 0;
+    }
+
+    @Override
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
+    }
+
+    @Override
+    public final void b(long j, long j2, long j3, List list, zz6[] zz6VarArr) {
     }
 }

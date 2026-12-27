@@ -1,192 +1,102 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.Arrays;
-import java.util.List;
-public abstract class rj0 implements le4 {
-    public static final wa g = new wa((byte) 7);
-    public final hlc a;
-    public final int b;
-    public final int[] c;
-    public final gx4[] d;
-    public final long[] e;
-    public int f;
+import java.io.Closeable;
+import java.nio.channels.WritableByteChannel;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public abstract class rj0 implements g03, Iterator, Closeable {
+    public static final qj0 c = new y1("eof ");
+    public h11 a;
+    public ArrayList b;
 
-    public rj0(int i, hlc hlcVar, int[] iArr) {
-        boolean z;
-        gx4[] gx4VarArr;
-        int i2 = 0;
-        if (iArr.length > 0) {
-            z = true;
-        } else {
-            z = false;
+    static {
+        kr6.a(rj0.class);
+    }
+
+    public final void a(h11 h11Var) {
+        if (h11Var != null) {
+            this.b = new ArrayList(this.b);
+            h11Var.setParent(this);
+            this.b.add(h11Var);
         }
-        tjf.q(z);
-        hlcVar.getClass();
-        this.a = hlcVar;
-        int length = iArr.length;
-        this.b = length;
-        this.d = new gx4[length];
-        int i3 = 0;
-        while (true) {
-            int length2 = iArr.length;
-            gx4VarArr = this.d;
-            if (i3 >= length2) {
-                break;
-            }
-            gx4VarArr[i3] = hlcVar.d[iArr[i3]];
-            i3++;
+    }
+
+    public final long b() {
+        long j = 0;
+        for (int i = 0; i < this.b.size(); i++) {
+            j += ((h11) this.b.get(i)).getSize();
         }
-        Arrays.sort(gx4VarArr, g);
-        this.c = new int[this.b];
-        while (true) {
-            int i4 = this.b;
-            if (i2 < i4) {
-                this.c[i2] = hlcVar.a(this.d[i2]);
-                i2++;
-            } else {
-                this.e = new long[i4];
-                return;
-            }
+        return j;
+    }
+
+    @Override
+    public final void close() {
+        throw null;
+    }
+
+    public final void d(WritableByteChannel writableByteChannel) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((h11) obj).getBox(writableByteChannel);
         }
     }
 
     @Override
-    public final boolean a(int i, long j) {
-        if (this.e[i] > j) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final hlc c() {
-        return this.a;
-    }
-
-    @Override
-    public final int e(gx4 gx4Var) {
-        for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == gx4Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && getClass() == obj.getClass()) {
-            rj0 rj0Var = (rj0) obj;
-            if (this.a.equals(rj0Var.a) && Arrays.equals(this.c, rj0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        Arrays.fill(this.e, 0L);
-    }
-
-    @Override
-    public final boolean g(long j, fm2 fm2Var, List list) {
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i == 0) {
-            int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
-            this.f = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    @Override
-    public final gx4 i(int i) {
-        return this.d[i];
-    }
-
-    @Override
-    public final int j(int i) {
-        return this.c[i];
-    }
-
-    @Override
-    public int k(long j, List list) {
-        return list.size();
-    }
-
-    @Override
-    public final int length() {
-        return this.c.length;
-    }
-
-    @Override
-    public final int m() {
-        return this.c[d()];
-    }
-
-    @Override
-    public final gx4 n() {
-        return this.d[d()];
-    }
-
-    @Override
-    public final boolean p(int i, long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean a = a(i, elapsedRealtime);
-        for (int i2 = 0; i2 < this.b && !a; i2++) {
-            if (i2 != i && !a(i2, elapsedRealtime)) {
-                a = true;
-            } else {
-                a = false;
-            }
-        }
-        if (!a) {
+    public final boolean hasNext() {
+        h11 h11Var = this.a;
+        qj0 qj0Var = c;
+        if (h11Var == qj0Var) {
             return false;
         }
-        long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], swc.a(elapsedRealtime, j));
-        return true;
-    }
-
-    @Override
-    public final int u(int i) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if (this.c[i2] == i) {
-                return i2;
-            }
+        if (h11Var != null) {
+            return true;
         }
-        return -1;
+        try {
+            if (h11Var != null && h11Var != qj0Var) {
+                this.a = h11Var;
+                return true;
+            }
+            this.a = qj0Var;
+            throw new NoSuchElementException();
+        } catch (NoSuchElementException unused) {
+            this.a = qj0Var;
+            return false;
+        }
     }
 
     @Override
-    public void enable() {
+    public final Object next() {
+        h11 h11Var = this.a;
+        qj0 qj0Var = c;
+        if (h11Var != null && h11Var != qj0Var) {
+            this.a = null;
+            return h11Var;
+        }
+        this.a = qj0Var;
+        ye5.p();
+        return null;
     }
 
     @Override
-    public void l() {
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void h(boolean z) {
-    }
-
-    @Override
-    public void q(float f) {
+    public String toString() {
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[");
+        for (int i = 0; i < this.b.size(); i++) {
+            if (i > 0) {
+                sb.append(";");
+            }
+            sb.append(((h11) this.b.get(i)).toString());
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

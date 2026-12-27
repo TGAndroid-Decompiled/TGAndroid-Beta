@@ -1,50 +1,72 @@
 package defpackage;
 
-import android.util.Log;
-public final class n1b extends bzb implements q15 {
-    public boolean a;
-    public hv4 b;
-    public Throwable c;
-    public final s1b d;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class n1b extends rpe {
+    public final p1b h;
 
-    public n1b(s1b s1bVar, v13 v13Var) {
-        super(3, v13Var);
-        this.d = s1bVar;
+    public n1b(p1b p1bVar, npb npbVar, long j, int i) {
+        super(i, j, npbVar);
+        this.h = p1bVar;
     }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        n1b n1bVar = new n1b(this.d, (v13) obj3);
-        n1bVar.b = (hv4) obj;
-        n1bVar.c = (Throwable) obj2;
-        return n1bVar.invokeSuspend(etc.a);
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        boolean z = this.a;
-        if (z) {
-            if (z) {
-                blf.b(obj);
+    public final void a(ArrayList arrayList) {
+        bza bzaVar;
+        vh7 messageObject;
+        p1b p1bVar = this.h;
+        s1b s1bVar = p1bVar.J;
+        int i = 0;
+        while (true) {
+            o0b[] o0bVarArr = s1bVar.b0;
+            if (i < o0bVarArr.length) {
+                bza bzaVar2 = o0bVarArr[i].h;
+                if (bzaVar2 != null && bzaVar2.getAdapter() == p1bVar) {
+                    bzaVar = s1bVar.b0[i].h;
+                    break;
+                }
+                i++;
             } else {
-                qac.g("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-        } else {
-            blf.b(obj);
-            hv4 hv4Var = this.b;
-            Throwable th = this.c;
-            ora a = this.d.b.a(null);
-            kra kraVar = new kra(a, null, null);
-            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
-            this.b = null;
-            this.a = true;
-            Object c = hv4Var.c(kraVar, this);
-            r23 r23Var = r23.a;
-            if (c == r23Var) {
-                return r23Var;
+                bzaVar = null;
+                break;
             }
         }
-        return etc.a;
+        if (bzaVar != null) {
+            for (int i2 = 0; i2 < bzaVar.getChildCount(); i2++) {
+                View childAt = bzaVar.getChildAt(i2);
+                if ((childAt instanceof v1b) && (messageObject = ((v1b) childAt).getMessageObject()) != null && messageObject.I4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean d(ArrayList arrayList, bqc bqcVar) {
+        TL_stories.StoryItem storyItem;
+        fpb fpbVar = this.h.s;
+        ArrayList<TL_stories.StoryViews> arrayList2 = bqcVar.views;
+        fpbVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
+                    break;
+                }
+                TL_stories.StoryViews storyViews = arrayList2.get(i);
+                vh7 vh7Var = (vh7) fpbVar.j.get(num);
+                if (vh7Var != null && (storyItem = vh7Var.l) != null) {
+                    storyItem.views = storyViews;
+                    z = true;
+                }
+            }
+            if (z) {
+                fpbVar.x();
+            }
+        }
+        return true;
     }
 }

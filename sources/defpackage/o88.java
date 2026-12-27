@@ -1,43 +1,52 @@
 package defpackage;
-
-import android.content.Context;
-public final class o88 implements cxc {
+public final class o88 implements Runnable {
     public final byte a;
-    public final Context b;
-    public final int c;
-    public final z6c d;
-    public final a88 e;
-    public final Boolean f;
+    public final s88 b;
 
-    public o88(Context context, int i, z6c z6cVar, a88 a88Var, Boolean bool, byte b) {
+    public o88(s88 s88Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = z6cVar;
-        this.e = a88Var;
-        this.f = bool;
+        this.b = s88Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        a88 a88Var = this.e;
+        s88 s88Var = this.b;
         switch (b) {
             case 0:
-                b61 j = a88Var.j();
-                b98.v(this.b, this.c, this.d, j, (String) obj, this.f);
+                if (s88Var.j2) {
+                    s88Var.j2 = false;
+                    s88Var.b2.setLoading(false);
+                    s88Var.W0();
+                    return;
+                }
                 return;
             case 1:
-                b61 j2 = a88Var.j();
-                b98.v(this.b, this.c, this.d, j2, (String) obj, this.f);
+                if (!s88Var.h2) {
+                    s88Var.h2 = true;
+                    s88Var.g2 = false;
+                    s88Var.f2 = false;
+                    s88Var.dismiss();
+                    Runnable runnable = s88Var.q2;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                }
+                if (!s88Var.i2) {
+                    s88Var.i2 = true;
+                    Runnable runnable2 = s88Var.s2;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 2:
-                b61 j3 = a88Var.j();
-                b98.v(this.b, this.c, this.d, j3, (String) obj, this.f);
+                s88Var.V0();
                 return;
             default:
-                b61 j4 = a88Var.j();
-                b98.v(this.b, this.c, this.d, j4, (String) obj, this.f);
+                s88Var.dismiss();
                 return;
         }
     }

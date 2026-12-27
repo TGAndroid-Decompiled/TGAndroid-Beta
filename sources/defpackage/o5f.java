@@ -1,34 +1,51 @@
 package defpackage;
-public abstract class o5f {
-    public static final Class a;
-    public static final boolean b;
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class o5f extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final p5f e;
+
+    public o5f(p5f p5fVar, String str) {
+        this.e = p5fVar;
+        this.a = str;
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o5f.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        p5f p5fVar = this.e;
+        if (str != null) {
+            if (a41.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                de9.r(strArr[0], sb);
+            }
+            p5fVar.x = true;
+            p5fVar.y = strArr[0];
+            String str2 = strArr[1];
+            p5fVar.H = str2;
+            if (str2.equals("hls")) {
+                p5fVar.L = true;
+            }
+            if (p5fVar.s) {
+                p5fVar.i();
+            }
+            p5fVar.j(false, true);
+            p5fVar.j0.d(true, true);
+        } else if (!isCancelled()) {
+            p5fVar.h();
         }
-        return false;
     }
 }

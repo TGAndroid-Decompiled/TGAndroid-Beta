@@ -1,14 +1,46 @@
 package defpackage;
-public abstract class hgf {
-    public static float a(float f, float f2, float f3, float f4) {
-        double d = f - f3;
-        double d2 = f2 - f4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+public final class hgf extends igf {
+    public final transient int r;
+    public final transient int s;
+    public final igf w;
+
+    public hgf(igf igfVar, int i, int i2) {
+        super((byte) 1);
+        this.w = igfVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static float b(int i, int i2, int i3, int i4) {
-        double d = i - i3;
-        double d2 = i2 - i4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+    @Override
+    public final Object get(int i) {
+        jch.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final igf subList(int i, int i2) {
+        jch.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

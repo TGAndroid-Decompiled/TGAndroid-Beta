@@ -1,11 +1,36 @@
 package defpackage;
-public final class t9d {
-    public String a;
-    public long b;
-    public long c = -1;
 
-    public t9d(String str, long j) {
-        this.a = str;
-        this.b = j;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class t9d extends TLMethod {
+    public boolean emojis;
+    private int flags;
+    public boolean masks;
+    public ArrayList<Long> order = new ArrayList<>();
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.reorderStickerSets";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2016638777);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        Vector.serializeLong(outputSerializedData, this.order);
     }
 }

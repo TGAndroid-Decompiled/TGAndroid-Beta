@@ -1,22 +1,8 @@
 package defpackage;
-public final class bw8 {
-    public final ft4 a;
-
-    public bw8(ft4 ft4Var) {
-        this.a = ft4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof bw8)) {
-            return false;
-        }
-        return this.a.equals(((bw8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+public final class bw8 extends fw8 {
+    @Override
+    public void u(dw8 dw8Var, g87 g87Var) {
+        super.u(dw8Var, g87Var);
+        g87Var.a.putInt("deviceType", dw8Var.a.getDeviceType());
     }
 }

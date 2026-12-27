@@ -1,61 +1,44 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.RectF;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class v69 extends fn {
-    public final ProfileActivity Z0;
+public final class v69 implements rs7, sy2 {
+    public final ProfileActivity a;
+    public final TLRPC.User b;
 
-    public v69(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Z0 = profileActivity;
+    public v69(ProfileActivity profileActivity, TLRPC.User user) {
+        this.a = profileActivity;
+        this.b = user;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
+    public final void b() {
         RectF rectF = ProfileActivity.o7;
-        this.Z0.V1();
+        this.a.d3(this.b);
     }
 
     @Override
-    public final void setTextColor(int i) {
-        int q1;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.V5 = i;
-        int f = mr2.f(profileActivity.R5, i, d7c.u0(d7c.s6, profileActivity.D0));
-        super.setTextColor(f);
-        s89 s89Var = profileActivity.U6;
-        if (s89Var != null && s89Var.c != (q1 = d7c.q1(1.4f, d7c.a(-0.02f, 0.15f, f)))) {
-            s89Var.c = q1;
-            s89Var.invalidateSelf();
-        }
-    }
-
-    @Override
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
+    public final void p(boolean z) {
+        e eVar;
         RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.B2();
-        zdb zdbVar = profileActivity.W;
-        if (zdbVar != null) {
-            zdbVar.setTranslationX(f - profileActivity.B2());
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (fragmentStack != null && fragmentStack.size() >= 2) {
+                eVar = (e) xr1.n(2, fragmentStack);
+            } else {
+                eVar = null;
+            }
+            if (eVar instanceof rx1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
         }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        if (profileActivity.W != null) {
-            cn.M(3.0f);
-            profileActivity.W.getVisibilityFactor();
-        }
-        zdb zdbVar = profileActivity.W;
-        if (zdbVar != null) {
-            zdbVar.setTranslationY(f - cn.M(7.0f));
-        }
+        profileActivity.Q1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(e38.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
     }
 }

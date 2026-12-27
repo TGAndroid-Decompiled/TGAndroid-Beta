@@ -1,49 +1,29 @@
 package defpackage;
-public final class zc0 extends xy7 {
-    public final wy7 a;
-    public final vy7 b;
+public final class zc0 {
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public zc0(wy7 wy7Var, vy7 vy7Var) {
-        this.a = wy7Var;
-        this.b = vy7Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ad0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new ad0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        if (obj instanceof xy7) {
-            xy7 xy7Var = (xy7) obj;
-            wy7 wy7Var = this.a;
-            if (wy7Var != null ? wy7Var.equals(((zc0) xy7Var).a) : ((zc0) xy7Var).a == null) {
-                vy7 vy7Var = this.b;
-                zc0 zc0Var = (zc0) xy7Var;
-                if (vy7Var != null ? vy7Var.equals(zc0Var.b) : zc0Var.b == null) {
-                    return true;
-                }
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        wy7 wy7Var = this.a;
-        if (wy7Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = wy7Var.hashCode();
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
         }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        vy7 vy7Var = this.b;
-        if (vy7Var != null) {
-            i = vy7Var.hashCode();
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
         }
-        return i2 ^ i;
-    }
-
-    public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        dld.b(sw2.o("Missing required properties:", sb));
+        return null;
     }
 }

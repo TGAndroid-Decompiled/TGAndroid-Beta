@@ -1,37 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class xb1 implements axc, bxc, a78 {
-    public final kc1 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.widget.TextView;
+public final class xb1 extends TextView {
+    public final Paint a;
+    public final krd b;
 
-    public xb1(kc1 kc1Var) {
-        this.a = kc1Var;
+    public xb1(Context context, krd krdVar) {
+        super(context);
+        this.b = krdVar;
+        this.a = new Paint(1);
     }
 
     @Override
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        Object obj = yrcVar.H;
-        if (obj instanceof hc1) {
-            this.a.h0(((hc1) obj).c, (gc1) view);
-            z = true;
-        } else {
-            z = false;
+    public final void dispatchDraw(Canvas canvas) {
+        int q1 = ord.q1(0.8f, ord.u0(ord.t6, this.b));
+        Paint paint = this.a;
+        paint.setColor(q1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        Layout layout = getLayout();
+        int i = 0;
+        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
+            i = Math.max(i, (int) layout.getLineWidth(i2));
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.q0((yrc) obj, (View) obj2);
-    }
-
-    @Override
-    public final ipd z1(View view, ipd ipdVar) {
-        return this.a.onInsetsInternal(view, ipdVar);
+        float f = i / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - an.M(8.0f), height, paint);
+        canvas.drawLine((getWidth() / 2.0f) + f + an.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,43 +1,40 @@
 package defpackage;
-public abstract class ckf {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
+
+import android.util.Base64;
+import android.util.Log;
+import java.io.IOException;
+public final class ckf extends iif {
+    public final Object i;
+    public String j;
+    public ang k;
+
+    public ckf(sh8 sh8Var, String str, ang angVar) {
+        super(sh8Var, str, angVar);
+        this.i = new Object();
+    }
+
+    @Override
+    public final Object d(String str) {
+        ang angVar;
+        try {
+            synchronized (this.i) {
+                if (!str.equals(this.j)) {
+                    ang g = ang.g(Base64.decode(str, 3));
+                    this.j = str;
+                    this.k = g;
                 }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
+                angVar = this.k;
             }
-        } else if (i3 < 0) {
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
-        } else {
-            to6.k("Step is zero.");
-            return 0;
+            return angVar;
+        } catch (IOException | IllegalArgumentException unused) {
+            String str2 = this.b;
+            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
+            sb.append("Invalid byte[] value for ");
+            sb.append(str2);
+            sb.append(": ");
+            sb.append(str);
+            Log.e("PhenotypeFlag", sb.toString());
+            return null;
         }
-        return i2;
     }
 }

@@ -1,33 +1,24 @@
 package defpackage;
-public final class uhe extends jte {
-    private static final uhe zzb;
-    private int zzd;
-    private String zze = "";
 
-    static {
-        uhe uheVar = new uhe();
-        zzb = uheVar;
-        jte.k(uhe.class, uheVar);
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+public final class uhe {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static uhe c;
+    public final ju7 a;
+
+    public uhe(ju7 ju7Var) {
+        this.a = ju7Var;
     }
 
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
-                }
-                return new uhe();
+    public final boolean a(ad0 ad0Var) {
+        if (!TextUtils.isEmpty(ad0Var.c)) {
+            this.a.getClass();
+            if (ad0Var.f + ad0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
+                return true;
             }
-            return new a2f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+            return false;
         }
-        return (byte) 1;
+        return true;
     }
 }

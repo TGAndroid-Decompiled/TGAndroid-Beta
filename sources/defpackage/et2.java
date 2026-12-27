@@ -1,194 +1,70 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class et2 implements axc, a78, bxc {
-    public final byte a;
-    public final ot2 b;
+import org.telegram.messenger.Utilities;
+public final class et2 extends FrameLayout {
+    public final go a;
+    public float b;
+    private final Path c;
+    public final it2 d;
 
-    public et2(ot2 ot2Var, byte b) {
-        this.a = b;
-        this.b = ot2Var;
+    public et2(it2 it2Var, Context context) {
+        super(context);
+        this.d = it2Var;
+        this.a = new go(250L, this, d93.h);
+        this.c = new Path();
     }
 
     @Override
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        boolean z;
-        long j;
-        boolean z2;
-        boolean z3;
-        int i = ot2.O1;
-        Object obj = yrcVar.H;
-        boolean z4 = obj instanceof TLRPC.Chat;
-        ot2 ot2Var = this.b;
-        boolean z5 = true;
-        if (z4) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            long j2 = -chat.id;
-            boolean V = fh2.V(chat);
-            TLRPC.Chat chat2 = ot2Var.o1;
-            if (chat2 != null && (chat.creator || fh2.y(27, chat2))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            j = j2;
-            z3 = V;
-            z2 = false;
-        } else {
-            if (obj instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) obj;
-                long j3 = user.id;
-                boolean v = lvc.v(user);
-                TLRPC.Chat chat3 = ot2Var.o1;
-                if (chat3 != null && ((user.bot && user.bot_can_edit) || fh2.y(27, chat3))) {
-                    z = true;
-                } else {
-                    z = false;
+    public final void dispatchDraw(Canvas canvas) {
+        it2 it2Var = this.d;
+        View[] viewPages = it2Var.m1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                gt2 gt2Var = (gt2) view;
+                this.b = (gt2Var.b() * Utilities.i(1.0f - Math.abs(gt2Var.getTranslationX() / gt2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
+                if (gt2Var.getVisibility() == 0) {
+                    gt2Var.c();
                 }
-                j = j3;
-                z2 = v;
-                z3 = false;
             }
-            z5 = false;
-            return Boolean.valueOf(z5);
         }
-        if (z) {
-            d76 I = d76.I(ot2Var.c, null, view);
-            I.b(2131232102, uo6.M0(2131751838, null), new cp1(ot2Var, z2, z3, j, (byte) 2), true);
-            I.Z(ot2Var.t1.d.c1(view, true));
-            I.c0();
-            return Boolean.valueOf(z5);
+        if (this.b <= an.m) {
+            f = 1.0f;
         }
-        z5 = false;
-        return Boolean.valueOf(z5);
+        float f2 = this.a.f(false, f);
+        float max = (Math.max(an.m, this.b) - (an.m * f2)) - (an.M(10.0f) * Math.max(it2Var.k1.e, it2Var.l1.e));
+        this.b = max;
+        RectF rectF = an.P;
+        rectF.set(it2Var.v0, max, getWidth() - it2Var.v0, an.M(8.0f) + getHeight());
+        float Y1 = an.Y1(f2, an.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, it2Var.I1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        long j;
-        TLRPC.Chat chat;
-        int i;
-        byte b = this.a;
-        ot2 ot2Var = this.b;
-        yrc yrcVar = (yrc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        switch (b) {
-            case 0:
-                ot2Var.C0(yrcVar);
-                return;
-            case 1:
-            default:
-                int i2 = ot2.O1;
-                ot2Var.z0(yrcVar);
-                return;
-            case 2:
-                int i3 = ot2.O1;
-                ot2Var.C0(yrcVar);
-                return;
-            case 3:
-                int i4 = ot2.O1;
-                e eVar = ot2Var.s1;
-                if (!ot2Var.z0(yrcVar)) {
-                    int i5 = yrcVar.d;
-                    boolean z = false;
-                    if (i5 == 101) {
-                        ot2Var.p1 = !ot2Var.p1;
-                        cq7.w1(ot2Var.a).y5(ot2Var.n1, ot2Var.p1);
-                        if (view instanceof z3c) {
-                            ((z3c) view).getCheckBox().c(ot2Var.p1, true);
-                            return;
-                        } else {
-                            ot2Var.t1.d.j3.O(false);
-                            return;
-                        }
-                    } else if (i5 == 100) {
-                        ot2Var.m1.E(1);
-                        ot2Var.F1.e();
-                        return;
-                    } else {
-                        Object obj3 = yrcVar.H;
-                        if (obj3 instanceof TLRPC.Chat) {
-                            TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
-                            z = fh2.V(chat2);
-                            j = -chat2.id;
-                            chat = chat2;
-                        } else if (obj3 instanceof TLRPC.User) {
-                            j = ((TLRPC.User) obj3).id;
-                            chat = null;
-                        } else {
-                            return;
-                        }
-                        int b2 = xt2.b(ot2Var.a, j);
-                        if (b2 != 1 && b2 != 2) {
-                            if (b2 == 3) {
-                                i96 i96Var = new i96(ot2Var.getContext(), chat, null, ot2Var.s1, ot2Var.K0);
-                                i96Var.r1 = new b61((FrameLayout) ot2Var.b, ot2Var.K0);
-                                i96Var.show();
-                                return;
-                            } else if (b2 == 4) {
-                                b61 b61Var = new b61((FrameLayout) ot2Var.b, ot2Var.K0);
-                                if (z) {
-                                    i = 2131751853;
-                                } else {
-                                    i = 2131751850;
-                                }
-                                yw2.v(null, i, b61Var, 2131624007, 36);
-                                return;
-                            } else {
-                                return;
-                            }
-                        }
-                        if (eVar instanceof wx1) {
-                            wx1 wx1Var = (wx1) eVar;
-                            TLRPC.Chat chat3 = wx1Var.e;
-                            TLRPC.User j2 = wx1Var.j();
-                            if ((chat3 != null && chat3.id == (-j)) || (j2 != null && j2.id == j)) {
-                                ot2Var.dismiss();
-                                return;
-                            }
-                        }
-                        Bundle bundle = new Bundle();
-                        if (j > 0) {
-                            bundle.putLong("user_id", j);
-                        } else {
-                            bundle.putLong("chat_id", -j);
-                        }
-                        if (fh2.c0(chat)) {
-                            if (fh2.a(chat)) {
-                                wx1 wx1Var2 = new wx1(bundle);
-                                nx4.a(wx1Var2, ps7.a(j, cq7.w1(ot2Var.a).d4.getLong(jz6.m(chat.id, "forumlasttopic"), 1L)));
-                                eVar.presentFragment(wx1Var2);
-                            } else {
-                                eVar.presentFragment(new gjc(bundle));
-                            }
-                        } else {
-                            eVar.presentFragment(new wx1(bundle));
-                        }
-                        ot2Var.dismiss();
-                        return;
-                    }
-                }
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
+            this.d.dismiss();
+            return true;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final ipd z1(View view, ipd ipdVar) {
-        fpd fpdVar = ipdVar.a;
-        x26 f = fpdVar.f(527);
-        ot2 ot2Var = this.b;
-        ot2Var.M1 = f;
-        ot2Var.N1 = fpdVar.f(519);
-        ot2Var.y1.j(cn.M(56.0f) + ot2Var.M1.b, ot2Var.M1.d, false);
-        ot2Var.A1.invalidate();
-        return ipd.b;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

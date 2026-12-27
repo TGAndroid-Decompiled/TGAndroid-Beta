@@ -1,10 +1,17 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class r2e implements Closeable {
-    public static final r2e a = new Object();
-
-    @Override
-    public final void close() {
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class r2e {
+    public int a = -1;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public int f;
+    public TLRPC.Message g;
+    public ArrayList h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
 }

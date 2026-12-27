@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class zu8 {
+public final class zu8 extends x63 {
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class onf extends pqd {
+
+import android.os.Parcelable;
+public abstract class onf implements Parcelable.Creator {
 }

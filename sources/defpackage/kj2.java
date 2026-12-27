@@ -1,43 +1,58 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class kj2 implements ResultCallback {
-    public final k8c a;
-    public final fo1 b;
+import android.view.View;
+public final class kj2 implements us7, ve, do9, eo9 {
+    public final byte a;
+    public final hk2 b;
 
-    public kj2(k8c k8cVar, fo1 fo1Var) {
-        this.a = k8cVar;
-        this.b = fo1Var;
+    public kj2(hk2 hk2Var, byte b) {
+        this.a = b;
+        this.b = hk2Var;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        fo1 fo1Var;
-        f64 f64Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            fo1Var = this.b;
-            if (hasNext) {
-                f64Var = (f64) it.next();
-            } else {
-                fo1Var.onComplete(null);
-                return;
+    public final void d(float f, float f2, int i, View view) {
+        this.b.A0(i, view);
+    }
+
+    @Override
+    public final boolean e(int i, View view) {
+        hk2 hk2Var = this.b;
+        if (hk2Var.getParentActivity() != null) {
+            to9 adapter = hk2Var.c.getAdapter();
+            dk2 dk2Var = hk2Var.a;
+            if (adapter == dk2Var) {
+                return hk2Var.q0(dk2Var.E(i), false, view);
             }
-        } while (!this.a.equals(f64Var.c));
-        f64Var.l();
-        fo1Var.onComplete(f64Var);
+        }
+        return false;
     }
 
     @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        hk2 hk2Var = this.b;
+        switch (b) {
+            case 1:
+                hk2Var.G0();
+                return;
+            default:
+                hk2Var.finishFragment();
+                return;
+        }
     }
 
     @Override
-    public final void onError(Throwable th) {
+    public final void run(long j) {
+        this.b.B0(j);
+    }
+
+    @Override
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override
+    public final void q(View view, float f, float f2) {
     }
 }

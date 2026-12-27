@@ -1,42 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public final class gm9 extends xrc {
-    public static final int b = 0;
-
-    static {
-        xrc.h(new xrc());
-    }
+import java.util.Comparator;
+public final class gm9 implements Comparator {
+    public long a;
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        zi7 zi7Var = (zi7) view;
-        zi7Var.a((TLObject) yrcVar.H, yrcVar.A, true);
-        zi7Var.setOnClickListener(yrcVar.E);
-    }
-
-    @Override
-    public final boolean c(yrc yrcVar, yrc yrcVar2) {
-        if (yrcVar.C == yrcVar2.C) {
-            return true;
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        hm9 hm9Var = (hm9) obj;
+        hm9 hm9Var2 = (hm9) obj2;
+        if (this.a >= 0) {
+            boolean z = hm9Var.l;
+            if (z != hm9Var2.l) {
+                if (z) {
+                    return -1;
+                }
+                return 1;
+            }
+            boolean z2 = hm9Var.P;
+            if (z2 != hm9Var2.P) {
+                if (z2) {
+                    return -1;
+                }
+                return 1;
+            } else if (z2 && (i3 = hm9Var.j) != (i4 = hm9Var2.j)) {
+                return i3 - i4;
+            } else {
+                i = hm9Var.a.lastDrawnPosition;
+                i2 = hm9Var2.a.lastDrawnPosition;
+            }
+        } else {
+            boolean z3 = hm9Var.l;
+            if (z3 != hm9Var2.l) {
+                if (z3) {
+                    return -1;
+                }
+                return 1;
+            }
+            int i5 = hm9Var.i;
+            int i6 = hm9Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
+            }
+            i = hm9Var.a.lastDrawnPosition;
+            i2 = hm9Var2.a.lastDrawnPosition;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        zi7 zi7Var = new zi7(context);
-        zi7Var.setBackground(d7c.L0(false));
-        return zi7Var;
-    }
-
-    @Override
-    public final boolean e(yrc yrcVar, yrc yrcVar2) {
-        if (yrcVar.C == yrcVar2.C) {
-            return true;
-        }
-        return false;
+        return i - i2;
     }
 }

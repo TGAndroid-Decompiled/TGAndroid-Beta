@@ -1,17 +1,26 @@
 package defpackage;
-public final class fte implements k68 {
-    public static final fte a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)));
+import org.webrtc.RendererCommon;
+public final class fte {
+    public float a;
+    public float b;
+
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = ete.a[scalingType.ordinal()];
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    return 0.5625f;
+                }
+                lf8.d();
+                return 0.0f;
+            }
+            return 0.0f;
+        }
+        return 1.0f;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fte.b(boolean, int, int, int, int):android.graphics.Point");
     }
 }

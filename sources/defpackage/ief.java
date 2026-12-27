@@ -1,25 +1,52 @@
 package defpackage;
-public abstract class ief {
-    public static final void a(i23 i23Var) {
-        e86 e86Var = (e86) i23Var.get(zt7.b);
-        if (e86Var != null && !e86Var.isActive()) {
-            throw e86Var.getCancellationException();
-        }
+
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
+public final class ief extends zcf implements yb5, zb5 {
+    public static final f46 l = nef.a;
+    public final Context c;
+    public final lq9 d;
+    public final f46 e;
+    public final Set f;
+    public final tl4 i;
+    public l3b j;
+    public wdf k;
+
+    public ief(Context context, lq9 lq9Var, tl4 tl4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = lq9Var;
+        this.i = tl4Var;
+        this.f = (Set) tl4Var.b;
+        this.e = l;
     }
 
-    public static final e86 b(i23 i23Var) {
-        e86 e86Var = (e86) i23Var.get(zt7.b);
-        if (e86Var != null) {
-            return e86Var;
-        }
-        bf5.j(i23Var, "Current context doesn't contain Job in it: ");
-        return null;
+    @Override
+    public final void U(cff cffVar) {
+        this.d.post(new z15((Object) this, (Object) cffVar, false, (byte) 16));
     }
 
-    public static final yv3 c(e86 e86Var, boolean z, i86 i86Var) {
-        if (e86Var instanceof s86) {
-            return ((s86) e86Var).z(z, i86Var);
+    @Override
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override
+    public final void onConnectionFailed(nx2 nx2Var) {
+        this.k.b(nx2Var);
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        wdf wdfVar = this.k;
+        udf udfVar = (udf) wdfVar.f.s.get(wdfVar.b);
+        if (udfVar != null) {
+            if (udfVar.k) {
+                udfVar.k(new nx2(17, null, null));
+            } else {
+                udfVar.onConnectionSuspended(i);
+            }
         }
-        return e86Var.invokeOnCompletion(i86Var.k(), z, new z15(1, i86Var, i86.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

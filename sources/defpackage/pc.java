@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_agent;
-public final class pc implements vwc {
+public final class pc implements jhe {
     public final byte a;
     public final qc b;
 
@@ -28,19 +28,19 @@ public final class pc implements vwc {
                 }
                 return;
             case 1:
-                TL_agent.Providers providers = (TL_agent.Providers) obj;
+                eic eicVar = (eic) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 ArrayList arrayList = qcVar.b;
                 qcVar.f = -1;
-                if (providers instanceof TL_agent.TL_providers) {
+                if (eicVar instanceof fic) {
                     qcVar.g = System.currentTimeMillis();
-                    TL_agent.TL_providers tL_providers = (TL_agent.TL_providers) providers;
-                    qcVar.c = tL_providers.hash;
+                    fic ficVar = (fic) eicVar;
+                    qcVar.c = ficVar.hash;
                     arrayList.clear();
-                    arrayList.addAll(tL_providers.providers);
+                    arrayList.addAll(ficVar.providers);
                     qcVar.i();
                     return;
-                } else if (providers instanceof TL_agent.TL_providersNotModified) {
+                } else if (eicVar instanceof gic) {
                     qcVar.g = System.currentTimeMillis();
                     return;
                 } else {
@@ -62,18 +62,18 @@ public final class pc implements vwc {
                 if (settingsVar3 != null) {
                     qcVar.a(settingsVar3);
                     return;
+                } else {
+                    qcVar.h();
+                    return;
                 }
-                return;
             case 4:
                 TL_agent.settings settingsVar4 = (TL_agent.settings) obj;
                 TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
                 if (settingsVar4 != null) {
                     qcVar.a(settingsVar4);
                     return;
-                } else {
-                    qcVar.h();
-                    return;
                 }
+                return;
             default:
                 TL_agent.settings settingsVar5 = (TL_agent.settings) obj;
                 TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;

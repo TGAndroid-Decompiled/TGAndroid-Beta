@@ -1,15 +1,24 @@
 package defpackage;
-public class gdc extends g76 {
-    public String e;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class gdc extends x9c {
+    public TLRPC.Message message;
 
     @Override
-    public final g76 s() {
-        this.e = null;
-        return this;
+    public final String getName() {
+        return "updateNewScheduledMessage";
     }
 
     @Override
-    public String toString() {
-        return this.e;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(967122427);
+        this.message.serializeToStream(outputSerializedData);
     }
 }

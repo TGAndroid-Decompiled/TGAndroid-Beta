@@ -1,17 +1,6 @@
 package defpackage;
-public final class aoe implements k68 {
-    public static final aoe a = new Object();
+public interface aoe {
+    xne o(Class cls, x63 x63Var);
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    xne s(sm2 sm2Var, x63 x63Var);
 }

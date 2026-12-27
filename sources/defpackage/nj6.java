@@ -1,39 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class nj6 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class nj6 extends i5b {
+    public final krd R0;
+    public final mj6 S0;
+    public qj6 T0;
 
-    public final void a() {
-        String str;
-        if (!this.i) {
-            return;
+    public nj6(Context context, krd krdVar) {
+        super(context);
+        this.S0 = new mj6(this);
+        this.R0 = krdVar;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.S0.g(canvas)) {
+            invalidate();
         }
-        String a = ub4.a(this.f);
-        StringBuilder sb = this.h;
-        if (sb != null) {
-            str = ub4.a(sb.toString());
-        } else {
-            str = null;
-        }
-        String str2 = this.e;
-        ?? iw6Var = new iw6();
-        iw6Var.g = str2;
-        iw6Var.h = a;
-        iw6Var.i = str;
-        this.c.add(iw6Var);
-        this.d = null;
-        this.i = false;
-        this.e = null;
-        this.f = null;
-        this.h = null;
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nj6.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class g implements umd, tmd {
+public final class g implements i7f, h7f {
     public final Object a;
 
     public g(Object obj) {
@@ -12,7 +12,7 @@ public final class g implements umd, tmd {
     }
 
     @Override
-    public final void mo22run() {
-        WidgetEngineBackend.m((umd) this.a);
+    public final void mo21run() {
+        WidgetEngineBackend.m((i7f) this.a);
     }
 }

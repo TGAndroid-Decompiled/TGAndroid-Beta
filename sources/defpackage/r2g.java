@@ -1,13 +1,17 @@
 package defpackage;
-public final class r2g {
-    public final Throwable a;
+public final class r2g implements t68 {
+    public static final r2g a = new Object();
 
     static {
-        new r2g(new i2("Failure occurred while trying to finish a future.", (byte) 5));
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
     }
 
-    public r2g(Throwable th) {
-        th.getClass();
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

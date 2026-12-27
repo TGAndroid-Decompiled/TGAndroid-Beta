@@ -1,36 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class ina implements Runnable {
     public final byte a;
-    public final epa b;
-    public final TLRPC.Message c;
-    public final boolean d;
+    public final wpa b;
+    public final long c;
+    public final ArrayList d;
 
-    public ina(epa epaVar, TLRPC.Message message, boolean z, byte b) {
+    public ina(wpa wpaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = epaVar;
-        this.c = message;
-        this.d = z;
+        this.b = wpaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        epa epaVar = this.b;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        wpa wpaVar = this.b;
         switch (b) {
             case 0:
-                epaVar.c0(message.id);
-                epaVar.h0(message.id, z);
+                wpaVar.getMessagesController().y3(arrayList, j);
                 return;
             case 1:
-                epaVar.c0(message.id);
-                epaVar.h0(message.id, z);
+                wpaVar.getMessagesController().y3(arrayList, j);
                 return;
             default:
-                epaVar.f0(message, z);
+                wpaVar.getMessagesController().y3(arrayList, j);
                 return;
         }
     }

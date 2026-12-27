@@ -1,37 +1,32 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
-public final class nk5 extends a {
-    public final vl2 L1;
-    public final ul5 M1;
+import android.view.ViewTreeObserver;
+public final class nk5 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final pl5 b;
 
-    public nk5(ul5 ul5Var, LaunchActivity launchActivity, vl2 vl2Var) {
-        super(launchActivity, null);
-        this.M1 = ul5Var;
-        this.L1 = vl2Var;
+    public nk5(pl5 pl5Var, byte b) {
+        this.a = b;
+        this.b = pl5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - cn.M(1.0f));
-            vl2 vl2Var = this.L1;
-            vl2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            vl2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.M1.b.invalidate();
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        pl5 pl5Var = this.b;
+        switch (b) {
+            case 0:
+                pl5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
+                pl5Var.S3.h(null);
+                an.a4(pl5Var.d4);
+                pl5Var.b.requestLayout();
+                return false;
+            default:
+                pl5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
+                pl5Var.S3.h(null);
+                an.a4(pl5Var.d4);
+                pl5Var.b.requestLayout();
+                return false;
         }
     }
 }

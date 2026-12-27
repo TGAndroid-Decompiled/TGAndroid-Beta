@@ -1,24 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class jj5 extends TextView {
-    public final RectF a;
-    public final ul5 b;
-
-    public jj5(ul5 ul5Var, Context context) {
-        super(context);
-        this.b = ul5Var;
-        this.a = new RectF();
-    }
-
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class jj5 extends zo9 {
     @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), this.b.Y2);
-        super.onDraw(canvas);
+    public final void d(Rect rect, View view, RecyclerView recyclerView, mp9 mp9Var) {
+        RecyclerView.U(view);
+        if (!pl5.t5) {
+            rect.set(an.M(4.0f), 0, an.M(4.0f), 0);
+        } else {
+            rect.set(0, an.M(4.0f), 0, an.M(4.0f));
+        }
     }
 }

@@ -1,51 +1,51 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public abstract class g26 {
-    public qy6 a;
-    public iw6 b;
-    public String c;
-    public int d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class g26 extends AnimatorListenerAdapter {
+    public final rx8 a;
+    public final float b;
+    public final p31 c;
+    public final boolean d;
+    public final tr9 e;
+    public final h26 f;
 
-    public final String a(Pattern pattern) {
-        qy6 qy6Var = this.a;
-        qy6Var.g = this.d;
-        String c = qy6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
+    public g26(h26 h26Var, rx8 rx8Var, float f, p31 p31Var, boolean z, tr9 tr9Var) {
+        this.f = h26Var;
+        this.a = rx8Var;
+        this.b = f;
+        this.c = p31Var;
+        this.d = z;
+        this.e = tr9Var;
     }
 
-    public iw6 b() {
-        String a = a(od0.e);
-        if (a != null) {
-            String n = yw2.n(1, 1, a);
-            ly5 ly5Var = new ly5("mailto:".concat(n), null, (byte) 1);
-            ly5Var.b(new u3c(n));
-            return ly5Var;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int currentColor;
+        yr9 yr9Var;
+        h26 h26Var = this.f;
+        h26Var.x = null;
+        ai8 ai8Var = new ai8(new rx8[]{this.a});
+        zr9 zr9Var = h26Var.a;
+        ai8Var.c = zr9Var.getCurrentColor();
+        ai8Var.d = this.b * 1.0f;
+        p31 p31Var = this.c;
+        ai8Var.e = p31Var;
+        p31Var.getClass();
+        if (p31Var instanceof l31) {
+            currentColor = -1;
+        } else {
+            currentColor = zr9Var.getCurrentColor();
         }
-        String a2 = a(od0.f);
-        if (a2 == null) {
-            return null;
+        ce8 painting = zr9Var.getPainting();
+        boolean z = this.d;
+        painting.c(ai8Var, currentColor, z, null);
+        if (z && (yr9Var = zr9Var.a) != null) {
+            yr9Var.B0();
         }
-        String n2 = yw2.n(1, 1, a2);
-        ly5 ly5Var2 = new ly5(n2, null, (byte) 1);
-        ly5Var2.b(new u3c(n2));
-        return ly5Var2;
-    }
-
-    public char c() {
-        return '<';
-    }
-
-    public final void d() {
-        qy6 qy6Var = this.a;
-        qy6Var.g = this.d;
-        qy6Var.c(qy6.k);
-        this.d = this.a.g;
-    }
-
-    public final u3c e(String str) {
-        this.a.getClass();
-        return new u3c(str);
+        tr9 tr9Var = this.e;
+        if (tr9Var != null) {
+            tr9Var.run();
+        }
     }
 }

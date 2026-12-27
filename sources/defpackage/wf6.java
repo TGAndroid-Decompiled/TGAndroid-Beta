@@ -1,24 +1,31 @@
 package defpackage;
 public final class wf6 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final pra c;
+    public static final wf6 a;
+    public static final wf6 b;
+    public static final wf6 c;
+    public static final wf6 d;
+    public static final wf6 e;
+    public static final wf6[] f;
 
     static {
-        String str = swc.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
+        ?? r0 = new Enum("DESTROYED", 0);
+        a = r0;
+        ?? r1 = new Enum("INITIALIZED", 1);
+        b = r1;
+        ?? r3 = new Enum("CREATED", 2);
+        c = r3;
+        ?? r5 = new Enum("STARTED", 3);
+        d = r5;
+        ?? r7 = new Enum("RESUMED", 4);
+        e = r7;
+        f = new wf6[]{r0, r1, r3, r5, r7};
     }
 
-    public wf6(int i, long j, pra praVar) {
-        this.a = i;
-        this.b = j;
-        this.c = praVar;
+    public static wf6 valueOf(String str) {
+        return (wf6) Enum.valueOf(wf6.class, str);
+    }
+
+    public static wf6[] values() {
+        return (wf6[]) f.clone();
     }
 }

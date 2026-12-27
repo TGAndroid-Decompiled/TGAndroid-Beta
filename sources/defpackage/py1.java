@@ -1,63 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
-public final class py1 implements ValueAnimator.AnimatorUpdateListener {
+public final class py1 implements Runnable {
     public final byte a;
     public final ChatActivityEnterView b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
+    public final boolean c;
 
-    public py1(ChatActivityEnterView chatActivityEnterView, float f, float f2, float f3, float f4, byte b) {
+    public py1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f4;
+        this.c = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
+        vj7 vj7Var;
         byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float f3 = this.d;
-        float f4 = this.c;
         ChatActivityEnterView chatActivityEnterView = this.b;
+        boolean z = this.c;
         switch (b) {
             case 0:
-                float f5 = ChatActivityEnterView.s9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.I7 = pl4.z(1.0f, f4, floatValue, f4);
-                chatActivityEnterView.J7 = pl4.z(1.0f, f3, floatValue, f3);
-                chatActivityEnterView.K7 = pl4.z(1.0f, f2, floatValue, f2);
-                chatActivityEnterView.L7 = pl4.z(1.0f, f, floatValue, f);
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.invalidate();
+                float f = ChatActivityEnterView.s9;
+                chatActivityEnterView.k2(z);
+                return;
+            case 1:
+                float f2 = ChatActivityEnterView.s9;
+                if (!z) {
+                    chatActivityEnterView.l2.setVisibility(8);
+                    return;
                 }
-                l lVar = chatActivityEnterView.G2;
-                if (lVar != null) {
-                    lVar.invalidate();
+                return;
+            case 2:
+                float f3 = ChatActivityEnterView.s9;
+                if (!z) {
+                    chatActivityEnterView.m2.setVisibility(8);
+                    return;
                 }
-                chatActivityEnterView.invalidate();
                 return;
             default:
-                float f6 = ChatActivityEnterView.s9;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float z = pl4.z(f3, f4, floatValue2, f4);
-                qpa qpaVar = chatActivityEnterView.t0;
-                if (qpaVar != null) {
-                    qpaVar.setAlpha(((f - f2) * floatValue2) + f2);
-                    chatActivityEnterView.t0.setTranslationX(z);
+                float f4 = ChatActivityEnterView.s9;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                fy1 fy1Var = chatActivityEnterView2.r6;
+                chatActivityEnterView2.Q0 = System.currentTimeMillis();
+                boolean L1 = chatActivityEnterView2.L1(false, 0, 0, 0L, true);
+                if (!z && (vj7Var = chatActivityEnterView2.P0) != null) {
+                    vj7Var.f(!L1);
+                    chatActivityEnterView2.P0 = null;
+                    return;
                 }
-                chatActivityEnterView.U0.setTranslationX(z);
-                chatActivityEnterView.K = z;
-                chatActivityEnterView.I2();
+                chatActivityEnterView2.q6 = !L1;
+                an.r(fy1Var);
+                an.i3(fy1Var, 500L);
                 return;
         }
     }

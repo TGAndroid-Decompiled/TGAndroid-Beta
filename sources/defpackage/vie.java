@@ -1,17 +1,12 @@
 package defpackage;
-public final class vie implements k68 {
-    public static final vie a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class vie {
+    public String a;
+    public int b = 4096;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public HashMap f;
 }

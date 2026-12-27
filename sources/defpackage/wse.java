@@ -1,18 +1,22 @@
 package defpackage;
-public enum wse implements gff {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
-    
-    public final byte a;
 
-    wse(int i) {
-        this.a = i;
+import android.content.Context;
+public final class wse extends rqd {
+    public final xse P;
+
+    public wse(xse xseVar, Context context) {
+        super(context);
+        this.P = xseVar;
     }
 
     @Override
-    public final String toString() {
-        return "<" + wse.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.P.b();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

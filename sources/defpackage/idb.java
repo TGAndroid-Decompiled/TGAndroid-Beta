@@ -1,32 +1,47 @@
 package defpackage;
+public final class idb {
+    public final byte a;
+    public final byte b;
+    public float c;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.tl.TL_stars;
-public final class idb extends AnimatorListenerAdapter {
-    public final jdb a;
-
-    public idb(jdb jdbVar) {
-        this.a = jdbVar;
+    public idb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        jdb jdbVar = this.a;
-        gab gabVar = jdbVar.t0;
-        jdbVar.D0 = jdbVar.C0;
-        jdbVar.d(jdbVar.f0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = jdbVar.e;
-        int i = 2 - jdbVar.C0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) jdbVar.h0.f;
-        eib.m1(jdbVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - jdbVar.C0].document, 160);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) jdbVar.i0.f;
-        if (stargiftattributepattern != null) {
-            rn l = rn.l(yuc.w0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.t();
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
+        } else if (b2 == i) {
+            return 1.0f - this.c;
+        } else {
+            return 0.0f;
         }
-        cn.r(gabVar);
-        cn.h3(gabVar, 2500L);
+    }
+
+    public final boolean b(int i) {
+        if (this.a != i && this.b != i) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
     }
 }

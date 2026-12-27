@@ -12,7 +12,7 @@ public abstract class z2 extends r3 implements Serializable {
     public transient int f;
 
     public z2(Map map) {
-        tjf.f(map.isEmpty());
+        i4h.f(map.isEmpty());
         this.e = map;
     }
 
@@ -76,7 +76,7 @@ public abstract class z2 extends r3 implements Serializable {
                 map.put(obj, m);
                 return true;
             }
-            rs7.h("New Collection violated the Collection spec");
+            bt7.j("New Collection violated the Collection spec");
             return false;
         } else if (!collection.add(obj2)) {
             return false;

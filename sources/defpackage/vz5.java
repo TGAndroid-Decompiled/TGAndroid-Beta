@@ -1,59 +1,16 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 public final class vz5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
-
-    public vz5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
-        if (str != null) {
-            sz5.z().D(this.a);
-        }
-    }
-
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = sz5.z().l(this.a);
-        if (!sz5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof vi9) {
-                        ((vi9) drawable).y(false);
-                    } else if (drawable instanceof ho) {
-                        ((ho) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
-            }
-        }
-        this.a = null;
-        this.c = null;
-        this.d = null;
-    }
-
-    public vz5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
-    }
+    public oz5 a;
+    public String b;
+    public oz5 c;
+    public String d;
+    public oz5 e;
+    public String f;
+    public Drawable g;
+    public long h;
+    public int i;
+    public Object j;
+    public String k;
 }

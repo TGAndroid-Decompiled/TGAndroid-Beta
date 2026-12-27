@@ -1,57 +1,35 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class zid implements iga {
-    public final qq2 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zid extends TLMethod {
+    public boolean add_to_recent;
+    private int flags;
+    public TLRPC.InputPeer peer;
+    public TLRPC.Reaction reaction;
+    public int story_id;
 
-    public zid(qq2 qq2Var, int i, long j, long j2) {
-        this.a = qq2Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / qq2Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean c() {
-        return true;
+    public final String getName() {
+        return "stories.sendReaction";
     }
 
     @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final hga f(long j) {
-        qq2 qq2Var = this.a;
-        long j2 = (qq2Var.b * j) / (this.b * 1000000);
-        long j3 = this.d - 1;
-        long k = swc.k(j2, 0L, j3);
-        int i = qq2Var.c;
-        long j4 = this.c;
-        long i2 = i(k);
-        kga kgaVar = new kga(i2, (i * k) + j4);
-        if (i2 < j && k != j3) {
-            long j5 = k + 1;
-            return new hga(kgaVar, new kga(i(j5), (i * j5) + j4));
-        }
-        return new hga(kgaVar, kgaVar);
-    }
-
-    @Override
-    public final long h() {
-        return this.e;
-    }
-
-    public final long i(long j) {
-        long j2 = this.a.b;
-        String str = swc.a;
-        return swc.g0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2144810674);
+        int flag = TLObject.setFlag(this.flags, 1, this.add_to_recent);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.story_id);
+        this.reaction.serializeToStream(outputSerializedData);
     }
 }

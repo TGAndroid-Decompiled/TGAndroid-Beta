@@ -1,18 +1,34 @@
 package defpackage;
-public enum a8f implements jzd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
 
-    a8f(int i) {
-        this.a = i;
+import org.telegram.utils.twidget.z;
+public final class a8f implements Runnable {
+    public final byte a;
+    public final b8f b;
+
+    public a8f(b8f b8fVar, byte b) {
+        this.a = b;
+        this.b = b8fVar;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void run() {
+        byte b = this.a;
+        b8f b8fVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = b8fVar.e;
+                if (zVar != null) {
+                    zVar.f(b8fVar.w);
+                    return;
+                }
+                return;
+            default:
+                z zVar2 = b8fVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(b8fVar.w);
+                    return;
+                }
+                return;
+        }
     }
 }

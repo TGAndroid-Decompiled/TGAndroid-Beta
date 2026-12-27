@@ -1,25 +1,14 @@
 package defpackage;
+public interface h93 {
+    long a(long j);
 
-import android.security.keystore.KeyGenParameterSpec;
-import javax.crypto.KeyGenerator;
-public abstract class h93 {
-    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
-        return builder.build();
-    }
+    boolean b(i93 i93Var, long j);
 
-    public static KeyGenParameterSpec.Builder b(String str, int i) {
-        return new KeyGenParameterSpec.Builder(str, i);
-    }
+    t06 c(long j);
 
-    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
-        keyGenerator.init(keyGenParameterSpec);
-    }
+    void clear();
 
-    public static void d(KeyGenParameterSpec.Builder builder) {
-        builder.setBlockModes("CBC");
-    }
+    long d(long j);
 
-    public static void e(KeyGenParameterSpec.Builder builder) {
-        builder.setEncryptionPaddings("PKCS7Padding");
-    }
+    void e(long j);
 }

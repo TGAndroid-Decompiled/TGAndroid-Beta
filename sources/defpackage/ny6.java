@@ -1,63 +1,72 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class ny6 {
-    public final xwd a;
-
-    public ny6(xwd xwdVar) {
-        rjf.h(xwdVar);
-        this.a = xwdVar;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+public abstract class ny6 {
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof fy6) {
+            return ((fy6) map).a();
+        }
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+        }
+        return obj2;
     }
 
-    public final void a(pm0 pm0Var) {
-        xwd xwdVar = this.a;
-        try {
-            hx5 hx5Var = pm0Var.a;
-            u8g u8gVar = (u8g) xwdVar;
-            Parcel R = u8gVar.R();
-            a8e.c(R, hx5Var);
-            u8gVar.V(R, 18);
-        } catch (RemoteException e) {
-            pod.k(e);
+    public static int b(int i) {
+        if (i < 0) {
+            return i;
+        }
+        if (i < 3) {
+            return i + 1;
+        }
+        if (i < 1073741824) {
+            return (int) ((i / 0.75f) + 1.0f);
+        }
+        return Integer.MAX_VALUE;
+    }
+
+    public static Map c(ge8... ge8VarArr) {
+        if (ge8VarArr.length > 0) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(b(ge8VarArr.length));
+            d(linkedHashMap, ge8VarArr);
+            return linkedHashMap;
+        }
+        return t94.a;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, ge8[] ge8VarArr) {
+        for (ge8 ge8Var : ge8VarArr) {
+            linkedHashMap.put(ge8Var.a, ge8Var.b);
         }
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (!(obj instanceof ny6)) {
-            return false;
-        }
-        try {
-            xwd xwdVar = this.a;
-            xwd xwdVar2 = ((ny6) obj).a;
-            u8g u8gVar = (u8g) xwdVar;
-            Parcel R = u8gVar.R();
-            a8e.c(R, xwdVar2);
-            Parcel Q = u8gVar.Q(R, 16);
-            if (Q.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size != 0) {
+            int i = 0;
+            if (size != 1) {
+                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+                int size2 = arrayList.size();
+                while (i < size2) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ge8 ge8Var = (ge8) obj;
+                    linkedHashMap.put(ge8Var.a, ge8Var.b);
+                }
+                return linkedHashMap;
             }
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            pod.k(e);
-            return false;
+            ge8 ge8Var2 = (ge8) arrayList.get(0);
+            ge8Var2.getClass();
+            Map singletonMap = Collections.singletonMap(ge8Var2.a, ge8Var2.b);
+            singletonMap.getClass();
+            return singletonMap;
         }
-    }
-
-    public final int hashCode() {
-        try {
-            u8g u8gVar = (u8g) this.a;
-            Parcel Q = u8gVar.Q(u8gVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            pod.k(e);
-            return 0;
-        }
+        return t94.a;
     }
 }

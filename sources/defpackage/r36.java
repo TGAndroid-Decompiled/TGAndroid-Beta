@@ -1,31 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.view.View;
-import java.util.ArrayList;
-public interface r36 {
-    boolean A();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class r36 extends c4 {
+    public static final Parcelable.Creator<r36> CREATOR = new vbh((byte) 8);
+    public String a;
+    public String b;
+    public int c;
 
-    boolean B();
-
-    boolean D(int[] iArr);
-
-    void L(l17 l17Var, bzc bzcVar, boolean z, int i, boolean z2, long j);
-
-    boolean O();
-
-    boolean T(int[] iArr);
-
-    void Z(ArrayList arrayList);
-
-    float g();
-
-    int getClassGuid();
-
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    void u(Bitmap bitmap);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        int i2 = this.c;
+        if (i2 != 1 && i2 != 2 && i2 != 3) {
+            i2 = 0;
+        }
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        g6h.s(parcel, r);
+    }
 }

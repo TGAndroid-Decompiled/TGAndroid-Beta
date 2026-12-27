@@ -1,41 +1,42 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class e7d implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final int c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class e7d extends TLMethod {
+    public ArrayList<Integer> id;
+    public boolean increment;
+    public TLRPC.InputPeer peer;
 
-    public e7d(VoIPService voIPService, int i, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = i;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1228606141 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.views = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (mmc) TLObject.TLdeserialize("messages.messageViews", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.Y0(voIPService, i);
-                return;
-            case 1:
-                VoIPService.b0(voIPService, i);
-                return;
-            case 2:
-                VoIPService.U0(voIPService, i);
-                return;
-            case 3:
-                VoIPService.z(voIPService, i);
-                return;
-            case 4:
-                VoIPService.d(voIPService, i);
-                return;
-            default:
-                VoIPService.v1(voIPService, i);
-                return;
-        }
+    public final String getName() {
+        return "messages.getMessagesViews";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1468322785);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeBool(this.increment);
     }
 }

@@ -1,45 +1,26 @@
 package defpackage;
-public final class ntc extends zq {
-    public final byte c;
-    public final ptc d;
-    public final bf4 e;
 
-    public ntc(ptc ptcVar, bf4 bf4Var, byte b) {
-        this.c = b;
-        this.d = ptcVar;
-        this.e = bf4Var;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ntc extends TLMethod {
+    public TLRPC.TL_codeSettings settings;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ptc ptcVar = this.d;
-        bf4 bf4Var = this.e;
-        switch (b) {
-            case 0:
-                mtc mtcVar = (mtc) bf4Var;
-                jtc jtcVar = ptcVar.j3;
-                if (jtcVar == null) {
-                    return mtcVar.J;
-                }
-                yrc G = jtcVar.G(i);
-                if (G != null && (i2 = G.v) != -1) {
-                    return i2;
-                }
-                return mtcVar.J;
-            default:
-                mtc mtcVar2 = (mtc) bf4Var;
-                jtc jtcVar2 = ptcVar.j3;
-                if (jtcVar2 == null) {
-                    return mtcVar2.J;
-                }
-                yrc G2 = jtcVar2.G(i);
-                if (G2 != null && (i3 = G2.v) != -1) {
-                    return i3;
-                }
-                return mtcVar2.J;
-        }
+    public final String getName() {
+        return "account.requestSimBind";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1882636409);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

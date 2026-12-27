@@ -1,21 +1,24 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zac extends c4 {
-    public static final Parcelable.Creator<zac> CREATOR = new w8f((byte) 23);
-    public long a;
-    public long b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class zac extends x9c {
+    public TLRPC.ChatParticipants participants;
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        long j = this.a;
-        nlf.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        nlf.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        nlf.s(parcel, r);
+    public final String getName() {
+        return "updateChatParticipants";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.participants = TLRPC.ChatParticipants.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(125178264);
+        this.participants.serializeToStream(outputSerializedData);
     }
 }

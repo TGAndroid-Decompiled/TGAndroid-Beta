@@ -1,127 +1,41 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import java.util.ArrayList;
-public class tdb {
-    public boolean B;
-    public Matrix[] C;
-    public float[][] D;
-    public int[] E;
-    public float[] F;
-    public boolean G;
-    public boolean M;
-    public z6c O;
-    public long Q;
-    public long R;
-    public boolean g;
-    public boolean h;
-    public dxc l;
-    public boolean m;
-    public final short p;
-    public boolean q;
-    public int z;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public Bitmap[] d = new Bitmap[3];
-    public boolean[] e = new boolean[3];
-    public boolean[] f = new boolean[3];
-    public final Paint i = new Paint();
-    public float j = 0.0f;
-    public float k = 0.0f;
-    public final ArrayList n = new ArrayList();
-    public float o = 1.0f;
-    public byte r = 14;
-    public byte s = 12;
-    public byte t = 10;
-    public float u = 0.85f;
-    public float v = 0.85f;
-    public float w = 0.9f;
-    public short x = 2000;
-    public short y = 1000;
-    public final float A = 1000.0f / cn.r;
-    public boolean H = false;
-    public boolean I = true;
-    public boolean J = false;
-    public boolean K = false;
-    public boolean L = true;
-    public int N = -1;
-    public int P = d7c.Dk;
-    public int S = 0;
+import android.graphics.drawable.Drawable;
+public final class tdb extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    public tdb(int i) {
-        this.p = i;
-        this.B = i < 50;
+    public tdb(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tdb.a():void");
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = an.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        an.Q(canvas, rectF, f);
     }
 
-    public int b() {
-        int i = this.N;
-        int i2 = this.P;
-        z6c z6cVar = this.O;
-        if (i == 100) {
-            return mr2.p(d7c.u0(i2, z6cVar), 200);
-        }
-        return d7c.u0(i2, z6cVar);
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final void c() {
-        a();
-        boolean z = this.G;
-        short s = this.p;
-        if (z) {
-            int length = this.d.length;
-            this.C = new Matrix[length];
-            this.D = new float[length];
-            this.E = new int[length];
-            this.F = new float[length];
-            for (int i = 0; i < length; i++) {
-                this.C[i] = new Matrix();
-                this.D[i] = new float[s << 1];
-            }
-        }
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < s; i2++) {
-                arrayList.add(new sdb(this));
-            }
-        }
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public final void d(Canvas canvas) {
-        e(canvas, 1.0f);
-    }
-
-    public final void e(android.graphics.Canvas r19, float r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tdb.e(android.graphics.Canvas, float):void");
-    }
-
-    public final void f() {
-        long currentTimeMillis = System.currentTimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((sdb) arrayList.get(i)).b(currentTimeMillis);
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void g() {
-        int u0 = d7c.u0(this.P, this.O);
-        if (this.z != u0) {
-            this.z = u0;
-            a();
-        }
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

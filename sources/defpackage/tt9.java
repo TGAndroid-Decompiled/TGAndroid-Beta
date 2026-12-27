@@ -1,25 +1,31 @@
 package defpackage;
-public final class tt9 implements Runnable {
-    public final byte a;
-    public final yt9 b;
 
-    public tt9(yt9 yt9Var, byte b) {
-        this.a = b;
-        this.b = yt9Var;
+import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stars;
+public final class tt9 extends rx1 {
+    public boolean je;
+    public final TL_stars.TL_starGiftUnique ke;
+    public final long le;
+
+    public tt9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        super(bundle);
+        this.ke = tL_starGiftUnique;
+        this.le = j;
+        this.je = false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yt9 yt9Var = this.b;
-        switch (b) {
-            case 0:
-                yt9Var.U0();
-                return;
-            default:
-                yt9Var.g2.O(true);
-                cn.h3(new tt9(yt9Var, (byte) 0), 150L);
-                return;
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.je) {
+            this.je = true;
+            q51 O = x51.b0(this).O(this.ke.getDocument(), qo6.M0(2131752828, null), qo6.a0(null, null, 2131752829, dm3.r(this.currentAccount, this.le)));
+            O.s = false;
+            O.j();
+            hs4 hs4Var = this.S9;
+            if (hs4Var != null) {
+                hs4Var.c(true);
+            }
         }
     }
 }

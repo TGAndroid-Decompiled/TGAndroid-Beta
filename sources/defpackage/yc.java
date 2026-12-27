@@ -6,28 +6,28 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_agent;
 import org.telegram.ui.ActionBar.e;
-public final class yc extends LinearLayout implements r28 {
+public final class yc extends LinearLayout implements a38 {
     public static final int h = 0;
     public final int a;
     public final e b;
-    public final z6c c;
+    public final krd c;
     public final xc d;
     public int e;
     public boolean f;
 
-    public yc(Context context, int i, e eVar, z6c z6cVar) {
+    public yc(Context context, int i, e eVar, krd krdVar) {
         super(context);
         this.e = Integer.MAX_VALUE;
         this.a = i;
         this.b = eVar;
-        this.c = z6cVar;
+        this.c = krdVar;
         setOrientation(0);
         setGravity(16);
         xc xcVar = new xc(this, context);
         this.d = xcVar;
         xcVar.setOnClickListener(new j1(this, (byte) 7));
-        slf.b(xcVar, 0.05f, 1.2f);
-        addView(xcVar, eff.r(-2, 26, 16));
+        m6h.b(xcVar, 0.05f, 1.2f);
+        addView(xcVar, tzg.r(-2, 26, 16));
         a();
     }
 
@@ -36,9 +36,9 @@ public final class yc extends LinearLayout implements r28 {
         String M0;
         qc c = qc.c(this.a);
         TL_agent.settings settingsVar = c.d;
-        int i = d7c.Fe;
-        z6c z6cVar = this.c;
-        int u0 = d7c.u0(i, z6cVar);
+        int i = ord.Fe;
+        krd krdVar = this.c;
+        int u0 = ord.u0(i, krdVar);
         if (settingsVar == null) {
             str = null;
         } else if (!TextUtils.isEmpty(settingsVar.model_name)) {
@@ -50,7 +50,7 @@ public final class yc extends LinearLayout implements r28 {
         TextView textView = xcVar.a;
         TextView textView2 = xcVar.b;
         if (TextUtils.isEmpty(str)) {
-            str = uo6.M0(2131754273, null);
+            str = qo6.M0(2131754273, null);
         }
         textView.setText(str);
         xcVar.a.setTextColor(u0);
@@ -80,27 +80,27 @@ public final class yc extends LinearLayout implements r28 {
         }
         switch (c2) {
             case 0:
-                M0 = uo6.M0(2131754279, null);
+                M0 = qo6.M0(2131754279, null);
                 break;
             case 1:
-                M0 = uo6.M0(2131754278, null);
+                M0 = qo6.M0(2131754278, null);
                 break;
             case 2:
-                M0 = uo6.M0(2131754275, null);
+                M0 = qo6.M0(2131754275, null);
                 break;
             default:
-                M0 = uo6.M0(2131754277, null);
+                M0 = qo6.M0(2131754277, null);
                 break;
         }
         textView2.setText(M0);
-        textView2.setTextColor(d7c.q1(0.5f, u0));
+        textView2.setTextColor(ord.q1(0.5f, u0));
         textView2.setVisibility((settingsVar == null || !settingsVar.effort_supported) ? 8 : 8);
         if (!this.f || xcVar.getBackground() != null) {
             this.f = true;
-            int M = cn.M(13.0f);
-            int q1 = d7c.q1(0.06f, d7c.u0(i, z6cVar));
-            int q12 = d7c.q1(0.12f, u0);
-            xcVar.setBackground(d7c.h0(M, M, M, M, q1, q12, q12));
+            int M = an.M(13.0f);
+            int q1 = ord.q1(0.06f, ord.u0(i, krdVar));
+            int q12 = ord.q1(0.12f, u0);
+            xcVar.setBackground(ord.h0(M, M, M, M, q1, q12, q12));
         }
         xcVar.requestLayout();
     }
@@ -108,10 +108,10 @@ public final class yc extends LinearLayout implements r28 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         fd fdVar;
-        if (i == v28.g4) {
+        if (i == e38.g4) {
             a();
             e eVar = this.b;
-            if ((eVar instanceof wx1) && (fdVar = ((wx1) eVar).wc) != null) {
+            if ((eVar instanceof rx1) && (fdVar = ((rx1) eVar).xc) != null) {
                 bd bdVar = fdVar.H;
                 if (fdVar.c.g(fdVar)) {
                     bdVar.c();
@@ -124,14 +124,14 @@ public final class yc extends LinearLayout implements r28 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        v28.f(this.a).a(this, v28.g4);
+        e38.f(this.a).a(this, e38.g4);
         a();
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        v28.f(this.a).n(this, v28.g4);
+        e38.f(this.a).n(this, e38.g4);
     }
 
     public void setChipMaxWidth(int i) {

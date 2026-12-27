@@ -1,39 +1,35 @@
 package defpackage;
+public final class qg0 implements Runnable {
+    public final byte a;
+    public final t35 b;
+    public final Object c;
 
-import android.graphics.drawable.GradientDrawable;
-public abstract class qg0 {
-    public static final int[] a;
+    public qg0(t35 t35Var, Object obj, byte b) {
+        this.a = b;
+        this.b = t35Var;
+        this.c = obj;
+    }
 
-    static {
-        int[] iArr = new int[GradientDrawable.Orientation.values().length];
-        a = iArr;
-        try {
-            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        t35 t35Var = this.b;
+        switch (b) {
+            case 0:
+                if (t35Var.a == 0) {
+                    t35Var.t(obj);
+                    return;
+                }
+                return;
+            default:
+                int i = t35Var.a - 1;
+                t35Var.a = i;
+                if (i == 0) {
+                    t35Var.t(obj);
+                    return;
+                }
+                return;
         }
     }
 }

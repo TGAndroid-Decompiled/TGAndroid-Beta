@@ -1,36 +1,50 @@
 package defpackage;
+public final class zqd implements qhe {
+    public final byte a;
+    public final boolean b;
+    public final String c;
 
-import j$.util.Objects;
-public final class zqd extends yqd {
-    public static final zqd s = new zqd(new Object[0]);
-    public final transient Object[] r;
-
-    public zqd(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    public zqd(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final Object get(int i) {
-        zqf.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
+    public final void a(Object obj) {
+        byte b = this.a;
+        mrd mrdVar = null;
+        jrd jrdVar = null;
+        String str = this.c;
+        boolean z = this.b;
+        f2f f2fVar = (f2f) obj;
+        switch (b) {
+            case 0:
+                if (f2fVar != null && z && ord.vm.add(str)) {
+                    nrd nrdVar = ord.I;
+                    if (nrdVar != null) {
+                        mrdVar = nrdVar.i(false);
+                    }
+                    if (mrdVar != null && str.equals(mrdVar.o)) {
+                        ord.t1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (f2fVar != null && z && ord.vm.add(str)) {
+                    nrd nrdVar2 = ord.I;
+                    if (nrdVar2 != null) {
+                        jrdVar = nrdVar2.m0;
+                    }
+                    if (jrdVar != null && str.equals(jrdVar.c)) {
+                        ord.t1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

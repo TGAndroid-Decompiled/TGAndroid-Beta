@@ -1,25 +1,37 @@
 package defpackage;
-public final class ukc {
-    public static final ukc a;
-    public static final ukc b;
-    public static final ukc c;
-    public static final ukc[] d;
 
-    static {
-        ?? r0 = new Enum("TOP", 0);
-        a = r0;
-        ?? r1 = new Enum("LEFT", 1);
-        b = r1;
-        ?? r3 = new Enum("BOTTOM", 2);
-        c = r3;
-        d = new ukc[]{r0, r1, r3};
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class ukc extends TLObject {
+    public int pts;
+    public int pts_count;
+
+    public static ukc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-2066640507 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (ukc) TLObject.TLdeserialize("messages.affectedMessages", tLObject, inputSerializedData, i, z);
     }
 
-    public static ukc valueOf(String str) {
-        return (ukc) Enum.valueOf(ukc.class, str);
+    @Override
+    public final String getName() {
+        return "messages.affectedMessages";
     }
 
-    public static ukc[] values() {
-        return (ukc[]) d.clone();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2066640507);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
     }
 }

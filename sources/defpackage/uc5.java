@@ -1,71 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class uc5 {
-    public static boolean b = false;
-    public static boolean c = false;
-    public static final int e = 0;
-    public static final AtomicBoolean a = new AtomicBoolean();
-    public static final AtomicBoolean d = new AtomicBoolean();
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class uc5 implements qv9 {
+    public final Status a;
+    public final GoogleSignInAccount b;
 
-    public static int a(Context context) {
-        try {
-            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
-        } catch (PackageManager.NameNotFoundException unused) {
-            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
-            return 0;
-        }
+    public uc5(GoogleSignInAccount googleSignInAccount, Status status) {
+        this.b = googleSignInAccount;
+        this.a = status;
     }
 
-    public static boolean b(Context context) {
-        int i;
-        try {
-            if (!c) {
-                zl0 a2 = cqd.a(context);
-                if (Build.VERSION.SDK_INT >= 28) {
-                    i = 134217792;
-                } else {
-                    i = 64;
-                }
-                PackageInfo c2 = a2.c(i, "com.google.android.gms");
-                yc5.a(context);
-                if (c2 != null && !yc5.b(c2, false) && yc5.b(c2, true)) {
-                    b = true;
-                } else {
-                    b = false;
-                }
-            }
-        } catch (PackageManager.NameNotFoundException e2) {
-            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
-        } finally {
-            c = true;
-        }
-        if (!b && "user".equals(Build.TYPE)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static int c(android.content.Context r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uc5.c(android.content.Context, int):int");
-    }
-
-    public static boolean d(Context context) {
-        try {
-            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
-                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
-                    return true;
-                }
-            }
-            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
-        } catch (PackageManager.NameNotFoundException | Exception unused) {
-            return false;
-        }
+    @Override
+    public final Status a() {
+        return this.a;
     }
 }

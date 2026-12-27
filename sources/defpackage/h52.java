@@ -1,56 +1,85 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.HashSet;
-public final class h52 extends FrameLayout implements w6c {
-    public final z6c a;
-    public final TextView b;
-    public final TextView c;
+public class h52 extends View implements hrd {
+    public final f5b a;
+    public final Paint b;
+    public float c;
+    public z8b d;
+    public final krd e;
 
-    public h52(Context context, z6c z6cVar) {
+    public h52(Context context, krd krdVar) {
         super(context);
-        this.a = z6cVar;
-        setPadding(0, cn.M(42.0f), 0, cn.M(42.0f));
-        setTag(-33024);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, eff.r(-1, -2, 17));
-        yg0 yg0Var = new yg0(context);
-        yg0Var.setImageDrawable(new vi9(2131624332, cn.M(120.0f), cn.M(120.0f)));
-        linearLayout.addView(yg0Var, eff.t(120, 120, 17, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(cn.o());
-        textView.setGravity(17);
-        TextView l = hd9.l(linearLayout, textView, eff.t(-1, -2, 17, 32, 12, 32, 8), context);
-        this.c = l;
-        l.setTextSize(1, 14.0f);
-        l.setGravity(17);
-        linearLayout.addView(l, eff.t(-1, -2, 17, 32, 0, 32, 0));
-        updateColors();
+        f5b f5bVar = new f5b(new uz1((byte) 3), new uz1((byte) 4));
+        f5bVar.c = 100.0f;
+        this.a = f5bVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = krdVar;
+        paint.setColor(ord.u0(ord.xi, krdVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.s6));
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            Paint paint = this.b;
+            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        z8b z8bVar = new z8b(this, this.a);
+        a9b a9bVar = new a9b();
+        a9bVar.b(400.0f);
+        a9bVar.a(1.0f);
+        z8bVar.m = a9bVar;
+        this.d = z8bVar;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        z8b z8bVar = this.d;
+        if (z8bVar == null) {
+            setLoadProgress(f);
+            return;
+        }
+        z8bVar.m.i = f * 100.0f;
+        z8bVar.h();
     }
 
     @Override
     public final void updateColors() {
-        int i = d7c.A6;
-        z6c z6cVar = this.a;
-        this.b.setTextColor(d7c.u0(i, z6cVar));
-        this.c.setTextColor(d7c.u0(d7c.s6, z6cVar));
+        try {
+            this.b.setColor(ord.u0(ord.xi, this.e));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

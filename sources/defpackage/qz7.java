@@ -1,62 +1,74 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class qz7 implements Runnable {
-    public final byte a = 3;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+public final class qz7 extends AnimatedPhoneNumberEditText {
+    public final byte g2;
+    public final rz7 h2;
 
-    public qz7(int i, d81 d81Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, h01[] h01VarArr) {
-        this.e = d81Var;
-        this.h = h01VarArr;
-        this.d = i;
-        this.b = z;
-        this.n = starsSubscription;
-        this.c = z2;
-        this.f = tLObject;
+    public qz7(rz7 rz7Var, Context context, byte b) {
+        super(context);
+        this.g2 = b;
+        this.h2 = rz7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz7.run():void");
+    public final void onDraw(Canvas canvas) {
+        switch (this.g2) {
+            case 1:
+                this.Q1.setColor(ord.v0(null, ord.B6, false));
+                super.onDraw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    public qz7(o08 o08Var, TLObject tLObject, k08 k08Var, int i, boolean z, String str, boolean z2) {
-        this.e = o08Var;
-        this.f = tLObject;
-        this.h = k08Var;
-        this.d = i;
-        this.b = z;
-        this.n = str;
-        this.c = z2;
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.g2;
+        float f = 1.0f;
+        rz7 rz7Var = this.h2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                wa8 wa8Var = rz7Var.r1;
+                if (!z && !rz7Var.I1.isFocused()) {
+                    f = 0.0f;
+                }
+                wa8Var.b(f, f, true);
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                wa8 wa8Var2 = rz7Var.r1;
+                if (!z && !rz7Var.G1.isFocused()) {
+                    f = 0.0f;
+                }
+                wa8Var2.b(f, f, true);
+                return;
+        }
     }
 
-    public qz7(f6a f6aVar, y4a y4aVar, boolean z, File file, boolean z2, int i, b6a b6aVar) {
-        this.e = f6aVar;
-        this.f = y4aVar;
-        this.b = z;
-        this.h = file;
-        this.c = z2;
-        this.d = i;
-        this.n = b6aVar;
-    }
-
-    public qz7(epa epaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
-        this.e = epaVar;
-        this.b = z;
-        this.f = message;
-        this.h = arrayList;
-        this.c = z2;
-        this.n = arrayList2;
-        this.d = i;
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.g2) {
+            case 1:
+                if (i == 67) {
+                    rz7 rz7Var = this.h2;
+                    if (rz7Var.I1.length() == 0) {
+                        rz7Var.G1.requestFocus();
+                        qz7 qz7Var = rz7Var.G1;
+                        qz7Var.setSelection(qz7Var.length());
+                        rz7Var.G1.dispatchKeyEvent(keyEvent);
+                    }
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
+        }
     }
 }

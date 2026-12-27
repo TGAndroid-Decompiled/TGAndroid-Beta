@@ -1,37 +1,34 @@
 package defpackage;
-
-import java.util.Set;
 public final class gd0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+    public final hd0 a;
+    public final jd0 b;
+    public final id0 c;
 
-    public gd0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public gd0(hd0 hd0Var, jd0 jd0Var, id0 id0Var) {
+        this.a = hd0Var;
+        this.b = jd0Var;
+        this.c = id0Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof gd0) {
-            gd0 gd0Var = (gd0) obj;
-            if (this.a == gd0Var.a && this.b == gd0Var.b && this.c.equals(gd0Var.c)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof gd0) {
+                gd0 gd0Var = (gd0) obj;
+                if (this.a.equals(gd0Var.a) && this.b.equals(gd0Var.b) && this.c.equals(gd0Var.c)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
+        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
     }
 }

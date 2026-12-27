@@ -1,243 +1,98 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-public final class cce implements l68 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final hj4 f = new hj4("key", y50.o(u9e.i(tbe.class, new lae(1))));
-    public static final hj4 g = new hj4("value", y50.o(u9e.i(tbe.class, new lae(2))));
-    public static final ezd h = ezd.h;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final ld9 d = new ld9(this, (byte) 4);
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.util.Log;
+import java.io.File;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public class cce extends eah {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    public cce(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(hj4 hj4Var) {
-        tbe tbeVar = (tbe) hj4Var.b(tbe.class);
-        if (tbeVar != null) {
-            return tbeVar.zza();
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            zwd.j(e2);
+            return false;
         }
-        throw new RuntimeException("Field has no @Protobuf config");
     }
 
-    @Override
-    public final l68 a(hj4 hj4Var, Object obj) {
-        c(hj4Var, obj, true);
-        return this;
-    }
-
-    public final void b(hj4 hj4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
             return;
         }
-        l((j(hj4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(hj4 hj4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(hj4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(hj4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, hj4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(hj4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(hj4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(hj4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(hj4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(hj4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                k68 k68Var = (k68) this.b.get(obj.getClass());
-                if (k68Var != null) {
-                    k(k68Var, hj4Var, obj, z);
-                    return;
-                }
-                lxc lxcVar = (lxc) this.c.get(obj.getClass());
-                if (lxcVar != null) {
-                    ld9 ld9Var = this.d;
-                    ld9Var.b = false;
-                    ld9Var.d = hj4Var;
-                    ld9Var.c = z;
-                    lxcVar.a(obj, ld9Var);
-                } else if (obj instanceof hbe) {
-                    h(hj4Var, ((hbe) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(hj4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    k(ezd.i, hj4Var, obj, z);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final l68 d(hj4 hj4Var, boolean z) {
-        h(hj4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final l68 e(hj4 hj4Var, int i) {
-        h(hj4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final l68 f(hj4 hj4Var, double d) {
-        b(hj4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final l68 g(hj4 hj4Var, long j) {
-        i(hj4Var, j, true);
-        return this;
-    }
-
-    public final void h(hj4 hj4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            tbe tbeVar = (tbe) hj4Var.b(tbe.class);
-            if (tbeVar != null) {
-                int ordinal = tbeVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((tbeVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
-                    }
-                    l(tbeVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
-                }
-                l(tbeVar.zza() << 3);
-                l(i);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(hj4 hj4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            tbe tbeVar = (tbe) hj4Var.b(tbe.class);
-            if (tbeVar != null) {
-                int ordinal = tbeVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((tbeVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(tbeVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(tbeVar.zza() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void k(k68 k68Var, hj4 hj4Var, Object obj, boolean z) {
-        tf6 tf6Var = new tf6((byte) 4);
-        tf6Var.b = 0L;
+        e = true;
+        Constructor<?> constructor = null;
         try {
-            OutputStream outputStream = this.a;
-            this.a = tf6Var;
-            k68Var.a(obj, this);
-            this.a = outputStream;
-            long j = tf6Var.b;
-            tf6Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((j(hj4Var) << 3) | 2);
-            m(j);
-            k68Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                tf6Var.close();
-            } catch (Throwable th2) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
+
+    @Override
+    public Typeface a(Context context, uw4 uw4Var, Resources resources, int i) {
+        vw4[] vw4VarArr;
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (vw4 vw4Var : uw4Var.a) {
+                File c2 = fah.c(context);
+                if (c2 == null) {
+                    return null;
                 }
+                try {
+                    if (fah.a(c2, resources, vw4Var.f) && f(newInstance, c2.getPath(), vw4Var.b, vw4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
             }
-            throw th;
+            g();
+            try {
+                Object newInstance2 = Array.newInstance(a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                zwd.j(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            zwd.j(e3);
+            return null;
         }
     }
 
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
-                return;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
-            }
-        }
+    @Override
+    public android.graphics.Typeface b(android.content.Context r3, defpackage.yw4[] r4, int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cce.b(android.content.Context, yw4[], int):android.graphics.Typeface");
     }
 }

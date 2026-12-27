@@ -1,44 +1,28 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-public final class knb extends tn9 {
-    public final Activity c;
-    public final lnb d;
-
-    public knb(lnb lnbVar, Activity activity) {
-        this.d = lnbVar;
-        this.c = activity;
-    }
+import org.telegram.ui.StickersActivity;
+public final class knb implements ohe, phe {
+    public final StickersActivity a;
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        fu fuVar = (fu) vo9Var.a;
-        ArrayList arrayList = this.d.c;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (lceVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.z0((zmb) view);
+            z = true;
         }
-        fuVar.b(stickerSetCovered, z);
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        fu fuVar = new fu(this.c, false);
-        fuVar.setLayoutParams(new ho9(-1, cn.M(82.0f)));
-        return new vo9(fuVar);
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.t0((lce) obj, (View) obj2);
     }
 }

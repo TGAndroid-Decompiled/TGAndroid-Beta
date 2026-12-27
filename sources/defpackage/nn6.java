@@ -1,20 +1,18 @@
 package defpackage;
-
-import android.net.Uri;
-import java.util.Map;
 public final class nn6 {
-    public long a;
-    public qc3 b;
-    public long c;
-    public Uri d;
-    public Map e = eq9.h;
-    public long f;
-    public long g;
+    public final byte a;
+    public final long b;
 
-    public nn6(long j, qc3 qc3Var, long j2) {
-        this.a = j;
-        this.b = qc3Var;
-        this.d = qc3Var.a;
-        this.c = j2;
+    public nn6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean a() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            return true;
+        }
+        return false;
     }
 }

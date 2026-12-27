@@ -1,31 +1,122 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class et1 extends FrameLayout {
-    public final wx1 a;
+import org.telegram.ui.ActionBar.e;
+public final class et1 extends xn0 {
+    public final byte s;
+    public final rx1 w;
 
-    public et1(wx1 wx1Var, Activity activity) {
-        super(activity);
-        this.a = wx1Var;
+    public et1(rx1 rx1Var, krd krdVar, int i, byte b) {
+        super(i, krdVar);
+        this.s = b;
+        this.w = rx1Var;
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.S5(true);
+    public final int E1() {
+        switch (this.s) {
+            case 2:
+                return e().E1();
+            default:
+                return super.E1();
         }
-        return super.dispatchKeyEvent(keyEvent);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), cn.M(300.0f));
-        if (min == 0) {
-            min = cn.M(300.0f);
+    public final int G0() {
+        switch (this.s) {
+            case 1:
+                return 0;
+            case 2:
+                return e().G0();
+            default:
+                return super.G0();
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
+    }
+
+    public final xn0 e() {
+        px1 px1Var;
+        boolean z = pxa.B0;
+        rx1 rx1Var = this.w;
+        if (z && (px1Var = rx1Var.Na) != null && px1Var.a()) {
+            return rx1Var.x;
+        }
+        return rx1Var.y;
+    }
+
+    @Override
+    public final int l() {
+        int i;
+        int i2;
+        byte b = this.s;
+        rx1 rx1Var = this.w;
+        switch (b) {
+            case 0:
+                i = ((e) rx1Var).currentAccount;
+                if (!r1g.d(i, rx1Var.Na)) {
+                    return ord.E(gr2.p(rx1Var.getThemedColor(ord.De), 255), rx1Var.Na);
+                }
+                px1 px1Var = rx1Var.Na;
+                if (px1Var != null && !px1Var.a()) {
+                    a();
+                    return gr2.p(this.d, 216);
+                }
+                a();
+                return ord.E(this.d, rx1Var.Na);
+            case 1:
+                return rx1Var.x.l();
+            case 2:
+                return e().l();
+            default:
+                i2 = ((e) rx1Var).currentAccount;
+                if (!r1g.d(i2, rx1Var.Na)) {
+                    return gr2.p(rx1Var.getThemedColor(ord.X5), 255);
+                }
+                px1 px1Var2 = rx1Var.Na;
+                if (px1Var2 != null && !px1Var2.a()) {
+                    a();
+                    return gr2.p(this.d, 216);
+                }
+                a();
+                return this.d;
+        }
+    }
+
+    @Override
+    public final int m0() {
+        px1 px1Var;
+        switch (this.s) {
+            case 0:
+                int m0 = super.m0();
+                if (m0 != 0 && (px1Var = this.w.Na) != null && px1Var.a()) {
+                    return 385875967;
+                }
+                return m0;
+            case 1:
+                return 0;
+            case 2:
+                return e().m0();
+            default:
+                return super.m0();
+        }
+    }
+
+    @Override
+    public final int p1() {
+        switch (this.s) {
+            case 2:
+                return e().p1();
+            default:
+                return super.p1();
+        }
+    }
+
+    @Override
+    public final int z0() {
+        switch (this.s) {
+            case 2:
+                return e().z0();
+            default:
+                return super.z0();
+        }
     }
 }

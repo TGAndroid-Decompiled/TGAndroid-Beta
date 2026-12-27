@@ -1,23 +1,60 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public final class gr8 implements cq5 {
-    public final PhotoViewer a;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class gr8 implements Runnable {
+    public final byte a;
+    public final PhotoViewer b;
 
-    public gr8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public gr8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
-    public final void a(int i) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.R4 = -1;
-        vz5 vz5Var = photoViewer.l5;
-        if (vz5Var != null) {
-            vz5Var.a();
-            photoViewer.l5 = null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, true, false, false);
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.j2();
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                this.b.G1(false, 0, 0, false, false, false);
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.B(false, false);
+                t42 t42Var = photoViewer.e2;
+                if (t42Var != null) {
+                    t42Var.V(true);
+                }
+                e eVar = photoViewer.o4;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    return;
+                }
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.w7 = null;
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.B(true, false);
+                return;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer.G2();
+                return;
         }
-        photoViewer.n5 = true;
-        photoViewer.L1(i);
-        photoViewer.n5 = false;
     }
 }

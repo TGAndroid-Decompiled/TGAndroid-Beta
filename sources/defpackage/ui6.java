@@ -1,28 +1,50 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-public final class ui6 extends t1 {
-    public final byte b = 0;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class ui6 extends q04 {
+    public boolean I;
+    public final wi6 J;
 
-    public ui6(Context context) {
-        super(context, (byte) 9);
+    public ui6(wi6 wi6Var, Context context, String str, krd krdVar) {
+        super(context, str, false, false, -1, krdVar);
+        this.J = wi6Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                return;
+    public final void b(Editable editable) {
+        int i;
+        int i2;
+        if (this.I) {
+            return;
         }
-    }
-
-    public ui6(aj6 aj6Var, Context context) {
-        super(context, (byte) 9);
+        if (TextUtils.isEmpty(editable)) {
+            this.J.s.setText("");
+            return;
+        }
+        try {
+            long parseLong = Long.parseLong(editable.toString());
+            if (parseLong > this.J.getMessagesController().r4.Q2.f()) {
+                this.I = true;
+                parseLong = this.J.getMessagesController().r4.Q2.f();
+                setText(Long.toString(parseLong));
+                this.I = false;
+            }
+            wi6 wi6Var = this.J;
+            TextView textView = wi6Var.s;
+            if (wi6Var.getConnectionsManager().isTestBackend()) {
+                i = 2131745714;
+            } else {
+                i = 2131745717;
+            }
+            vk0 h = vk0.h();
+            i2 = ((e) this.J).currentAccount;
+            textView.setText(qo6.a0(null, null, i, h.e((long) ((parseLong / 1000.0d) * kq7.w1(i2).r4.J3.i), "USD")));
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
     }
 }

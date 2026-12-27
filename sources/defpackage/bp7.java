@@ -1,44 +1,38 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getAvailableEffects;
-public final class bp7 extends da1 {
-    public final cq7 e;
+import org.telegram.tgnet.tl.TL_account;
+public final class bp7 implements qhe {
+    public final byte a;
+    public final kq7 b;
 
-    public bp7(cq7 cq7Var) {
-        this.e = cq7Var;
+    public bp7(kq7 kq7Var, byte b) {
+        this.a = b;
+        this.b = kq7Var;
     }
 
     @Override
-    public final boolean b(Object obj) {
-        Integer num = (Integer) obj;
-        return true;
-    }
-
-    @Override
-    public final void e(int i, Object obj, vwc vwcVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new xo7(i, (e) vwcVar, (byte) 1));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, ca1 ca1Var) {
-        Integer num = (Integer) obj;
-        TLMethod_messages_getAvailableEffects tLMethod_messages_getAvailableEffects = new TLMethod_messages_getAvailableEffects();
-        tLMethod_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tLMethod_messages_getAvailableEffects, new yo7(ca1Var, (byte) 1));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        qs7.a0(i).a.b(new l53(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 27));
-    }
-
-    @Override
-    public final void h(int i, long j) {
-        SharedPreferences.Editor edit = this.e.d4.edit();
-        edit.putLong("effects_last_" + i, j).apply();
+    public final void a(Object obj) {
+        byte b = this.a;
+        kq7 kq7Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
+                if (kq7Var.f5 != messages_availableeffects) {
+                    kq7Var.f5 = messages_availableeffects;
+                    if (messages_availableeffects != null) {
+                        pn.g(kq7Var.currentAccount).f(kq7Var.f5.documents);
+                    }
+                    kq7Var.getNotificationCenter().k(224, new Object[0]);
+                }
+                kq7Var.e5 = false;
+                return;
+            case 1:
+                an.h3(new xd7(kq7Var, (TLRPC.TL_help_appConfig) obj, (byte) 16));
+                return;
+            default:
+                an.h3(new wl7(kq7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
+                return;
+        }
     }
 }

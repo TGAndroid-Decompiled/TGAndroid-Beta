@@ -17,9 +17,9 @@ public final class c extends AnimatorListenerAdapter {
         oVar.y0[1].a();
         oVar.y0[1].setVisibility(8);
         oVar.T0.Q(oVar.y0[0].b);
-        f5c f5cVar = oVar.T0;
+        qpd qpdVar = oVar.T0;
         m[] mVarArr = oVar.y0;
-        f5cVar.z0 = mVarArr[0].d;
+        qpdVar.z0 = mVarArr[0].d;
         boolean z = this.a;
         mVarArr[z ? 1 : 0].setBackgroundDrawable(null);
         oVar.y0[z ? 1 : 0].setLayerType(0, null);

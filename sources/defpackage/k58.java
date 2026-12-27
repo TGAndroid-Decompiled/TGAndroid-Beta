@@ -1,45 +1,26 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
-public final class k58 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+import android.widget.ImageView;
+public final class k58 extends hod {
+    public ImageView e0;
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = i3 - i;
+        if (qo6.a0) {
+            M = an.M(17.0f);
+        } else {
+            M = i5 - an.M(41.0f);
         }
-        TLRPC.Document document = this.e;
-        if (document != null) {
-            String str = document.file_name_fixed;
-            String C = mk4.C(document);
-            if (C != null) {
-                String lowerCase = C.toLowerCase();
-                if (!str.endsWith(lowerCase)) {
-                    str = jz6.n(str, ".", lowerCase);
-                }
-                File file = new File(cn.F0(), str);
-                if (!file.exists()) {
-                    try {
-                        mk4.I(i);
-                        cn.E(mk4.L(this.e), file);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-                return Uri.fromFile(file);
-            }
-            return null;
-        }
-        return null;
+        int E = g19.E(24.0f, i4 - i2, 2);
+        this.e0.layout(M, E, an.M(24.0f) + M, an.M(24.0f) + E);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.e0.measure(i, i2);
     }
 }

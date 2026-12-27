@@ -1,21 +1,38 @@
 package defpackage;
-public enum jr6 implements dd9 {
-    REASON_UNKNOWN(0),
-    MESSAGE_TOO_OLD(1),
-    CACHE_FULL(2),
-    PAYLOAD_TOO_BIG(3),
-    MAX_RETRIES_REACHED(4),
-    INVALID_PAYLOD(5),
-    SERVER_ERROR(6);
-    
-    public final byte a;
 
-    jr6(int i) {
-        this.a = i;
+import android.util.Log;
+import java.io.Writer;
+public final class jr6 extends Writer {
+    public final StringBuilder b = new StringBuilder(128);
+    public final String a = "FragmentManager";
+
+    public final void a() {
+        StringBuilder sb = this.b;
+        if (sb.length() > 0) {
+            Log.d(this.a, sb.toString());
+            sb.delete(0, sb.length());
+        }
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void close() {
+        a();
+    }
+
+    @Override
+    public final void flush() {
+        a();
+    }
+
+    @Override
+    public final void write(char[] cArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            char c = cArr[i + i3];
+            if (c == '\n') {
+                a();
+            } else {
+                this.b.append(c);
+            }
+        }
     }
 }

@@ -1,12 +1,23 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class xbc {
-    public final Bitmap a;
-    public final io b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class xbc extends x9c {
+    public int chat_id;
 
-    public xbc(ybc ybcVar, Bitmap bitmap) {
-        this.b = new io(0.0f, ybcVar.q, 0L, 240L, k93.h);
-        this.a = bitmap;
+    @Override
+    public final String getName() {
+        return "updateEncryptedChatTyping";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(386986326);
+        outputSerializedData.writeInt32(this.chat_id);
     }
 }

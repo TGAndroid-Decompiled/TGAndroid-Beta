@@ -1,18 +1,9 @@
 package defpackage;
-public final class q16 implements r16 {
-    public final b28 a;
-
-    public q16(b28 b28Var) {
-        this.a = b28Var;
-    }
+public final class q16 extends en0 {
+    public String g;
 
     @Override
-    public final b28 b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean isActive() {
-        return false;
+    public final void a(wxf wxfVar) {
+        wxfVar.j(this);
     }
 }

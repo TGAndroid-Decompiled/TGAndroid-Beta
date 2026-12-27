@@ -26,7 +26,7 @@ public final class h implements Runnable {
                 j jVar = ((ArticleViewer$BlockEmbedCell$TelegramWebviewProxy) obj).a;
                 if ("resize_frame".equals(str2)) {
                     try {
-                        jVar.r = Utilities.z(new JSONObject(str).getString("height")).intValue();
+                        jVar.r = Utilities.z(d6h.c(str).getString("height")).intValue();
                         jVar.requestLayout();
                         return;
                     } catch (Throwable unused) {
@@ -38,14 +38,14 @@ public final class h implements Runnable {
                 p pVar = ((PaymentFormActivity$TelegramWebviewProxy) obj).a;
                 if (pVar.getParentActivity() != null && str2.equals("payment_form_submit")) {
                     try {
-                        JSONObject jSONObject = new JSONObject(str);
-                        pVar.A0 = jSONObject.getJSONObject("credentials").toString();
-                        pVar.B0 = jSONObject.getString("title");
+                        JSONObject c = d6h.c(str);
+                        pVar.A0 = c.getJSONObject("credentials").toString();
+                        pVar.B0 = c.getString("title");
                     } catch (Throwable th) {
                         pVar.A0 = str;
-                        rk4.g(th, true);
+                        mk4.g(th, true);
                     }
-                    pVar.p0();
+                    pVar.q0();
                     return;
                 }
                 return;

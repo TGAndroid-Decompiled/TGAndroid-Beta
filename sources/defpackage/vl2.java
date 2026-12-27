@@ -1,289 +1,214 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class vl2 extends tkb {
-    public final byte a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public float e;
-    public int f;
-    public final Paint g;
-    public final Object h;
+import android.net.Uri;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class vl2 {
+    public int a;
+    public int b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public vl2(boolean z) {
-        this.a = (byte) 1;
-        this.b = false;
-        this.c = 0L;
-        this.d = false;
-        this.h = new RectF();
-        this.f = 255;
+    public vl2(RecyclerView recyclerView) {
+        this.h = recyclerView;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = DesugarCollections.unmodifiableList(arrayList);
+        this.a = 2;
+        this.b = 2;
+    }
+
+    public final void a(pp9 pp9Var, boolean z) {
+        RecyclerView.p(pp9Var);
+        if (pp9Var.e(16384)) {
+            pp9Var.p(0, 16384);
+            sne.l(pp9Var.a, null);
+        }
         if (z) {
-            Paint paint = new Paint(1);
-            this.g = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(cn.M(2.0f));
+            RecyclerView recyclerView = (RecyclerView) this.h;
+            to9 to9Var = recyclerView.x;
+            if (to9Var != null) {
+                to9Var.A(pp9Var);
+            }
+            if (recyclerView.y0 != null) {
+                recyclerView.f.B(pp9Var);
+            }
+        }
+        pp9Var.t = null;
+        hp9 hp9Var = (hp9) this.g;
+        if (hp9Var == null) {
+            hp9Var = new hp9();
+            this.g = hp9Var;
+        }
+        int i = pp9Var.f;
+        ArrayList arrayList = hp9Var.b(i).a;
+        if (((gp9) hp9Var.a.get(i)).b <= arrayList.size()) {
+            return;
+        }
+        pp9Var.o();
+        arrayList.add(pp9Var);
+    }
+
+    public final int b(int i) {
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        mp9 mp9Var = recyclerView.y0;
+        if (i >= 0 && i < mp9Var.b()) {
+            if (!mp9Var.g) {
+                return i;
+            }
+            return recyclerView.d.f(i, 0);
+        }
+        StringBuilder l = ayb.l(i, "invalid position ", ". State item count is ");
+        l.append(mp9Var.b());
+        l.append(recyclerView.F());
+        throw new IndexOutOfBoundsException(l.toString());
+    }
+
+    public final vl2 c(i30 i30Var) {
+        return new vl2((cx4) this.c, (cx4) this.d, this.a, this.b, i30Var, (a50) this.f, (awd) this.g, this.h);
+    }
+
+    public final boolean d() {
+        return Objects.equals(((cx4) this.c).t, "audio/raw");
+    }
+
+    public final void e(to9 to9Var, to9 to9Var2) {
+        ((ArrayList) this.c).clear();
+        f();
+        hp9 hp9Var = (hp9) this.g;
+        if (hp9Var == null) {
+            hp9Var = new hp9();
+            this.g = hp9Var;
+        }
+        if (to9Var != null) {
+            hp9Var.b--;
+        }
+        if (hp9Var.b == 0) {
+            hp9Var.a();
+        }
+        if (to9Var2 != null) {
+            hp9Var.b++;
         }
     }
 
-    @Override
-    public final void b(int i) {
-        byte b = this.a;
-        Paint paint = this.g;
-        switch (b) {
-            case 0:
-                if (this.f != i) {
-                    ((Paint) this.h).setColor(i);
-                    paint.setColor(i);
-                }
-                this.f = i;
-                return;
-            default:
-                if (paint != null) {
-                    paint.setColor(i);
-                    return;
-                }
-                return;
+    public final void f() {
+        ArrayList arrayList = (ArrayList) this.e;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            g(size);
+        }
+        arrayList.clear();
+        int[] iArr = RecyclerView.U0;
+        pp ppVar = ((RecyclerView) this.h).x0;
+        int[] iArr2 = ppVar.b;
+        if (iArr2 != null) {
+            Arrays.fill(iArr2, -1);
+        }
+        ppVar.e = 0;
+    }
+
+    public final void g(int i) {
+        ArrayList arrayList = (ArrayList) this.e;
+        a((pp9) arrayList.get(i), true);
+        arrayList.remove(i);
+    }
+
+    public final void h(View view) {
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        pp9 X = RecyclerView.X(view);
+        if (X.l()) {
+            recyclerView.removeDetachedView(view, false);
+        }
+        if (X.k()) {
+            X.p.l(X);
+        } else if (X.s()) {
+            X.l &= -33;
+        }
+        i(X);
+        if (recyclerView.g0 != null && !X.i()) {
+            recyclerView.g0.f(X);
         }
     }
 
-    @Override
-    public final void c(boolean z) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                this.b = z;
-                return;
+    public final void i(defpackage.pp9 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl2.i(pp9):void");
+    }
+
+    public final void j(View view) {
+        yo9 yo9Var;
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        pp9 X = RecyclerView.X(view);
+        if (!X.e(12) && X.m() && (yo9Var = recyclerView.g0) != null && !yo9Var.c(X, X.d())) {
+            ArrayList arrayList = (ArrayList) this.d;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                this.d = arrayList;
+            }
+            X.p = this;
+            X.q = true;
+            arrayList.add(X);
+        } else if (X.h() && !X.j() && !recyclerView.x.b) {
+            po6.j("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.F()));
+        } else {
+            X.p = this;
+            X.q = false;
+            ((ArrayList) this.c).add(X);
         }
     }
 
-    @Override
-    public final void d() {
-        switch (this.a) {
-            case 0:
-                this.c = System.currentTimeMillis();
-                this.b = true;
-                invalidateSelf();
-                return;
-            default:
-                this.c = System.currentTimeMillis();
-                this.d = true;
-                invalidateSelf();
-                return;
+    public final defpackage.pp9 k(int r29, long r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl2.k(int, long):pp9");
+    }
+
+    public final void l(pp9 pp9Var) {
+        if (pp9Var.q) {
+            ((ArrayList) this.d).remove(pp9Var);
+        } else {
+            ((ArrayList) this.c).remove(pp9Var);
+        }
+        pp9Var.p = null;
+        pp9Var.q = false;
+        pp9Var.l &= -33;
+    }
+
+    public final void m() {
+        int i;
+        ArrayList arrayList = (ArrayList) this.e;
+        ap9 ap9Var = ((RecyclerView) this.h).y;
+        if (ap9Var != null) {
+            i = ap9Var.i;
+        } else {
+            i = 0;
+        }
+        this.b = this.a + i;
+        for (int size = arrayList.size() - 1; size >= 0 && arrayList.size() > this.b; size--) {
+            g(size);
         }
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        float f2;
-        float M;
-        float O;
-        long j;
-        byte b = this.a;
-        long j2 = 50;
-        Paint paint = this.g;
-        float f3 = 2.0f;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                float min = Math.min(this.e, 1.0f);
-                k93 k93Var = k93.i;
-                int i = (min > 0.3f ? 1 : (min == 0.3f ? 0 : -1));
-                if (i < 0) {
-                    f = min / 0.3f;
-                } else {
-                    f = 1.0f;
-                }
-                float interpolation = k93Var.getInterpolation(f);
-                k93 k93Var2 = k93.g;
-                if (i < 0) {
-                    f2 = 0.0f;
-                } else {
-                    f2 = (min - 0.3f) / 0.7f;
-                }
-                float interpolation2 = k93Var2.getInterpolation(f2);
-                if (this.d) {
-                    M = pl4.z(1.0f, interpolation, cn.M(7.0f) - cn.M(2.1f), cn.M(2.1f) * interpolation);
-                    O = (1.0f - k93Var2.getInterpolation(this.e / 2.0f)) * cn.O(1.5f);
-                } else {
-                    M = ((cn.M(7.0f) - cn.M(2.1f)) * interpolation) + ((1.0f - interpolation) * cn.M(2.1f));
-                    O = cn.O(1.5f) * k93.h.getInterpolation(this.e / 2.0f);
-                }
-                float M2 = cn.M(11.0f) / 2.0f;
-                float O2 = cn.O(2.0f);
-                float O3 = (cn.O(0.5f) * interpolation) - (cn.O(0.5f) * interpolation2);
-                if (paint == null) {
-                    paint = d7c.b2;
-                }
-                Paint paint2 = (Paint) obj;
-                if (paint2 == null) {
-                    paint2 = d7c.a2;
-                }
-                if (paint.getStrokeWidth() != cn.M(0.8f)) {
-                    paint.setStrokeWidth(cn.M(0.8f));
-                }
-                int i2 = 0;
-                for (int i3 = 2; i2 < i3; i3 = 2) {
-                    canvas.save();
-                    canvas.translate(cn.O(0.2f) + (paint.getStrokeWidth() / 2.0f) + O + (cn.M(9.0f) * i2) + getBounds().left, cn.O(2.0f) + (paint.getStrokeWidth() / 2.0f) + getBounds().top);
-                    RectF rectF = cn.P;
-                    rectF.set(0.0f, O3, cn.M(7.0f), cn.M(11.0f) - O3);
-                    canvas.drawOval(rectF, paint);
-                    canvas.drawCircle(M, M2, O2, paint2);
-                    canvas.restore();
-                    i2++;
-                }
-                if (this.b) {
-                    long currentTimeMillis = System.currentTimeMillis();
-                    long j3 = currentTimeMillis - this.c;
-                    this.c = currentTimeMillis;
-                    if (j3 > 50) {
-                        j = 50;
-                    } else {
-                        j = j3;
-                    }
-                    float f4 = (((float) j) / 500.0f) + this.e;
-                    this.e = f4;
-                    if (f4 >= 2.0f) {
-                        this.e = 0.0f;
-                        this.d = !this.d;
-                    }
-                    a();
-                    return;
-                }
-                return;
-            default:
-                RectF rectF2 = (RectF) obj;
-                if (paint == null) {
-                    paint = d7c.b2;
-                }
-                if (paint.getStrokeWidth() != cn.M(2.0f)) {
-                    paint.setStrokeWidth(cn.M(2.0f));
-                }
-                canvas.save();
-                int M3 = cn.M(14.0f) / 2;
-                if (this.b) {
-                    f3 = 1.0f;
-                }
-                canvas.translate(0.0f, cn.M(f3) + M3);
-                for (int i4 = 0; i4 < 4; i4++) {
-                    int i5 = this.f;
-                    if (i4 == 0) {
-                        paint.setAlpha((int) (i5 * this.e));
-                    } else if (i4 == 3) {
-                        paint.setAlpha((int) ((1.0f - this.e) * i5));
-                    } else {
-                        paint.setAlpha(i5);
-                    }
-                    float M4 = (cn.M(4.0f) * this.e) + (cn.M(4.0f) * i4);
-                    float f5 = -M4;
-                    rectF2.set(f5, f5, M4, M4);
-                    canvas.drawArc(rectF2, -15.0f, 30.0f, false, paint);
-                }
-                canvas.restore();
-                if (this.d) {
-                    long currentTimeMillis2 = System.currentTimeMillis();
-                    long j4 = currentTimeMillis2 - this.c;
-                    this.c = currentTimeMillis2;
-                    if (j4 <= 50) {
-                        j2 = j4;
-                    }
-                    this.e = (((float) j2) / 800.0f) + this.e;
-                    while (true) {
-                        float f6 = this.e;
-                        if (f6 > 1.0f) {
-                            this.e = f6 - 1.0f;
-                        } else {
-                            a();
-                            return;
-                        }
-                    }
-                } else {
-                    return;
-                }
-        }
+    public vl2(cx4 cx4Var, cx4 cx4Var2, int i, int i2, i30 i30Var, a50 a50Var, awd awdVar, Object obj) {
+        this.c = cx4Var;
+        this.d = cx4Var2;
+        this.a = i;
+        this.b = i2;
+        this.e = i30Var;
+        this.f = a50Var;
+        this.g = awdVar;
+        this.h = obj;
     }
 
-    @Override
-    public final void e() {
-        switch (this.a) {
-            case 0:
-                this.b = false;
-                return;
-            default:
-                this.d = false;
-                return;
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return cn.M(18.0f);
-            default:
-                return cn.M(14.0f);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return cn.M(20.0f);
-            default:
-                return cn.M(18.0f);
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                this.f = i;
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void f(int i) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(boolean z) {
-    }
-
-    public vl2() {
-        this.a = (byte) 0;
-        this.c = 0L;
-        this.b = false;
-        this.d = true;
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.h = new Paint(1);
-        bs1.r(paint, Paint.Style.STROKE, 1.2f);
+    public vl2(String str, Uri uri, String str2) {
+        this.c = str;
+        this.g = uri;
+        this.d = str2;
     }
 }

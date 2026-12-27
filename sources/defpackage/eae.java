@@ -1,104 +1,66 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-public abstract class eae extends r0e {
-    private static Map<Object, eae> zzjr = new ConcurrentHashMap();
-    protected kpe zzjp;
-    private int zzjq;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class eae extends em4 {
+    public final nae Y;
 
-    public eae() {
-        this.zzex = 0;
-        this.zzjp = kpe.e;
-        this.zzjq = -1;
+    public eae(nae naeVar, int i, dae daeVar) {
+        super(5, i, daeVar);
+        this.Y = naeVar;
     }
 
-    public static Object b(Method method, eae eaeVar, Object... objArr) {
-        Throwable e;
-        String str;
-        try {
-            return method.invoke(eaeVar, objArr);
-        } catch (IllegalAccessException e2) {
-            e = e2;
-            str = "Couldn't use Java reflection to implement protocol message reflection.";
-            qac.h(str, e);
-            return null;
-        } catch (InvocationTargetException e3) {
-            e = e3.getCause();
-            if (!(e instanceof RuntimeException)) {
-                if (!(e instanceof Error)) {
-                    str = "Unexpected exception thrown by generated accessor method.";
-                    qac.h(str, e);
-                    return null;
-                }
-                throw ((Error) e);
-            }
-            throw ((RuntimeException) e);
-        }
-    }
-
-    public static void c(Class cls, eae eaeVar) {
-        zzjr.put(cls, eaeVar);
-    }
-
-    public static eae d(Class cls) {
-        String str;
-        eae eaeVar = zzjr.get(cls);
-        if (eaeVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                eaeVar = zzjr.get(cls);
-            } catch (ClassNotFoundException e) {
-                fv3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (eaeVar == null) {
-            String name = cls.getName();
-            if (name.length() != 0) {
-                str = "Unable to get default instance for: ".concat(name);
-            } else {
-                str = new String("Unable to get default instance for: ");
-            }
-            throw new IllegalStateException(str);
-        }
-        return eaeVar;
-    }
-
-    public abstract Object a(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override
+    public final boolean A1() {
+        nae naeVar = this.Y;
+        if (naeVar.n.getAdapter() == naeVar.w) {
             return true;
         }
-        if (!((eae) a(6)).getClass().isInstance(obj)) {
-            return false;
-        }
-        ble bleVar = ble.c;
-        bleVar.getClass();
-        return bleVar.a(getClass()).f(this, (eae) obj);
+        return false;
     }
 
-    public final int hashCode() {
-        int i = this.zzex;
-        if (i != 0) {
-            return i;
-        }
-        ble bleVar = ble.c;
-        bleVar.getClass();
-        int e = bleVar.a(getClass()).e(this);
-        this.zzex = e;
-        return e;
+    @Override
+    public final boolean X0() {
+        return qo6.a0;
     }
 
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        e6e.b(this, sb, 0);
-        return sb.toString();
+    @Override
+    public final int n0(int i, vl2 vl2Var, mp9 mp9Var) {
+        int i2;
+        View m;
+        nae naeVar = this.Y;
+        if (naeVar.R) {
+            return super.n0(i, vl2Var, mp9Var);
+        }
+        int i3 = 0;
+        if (naeVar.P != null) {
+            return 0;
+        }
+        if (naeVar.Q) {
+            while (true) {
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
+                }
+                dae daeVar = naeVar.n;
+                View q = q(i3);
+                daeVar.getClass();
+                int U = RecyclerView.U(q);
+                if (U < 1) {
+                    i2 = U;
+                    break;
+                }
+                i3++;
+            }
+            if (i2 == 0 && (m = naeVar.r.m(i2)) != null && m.getTop() - i > an.M(58.0f)) {
+                i = m.getTop() - an.M(58.0f);
+            }
+        }
+        return super.n0(i, vl2Var, mp9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        return false;
     }
 }

@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class ca extends c4 {
-    public static final Parcelable.Creator<ca> CREATOR = new msd((byte) 27);
+    public static final Parcelable.Creator<ca> CREATOR = new bdf((byte) 27);
     public final String a;
     public final String b;
     public final long c;
@@ -22,10 +22,10 @@ public final class ca extends c4 {
     public final String r;
     public final long s;
     public final String w;
-    public final qxc x;
+    public final eie x;
     public final JSONObject y;
 
-    public ca(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, qxc qxcVar) {
+    public ca(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, eie eieVar) {
         this.a = str;
         this.b = str2;
         this.c = j;
@@ -37,7 +37,7 @@ public final class ca extends c4 {
         this.r = str8;
         this.s = j2;
         this.w = str9;
-        this.x = qxcVar;
+        this.x = eieVar;
         if (!TextUtils.isEmpty(str6)) {
             try {
                 this.y = new JSONObject(str6);
@@ -59,7 +59,7 @@ public final class ca extends c4 {
         try {
             jSONObject.put("id", this.a);
             long j = this.c;
-            Pattern pattern = tg1.a;
+            Pattern pattern = pg1.a;
             jSONObject.put("duration", j / 1000.0d);
             long j2 = this.s;
             if (j2 != -1) {
@@ -97,9 +97,9 @@ public final class ca extends c4 {
             if (str7 != null) {
                 jSONObject.put("hlsSegmentFormat", str7);
             }
-            qxc qxcVar = this.x;
-            if (qxcVar != null) {
-                jSONObject.put("vastAdsRequest", qxcVar.b());
+            eie eieVar = this.x;
+            if (eieVar != null) {
+                jSONObject.put("vastAdsRequest", eieVar.b());
             }
         } catch (JSONException unused) {
         }
@@ -114,7 +114,7 @@ public final class ca extends c4 {
             return false;
         }
         ca caVar = (ca) obj;
-        if (tg1.d(this.a, caVar.a) && tg1.d(this.b, caVar.b) && this.c == caVar.c && tg1.d(this.d, caVar.d) && tg1.d(this.e, caVar.e) && tg1.d(this.f, caVar.f) && tg1.d(this.h, caVar.h) && tg1.d(this.n, caVar.n) && tg1.d(this.r, caVar.r) && this.s == caVar.s && tg1.d(this.w, caVar.w) && tg1.d(this.x, caVar.x)) {
+        if (pg1.d(this.a, caVar.a) && pg1.d(this.b, caVar.b) && this.c == caVar.c && pg1.d(this.d, caVar.d) && pg1.d(this.e, caVar.e) && pg1.d(this.f, caVar.f) && pg1.d(this.h, caVar.h) && pg1.d(this.n, caVar.n) && pg1.d(this.r, caVar.r) && this.s == caVar.s && pg1.d(this.w, caVar.w) && pg1.d(this.x, caVar.x)) {
             return true;
         }
         return false;
@@ -126,21 +126,21 @@ public final class ca extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.q(parcel, 4, 8);
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        nlf.l(parcel, 5, this.d);
-        nlf.l(parcel, 6, this.e);
-        nlf.l(parcel, 7, this.f);
-        nlf.l(parcel, 8, this.h);
-        nlf.l(parcel, 9, this.n);
-        nlf.l(parcel, 10, this.r);
-        nlf.q(parcel, 11, 8);
+        g6h.l(parcel, 5, this.d);
+        g6h.l(parcel, 6, this.e);
+        g6h.l(parcel, 7, this.f);
+        g6h.l(parcel, 8, this.h);
+        g6h.l(parcel, 9, this.n);
+        g6h.l(parcel, 10, this.r);
+        g6h.q(parcel, 11, 8);
         parcel.writeLong(this.s);
-        nlf.l(parcel, 12, this.w);
-        nlf.k(parcel, 13, this.x, i);
-        nlf.s(parcel, r);
+        g6h.l(parcel, 12, this.w);
+        g6h.k(parcel, 13, this.x, i);
+        g6h.s(parcel, r);
     }
 }

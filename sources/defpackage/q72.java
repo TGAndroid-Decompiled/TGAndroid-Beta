@@ -1,74 +1,51 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-public final class q72 implements TextWatcher {
-    public final byte a = 0;
-    public boolean b;
-    public final TextView c;
-
-    public q72(p72 p72Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(p72Var.getText());
-    }
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.PopupNotificationActivity;
+public final class q72 implements View.OnTouchListener {
+    public final byte a;
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        int i = 2131754479;
-        TextView textView = this.c;
-        switch (b) {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    if (isEmpty) {
-                        i = 2131745885;
-                    }
-                    textView.setText(uo6.M0(i, null));
-                    return;
-                }
-                return;
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+                return true;
+            case 17:
+                int i = PopupNotificationActivity.f0;
+                return true;
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+                return true;
             default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    if (isEmpty2) {
-                        i = 2131745885;
-                    }
-                    textView.setText(uo6.M0(i, null));
-                    return;
-                }
-                return;
+                int i2 = UndoView.m0;
+                return true;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public q72(p72 p72Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(p72Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

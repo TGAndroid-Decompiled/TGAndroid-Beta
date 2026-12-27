@@ -1,38 +1,21 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class ejb extends hm2 {
-    public static final sp4 h;
-    public static final sp4 n;
-    public long[] f;
+import android.os.Bundle;
+public final class ejb extends rx1 {
+    public final boolean je;
+    public final njb ke;
 
-    static {
-        hg4 hg4Var = new hg4(ejb.class, "StaticChunkOffsetBox.java");
-        h = hg4Var.e(hg4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
-        n = hg4Var.e(hg4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    public ejb(njb njbVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.ke = njbVar;
+        this.je = z;
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = rie.a(ldf.g(byteBuffer));
-        this.f = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.f[i] = ldf.g(byteBuffer);
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.je) {
+            this.ke.show();
         }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.f.length);
-        for (long j : this.f) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.f.length << 2) + 8;
     }
 }

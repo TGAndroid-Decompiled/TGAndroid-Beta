@@ -1,13 +1,15 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-public final class sf0 {
-    public static final AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(sf0.class, "notCompletedCount$volatile");
-    public final ek3[] a;
-    private volatile int notCompletedCount$volatile;
+import java.util.Iterator;
+public final class sf0 extends q13 {
+    public Iterator a;
+    public Object b;
+    public int c;
 
-    public sf0(ek3[] ek3VarArr) {
-        this.a = ek3VarArr;
-        this.notCompletedCount$volatile = ek3VarArr.length;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return j0g.b(null, this);
     }
 }

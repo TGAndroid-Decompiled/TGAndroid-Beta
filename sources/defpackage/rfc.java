@@ -1,35 +1,26 @@
 package defpackage;
-public enum rfc extends hgc {
-    public rfc() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class rfc extends x9c {
+    public String phone;
+    public long user_id;
+
+    @Override
+    public final String getName() {
+        return "updateUserPhone";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        idc idcVar = rdcVar.m;
-        char d = mn1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                cec cecVar = hgc.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        idcVar.f.append(d);
-                        return;
-                    }
-                    rdcVar.l(this);
-                    rdcVar.j();
-                    rdcVar.c = cecVar;
-                    return;
-                }
-                rdcVar.m(this);
-                rdcVar.j();
-                rdcVar.c = cecVar;
-                return;
-            }
-            rdcVar.c = hgc.z0;
-            return;
-        }
-        rdcVar.m(this);
-        idcVar.f.append((char) 65533);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.phone = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(88680979);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.phone);
     }
 }

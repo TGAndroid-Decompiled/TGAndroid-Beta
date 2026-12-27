@@ -1,47 +1,99 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class vta {
-    public final cbc a;
-    public final rc3 b;
-    public final AtomicReference c;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class vta extends AbstractSet {
+    public final byte a;
 
-    public vta(i23 i23Var, cbc cbcVar, rc3 rc3Var) {
-        i23Var.getClass();
-        cbcVar.getClass();
-        rc3Var.getClass();
-        this.a = cbcVar;
-        this.b = rc3Var;
-        this.c = new AtomicReference();
-        the.b(q2f.a(i23Var), new tta(this, null, (byte) 0));
-    }
-
-    public final hra a() {
-        AtomicReference atomicReference = this.c;
-        if (atomicReference.get() == null) {
-            Object a = she.a(new tta(this, null, (byte) 1));
-            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
-            }
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.add(obj);
         }
-        Object obj = atomicReference.get();
-        obj.getClass();
-        return (hra) obj;
     }
 
-    public final boolean b() {
-        Long l = a().e;
-        Integer num = a().d;
-        if (l != null && num != null) {
-            this.a.getClass();
-            if (cbc.a().c - l.longValue() < num.intValue()) {
-                return false;
-            }
-            return true;
+    @Override
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.addAll(collection);
         }
-        return true;
     }
 
-    public final java.lang.Object c(defpackage.hra r5, defpackage.w13 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vta.c(hra, w13):java.lang.Object");
+    @Override
+    public void clear() {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                super.clear();
+                return;
+        }
+    }
+
+    @Override
+    public boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.remove(obj);
+        }
+    }
+
+    @Override
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof d16) {
+                    collection = ((zq9) ((d16) collection)).o();
+                }
+                boolean z = false;
+                if ((collection instanceof Set) && collection.size() > size()) {
+                    Iterator<E> it = iterator();
+                    while (it.hasNext()) {
+                        if (collection.contains(it.next())) {
+                            it.remove();
+                            z = true;
+                        }
+                    }
+                } else {
+                    for (Object obj : collection) {
+                        z |= remove(obj);
+                    }
+                }
+                return z;
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                return jdh.a(this, collection);
+            default:
+                return odh.a(this, collection);
+        }
+    }
+
+    @Override
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                return super.retainAll(collection);
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                collection.getClass();
+                return super.retainAll(collection);
+            default:
+                collection.getClass();
+                return super.retainAll(collection);
+        }
     }
 }

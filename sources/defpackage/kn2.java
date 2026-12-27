@@ -1,18 +1,28 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.LinearLayout;
-public final class kn2 extends LinearLayout {
-    public final nn2 a;
+import android.view.View;
+public interface kn2 {
+    boolean G(float f, float f2);
 
-    public kn2(nn2 nn2Var, Activity activity) {
-        super(activity);
-        this.a = nn2Var;
-    }
+    boolean I(View view, float f, float f2);
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.z0();
-    }
+    void K(View view, float f, float f2);
+
+    boolean Q();
+
+    void c(View view, float f, float f2);
+
+    void g(float f, float f2);
+
+    long getLongPressDuration();
+
+    void h(View view, float f, float f2);
+
+    void p(float f, float f2);
+
+    boolean q();
+
+    void u();
+
+    void w();
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class f5f implements k68 {
-    public static final f5f a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
-    }
+import java.util.HashMap;
+public final class f5f {
+    public final int a;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public f5f(int i) {
+        this.a = i;
     }
 }

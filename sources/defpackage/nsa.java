@@ -1,36 +1,41 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
-public final class nsa implements we {
-    public final byte a;
-    public final SessionsActivity b;
+import java.util.Locale;
+import java.util.UUID;
+public final class nsa {
+    public final rvd a;
+    public final whe b;
 
-    public nsa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public nsa(rvd rvdVar, whe wheVar) {
+        rvdVar.getClass();
+        wheVar.getClass();
+        this.a = rvdVar;
+        this.b = wheVar;
     }
 
-    @Override
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.q0();
-                return;
+    public final gsa a(gsa gsaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = exb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (gsaVar != null && (str2 = gsaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
         }
+        if (gsaVar != null) {
+            i = gsaVar.c + 1;
+        } else {
+            i = 0;
+        }
+        int i2 = i;
+        this.a.getClass();
+        return new gsa(lowerCase, str, i2, rvd.a().b);
     }
 }

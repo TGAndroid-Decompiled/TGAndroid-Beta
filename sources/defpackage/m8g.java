@@ -1,51 +1,23 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class m8g extends i0e implements Set {
-    public transient m6g f;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class m8g extends c4 {
+    public static final Parcelable.Creator<m8g> CREATOR = new n1g((byte) 27);
+    public final int a;
+    public final ukg b;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public m8g(int i, ukg ukgVar) {
+        this.a = i;
+        this.b = ukgVar;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
-    }
-
-    public final m6g l() {
-        m6g m6gVar = this.f;
-        if (m6gVar == null) {
-            c9g c9gVar = new c9g((rwd) this);
-            this.f = c9gVar;
-            return c9gVar;
-        }
-        return m6gVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        g6h.k(parcel, 3, this.b, i);
+        g6h.s(parcel, r);
     }
 }

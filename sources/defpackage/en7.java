@@ -1,25 +1,17 @@
 package defpackage;
+public final class en7 implements jhe {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.function.Consumer;
-public final class en7 implements Consumer {
-    public final cq7 a;
-    public final long b;
-
-    public en7(cq7 cq7Var, long j) {
-        this.a = cq7Var;
-        this.b = j;
+    public en7(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void accept(Object obj) {
-        cq7 cq7Var = this.a;
-        cq7Var.getClass();
-        cn.g3(new tk7(cq7Var, (ArrayList) obj, this.b, (byte) 2));
-    }
-
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
+    public final void a(java.lang.Object r31, java.lang.Object r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.en7.a(java.lang.Object, java.lang.Object):void");
     }
 }

@@ -1,36 +1,25 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-public final class w45 {
-    public final List a;
-    public final boolean b;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class w45 implements vjb {
+    public final TaskCompletionSource a;
 
-    public w45(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (!list.isEmpty()) {
-            if (list.size() > 1) {
-                List<j73> list2 = list;
-                int i = 0;
-                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                    for (j73 j73Var : list2) {
-                        if ((j73Var instanceof y45) && (i = i + 1) < 0) {
-                            throw new ArithmeticException("Count overflow has happened.");
-                        }
-                    }
-                }
-                if (i > 0 && i != this.a.size()) {
-                    to6.k("Digital Credential Option cannot be used with other credential option.");
-                    throw null;
-                }
-                for (j73 j73Var2 : this.a) {
-                }
-                return;
-            }
-            return;
+    public w45(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override
+    public final boolean b(ad0 ad0Var) {
+        int i = ad0Var.b;
+        if (i == 3 || i == 4 || i == 5) {
+            this.a.trySetResult(ad0Var.a);
+            return true;
         }
-        to6.k("credentialOptions should not be empty");
-        throw null;
+        return false;
     }
 }

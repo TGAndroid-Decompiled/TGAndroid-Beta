@@ -1,18 +1,21 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class v5f {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class v5f implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
+    }
+
+    @Override
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && (i == 26 || i == 27)) {
-            return true;
-        }
-        if (i2 >= 33 && i == 30) {
-            return true;
-        }
-        return false;
+        return i + 1;
+    }
+
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
     }
 }

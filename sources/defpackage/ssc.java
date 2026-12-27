@@ -1,23 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class ssc implements cxc {
-    public final byte a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class ssc extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.TL_reactionsNotifySettings.TLdeserialize(inputSerializedData, i, z);
+    }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                return;
-            default:
-                View view = (View) obj;
-                if (view instanceof xjc) {
-                    ((xjc) view).a(true);
-                    return;
-                }
-                return;
-        }
+    public final String getName() {
+        return "account.getReactionsNotifySettings";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(115172684);
     }
 }

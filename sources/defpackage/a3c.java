@@ -1,27 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class a3c {
-    public final ng4[] a;
-    public final boolean b;
-    public final char c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class a3c extends TLObject {
+    public int expires;
+    public String url;
 
-    public a3c(ng4[] ng4VarArr, boolean z, int i) {
-        this.a = ng4VarArr;
-        boolean z2 = false;
-        if (ng4VarArr != null && z) {
-            z2 = true;
-        }
-        this.b = z2;
-        this.c = i;
+    @Override
+    public final String getName() {
+        return "exportedContactToken";
     }
 
-    public static z2c b() {
-        ?? obj = new Object();
-        obj.b = true;
-        obj.d = (char) 0;
-        return obj;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+        this.expires = inputSerializedData.readInt32(z);
     }
 
-    public abstract void c(vb5 vb5Var, TaskCompletionSource taskCompletionSource);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1103040667);
+        outputSerializedData.writeString(this.url);
+        outputSerializedData.writeInt32(this.expires);
+    }
 }

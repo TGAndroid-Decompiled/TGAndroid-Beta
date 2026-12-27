@@ -1,48 +1,119 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class fm0 extends o70 {
-    public final WeakReference a;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class fm0 {
+    public final String a;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
 
-    public fm0(hm0 hm0Var) {
-        this.a = new WeakReference(hm0Var);
+    public fm0(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void a(int i, CharSequence charSequence) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() != null && !((hm0) weakReference.get()).m && ((hm0) weakReference.get()).l) {
-            hm0 hm0Var = (hm0) weakReference.get();
-            ll0 ll0Var = new ll0(i, charSequence);
-            bx7 bx7Var = hm0Var.q;
-            if (bx7Var == null) {
-                bx7Var = new bx7();
-                hm0Var.q = bx7Var;
+    public static fm0 b(djc djcVar) {
+        ArrayList arrayList;
+        fm0 fm0Var;
+        int i;
+        Calendar calendar = Calendar.getInstance();
+        int i2 = calendar.get(5);
+        int i3 = calendar.get(2) + 1;
+        int i4 = calendar.get(1);
+        calendar.add(5, -1);
+        int i5 = calendar.get(5);
+        int i6 = calendar.get(2) + 1;
+        calendar.get(1);
+        Calendar calendar2 = Calendar.getInstance();
+        calendar2.add(5, 1);
+        int i7 = calendar2.get(5);
+        int i8 = calendar2.get(2) + 1;
+        calendar2.get(1);
+        fm0 fm0Var2 = new fm0(i2 + "_" + i3 + "_" + i4);
+        ArrayList<k2c> arrayList2 = djcVar.contacts;
+        int size = arrayList2.size();
+        int i9 = 0;
+        while (i9 < size) {
+            k2c k2cVar = arrayList2.get(i9);
+            i9++;
+            k2c k2cVar2 = k2cVar;
+            TL_account.TL_birthday tL_birthday = k2cVar2.birthday;
+            int i10 = tL_birthday.day;
+            TLRPC.User user = null;
+            if (i10 == i2 && tL_birthday.month == i3) {
+                arrayList = fm0Var2.c;
+            } else if (i10 == i5 && tL_birthday.month == i6) {
+                arrayList = fm0Var2.b;
+            } else if (i10 == i7 && tL_birthday.month == i8) {
+                arrayList = fm0Var2.d;
+            } else {
+                arrayList = null;
             }
-            hm0.f(bx7Var, ll0Var);
-        }
-    }
-
-    @Override
-    public final void b(bm0 bm0Var) {
-        WeakReference weakReference = this.a;
-        if (weakReference.get() != null && ((hm0) weakReference.get()).l) {
-            int i = -1;
-            if (bm0Var.b == -1) {
-                cm0 cm0Var = bm0Var.a;
-                int c = ((hm0) weakReference.get()).c();
-                if ((c & 32767) != 0 && !mfe.b(c)) {
-                    i = 2;
+            if (arrayList != null) {
+                int i11 = 0;
+                while (true) {
+                    if (i11 < djcVar.users.size()) {
+                        fm0Var = fm0Var2;
+                        i = i7;
+                        if (djcVar.users.get(i11).id == k2cVar2.contact_id) {
+                            user = djcVar.users.get(i11);
+                            break;
+                        }
+                        i11++;
+                        i7 = i;
+                        fm0Var2 = fm0Var;
+                    } else {
+                        fm0Var = fm0Var2;
+                        i = i7;
+                        break;
+                    }
                 }
-                bm0Var = new bm0(cm0Var, i);
+                if (user != null && !zfe.D(user)) {
+                    arrayList.add(user);
+                }
+            } else {
+                fm0Var = fm0Var2;
+                i = i7;
             }
-            hm0 hm0Var = (hm0) weakReference.get();
-            bx7 bx7Var = hm0Var.p;
-            if (bx7Var == null) {
-                bx7Var = new bx7();
-                hm0Var.p = bx7Var;
-            }
-            hm0.f(bx7Var, bm0Var);
+            i7 = i;
+            fm0Var2 = fm0Var;
         }
+        return fm0Var2;
+    }
+
+    public final boolean a(long j) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((TLRPC.User) obj).id == j) {
+                return true;
+            }
+        }
+        ArrayList arrayList2 = this.c;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            if (((TLRPC.User) obj2).id == j) {
+                return true;
+            }
+        }
+        ArrayList arrayList3 = this.d;
+        int size3 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size3) {
+            Object obj3 = arrayList3.get(i3);
+            i3++;
+            if (((TLRPC.User) obj3).id == j) {
+                return true;
+            }
+        }
+        return false;
     }
 }

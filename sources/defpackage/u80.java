@@ -1,29 +1,25 @@
 package defpackage;
-public final class u80 implements k68 {
+public final class u80 implements t68 {
     public static final u80 a = new Object();
-    public static final hj4 b = hj4.c("arch");
-    public static final hj4 c = hj4.c("model");
-    public static final hj4 d = hj4.c("cores");
-    public static final hj4 e = hj4.c("ram");
-    public static final hj4 f = hj4.c("diskSpace");
-    public static final hj4 g = hj4.c("simulator");
-    public static final hj4 h = hj4.c("state");
-    public static final hj4 i = hj4.c("manufacturer");
-    public static final hj4 j = hj4.c("modelClass");
+    public static final cj4 b = cj4.c("execution");
+    public static final cj4 c = cj4.c("customAttributes");
+    public static final cj4 d = cj4.c("internalKeys");
+    public static final cj4 e = cj4.c("background");
+    public static final cj4 f = cj4.c("currentProcessDetails");
+    public static final cj4 g = cj4.c("appProcessDetails");
+    public static final cj4 h = cj4.c("uiOrientation");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        g43 g43Var = (g43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.e(b, ((lb0) g43Var).a);
-        lb0 lb0Var = (lb0) g43Var;
-        l68Var.a(c, lb0Var.b);
-        l68Var.e(d, lb0Var.c);
-        l68Var.g(e, lb0Var.d);
-        l68Var.g(f, lb0Var.e);
-        l68Var.d(g, lb0Var.f);
-        l68Var.e(h, lb0Var.g);
-        l68Var.a(i, lb0Var.h);
-        l68Var.a(j, lb0Var.i);
+        i43 i43Var = (i43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((nb0) i43Var).a);
+        nb0 nb0Var = (nb0) i43Var;
+        u68Var.a(c, nb0Var.b);
+        u68Var.a(d, nb0Var.c);
+        u68Var.a(e, nb0Var.d);
+        u68Var.a(f, nb0Var.e);
+        u68Var.a(g, nb0Var.f);
+        u68Var.e(h, nb0Var.g);
     }
 }

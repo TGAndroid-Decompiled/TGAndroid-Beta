@@ -1,36 +1,74 @@
 package defpackage;
 
-import android.text.TextUtils;
 import org.telegram.ui.o;
+import org.telegram.ui.web.HttpGetFileTask;
 public final class gv implements Runnable {
     public final byte a;
-    public final o b;
-    public final String c;
+    public final float b;
+    public final Object c;
 
-    public gv(o oVar, String str, byte b) {
+    public gv(Object obj, float f, byte b) {
         this.a = b;
-        this.b = oVar;
-        this.c = str;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.c;
-        o oVar = this.b;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                ad adVar = oVar.l0.f0;
-                if (TextUtils.isEmpty(str)) {
-                    str = "about:blank";
+                ((o) obj).l0.Q.c(true, f);
+                return;
+            case 1:
+                g41 g41Var = (g41) obj;
+                if (g41Var.a.getTranslationX() == f) {
+                    g41Var.H.b();
+                    return;
                 }
-                adVar.setText(str);
-                ad adVar2 = oVar.l0.f0;
-                adVar2.setSelection(adVar2.getText().length());
-                cn.I3(oVar.l0.f0);
+                return;
+            case 2:
+                HttpGetFileTask.a((HttpGetFileTask) obj, f);
+                return;
+            case 3:
+                ((bx7) ((kc5) obj).b).d.l(f);
+                return;
+            case 4:
+                b59 b59Var = (b59) obj;
+                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+                sqe sqeVar = b59Var.c;
+                int i2 = sqeVar.x;
+                if (i > 0) {
+                    if (i2 < 2) {
+                        sqeVar.c(i2 + 1, true);
+                    }
+                } else if (i2 > 0) {
+                    sqeVar.c(i2 - 1, true);
+                }
+                b59Var.b = false;
+                return;
+            case 5:
+                y8a y8aVar = ((n8a) obj).a;
+                if (y8aVar.w0 != f) {
+                    y8aVar.w0 = f;
+                    y8aVar.r();
+                    y8aVar.f.requestLayout();
+                    return;
+                }
+                return;
+            case 6:
+                l9a l9aVar = (l9a) obj;
+                l9aVar.i = f;
+                td4 td4Var = l9aVar.f;
+                if (td4Var != null) {
+                    td4Var.R(f);
+                    return;
+                }
                 return;
             default:
-                k31.o(oVar.P, str, false, null);
+                ((k5b) ((gl2) obj).c).d.l(f);
                 return;
         }
     }

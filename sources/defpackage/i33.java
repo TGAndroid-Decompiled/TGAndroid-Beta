@@ -1,41 +1,40 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public final class i33 implements nz4, a78 {
-    public final n33 a;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.util.ArrayList;
+public final class i33 implements FilenameFilter {
+    public final byte a;
 
-    public i33(n33 n33Var) {
-        this.a = n33Var;
+    public i33(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void c(int i) {
-        int min = Math.min(i, cn.M(144.0f));
-        if (i > 0) {
-            min -= cn.M(8.0f);
+    public final boolean accept(File file, String str) {
+        switch (this.a) {
+            case 0:
+                return str.startsWith("aqs.");
+            case 1:
+                return str.startsWith(".ae");
+            case 2:
+                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i = 0; i < 2; i++) {
+                    Object obj = objArr[i];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+            case 3:
+                return str.startsWith("event");
+            default:
+                if (!str.startsWith("event") || str.endsWith("_")) {
+                    return false;
+                }
+                return true;
         }
-        n33 n33Var = this.a;
-        if (n33Var.f2 != min) {
-            n33Var.f2 = min;
-            n33Var.R1.a(min);
-            n33Var.b2.postOnAnimation(new dd2(n33Var, (byte) 22));
-        }
-    }
-
-    @Override
-    public final ipd z1(View view, ipd ipdVar) {
-        boolean z;
-        WindowInsets g = ipdVar.g();
-        n33 n33Var = this.a;
-        n33Var.m0(g);
-        ep0 ep0Var = n33Var.S1;
-        if (ipdVar.a.f(8).d > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ep0Var.a(z, true);
-        return ipd.b;
     }
 }

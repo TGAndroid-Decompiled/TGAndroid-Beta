@@ -1,194 +1,108 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class zz1 implements cl, lo0, xz5, l4b, m4b, j45, j35, we, wwc, ic3 {
+import android.animation.AnimatorSet;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class zz1 implements Runnable {
     public final byte a;
+    public final ChatActivityEnterView b;
 
-    public zz1(byte b) {
+    public zz1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    public static ro2 a() {
-        InputStream open = a.b.getAssets().open("grammars.dat");
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            byte[] bArr = new byte[8192];
-            while (true) {
-                int read = open.read(bArr);
-                if (read != -1) {
-                    byteArrayOutputStream.write(bArr, 0, read);
+    @Override
+    public final void run() {
+        long j;
+        long j2;
+        long j3;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                zz1 zz1Var = chatActivityEnterView.j4;
+                if ((!chatActivityEnterView.N0() || !chatActivityEnterView.B()) && !e.hasSheets(chatActivityEnterView.H3) && !chatActivityEnterView.Q2 && chatActivityEnterView.I0 != null && chatActivityEnterView.c4 && !chatActivityEnterView.r3 && !an.D && !an.E) {
+                    t12 t12Var = chatActivityEnterView.R3;
+                    if (t12Var != null) {
+                        t12Var.G0();
+                    }
+                    chatActivityEnterView.I0.requestFocus();
+                    an.J3(chatActivityEnterView.I0);
+                    an.r(zz1Var);
+                    an.i3(zz1Var, 100L);
+                    return;
+                }
+                return;
+            case 1:
+                fu3 fu3Var = chatActivityEnterView.B6;
+                if (fu3Var != null && fu3Var.d) {
+                    long j4 = fu3Var.e;
+                    if (j4 == 0) {
+                        j3 = 0;
+                    } else {
+                        long j5 = j4 + fu3Var.a;
+                        if (fu3Var.C) {
+                            j2 = 180;
+                        } else {
+                            j2 = 0;
+                        }
+                        j3 = j5 + j2;
+                    }
+                    j = j3 - SystemClock.uptimeMillis();
                 } else {
-                    byte[] byteArray = byteArrayOutputStream.toByteArray();
-                    byteArrayOutputStream.close();
-                    open.close();
-                    return new ro2(new PrismaHighlighter(byteArray));
+                    j = 0;
                 }
-            }
-        } catch (Throwable th) {
-            if (open != null) {
+                if (j > 0) {
+                    an.i3(this, j + 16);
+                    return;
+                }
+                chatActivityEnterView.F6 = null;
+                chatActivityEnterView.D6 = false;
+                chatActivityEnterView.E6 = true;
+                chatActivityEnterView.G6 = SystemClock.uptimeMillis();
+                fu3 fu3Var2 = chatActivityEnterView.B6;
+                if (fu3Var2 != null) {
+                    fu3Var2.c();
+                }
                 try {
-                    open.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-            }
-            throw th;
-        }
-    }
-
-    public static void d(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
-    }
-
-    public static void e(String str, Object obj, Object obj2, Object obj3) {
-        throw new IllegalArgumentException(str + obj + obj2 + obj3);
-    }
-
-    @Override
-    public final void B(int i, int i2, boolean z) {
-        MediaController.x().A0(1, i, z, false);
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 4:
-                ((m52) obj).setLoadProgress(f);
-                return;
-            case 6:
-                ((r52) obj).setSwipeOffsetY(f);
-                return;
-            case 21:
-                cp2 cp2Var = (cp2) obj;
-                cp2Var.Q1 = f;
-                if (cp2Var.getParent() != null) {
-                    ((View) cp2Var.getParent()).invalidate();
+                    chatActivityEnterView.K1();
                     return;
+                } finally {
+                    chatActivityEnterView.E6 = false;
+                    an.i3(new bz1(chatActivityEnterView, (byte) 28), 450L);
                 }
-                return;
-            case 23:
-                cp2 cp2Var2 = (cp2) obj;
-                cp2Var2.R1 = f;
-                if (cp2Var2.getParent() != null) {
-                    ((View) cp2Var2.getParent()).invalidate();
-                    return;
-                }
-                return;
-            case 25:
-                cp2 cp2Var3 = (cp2) obj;
-                cp2Var3.S1 = f;
-                if (cp2Var3.getParent() != null) {
-                    ((View) cp2Var3.getParent()).invalidate();
+            case 2:
+                xz1 xz1Var = chatActivityEnterView.N0;
+                if (!chatActivityEnterView.Q2 && !chatActivityEnterView.x3 && chatActivityEnterView.I0 != null && xz1Var != null) {
+                    nt3 nt3Var = chatActivityEnterView.m1;
+                    if (nt3Var == null || !nt3Var.s()) {
+                        if (chatActivityEnterView.I0.length() != 0) {
+                            if (xz1Var.getVisibility() == 0 && xz1Var.getAlpha() >= 0.99f && chatActivityEnterView.s2.getVisibility() == 0 && chatActivityEnterView.j3 == null) {
+                                chatActivityEnterView.q1(xz1Var);
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    int i = chatActivityEnterView.Y6 + 1;
+                    chatActivityEnterView.Y6 = i;
+                    if (i < 40) {
+                        an.i3(this, 50L);
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                cp2 cp2Var4 = (cp2) obj;
-                cp2Var4.T1 = f;
-                if (cp2Var4.getParent() != null) {
-                    ((View) cp2Var4.getParent()).invalidate();
+                AnimatorSet animatorSet = chatActivityEnterView.Z0;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    chatActivityEnterView.Z0.start();
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final boolean c(l17 l17Var) {
-        switch (this.a) {
-            case 8:
-                return false;
-            default:
-                return ChatAttachAlertPhotoLayout.V1.containsValue(l17Var);
-        }
-    }
-
-    @Override
-    public final kc3 createDataSource() {
-        return new kz(a.b);
-    }
-
-    @Override
-    public final float get(Object obj) {
-        switch (this.a) {
-            case 3:
-                return ((m52) obj).c;
-            case 5:
-                return ((r52) obj).getSwipeOffsetY();
-            case 20:
-                return ((cp2) obj).Q1;
-            case 22:
-                return ((cp2) obj).R1;
-            case 24:
-                return ((cp2) obj).S1;
-            default:
-                return ((cp2) obj).T1;
-        }
-    }
-
-    @Override
-    public final Object i(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        if (num.intValue() == 0) {
-            return uo6.H(',', "Stars", num2.intValue());
-        }
-        return String.valueOf(num2);
-    }
-
-    @Override
-    public final Object l(Object obj) {
-        Void r1 = (Void) obj;
-        switch (this.a) {
-            case 7:
-                n4b n4bVar = r52.f0;
-                return Boolean.FALSE;
-            default:
-                return CheckBoxBase.K;
-        }
-    }
-
-    @Override
-    public final int n(z6c z6cVar, boolean z) {
-        return d7c.q1(0.94f, d7c.u0(d7c.A8, z6cVar));
-    }
-
-    @Override
-    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        Drawable s = imageReceiver.s();
-        if (s instanceof vi9) {
-            vi9 vi9Var = (vi9) s;
-            vi9Var.L(0);
-            vi9Var.stop();
-            vi9Var.P(false, 0.0f);
-        }
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        switch (this.a) {
-            case 9:
-                efVar.dismiss();
-                return;
-            default:
-                efVar.dismiss();
-                return;
-        }
-    }
-
-    @Override
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void A(int i, Drawable drawable) {
     }
 }

@@ -1,9 +1,11 @@
 package defpackage;
-public final class ayd extends Exception {
-    public final tx2 a;
+public abstract class ayd {
+    public static final j5b b = new j5b(null, 0, 0);
+    public final ayd a;
 
-    public ayd(tx2 tx2Var) {
-        rjf.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", tx2Var.b());
-        this.a = tx2Var;
+    public ayd(ayd aydVar) {
+        this.a = aydVar;
     }
+
+    public abstract void a(im0 im0Var, byte[] bArr);
 }

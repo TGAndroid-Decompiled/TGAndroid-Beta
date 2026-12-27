@@ -1,57 +1,99 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class v83 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final b93 b;
-    public final float c;
-    public final float[] d;
-    public final float e;
-    public final float f;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class v83 extends Drawable {
+    public final Drawable a;
+    public final RectF b = new RectF();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public final int f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
+    public ColorFilter l;
 
-    public v83(b93 b93Var, float f, float[] fArr, float f2, float f3, byte b) {
-        this.a = b;
-        this.b = b93Var;
-        this.c = f;
-        this.d = fArr;
-        this.e = f2;
-        this.f = f3;
+    public v83(Context context, int i) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.a = context.getDrawable(i);
+        this.f = -1;
+        Paint.Style style = Paint.Style.STROKE;
+        xr1.r(paint, style, 1.7f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-16777216);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(an.O(2.5f));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            float f = 0.0f;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                }
+                this.g = f;
+            } else {
+                if (!z) {
+                    f = 1.0f;
+                }
+                this.g = f;
+            }
+            invalidateSelf();
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float[] fArr = this.d;
-        float f3 = this.c;
-        b93 b93Var = this.b;
-        switch (b) {
-            case 0:
-                float z = pl4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                float f4 = fArr[0];
-                float f5 = z / f4;
-                fArr[0] = f4 * f5;
-                b93Var.P.f(f5, f2, f);
-                b93Var.r(false);
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = fArr[1];
-                float f7 = (f3 * floatValue) - f6;
-                fArr[1] = f6 + f7;
-                float f8 = fArr[2];
-                float f9 = (f2 * floatValue) - f8;
-                fArr[2] = f8 + f9;
-                z83 z83Var = b93Var.P;
-                float f10 = fArr[0];
-                z83Var.g(f7 * f10, f9 * f10);
-                float f11 = fArr[0];
-                float f12 = (((f - 1.0f) * floatValue) + 1.0f) / f11;
-                fArr[0] = f11 * f12;
-                b93Var.P.f(f12, 0.0f, 0.0f);
-                b93Var.r(false);
-                return;
+    public final void draw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v83.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.a.setBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        if (this.f >= 0) {
+            return;
         }
+        this.l = colorFilter;
+        this.a.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

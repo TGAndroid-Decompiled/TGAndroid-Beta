@@ -1,47 +1,63 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
-import org.telegram.ui.Components.RadialProgressView;
-public final class es1 extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final wx1 d;
+import android.view.ViewTreeObserver;
+public final class es1 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a = 1;
+    public boolean b;
+    public final Object c;
+    public final Object d;
 
-    public es1(wx1 wx1Var, boolean z, boolean z2, boolean z3) {
-        this.d = wx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public es1(pl5 pl5Var, xg2 xg2Var, boolean z) {
+        this.d = pl5Var;
+        this.c = xg2Var;
+        this.b = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        wx1 wx1Var = this.d;
-        wx1Var.f3 = null;
-        ImageView imageView = wx1Var.c3;
-        int i3 = 4;
-        if (this.a) {
-            i = 0;
-        } else {
-            i = 4;
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                rx1 rx1Var = (rx1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                kt1 kt1Var = rx1Var.t1;
+                if (kt1Var != null) {
+                    kt1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return rx1Var.Y6();
+            default:
+                pl5 pl5Var = (pl5) obj2;
+                yk5 yk5Var = pl5Var.I1;
+                yk5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                pl5Var.h4 = null;
+                xg2 xg2Var = (xg2) obj;
+                pl5Var.S3.h(xg2Var);
+                if (pl5Var.k2) {
+                    pl5Var.k2 = false;
+                    pl5Var.z0(true);
+                    if (this.b && xg2Var != null) {
+                        yk5Var.B0(0);
+                    }
+                    pl5Var.k2 = true;
+                } else {
+                    pl5Var.z0(true);
+                }
+                pl5Var.b.requestLayout();
+                return false;
         }
-        imageView.setVisibility(i);
-        ImageView imageView2 = wx1Var.e3;
-        if (this.b) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        imageView2.setVisibility(i2);
-        RadialProgressView radialProgressView = wx1Var.d3;
-        if (this.c) {
-            i3 = 0;
-        }
-        radialProgressView.setVisibility(i3);
+    }
+
+    public es1(rx1 rx1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = rx1Var;
+        this.c = viewTreeObserver;
     }
 }

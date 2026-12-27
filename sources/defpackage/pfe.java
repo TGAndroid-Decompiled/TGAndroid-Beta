@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-public final class pfe extends ConnectivityManager.NetworkCallback {
-    public final wfe a;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
+public final class pfe extends q04 {
+    public final byte I;
+    public final UserInfoActivity J;
 
-    public pfe(wfe wfeVar) {
-        this.a = wfeVar;
+    public pfe(UserInfoActivity userInfoActivity, Context context, String str, int i, krd krdVar) {
+        super(context, str, true, false, i, krdVar);
+        this.I = (byte) 2;
+        this.J = userInfoActivity;
     }
 
     @Override
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
-    }
-
-    @Override
-    public final void onLost(Network network) {
-        wfe wfeVar = this.a;
-        synchronized (wfeVar.h) {
-            if (wfeVar.d != null && wfeVar.e != null) {
-                wfe.j.b("the network is lost", new Object[0]);
-                if (wfeVar.e.remove(network)) {
-                    wfeVar.d.remove(network);
-                }
-                wfeVar.b();
-            }
+    public final void b(Editable editable) {
+        byte b = this.I;
+        UserInfoActivity userInfoActivity = this.J;
+        switch (b) {
+            case 0:
+                userInfoActivity.n0(true);
+                return;
+            case 1:
+                userInfoActivity.n0(true);
+                return;
+            default:
+                userInfoActivity.n0(true);
+                userInfoActivity.r0();
+                return;
         }
     }
 
-    @Override
-    public final void onUnavailable() {
-        wfe wfeVar = this.a;
-        synchronized (wfeVar.h) {
-            if (wfeVar.d != null && wfeVar.e != null) {
-                wfe.j.b("all networks are unavailable.", new Object[0]);
-                wfeVar.d.clear();
-                wfeVar.e.clear();
-                wfeVar.b();
-            }
-        }
-    }
-
-    @Override
-    public final void onAvailable(Network network) {
+    public pfe(UserInfoActivity userInfoActivity, Context context, String str, krd krdVar, byte b) {
+        super(context, str, false, false, -1, krdVar);
+        this.I = b;
+        this.J = userInfoActivity;
     }
 }

@@ -1,32 +1,128 @@
 package defpackage;
 
-import android.graphics.Outline;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class mg9 extends ViewOutlineProvider {
-    public final byte a;
-    public final ng9 b;
+import org.telegram.tgnet.TLRPC;
+public final class mg9 extends View {
+    public final int a;
+    public pn b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public mg9(ng9 ng9Var, byte b) {
-        this.a = b;
-        this.b = ng9Var;
+    public mg9(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
+    }
+
+    public String getKey() {
+        return this.f;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        ng9 ng9Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(ng9Var.n - translationX), Math.round(ng9Var.r - translationY), Math.round(ng9Var.s - translationX), Math.round(ng9Var.w - translationY), ng9Var.x);
-                return;
-            default:
-                int height = view.getHeight();
-                int i = ng9Var.f0;
-                outline.setRoundRect(ng9Var.e0, i, view.getWidth() - ng9Var.e0, view.getHeight() - ng9Var.g0, ((height - i) - ng9Var.g0) / 2.0f);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        pn pnVar = this.b;
+        if (pnVar != null) {
+            pnVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        pn pnVar = this.b;
+        if (pnVar != null) {
+            pnVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        gn gnVar;
+        if (isPressed()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = kl4.z(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            pn pnVar = this.b;
+            if (pnVar == null || (gnVar = pnVar.k) == null || !gnVar.A()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            pn pnVar2 = this.b;
+            if (pnVar2 != null) {
+                float f5 = width / 2.0f;
+                pnVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                sg9.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+        } else if (j == this.d && this.b != null) {
+        } else {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = pn.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
         }
     }
 }

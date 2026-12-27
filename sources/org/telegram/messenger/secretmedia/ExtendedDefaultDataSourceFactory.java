@@ -3,17 +3,17 @@ package org.telegram.messenger.secretmedia;
 import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
-public final class ExtendedDefaultDataSourceFactory implements ic3 {
-    private final ic3 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements cc3 {
+    private final cc3 baseDataSourceFactory;
     private final Context context;
-    private final kmc listener;
+    private final w6e listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, kmc kmcVar, ic3 ic3Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, w6e w6eVar, cc3 cc3Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = kmcVar;
-        this.baseDataSourceFactory = ic3Var;
+        this.listener = w6eVar;
+        this.baseDataSourceFactory = cc3Var;
     }
 
     @Override
@@ -25,11 +25,11 @@ public final class ExtendedDefaultDataSourceFactory implements ic3 {
         this.mtprotoUris.put(j, uri);
     }
 
-    public ExtendedDefaultDataSourceFactory(android.content.Context r3, java.lang.String r4, defpackage.kmc r5) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory.<init>(android.content.Context, java.lang.String, kmc):void");
+    public ExtendedDefaultDataSourceFactory(android.content.Context r3, java.lang.String r4, defpackage.w6e r5) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory.<init>(android.content.Context, java.lang.String, w6e):void");
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (kmc) null);
+        this(context, str, (w6e) null);
     }
 }

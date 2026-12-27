@@ -1,83 +1,208 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-public final class ug1 {
-    public int a;
-    public long b;
-    public Object c;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class ug1 extends bh1 {
+    public final byte i;
+    public final boolean j;
+    public final boolean k;
+    public List o;
+    public List p;
+    public byte q;
+    public byte r;
+    public boolean s;
+    public boolean t;
+    public byte u;
+    public byte v;
+    public boolean x;
+    public long y;
+    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
+    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
+    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
+    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 225, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, 250, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 231, 247, 209, 241, 9632};
+    public static final int[] D = {174, 176, 189, 191, 8482, 162, 163, 9834, 224, 32, 232, 226, 234, 238, 244, 251};
+    public static final int[] E = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
+    public static final int[] F = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
+    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
+    public final te8 h = new te8();
+    public final ArrayList m = new ArrayList();
+    public tg1 n = new tg1(0, 4);
+    public int w = 0;
+    public final long l = 16000000;
 
-    public ug1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
-    }
-
-    public final void a(mn0 mn0Var, zj9 zj9Var) {
-        long j;
-        boolean z;
-        int i;
-        int b = clf.b(mn0Var);
-        if (mn0Var != null) {
-            j = mn0Var.a;
+    public ug1(String str, int i) {
+        byte b;
+        if ("application/x-mp4-cea-608".equals(str)) {
+            b = 2;
         } else {
-            j = Long.MIN_VALUE;
+            b = 3;
         }
-        if (j == this.b && this.a >= 0) {
-            z = true;
+        this.i = b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        rmf.g("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+                        this.k = false;
+                        this.j = false;
+                    } else {
+                        this.k = true;
+                        this.j = true;
+                    }
+                } else {
+                    this.k = false;
+                    this.j = true;
+                }
+            } else {
+                this.k = true;
+                this.j = false;
+            }
         } else {
-            z = false;
+            this.k = false;
+            this.j = false;
         }
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (z && (i = this.a) != b) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new gm(this, zj9Var, (byte) 28));
-            ofInt.setInterpolator(k93.f);
-            ofInt.setDuration(200L);
-            this.c = ofInt;
-            ofInt.start();
-            return;
-        }
-        this.a = b;
-        zj9Var.a(b);
+        l(0);
+        k();
+        this.x = true;
+        this.y = -9223372036854775807L;
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
+    @Override
+    public final kb5 f() {
+        List list = this.o;
+        this.p = list;
+        list.getClass();
+        return new kb5(list);
     }
 
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((gxc) this.c).a.getClass();
-            if (System.currentTimeMillis() <= this.b) {
-                z = false;
+    @Override
+    public final void flush() {
+        super.flush();
+        this.o = null;
+        this.p = null;
+        l(0);
+        this.r = (byte) 4;
+        this.n.h = (byte) 4;
+        k();
+        this.s = false;
+        this.t = false;
+        this.u = (byte) 0;
+        this.v = (byte) 0;
+        this.w = 0;
+        this.x = true;
+        this.y = -9223372036854775807L;
+    }
+
+    @Override
+    public final void g(defpackage.zg1 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug1.g(zg1):void");
+    }
+
+    @Override
+    public final String getName() {
+        return "Cea608Decoder";
+    }
+
+    @Override
+    public final qyb c() {
+        qyb qybVar;
+        qyb c = super.c();
+        if (c != null) {
+            return c;
+        }
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.y;
+            if (j2 != -9223372036854775807L && this.e - j2 >= j && (qybVar = (qyb) this.b.pollFirst()) != null) {
+                this.o = Collections.EMPTY_LIST;
+                this.y = -9223372036854775807L;
+                kb5 f = f();
+                long j3 = this.e;
+                qybVar.timeUs = j3;
+                qybVar.a = f;
+                qybVar.b = j3;
+                return qybVar;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean i() {
+        if (this.o != this.p) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ArrayList j() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        ArrayList arrayList2 = new ArrayList(size);
+        int i = 2;
+        for (int i2 = 0; i2 < size; i2++) {
+            f93 c = ((tg1) arrayList.get(i2)).c(Integer.MIN_VALUE);
+            arrayList2.add(c);
+            if (c != null) {
+                i = Math.min(i, c.i);
             }
         }
-        z = true;
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
-            this.a++;
-            long b = b(i);
-            ((gxc) this.c).a.getClass();
-            this.b = System.currentTimeMillis() + b;
-            return;
+        ArrayList arrayList3 = new ArrayList(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            f93 f93Var = (f93) arrayList2.get(i3);
+            if (f93Var != null) {
+                if (f93Var.i != i) {
+                    f93Var = ((tg1) arrayList.get(i3)).c(i);
+                    f93Var.getClass();
+                }
+                arrayList3.add(f93Var);
+            }
         }
-        d();
+        return arrayList3;
+    }
+
+    public final void k() {
+        tg1 tg1Var = this.n;
+        tg1Var.g = this.q;
+        tg1Var.a.clear();
+        tg1Var.b.clear();
+        tg1Var.c.setLength(0);
+        tg1Var.d = 15;
+        tg1Var.e = 0;
+        tg1Var.f = 0;
+        ArrayList arrayList = this.m;
+        arrayList.clear();
+        arrayList.add(this.n);
+    }
+
+    public final void l(int i) {
+        byte b = this.q;
+        if (b != i) {
+            this.q = i;
+            if (i == 3) {
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList = this.m;
+                    if (i2 < arrayList.size()) {
+                        ((tg1) arrayList.get(i2)).g = i;
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            } else {
+                k();
+                if (b != 3 && i != 1 && i != 0) {
+                    return;
+                }
+                this.o = Collections.EMPTY_LIST;
+            }
+        }
+    }
+
+    @Override
+    public final void release() {
     }
 }

@@ -1,36 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class zmc extends un9 {
-    public final onc i3;
-
-    public zmc(onc oncVar, Context context) {
-        super(context, null);
-        this.i3 = oncVar;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            onc oncVar = this.i3;
-            if (y < oncVar.C0(true) - getTop()) {
-                oncVar.dismiss();
-                return true;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class zmc extends TLObject {
+    public static zmc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1071681560) {
+            if (i != -130358751) {
+                if (i != 1153080793) {
+                    tLObject = null;
+                } else {
+                    ?? tLObject2 = new TLObject();
+                    tLObject2.dialogs = new ArrayList<>();
+                    tLObject2.messages = new ArrayList<>();
+                    tLObject2.chats = new ArrayList<>();
+                    tLObject2.users = new ArrayList<>();
+                    tLObject = tLObject2;
+                }
+            } else {
+                ?? tLObject3 = new TLObject();
+                tLObject3.dialogs = new ArrayList<>();
+                tLObject3.messages = new ArrayList<>();
+                tLObject3.chats = new ArrayList<>();
+                tLObject3.users = new ArrayList<>();
+                tLObject = tLObject3;
             }
+        } else {
+            tLObject = new TLObject();
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
+        return (zmc) TLObject.TLdeserialize("messages.SavedDialogs", tLObject, inputSerializedData, i, z);
     }
 }

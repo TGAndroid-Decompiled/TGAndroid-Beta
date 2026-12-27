@@ -1,32 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 public final class vn7 implements Runnable {
-    public final cq7 a;
-    public final TLRPC.TL_messages_dialogs b;
-    public final ArrayList c;
-    public final TLRPC.TL_messages_dialogs d;
-    public final byte e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final Runnable r;
+    public final byte a;
+    public final kq7 b;
+    public final TLRPC.Updates c;
+    public final boolean d;
 
-    public vn7(cq7 cq7Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, ArrayList arrayList, TLRPC.TL_messages_dialogs tL_messages_dialogs2, int i, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, Runnable runnable) {
-        this.a = cq7Var;
-        this.b = tL_messages_dialogs;
-        this.c = arrayList;
-        this.d = tL_messages_dialogs2;
-        this.e = i;
-        this.f = arrayList2;
-        this.h = arrayList3;
-        this.n = arrayList4;
-        this.r = runnable;
+    public vn7(kq7 kq7Var, TLRPC.Updates updates, boolean z, byte b) {
+        this.a = b;
+        this.b = kq7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vn7.run():void");
+        switch (this.a) {
+            case 0:
+                Utilities.d.b(new vn7(this.b, this.c, this.d, (byte) 1));
+                return;
+            default:
+                this.b.f4(this.c, this.d);
+                return;
+        }
     }
 }

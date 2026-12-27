@@ -1,43 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class vbb extends LinearLayout {
+import android.content.DialogInterface;
+public final class vbb implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final ndb b;
+    public final geb b;
 
-    public vbb(ndb ndbVar, Context context, byte b) {
-        super(context);
+    public vbb(geb gebVar, byte b) {
         this.a = b;
-        this.b = ndbVar;
+        this.b = gebVar;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        ndb ndbVar = this.b;
+        geb gebVar = this.b;
         switch (b) {
             case 0:
-                if (!ndbVar.c3.c(0)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!ndbVar.c3.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!ndbVar.c3.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                gebVar.e2.setLoading(false);
+                return;
             default:
-                if (!ndbVar.c3.c(3)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+                gebVar.e2.setLoading(false);
+                return;
         }
     }
 }

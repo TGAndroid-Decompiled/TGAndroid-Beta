@@ -1,218 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.LinearLayout;
-public abstract class po2 extends LinearLayout {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public boolean d;
-    public boolean e;
-    public cp2[] f;
+import android.text.SpannableStringBuilder;
+public final class po2 extends oo2 {
+    public SpannableStringBuilder c;
 
-    public po2(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        paint.setStyle(Paint.Style.STROKE);
-        setOrientation(0);
-    }
-
-    public abstract void a();
-
-    public final void b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        cp2[] cp2VarArr = this.f;
-        int i7 = 0;
-        if (cp2VarArr != null) {
-            if (cp2VarArr.length != i) {
-                for (cp2 cp2Var : cp2VarArr) {
-                    removeView(cp2Var);
-                }
-            } else {
-                while (true) {
-                    cp2[] cp2VarArr2 = this.f;
-                    if (i7 < cp2VarArr2.length) {
-                        cp2VarArr2[i7].setText("");
-                        i7++;
-                    } else {
-                        return;
-                    }
-                }
-            }
+    @Override
+    public final int getSpanEnd(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanEnd(obj);
         }
-        this.f = new cp2[i];
-        for (int i8 = 0; i8 < i; i8++) {
-            this.f[i8] = new no2(this, getContext(), i8, i);
-            this.f[i8].setImeOptions(268435461);
-            this.f[i8].setTextSize(1, 20.0f);
-            this.f[i8].setMaxLines(1);
-            this.f[i8].setTypeface(cn.o());
-            this.f[i8].setPadding(0, 0, 0, 0);
-            this.f[i8].setGravity(17);
-            cp2[] cp2VarArr3 = this.f;
-            if (i2 == 3) {
-                cp2VarArr3[i8].setEnabled(false);
-                this.f[i8].setInputType(0);
-                this.f[i8].setVisibility(8);
-            } else {
-                cp2VarArr3[i8].setInputType(3);
-            }
-            if (i2 == 10) {
-                i5 = 42;
-                i4 = 47;
-                i3 = 10;
-            } else if (i2 == 11) {
-                i3 = 5;
-                i5 = 28;
-                i4 = 34;
-            } else {
-                i3 = 7;
-                i4 = 42;
-                i5 = 34;
-            }
-            cp2 cp2Var2 = this.f[i8];
-            if (i8 != i - 1) {
-                i6 = i3;
-            } else {
-                i6 = 0;
-            }
-            addView(cp2Var2, eff.t(i5, i4, 1, 0, 0, i6, 0));
-            this.f[i8].addTextChangedListener(new oo2(this, i8, i));
-            this.f[i8].setOnEditorActionListener(new t6(this, (byte) 10));
-        }
-    }
-
-    public final void c(String str, boolean z) {
-        if (this.f != null) {
-            int i = 0;
-            if (z) {
-                int i2 = 0;
-                while (true) {
-                    cp2[] cp2VarArr = this.f;
-                    if (i2 >= cp2VarArr.length) {
-                        break;
-                    } else if (cp2VarArr[i2].isFocused()) {
-                        i = i2;
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-            }
-            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
-                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
-            }
-        }
+        return super.getSpanEnd(obj);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof cp2) {
-                cp2 cp2Var = (cp2) childAt;
-                if (!this.e) {
-                    if (childAt.isFocused()) {
-                        cp2Var.C(1.0f);
-                    } else if (!childAt.isFocused()) {
-                        cp2Var.C(0.0f);
-                    }
-                }
-                float successProgress = cp2Var.getSuccessProgress();
-                int f = mr2.f(successProgress, mr2.f(cp2Var.getErrorProgress(), mr2.f(cp2Var.getFocusedProgress(), d7c.v0(null, d7c.e6, false), d7c.v0(null, d7c.f6, false)), d7c.v0(null, d7c.k7, false)), d7c.v0(null, d7c.c7, false));
-                Paint paint = this.a;
-                paint.setColor(f);
-                RectF rectF = cn.P;
-                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
-                float f2 = this.c;
-                rectF.inset(f2, f2);
-                if (successProgress != 0.0f) {
-                    float f3 = -Math.max(0.0f, (cp2Var.getSuccessScaleProgress() - 1.0f) * this.c);
-                    rectF.inset(f3, f3);
-                }
-                canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), paint);
-            }
+    public final int getSpanFlags(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanFlags(obj);
         }
-        super.dispatchDraw(canvas);
+        return super.getSpanFlags(obj);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view instanceof cp2) {
-            cp2 cp2Var = (cp2) view;
-            canvas.save();
-            float f = cp2Var.Z1;
-            RectF rectF = cn.P;
-            rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
-            float f2 = this.c;
-            rectF.inset(f2, f2);
-            canvas.clipRect(rectF);
-            if (cp2Var.b2) {
-                float f3 = (f * 0.5f) + 0.5f;
-                view.setAlpha(f);
-                canvas.scale(f3, f3, (cp2Var.getMeasuredWidth() / 2.0f) + cp2Var.getX(), (cp2Var.getMeasuredHeight() / 2.0f) + cp2Var.getY());
-            } else {
-                view.setAlpha(1.0f);
-                canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
-            }
-            super.drawChild(canvas, view, j);
-            canvas.restore();
-            float f4 = cp2Var.a2;
-            if (f4 < 1.0f) {
-                canvas.save();
-                float f5 = 1.0f - f4;
-                float f6 = (f5 * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (cp2Var.getMeasuredWidth() / 2.0f) + cp2Var.getX(), (cp2Var.getMeasuredHeight() / 2.0f) + cp2Var.getY());
-                Paint paint = this.b;
-                paint.setAlpha((int) (f5 * 255.0f));
-                canvas.drawBitmap(cp2Var.c2, cp2Var.getX(), cp2Var.getY(), paint);
-                canvas.restore();
-                return true;
-            }
-            return true;
+    public final int getSpanStart(Object obj) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpanStart(obj);
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public String getCode() {
-        if (this.f == null) {
-            return "";
-        }
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (true) {
-            cp2[] cp2VarArr = this.f;
-            if (i < cp2VarArr.length) {
-                sb.append(an8.i(cp2VarArr[i].getText().toString(), false));
-                i++;
-            } else {
-                return sb.toString();
-            }
-        }
+        return super.getSpanStart(obj);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float M = cn.M(1.5f);
-        this.c = M;
-        this.a.setStrokeWidth(M);
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.getSpans(i, i2, cls);
+        }
+        return super.getSpans(i, i2, cls);
     }
 
-    public void setCode(String str) {
-        this.f[0].setText(str);
-    }
-
-    public void setText(String str) {
-        c(str, false);
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (!this.a && (spannableStringBuilder = this.c) != null) {
+            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
+        }
+        return super.nextSpanTransition(i, i2, cls);
     }
 }

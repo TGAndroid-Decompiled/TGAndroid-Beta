@@ -1,47 +1,67 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class wva extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final jwa c;
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.WindowInsets;
+public final class wva implements aa5, s78, m8, ba5 {
+    public final byte a;
+    public final bxa b;
 
-    public wva(jwa jwaVar) {
-        this.c = jwaVar;
+    public wva(bxa bxaVar, byte b) {
+        this.a = b;
+        this.b = bxaVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = cn.M(25.0f);
-        jwa jwaVar = this.c;
-        float min = Math.min(bounds.top, jwaVar.q1 - jwaVar.k1.getY());
-        int u0 = d7c.u0(d7c.b5, jwaVar.K0);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
+    public final w9f D1(View view, w9f w9fVar) {
+        WindowInsets g = w9fVar.g();
+        bxa bxaVar = this.b;
+        bxaVar.n0(g);
+        t26 f = w9fVar.a.f(519);
+        if (!bxaVar.A2.equals(f)) {
+            bxaVar.A2 = f;
+            bxaVar.c.requestLayout();
+        }
+        return w9f.b;
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final int c() {
+        return ord.u0(ord.X5, this.b.K0);
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void n(KeyEvent keyEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        bxa bxaVar = this.b;
+        switch (b) {
+            case 2:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = bxaVar.D2) != null && o8Var.isShowing()) {
+                    bxaVar.D2.d(true);
+                    return;
+                }
+                return;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = bxaVar.D2) != null && o8Var2.isShowing()) {
+                    bxaVar.D2.d(true);
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void r(int i) {
+        bxa bxaVar = this.b;
+        kx3 kx3Var = bxaVar.I2;
+        if (Build.VERSION.SDK_INT >= 31 && kx3Var != null) {
+            if (e1g.a(i, 4)) {
+                kx3Var.h(bxaVar.Y0.e());
+            }
+            kx3Var.e(bxaVar.N2, bxaVar.b.getWidth(), bxaVar.b.getHeight());
+        }
     }
 }

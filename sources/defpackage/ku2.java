@@ -1,20 +1,10 @@
 package defpackage;
-
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
-public abstract class ku2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+public class ku2 extends RuntimeException {
+    public ku2(java.lang.String r5, android.os.Parcel r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku2.<init>(java.lang.String, android.os.Parcel):void");
     }
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
-    }
-
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+    public ku2() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

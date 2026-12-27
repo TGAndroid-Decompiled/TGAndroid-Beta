@@ -1,48 +1,36 @@
 package defpackage;
 
-import java.util.List;
-public final class q93 implements kxb {
-    public static final e81 c = new e81(new n61((byte) 3), gy7.b);
-    public final x06 a;
-    public final long[] b;
-
-    public q93(defpackage.zp9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q93.<init>(zp9):void");
-    }
-
-    @Override
-    public final int d(long j) {
-        int b = swc.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
+import android.os.Bundle;
+import org.json.JSONObject;
+public class q93 extends x63 {
+    public q93(String str, Bundle bundle, byte b) {
+        super(str, bundle);
+        switch (b) {
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                po6.j("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                po6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
+            default:
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                po6.j("type should not be empty");
+                throw null;
         }
-        return -1;
-    }
-
-    @Override
-    public final long j(int i) {
-        boolean z;
-        if (i < this.a.size()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.f(z);
-        return this.b[i];
-    }
-
-    @Override
-    public final List p(long j) {
-        int f = swc.f(this.b, j, false);
-        if (f == -1) {
-            zv4 zv4Var = x06.b;
-            return zp9.e;
-        }
-        return (x06) this.a.get(f);
-    }
-
-    @Override
-    public final int q() {
-        return this.a.size();
     }
 }

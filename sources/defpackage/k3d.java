@@ -1,57 +1,74 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-public class k3d implements j3d, kv2, OnSuccessListener, OnFailureListener {
-    public static k3d b;
-    public final byte a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class k3d extends TLMethod {
+    public int button_id;
+    public int flags;
+    public String match_code;
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public boolean share_phone_number;
+    public k5c tonconnect_session;
+    public String url;
+    public boolean write_allowed;
 
-    public k3d(lg1 lg1Var) {
-        this.a = (byte) 4;
-    }
-
-    public g3d a(Class cls) {
-        return tef.a(cls);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.UrlAuthResult.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public g3d h(Class cls, d73 d73Var) {
-        d73Var.getClass();
-        return a(cls);
+    public final String getName() {
+        return "messages.acceptUrlAuth";
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        urf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    @Override
-    public final g3d t(ym2 ym2Var, d73 d73Var) {
-        d73Var.getClass();
-        Class a = ym2Var.a();
-        a.getClass();
-        return h(a, d73Var);
-    }
-
-    @Override
-    public final Object w(pq2 pq2Var) {
-        switch (this.a) {
-            case 1:
-                rt7 rt7Var = (rt7) pq2Var.a(rt7.class);
-                return new Object();
-            default:
-                return new oq9(pq2Var.H(nq9.class));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        outputSerializedData.writeInt32(417156754);
+        boolean z3 = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.share_phone_number);
+        this.flags = flag2;
+        if (this.url != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public k3d(byte b2) {
-        this.a = b2;
+        int flag3 = TLObject.setFlag(flag2, 4, z);
+        this.flags = flag3;
+        if (this.match_code != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        int flag4 = TLObject.setFlag(flag3, 16, z2);
+        this.flags = flag4;
+        if (this.tonconnect_session == null) {
+            z3 = false;
+        }
+        int flag5 = TLObject.setFlag(flag4, 32, z3);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.peer.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.msg_id);
+            outputSerializedData.writeInt32(this.button_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.url);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.match_code);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.tonconnect_session.serializeToStream(outputSerializedData);
+        }
     }
 }

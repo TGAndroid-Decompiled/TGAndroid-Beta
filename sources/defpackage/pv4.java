@@ -1,19 +1,19 @@
 package defpackage;
-public final class pv4 extends w13 {
-    public qv4 a;
-    public Object b;
-    public final qv4 c;
-    public int d;
+public final class pv4 extends q13 {
+    public Object a;
+    public int b;
+    public final us4 c;
+    public mv4 d;
 
-    public pv4(qv4 qv4Var, v13 v13Var) {
-        super(v13Var);
-        this.c = qv4Var;
+    public pv4(us4 us4Var, p13 p13Var) {
+        super(p13Var);
+        this.c = us4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.f(null, this);
     }
 }

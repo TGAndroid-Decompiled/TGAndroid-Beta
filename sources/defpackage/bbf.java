@@ -1,73 +1,215 @@
 package defpackage;
+
+import j$.util.Objects;
+import java.util.Arrays;
 public abstract class bbf {
-    public static u45 a(String str, String str2) {
-        Exception a;
-        try {
-            a55 a55Var = new a55(new h1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = p6f.a(new h1((byte) 0), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = p6f.a(new h1((byte) 1), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = p6f.a(new h1((byte) 2), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = p6f.a(new h1((byte) 3), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = p6f.a(new h1((byte) 4), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = p6f.a(new h1((byte) 5), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = p6f.a(new h1((byte) 6), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = p6f.a(new h1((byte) 7), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = p6f.a(new h1((byte) 8), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = p6f.a(new h1((byte) 9), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = p6f.a(new h1((byte) 10), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = p6f.a(new h1((byte) 11), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = p6f.a(new h1((byte) 12), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = p6f.a(new h1((byte) 13), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = p6f.a(new h1((byte) 14), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = p6f.a(new h1((byte) 15), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = p6f.a(new h1((byte) 16), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = p6f.a(new h1((byte) 17), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = p6f.a(new h1((byte) 18), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = p6f.a(new h1((byte) 19), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = p6f.a(new h1((byte) 20), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = p6f.a(new h1((byte) 21), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = p6f.a(new h1((byte) 22), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = p6f.a(new h1((byte) 23), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = p6f.a(new h1((byte) 24), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = p6f.a(new h1((byte) 25), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = p6f.a(new h1((byte) 26), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = p6f.a(new h1((byte) 27), str2, a55Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                a = p6f.a(new h1((byte) 28), str2, a55Var);
-            } else {
-                throw new Exception();
+    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
+    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
+    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
+    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
+    public static final int[] e = {5, 8, 10, 12};
+    public static final int[] f = {6, 9, 12, 15};
+    public static final int[] g = {2, 4, 6, 8};
+    public static final int[] h = {9, 11, 13, 16};
+    public static final int[] i = {5, 8, 10, 12};
+
+    public static int a(byte[] r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bbf.a(byte[]):int");
+    }
+
+    public static int b(int i2) {
+        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
+            if (i2 != 1683496997 && i2 != 622876772) {
+                if (i2 != 1078008818 && i2 != -233094848) {
+                    if (i2 != 1908687592 && i2 != -398277519) {
+                        return 0;
+                    }
+                    return 4;
+                }
+                return 3;
             }
-            return (u45) a;
-        } catch (s05 unused) {
-            return new t45(str2, str);
+            return 2;
         }
+        return 1;
+    }
+
+    public static xg1 c(byte[] bArr) {
+        byte[] bArr2;
+        byte b2 = bArr[0];
+        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
+            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+            byte b3 = copyOf[0];
+            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
+                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
+                    byte b4 = copyOf[i2];
+                    int i3 = i2 + 1;
+                    copyOf[i2] = copyOf[i3];
+                    copyOf[i3] = b4;
+                }
+            }
+            xg1 xg1Var = new xg1(copyOf.length, copyOf);
+            if (copyOf[0] == 31) {
+                xg1 xg1Var2 = new xg1(copyOf.length, copyOf);
+                while (xg1Var2.b() >= 16) {
+                    xg1Var2.n(2);
+                    int f2 = xg1Var2.f(14) & 16383;
+                    int min = Math.min(8 - xg1Var.d, 14);
+                    int i4 = xg1Var.d;
+                    int i5 = (8 - i4) - min;
+                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
+                    byte[] bArr3 = xg1Var.b;
+                    int i7 = xg1Var.c;
+                    byte b5 = (byte) (bArr3[i7] & i6);
+                    bArr3[i7] = b5;
+                    int i8 = 14 - min;
+                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
+                    int i9 = i7 + 1;
+                    while (true) {
+                        bArr2 = xg1Var.b;
+                        if (i8 > 8) {
+                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
+                            i8 -= 8;
+                            i9++;
+                        }
+                    }
+                    int i10 = 8 - i8;
+                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
+                    bArr2[i9] = b6;
+                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
+                    xg1Var.n(14);
+                    xg1Var.a();
+                }
+            }
+            xg1Var.j(copyOf.length, copyOf);
+            return xg1Var;
+        }
+        return new xg1(bArr.length, bArr);
+    }
+
+    public static int d(int i2) {
+        int i3;
+        if ((i2 & 1) != 0) {
+            i3 = 1;
+        } else {
+            i3 = 0;
+        }
+        if ((i2 & 2) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 8) != 0) {
+            i3++;
+        }
+        if ((i2 & 16) != 0) {
+            i3++;
+        }
+        if ((i2 & 32) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 64) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 128) != 0) {
+            i3++;
+        }
+        if ((i2 & 256) != 0) {
+            i3++;
+        }
+        if ((i2 & 512) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 1024) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 2048) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4096) != 0) {
+            i3++;
+        }
+        if ((i2 & 8192) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 16384) != 0) {
+            i3++;
+        }
+        if ((i2 & 32768) != 0) {
+            return i3 + 2;
+        }
+        return i3;
+    }
+
+    public static boolean e(String str) {
+        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
+            return false;
+        }
+        return true;
+    }
+
+    public static defpackage.oy3 f(byte[] r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bbf.f(byte[]):oy3");
+    }
+
+    public static int g(xg1 xg1Var, int[] iArr) {
+        int i2 = 0;
+        for (int i3 = 0; i3 < 3 && xg1Var.e(); i3++) {
+            i2++;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < i2; i5++) {
+            i4 += 1 << iArr[i5];
+        }
+        return xg1Var.f(iArr[i2]) + i4;
+    }
+
+    public static cx4 h(nf4 nf4Var, int i2, cx4 cx4Var) {
+        int i3;
+        te8 te8Var = new te8(i2);
+        if (nf4Var.e(te8Var.a, 0, i2, true)) {
+            nf4Var.s();
+            int i4 = te8Var.i();
+            if (b(i4) == 1) {
+                if (te8Var.a() >= 10) {
+                    byte[] bArr = new byte[10];
+                    te8Var.k(0, 10, bArr);
+                    int a2 = a(bArr);
+                    if (a2 > 0 && te8Var.c >= a2 + 4) {
+                        te8Var.N(a2);
+                        i4 = te8Var.i();
+                    }
+                }
+            }
+            if (b(i4) == 2 && te8Var.a() >= 7) {
+                int i5 = te8Var.b;
+                byte[] bArr2 = new byte[7];
+                te8Var.k(0, 7, bArr2);
+                te8Var.N(i5);
+                xg1 c2 = c(bArr2);
+                c2.n(42);
+                if (c2.e()) {
+                    i3 = 12;
+                } else {
+                    i3 = 8;
+                }
+                int f2 = c2.f(i3) + 1;
+                if (f2 > 0 && te8Var.a() >= f2) {
+                    byte[] bArr3 = new byte[f2];
+                    te8Var.k(0, f2, bArr3);
+                    String str = f(bArr3).a;
+                    if (str == null) {
+                        str = "audio/vnd.dts.hd";
+                    }
+                    if (Objects.equals(cx4Var.t, str)) {
+                        return cx4Var;
+                    }
+                    bx4 a3 = cx4Var.a();
+                    a3.s = vt7.n(str);
+                    return new cx4(a3);
+                }
+            }
+        }
+        return cx4Var;
     }
 }

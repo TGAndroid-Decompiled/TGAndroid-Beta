@@ -1,64 +1,38 @@
 package defpackage;
+public final class n6b implements Runnable {
+    public final byte a;
+    public final p6b b;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class n6b extends dv8 {
-    public View c;
-
-    @Override
-    public final void C2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
-        }
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.C2();
+    public n6b(p6b p6bVar, byte b) {
+        this.a = b;
+        this.b = p6bVar;
     }
 
     @Override
-    public final void n2() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
-                @Override
-                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                    boolean z;
-                    AtomicBoolean atomicBoolean2 = atomicBoolean;
-                    if ((i & 8) != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    atomicBoolean2.set(z);
+    public final void run() {
+        byte b = this.a;
+        p6b p6bVar = this.b;
+        switch (b) {
+            case 0:
+                p6bVar.X0 = false;
+                if (!p6bVar.a1 && p6bVar.Y0) {
+                    p6bVar.y(true);
+                    return;
                 }
-            };
-            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            if (!atomicBoolean.get() && view != null) {
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
-            }
-            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            windowInsetsController.hide(WindowInsets.Type.ime());
-            return;
+                return;
+            case 1:
+                p6bVar.X0 = false;
+                return;
+            case 2:
+                p6bVar.a1 = false;
+                if (!p6bVar.X0 && p6bVar.Y0) {
+                    p6bVar.y(true);
+                    return;
+                }
+                return;
+            default:
+                p6bVar.a1 = false;
+                return;
         }
-        super.n2();
     }
 }

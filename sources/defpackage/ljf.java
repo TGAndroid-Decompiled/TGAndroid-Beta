@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface ljf extends IInterface {
-    void t(dxe dxeVar);
-
-    void zze();
+import java.io.Serializable;
+public final class ljf extends jjf implements Serializable, pqf {
+    public transient wt2 c;
+    public transient int d;
 }

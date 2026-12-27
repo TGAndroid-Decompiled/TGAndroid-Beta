@@ -1,20 +1,42 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class kmb extends CharacterStyle implements UpdateAppearance {
-    public final int a;
-    public final z6c b;
+import org.telegram.messenger.MediaController;
+public final class kmb implements Runnable {
+    public final byte a;
+    public final umb b;
 
-    public kmb(int i, z6c z6cVar) {
-        this.a = i;
-        this.b = z6cVar;
+    public kmb(umb umbVar, byte b) {
+        this.a = b;
+        this.b = umbVar;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(d7c.u0(this.a, this.b));
-        textPaint.setUnderlineText(true);
+    public final void run() {
+        byte b = this.a;
+        umb umbVar = this.b;
+        switch (b) {
+            case 0:
+                xqd xqdVar = umbVar.W;
+                if (xqdVar != null) {
+                    umbVar.W = null;
+                    umbVar.removeView(xqdVar);
+                    return;
+                }
+                return;
+            default:
+                smb smbVar = umbVar.d0;
+                if (smbVar != null) {
+                    if (smbVar.r != null) {
+                        MediaController.x().c(umbVar.d0.r);
+                        hk4.I(umbVar.a).b(umbVar.d0.b, false);
+                        umbVar.d0.getClass();
+                    }
+                    umbVar.d0.a();
+                    umbVar.d0 = null;
+                }
+                umbVar.h0.a();
+                umbVar.h0 = null;
+                return;
+        }
     }
 }

@@ -1,4 +1,32 @@
 package defpackage;
-public abstract class ibe {
-    public static final ng4[] a = {new ng4("app_client", 4), new ng4("carrier_auth", 1), new ng4("wear3_oem_companion", 1), new ng4("wear_consent", 2), new ng4("wear_consent_recordoptin", 1), new ng4("wear_consent_supervised", 1), new ng4("wear_fast_pair_account_key_sync", 1), new ng4("wear_get_related_configs", 1), new ng4("wear_get_node_id", 1), new ng4("wear_retry_connection", 1), new ng4("wear_set_cloud_sync_setting_by_node", 1), new ng4("wear_update_config", 1), new ng4("wear_update_connection_retry_strategy", 1), new ng4("wearable_services", 1)};
+
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ibe implements Runnable {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
+
+    public ibe(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
+    }
+
+    @Override
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                twoStepVerificationActivity.L0();
+                return;
+            default:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.U >= 0) {
+                    editTextBoldCursor.requestFocus();
+                    an.J3(twoStepVerificationActivity.r);
+                    return;
+                }
+                return;
+        }
+    }
 }

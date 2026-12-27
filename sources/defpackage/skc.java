@@ -1,60 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class skc extends xrc {
-    public static final int b = 0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class skc extends qkc {
+    public int expires;
 
-    static {
-        xrc.h(new xrc());
+    @Override
+    public final String getName() {
+        return "help.termsOfServiceUpdateEmpty";
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        boolean z2;
-        int i;
-        tkc tkcVar = (tkc) view;
-        boolean z3 = false;
-        if (yrcVar.s) {
-            tkcVar.f();
-        } else {
-            Object obj = yrcVar.H;
-            if (obj == null) {
-                if (yrcVar.d == -2) {
-                    tkcVar.c();
-                } else {
-                    if ((yrcVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    tkcVar.d(z2, yrcVar.r, yrcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = yrcVar.J;
-                long j = yrcVar.y;
-                if (!z4) {
-                    tkcVar.g(j, (TLRPC.TL_forumTopic) obj, yrcVar.e);
-                } else {
-                    tkcVar.b(j, (TLRPC.TL_forumTopic) obj, yrcVar.e);
-                }
-            }
-        }
-        if (pge.a(yrcVar.z, 8)) {
-            i = cn.M(10.0f);
-        } else {
-            i = 0;
-        }
-        tkcVar.P = i;
-        if (ptcVar != null && ptcVar.n3 && tkcVar.s) {
-            z3 = true;
-        }
-        tkcVar.setReorder(z3);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.expires = inputSerializedData.readInt32(z);
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new tkc(i, z6cVar, context);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-483352705);
+        outputSerializedData.writeInt32(this.expires);
     }
 }

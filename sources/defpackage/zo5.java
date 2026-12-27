@@ -1,10 +1,4 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class zo5 extends TLRPC.TL_contact {
-    public final String a;
-
-    public zo5(String str) {
-        this.a = str;
-    }
+public interface zo5 {
+    void a(ap5 ap5Var, long j);
 }

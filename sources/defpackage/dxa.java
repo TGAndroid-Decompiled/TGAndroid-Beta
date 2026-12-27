@@ -1,103 +1,112 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.HashSet;
-import java.util.Random;
-public final class dxa extends View implements w6c {
-    public Random a;
-    public Paint b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public float f;
-    public float h;
-    public float n;
+public final class dxa extends Drawable {
+    public final Paint a;
+    public final qj9 b;
+    public final Drawable c;
+    public final krd d;
+    public int e;
+    public int f;
+    public int g;
+
+    public dxa(Context context, View view, boolean z, int i, krd krdVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = 255;
+        this.d = krdVar;
+        this.e = ord.u0(ord.Qk, krdVar);
+        this.f = ord.u0(ord.Rk, krdVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, an.M(56.0f), an.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (z) {
+            qj9 qj9Var = new qj9(2131624249, an.M(42.0f), an.M(42.0f), true, null);
+            this.b = qj9Var;
+            qj9Var.N(view);
+            an.i3(new i55(qj9Var, (byte) 8), 450L);
+            this.c = null;
+            return;
+        }
+        this.b = null;
+        Drawable e = w50.e(context, i);
+        this.c = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+    }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void draw(Canvas canvas) {
         float f;
-        float f2;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        super.onDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
-        float f3 = 3.0f;
-        int measuredWidth = (getMeasuredWidth() / 2) - cn.M(3.0f);
-        int M = cn.M(1.0f) + ((cn.M(1.0f) + measuredWidth) * 7);
-        k93 k93Var = k93.g;
-        float f4 = this.f;
-        if (f4 > 0.4f) {
-            f = (f4 - 0.4f) / 0.6f;
-        } else {
-            f = 0.0f;
-        }
-        float interpolation = k93Var.getInterpolation(f);
-        float f5 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
-        canvas.save();
-        canvas.translate(0.0f, (-hd9.f(4.0f, getMeasuredHeight(), M)) * f5);
-        int i = 0;
-        for (int i2 = 7; i < i2; i2 = 7) {
-            int M2 = ((cn.M(1.0f) + measuredWidth) * i) + cn.M(f3);
-            RectF rectF = cn.P;
-            float f6 = M2;
-            float f7 = M2 + measuredWidth;
-            rectF.set(0.0f, f6, measuredWidth, f7);
-            canvas.drawRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), paint2);
-            rectF.set(cn.M(1.0f) + measuredWidth, f6, hd9.v(1.0f, measuredWidth, measuredWidth), f7);
-            canvas.drawRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), paint2);
-            i++;
-            f3 = f3;
-        }
-        float f8 = f3;
-        canvas.restore();
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), cn.M(4.0f), this.d);
-        canvas.translate(0.0f, getMeasuredHeight() - cn.M(4.0f));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), cn.M(4.0f), this.e);
-        canvas.restore();
-        float measuredHeight = ((getMeasuredHeight() - cn.M(21.0f)) * f5) + cn.M(f8);
-        RectF rectF2 = cn.P;
-        rectF2.set(getMeasuredWidth() - cn.M(f8), measuredHeight, getMeasuredWidth(), cn.M(15.0f) + measuredHeight);
-        canvas.drawRoundRect(rectF2, cn.M(1.5f), cn.M(1.5f), paint);
-        float centerY = rectF2.centerY();
-        float M3 = cn.M(0.5f) + measuredWidth;
-        rectF2.set(M3 - cn.M(8.0f), centerY - cn.M(f8), M3 + cn.M(8.0f), centerY + cn.M(f8));
-        canvas.drawRoundRect(rectF2, cn.M(f8), cn.M(f8), paint);
-        float f9 = this.f + 0.016f;
-        this.f = f9;
-        if (f9 > 1.0f) {
-            this.h = this.n;
-            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
-            this.n = abs;
-            if (abs > this.h) {
-                f2 = abs + 0.3f;
-                this.n = f2;
-            } else {
-                f2 = abs - 0.3f;
-                this.n = f2;
-            }
-            this.n = Math.max(0.0f, Math.min(1.0f, f2));
-            this.f = 0.0f;
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
+        Paint paint = this.a;
+        krd krdVar = this.d;
         try {
-            Paint paint = this.b;
-            int i = d7c.ag;
-            paint.setColor(mr2.p(d7c.v0(null, i, false), 76));
-            this.c.setColor(d7c.v0(null, i, false));
-            invalidate();
+            int u0 = ord.u0(ord.Qk, krdVar);
+            int u02 = ord.u0(ord.Rk, krdVar);
+            if (u0 != this.e || u02 != this.f) {
+                this.e = u0;
+                this.f = u02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, an.M(56.0f), an.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+            }
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
+        }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        if (drawable != null) {
+            f = 20.0f;
+        } else {
+            f = 15.0f;
+        }
+        int M = an.M(f);
+        Rect rect = an.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
+        }
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final int getIntrinsicHeight() {
+        return an.M(56.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return an.M(56.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

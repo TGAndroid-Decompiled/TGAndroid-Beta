@@ -1,38 +1,37 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.Writer;
-public final class nr6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
+import android.animation.ValueAnimator;
+public final class nr6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xu6 b;
 
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
-        }
+    public nr6(xu6 xu6Var, byte b) {
+        this.a = b;
+        this.b = xu6Var;
     }
 
     @Override
-    public final void close() {
-        a();
-    }
-
-    @Override
-    public final void flush() {
-        a();
-    }
-
-    @Override
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xu6 xu6Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xu6Var.c.setAlpha(floatValue);
+                xu6Var.c.setTranslationY((1.0f - floatValue) * an.M(230.0f));
+                return;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xu6Var.c.setAlpha(floatValue2);
+                xu6Var.c.setTranslationY((1.0f - floatValue2) * an.M(230.0f));
+                return;
+            default:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                xu6Var.Z.setScaleX(f);
+                xu6Var.Z.setScaleY(f);
+                xu6Var.Z.setAlpha(floatValue3);
+                return;
         }
     }
 }

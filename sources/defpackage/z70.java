@@ -1,42 +1,10 @@
 package defpackage;
-
-import android.accounts.AbstractAccountAuthenticator;
-import android.accounts.Account;
-import android.accounts.AccountAuthenticatorResponse;
-import android.os.Bundle;
-public final class z70 extends AbstractAccountAuthenticator {
-    @Override
-    public final Bundle addAccount(AccountAuthenticatorResponse accountAuthenticatorResponse, String str, String str2, String[] strArr, Bundle bundle) {
-        return null;
-    }
+public final class z70 implements t68 {
+    public static final z70 a = new Object();
+    public static final cj4 b = cj4.c("logRequest");
 
     @Override
-    public final Bundle confirmCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final Bundle editProperties(AccountAuthenticatorResponse accountAuthenticatorResponse, String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle getAuthToken(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
-    }
-
-    @Override
-    public final String getAuthTokenLabel(String str) {
-        return null;
-    }
-
-    @Override
-    public final Bundle hasFeatures(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String[] strArr) {
-        return null;
-    }
-
-    @Override
-    public final Bundle updateCredentials(AccountAuthenticatorResponse accountAuthenticatorResponse, Account account, String str, Bundle bundle) {
-        return null;
+    public final void a(Object obj, Object obj2) {
+        ((u68) obj2).a(b, ((qa0) ((tj0) obj)).a);
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
-public final class hc6 {
-    public final xof a;
-    public final kxe b;
-    public final qc4 c;
+public final class hc6 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public hc6(kxe kxeVar, qc4 qc4Var) {
-        xof d;
-        this.b = kxeVar;
-        this.c = qc4Var;
-        kxeVar.getClass();
-        synchronized (iqf.class) {
-            d = iqf.d(new lnf("language-id"));
-        }
-        this.a = d;
+    public hc6(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hc6.run():void");
     }
 }

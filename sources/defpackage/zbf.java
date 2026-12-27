@@ -1,17 +1,36 @@
 package defpackage;
-public final class zbf implements k68 {
-    public static final zbf a = new Object();
+public final class zbf {
+    public final byte a;
+    public final long b;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+    public zbf(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof zbf) {
+                zbf zbfVar = (zbf) obj;
+                if (this.a == zbfVar.a && this.b == zbfVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return qz6.q(sb, this.b, "}");
     }
 }

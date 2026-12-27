@@ -1,17 +1,14 @@
 package defpackage;
-public enum qec extends hgc {
-    public qec() {
-        super("ScriptDataDoubleEscapedLessthanSign", 31);
+
+import org.telegram.tgnet.OutputSerializedData;
+public final class qec extends x9c {
+    @Override
+    public final String getName() {
+        return "updateRecentReactions";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        if (mn1Var.m('/')) {
-            rdcVar.f('/');
-            rdcVar.e();
-            rdcVar.a(hgc.Z);
-            return;
-        }
-        rdcVar.c = hgc.V;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1870160884);
     }
 }

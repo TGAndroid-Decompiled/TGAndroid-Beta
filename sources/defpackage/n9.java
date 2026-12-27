@@ -10,9 +10,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.ConnectionsManager;
 public final class n9 extends FrameLayout {
-    public final jp a;
+    public final hp a;
     public final Paint b;
-    public final x23 c;
+    public final r23 c;
     public final Drawable d;
     public final int e;
     public int f;
@@ -21,18 +21,18 @@ public final class n9 extends FrameLayout {
         super(activity);
         Paint paint = new Paint(1);
         this.b = paint;
-        this.c = new x23(new l0(this, (byte) 4));
+        this.c = new r23(new l0(this, (byte) 4));
         this.e = i;
         this.d = activity.getResources().getDrawable(2131231123).mutate();
-        jp jpVar = new jp(false, false, false);
-        this.a = jpVar;
-        jpVar.N = cn.q.x;
-        jpVar.setCallback(this);
-        jpVar.x(cn.o());
-        jpVar.w(cn.M(14.0f));
-        jpVar.u(-1);
-        jpVar.b = 3;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, cn.M(72.0f), 0.0f, new int[]{-13460514, -10042885}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        hp hpVar = new hp(false, false, false);
+        this.a = hpVar;
+        hpVar.N = an.q.x;
+        hpVar.setCallback(this);
+        hpVar.x(an.o());
+        hpVar.w(an.M(14.0f));
+        hpVar.u(-1);
+        hpVar.b = 3;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, an.M(72.0f), 0.0f, new int[]{-13460514, -10042885}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
     }
 
     public final void a(int i) {
@@ -47,37 +47,37 @@ public final class n9 extends FrameLayout {
     public final void b(long j) {
         String i0;
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        jp jpVar = this.a;
+        hp hpVar = this.a;
         if (i == 0) {
-            jpVar.t(uo6.M0(2131750216, null), true, true);
+            hpVar.t(qo6.M0(2131750216, null), true, true);
             return;
         }
         int i2 = (j > 3600L ? 1 : (j == 3600L ? 0 : -1));
         int i3 = (int) j;
         if (i2 > 0) {
-            i0 = cn.h0(i3, false, false);
+            i0 = an.h0(i3, false, false);
         } else {
-            i0 = cn.i0(i3, false);
+            i0 = an.i0(i3, false);
         }
-        jpVar.t(i0, isAttachedToWindow(), true);
+        hpVar.t(i0, isAttachedToWindow(), true);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() - cn.M(14.0f);
-        jp jpVar = this.a;
-        int c = measuredWidth - ((int) jpVar.c());
-        int M = c - cn.M(30.0f);
+        int measuredWidth = getMeasuredWidth() - an.M(14.0f);
+        hp hpVar = this.a;
+        int c = measuredWidth - ((int) hpVar.c());
+        int M = c - an.M(30.0f);
         canvas.save();
         canvas.translate(M, 0.0f);
-        canvas.drawRoundRect(0.0f, 0.0f, getWidth() - M, getHeight(), cn.M(14.0f), cn.M(14.0f), this.b);
+        canvas.drawRoundRect(0.0f, 0.0f, getWidth() - M, getHeight(), an.M(14.0f), an.M(14.0f), this.b);
         canvas.restore();
-        jpVar.setBounds(c, 0, getMeasuredWidth() - cn.M(8.0f), getMeasuredHeight() - cn.M(1.0f));
-        jpVar.draw(canvas);
-        int M2 = cn.M(-22.0f) + c;
-        int M3 = cn.M(5.0f);
-        int M4 = cn.M(-4.0f) + c;
-        int M5 = cn.M(23.0f);
+        hpVar.setBounds(c, 0, getMeasuredWidth() - an.M(8.0f), getMeasuredHeight() - an.M(1.0f));
+        hpVar.draw(canvas);
+        int M2 = an.M(-22.0f) + c;
+        int M3 = an.M(5.0f);
+        int M4 = an.M(-4.0f) + c;
+        int M5 = an.M(23.0f);
         Drawable drawable = this.d;
         drawable.setBounds(M2, M3, M4, M5);
         drawable.draw(canvas);
@@ -98,7 +98,7 @@ public final class n9 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(172.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(28.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(172.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(28.0f), 1073741824));
     }
 
     @Override

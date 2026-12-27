@@ -1,27 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wkd extends AnimatorListenerAdapter {
-    public final byte a;
-    public final xkd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wkd extends TLMethod {
+    public byte[] body;
+    private int flags;
+    public int msg_id;
+    public long session_id;
+    public String trace_id;
 
-    public wkd(xkd xkdVar, byte b) {
-        this.a = b;
-        this.b = xkdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xkd xkdVar = this.b;
-        switch (b) {
-            case 0:
-                xkdVar.H = null;
-                return;
-            default:
-                xkdVar.H = null;
-                return;
+    public final String getName() {
+        return "wallet.tonConnectSubmitResponse";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-87655108);
+        int i = this.flags;
+        if (this.trace_id != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.session_id);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeByteArray(this.body);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.trace_id);
         }
     }
 }

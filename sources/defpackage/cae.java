@@ -1,50 +1,40 @@
 package defpackage;
-public abstract class cae implements Cloneable {
-    public final eae a;
-    public eae b;
-    public boolean c = false;
 
-    public cae(eae eaeVar) {
-        this.a = eaeVar;
-        this.b = (eae) eaeVar.a(4);
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class cae extends aea {
+    public final nae f;
+
+    public cae(nae naeVar, Context context, krd krdVar) {
+        super(context, 14.0f, krdVar);
+        this.f = naeVar;
     }
 
-    public final void a(eae eaeVar) {
-        b();
-        eae eaeVar2 = this.b;
-        ble bleVar = ble.c;
-        bleVar.getClass();
-        bleVar.a(eaeVar2.getClass()).d(eaeVar2, eaeVar);
-    }
-
-    public final void b() {
-        if (this.c) {
-            eae eaeVar = (eae) this.b.a(4);
-            eae eaeVar2 = this.b;
-            ble bleVar = ble.c;
-            bleVar.getClass();
-            bleVar.a(eaeVar.getClass()).d(eaeVar, eaeVar2);
-            this.b = eaeVar;
-            this.c = false;
+    @Override
+    public final void a(String str) {
+        iob iobVar = this.f.w;
+        hob hobVar = iobVar.W;
+        int i = iobVar.c;
+        if (iobVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(iobVar.R, true);
+            iobVar.R = 0;
         }
-    }
-
-    public final eae c() {
-        boolean z = this.c;
-        eae eaeVar = this.b;
-        if (z) {
-            return eaeVar;
+        if (iobVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(iobVar.S, true);
+            iobVar.S = 0;
         }
-        ble bleVar = ble.c;
-        bleVar.getClass();
-        bleVar.a(eaeVar.getClass()).b(eaeVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final Object clone() {
-        cae caeVar = (cae) this.a.a(5);
-        caeVar.a(c());
-        return caeVar;
+        if (TextUtils.isEmpty(str)) {
+            iobVar.V = null;
+            iobVar.J.clear();
+            iobVar.M.clear();
+            iobVar.I.clear();
+            iobVar.e.b(false);
+            iobVar.f();
+        } else {
+            iobVar.V = str.toLowerCase();
+        }
+        an.r(hobVar);
+        an.i3(hobVar, 300L);
     }
 }

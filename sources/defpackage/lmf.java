@@ -1,17 +1,30 @@
 package defpackage;
-public final class lmf implements k68 {
-    public static final lmf a = new Object();
+public abstract class lmf {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    static {
-        bxb.w(u9e.h(o9e.class, new j7e(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public static String a(int i, byte[] bArr) {
+        int i2;
+        int length = bArr.length;
+        int i3 = length << 1;
+        if (i > 0) {
+            i2 = length / i;
+        } else {
+            i2 = 0;
         }
-        throw new ClassCastException();
+        char[] cArr = new char[i3 + i2];
+        int i4 = 0;
+        for (int i5 = 0; i5 < length; i5++) {
+            if (i > 0 && i5 % i == 0 && i4 > 0) {
+                cArr[i4] = '-';
+                i4++;
+            }
+            int i6 = i4 + 1;
+            byte b = bArr[i5];
+            char[] cArr2 = a;
+            cArr[i4] = cArr2[(b & 240) >>> 4];
+            i4 += 2;
+            cArr[i6] = cArr2[b & 15];
+        }
+        return new String(cArr);
     }
 }

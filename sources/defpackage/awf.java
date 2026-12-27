@@ -1,18 +1,18 @@
 package defpackage;
-public enum awf implements b9e {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
 
-    awf(int i) {
-        this.a = i;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class awf extends ix5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public awf(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void T(Status status) {
+        t8h.a(status, this.b, this.c);
     }
 }

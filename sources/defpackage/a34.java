@@ -1,50 +1,60 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class a34 extends g4d {
-    public final boolean a;
-    public final Context b;
-    public final b44 c;
+public final class a34 extends zh6 {
+    public final byte q;
+    public final Object r;
 
-    public a34(b44 b44Var, boolean z, Context context) {
-        this.c = b44Var;
-        this.a = z;
-        this.b = context;
+    public a34(byte b, Context context, Object obj) {
+        super(context, 2);
+        this.q = b;
+        this.r = obj;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        l34 l34Var = (l34) view;
-        if (this.a) {
-            i = 1;
+    public final void e() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((c34) obj).m3 = true;
+                return;
+            case 1:
+                ((j94) obj).j0 = true;
+                return;
+            case 2:
+            case 3:
+            default:
+                return;
+            case 4:
+                ((pja) obj).B1 = true;
+                return;
         }
-        l34Var.a(i);
     }
 
     @Override
-    public final View d(int i) {
-        Context context = this.b;
-        b44 b44Var = this.c;
-        if (i == 1) {
-            return new k34(b44Var, context);
+    public final void i() {
+        byte b = this.q;
+        Object obj = this.r;
+        switch (b) {
+            case 0:
+                ((c34) obj).m3 = false;
+                return;
+            case 1:
+                ((j94) obj).j0 = false;
+                return;
+            case 2:
+                ((l74) obj).Q.j0 = false;
+                return;
+            case 3:
+                ((eia) obj).R.B1 = false;
+                return;
+            case 4:
+                ((pja) obj).B1 = false;
+                return;
+            default:
+                ((eia) obj).R.B1 = false;
+                return;
         }
-        return new q34(b44Var, context);
-    }
-
-    @Override
-    public final int e() {
-        if (this.a) {
-            return 1;
-        }
-        return 3;
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i != 0 && i != 1) {
-            return 1;
-        }
-        return 0;
     }
 }

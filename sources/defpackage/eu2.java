@@ -1,12 +1,20 @@
 package defpackage;
-public final class eu2 extends gu2 {
-    public static gu2 g(int i) {
-        if (i < 0) {
-            return gu2.b;
-        }
-        if (i > 0) {
-            return gu2.c;
-        }
-        return gu2.a;
+
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class eu2 {
+    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+    }
+
+    public static int b(TypedArray typedArray) {
+        return typedArray.getChangingConfigurations();
+    }
+
+    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
     }
 }

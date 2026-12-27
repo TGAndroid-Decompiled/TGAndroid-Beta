@@ -1,50 +1,63 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class vy6 extends tx4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class vy6 {
+    public final nhf a;
 
-    public vy6(lbc lbcVar, Object obj, Object obj2) {
-        super(lbcVar);
-        this.f = obj;
-        this.g = obj2;
+    public vy6(nhf nhfVar) {
+        g4h.h(nhfVar);
+        this.a = nhfVar;
     }
 
-    @Override
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
+    public final void a(mm0 mm0Var) {
+        nhf nhfVar = this.a;
+        try {
+            cx5 cx5Var = mm0Var.a;
+            kth kthVar = (kth) nhfVar;
+            Parcel R = kthVar.R();
+            qsf.c(R, cx5Var);
+            kthVar.V(R, 18);
+        } catch (RemoteException e) {
+            yaf.j(e);
         }
-        return this.e.b(obj);
     }
 
-    @Override
-    public final ibc f(int i, ibc ibcVar, boolean z) {
-        this.e.f(i, ibcVar, z);
-        if (Objects.equals(ibcVar.b, this.g) && z) {
-            ibcVar.b = h;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof vy6)) {
+            return false;
         }
-        return ibcVar;
+        try {
+            nhf nhfVar = this.a;
+            nhf nhfVar2 = ((vy6) obj).a;
+            kth kthVar = (kth) nhfVar;
+            Parcel R = kthVar.R();
+            qsf.c(R, nhfVar2);
+            Parcel Q = kthVar.Q(R, 16);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            yaf.j(e);
+            return false;
+        }
     }
 
-    @Override
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        if (Objects.equals(l, this.g)) {
-            return h;
+    public final int hashCode() {
+        try {
+            kth kthVar = (kth) this.a;
+            Parcel Q = kthVar.Q(kthVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            yaf.j(e);
+            return 0;
         }
-        return l;
-    }
-
-    @Override
-    public final kbc m(int i, kbc kbcVar, long j) {
-        this.e.m(i, kbcVar, j);
-        if (Objects.equals(kbcVar.a, this.f)) {
-            kbcVar.a = kbc.p;
-        }
-        return kbcVar;
     }
 }

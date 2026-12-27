@@ -1,63 +1,48 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class rv1 extends ws8 {
-    public final qh7 a;
-    public final l17 b;
-    public final wx1 c;
+public final class rv1 implements Runnable {
+    public final byte a;
+    public final vh7 b;
 
-    public rv1(wx1 wx1Var, qh7 qh7Var, l17 l17Var) {
-        this.c = wx1Var;
-        this.a = qh7Var;
-        this.b = l17Var;
+    public rv1(wpa wpaVar, vh7 vh7Var) {
+        this.a = (byte) 2;
+        this.b = vh7Var;
     }
 
     @Override
-    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
-        wx1 wx1Var = this.c;
-        if (wx1Var.L5 != this.a) {
-            return;
+    public final void run() {
+        TLRPC.Message message;
+        byte b = this.a;
+        vh7 vh7Var = this.b;
+        switch (b) {
+            case 0:
+                vh7Var.q = false;
+                return;
+            case 1:
+                v6e.f(vh7Var);
+                return;
+            case 2:
+                if (vh7Var != null && (message = vh7Var.k) != null) {
+                    message.reqId = 0;
+                    return;
+                }
+                return;
+            case 3:
+                g70 g70Var = (g70) ord.Y4.remove(vh7Var);
+                if (g70Var != null) {
+                    g70Var.i = null;
+                    return;
+                }
+                return;
+            default:
+                e38.f(vh7Var.K1).k(118, vh7Var);
+                return;
         }
-        l17 l17Var = this.b;
-        if (!l17Var.w && !l17Var.v && !l17Var.u && bzcVar == null) {
-            wx1Var.e0.x0();
-        } else {
-            wx1Var.L(l17Var, bzcVar, z, i2, z2, 0L);
-        }
     }
 
-    @Override
-    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.j7(this.a, null, i, z, true);
-    }
-
-    @Override
-    public final boolean P() {
-        wx1 wx1Var = this.c;
-        if (wx1Var.e0 != null && wx1Var.d8()) {
-            wx1Var.e0.W();
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final qh7 V() {
-        qh7 qh7Var = this.c.L5;
-        qh7 qh7Var2 = this.a;
-        if (qh7Var == qh7Var2) {
-            return qh7Var2;
-        }
-        return null;
-    }
-
-    @Override
-    public final void f(CharSequence charSequence) {
-        this.c.e0.W1(charSequence, false);
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
+    public rv1(vh7 vh7Var, byte b) {
+        this.a = b;
+        this.b = vh7Var;
     }
 }

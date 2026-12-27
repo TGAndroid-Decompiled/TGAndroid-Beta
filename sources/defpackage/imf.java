@@ -1,16 +1,31 @@
 package defpackage;
-public final class imf implements k68 {
-    public static final imf a = new Object();
-    public static final hj4 b = new hj4("errorCode", y50.o(u9e.h(o9e.class, new j7e(1))));
-    public static final hj4 c = new hj4("durationMs", y50.o(u9e.h(o9e.class, new j7e(2))));
-    public static final hj4 d = new hj4("subjectSegmenterOptions", y50.o(u9e.h(o9e.class, new j7e(3))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class imf extends c4 {
+    public static final Parcelable.Creator<imf> CREATOR = new klf((byte) 7);
+    public final String a;
+
+    public imf(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof imf)) {
+            return false;
+        }
+        return a3h.a(this.a, ((imf) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        p2g p2gVar = (p2g) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, p2gVar.a);
-        l68Var.a(c, p2gVar.b);
-        l68Var.a(d, p2gVar.c);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 1, this.a);
+        g6h.s(parcel, r);
     }
 }

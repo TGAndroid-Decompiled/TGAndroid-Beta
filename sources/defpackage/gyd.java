@@ -1,46 +1,42 @@
 package defpackage;
-public final class gyd extends myd {
-    public final transient int r;
-    public final transient int s;
-    public final myd w;
 
-    public gyd(myd mydVar, int i, int i2) {
-        super((byte) 3);
-        this.w = mydVar;
-        this.r = i;
-        this.s = i2;
+import java.util.Locale;
+public enum gyd extends u0e {
+    public gyd() {
+        super("RcdataLessthanSign", 10);
     }
 
     @Override
-    public final Object get(int i) {
-        oxf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final myd subList(int i, int i2) {
-        oxf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void c(eyd eydVar, in1 in1Var) {
+        String str;
+        if (in1Var.m('/')) {
+            eydVar.e();
+            eydVar.a(u0e.w);
+            return;
+        }
+        if (in1Var.o() && eydVar.o != null) {
+            String str2 = "</" + eydVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str2.toLowerCase(locale);
+            String upperCase = str2.toUpperCase(locale);
+            if (in1Var.p(lowerCase) <= -1 && in1Var.p(upperCase) <= -1) {
+                zxd d = eydVar.d(false);
+                String str3 = eydVar.o;
+                d.e = str3;
+                if (str3 != null) {
+                    str = str3.toLowerCase(locale);
+                } else {
+                    str = "";
+                }
+                d.f = str;
+                eydVar.i = d;
+                eydVar.k();
+                in1Var.q();
+                eydVar.c = u0e.a;
+                return;
+            }
+        }
+        eydVar.h("<");
+        eydVar.c = u0e.c;
     }
 }

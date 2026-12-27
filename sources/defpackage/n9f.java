@@ -1,373 +1,295 @@
 package defpackage;
 
-import android.net.Uri;
-public abstract class n9f {
-    public static int a(String str) {
-        char c;
-        if (str == null) {
-            return -1;
-        }
-        String n = lt7.n(str);
-        n.getClass();
-        switch (n.hashCode()) {
-            case -2123537834:
-                if (n.equals("audio/eac3-joc")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384011:
-                if (n.equals("video/mp2p")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384007:
-                if (n.equals("video/mp2t")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662095187:
-                if (n.equals("video/webm")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1606874997:
-                if (n.equals("audio/amr-wb")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487656890:
-                if (n.equals("image/avif")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464693:
-                if (n.equals("image/heic")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464690:
-                if (n.equals("image/heif")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487394660:
-                if (n.equals("image/jpeg")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487018032:
-                if (n.equals("image/webp")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1248337486:
-                if (n.equals("application/mp4")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1079884372:
-                if (n.equals("video/x-msvideo")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1004728940:
-                if (n.equals("text/vtt")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879272239:
-                if (n.equals("image/bmp")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879258763:
-                if (n.equals("image/png")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -387023398:
-                if (n.equals("audio/x-matroska")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -43467528:
-                if (n.equals("application/webm")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 13915911:
-                if (n.equals("video/x-flv")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078296:
-                if (n.equals("audio/ac3")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078297:
-                if (n.equals("audio/ac4")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078669:
-                if (n.equals("audio/amr")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187090232:
-                if (n.equals("audio/mp4")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187091926:
-                if (n.equals("audio/ogg")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187099443:
-                if (n.equals("audio/wav")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1331848029:
-                if (n.equals("video/mp4")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1503095341:
-                if (n.equals("audio/3gpp")) {
-                    c = 25;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504578661:
-                if (n.equals("audio/eac3")) {
-                    c = 26;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504619009:
-                if (n.equals("audio/flac")) {
-                    c = 27;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504824762:
-                if (n.equals("audio/midi")) {
-                    c = 28;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504831518:
-                if (n.equals("audio/mpeg")) {
-                    c = 29;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1505118770:
-                if (n.equals("audio/webm")) {
-                    c = 30;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2039520277:
-                if (n.equals("video/x-matroska")) {
-                    c = 31;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        switch (c) {
-            case 0:
-            case 18:
-            case 26:
-                return 0;
-            case 1:
-                return 10;
-            case 2:
-                return 11;
-            case 3:
-            case 15:
-            case 16:
-            case 30:
-            case 31:
-                return 6;
-            case 4:
-            case 20:
-            case 25:
-                return 3;
-            case 5:
-                return 21;
-            case 6:
-            case 7:
-                return 20;
-            case '\b':
-                return 14;
-            case '\t':
-                return 18;
-            case '\n':
-            case 21:
-            case 24:
-                return 8;
-            case 11:
-                return 16;
-            case '\f':
-                return 13;
-            case '\r':
-                return 19;
-            case 14:
-                return 17;
-            case 17:
-                return 5;
-            case 19:
-                return 1;
-            case 22:
-                return 9;
-            case 23:
-                return 12;
-            case 27:
-                return 4;
-            case 28:
-                return 15;
-            case 29:
-                return 7;
-            default:
-                return -1;
-        }
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowInsets;
+import j$.util.Objects;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+public abstract class n9f extends t9f {
+    public static boolean i = false;
+    public static Method j;
+    public static Class k;
+    public static Field l;
+    public static Field m;
+    public final WindowInsets c;
+    public t26[] d;
+    public t26 e;
+    public w9f f;
+    public t26 g;
+    public int h;
+
+    public n9f(w9f w9fVar, WindowInsets windowInsets) {
+        super(w9fVar);
+        this.e = null;
+        this.c = windowInsets;
     }
 
-    public static int b(Uri uri) {
-        String lastPathSegment = uri.getLastPathSegment();
-        if (lastPathSegment == null) {
-            return -1;
+    public static boolean B(int i2, int i3) {
+        if ((i2 & 6) == (i3 & 6)) {
+            return true;
         }
-        if (!lastPathSegment.endsWith(".ac3") && !lastPathSegment.endsWith(".ec3")) {
-            if (lastPathSegment.endsWith(".ac4")) {
-                return 1;
+        return false;
+    }
+
+    private t26 u(int i2, boolean z) {
+        t26 t26Var = t26.e;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i2 & i3) != 0) {
+                t26Var = t26.a(t26Var, v(i3, z));
             }
-            if (!lastPathSegment.endsWith(".adts") && !lastPathSegment.endsWith(".aac")) {
-                if (lastPathSegment.endsWith(".amr")) {
-                    return 3;
-                }
-                if (lastPathSegment.endsWith(".flac")) {
-                    return 4;
-                }
-                if (lastPathSegment.endsWith(".flv")) {
-                    return 5;
-                }
-                if (!lastPathSegment.endsWith(".mid") && !lastPathSegment.endsWith(".midi") && !lastPathSegment.endsWith(".smf")) {
-                    if (!lastPathSegment.startsWith(".mk", lastPathSegment.length() - 4) && !lastPathSegment.endsWith(".webm")) {
-                        if (lastPathSegment.endsWith(".mp3")) {
-                            return 7;
-                        }
-                        if (!lastPathSegment.endsWith(".mp4") && !lastPathSegment.startsWith(".m4", lastPathSegment.length() - 4) && !lastPathSegment.startsWith(".mp4", lastPathSegment.length() - 5) && !lastPathSegment.startsWith(".cmf", lastPathSegment.length() - 5)) {
-                            if (!lastPathSegment.startsWith(".og", lastPathSegment.length() - 4) && !lastPathSegment.endsWith(".opus")) {
-                                if (!lastPathSegment.endsWith(".ps") && !lastPathSegment.endsWith(".mpeg") && !lastPathSegment.endsWith(".mpg") && !lastPathSegment.endsWith(".m2p")) {
-                                    if (!lastPathSegment.endsWith(".ts") && !lastPathSegment.startsWith(".ts", lastPathSegment.length() - 4)) {
-                                        if (!lastPathSegment.endsWith(".wav") && !lastPathSegment.endsWith(".wave")) {
-                                            if (!lastPathSegment.endsWith(".vtt") && !lastPathSegment.endsWith(".webvtt")) {
-                                                if (!lastPathSegment.endsWith(".jpg") && !lastPathSegment.endsWith(".jpeg")) {
-                                                    if (lastPathSegment.endsWith(".avi")) {
-                                                        return 16;
-                                                    }
-                                                    if (lastPathSegment.endsWith(".png")) {
-                                                        return 17;
-                                                    }
-                                                    if (lastPathSegment.endsWith(".webp")) {
-                                                        return 18;
-                                                    }
-                                                    if (!lastPathSegment.endsWith(".bmp") && !lastPathSegment.endsWith(".dib")) {
-                                                        if (!lastPathSegment.endsWith(".heic") && !lastPathSegment.endsWith(".heif")) {
-                                                            if (!lastPathSegment.endsWith(".avif")) {
-                                                                return -1;
-                                                            }
-                                                            return 21;
-                                                        }
-                                                        return 20;
-                                                    }
-                                                    return 19;
-                                                }
-                                                return 14;
-                                            }
-                                            return 13;
-                                        }
-                                        return 12;
-                                    }
-                                    return 11;
-                                }
-                                return 10;
-                            }
-                            return 9;
-                        }
-                        return 8;
+        }
+        return t26Var;
+    }
+
+    private t26 w() {
+        w9f w9fVar = this.f;
+        if (w9fVar != null) {
+            return w9fVar.a.i();
+        }
+        return t26.e;
+    }
+
+    private t26 x(View view) {
+        if (Build.VERSION.SDK_INT < 30) {
+            if (!i) {
+                z();
+            }
+            Method method = j;
+            if (method != null && k != null && l != null) {
+                try {
+                    Object invoke = method.invoke(view, null);
+                    if (invoke == null) {
+                        Log.w("WindowInsetsCompat", "Failed to get visible insets. getViewRootImpl() returned null from the provided view. This means that the view is either not attached or the method has been overridden", new NullPointerException());
+                        return null;
                     }
-                    return 6;
+                    Rect rect = (Rect) l.get(m.get(invoke));
+                    if (rect != null) {
+                        return t26.b(rect.left, rect.top, rect.right, rect.bottom);
+                    }
+                } catch (ReflectiveOperationException e) {
+                    Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
                 }
-                return 15;
             }
-            return 2;
+            return null;
         }
-        return 0;
+        y5f.c("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
+        return null;
+    }
+
+    private static void z() {
+        try {
+            j = View.class.getDeclaredMethod("getViewRootImpl", null);
+            Class<?> cls = Class.forName("android.view.View$AttachInfo");
+            k = cls;
+            l = cls.getDeclaredField("mVisibleInsets");
+            m = Class.forName("android.view.ViewRootImpl").getDeclaredField("mAttachInfo");
+            l.setAccessible(true);
+            m.setAccessible(true);
+        } catch (ReflectiveOperationException e) {
+            Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
+        }
+        i = true;
+    }
+
+    public void A(t26 t26Var) {
+        this.g = t26Var;
+    }
+
+    @Override
+    public void d(View view) {
+        t26 x = x(view);
+        if (x == null) {
+            x = t26.e;
+        }
+        A(x);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!super.equals(obj)) {
+            return false;
+        }
+        n9f n9fVar = (n9f) obj;
+        if (!Objects.equals(this.g, n9fVar.g) || !B(this.h, n9fVar.h)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public t26 f(int i2) {
+        return u(i2, false);
+    }
+
+    @Override
+    public t26 g(int i2) {
+        return u(i2, true);
+    }
+
+    @Override
+    public final t26 k() {
+        t26 t26Var = this.e;
+        if (t26Var == null) {
+            WindowInsets windowInsets = this.c;
+            t26 b = t26.b(windowInsets.getSystemWindowInsetLeft(), windowInsets.getSystemWindowInsetTop(), windowInsets.getSystemWindowInsetRight(), windowInsets.getSystemWindowInsetBottom());
+            this.e = b;
+            return b;
+        }
+        return t26Var;
+    }
+
+    @Override
+    public w9f m(int i2, int i3, int i4, int i5) {
+        m9f i9fVar;
+        w9f h = w9f.h(null, this.c);
+        int i6 = Build.VERSION.SDK_INT;
+        if (i6 >= 34) {
+            i9fVar = new l9f(h);
+        } else if (i6 >= 30) {
+            i9fVar = new k9f(h);
+        } else if (i6 >= 29) {
+            i9fVar = new j9f(h);
+        } else {
+            i9fVar = new i9f(h);
+        }
+        i9fVar.h(w9f.e(k(), i2, i3, i4, i5));
+        i9fVar.f(w9f.e(i(), i2, i3, i4, i5));
+        return i9fVar.b();
+    }
+
+    @Override
+    public boolean o() {
+        return this.c.isRound();
+    }
+
+    @Override
+    public boolean p(int i2) {
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i2 & i3) != 0 && !y(i3)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public void q(t26[] t26VarArr) {
+        this.d = t26VarArr;
+    }
+
+    @Override
+    public void r(w9f w9fVar) {
+        this.f = w9fVar;
+    }
+
+    @Override
+    public void t(int i2) {
+        this.h = i2;
+    }
+
+    public t26 v(int i2, boolean z) {
+        int i3;
+        sv3 e;
+        int i4;
+        int i5;
+        int i6;
+        t26 t26Var = t26.e;
+        int i7 = 0;
+        if (i2 != 1) {
+            t26 t26Var2 = null;
+            if (i2 != 2) {
+                if (i2 != 8) {
+                    if (i2 != 16) {
+                        if (i2 != 32) {
+                            if (i2 != 64) {
+                                if (i2 == 128) {
+                                    w9f w9fVar = this.f;
+                                    if (w9fVar != null) {
+                                        e = w9fVar.a.e();
+                                    } else {
+                                        e = e();
+                                    }
+                                    if (e != null) {
+                                        if (Build.VERSION.SDK_INT >= 28) {
+                                            int n = fq.n(e.a);
+                                            i5 = fq.p(e.a);
+                                            i6 = fq.o(e.a);
+                                            i7 = fq.m(e.a);
+                                            i4 = n;
+                                        } else {
+                                            i4 = 0;
+                                            i5 = 0;
+                                            i6 = 0;
+                                        }
+                                        return t26.b(i4, i5, i6, i7);
+                                    }
+                                }
+                            } else {
+                                return l();
+                            }
+                        } else {
+                            return h();
+                        }
+                    } else {
+                        return j();
+                    }
+                } else {
+                    t26[] t26VarArr = this.d;
+                    if (t26VarArr != null) {
+                        t26Var2 = t26VarArr[lbh.a(8)];
+                    }
+                    if (t26Var2 != null) {
+                        return t26Var2;
+                    }
+                    t26 k2 = k();
+                    t26 w = w();
+                    int i8 = k2.d;
+                    if (i8 > w.d) {
+                        return t26.b(0, 0, 0, i8);
+                    }
+                    t26 t26Var3 = this.g;
+                    if (t26Var3 != null && !t26Var3.equals(t26Var) && (i3 = this.g.d) > w.d) {
+                        return t26.b(0, 0, 0, i3);
+                    }
+                }
+            } else if (z) {
+                t26 w2 = w();
+                t26 i9 = i();
+                return t26.b(Math.max(w2.a, i9.a), 0, Math.max(w2.c, i9.c), Math.max(w2.d, i9.d));
+            } else if ((this.h & 2) == 0) {
+                t26 k3 = k();
+                w9f w9fVar2 = this.f;
+                if (w9fVar2 != null) {
+                    t26Var2 = w9fVar2.a.i();
+                }
+                int i10 = k3.d;
+                if (t26Var2 != null) {
+                    i10 = Math.min(i10, t26Var2.d);
+                }
+                return t26.b(k3.a, 0, k3.c, i10);
+            }
+        } else if (z) {
+            return t26.b(0, Math.max(w().b, k().b), 0, 0);
+        } else {
+            if ((this.h & 4) == 0) {
+                return t26.b(0, k().b, 0, 0);
+            }
+        }
+        return t26Var;
+    }
+
+    public boolean y(int i2) {
+        if (i2 != 1 && i2 != 2) {
+            if (i2 == 4) {
+                return false;
+            }
+            if (i2 != 8 && i2 != 128) {
+                return true;
+            }
+        }
+        return !v(i2, false).equals(t26.e);
     }
 }

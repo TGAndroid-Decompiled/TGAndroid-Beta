@@ -1,17 +1,10 @@
 package defpackage;
-public final class vre implements k68 {
-    public static final vre a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
-    }
-
+import android.media.MediaPlayer;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+public final class vre implements MediaPlayer.OnPreparedListener {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void onPrepared(MediaPlayer mediaPlayer) {
+        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
     }
 }

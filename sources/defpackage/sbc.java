@@ -1,44 +1,30 @@
 package defpackage;
-public interface sbc {
-    void D0(long j);
 
-    void G();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class sbc extends x9c {
+    public TLRPC.Message message;
+    public int pts;
+    public int pts_count;
 
-    void H(boolean z, float f);
+    @Override
+    public final String getName() {
+        return "updateEditChannelMessage";
+    }
 
-    void J(float f);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.pts = inputSerializedData.readInt32(z);
+        this.pts_count = inputSerializedData.readInt32(z);
+    }
 
-    void O(boolean z);
-
-    void P(float f, int i);
-
-    void S(float f);
-
-    void Z(long j);
-
-    void a0(boolean z);
-
-    void c0(float f, int i);
-
-    void f0(float f);
-
-    void i0(float f);
-
-    void m(int i);
-
-    void p(float f);
-
-    void p0(float f, int i);
-
-    void q0(float f);
-
-    void r0();
-
-    void v(float f);
-
-    void w0(float f);
-
-    void y(long j, boolean z);
-
-    void z0(int i, long j);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(457133559);
+        this.message.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.pts_count);
+    }
 }

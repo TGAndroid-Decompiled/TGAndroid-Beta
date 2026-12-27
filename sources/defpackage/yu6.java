@@ -1,95 +1,71 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class yu6 extends AnimatedPhoneNumberEditText {
-    public final byte g2;
-    public final av6 h2;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class yu6 extends View implements hrd {
+    public final TextPaint a;
+    public final Paint b;
+    public final String c;
+    public final Rect d;
+    public View e;
 
-    public yu6(av6 av6Var, Context context, byte b) {
+    public yu6(Context context) {
         super(context);
-        this.g2 = b;
-        this.h2 = av6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        this.d = new Rect();
+        this.c = qo6.M0(2131748366, null);
+        textPaint.setTextSize(an.M(14.0f));
+        updateColors();
     }
 
     @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.g2;
-        float f = 1.0f;
-        av6 av6Var = this.h2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                da8 da8Var = av6Var.f;
-                if (!z && !av6Var.b.isFocused()) {
-                    f = 0.0f;
-                }
-                da8Var.b(f, f, true);
-                if (z) {
-                    av6Var.m0.c.setEditText(this);
-                    return;
-                }
-                return;
-            default:
-                super.onFocusChanged(z, i, rect);
-                bv6 bv6Var = av6Var.m0;
-                da8 da8Var2 = av6Var.f;
-                if (!z && !av6Var.a.isFocused()) {
-                    f = 0.0f;
-                }
-                da8Var2.b(f, f, true);
-                if (z) {
-                    bv6Var.c.setEditText(this);
-                    bv6Var.c.setDispatchBackWhenEmpty(true);
-                    if (av6Var.I == 2) {
-                        av6.n(av6Var, uo6.M0(2131742205, null));
-                        return;
-                    }
-                    return;
-                } else if (av6Var.I == 2) {
-                    av6.n(av6Var, null);
-                    return;
-                } else {
-                    return;
-                }
+    public final void onDraw(Canvas canvas) {
+        float M;
+        super.onDraw(canvas);
+        View view = this.e;
+        Rect rect = this.d;
+        if (view != null) {
+            M = ((((getWidth() - rect.width()) - an.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f;
+        } else {
+            M = an.M(64.0f);
         }
+        Paint paint = this.b;
+        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - an.M(8.0f)) - M, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - an.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + an.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + an.M(8.0f) + M, getHeight() / 2.0f, paint);
+        int height = getHeight();
+        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + height) / 2.0f, this.a);
     }
 
     @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.g2) {
-            case 1:
-                av6 av6Var = this.h2;
-                yu6 yu6Var = av6Var.a;
-                if (i == 67 && av6Var.b.length() == 0) {
-                    yu6Var.requestFocus();
-                    yu6Var.setSelection(yu6Var.length());
-                    yu6Var.dispatchKeyEvent(keyEvent);
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
+    public final void onMeasure(int i, int i2) {
+        View view = this.e;
+        if (view != null) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), 1073741824);
         }
+        super.onMeasure(i, i2);
+        String str = this.c;
+        this.a.getTextBounds(str, 0, str.length(), this.d);
+    }
+
+    public void setMeasureAfter(View view) {
+        this.e = view;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.g2) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    bv6 bv6Var = this.h2.m0;
-                    short s = bv6.G0;
-                    if (!bv6Var.d2(this)) {
-                        clearFocus();
-                        requestFocus();
-                    }
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public final void updateColors() {
+        this.a.setColor(ord.v0(null, ord.s6, false));
+        this.b.setColor(ord.v0(null, ord.rj, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

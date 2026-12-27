@@ -1,17 +1,82 @@
 package defpackage;
-public final class ihf implements k68 {
-    public static final ihf a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+import java.util.Collection;
+import java.util.Iterator;
+public final class ihf extends vta {
+    public final wt2 b;
+    public final ljf c;
+
+    public ihf(ljf ljfVar, wt2 wt2Var) {
+        super((byte) 3);
+        this.c = ljfVar;
+        wt2Var.getClass();
+        this.b = wt2Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (d3Var.hasNext()) {
+                d3Var.next();
+                d3Var.remove();
+            } else {
+                return;
+            }
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj && !this.b.keySet().equals(obj)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection != null) {
+            int size = collection.size();
+            collection.clear();
+            this.c.d -= size;
+            if (size > 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

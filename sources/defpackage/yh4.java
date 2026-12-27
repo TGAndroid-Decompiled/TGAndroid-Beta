@@ -1,91 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class yh4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final xo2 a;
-    public final boolean b;
-    public final boolean c;
-    public final nh7 d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+public final class yh4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public yh4(xo2 xo2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        nh7 nh7Var = new nh7();
-        this.d = nh7Var;
-        this.a = xo2Var;
-        this.b = z;
-        this.c = z2;
-        nh7Var.p(xo2Var.a, z3);
-        TextPaint textPaint2 = new TextPaint(textPaint);
-        a(textPaint2);
-        nh7Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, cn.M(100.0f)).setIncludePad(false).build();
+    public yh4(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
     }
 
-    public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(cn.M(xwa.S0 - this.a.c));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-    }
-
-    public final int b() {
-        int M;
-        int M2 = cn.M(12.0f);
-        if (this.c) {
-            M = 0;
-        } else {
-            M = cn.M(8.0f);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                fi4 fi4Var = (fi4) obj2;
+                fi4Var.K = i;
+                fi4Var.L = 0.0f;
+                ((g24) obj).run();
+                for (int i2 = 0; i2 < fi4Var.getChildCount(); i2++) {
+                    fi4Var.getChildAt(i2).setAlpha(0.0f);
+                    fi4Var.getChildAt(i2).setTranslationY(an.M(6.0f));
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                fi4Var.N = ofFloat;
+                ofFloat.addUpdateListener(new gh4(this, (byte) 3));
+                ofFloat.addListener(new qi2(this, (byte) 27));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(d93.h);
+                ofFloat.start();
+                return;
+            default:
+                jr jrVar = (jr) obj2;
+                ((oo9) jrVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                jrVar.c = null;
+                return;
         }
-        return M2 + M;
-    }
-
-    public final int c() {
-        int M;
-        int i = this.d.i();
-        if (this.b) {
-            M = 0;
-        } else {
-            M = cn.M(8.0f);
-        }
-        return i + M;
-    }
-
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= c();
-                fontMetricsInt.top -= c();
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = b() + fontMetricsInt.descent;
-                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
-            }
-        }
-    }
-
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return cn.M(14.0f);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

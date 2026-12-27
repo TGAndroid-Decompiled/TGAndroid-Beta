@@ -1,139 +1,106 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.util.Set;
-import org.scilab.forge.jlatexmath.XMLResourceParseException;
-public final class kf3 implements fl6, kv2, we, c8c, d8c {
-    public final byte a;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
+public final class kf3 {
+    public final Context a;
+    public Boolean b;
 
-    public static void c(String str, String str2, String str3, String str4) {
-        throw new XMLResourceParseException(str, str2, str3, str4);
-    }
-
-    @Override
-    public final void a(int i, View view) {
-        Drawable background = view.getBackground();
-        if (background instanceof qr2) {
-            Drawable drawable = ((qr2) background).a;
-            if (drawable instanceof ColorDrawable) {
-                ((ColorDrawable) drawable).setColor(i);
-                view.invalidate();
-            }
+    public kf3(Context context) {
+        Context applicationContext;
+        if (context == null) {
+            applicationContext = null;
+        } else {
+            applicationContext = context.getApplicationContext();
         }
+        this.a = applicationContext;
     }
 
-    public final Constructor b() {
-        switch (this.a) {
-            case 17:
-                if (!Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
-                    return null;
+    public final b30 a(c20 c20Var, cx4 cx4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        boolean z;
+        cx4Var.getClass();
+        int i = cx4Var.P;
+        c20Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29 && i != -1) {
+            Boolean bool2 = this.b;
+            boolean z2 = false;
+            if (bool2 != null) {
+                booleanValue = bool2.booleanValue();
+            } else {
+                Context context = this.a;
+                if (context != null) {
+                    String parameters = z20.e(context).getParameters("offloadVariableRateSupported");
+                    if (parameters != null && parameters.equals("offloadVariableRateSupported=1")) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    this.b = bool;
+                } else {
+                    bool = Boolean.FALSE;
+                    this.b = bool;
                 }
-                return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(rf4.class).getConstructor(Integer.TYPE);
-            default:
-                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(rf4.class).getConstructor(null);
-        }
-    }
-
-    @Override
-    public final int d(View view) {
-        Drawable background = view.getBackground();
-        if (background instanceof qr2) {
-            Drawable drawable = ((qr2) background).a;
-            if (drawable instanceof ColorDrawable) {
-                return ((ColorDrawable) drawable).getColor();
+                booleanValue = bool.booleanValue();
             }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        ql qlVar = (ql) obj;
-        switch (this.a) {
-            case 0:
-                qlVar.getClass();
-                return;
-            case 1:
-                qlVar.getClass();
-                return;
-            case 2:
-                qlVar.getClass();
-                return;
-            case 3:
-                qlVar.getClass();
-                return;
-            case 4:
-                qlVar.getClass();
-                return;
-            case 5:
-                qlVar.getClass();
-                return;
-            case 6:
-                qlVar.getClass();
-                return;
-            case 7:
-                qlVar.getClass();
-                return;
-            case 8:
-                qlVar.getClass();
-                return;
-            case 9:
-                qlVar.getClass();
-                return;
-            case 10:
-                qlVar.getClass();
-                return;
-            case 11:
-                qlVar.getClass();
-                return;
-            case 12:
-                qlVar.getClass();
-                return;
-            case 13:
-                qlVar.getClass();
-                return;
-            case 14:
-                qlVar.getClass();
-                return;
-            default:
-                qlVar.getClass();
-                return;
-        }
-    }
-
-    @Override
-    public final Object w(pq2 pq2Var) {
-        Set H = pq2Var.H(uc0.class);
-        ob5 ob5Var = ob5.b;
-        if (ob5Var == null) {
-            synchronized (ob5.class) {
-                ob5Var = ob5.b;
-                if (ob5Var == null) {
-                    ob5Var = new ob5((byte) 0);
-                    ob5.b = ob5Var;
+            String str = cx4Var.t;
+            str.getClass();
+            int c = vt7.c(str, cx4Var.l);
+            if (c != 0 && i2 >= ghe.u(c)) {
+                int i3 = cx4Var.O;
+                if (i3 == -1) {
+                    i3 = ghe.v(cx4Var.N);
+                }
+                if (i3 == 0) {
+                    return b30.d;
+                }
+                try {
+                    AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+                    if (i2 >= 33) {
+                        int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, c20Var.b());
+                        if ((directPlaybackSupport & 1) == 0) {
+                            return b30.d;
+                        }
+                        if ((directPlaybackSupport & 3) == 3) {
+                            z2 = true;
+                        }
+                        ?? obj = new Object();
+                        obj.a = true;
+                        obj.b = z2;
+                        obj.c = booleanValue;
+                        return obj.a();
+                    } else if (i2 >= 31) {
+                        int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, c20Var.b());
+                        if (playbackOffloadSupport == 0) {
+                            return b30.d;
+                        }
+                        ?? obj2 = new Object();
+                        if (i2 > 32 && playbackOffloadSupport == 2) {
+                            z2 = true;
+                        }
+                        obj2.a = true;
+                        obj2.b = z2;
+                        obj2.c = booleanValue;
+                        return obj2.a();
+                    } else if (!AudioManager.isOffloadedPlaybackSupported(build, c20Var.b())) {
+                        return b30.d;
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = true;
+                        obj3.c = booleanValue;
+                        return obj3.a();
+                    }
+                } catch (IllegalArgumentException unused) {
+                    return b30.d;
                 }
             }
+            return b30.d;
         }
-        return new jj3(H, ob5Var);
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        switch (this.a) {
-            case 22:
-                cq7.h1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
-                return;
-            default:
-                cq7.h1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
-                return;
-        }
-    }
-
-    public kf3(byte b) {
-        this.a = b;
+        return b30.d;
     }
 }

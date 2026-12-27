@@ -2,71 +2,92 @@ package defpackage;
 
 import android.content.Context;
 import android.text.SpannableStringBuilder;
+import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class ps2 extends j11 {
-    public final gl2 R1;
-    public jtc S1;
+public final class ps2 extends kce {
+    public static final int b = 0;
 
-    public ps2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super(2, 0, (z6c) null, context, false);
+    static {
+        kce.h(new kce());
+    }
+
+    @Override
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
         int i;
-        int i2;
-        this.D1 = cn.M(30.0f);
-        un9 un9Var = this.m1;
-        int i3 = this.v0;
-        un9Var.setPadding(i3, 0, i3, cn.M(130.0f) + cn.n);
-        this.m1.setClipToPadding(false);
-        d81 d81Var = new d81(this.K0, context, true);
-        d81Var.setText(uo6.M0(2131752532, null));
-        d81Var.e();
-        d81Var.f();
-        d81Var.setOnClickListener(new x91(this, (byte) 20));
-        boolean V = fh2.V(chat);
-        d81 d81Var2 = new d81(this.K0, context, true);
-        if (V) {
-            i = 2131751847;
+        String p0;
+        qs2 qs2Var = (qs2) view;
+        os2 os2Var = (os2) lceVar.H;
+        TLRPC.User user = os2Var.b;
+        long j = os2Var.a;
+        boolean z2 = os2Var.c;
+        boolean z3 = !lceVar.j;
+        int i2 = qs2.L;
+        TextView textView = qs2Var.d;
+        qs2Var.I = (ns2) lceVar.I;
+        qs2Var.J = j;
+        qs2Var.K = user.id;
+        int i3 = qs2Var.b;
+        TLRPC.Chat O0 = kq7.w1(i3).O0(Long.valueOf(-j));
+        TLRPC.User b2 = kq7.w1(i3).b2(Long.valueOf(j));
+        qs2Var.f.setText(dm3.k(mfe.w0, j));
+        TextView textView2 = qs2Var.h;
+        if (b2 != null) {
+            i = 2131751821;
+        } else if (yg2.V(O0)) {
+            i = 2131751820;
         } else {
-            i = 2131751845;
+            i = 2131751819;
         }
-        d81Var2.setText(uo6.M0(i, null));
-        d81Var2.f();
-        d81Var2.setOnClickListener(new te1(this, runnable, (byte) 23));
-        gl2 gl2Var = new gl2(context, (byte) 3);
-        TextView textView = (TextView) gl2Var.d;
-        TextView textView2 = (TextView) gl2Var.c;
-        this.R1 = gl2Var;
-        gl2Var.setPadding(cn.M(20.0f), 0, cn.M(20.0f), cn.M(17.0f));
-        ((yg0) gl2Var.b).g(chat, new le0(chat));
-        textView2.setText(im3.l(chat));
-        int i4 = d7c.A6;
-        f8c.X(textView2, i4, this.K0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new nr2(2131231955, 0), 0, 1, 33);
-        if (V) {
-            i2 = 2131751848;
+        textView2.setText(an.R2(qo6.a0(null, null, i, dm3.t(user)), ord.Rl, null, new wd((byte) 10), false));
+        if (b2 != null) {
+            textView.setVisibility(8);
+        } else if (O0 != null && O0.participants_count > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
+            spannableStringBuilder.setSpan(qs2Var.s, 0, 1, 33);
+            long j2 = O0.participants_count;
+            if (j2 < 1000000) {
+                p0 = qo6.E(j2, ',');
+            } else {
+                p0 = an.p0((int) j2, 1000000);
+            }
+            spannableStringBuilder.append((CharSequence) p0);
+            textView.setText(spannableStringBuilder);
+            textView.setVisibility(0);
         } else {
-            i2 = 2131751846;
+            textView.setVisibility(8);
         }
-        spannableStringBuilder.append((CharSequence) uo6.M0(i2, null));
-        f8c.X(textView, i4, this.K0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(d81Var2, eff.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(70.0f) + cn.n));
-        this.b.addView(d81Var, eff.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(12.0f) + cn.n));
-        this.S1.O(false);
+        TextView textView3 = qs2Var.n;
+        if (z2) {
+            textView3.setVisibility(0);
+        } else {
+            textView3.setVisibility(8);
+        }
+        qs2Var.y = z3;
+        vg0 vg0Var = qs2Var.c;
+        if (b2 != null) {
+            vg0Var.g(b2, new je0(0, b2));
+        } else {
+            vg0Var.g(O0, new je0(O0));
+        }
+        qs2Var.e.g(user, new je0(0, user));
     }
 
     @Override
-    public final tn9 C0(un9 un9Var) {
-        jtc jtcVar = new jtc(this.m1, getContext(), this.a, 0, true, new nc2(this, (byte) 8), this.K0);
-        this.S1 = jtcVar;
-        jtcVar.r = false;
-        return jtcVar;
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        qs2 qs2Var = new qs2(i, krdVar, context);
+        qs2Var.setLayoutParams(new bp9(-1, -2));
+        qs2Var.setClickable(false);
+        return qs2Var;
     }
 
     @Override
-    public final CharSequence F0() {
-        return null;
+    public final boolean e(lce lceVar, lce lceVar2) {
+        os2 os2Var = (os2) lceVar.H;
+        os2 os2Var2 = (os2) lceVar2.H;
+        if (os2Var.a == os2Var2.a && dm3.d(os2Var.b) == dm3.d(os2Var2.b)) {
+            return true;
+        }
+        return false;
     }
 }

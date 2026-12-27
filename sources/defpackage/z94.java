@@ -1,93 +1,87 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
 import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public final class z94 implements Set, Serializable {
-    public static final z94 a = new Object();
+public final class z94 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public z94(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 
     @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        return collection.isEmpty();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if ((obj instanceof Set) && ((Set) obj).isEmpty()) {
-            return true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ba4 ba4Var = (ba4) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i2 = 0; i2 < 3; i2++) {
+                    float[] fArr2 = ba4Var.f;
+                    float f2 = fArr[i2];
+                    if (i2 == i) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    fArr2[i2] = an.V1(f2, f, floatValue);
+                }
+                ba4Var.a();
+                return;
+            case 1:
+                d65 d65Var = (d65) obj2;
+                int[] iArr = (int[]) obj;
+                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i);
+                int i3 = iArr[0];
+                if (round != i3) {
+                    d65Var.q1.scrollBy(0, round - i3);
+                    iArr[0] = round;
+                    return;
+                }
+                return;
+            case 2:
+                rb6 rb6Var = (rb6) obj2;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rb6Var.p1.a = gr2.f(floatValue2, ((Integer) obj).intValue(), i);
+                nb6 nb6Var = rb6Var.G0;
+                if (nb6Var != null) {
+                    nb6Var.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                sd8 sd8Var = (sd8) obj2;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sd8Var.g1.a = gr2.f(floatValue3, ((Integer) obj).intValue(), i);
+                bd8 bd8Var = sd8Var.x0;
+                if (bd8Var != null) {
+                    bd8Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ((uza) obj2).e.F1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((bza) obj).invalidate();
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return true;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return v94.a;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final int size() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        return oe3.c(this, objArr);
-    }
-
-    public final String toString() {
-        return "[]";
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return oe3.b(this);
+    public z94(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

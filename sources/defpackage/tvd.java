@@ -1,52 +1,49 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-public final class tvd extends fj0 {
-    public final byte q;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+public final class tvd extends g2 {
+    public static final zo4 f;
+    public static final zo4 h;
+    public List e;
 
-    public tvd(itd itdVar, byte b) {
-        super(j70.a, itdVar);
-        this.q = b;
+    static {
+        cg4 cg4Var = new cg4(tvd.class, "TimeToSampleBox.java");
+        cg4Var.e(cg4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
+        f = cg4Var.e(cg4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
+        h = cg4Var.e(cg4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void a(vu9 vu9Var) {
-        a(vu9Var);
-    }
-
-    @Override
-    public final vu9 d(Status status) {
-        byte b = this.q;
-        return status;
-    }
-
-    @Override
-    public final void n(vb5 vb5Var) {
-        switch (this.q) {
-            case 0:
-                nvd nvdVar = (nvd) vb5Var;
-                xvd xvdVar = (xvd) nvdVar.k();
-                qvd qvdVar = new qvd(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = nvdVar.F;
-                Parcel e = xvdVar.e();
-                int i = kvd.a;
-                e.writeStrongBinder(qvdVar);
-                kvd.c(e, googleSignInOptions);
-                xvdVar.f(e, 102);
-                return;
-            default:
-                nvd nvdVar2 = (nvd) vb5Var;
-                xvd xvdVar2 = (xvd) nvdVar2.k();
-                qvd qvdVar2 = new qvd(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = nvdVar2.F;
-                Parcel e2 = xvdVar2.e();
-                int i2 = kvd.a;
-                e2.writeStrongBinder(qvdVar2);
-                kvd.c(e2, googleSignInOptions2);
-                xvdVar2.f(e2, 103);
-                return;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = g3g.a(ayg.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new svd(ayg.g(byteBuffer), ayg.g(byteBuffer)));
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (svd svdVar : this.e) {
+            byteBuffer.putInt((int) svdVar.a);
+            byteBuffer.putInt((int) svdVar.b);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
+    }
+
+    public final String toString() {
+        t5f b = cg4.b(h, this, this);
+        lt9.a().getClass();
+        lt9.b(b);
+        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
     }
 }

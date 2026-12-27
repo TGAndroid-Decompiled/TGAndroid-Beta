@@ -3,71 +3,75 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-public final class x10 extends jdb {
-    Path L0;
-    public final float[] M0;
-    public final short N0;
-    public final c20 O0;
+import android.widget.FrameLayout;
+public final class x10 extends r85 {
+    public final RectF B0;
+    public final RectF C0;
+    Path D0;
+    public final a20 E0;
 
-    public x10(c20 c20Var, Context context, z6c z6cVar, h00 h00Var, q30 q30Var, q30 q30Var2, q30 q30Var3, q30 q30Var4, q30 q30Var5, q30 q30Var6, int i) {
-        super(context, z6cVar, h00Var, q30Var, null, q30Var2, q30Var3, q30Var4, q30Var5, q30Var6);
-        this.O0 = c20Var;
-        this.N0 = i;
-        this.L0 = new Path();
-        this.M0 = new float[8];
+    public x10(a20 a20Var, Context context, int i, krd krdVar) {
+        super(i, krdVar, context);
+        this.E0 = a20Var;
+        this.B0 = new RectF();
+        this.C0 = new RectF();
+        this.D0 = new Path();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.L0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.b) {
-            return true;
+        a20 a20Var = this.E0;
+        v10 v10Var = a20Var.U1;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout) {
+            FrameLayout frameLayout2 = v10Var.b;
+            u10 u10Var = a20Var.S1;
+            RectF rectF = this.B0;
+            if (ipe.c(frameLayout2, u10Var, rectF)) {
+                RectF rectF2 = this.C0;
+                if (!ipe.c(frameLayout, this, rectF2)) {
+                    return true;
+                }
+                float centerX = rectF2.centerX() - an.M(40.0f);
+                float centerY = rectF2.centerY() - an.M(40.0f);
+                if (!rectF.isEmpty()) {
+                    canvas.save();
+                    canvas.clipPath(this.D0);
+                    canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
+                    float centerX2 = rectF2.centerX() - (v10Var.getWidth() / 2.0f);
+                    de9.m(v10Var.getHeight(), 2.0f, rectF2.centerY(), centerX2, canvas);
+                    v10Var.b(v10Var.getWidth() / 2.0f, an.M(104.0f), v10Var.getWidth(), v10Var.getHeight(), canvas);
+                    v10Var.c(v10Var.getWidth() / 2.0f, an.M(104.0f), v10Var.getWidth(), v10Var.getHeight(), canvas);
+                    canvas.restore();
+                    canvas.save();
+                    canvas.translate(centerX, centerY);
+                    canvas.scale(an.M(80.0f) / rectF.width(), an.M(80.0f) / rectF.height());
+                    v10Var.b.draw(canvas);
+                    canvas.restore();
+                }
+            } else {
+                return true;
+            }
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final int getFinalHeight() {
-        return cn.M(this.N0);
-    }
-
-    @Override
-    public final float getRealHeight() {
-        return cn.M(this.N0);
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        z10 z10Var = this.O0.W1;
-        if (z10Var != null) {
-            z10Var.invalidate();
-        }
-    }
-
-    @Override
-    public final void k(int i) {
-        this.O0.W1.setRibbonColor(i);
+        return drawChild;
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        float M = cn.M(12.0f);
-        float[] fArr = this.M0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.L0.rewind();
-        this.L0.addRoundRect(0.0f, 0.0f, i, i2, this.M0, Path.Direction.CW);
+        this.D0.rewind();
+        RectF rectF = this.B0;
+        rectF.set(0.0f, 0.0f, i, i2);
+        rectF.inset(an.M(3.33f), an.M(4.0f));
+        this.D0.addRoundRect(rectF, an.M(11.0f), an.M(11.0f), Path.Direction.CW);
     }
 }

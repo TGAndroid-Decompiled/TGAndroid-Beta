@@ -1,43 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_bots_getPopularAppBots;
-public final class vq3 {
-    public final int a;
-    public final sq3 b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public long f;
-    public String g;
-    public final ArrayList h = new ArrayList();
-    public boolean i = false;
+import android.animation.ValueAnimator;
+public final class vq3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xq3 b;
 
-    public vq3(int i, sq3 sq3Var) {
-        this.a = i;
-        this.b = sq3Var;
+    public vq3(xq3 xq3Var, byte b) {
+        this.a = b;
+        this.b = xq3Var;
     }
 
-    public final void a() {
-        if (!this.c && !this.e) {
-            this.c = true;
-            boolean z = this.d;
-            int i = this.a;
-            if (!z) {
-                uq3 uq3Var = new uq3(this, (byte) 0);
-                qs7 a0 = qs7.a0(i);
-                a0.a.b(new v33(this, a0, uq3Var, (byte) 5));
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xq3 xq3Var = this.b;
+        switch (b) {
+            case 0:
+                xq3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xq3Var.requestLayout();
+                gy2 gy2Var = xq3Var.c;
+                if (gy2Var != null) {
+                    gy2Var.accept(Float.valueOf(xq3Var.a));
+                    return;
+                }
                 return;
-            }
-            TLMethod_bots_getPopularAppBots tLMethod_bots_getPopularAppBots = new TLMethod_bots_getPopularAppBots();
-            tLMethod_bots_getPopularAppBots.limit = 20;
-            String str = this.g;
-            if (str == null) {
-                str = "";
-            }
-            tLMethod_bots_getPopularAppBots.offset = str;
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod_bots_getPopularAppBots, new ug(this, (byte) 18));
+            default:
+                xq3Var.getClass();
+                xq3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xq3Var.requestLayout();
+                gy2 gy2Var2 = xq3Var.c;
+                if (gy2Var2 != null) {
+                    gy2Var2.accept(Float.valueOf(xq3Var.a));
+                    return;
+                }
+                return;
         }
     }
 }

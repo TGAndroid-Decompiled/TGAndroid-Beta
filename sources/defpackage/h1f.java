@@ -1,17 +1,25 @@
 package defpackage;
-public final class h1f implements k68 {
-    public static final h1f a = new Object();
+public final class h1f implements Runnable {
+    public final byte a;
+    public final k1f b;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
+    public h1f(k1f k1fVar, byte b) {
+        this.a = b;
+        this.b = k1fVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        k1f k1fVar = this.b;
+        switch (b) {
+            case 0:
+                k1fVar.h0 = null;
+                return;
+            default:
+                k1fVar.getClass();
+                x51.b0(k1fVar).N(qo6.M0(2131745423, null), qo6.M0(2131751028, null)).j();
+                return;
         }
-        throw new ClassCastException();
     }
 }

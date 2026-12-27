@@ -1,26 +1,13 @@
 package defpackage;
-public interface o60 {
-    void C();
+public final class o60 extends Exception {
+    public final int a;
+    public final boolean b;
+    public final cx4 c;
 
-    void Q(jxe jxeVar);
-
-    void Y();
-
-    void b0(Exception exc);
-
-    void d0();
-
-    void g0(jxe jxeVar);
-
-    void h(int i);
-
-    void j(boolean z);
-
-    void l(long j);
-
-    void s0();
-
-    void v0(long j, int i, long j2);
-
-    void z();
+    public o60(int i, cx4 cx4Var, boolean z) {
+        super(ayb.i(i, "AudioTrack write failed: "));
+        this.b = z;
+        this.a = i;
+        this.c = cx4Var;
+    }
 }

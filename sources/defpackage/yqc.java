@@ -1,17 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class yqc extends lrc {
-    public final TwoStepVerificationActivity k0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class yqc extends TLObject {
+    public byte[] body;
+    public String destination;
+    public long value;
 
-    public yqc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
-        super(i, 4, password);
-        this.k0 = twoStepVerificationActivity;
+    @Override
+    public final String getName() {
+        return "walletStakingPrepared";
     }
 
     @Override
-    public final void J0() {
-        this.k0.M = true;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.destination = inputSerializedData.readString(z);
+        this.value = inputSerializedData.readInt64(z);
+        this.body = inputSerializedData.readByteArray(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1050820527);
+        outputSerializedData.writeString(this.destination);
+        outputSerializedData.writeInt64(this.value);
+        outputSerializedData.writeByteArray(this.body);
     }
 }

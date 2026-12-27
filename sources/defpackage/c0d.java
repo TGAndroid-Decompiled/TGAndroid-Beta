@@ -1,38 +1,26 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.List;
-public interface c0d {
-    void d();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class c0d extends TLMethod {
+    public String slug;
 
-    void e();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_chatlists.chatlist_ChatlistInvite.TLdeserialize(inputSerializedData, i, z);
+    }
 
-    boolean f(int i);
+    @Override
+    public final String getName() {
+        return "chatlists.checkChatlistInvite";
+    }
 
-    void flush();
-
-    int g(int i);
-
-    void h(List list);
-
-    void i(int i);
-
-    Surface j(int i);
-
-    void k(long j);
-
-    void l(int i, int i2, gx4 gx4Var, List list, long j);
-
-    void m(ntf ntfVar);
-
-    boolean n(int i, Bitmap bitmap, hy2 hy2Var);
-
-    boolean o();
-
-    void p(yyb yybVar);
-
-    void q(int i);
-
-    void release();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1103171583);
+        outputSerializedData.writeString(this.slug);
+    }
 }

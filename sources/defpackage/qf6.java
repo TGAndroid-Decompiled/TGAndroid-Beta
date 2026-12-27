@@ -1,3 +1,29 @@
 package defpackage;
-public final class qf6 implements waa {
+
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class qf6 extends FrameLayout {
+    public TextView a;
+
+    public void setCellHeight(int i) {
+        setLayoutParams(new ViewGroup.LayoutParams(an.M(54.0f), i));
+    }
+
+    public void setLetter(String str) {
+        this.a.setText(str.toUpperCase());
+    }
+
+    public void setLetterProgress(float f) {
+        TextView textView = this.a;
+        textView.setAlpha(f);
+        float f2 = (0.4f * f) + 0.6f;
+        textView.setScaleX(f2);
+        textView.setScaleY(f2);
+        textView.setTranslationX((1.0f - f) * (-an.M(10.0f)));
+    }
+
+    public void setLetterTextSize(float f) {
+        this.a.setTextSize(1, f);
+    }
 }

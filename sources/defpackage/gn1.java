@@ -1,47 +1,46 @@
 package defpackage;
-public final class gn1 extends fn1 {
-    public final byte a;
-    public final char b;
 
-    public gn1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+import java.util.Iterator;
+public final class gn1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
+
+    public gn1(char c, char c2) {
+        boolean z;
+        this.a = c2;
+        if (i46.d(c, c2) <= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        this.c = z ? c : c2;
     }
 
     @Override
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                    return true;
-                }
-                return false;
-            default:
-                if (c != this.b) {
-                    return true;
-                }
-                return false;
-        }
+    public final boolean hasNext() {
+        return this.b;
     }
 
     @Override
-    public final jn1 c() {
-        switch (this.a) {
-            case 0:
-                return new gn1(this.b, (byte) 1);
-            default:
-                return new gn1(this.b, (byte) 0);
+    public final Object next() {
+        int i = this.c;
+        if (i == this.a) {
+            if (this.b) {
+                this.b = false;
+            } else {
+                ye5.p();
+                return null;
+            }
+        } else {
+            this.c = i + 1;
         }
+        return Character.valueOf((char) i);
     }
 
-    public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + jn1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + jn1.d(c) + "')";
-        }
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

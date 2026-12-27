@@ -1,20 +1,28 @@
 package defpackage;
-public final class i9d {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class i9d extends TLMethod {
+    public int max_id;
+    public TLRPC.InputPeer peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ukc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.readHistory";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(238054714);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
+    }
 }

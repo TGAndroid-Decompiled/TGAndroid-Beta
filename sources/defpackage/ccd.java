@@ -1,40 +1,28 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class ccd implements TextWatcher {
-    public final String[] a;
-    public final l9d b;
-    public final Runnable[] c;
-    public final zm0 d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ccd extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
 
-    public ccd(String[] strArr, l9d l9dVar, Runnable[] runnableArr, zm0 zm0Var) {
-        this.a = strArr;
-        this.b = l9dVar;
-        this.c = runnableArr;
-        this.d = zm0Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_transcribedAudio.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
-        }
-        zm0 zm0Var = this.d;
-        cn.r(zm0Var);
-        cn.h3(zm0Var, 1000L);
+    public final String getName() {
+        return "messages.transcribeAudio";
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(647928393);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

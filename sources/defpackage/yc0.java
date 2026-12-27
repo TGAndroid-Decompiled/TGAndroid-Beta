@@ -1,54 +1,35 @@
 package defpackage;
-
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
 public final class yc0 {
     public final long a;
+    public final ld0 b;
+    public final jc0 c;
 
-    public yc0(long j) {
+    public yc0(long j, ld0 ld0Var, jc0 jc0Var) {
         this.a = j;
-    }
-
-    public static yc0 a(BufferedReader bufferedReader) {
-        yc0 yc0Var;
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    if (jsonReader.peek() == JsonToken.STRING) {
-                        yc0Var = new yc0(Long.parseLong(jsonReader.nextString()));
-                    } else {
-                        yc0Var = new yc0(jsonReader.nextLong());
-                    }
-                    return yc0Var;
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
-        }
+        this.b = ld0Var;
+        this.c = jc0Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof yc0) {
+                yc0 yc0Var = (yc0) obj;
+                if (this.a == yc0Var.a && this.b.equals(yc0Var.b) && this.c.equals(yc0Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if ((obj instanceof yc0) && this.a == ((yc0) obj).a) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
         long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return jz6.q(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
     }
 }

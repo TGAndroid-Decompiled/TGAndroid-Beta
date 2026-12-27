@@ -1,29 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class z8d extends AnimatorListenerAdapter {
-    public final byte a;
-    public final b9d b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class z8d extends TLMethod {
+    public boolean archived;
+    public TLRPC.InputStickerSet stickerset;
 
-    public z8d(b9d b9dVar, byte b) {
-        this.a = b;
-        this.b = b9dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != 904138920) {
+            if (i != 946083368) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.sets = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (mnc) TLObject.TLdeserialize("messages.StickerSetInstallResult", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        b9d b9dVar = this.b;
-        switch (b) {
-            case 0:
-                b9dVar.r = 0;
-                b9dVar.invalidate();
-                return;
-            default:
-                b9dVar.s = 0;
-                b9dVar.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "messages.installStickerSet";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946871200);
+        this.stickerset.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.archived);
     }
 }

@@ -1,60 +1,64 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class lq8 implements Runnable {
-    public final byte a;
-    public final PhotoViewer b;
-
-    public lq8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class lq8 {
+    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
+        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+        boolean z2 = false;
+        TLRPC.PhotoSize y = hk4.y(arrayList, 100, false, null, false);
+        TLRPC.PhotoSize y2 = hk4.y(arrayList, 1000, false, null, false);
+        user.flags |= 32;
+        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+        user.photo = tL_userProfilePhoto;
+        tL_userProfilePhoto.personal = z;
+        tL_userProfilePhoto.photo_id = photo.id;
+        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
+        if (arrayList2 != null && arrayList2.size() > 0) {
+            z2 = true;
+        }
+        tL_userProfilePhoto.has_video = z2;
+        if (y != null) {
+            user.photo.photo_small = y.location;
+        }
+        if (y2 != null) {
+            user.photo.photo_big = y2.location;
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                this.b.G1(false, 0, 0, true, false, false);
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.j2();
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                this.b.G1(false, 0, 0, false, false, false);
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                photoViewer.C(false, false);
-                y42 y42Var = photoViewer.e2;
-                if (y42Var != null) {
-                    y42Var.V(true);
-                }
-                e eVar = photoViewer.o4;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    return;
-                }
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer.w7 = null;
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer.C(true, false);
-                return;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                photoViewer.G2();
-                return;
+    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
+        TLRPC.PhotoSize y = hk4.y(photo.sizes, 100, false, null, false);
+        TLRPC.PhotoSize y2 = hk4.y(photo.sizes, 1000, false, null, false);
+        TLRPC.PhotoSize y3 = hk4.y(photo2.sizes, 100, false, null, false);
+        TLRPC.PhotoSize y4 = hk4.y(photo2.sizes, 1000, false, null, false);
+        if (y3 != null && y != null) {
+            hk4.I(i);
+            File M = hk4.M(y3, null, true, true);
+            hk4.I(i);
+            hk4.M(y, null, true, true).renameTo(M);
+            StringBuilder sb = new StringBuilder();
+            sb.append(y.location.volume_id);
+            sb.append("_");
+            String j = ayb.j(sb, y.location.local_id, "@50_50");
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(y3.location.volume_id);
+            sb2.append("_");
+            nz5.z().P(j, ayb.j(sb2, y3.location.local_id, "@50_50"), oz5.i(y, photo));
+        }
+        if (y4 != null && y2 != null) {
+            hk4.I(i);
+            File M2 = hk4.M(y4, null, true, true);
+            hk4.I(i);
+            hk4.M(y2, null, true, true).renameTo(M2);
+            StringBuilder sb3 = new StringBuilder();
+            sb3.append(y2.location.volume_id);
+            sb3.append("_");
+            String j2 = ayb.j(sb3, y2.location.local_id, "@150_150");
+            StringBuilder sb4 = new StringBuilder();
+            sb4.append(y4.location.volume_id);
+            sb4.append("_");
+            nz5.z().P(j2, ayb.j(sb4, y4.location.local_id, "@150_150"), oz5.i(y2, photo));
         }
     }
 }

@@ -1,51 +1,22 @@
 package defpackage;
+public final class wsa {
+    public static final wsa a;
+    public static final wsa b;
+    public static final wsa[] c;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public final class wsa implements Application.ActivityLifecycleCallbacks {
-    public final s1b a;
-
-    public wsa(s1b s1bVar) {
-        s1bVar.getClass();
-        this.a = s1bVar;
+    static {
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new wsa[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    public static wsa valueOf(String str) {
+        return (wsa) Enum.valueOf(wsa.class, str);
     }
 
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public static wsa[] values() {
+        return (wsa[]) c.clone();
     }
 }

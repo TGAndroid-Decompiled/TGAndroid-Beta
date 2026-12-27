@@ -1,50 +1,35 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class io1 implements DialogInterface.OnDismissListener {
+import android.animation.ValueAnimator;
+public final class io1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final wx1 b;
+    public final rx1 b;
+    public final zn1 c;
 
-    public io1(wx1 wx1Var, byte b) {
+    public io1(rx1 rx1Var, zn1 zn1Var, byte b) {
         this.a = b;
-        this.b = wx1Var;
+        this.b = rx1Var;
+        this.c = zn1Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        wx1 wx1Var = this.b;
+        zn1 zn1Var = this.c;
+        rx1 rx1Var = this.b;
         switch (b) {
             case 0:
-                du1 du1Var = wx1Var.q2;
-                if (du1Var != null) {
-                    du1Var.c(false);
-                    return;
-                }
-                return;
-            case 1:
-                wx1Var.L9();
-                return;
-            case 2:
-                wx1Var.E6(false, true, 0.0f);
-                return;
-            case 3:
-                wx1Var.E6(false, true, 0.0f);
-                return;
-            case 4:
-                wx1Var.E6(false, true, 0.0f);
-                return;
-            case 5:
-                wx1Var.E6(false, true, 0.0f);
-                return;
-            case 6:
-                wx1Var.E6(false, true, 0.0f);
-                return;
-            case 7:
-                wx1Var.Pc = null;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.ja = an.M(30.0f) * floatValue;
+                rx1Var.W7();
+                zn1Var.setAlpha(floatValue);
                 return;
             default:
-                wx1Var.E6(false, true, 0.0f);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rx1Var.ja = an.M(30.0f) * floatValue2;
+                rx1Var.W7();
+                rx1Var.Y7();
+                zn1Var.setAlpha(floatValue2);
                 return;
         }
     }

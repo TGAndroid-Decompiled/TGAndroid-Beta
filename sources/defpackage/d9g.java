@@ -1,19 +1,17 @@
 package defpackage;
-public final class d9g extends ryd {
-    public final transient Object[] e;
+public final class d9g implements t68 {
+    public static final d9g a = new Object();
 
-    public d9g(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d9g.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

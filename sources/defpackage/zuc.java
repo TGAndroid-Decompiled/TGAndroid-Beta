@@ -1,38 +1,41 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class zuc implements Runnable {
-    public final byte a;
-    public final UserInfoActivity b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zuc extends TLMethod {
+    public TLRPC.PeerColor color;
+    public int flags;
+    public boolean for_profile;
 
-    public zuc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                return;
-            case 1:
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.j3.O(true);
-                    return;
-                }
-                return;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                return;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                return;
+    public final String getName() {
+        return "account.updateColor";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1749885262);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
+        this.flags = flag;
+        if (this.color != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 4, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.color.serializeToStream(outputSerializedData);
         }
     }
 }

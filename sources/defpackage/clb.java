@@ -1,31 +1,49 @@
 package defpackage;
+public final class clb {
+    public a7c a;
+    public vh7 b;
 
-import android.animation.ValueAnimator;
-public final class clb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final flb b;
-
-    public clb(flb flbVar, byte b) {
-        this.a = b;
-        this.b = flbVar;
+    public final int a() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).forwards;
+        }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).forwards;
+        }
+        return 0;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        flb flbVar = this.b;
-        switch (b) {
-            case 0:
-                flbVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                flbVar.invalidate();
-                return;
-            case 1:
-                flbVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                flbVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                flbVar.invalidate();
-                return;
+    public final int b() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).msg_id;
         }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).story_id;
+        }
+        return 0;
+    }
+
+    public final int c() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).reactions;
+        }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).reactions;
+        }
+        return 0;
+    }
+
+    public final int d() {
+        a7c a7cVar = this.a;
+        if (a7cVar instanceof b7c) {
+            return ((b7c) a7cVar).views;
+        }
+        if (a7cVar instanceof c7c) {
+            return ((c7c) a7cVar).views;
+        }
+        return 0;
     }
 }

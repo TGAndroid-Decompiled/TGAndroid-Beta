@@ -1,17 +1,42 @@
 package defpackage;
-public final class gbf implements k68 {
-    public static final gbf a = new Object();
+public final class gbf extends scf {
+    public final byte h;
+    public final Object n;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
+    public gbf(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void b() {
+        switch (this.h) {
+            case 0:
+                hbf hbfVar = (hbf) ((fra) this.n).b;
+                hbfVar.b.b("unlinkToDeath", new Object[0]);
+                hbfVar.n.asBinder().unlinkToDeath(hbfVar.k, 0);
+                hbfVar.n = null;
+                hbfVar.g = false;
+                return;
+            default:
+                synchronized (((hbf) this.n).f) {
+                    if (((hbf) this.n).l.get() > 0 && ((hbf) this.n).l.decrementAndGet() > 0) {
+                        ((hbf) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
+                    }
+                    hbf hbfVar2 = (hbf) this.n;
+                    if (hbfVar2.n != null) {
+                        hbfVar2.b.b("Unbind from service.", new Object[0]);
+                        hbf hbfVar3 = (hbf) this.n;
+                        hbfVar3.a.unbindService(hbfVar3.m);
+                        hbfVar2 = (hbf) this.n;
+                        hbfVar2.g = false;
+                        hbfVar2.n = null;
+                        hbfVar2.m = null;
+                    }
+                    hbfVar2.e();
+                    return;
+                }
         }
-        throw new ClassCastException();
     }
 }

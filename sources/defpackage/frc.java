@@ -1,33 +1,36 @@
 package defpackage;
-public final class frc implements Runnable {
-    public final byte a;
-    public final lrc b;
-    public final byte[] c;
 
-    public frc(lrc lrcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = lrcVar;
-        this.c = bArr;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class frc extends TLMethod {
+    public long bot_id;
+    public u7c credentials;
+    public String public_key;
+    public String scope;
+    public ArrayList<r8c> value_hashes;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        lrc lrcVar = this.b;
-        switch (b) {
-            case 0:
-                lrcVar.t0(bArr);
-                return;
-            default:
-                lrcVar.E0();
-                lrcVar.Y = bArr;
-                lrcVar.getMessagesController().B4(0L, "VALIDATE_PASSWORD");
-                lrc lrcVar2 = new lrc(9, lrcVar.X);
-                lrcVar2.N = lrcVar.N;
-                lrcVar2.M = lrcVar.M;
-                lrcVar.presentFragment(lrcVar2, true);
-                return;
-        }
+    public final String getName() {
+        return "account.acceptAuthorization";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-202552205);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.scope);
+        outputSerializedData.writeString(this.public_key);
+        Vector.serialize(outputSerializedData, this.value_hashes);
+        this.credentials.serializeToStream(outputSerializedData);
     }
 }

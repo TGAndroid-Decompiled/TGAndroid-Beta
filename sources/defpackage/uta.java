@@ -1,18 +1,54 @@
 package defpackage;
-public final class uta extends w13 {
-    public Object a;
-    public final vta b;
-    public int c;
 
-    public uta(vta vtaVar, w13 w13Var) {
-        super(w13Var);
-        this.b = vtaVar;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.SortedSet;
+public final class uta extends tta implements SortedSet {
+    @Override
+    public final Comparator comparator() {
+        return ((SortedSet) this.a).comparator();
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.c(null, this);
+    public final Object first() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        n09 n09Var = this.b;
+        n09Var.getClass();
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (n09Var.apply(next)) {
+                return next;
+            }
+        }
+        ye5.p();
+        return null;
+    }
+
+    @Override
+    public final SortedSet headSet(Object obj) {
+        return new tta(((SortedSet) this.a).headSet(obj), this.b);
+    }
+
+    @Override
+    public final Object last() {
+        SortedSet sortedSet = (SortedSet) this.a;
+        while (true) {
+            Object last = sortedSet.last();
+            if (this.b.apply(last)) {
+                return last;
+            }
+            sortedSet = sortedSet.headSet(last);
+        }
+    }
+
+    @Override
+    public final SortedSet subSet(Object obj, Object obj2) {
+        return new tta(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    }
+
+    @Override
+    public final SortedSet tailSet(Object obj) {
+        return new tta(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

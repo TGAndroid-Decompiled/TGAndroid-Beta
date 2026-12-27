@@ -1,12 +1,28 @@
 package defpackage;
-public final class u1d {
-    public final double a;
-    public final int b;
-    public final int c;
 
-    public u1d(int i, int i2, double d) {
-        this.a = d;
-        this.b = i;
-        this.c = i2;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u1d extends TLMethod {
+    public int id;
+    public TLRPC.InputPeer peer;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "ephemeral.deleteWelcomeMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-394090015);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

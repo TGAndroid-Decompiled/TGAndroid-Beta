@@ -1,7 +1,7 @@
 package defpackage;
-public final class jk extends t58 {
+public final class jk extends c68 {
     @Override
     public final CharSequence d(int i) {
-        return uo6.G(i, "Hours", new Object[0]);
+        return qo6.G(i, "Minutes", new Object[0]);
     }
 }

@@ -1,19 +1,33 @@
 package defpackage;
-public abstract class lj0 extends rz6 {
-    public int[] H;
-    public final long w;
-    public final long x;
-    public la7 y;
 
-    public lj0(kc3 kc3Var, qc3 qc3Var, gx4 gx4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(kc3Var, qc3Var, gx4Var, i, obj, j, j2, j5, null);
-        this.w = j3;
-        this.x = j4;
-    }
-
-    public final int d(int i) {
-        int[] iArr = this.H;
-        iArr.getClass();
-        return iArr[i];
+import android.os.Message;
+import android.util.Log;
+import android.util.Pair;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class lj0 extends lq9 {
+    @Override
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            if (i != 2) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+                sb.append("Don't know how to handle message: ");
+                sb.append(i);
+                Log.wtf("BasePendingResult", sb.toString(), new Exception());
+                return;
+            }
+            ((BasePendingResult) message.obj).e(Status.n);
+            return;
+        }
+        Pair pair = (Pair) message.obj;
+        ehh ehhVar = (ehh) pair.first;
+        qv9 qv9Var = (qv9) pair.second;
+        try {
+            ehhVar.a(qv9Var);
+        } catch (RuntimeException e) {
+            BasePendingResult.m(qv9Var);
+            throw e;
+        }
     }
 }

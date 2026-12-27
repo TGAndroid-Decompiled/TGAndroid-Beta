@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.view.View;
-public final class ko implements dk6, il3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
-    public int e;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import java.util.Comparator;
+public final class ko implements Comparator {
+    public final byte a;
+    public final Spanned b;
 
-    public ko(View view) {
-        this.a = view;
+    public ko(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
     }
 
     @Override
-    public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
+            case 1:
+                spanStart = spanned.getSpanStart((ro2) obj2);
+                spanStart2 = spanned.getSpanStart((ro2) obj);
+                break;
+            case 2:
+                spanStart = spanned.getSpanStart((vpd) obj2);
+                spanStart2 = spanned.getSpanStart((vpd) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((l1a) obj2);
+                spanStart2 = spanned.getSpanStart((l1a) obj);
+                break;
         }
-        this.c = false;
-    }
-
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ko) {
-            return this.a.equals(((ko) obj).a);
-        }
-        return false;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        return spanStart - spanStart2;
     }
 }

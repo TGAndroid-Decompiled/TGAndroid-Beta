@@ -1,31 +1,26 @@
 package defpackage;
-
-import android.view.View;
-public final class cva implements kz3 {
+public final class cva implements Runnable {
     public final byte a;
-    public final int[] b;
-    public final r28 c;
-    public final View d;
+    public final dva b;
 
-    public cva(r28 r28Var, View view, int[] iArr, byte b) {
+    public cva(dva dvaVar, byte b) {
         this.a = b;
-        this.c = r28Var;
-        this.d = view;
-        this.b = iArr;
+        this.b = dvaVar;
     }
 
     @Override
-    public final void a(h8b h8bVar, float f, float f2) {
+    public final void run() {
         byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        r28 r28Var = this.c;
+        dva dvaVar = this.b;
         switch (b) {
             case 0:
-                ((jwa) r28Var).G0((mwa) view, iArr, f / 1000.0f);
+                if (dvaVar.x) {
+                    dvaVar.d();
+                    return;
+                }
                 return;
             default:
-                ((rva) r28Var).d.G0(view, iArr, f / 1000.0f);
+                dvaVar.invalidateSelf();
                 return;
         }
     }

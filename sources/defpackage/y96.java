@@ -1,13 +1,12 @@
 package defpackage;
+public interface y96 extends w96, l15 {
+    boolean isExternal();
 
-import java.util.regex.Pattern;
-public abstract class y96 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
-    }
+    boolean isInfix();
 
-    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y96.a(java.lang.Object, java.lang.Object):boolean");
-    }
+    boolean isInline();
+
+    boolean isOperator();
+
+    boolean isSuspend();
 }

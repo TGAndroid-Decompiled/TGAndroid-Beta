@@ -1,39 +1,39 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class l7b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final m7b g;
+import java.nio.ByteBuffer;
+public final class l7b extends o3 {
+    public static final zo4 f;
+    public static final zo4 h;
+    public float e;
 
-    public l7b(m7b m7bVar) {
-        this.g = m7bVar;
+    static {
+        cg4 cg4Var = new cg4(l7b.class, "SoundMediaHeaderBox.java");
+        f = cg4Var.e(cg4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
+        h = cg4Var.e(cg4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
     }
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        m7b m7bVar = this.g;
-        RectF rectF2 = m7bVar.a;
-        jqd jqdVar = Utilities.c;
-        this.e = j + 2000 + jqdVar.nextInt(1000);
-        if (z) {
-            rectF = m7bVar.b;
-        } else {
-            rectF = rectF2;
-        }
-        float abs = Math.abs(((int) jqdVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) jqdVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        jqdVar.nextInt(50);
-        this.f = 0.0f;
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = ayg.e(byteBuffer);
+        ayg.f(byteBuffer);
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        dyg.c(byteBuffer, this.e);
+        dyg.d(0, byteBuffer);
+    }
+
+    public final String toString() {
+        t5f b = cg4.b(h, this, this);
+        lt9.a().getClass();
+        lt9.b(b);
+        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
+        xr1.q(cg4.b(f, this, this));
+        sb.append(this.e);
+        sb.append("]");
+        return sb.toString();
     }
 }

@@ -1,4 +1,21 @@
 package defpackage;
-public abstract class n9a {
-    public abstract void a(l9a l9aVar);
+
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
+public final class n9a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final RtpReceiver a;
+
+    public n9a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
+    }
+
+    @Override
+    public final void dispose(long j) {
+        RtpReceiver.f(this.a, j);
+    }
+
+    @Override
+    public final void run(long j) {
+        RtpReceiver.e(this.a, j);
+    }
 }

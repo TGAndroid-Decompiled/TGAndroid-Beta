@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class xa implements we, axc {
+public final class xa implements ve, ohe {
     public final ib a;
 
     public xa(ib ibVar) {
@@ -10,32 +10,32 @@ public final class xa implements we, axc {
     }
 
     @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        wu wuVar;
-        yrc yrcVar = (yrc) obj;
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        uu uuVar;
+        lce lceVar = (lce) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        boolean J = yrcVar.J(ab.class);
+        boolean J = lceVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = yrcVar.m.toString();
-            se seVar = ibVar.P;
-            if (seVar != null) {
-                seVar.a(charSequence);
+            String charSequence = lceVar.m.toString();
+            vo7 vo7Var = ibVar.P;
+            if (vo7Var != null) {
+                vo7Var.a(charSequence);
             }
-        } else if (yrcVar.J(eb.class) && (wuVar = ibVar.R) != null) {
+        } else if (lceVar.J(eb.class) && (uuVar = ibVar.R) != null) {
             try {
-                wuVar.a(ib.a((qh7) yrcVar.I));
+                uuVar.a(ib.a((vh7) lceVar.I));
             } catch (Exception e) {
-                rk4.g(e, true);
+                mk4.g(e, true);
             }
         }
     }
 
     @Override
-    public final void y(ef efVar, int i) {
+    public final void o(df dfVar, int i) {
         ib ibVar = this.a;
         ibVar.getContext().getSharedPreferences("webhistory", 0).edit().remove("queries_json").apply();
         ibVar.x.j3.O(true);

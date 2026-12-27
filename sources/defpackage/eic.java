@@ -1,6 +1,5 @@
 package defpackage;
-public final class eic {
-    public int a;
-    public int b;
-    public long c;
+
+import org.telegram.tgnet.TLObject;
+public abstract class eic extends TLObject {
 }

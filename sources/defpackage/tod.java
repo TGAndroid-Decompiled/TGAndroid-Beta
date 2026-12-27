@@ -1,15 +1,6 @@
 package defpackage;
-
-import android.os.Build;
-import android.view.animation.Interpolator;
-public final class tod {
-    public sod a;
-
-    public tod(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new rod(qi3.b(i, interpolator, j));
-        } else {
-            this.a = new sod(i, interpolator, j);
-        }
-    }
+public abstract class tod {
+    public static final h61 a = new h61((ju7) null, false);
+    public static final h61 b = new h61((ju7) null, true);
+    public static final h61 c = new h61(ju7.c, false);
 }

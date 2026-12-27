@@ -1,33 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-public final class ci7 implements Runnable {
-    public final byte a;
-    public final mi7 b;
-    public final Context c;
+import android.view.View;
+public final class ci7 extends xoe {
+    public final Context a;
+    public final xi7 b;
 
-    public ci7(mi7 mi7Var, Context context, byte b) {
-        this.a = b;
-        this.b = mi7Var;
-        this.c = context;
+    public ci7(xi7 xi7Var, Context context) {
+        this.b = xi7Var;
+        this.a = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Context context = this.c;
-        mi7 mi7Var = this.b;
-        switch (b) {
-            case 0:
-                mi7Var.g0.a(false);
-                cn.g3(new ci7(mi7Var, context, (byte) 1));
-                return;
-            default:
-                if (cn.G1(context)) {
-                    new a19(43, mi7Var.g0.J, context).show();
-                    return;
-                }
-                return;
-        }
+    public final View d(int i) {
+        return new ri7(this.b, this.a, i);
+    }
+
+    @Override
+    public final int e() {
+        return this.b.e.a.size();
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((ui7) this.b.e.a.get(i)).a;
     }
 }

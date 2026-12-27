@@ -1,46 +1,56 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class sna implements RequestDelegate {
-    public final byte a;
-    public final epa b;
-    public final TLRPC.InputMedia c;
-    public final qoa d;
+public final class sna implements Runnable {
+    public final byte a = 2;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public sna(epa epaVar, TLRPC.InputMedia inputMedia, qoa qoaVar, byte b) {
-        this.a = b;
-        this.b = epaVar;
-        this.c = inputMedia;
-        this.d = qoaVar;
+    public sna(xk0 xk0Var, Bitmap bitmap, int i, int i2, String str, boolean z) {
+        this.e = xk0Var;
+        this.f = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.h = str;
+        this.d = z;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final epa epaVar = this.b;
-                final TLRPC.InputMedia inputMedia = this.c;
-                final qoa qoaVar = this.d;
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.foa.run():void");
-                    }
-                });
-                return;
-            default:
-                final epa epaVar2 = this.b;
-                final TLRPC.InputMedia inputMedia2 = this.c;
-                final qoa qoaVar2 = this.d;
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.foa.run():void");
-                    }
-                });
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sna.run():void");
+    }
+
+    public sna(gv1 gv1Var, boolean z, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
+        this.e = gv1Var;
+        this.d = z;
+        this.h = arrayList;
+        this.f = arrayList2;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public sna(wpa wpaVar, boolean z, TLRPC.Message message, int i, ArrayList arrayList, int i2) {
+        this.e = wpaVar;
+        this.d = z;
+        this.f = message;
+        this.b = i;
+        this.h = arrayList;
+        this.c = i2;
+    }
+
+    public sna(TLObject tLObject, int i, boolean z, int i2, String str, kt2 kt2Var) {
+        this.e = tLObject;
+        this.b = i;
+        this.d = z;
+        this.c = i2;
+        this.f = str;
+        this.h = kt2Var;
     }
 }

@@ -1,43 +1,64 @@
 package defpackage;
+public final class ge1 extends xn0 {
+    public final byte s;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class ge1 implements OnFailureListener {
-    public final byte a;
-    public final ie1 b;
-
-    public ge1(ie1 ie1Var, byte b) {
-        this.a = b;
-        this.b = ie1Var;
+    public ge1(int i, krd krdVar) {
+        super(i, krdVar);
+        this.s = (byte) 2;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        String str = "MSG_NULL";
-        ie1 ie1Var = this.b;
-        switch (b) {
-            case 0:
-                rk4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+    public final int E1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
                 }
-                sb.append(str);
-                ie1Var.a(sb.toString());
-                return;
+                return 536870912;
             default:
-                rk4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb2.append(str);
-                ie1Var.a(sb2.toString());
-                return;
+                return super.E1();
         }
+    }
+
+    @Override
+    public final int G0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return 536870912;
+            default:
+                return super.G0();
+        }
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override
+    public final int m0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 117440511;
+                }
+                return 285212672;
+            default:
+                return super.m0();
+        }
+    }
+
+    public ge1(krd krdVar, int i, float f, byte b) {
+        super(f, i, krdVar);
+        this.s = b;
     }
 }

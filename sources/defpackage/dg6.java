@@ -1,11 +1,13 @@
 package defpackage;
 
 import android.app.Activity;
-public final class dg6 {
-    public final Activity a;
+import android.content.Intent;
+public interface dg6 {
+    void a(String str, zf6 zf6Var);
 
-    public dg6(Activity activity) {
-        rjf.i(activity, "Activity must not be null");
-        this.a = activity;
-    }
+    zf6 b(Class cls, String str);
+
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

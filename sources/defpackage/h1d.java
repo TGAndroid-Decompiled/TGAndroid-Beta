@@ -1,26 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerRewinder;
-public final class h1d implements Runnable {
-    public final byte a;
-    public final VideoPlayerRewinder b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class h1d extends TLMethod {
+    public String token;
 
-    public h1d(VideoPlayerRewinder videoPlayerRewinder, byte b) {
-        this.a = b;
-        this.b = videoPlayerRewinder;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerRewinder videoPlayerRewinder = this.b;
-        switch (b) {
-            case 0:
-                VideoPlayerRewinder.a(videoPlayerRewinder);
-                return;
-            default:
-                VideoPlayerRewinder.b(videoPlayerRewinder);
-                return;
-        }
+    public final String getName() {
+        return "contacts.importContactToken";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(318789512);
+        outputSerializedData.writeString(this.token);
     }
 }

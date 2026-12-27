@@ -1,91 +1,84 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_searchGlobal;
-public final class rq3 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public class rq3 extends wde {
+    public final int T;
+    public final int U;
+    public final boolean V;
+    public final qq3 W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public final ArrayList Z;
+    public boolean a0;
+    public boolean b0;
+    public final SpannableStringBuilder c0;
+    public int d0;
+    public int e0;
+    public boolean f0;
+    public boolean g0;
+    public boolean h0;
+    public int i0;
+    public int j0;
+    public String k0;
+    public final nq3 l0;
+    public boolean m0;
+    public final eq3 n0;
 
-    public rq3(int i, String str, boolean z, TLRPC.WallPaper wallPaper, ea2 ea2Var) {
-        this.a = (byte) 8;
-        this.b = i;
-        this.f = str;
-        this.d = z;
-        this.c = wallPaper;
-        this.e = ea2Var;
+    public rq3(oo9 oo9Var, Context context, int i, int i2, boolean z, krd krdVar) {
+        super(oo9Var, context, i, 0, true, null, krdVar);
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.Z = new ArrayList();
+        this.l0 = new nq3(this, (byte) 0);
+        this.m0 = true;
+        this.n0 = new eq3(this, (byte) 1);
+        this.w = new hc2(this, (byte) 19);
+        this.T = i;
+        this.U = i2;
+        this.V = z;
+        this.W = new qq3(i, new nq3(this, (byte) 1));
+        this.c0 = an.I2(an.S2(qo6.M0(2131754130, null), -1, 0, new zg0(this, krdVar, context), null), true);
+        O(false);
+        q57.e0(i).Q0(true);
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rq3.run():void");
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.k0);
+        oo9 oo9Var = this.d;
+        if (!isEmpty) {
+            if (this.h0 && !this.f0 && oo9Var != null) {
+                int i = 0;
+                while (true) {
+                    if (i >= oo9Var.getChildCount()) {
+                        break;
+                    } else if (oo9Var.getChildAt(i) instanceof it4) {
+                        if (this.h0 && !this.f0 && !TextUtils.isEmpty(this.k0)) {
+                            X(true);
+                        }
+                    } else {
+                        i++;
+                    }
+                }
+            }
+        } else {
+            if (!this.m0) {
+                if (oo9Var != null) {
+                    for (int i2 = 0; i2 < oo9Var.getChildCount(); i2++) {
+                        if (!(oo9Var.getChildAt(i2) instanceof it4)) {
+                        }
+                    }
+                }
+            }
+            this.W.a();
+            break;
+        }
+        this.m0 = false;
     }
 
-    public rq3(lb7 lb7Var, mb7 mb7Var, int i, kb7 kb7Var, boolean z) {
-        this.a = (byte) 2;
-        this.f = lb7Var;
-        this.c = mb7Var;
-        this.b = i;
-        this.e = kb7Var;
-        this.d = z;
-    }
-
-    public rq3(cq7 cq7Var, TLRPC.Chat chat, boolean z, int i, rp1 rp1Var) {
-        this.a = (byte) 3;
-        this.f = cq7Var;
-        this.c = chat;
-        this.d = z;
-        this.b = i;
-        this.e = rp1Var;
-    }
-
-    public rq3(hd8 hd8Var, fh8 fh8Var, int i, boolean z, i26 i26Var) {
-        this.a = (byte) 4;
-        this.f = hd8Var;
-        this.c = fh8Var;
-        this.b = i;
-        this.d = z;
-        this.e = i26Var;
-    }
-
-    public rq3(epa epaVar, TLObject tLObject, qoa qoaVar, boolean z, int i) {
-        this.a = (byte) 5;
-        this.f = epaVar;
-        this.e = tLObject;
-        this.c = qoaVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public rq3(qfb qfbVar, int[] iArr, TLObject tLObject, int i, boolean z) {
-        this.a = (byte) 6;
-        this.f = qfbVar;
-        this.c = iArr;
-        this.e = tLObject;
-        this.b = i;
-        this.d = z;
-    }
-
-    public rq3(jtc jtcVar, int i, TLMethod_messages_searchGlobal tLMethod_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
-        this.a = b;
-        this.f = jtcVar;
-        this.b = i;
-        this.c = tLMethod_messages_searchGlobal;
-        this.d = z;
-        this.e = tLObject;
-    }
-
-    public rq3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
-        this.a = (byte) 7;
-        this.d = z;
-        this.b = i;
-        this.f = str;
-        this.c = imageReceiver;
-        this.e = zArr;
+    public final void X(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rq3.X(boolean):void");
     }
 }

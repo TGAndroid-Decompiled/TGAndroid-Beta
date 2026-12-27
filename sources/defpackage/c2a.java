@@ -1,114 +1,173 @@
 package defpackage;
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-public final class c2a implements ow9 {
-    public final l2a a;
-    public final i2a b;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+public class c2a extends i1a {
+    public final l2a c0;
+    public final l2a[] d0;
+    public final boolean e0;
+    public int f0;
+    public int g0;
+    public int h0;
 
-    public c2a(i2a i2aVar, l2a l2aVar) {
-        this.b = i2aVar;
-        this.a = l2aVar;
+    public c2a(m2a m2aVar, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
+        super(m2aVar, rect, i);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.h0 = -1;
+        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
+        this.e0 = false;
+        l2a l2aVar = new l2a(m2aVar, spannableStringBuilder, this.c, alignment);
+        this.c0 = l2aVar;
+        this.d0 = r3;
+        l2a[] l2aVarArr = {l2aVar};
     }
 
     @Override
-    public final boolean L(pw9 pw9Var) {
+    public final int I() {
+        return this.f0;
+    }
+
+    @Override
+    public int J() {
+        Rect rect = this.b;
+        return this.c0.b.getHeight() + rect.top + this.f0 + this.g0 + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        Rect rect = this.b;
+        return this.c0.q() + rect.left + rect.right;
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return this.c0.r() + rect.left + rect.right;
+    }
+
+    @Override
+    public final aqd[] M() {
+        return this.d0;
+    }
+
+    @Override
+    public final void U() {
+        this.c0.k(this.b0);
+    }
+
+    @Override
+    public final void W() {
+        this.c0.h(this.b0);
+    }
+
+    @Override
+    public void X(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, this.f0);
+        int j0 = j0();
+        l2a l2aVar = this.c0;
+        if (j0 != 0) {
+            l2aVar.c = (this.b.left + j0) - l2aVar.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            l2aVar.d(canvas, l2aVar.W);
+            canvas.restore();
+        } else {
+            l2aVar.d(canvas, l2aVar.W);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void Y(Canvas canvas, int i, float f) {
+        canvas.save();
+        canvas.translate(0.0f, this.f0);
+        int j0 = j0();
+        l2a l2aVar = this.c0;
+        if (j0 != 0) {
+            l2aVar.c = (this.b.left + j0) - l2aVar.f;
+            canvas.save();
+            canvas.translate(j0, 0.0f);
+            l2aVar.m(canvas, i, f);
+            canvas.restore();
+        } else {
+            l2aVar.m(canvas, i, f);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public boolean Z(MotionEvent motionEvent) {
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -this.f0);
+        boolean t = this.c0.t(motionEvent);
+        motionEvent.offsetLocation(j0, this.f0);
+        return t;
+    }
+
+    @Override
+    public final Layout a() {
+        return this.c0.b;
+    }
+
+    @Override
+    public final void a0(int i, int i2, int i3) {
+        super.a0(i, i2 + this.f0, i3);
+        int j0 = j0();
+        if (j0 != 0) {
+            l2a l2aVar = this.c0;
+            l2aVar.c = (i + j0) - l2aVar.f;
+        }
+    }
+
+    public final int j0() {
+        int M;
+        int r;
+        Rect rect = this.b;
+        l2a l2aVar = this.c0;
+        boolean z = this.e0;
+        m2a m2aVar = this.a;
+        if (z) {
+            M = (((m2aVar.C + m2aVar.T) - m2aVar.S) - l2aVar.r()) / 2;
+            r = rect.left;
+        } else if (!m2aVar.H()) {
+            return 0;
+        } else {
+            M = (((m2aVar.C + m2aVar.T) - an.M(14.0f)) - rect.right) - rect.left;
+            r = l2aVar.r();
+        }
+        return M - r;
+    }
+
+    public final void k0(int i, int i2) {
+        this.f0 = i;
+        this.g0 = i2;
+        h0();
+    }
+
+    @Override
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        i1a.m(spannableStringBuilder, this.c0, this.d0);
+    }
+
+    @Override
+    public final boolean v(CharacterStyle characterStyle, int i, a1a a1aVar) {
+        l2a l2aVar = this.c0;
+        if (l2aVar.o(characterStyle, a1aVar)) {
+            Rect rect = this.b;
+            a1aVar.e = (j0() + rect.left) - l2aVar.f;
+            a1aVar.f = i + rect.top + this.f0;
+            return true;
+        }
         return false;
     }
 
     @Override
-    public final boolean N1(boolean z) {
-        return this.b.u(this.a, z);
-    }
-
-    @Override
-    public final void X0(CharSequence charSequence) {
-        hy9 hy9Var = this.b.I;
-        if (hy9Var != null && charSequence != null && charSequence.length() > 0) {
-            hy9Var.a.D4(charSequence.toString());
-        }
-    }
-
-    @Override
-    public final void a(pw9 pw9Var) {
-        hy9 hy9Var = this.b.I;
-        if (hy9Var != null) {
-            az9 az9Var = hy9Var.a;
-            az9Var.r4(pw9Var);
-            az9Var.s3.B(pw9Var, true);
-        }
-    }
-
-    @Override
-    public final boolean g() {
-        i2a i2aVar = this.b;
-        hy9 hy9Var = i2aVar.I;
-        if (hy9Var != null && i2aVar.a != null) {
-            return hy9Var.a.e5();
-        }
-        return false;
-    }
-
-    @Override
-    public final void t(int i, int i2) {
-        ox9 ox9Var;
-        i2a i2aVar = this.b;
-        hy9 hy9Var = i2aVar.I;
-        if (hy9Var != null && i2aVar.a != null && (ox9Var = hy9Var.a.U3) != null) {
-            ox9Var.f(i, i2);
-        }
-    }
-
-    @Override
-    public final boolean u0(pw9 pw9Var) {
-        return false;
-    }
-
-    @Override
-    public final void u1(Editable editable) {
-        TL_iv.pageTableCell pagetablecell = this.a.b;
-        if (pagetablecell != null) {
-            f2c.d(pagetablecell, editable);
-        }
-        i2a i2aVar = this.b;
-        i2aVar.w.requestLayout();
-        hy9 hy9Var = i2aVar.I;
-        if (hy9Var != null && i2aVar.a != null) {
-            hy9Var.a();
-        }
-    }
-
-    @Override
-    public final void x(final pw9 pw9Var, final int i, final int i2) {
-        hy9 hy9Var;
-        final f5c textSelectionHelper;
-        final int l;
-        i2a i2aVar = this.b;
-        if (!i2aVar.K && i != i2 && (hy9Var = i2aVar.I) != null && (textSelectionHelper = hy9Var.a.getTextSelectionHelper()) != null) {
-            if ((!textSelectionHelper.w() || textSelectionHelper.W != i2aVar) && (l = i2aVar.l(this.a.b)) >= 0) {
-                i2aVar.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        i2a i2aVar2 = c2a.this.b;
-                        pw9 pw9Var2 = pw9Var;
-                        int length = pw9Var2.length();
-                        int i3 = i2;
-                        if (length >= i3 && pw9Var2.getSelectionStart() != pw9Var2.getSelectionEnd() && textSelectionHelper.i0(i2aVar2, l, i, i3)) {
-                            i2aVar2.K = true;
-                            pw9Var2.setSelection(i3);
-                            i2aVar2.K = false;
-                        }
-                    }
-                });
-            }
-        }
-    }
-
-    @Override
-    public final void v0() {
-    }
-
-    @Override
-    public final void E1(pw9 pw9Var) {
+    public final boolean w() {
+        return this.e0;
     }
 }

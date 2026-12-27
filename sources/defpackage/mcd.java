@@ -1,36 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class mcd extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final gc d;
-    public final ycd e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class mcd extends TLMethod {
+    public String file_name;
+    public long import_id;
+    public TLRPC.InputMedia media;
+    public TLRPC.InputPeer peer;
 
-    public mcd(ycd ycdVar, Context context) {
-        super(context);
-        this.e = ycdVar;
-        this.d = new gc(this, (byte) 13);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    public final String getName() {
+        return "messages.uploadImportedMedia";
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.m1();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(713433234);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.import_id);
+        outputSerializedData.writeString(this.file_name);
+        this.media.serializeToStream(outputSerializedData);
     }
 }

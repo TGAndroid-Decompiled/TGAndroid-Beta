@@ -1,8 +1,14 @@
 package defpackage;
-public final class cbc {
-    public static final cbc a = new Object();
 
-    public static yac a() {
-        return new yac(System.currentTimeMillis());
+import org.telegram.tgnet.OutputSerializedData;
+public final class cbc extends x9c {
+    @Override
+    public final String getName() {
+        return "updateContactsReset";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1887741886);
     }
 }

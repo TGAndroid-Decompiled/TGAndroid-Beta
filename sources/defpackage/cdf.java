@@ -1,34 +1,29 @@
 package defpackage;
-public final class cdf extends jte {
-    private static final cdf zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public final class cdf extends qdf {
+    public final byte b = 0;
+    public final Object c;
 
-    static {
-        ?? jteVar = new jte();
-        zzb = jteVar;
-        jte.k(cdf.class, jteVar);
+    public cdf(ddf ddfVar, ddf ddfVar2) {
+        super(ddfVar2);
+        this.c = ddfVar;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
-                }
-                return new jte();
-            }
-            return new a2f(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((ddf) obj).j(1);
+                return;
+            default:
+                ((yi0) obj).a(new nx2(16, null, null));
+                return;
         }
-        return (byte) 1;
+    }
+
+    public cdf(gdf gdfVar, pdf pdfVar, yi0 yi0Var) {
+        super(pdfVar);
+        this.c = yi0Var;
     }
 }

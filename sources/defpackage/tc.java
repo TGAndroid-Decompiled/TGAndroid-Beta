@@ -1,5 +1,5 @@
 package defpackage;
-public final class tc implements fl6, ly2 {
+public final class tc implements bl6, fy2 {
     public final byte a;
     public final float b;
 
@@ -12,19 +12,19 @@ public final class tc implements fl6, ly2 {
     public final void accept(Object obj) {
         byte b = this.a;
         float f = this.b;
-        pw8 pw8Var = (pw8) obj;
+        kx8 kx8Var = (kx8) obj;
         switch (b) {
             case 3:
-                pw8Var.e(f);
+                kx8Var.e(f);
                 return;
             default:
-                pw8Var.R(f);
+                kx8Var.R(f);
                 return;
         }
     }
 
     @Override
     public final void invoke(Object obj) {
-        ((cw8) obj).r(this.b);
+        ((xw8) obj).r(this.b);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface fw5 {
+public final class fw5 extends gw5 {
 }

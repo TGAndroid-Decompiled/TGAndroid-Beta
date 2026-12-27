@@ -1,25 +1,59 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
-public final class er5 extends TextView {
-    public boolean a;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class er5 {
+    public final int c;
+    public uud e;
+    public boolean f;
+    public int g;
+    public int h;
+    public TLRPC.Peer i;
+    public String k;
+    public int l;
+    public int m;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public int d = -1;
+    public int j = Integer.MAX_VALUE;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, d7c.h0);
+    public er5(int i) {
+        this.c = i;
+    }
+
+    public final void a() {
+        if (this.d >= 0) {
+            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
+            this.d = -1;
         }
+        uud uudVar = this.e;
+        if (uudVar != null) {
+            uudVar.run();
+            this.e = null;
+        }
+        this.a.clear();
+        this.b.clear();
+        this.g = 0;
+        this.h = 0;
+        this.i = null;
+        this.j = 2147483637;
+        this.k = null;
+        this.l = 0;
+        this.m = 0;
+        this.n = false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(48.0f) + 1);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.a = z;
+    public final int b() {
+        int i = 1;
+        if (this.l >= this.a.size() - 1) {
+            i = 0;
+        }
+        if (this.l > 0) {
+            return i | 2;
+        }
+        return i;
     }
 }

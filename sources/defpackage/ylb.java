@@ -1,8 +1,7 @@
 package defpackage;
-
-import android.graphics.Point;
-public final class ylb extends Point {
-    public ylb(float f, int i, int i2) {
-        super((int) (i * f), (int) (i2 * f));
-    }
+public final class ylb {
+    public String a;
+    public boolean b;
+    public long c;
+    public String d;
 }

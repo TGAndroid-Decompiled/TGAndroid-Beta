@@ -1,84 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getConnectedBots;
-public final class w61 {
-    public static volatile w61[] g = new w61[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public TL_account.connectedBots c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class w61 extends FrameLayout {
+    public int a;
+    public final Rect b;
+    public final go c;
+    public final a71 d;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    public w61(a71 a71Var, Context context) {
+        super(context);
+        this.d = a71Var;
+        this.a = -1;
+        this.b = new Rect();
+        this.c = new go(220L, this, d93.h);
     }
 
-    public w61(int i) {
-        this.a = i;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float width = getWidth() / 2.0f;
+        a71 a71Var = this.d;
+        float f = this.c.f(false, a71Var.n.getWidth()) / 2.0f;
+        float y = a71Var.n.getY();
+        float scaleY = 1.0f - a71Var.n.getScaleY();
+        Rect rect = this.b;
+        rect.set((int) (width - (a71Var.n.getScaleX() * f)), (int) ((scaleY * a71Var.n.getHeight()) + y), (int) ((a71Var.n.getScaleX() * f) + width), (int) (a71Var.n.getY() + a71Var.n.getHeight()));
+        a71Var.r.setBounds(rect);
+        a71Var.r.draw(canvas);
+        return super.drawChild(canvas, view, j);
     }
 
-    public static w61 a(int i) {
-        w61 w61Var;
-        w61 w61Var2 = g[i];
-        if (w61Var2 == null) {
-            synchronized (h[i]) {
-                w61Var = g[i];
-                if (w61Var == null) {
-                    w61[] w61VarArr = g;
-                    w61 w61Var3 = new w61(i);
-                    w61VarArr[i] = w61Var3;
-                    w61Var = w61Var3;
-                }
-            }
-            return w61Var;
-        }
-        return w61Var2;
-    }
-
-    public final void b() {
-        this.f = false;
-        c(null);
-    }
-
-    public final void c(cxc cxcVar) {
-        boolean z;
-        if (cxcVar != null) {
-            this.d.add(cxcVar);
-        }
-        if (!this.e) {
-            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
-                if (z) {
-                    d();
-                    return;
-                }
-                return;
-            }
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_account_getConnectedBots(), new ug(this, (byte) 8));
-        }
-    }
-
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                if (arrayList.get(i) != null) {
-                    ((cxc) arrayList.get(i)).a(this.c);
-                }
-                i++;
-            } else {
-                arrayList.clear();
-                v28.f(this.a).k(v28.h4, new Object[0]);
-                return;
-            }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        a71 a71Var = this.d;
+        a71Var.n.measure(i, i2);
+        invalidate();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, an.M(36.0f) + a71Var.n.getMeasuredHeight()), 1073741824));
+        if (this.a < 0) {
+            this.a = getMeasuredHeight();
         }
     }
 }

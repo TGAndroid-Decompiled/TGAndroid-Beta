@@ -1,17 +1,6 @@
 package defpackage;
-public final class ove implements k68 {
-    public static final ove a = new Object();
-
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(3)), 4)), 5)));
-    }
-
+public final class ove implements a38 {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
     }
 }

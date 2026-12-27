@@ -1,18 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class s7e {
-    public static final int a = 0;
+import android.content.Context;
+public final class s7e extends a8e {
+    public final oub S1;
 
-    static {
-        s7e.class.getClassLoader();
+    public s7e(Context context, String str, String str2, CharSequence charSequence, oub oubVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.S1 = oubVar;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        oub oubVar = this.S1;
+        if (oubVar != null) {
+            oubVar.run();
         }
-        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

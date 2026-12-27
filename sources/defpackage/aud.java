@@ -1,185 +1,145 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.Resources;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
-public abstract class aud {
-    public static final f4b a = new f4b(0);
-    public static Locale b;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+public final class aud extends View {
+    public eod a;
+    public eod b;
+    public boolean c;
+    public final go d;
+    public final e4a e;
+    public final Paint f;
+    public final Paint h;
+    public final Paint n;
+    public final gra r;
+    public final jud s;
 
-    public static String a(Context context, int i) {
-        Resources resources = context.getResources();
-        switch (i) {
-            case 1:
-                return resources.getString(2131689564);
-            case 2:
-                return resources.getString(2131689571);
-            case 3:
-                return resources.getString(2131689561);
-            case 4:
-            case 6:
-            case 18:
-                return null;
-            case 5:
-                Log.e("GoogleApiAvailability", "An invalid account was specified when connecting. Please provide a valid account.");
-                return f(context, "common_google_play_services_invalid_account_title");
-            case 7:
-                Log.e("GoogleApiAvailability", "Network error occurred. Please retry request later.");
-                return f(context, "common_google_play_services_network_error_title");
-            case 8:
-                Log.e("GoogleApiAvailability", "Internal error occurred. Please see logs for detailed information");
-                return null;
-            case 9:
-                Log.e("GoogleApiAvailability", "Google Play services is invalid. Cannot recover.");
-                return null;
-            case 10:
-                Log.e("GoogleApiAvailability", "Developer error occurred. Please see logs for detailed information");
-                return null;
-            case 11:
-                Log.e("GoogleApiAvailability", "The application is not licensed to the user.");
-                return null;
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 19:
-            default:
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 22);
-                sb.append("Unexpected error code ");
-                sb.append(i);
-                Log.e("GoogleApiAvailability", sb.toString());
-                return null;
-            case 16:
-                Log.e("GoogleApiAvailability", "One of the API components you attempted to connect to is not available.");
-                return null;
-            case 17:
-                Log.e("GoogleApiAvailability", "The specified account could not be signed in.");
-                return f(context, "common_google_play_services_sign_in_failed_title");
-            case 20:
-                Log.e("GoogleApiAvailability", "The current user profile is restricted and could not use authenticated features.");
-                return f(context, "common_google_play_services_restricted_profile_title");
-        }
+    public aud(jud judVar, Context context) {
+        super(context);
+        this.s = judVar;
+        this.d = new go(this, 0L, 350L, d93.h);
+        e4a W = ord.W(285212671, 8, 8);
+        this.e = W;
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        this.r = new gra(judVar.a);
+        W.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        an.i(colorMatrix, 0.35f);
+        an.p2(colorMatrix, 0.9f);
+        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
     }
 
-    public static String b(Context context, int i) {
-        Resources resources = context.getResources();
-        String d = d(context);
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 5) {
-                        if (i != 7) {
-                            if (i != 9) {
-                                if (i != 20) {
-                                    switch (i) {
-                                        case 16:
-                                            return e(context, "common_google_play_services_api_unavailable_text", d);
-                                        case 17:
-                                            return e(context, "common_google_play_services_sign_in_failed_text", d);
-                                        case 18:
-                                            return resources.getString(2131689572, d);
-                                        default:
-                                            return resources.getString(2131689567, d);
-                                    }
-                                }
-                                return e(context, "common_google_play_services_restricted_profile_text", d);
-                            }
-                            return resources.getString(2131689568, d);
-                        }
-                        return e(context, "common_google_play_services_network_error_text", d);
-                    }
-                    return e(context, "common_google_play_services_invalid_account_text", d);
-                }
-                return resources.getString(2131689560, d);
-            } else if (q5f.a(context)) {
-                return resources.getString(2131689573);
-            } else {
-                return resources.getString(2131689570, d);
-            }
+    public final CharSequence a() {
+        eod eodVar = this.a;
+        if (eodVar != null) {
+            return eodVar.i();
         }
-        return resources.getString(2131689563, d);
+        return null;
     }
 
-    public static String c(Context context, int i) {
-        Resources resources = context.getResources();
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    return resources.getString(17039370);
-                }
-                return resources.getString(2131689559);
-            }
-            return resources.getString(2131689569);
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new eod(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return resources.getString(2131689562);
+        this.c = z2;
+        if (!z) {
+            this.d.g(z2, true);
+        }
+        invalidate();
     }
 
-    public static String d(Context context) {
-        String packageName = context.getPackageName();
-        try {
-            Context context2 = cqd.a(context).a;
-            return context2.getPackageManager().getApplicationLabel(context2.getPackageManager().getApplicationInfo(packageName, 0)).toString();
-        } catch (PackageManager.NameNotFoundException | NullPointerException unused) {
-            String str = context.getApplicationInfo().name;
-            if (TextUtils.isEmpty(str)) {
-                return packageName;
-            }
-            return str;
-        }
+    public final void c(CharSequence charSequence) {
+        this.a = new eod(charSequence, 14.0f, an.o());
     }
 
-    public static String e(Context context, String str, String str2) {
-        Resources resources = context.getResources();
-        String f = f(context, str);
-        if (f == null) {
-            f = resources.getString(2131689567);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        jud judVar = this.s;
+        ztd ztdVar = judVar.C0;
+        gra graVar = this.r;
+        ord.H1(this, ztdVar, graVar);
+        Paint paint = this.f;
+        graVar.a(paint, 1.0f);
+        canvas.drawRoundRect(rectF, height, height, paint);
+        if (judVar.R1) {
+            float f = judVar.s1;
+            if (f > 0.0f) {
+                int p = gr2.p(-16777216, (int) (f * 255.0f * judVar.t1));
+                Paint paint2 = this.n;
+                paint2.setColor(p);
+                canvas.drawRoundRect(rectF, height, height, paint2);
+            }
         }
-        return String.format(resources.getConfiguration().locale, f, str2);
+        Paint paint3 = this.h;
+        paint3.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint3);
+        float e = this.d.e(this.c);
+        eod eodVar = this.a;
+        if (eodVar != null) {
+            eodVar.p = getWidth() - an.M(14.0f);
+            eodVar.c((getWidth() - this.a.j()) / 2.0f, ((an.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (an.M(7.0f) * e), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(e, e, getWidth() / 2.0f, (getHeight() / 2.0f) + an.M(11.0f));
+            eod eodVar2 = this.b;
+            eodVar2.p = getWidth() - an.M(14.0f);
+            float M = 0.0f * an.M(24.0f);
+            eodVar2.c((getWidth() - this.b.j()) / 2.0f, an.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, ord.q1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        e4a e4aVar = this.e;
+        e4aVar.setBounds(0, 0, width, height2);
+        e4aVar.draw(canvas);
     }
 
-    public static String f(Context context, String str) {
-        Resources resources;
-        f4b f4bVar = a;
-        synchronized (f4bVar) {
-            Locale locale = x0f.a(context.getResources().getConfiguration()).a.get(0);
-            if (!locale.equals(b)) {
-                f4bVar.clear();
-                b = locale;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        e4a e4aVar = this.e;
+        if (action == 0) {
+            e4aVar.setHotspot(motionEvent.getX(), motionEvent.getY());
+            e4aVar.setState(new int[]{16842910, 16842919});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                e4aVar.setState(StateSet.NOTHING);
             }
-            String str2 = (String) f4bVar.get(str);
-            if (str2 != null) {
-                return str2;
-            }
-            int i = uc5.e;
-            try {
-                resources = context.getPackageManager().getResourcesForApplication("com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException unused) {
-                resources = null;
-            }
-            if (resources != null) {
-                int identifier = resources.getIdentifier(str, "string", "com.google.android.gms");
-                if (identifier == 0) {
-                    StringBuilder sb = new StringBuilder(str.length() + 18);
-                    sb.append("Missing resource: ");
-                    sb.append(str);
-                    Log.w("GoogleApiAvailability", sb.toString());
-                } else {
-                    String string = resources.getString(identifier);
-                    if (TextUtils.isEmpty(string)) {
-                        StringBuilder sb2 = new StringBuilder(str.length() + 20);
-                        sb2.append("Got empty resource: ");
-                        sb2.append(str);
-                        Log.w("GoogleApiAvailability", sb2.toString());
-                    } else {
-                        f4bVar.put(str, string);
-                        return string;
-                    }
-                }
-            }
-            return null;
+            z = false;
         }
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

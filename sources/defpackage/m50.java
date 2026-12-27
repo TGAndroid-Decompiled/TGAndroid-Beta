@@ -1,118 +1,106 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.io.File;
 import java.util.HashMap;
-import java.util.HashSet;
-public final class m50 {
-    public final a60 b;
-    public volatile boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public final Handler a = new Handler(Looper.getMainLooper());
-    public final Object c = new Object();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public int f = 1;
+public final class m50 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final Object d;
 
-    public m50(Context context, File file, w07 w07Var) {
-        u50 u50Var = new u50(context, (byte) 0);
-        u50Var.c = file;
-        w50 w50Var = (w50) n4e.a.a();
-        if (w50Var != null) {
-            u50Var.d = w50Var;
-            u50Var.a = false;
-            u50Var.e = new zl2(this, w07Var, (byte) 6);
-            u50Var.f = new la7(this, w07Var, false, (byte) 5);
-            u50Var.g = new Object();
-            this.b = new a60(u50Var);
-            return;
-        }
-        to6.k("Noise suppression mode is required");
-        throw null;
+    public m50(Object obj, long j, long j2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = j2;
     }
 
-    public final boolean a() {
-        a60 a60Var = this.b;
-        a60Var.getClass();
-        a60.s();
-        e50 e50Var = null;
-        byte[] bArr = null;
-        e50Var = null;
-        e50Var = null;
-        e50Var = null;
-        e50Var = null;
-        if (a60Var.G == 5 && a60Var.z != null && a60Var.r == 0 && a60Var.s == a60Var.k()) {
-            a60Var.r();
-            x50 x50Var = a60Var.z;
-            long k = a60Var.k();
-            long length = x50Var.b.length();
-            a60Var.a(x50Var, length);
-            synchronized (a60Var.l) {
-                if (x50Var.d && !x50Var.e) {
-                    x50Var.e = true;
-                    a60Var.k.execute(new p50(a60Var, x50Var, length, k, (byte) 2));
-                    File file = x50Var.b;
-                    byte[] bArr2 = a60Var.B;
-                    if (bArr2 != null) {
-                        bArr = (byte[]) bArr2.clone();
-                    }
-                    a60Var.C = new e50(file, k, bArr);
-                    a60Var.u(8);
-                    a60Var.c();
-                    a60Var.v();
-                    a60Var.m("detached_preview");
-                    e50Var = a60Var.C;
+    @Override
+    public final void run() {
+        wde wdeVar;
+        byte b = this.a;
+        long j = this.c;
+        long j2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                y50 y50Var = (y50) obj;
+                if (y50Var.G == 7) {
+                    long j3 = ((j2 - j) * 48000) / 1000;
+                    y50Var.p = j3;
+                    y50Var.r = 0L;
+                    y50Var.s = y50.t(j3);
+                    y50Var.j();
+                    return;
                 }
-            }
+                return;
+            case 1:
+                y50 y50Var2 = (y50) ((c50) obj).c;
+                if (j2 == y50Var2.o) {
+                    y50Var2.n = null;
+                    y50Var2.p += j;
+                    y50Var2.q = 0L;
+                    y50Var2.i.removeCallbacks(y50Var2.D);
+                    int i = y50Var2.G;
+                    if (i == 10) {
+                        y50Var2.c();
+                        y50Var2.v();
+                        y50Var2.m("cancelled");
+                        return;
+                    } else if (i == 9) {
+                        y50Var2.c();
+                        y50Var2.v();
+                        return;
+                    } else if (y50Var2.v) {
+                        y50Var2.v = false;
+                        y50Var2.j();
+                        return;
+                    } else if (i == 4) {
+                        y50Var2.p();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            case 2:
+                ((cd2) obj).r0(j2, j);
+                return;
+            case 3:
+                ((nt3) obj).k(j2, Math.max(120L, j - j2));
+                return;
+            case 4:
+                kq7 kq7Var = (kq7) obj;
+                fv6 fv6Var = kq7Var.O1;
+                HashMap hashMap = kq7Var.Q1;
+                if (j2 != 0) {
+                    String str = j + "_" + j2;
+                    dq7 dq7Var = (dq7) hashMap.get(str);
+                    if (dq7Var != null) {
+                        kq7Var.P(dq7Var);
+                        kq7Var.P1.remove(dq7Var);
+                        hashMap.remove(str);
+                        return;
+                    }
+                    return;
+                }
+                dq7 dq7Var2 = (dq7) fv6Var.f(j);
+                if (dq7Var2 != null) {
+                    kq7Var.P(dq7Var2);
+                    kq7Var.N1.remove(dq7Var2);
+                    fv6Var.l(j);
+                    return;
+                }
+                return;
+            default:
+                q4f q4fVar = (q4f) obj;
+                q4fVar.h = j2;
+                q4fVar.n = j;
+                za zaVar = q4fVar.a;
+                if (zaVar != null && (wdeVar = zaVar.j3) != null && zaVar.K) {
+                    wdeVar.O(true);
+                    return;
+                }
+                return;
         }
-        if (e50Var == null) {
-            return false;
-        }
-        this.b.q();
-        this.i = true;
-        return true;
-    }
-
-    public final boolean b() {
-        a60 a60Var = this.b;
-        a60Var.getClass();
-        a60.s();
-        if (a60Var.e().a == 5) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean c(long j, File file) {
-        a60 a60Var = this.b;
-        a60Var.getClass();
-        a60.s();
-        if (a60Var.G != 1 || j <= 0 || !file.isFile() || !a60Var.g()) {
-            return false;
-        }
-        i50 i50Var = a60Var.h;
-        i50Var.b("restore requested: file=" + file.getName() + ", durationMs=" + j);
-        synchronized (a60Var.m) {
-            a60Var.m.add(file);
-        }
-        long j2 = a60Var.t;
-        a60Var.t = 1 + j2;
-        x50 x50Var = new x50(j2, file);
-        x50Var.c = file.length();
-        synchronized (a60Var.l) {
-            a60Var.z = x50Var;
-            a60Var.k.execute(new n50(a60Var, x50Var, file, (byte) 0));
-        }
-        long j3 = (j * 48000) / 1000;
-        a60Var.p = j3;
-        a60Var.r = 0L;
-        a60Var.s = a60.t(j3);
-        a60Var.u(4);
-        a60Var.p();
-        return true;
     }
 }

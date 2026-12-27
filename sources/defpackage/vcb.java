@@ -1,171 +1,110 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class vcb {
-    public final Runnable a;
-    public ucb b;
-    public ucb c;
-    public ucb d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final ucb h;
-    public final ucb i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final io m;
-    public int n = -1;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class vcb extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final go d;
+    private final Path e;
+    public final hjb f;
+    public int g;
+    public int h;
 
-    public vcb(Runnable runnable, ArrayList arrayList, ucb ucbVar, ucb ucbVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = ucbVar;
-        this.i = ucbVar2;
-        this.j = f;
-        this.k = i;
-        io ioVar = new io(runnable, 300L, k93.h);
-        this.m = ioVar;
-        ioVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = ucbVar;
-        this.c = d(false);
-        this.d = d(false);
+    public vcb() {
+        Paint paint = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new go(1.0f, new tcb(this, (byte) 1), 0L, 420L, d93.h);
+        this.e = new Path();
+        this.f = new hjb(1, 45);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(an.O(1.0f));
+        paint2.setStyle(style);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(an.O(0.6666667f));
     }
 
-    public final void a() {
-        this.h.a();
-        this.i.a();
-    }
-
-    public final boolean b(float f) {
-        if (this.c == this.i && this.f + f >= this.e + 0.5f) {
-            return true;
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
+            return;
         }
-        return false;
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.f(true, 0.0f);
+        invalidateSelf();
     }
 
-    public final boolean c() {
-        if (this.c == this.i && this.f >= this.e + 0.5f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final ucb d(boolean z) {
-        ArrayList arrayList;
-        Object obj;
-        if (z) {
-            ucb ucbVar = this.i;
-            if (ucbVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return ucbVar;
-                }
-                this.l = i - 1;
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
+    @Override
+    public final void draw(Canvas canvas) {
+        an.P.set(getBounds());
+        float M = an.M(24.0f);
+        int i = 0;
+        float f = this.d.f(false, 1.0f);
         while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            if (i2 != this.n && ((ucb) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((ucb) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
+            LinearGradient[] linearGradientArr = this.b;
+            if (i < linearGradientArr.length) {
+                if (linearGradientArr[i] != null) {
+                    float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.5d);
+                    if (pow > 0.0f) {
+                        Matrix matrix = this.c;
+                        matrix.reset();
+                        RectF rectF = an.P;
+                        matrix.postScale(rectF.width() / 100.0f, 1.0f);
+                        linearGradientArr[i].setLocalMatrix(matrix);
+                        LinearGradient linearGradient = linearGradientArr[i];
+                        Paint paint = this.a;
+                        paint.setShader(linearGradient);
+                        paint.setAlpha((int) (pow * 255.0f));
+                        canvas.drawRoundRect(rectF, M, M, paint);
+                    }
                 }
-            }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
-        }
-        Typeface typeface = cn.a;
-        if (arrayList2.isEmpty()) {
-            obj = null;
-        } else {
-            obj = arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size()));
-        }
-        int intValue = ((Integer) obj).intValue();
-        this.n = intValue;
-        return (ucb) arrayList.get(intValue);
-    }
-
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
-    }
-
-    public final float f(boolean z, float f) {
-        int i;
-        long j;
-        boolean z2;
-        float f2;
-        ucb ucbVar;
-        ucb d;
-        int i2 = this.l;
-        byte b = this.k;
-        if (i2 >= b) {
-            j = 450;
-        } else {
-            if (b == 3) {
-                i = 4500;
+                i++;
             } else {
-                i = 2500;
-            }
-            j = i;
-        }
-        io ioVar = this.m;
-        ioVar.g = j;
-        if (i2 >= b) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        float e = ioVar.e(z2);
-        if (b == 3) {
-            f2 = 0.75f;
-        } else {
-            f2 = 2.0f;
-        }
-        float V1 = (f * cn.V1(f2, 7.5f, e) * this.j) + this.f;
-        this.f = V1;
-        int i3 = (V1 > 0.0f ? 1 : (V1 == 0.0f ? 0 : -1));
-        ucb ucbVar2 = this.i;
-        if (i3 >= 0) {
-            double d2 = V1;
-            if (Math.floor(d2) + 1.0d > this.e && (ucbVar = this.c) != ucbVar2) {
-                this.b = ucbVar;
-                ucb ucbVar3 = this.d;
-                this.c = ucbVar3;
-                if (ucbVar3 == ucbVar2) {
-                    d = null;
-                } else {
-                    d = d(z);
-                }
-                this.d = d;
-                this.e = ((int) Math.floor(d2)) + 1;
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF2 = an.P;
+                path.addRoundRect(rectF2, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                hjb hjbVar = this.f;
+                hjbVar.g(rectF2);
+                hjbVar.h = 30.0f;
+                hjbVar.d();
+                hjbVar.a(canvas, ord.q1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                an.Q(canvas, rectF2, M);
+                return;
             }
         }
-        if (this.c == ucbVar2) {
-            return Math.min(V1, this.e + 0.5f);
-        }
-        return V1;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

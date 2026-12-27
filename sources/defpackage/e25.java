@@ -1,235 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.opengl.GLES20;
-import android.opengl.GLSurfaceView;
-import android.opengl.GLUtils;
-import android.opengl.Matrix;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.opengles.GL10;
-public final class e25 implements GLSurfaceView.Renderer {
-    public final boolean D;
-    public final byte E;
-    public boolean F;
-    public float G;
-    public int a;
-    public int b;
-    public vx5 c;
-    public float l;
-    public final Context q;
-    public Bitmap r;
-    public float s;
-    public float t;
-    public float u;
-    public float v;
-    public boolean w;
-    public int x;
-    public int y;
-    public float d = 0.0f;
-    public float e = 0.0f;
-    public volatile float f = 0.0f;
-    public volatile float g = 0.0f;
-    public volatile float h = 1.0f;
-    public float i = 0.0f;
-    public volatile float j = 0.0f;
-    public float k = 0.0f;
-    public final float[] m = new float[16];
-    public final float[] n = new float[16];
-    public final float[] o = new float[16];
-    public final float[] p = new float[16];
-    public int z = d7c.Ek;
-    public int A = d7c.Fk;
-    public final int B = d7c.Ok;
-    public final int C = d7c.Pk;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+public final class e25 implements Runnable {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final Object d;
 
-    public e25(Context context, int i, int i2) {
-        this.l = 0.0f;
-        this.q = context;
-        this.D = i;
-        this.E = i2;
-        if (i2 == 2) {
-            this.l = 1.0f;
-        }
-        b();
-    }
-
-    public static int a(int i, String str) {
-        int[] iArr = new int[1];
-        int glCreateShader = GLES20.glCreateShader(i);
-        if (glCreateShader == 0) {
-            return 0;
-        }
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        throw new RuntimeException("Could not compile program: " + glGetShaderInfoLog + " " + str);
-    }
-
-    public final void b() {
-        boolean z;
-        int i = d7c.b5;
-        boolean z2 = false;
-        if (mr2.h(d7c.v0(null, i, false)) < 0.5d) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.w = z;
-        this.x = mr2.f(this.l, d7c.v0(null, this.z, false), d7c.v0(null, this.B, false));
-        this.y = mr2.f(this.l, d7c.v0(null, this.A, false), d7c.v0(null, this.C, false));
-        if (this.D && mr2.h(d7c.v0(null, i, false)) < 0.5d) {
-            z2 = true;
-        }
-        this.F = z2;
+    public e25(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
-    public final void onDrawFrame(GL10 gl10) {
-        float f;
-        GLES20.glClear(16640);
-        GLES20.glEnable(2929);
-        float[] fArr = this.o;
-        if (this.E == 4) {
-            f = 40.0f;
-        } else {
-            f = 0.0f;
-        }
-        Matrix.setLookAtM(fArr, 0, 0.0f, f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
-        Matrix.setIdentityM(this.p, 0);
-        Matrix.translateM(this.p, 0, 0.0f, this.e, 0.0f);
-        Matrix.rotateM(this.p, 0, (-this.i) - this.j, 1.0f, 0.0f, 0.0f);
-        Matrix.rotateM(this.p, 0, (-this.d) - this.f, 0.0f, 1.0f, 0.0f);
-        Matrix.multiplyMM(this.m, 0, this.o, 0, this.p, 0);
-        float[] fArr2 = this.m;
-        Matrix.multiplyMM(fArr2, 0, this.n, 0, fArr2, 0);
-        vx5 vx5Var = this.c;
-        if (vx5Var != null) {
-            vx5Var.b = (float) Math.toRadians(this.d + this.f);
-            this.c.c = (float) Math.toRadians(this.i + this.j);
-            this.c.d = (float) Math.toRadians(this.g);
-            this.c.e = this.h;
-            vx5 vx5Var2 = this.c;
-            vx5Var2.getClass();
-            vx5Var2.J = this.w;
-            vx5Var2.E = this.x;
-            vx5Var2.F = this.y;
-            float[] fArr3 = this.m;
-            float[] fArr4 = this.p;
-            int i = this.a;
-            int i2 = this.b;
-            float f2 = this.s;
-            float f3 = this.u;
-            float f4 = this.t;
-            float f5 = this.v;
-            float f6 = this.k;
-            float f7 = this.l;
-            float f8 = this.G;
-            if (vx5Var2.a != null) {
-                float min = Math.min(1.0f, (Math.max(0.0f, Math.min(f8, 0.1f)) / 0.22f) + vx5Var2.z);
-                vx5Var2.z = min;
-                ds3 ds3Var = vx5Var2.a;
-                ds3Var.B = vx5Var2.e;
-                ds3Var.C = (byte) 0;
-                ds3Var.c(i, i2, vx5Var2.b, vx5Var2.c, vx5Var2.d, f8, min * vx5Var2.A, f6, false);
-                return;
-            }
-            if (vx5Var2.Z != null) {
-                GLES20.glBindTexture(3553, vx5Var2.o);
-                GLUtils.texImage2D(3553, 0, vx5Var2.Z, 0);
-                vx5Var2.Z = null;
-            }
-            GLES20.glUniform1i(vx5Var2.l, 0);
-            GLES20.glUniform1f(vx5Var2.s, vx5Var2.x);
-            GLES20.glUniform1f(vx5Var2.t, vx5Var2.z);
-            GLES20.glUniform1f(vx5Var2.v, f6);
-            GLES20.glUniform1f(vx5Var2.w, f7);
-            GLES20.glUniformMatrix4fv(vx5Var2.g, 1, false, fArr3, 0);
-            GLES20.glUniformMatrix4fv(vx5Var2.h, 1, false, fArr4, 0);
-            GLES20.glUniform1f(vx5Var2.K, vx5Var2.B);
-            GLES20.glUniform1f(vx5Var2.L, vx5Var2.C);
-            GLES20.glUniform1f(vx5Var2.M, vx5Var2.D);
-            GLES20.glUniform1f(vx5Var2.P, vx5Var2.G);
-            GLES20.glUniform3f(vx5Var2.N, Color.red(vx5Var2.E) / 255.0f, Color.green(vx5Var2.E) / 255.0f, Color.blue(vx5Var2.E) / 255.0f);
-            GLES20.glUniform3f(vx5Var2.O, Color.red(vx5Var2.F) / 255.0f, Color.green(vx5Var2.F) / 255.0f, Color.blue(vx5Var2.F) / 255.0f);
-            GLES20.glUniform3f(vx5Var2.Q, Color.red(vx5Var2.H) / 255.0f, Color.green(vx5Var2.H) / 255.0f, Color.blue(vx5Var2.H) / 255.0f);
-            GLES20.glUniform3f(vx5Var2.R, Color.red(vx5Var2.I) / 255.0f, Color.green(vx5Var2.I) / 255.0f, Color.blue(vx5Var2.I) / 255.0f);
-            GLES20.glUniform2f(vx5Var2.S, i, i2);
-            GLES20.glUniform4f(vx5Var2.T, f2, f3, f4, f5);
-            GLES20.glUniform1i(vx5Var2.W, vx5Var2.J ? 1 : 0);
-            float f9 = vx5Var2.d0 + f8;
-            vx5Var2.d0 = f9;
-            GLES20.glUniform1f(vx5Var2.X, f9);
-            for (int i3 = 0; i3 < vx5Var2.a0; i3++) {
-                int i4 = i3 * 3;
-                GLES20.glBindBuffer(34962, vx5Var2.c0[i4]);
-                GLES20.glVertexAttribPointer(vx5Var2.q, 2, 5126, false, 0, 0);
-                GLES20.glBindBuffer(34962, vx5Var2.c0[i4 + 1]);
-                GLES20.glVertexAttribPointer(vx5Var2.r, 3, 5126, false, 0, 0);
-                GLES20.glBindBuffer(34962, vx5Var2.c0[i4 + 2]);
-                GLES20.glVertexAttribPointer(vx5Var2.p, 3, 5126, false, 0, 0);
-                GLES20.glUniform1i(vx5Var2.U, i3);
-                GLES20.glUniform1i(vx5Var2.V, vx5Var2.b0);
-                GLES20.glDrawArrays(4, 0, vx5Var2.y[i3] / 3);
-            }
-            float f10 = vx5Var2.z;
-            if (f10 < 1.0f) {
-                float f11 = f10 + 0.07272727f;
-                vx5Var2.z = f11;
-                if (f11 > 1.0f) {
-                    vx5Var2.z = 1.0f;
+    public final void run() {
+        View view;
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                f25 f25Var = (f25) obj;
+                k25 k25Var = f25Var.b;
+                ValueAnimator valueAnimator = k25Var.g0;
+                c25 c25Var = k25Var.l0;
+                c25 c25Var2 = k25Var.k0;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    k25Var.g0.cancel();
+                    k25Var.g0 = null;
                 }
-            }
-            float f12 = vx5Var2.x + 5.0E-4f;
-            vx5Var2.x = f12;
-            if (f12 > 1.0f) {
-                vx5Var2.x = f12 - 1.0f;
-            }
-        }
-    }
-
-    @Override
-    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
-        float f;
-        this.a = i;
-        this.b = i2;
-        GLES20.glViewport(0, 0, i, i2);
-        float f2 = i / i2;
-        if (this.E == 4) {
-            f = 12.0f;
-        } else {
-            f = 53.13f;
-        }
-        Matrix.perspectiveM(this.n, 0, f, f2, 1.0f, 200.0f);
-    }
-
-    @Override
-    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-        vx5 vx5Var = this.c;
-        if (vx5Var != null) {
-            ds3 ds3Var = vx5Var.a;
-            if (ds3Var != null) {
-                ds3Var.b();
-                vx5Var.a = null;
-            } else {
-                GLES20.glDeleteProgram(vx5Var.f);
-            }
-        }
-        vx5 vx5Var2 = new vx5(this.q, this.E);
-        this.c = vx5Var2;
-        Bitmap bitmap = this.r;
-        if (bitmap != null && vx5Var2.a == null) {
-            vx5Var2.Z = bitmap;
-        }
-        if (this.F) {
-            vx5Var2.B = 1.0f;
-            vx5Var2.C = 0.2f;
+                AnimatorSet animatorSet = k25Var.h0;
+                if (animatorSet != null) {
+                    animatorSet.removeAllListeners();
+                    k25Var.h0.cancel();
+                    k25Var.h0 = null;
+                }
+                if (Math.abs(k25Var.b.d) > 10.0f) {
+                    k25Var.l();
+                    return;
+                }
+                an.r(k25Var.i0);
+                k25Var.h0 = new AnimatorSet();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(k25Var.b.d, f2);
+                ofFloat.addUpdateListener(c25Var2);
+                ofFloat.setDuration(220L);
+                d93 d93Var = d93.h;
+                ofFloat.setInterpolator(d93Var);
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
+                ofFloat2.addUpdateListener(c25Var2);
+                ofFloat2.setStartDelay(220L);
+                ofFloat2.setDuration(600L);
+                OvershootInterpolator overshootInterpolator = an.H;
+                ofFloat2.setInterpolator(overshootInterpolator);
+                ValueAnimator ofFloat3 = ValueAnimator.ofFloat(k25Var.b.i, f);
+                ofFloat3.addUpdateListener(c25Var);
+                ofFloat3.setDuration(220L);
+                ofFloat3.setInterpolator(d93Var);
+                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
+                ofFloat4.addUpdateListener(c25Var);
+                ofFloat4.setStartDelay(220L);
+                ofFloat4.setDuration(600L);
+                ofFloat4.setInterpolator(overshootInterpolator);
+                k25Var.h0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
+                k25Var.h0.addListener(new jo4(f25Var, (byte) 2));
+                k25Var.h0.start();
+                return;
+            default:
+                oo9 oo9Var = (oo9) ((z66) obj).b;
+                if (oo9Var.g1 != null && (view = oo9Var.P1) != null) {
+                    oo9Var.s1(view, f2, f, true);
+                    oo9Var.g1 = null;
+                    return;
+                }
+                return;
         }
     }
 }

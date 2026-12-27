@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class ktf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+public final class ktf implements t68 {
+    public static final ktf a = new Object();
+
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

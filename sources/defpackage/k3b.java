@@ -1,702 +1,929 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.IntentFilter;
-import android.content.SharedPreferences;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import android.os.Build;
+import android.graphics.RectF;
 import android.os.SystemClock;
-import android.telephony.SubscriptionManager;
-import android.text.TextUtils;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.messenger.SmsReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_reportSimStatus;
-public final class k3b extends li0 {
-    public static final k3b[] a0 = new k3b[4];
-    public static volatile long b0;
-    public static boolean c0;
-    public boolean H;
-    public int I;
-    public r47 J;
-    public long K;
-    public cxc L;
-    public boolean M;
-    public volatile long N;
-    public volatile int O;
-    public volatile String P;
-    public int Q;
-    public final m3b R;
-    public String S;
-    public int T;
-    public String U;
-    public boolean V;
-    public f3b W;
-    public String X;
-    public TL_account.inputSimInfo Y;
-    public TL_account.inputSimStatus Z;
-    public volatile boolean a;
-    public boolean b;
-    public volatile TL_account.simBindState c;
-    public int d;
+import android.util.Log;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+public class k3b extends FrameLayout implements dz7 {
+    public final yu7 H;
+    public oo9 I;
+    public RecyclerView J;
+    public RecyclerView K;
+    public fpe L;
+    public View M;
+    public View N;
+    public View O;
+    public View P;
+    public h3b Q;
+    public g3b R;
+    public i3b S;
+    public View T;
+    public int U;
+    public int V;
+    public int W;
+    public boolean a;
+    public int a0;
+    public int b;
+    public float b0;
+    public int c;
+    public float c0;
+    public long d;
+    public float d0;
     public long e;
-    public final ArrayList f;
-    public int h;
-    public String n;
+    public float e0;
+    public long f;
+    public float f0;
+    public boolean g0;
+    public long h;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public boolean l0;
+    public final g9a m0;
+    public int n;
+    public final bk7 n0;
+    public final gc o0;
     public int r;
-    public int s;
-    public int w;
-    public boolean x;
-    public boolean y;
+    public final RectF s;
+    public final af6 w;
+    public final ai9 x;
+    public final int[] y;
 
-    public k3b(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3b.<init>(int):void");
+    public k3b(Context context) {
+        super(context);
+        this.s = new RectF();
+        this.x = new ai9((byte) 3);
+        this.y = new int[2];
+        this.H = new Object();
+        this.m0 = new g9a(this, (byte) 5);
+        this.n0 = new bk7(this, (byte) 27);
+        this.o0 = new gc(this, (byte) 10);
+        setClipChildren(false);
+        setClipToPadding(false);
+        af6 af6Var = new af6(this, context);
+        this.w = af6Var;
+        addView(af6Var, new FrameLayout.LayoutParams(-1, -1));
     }
 
-    public static String C(TL_account.inputSimStatus inputsimstatus) {
-        StringBuilder sb = new StringBuilder(inputsimstatus.status.getClass().getSimpleName());
-        sb.append(':');
-        sb.append(inputsimstatus.matched_subscription_id);
-        sb.append(':');
-        sb.append(inputsimstatus.ambiguous);
-        sb.append(':');
-        sb.append(inputsimstatus.active_subscription_count);
-        ArrayList<TL_account.inputSimSlot> arrayList = inputsimstatus.slots;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_account.inputSimSlot inputsimslot = arrayList.get(i);
-                i++;
-                TL_account.inputSimSlot inputsimslot2 = inputsimslot;
-                sb.append('/');
-                sb.append(inputsimslot2.slot_index);
-                sb.append(',');
-                sb.append(inputsimslot2.subscription_id);
-                sb.append(',');
-                sb.append(inputsimslot2.number_readable);
-                sb.append(',');
-                sb.append(inputsimslot2.number_matches);
-            }
-        }
-        return sb.toString();
-    }
-
-    public static String f(TL_account.inputSimStatus inputsimstatus) {
-        String str;
-        TL_account.SimMatchStatus simMatchStatus = inputsimstatus.status;
-        if (simMatchStatus != null) {
-            str = simMatchStatus.getClass().getSimpleName();
-        } else {
-            str = "null";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(" seq=");
-        sb.append(inputsimstatus.seq);
-        sb.append(" matched=");
-        sb.append(inputsimstatus.matched_subscription_id);
-        sb.append(" ambiguous=");
-        sb.append(inputsimstatus.ambiguous);
-        sb.append(" count=");
-        sb.append(inputsimstatus.active_subscription_count);
-        ArrayList<TL_account.inputSimSlot> arrayList = inputsimstatus.slots;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_account.inputSimSlot inputsimslot = arrayList.get(i);
-                i++;
-                TL_account.inputSimSlot inputsimslot2 = inputsimslot;
-                sb.append(" [slot ");
-                sb.append(inputsimslot2.slot_index);
-                sb.append(" sub=");
-                sb.append(inputsimslot2.subscription_id);
-                sb.append(" readable=");
-                sb.append(inputsimslot2.number_readable);
-                sb.append(" matches=");
-                sb.append(inputsimslot2.number_matches);
-                sb.append(" mcc=");
-                sb.append(inputsimslot2.home_mcc_mnc);
-                sb.append(']');
-            }
-        }
-        if (inputsimstatus.env != null) {
-            sb.append(" env wifi=");
-            sb.append(inputsimstatus.env.wifi);
-            sb.append(" cell=");
-            sb.append(inputsimstatus.env.cellular);
-            sb.append(" vpn=");
-            sb.append(inputsimstatus.env.vpn);
-            sb.append(" airplane=");
-            sb.append(inputsimstatus.env.airplane);
-        }
-        return sb.toString();
-    }
-
-    public static String g(TL_account.simBindState simbindstate) {
-        String str;
-        if (simbindstate == null) {
+    public static String h(View view) {
+        int b;
+        if (view == null) {
             return "null";
         }
-        StringBuilder sb = new StringBuilder("bound=");
-        sb.append(simbindstate.bound);
-        sb.append(" primary=");
-        sb.append(simbindstate.primary);
-        sb.append(" weak=");
-        sb.append(simbindstate.weak);
-        sb.append(" required=");
-        sb.append(simbindstate.required);
-        sb.append(" restricted=");
-        sb.append(simbindstate.restricted);
-        sb.append(" limited=");
-        sb.append(simbindstate.limited);
-        sb.append(" until=");
-        sb.append(simbindstate.until_date);
-        sb.append(" prompt=");
-        TL_account.SimBindPrompt simBindPrompt = simbindstate.prompt;
-        if (simBindPrompt != null) {
-            str = simBindPrompt.getClass().getSimpleName();
-        } else {
-            str = null;
-        }
-        sb.append(str);
-        sb.append(" next_check=");
-        sb.append(simbindstate.next_check);
-        sb.append(" last_seq=");
-        sb.append(simbindstate.last_seq);
-        return sb.toString();
-    }
-
-    public static k3b n(int i) {
-        k3b k3bVar;
-        k3b[] k3bVarArr = a0;
-        k3b k3bVar2 = k3bVarArr[i];
-        if (k3bVar2 == null) {
-            synchronized (k3b.class) {
-                k3bVar = k3bVarArr[i];
-                if (k3bVar == null) {
-                    k3bVar = new k3b(i);
-                    k3bVarArr[i] = k3bVar;
-                }
+        String str = view.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(view)) + "(x=" + view.getTranslationX() + ",y=" + view.getTranslationY() + ",w=" + view.getWidth() + ",visibility=" + view.getVisibility() + ",attached=" + view.isAttachedToWindow() + ",top=" + view.getTop() + ",height=" + view.getHeight() + ",layoutRequested=" + view.isLayoutRequested();
+        if (view instanceof RecyclerView) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            StringBuilder l = w50.l(str, ",scrollState=");
+            l.append(recyclerView.getScrollState());
+            l.append(",up=");
+            l.append(recyclerView.canScrollVertically(-1));
+            l.append(",down=");
+            l.append(recyclerView.canScrollVertically(1));
+            l.append(",layout=");
+            l.append(recyclerView.g0());
+            l.append(",pendingUpdates=");
+            l.append(recyclerView.d0());
+            l.append(",animating=");
+            l.append(recyclerView.f0());
+            l.append(",paddingTop=");
+            l.append(recyclerView.getPaddingTop());
+            l.append(",count=");
+            if (recyclerView.getAdapter() == null) {
+                b = 0;
+            } else {
+                b = recyclerView.getAdapter().b();
             }
-            return k3bVar;
+            l.append(b);
+            str = l.toString();
         }
-        return k3bVar2;
+        return str.concat(")");
     }
 
-    public static boolean o(int i) {
-        return n(i).a;
+    public static float j(RecyclerView recyclerView) {
+        ap9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager == null || !recyclerView.canScrollVertically(-1)) {
+            return 0.0f;
+        }
+        View m = layoutManager.m(0);
+        if (m == null) {
+            return Float.POSITIVE_INFINITY;
+        }
+        return Math.max(0.0f, (recyclerView.getPaddingTop() - ap9.y(m)) + ((ViewGroup.MarginLayoutParams) ((bp9) m.getLayoutParams())).topMargin);
     }
 
-    public static void t() {
-        if (!c0) {
-            c0 = true;
-            Context context = a.b;
-            if (n3b.d(context)) {
-                try {
-                    ue.w(context, new ut((byte) 4), new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), 4);
-                } catch (Throwable th) {
-                    rk4.g(th, true);
-                }
-                try {
-                    SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager != 0) {
-                        ?? onSubscriptionsChangedListener = new SubscriptionManager.OnSubscriptionsChangedListener();
-                        onSubscriptionsChangedListener.a = true;
-                        if (Build.VERSION.SDK_INT >= 30) {
-                            subscriptionManager.addOnSubscriptionsChangedListener(context.getMainExecutor(), onSubscriptionsChangedListener);
-                        } else {
-                            subscriptionManager.addOnSubscriptionsChangedListener(onSubscriptionsChangedListener);
-                        }
-                    }
-                } catch (Throwable th2) {
-                    rk4.g(th2, true);
-                }
+    private void setBleed(RecyclerView recyclerView) {
+        ViewGroup.LayoutParams layoutParams = recyclerView.getLayoutParams();
+        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
+            int i = marginLayoutParams.topMargin;
+            int i2 = this.W;
+            if (i == (-i2) && marginLayoutParams.bottomMargin == (-this.a0)) {
+                return;
             }
+            marginLayoutParams.topMargin = -i2;
+            marginLayoutParams.bottomMargin = -this.a0;
+            recyclerView.setLayoutParams(marginLayoutParams);
         }
     }
 
-    public final void A(TL_account.updateSimBindState updatesimbindstate) {
-        if (updatesimbindstate.state == null) {
+    private void setTabsPinned(boolean z) {
+        String str;
+        if (this.i0 == z) {
             return;
         }
-        Utilities.d.b(new yka(this, updatesimbindstate, (byte) 18));
+        this.i0 = z;
+        if (z) {
+            str = "TABS_PINNED";
+        } else {
+            str = "TABS_UNPINNED";
+        }
+        f(str, this.I, 0, 0, true);
+        this.Q.r(z);
     }
 
-    public final int B() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3b.B():int");
+    public static void w(RecyclerView recyclerView, int i, int i2) {
+        View view;
+        int i3;
+        if (recyclerView.getPaddingTop() != i || recyclerView.getPaddingBottom() != i2) {
+            ap9 layoutManager = recyclerView.getLayoutManager();
+            int i4 = 0;
+            if (layoutManager != null && layoutManager.r() != 0) {
+                view = layoutManager.q(0);
+            } else {
+                view = null;
+            }
+            if (view == null) {
+                i3 = -1;
+            } else {
+                layoutManager.getClass();
+                int a = ((bp9) view.getLayoutParams()).a();
+                int y = (ap9.y(view) - recyclerView.getPaddingTop()) - ((ViewGroup.MarginLayoutParams) ((bp9) view.getLayoutParams())).topMargin;
+                i3 = a;
+                i4 = y;
+            }
+            recyclerView.setPadding(recyclerView.getPaddingLeft(), i, recyclerView.getPaddingRight(), i2);
+            if (i3 != -1 && (layoutManager instanceof xh6)) {
+                ((xh6) layoutManager).g1(i3, i4);
+            }
+        }
+    }
+
+    public final void A(int i, int i2) {
+        this.W = Math.max(0, i);
+        this.a0 = Math.max(0, i2);
+        requestLayout();
+        C();
+    }
+
+    public final void B() {
+        View[] viewPages;
+        f("STOP_SCROLLING", null, 0, 0, true);
+        oo9 oo9Var = this.I;
+        if (oo9Var != null) {
+            oo9Var.I0();
+        }
+        fpe fpeVar = this.L;
+        if (fpeVar != null && this.S != null) {
+            for (View view : fpeVar.getViewPages()) {
+                if (view != null) {
+                    this.S.i(view).I0();
+                }
+            }
+        }
+    }
+
+    public final void C() {
+        View[] viewPages;
+        float g;
+        View view;
+        yu7 yu7Var = this.H;
+        if (!this.g0 && this.Q != null) {
+            boolean z = true;
+            this.g0 = true;
+            try {
+                float f = this.e0;
+                D();
+                oo9 oo9Var = this.I;
+                if (oo9Var != null && !this.l0) {
+                    setBleed(oo9Var);
+                    oo9 oo9Var2 = this.I;
+                    int i = this.W;
+                    this.Q.getClass();
+                    w(oo9Var2, i, this.a0);
+                }
+                fpe fpeVar = this.L;
+                if (fpeVar != null && this.S != null && this.N != null) {
+                    for (View view2 : fpeVar.getViewPages()) {
+                        if (view2 != null && view2.getParent() == this.L) {
+                            b(this.S.i(view2));
+                        }
+                    }
+                    t();
+                    float p = p();
+                    boolean isInfinite = Float.isInfinite(p);
+                    af6 af6Var = this.w;
+                    float f2 = 0.0f;
+                    if (isInfinite) {
+                        this.e0 = Float.POSITIVE_INFINITY;
+                        this.M.setVisibility(4);
+                        this.N.setVisibility(4);
+                        oo9 oo9Var3 = this.I;
+                        if (oo9Var3 != null) {
+                            oo9Var3.setTranslationY(0.0f);
+                        }
+                        setTabsPinned(false);
+                        if (f != this.e0) {
+                            af6Var.invalidate();
+                        }
+                    } else {
+                        float f3 = this.b0;
+                        if (p > f3 + 0.5f) {
+                            f3 = p;
+                        }
+                        this.d0 = f3;
+                        this.M.setVisibility(0);
+                        this.N.setVisibility(0);
+                        if (this.h0) {
+                            this.e0 = yu7Var.b();
+                            this.f0 = Math.max(yu7Var.d, yu7Var.b());
+                            View view3 = this.O;
+                            float max = Math.max(0.0f, yu7Var.a - yu7Var.d);
+                            if (!yu7Var.f) {
+                                f2 = yu7Var.b() - yu7Var.b;
+                            }
+                            x(view3, max + f2);
+                            x(this.P, Math.max(yu7Var.d, yu7Var.b()) - yu7Var.d);
+                        } else {
+                            RecyclerView recyclerView = this.J;
+                            if (recyclerView == null) {
+                                g = 0.0f;
+                            } else {
+                                g = this.S.g(recyclerView);
+                            }
+                            float max2 = this.d0 - Math.max(0.0f, Math.min(g, Math.max(0.0f, this.b0 - this.c0)));
+                            this.e0 = max2;
+                            this.f0 = Math.max(this.b0, max2);
+                            x(this.L.getCurrentView(), Math.max(0.0f, this.d0 - this.b0));
+                        }
+                        this.I.setTranslationY(this.e0 - p);
+                        this.N.setTranslationY(this.f0 - view.getTop());
+                        if (this.f0 > this.b0 + 0.5f) {
+                            z = false;
+                        }
+                        setTabsPinned(z);
+                        this.Q.getClass();
+                        if (f != this.e0) {
+                            af6Var.invalidate();
+                        }
+                    }
+                }
+            } finally {
+                this.g0 = false;
+            }
+        }
     }
 
     public final void D() {
-        String encodeToString;
-        SharedPreferences.Editor edit = z().edit();
-        edit.putBoolean("simb_frozen", this.a);
-        TL_account.simBindState simbindstate = this.c;
-        if (simbindstate == null) {
-            encodeToString = null;
-        } else {
-            SerializedData serializedData = new SerializedData(simbindstate.getObjectSize());
-            simbindstate.serializeToStream(serializedData);
-            encodeToString = Base64.encodeToString(serializedData.toByteArray(), 2);
-            serializedData.cleanup();
-        }
-        edit.putString("simb_state", encodeToString);
-        edit.putInt("simb_anchor", this.d);
-        edit.putInt("simb_last_report", this.h);
-        edit.putInt("simb_next_check_done", this.r);
-        edit.putString("simb_outcome", this.S);
-        edit.putInt("simb_state_time", this.T);
-        edit.putString("simb_corr", this.U);
-        if (this.f.isEmpty()) {
-            edit.remove("simb_outbox");
-        } else {
-            SerializedData serializedData2 = new SerializedData();
-            serializedData2.writeInt32(this.f.size());
-            ArrayList arrayList = this.f;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((TL_account.inputSimStatus) obj).serializeToStream(serializedData2);
-            }
-            edit.putString("simb_outbox", Base64.encodeToString(serializedData2.toByteArray(), 2));
-            serializedData2.cleanup();
-        }
-        edit.apply();
-    }
-
-    public final void E(long j, String str, boolean z) {
-        if (this.J != null) {
-            Utilities.d.a(this.J);
-        }
-        this.J = new r47(this, str, z, (byte) 26);
-        Utilities.d.c(this.J, j);
-    }
-
-    public final void F(boolean z) {
-        if (this.a != z) {
-            this.a = z;
-            ConnectionsManager.native_setSimBindFrozen(this.currentAccount, z);
-            D();
-            cn.g3(new f3b(this, (byte) 4));
-            if (!z) {
-                v("unfrozen");
-                cn.g3(new f3b(this, (byte) 3));
-            }
-        }
-    }
-
-    public final String a() {
-        TLRPC.User f = getUserConfig().f();
-        if (f != null) {
-            return f.phone;
-        }
-        return null;
-    }
-
-    public final void b(TLRPC.Updates updates, String str) {
-        ArrayList z0 = cq7.z0(updates, TL_account.updateSimBindState.class);
-        if (!z0.isEmpty()) {
-            c(((TL_account.updateSimBindState) y50.g(1, z0)).state, str);
-        }
-        getMessagesController().e4(updates, false);
-    }
-
-    public final void c(TL_account.simBindState simbindstate, String str) {
         boolean z;
-        String str2;
-        int i;
-        StringBuilder p = k09.p("state from ", str, ": ");
-        p.append(g(simbindstate));
-        v(p.toString());
-        TL_account.simBindState simbindstate2 = this.c;
-        this.c = simbindstate;
-        this.T = (int) (System.currentTimeMillis() / 1000);
-        if (simbindstate.bound && simbindstate.primary) {
-            cn.g3(new sy6((byte) 28));
-        }
-        if ((simbindstate2 != null && simbindstate2.primary && !simbindstate.primary) || !simbindstate.bound) {
-            this.d = -1;
-            this.f.clear();
-        }
-        if (simbindstate.bound && simbindstate.primary && this.d <= 0 && (i = this.Q) > 0) {
-            this.d = i;
-        }
-        this.Q = -1;
-        D();
-        cn.g3(new f3b(this, (byte) 4));
-        if (simbindstate.restricted != this.a) {
-            F(simbindstate.restricted);
-        }
-        if (this.U != null && !this.a && !p()) {
-            TL_account.SimBindPrompt simBindPrompt = simbindstate.prompt;
-            if (!(simBindPrompt instanceof TL_account.simBindPromptBind) && !(simBindPrompt instanceof TL_account.simBindPromptPermission)) {
-                if (this.V) {
-                    str2 = "cleared_tap";
-                } else {
-                    str2 = "cleared_auto";
-                }
-                h("recovery", str2, this.U);
-                this.U = null;
-                D();
-            }
-        }
-        if (simbindstate2 != null && (simbindstate2.prompt instanceof TL_account.simBindPromptWarning)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((simbindstate.prompt instanceof TL_account.simBindPromptWarning) && !z && r() && e()) {
-            E(0L, "resume", false);
-        }
-        y();
-    }
-
-    public final long d(String str, boolean z) {
-        boolean z2;
-        if (r()) {
-            if (!"recovery".equals(str) && !"permission_result".equals(str)) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            if (z2 || e()) {
-                o3b d = p3b.d(this.d, a.b, a());
-                if (d.b) {
-                    v("check (" + str + "): transitional SIM state");
-                    int i = this.I;
-                    this.I = i + 1;
-                    if (i < 6) {
-                        E(10000L, str, z);
-                        return 0L;
-                    }
-                } else {
-                    this.I = 0;
-                    String C = C(d.a);
-                    int currentTime = getConnectionsManager().getCurrentTime();
-                    if (z || !C.equals(this.n) || currentTime - this.h >= 180) {
-                        TL_account.inputSimStatus inputsimstatus = d.a;
-                        inputsimstatus.trigger = str;
-                        inputsimstatus.seq = w();
-                        inputsimstatus.check_date = (int) (System.currentTimeMillis() / 1000);
-                        inputsimstatus.fresh = true;
-                        this.n = C;
-                        StringBuilder p = k09.p("check (", str, "): ");
-                        p.append(f(inputsimstatus));
-                        v(p.toString());
-                        k(inputsimstatus, C);
-                        D();
-                        if (z2) {
-                            this.w = 0;
-                        }
-                        m();
-                        return inputsimstatus.seq;
-                    }
-                }
-            }
-        }
-        return 0L;
-    }
-
-    public final boolean e() {
-        TL_account.simBindState simbindstate = this.c;
-        if (!getMessagesController().r4.C.f) {
-            if (simbindstate == null || !simbindstate.required) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public final void h(String str, String str2, String str3) {
-        m3b m3bVar = this.R;
-        if (!m3bVar.f()) {
+        h3b h3bVar = this.Q;
+        if (h3bVar == null) {
             return;
         }
-        TL_account.inputSimBindDiagnosticEvent j = j(str);
-        j.ui_event = str2;
-        j.correlation_id = str3;
-        m3bVar.a(j);
-    }
-
-    public final void i(String str, String str2) {
-        if (!this.R.f()) {
-            return;
-        }
-        TL_account.inputSimBindDiagnosticEvent j = j("bind");
-        j.correlation_id = str2;
-        j.code_entry = str;
-        if (!"none".equals(str)) {
-            if (!SmsReceiver.d) {
-                j.retriever_result = "not_started";
-            } else {
-                j.retriever_result = SmsReceiver.b;
-                j.retriever_error = SmsReceiver.c;
-            }
-        }
-        this.R.a(j);
-    }
-
-    public final TL_account.inputSimBindDiagnosticEvent j(String str) {
-        String str2;
-        boolean z;
-        int i;
-        int i2;
-        String str3;
-        boolean z2;
-        Network network;
-        NetworkCapabilities networkCapabilities;
-        Context context = a.b;
-        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = new TL_account.inputSimBindDiagnosticEvent();
-        inputsimbinddiagnosticevent.event_id = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
-        inputsimbinddiagnosticevent.trigger = str;
-        String str4 = "other";
-        TL_account.inputSimInfo inputsiminfo = null;
-        try {
-            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
-            if (connectivityManager != null) {
-                network = connectivityManager.getActiveNetwork();
-            } else {
-                network = null;
-            }
-            if (network != null) {
-                networkCapabilities = connectivityManager.getNetworkCapabilities(network);
-            } else {
-                networkCapabilities = null;
-            }
-        } catch (Throwable unused) {
-        }
-        if (networkCapabilities == null) {
-            str2 = "offline";
-        } else if (!networkCapabilities.hasTransport(1) && !networkCapabilities.hasTransport(3)) {
-            if (networkCapabilities.hasTransport(0)) {
-                str2 = "cellular";
-            }
-            str2 = "other";
-        } else {
-            str2 = "wifi";
-        }
-        inputsimbinddiagnosticevent.network = str2;
-        inputsimbinddiagnosticevent.client_date = (int) (System.currentTimeMillis() / 1000);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        od8 e = n3b.e(context);
-        int[] iArr = new int[1];
-        inputsimbinddiagnosticevent.subscriptions = n3b.f(context, iArr);
-        inputsimbinddiagnosticevent.check_duration_ms = (int) Math.min(3600000L, SystemClock.elapsedRealtime() - elapsedRealtime);
-        inputsimbinddiagnosticevent.active_subscription_count = iArr[0];
-        inputsimbinddiagnosticevent.flags |= 10;
-        TL_account.simBindState simbindstate = this.c;
-        if (simbindstate != null && simbindstate.bound && simbindstate.primary) {
-            byte b = e.b;
-            if (b != 1) {
-                if (b == 2) {
-                    str4 = "no_subscription";
-                }
-            } else if (((int[]) e.c).length == 0) {
-                if (Build.VERSION.SDK_INT < 29 && context.checkSelfPermission("android.permission.READ_PHONE_STATE") != 0) {
-                    str4 = "permission_missing";
-                }
-            } else {
-                int i3 = this.d;
-                str4 = i3 <= 0 ? "bound_missing" : e.b(i3) ? "bound_ready" : "different_subscription";
-            }
-            inputsimbinddiagnosticevent.reason = str4;
-            int i4 = this.d;
-            if (i4 > 0 && ((int[]) e.c).length > 0 && !e.b(i4)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            inputsimbinddiagnosticevent.sim_changed = z2;
-        }
-        byte b2 = e.b;
-        if (b2 == 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        inputsimbinddiagnosticevent.sim_present = z;
-        if (b2 == 1) {
-            TL_account.inputSimInfo inputsiminfo2 = new TL_account.inputSimInfo();
-            int i5 = this.d;
-            if (i5 > 0 && e.b(i5)) {
-                i2 = this.d;
-            } else {
-                i2 = -1;
-            }
-            if (i2 < 0) {
-                int[] iArr2 = (int[]) e.c;
-                if (iArr2.length == 1) {
-                    i2 = iArr2[0];
-                }
-            }
-            if (i2 > 0) {
-                inputsiminfo2.subscription_id = i2;
-                inputsiminfo2.flags |= 1;
-            } else if (((int[]) e.c).length > 1) {
-                inputsiminfo2.ambiguous = true;
-            }
-            if (i2 > 0) {
-                int i6 = 0;
-                while (true) {
-                    int[] iArr3 = (int[]) e.c;
-                    if (i6 < iArr3.length) {
-                        if (iArr3[i6] == i2) {
-                            str3 = ((String[]) e.d)[i6];
-                            break;
-                        }
-                        i6++;
+        float b0 = h3bVar.b0();
+        this.Q.getClass();
+        if (!Float.isNaN(b0) && !Float.isInfinite(b0) && b0 >= 0.0f) {
+            if (this.j0 && (b0 != this.b0 || 0.0f != this.c0)) {
+                float p = p();
+                if (!Float.isInfinite(p)) {
+                    float f = this.b0;
+                    if (p > 0.5f + f && p >= b0) {
+                        z = false;
                     } else {
-                        str3 = null;
-                        break;
+                        z = true;
+                    }
+                    if (z && b0 != f) {
+                        this.k0 = true;
+                    }
+                    if (this.h0) {
+                        yu7 yu7Var = this.H;
+                        float f2 = yu7Var.e;
+                        if (z) {
+                            p = b0;
+                        }
+                        i3b i3bVar = this.S;
+                        yu7Var.a(p, i3bVar.g(i3bVar.i(this.O)), b0, 0.0f);
+                        yu7Var.e = Math.max(0.0f, Math.min(1.0f, f2));
+                        this.w.invalidate();
                     }
                 }
-            } else {
-                str3 = (String) e.e;
             }
-            inputsiminfo2.carrier = str3;
-            if ((inputsiminfo2.flags & 1) != 0 || inputsiminfo2.ambiguous || !TextUtils.isEmpty(str3)) {
-                inputsiminfo = inputsiminfo2;
-            }
-            inputsimbinddiagnosticevent.sim = inputsiminfo;
-        }
-        int i7 = this.d;
-        if (i7 > 0) {
-            inputsimbinddiagnosticevent.local_bound_subscription_id = i7;
-            inputsimbinddiagnosticevent.flags |= 64;
-        }
-        if (simbindstate != null && (i = this.T) > 0) {
-            inputsimbinddiagnosticevent.cached_state_age_seconds = Math.max(0, Math.min(31536000, inputsimbinddiagnosticevent.client_date - i));
-            inputsimbinddiagnosticevent.flags |= 512;
-        }
-        inputsimbinddiagnosticevent.last_server_outcome = this.S;
-        return inputsimbinddiagnosticevent;
-    }
-
-    public final void k(TL_account.inputSimStatus inputsimstatus, String str) {
-        ArrayList arrayList = this.f;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (str.equals(C((TL_account.inputSimStatus) arrayList.get(size)))) {
-                arrayList.remove(size);
-            }
-        }
-        arrayList.add(inputsimstatus);
-        while (arrayList.size() > 8) {
-            arrayList.remove(0);
-        }
-    }
-
-    public final void l(int i, cxc cxcVar) {
-        this.V = false;
-        if (i != 0) {
-            h("recovery", "stuck", this.U);
-        }
-        cn.g3(new iz1(cxcVar, i, (byte) 5));
-    }
-
-    public final void m() {
-        int currentTime;
-        if (!this.y) {
-            ArrayList arrayList = this.f;
-            if (!arrayList.isEmpty() && (currentTime = getConnectionsManager().getCurrentTime()) >= this.s && currentTime >= this.w) {
-                this.y = true;
-                TL_account.inputSimStatus inputsimstatus = (TL_account.inputSimStatus) arrayList.get(0);
-                TLMethod_account_reportSimStatus tLMethod_account_reportSimStatus = new TLMethod_account_reportSimStatus();
-                tLMethod_account_reportSimStatus.status = inputsimstatus;
-                getConnectionsManager().sendRequest(tLMethod_account_reportSimStatus, new ao7(this, inputsimstatus, (byte) 29), 2);
-            }
-        }
-    }
-
-    public final boolean p() {
-        TL_account.simBindState simbindstate = this.c;
-        if (simbindstate != null && simbindstate.limited && !this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean q(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            for (String str2 : getMessagesController().r4.E.f) {
-                if (!str2.isEmpty() && str.startsWith(str2)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean r() {
-        TL_account.simBindState simbindstate = this.c;
-        if (simbindstate != null && simbindstate.bound && simbindstate.primary) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean s() {
-        TL_account.simBindState simbindstate = this.c;
-        if (simbindstate != null && simbindstate.bound && !simbindstate.primary) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void u(f3b f3bVar) {
-        Utilities.d.b(new yka(this, f3bVar, (byte) 21));
-    }
-
-    public final void v(String str) {
-        if (e41.a) {
-            rk4.b("simbind" + this.currentAccount + ": " + str);
-        }
-    }
-
-    public final synchronized long w() {
-        long currentTimeMillis;
-        long j = this.e;
-        if (j > 0) {
-            currentTimeMillis = j + 1;
-        } else {
-            currentTimeMillis = System.currentTimeMillis();
-        }
-        TL_account.simBindState simbindstate = this.c;
-        if (simbindstate != null) {
-            long j2 = simbindstate.last_seq;
-            if (j2 > 0 && j2 + 1 > currentTimeMillis) {
-                currentTimeMillis = j2 + 1;
-            }
-        }
-        this.e = currentTimeMillis;
-        z().edit().putLong("simb_seq", this.e).commit();
-        return currentTimeMillis;
-    }
-
-    public final void x() {
-        Utilities.d.b(new f3b(this, (byte) 11));
-    }
-
-    public final void y() {
-        if (!p() && B() < 0) {
+            this.b0 = b0;
+            this.c0 = 0.0f;
+            this.j0 = true;
             return;
         }
-        cn.g3(new f3b(this, (byte) 5));
+        po6.j("Require finite 0 <= commonHiddenTop <= tabsPinnedTop");
     }
 
-    public final SharedPreferences z() {
-        return cq7.w1(this.currentAccount).d4;
+    public final void a() {
+        g3b g3bVar;
+        f("ALIGN_BOUNDARY", this.I, 0, 0, true);
+        if (this.I != null && (g3bVar = this.R) != null && this.Q != null) {
+            int b = g3bVar.b();
+            ap9 layoutManager = this.I.getLayoutManager();
+            if (b != -1 && (layoutManager instanceof xh6)) {
+                D();
+                ((xh6) layoutManager).g1(b, (Math.round(this.b0) - this.I.getTop()) - this.I.getPaddingTop());
+                this.k0 = true;
+                requestLayout();
+            }
+        }
+    }
+
+    public final void b(RecyclerView recyclerView) {
+        int i;
+        if (this.Q != null && recyclerView != null) {
+            D();
+            View view = this.N;
+            if (view == null) {
+                i = 0;
+            } else {
+                int height = view.getHeight();
+                View view2 = this.N;
+                if (height > 0) {
+                    i = view2.getHeight();
+                } else {
+                    i = view2.getLayoutParams().height;
+                }
+            }
+            setBleed(recyclerView);
+            w(recyclerView, Math.max(0, i) + Math.round(this.b0) + this.W, this.Q.f0() + this.a0);
+            if (!recyclerView.isNestedScrollingEnabled()) {
+                recyclerView.setNestedScrollingEnabled(true);
+            }
+        }
+    }
+
+    public final boolean c() {
+        fpe fpeVar = this.L;
+        if (fpeVar != null && fpeVar.getCurrentView() != null && !Float.isInfinite(p()) && this.f0 < getHeight()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d(android.graphics.Canvas r6, android.graphics.RectF r7, defpackage.j3b r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3b.d(android.graphics.Canvas, android.graphics.RectF, j3b):void");
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        k3b k3bVar;
+        String str;
+        if (motionEvent.getActionMasked() == 0) {
+            if (this.a) {
+                this.n++;
+                this.e = 0L;
+                k3bVar = this;
+                k3bVar.f("TOUCH_DOWN", null, 0, 0, true);
+            } else {
+                k3bVar = this;
+            }
+            k3bVar.B();
+        } else {
+            k3bVar = this;
+            if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+                if (motionEvent.getActionMasked() == 1) {
+                    str = "TOUCH_UP";
+                } else {
+                    str = "TOUCH_CANCEL";
+                }
+                k3bVar.f(str, null, 0, 0, true);
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final void e(String str, View view, int i, int i2) {
+        String str2;
+        if (this.a) {
+            long uptimeMillis = SystemClock.uptimeMillis();
+            if (uptimeMillis - this.e < 250) {
+                return;
+            }
+            this.e = uptimeMillis;
+            if (i2 == 0) {
+                str2 = "_TOUCH";
+            } else {
+                str2 = "_NON_TOUCH";
+            }
+            f(str.concat(str2), view, i, i, true);
+        }
+    }
+
+    public final void f(String str, View view, int i, int i2, boolean z) {
+        View view2;
+        View view3;
+        long j;
+        int b;
+        ap9 layoutManager;
+        int top;
+        int height;
+        float f;
+        i3b i3bVar;
+        if (this.a) {
+            long uptimeMillis = SystemClock.uptimeMillis();
+            if (!z) {
+                if (uptimeMillis - this.d < 250) {
+                    return;
+                }
+                this.d = uptimeMillis;
+            }
+            fpe fpeVar = this.L;
+            int i3 = 0;
+            View view4 = null;
+            if (fpeVar == null) {
+                view2 = null;
+            } else {
+                view2 = fpeVar.getViewPages()[0];
+            }
+            fpe fpeVar2 = this.L;
+            if (fpeVar2 == null) {
+                view3 = null;
+            } else {
+                view3 = fpeVar2.getViewPages()[1];
+            }
+            StringBuilder sb = new StringBuilder("root=");
+            sb.append(Integer.toHexString(System.identityHashCode(this)));
+            sb.append(" gesture=");
+            sb.append(this.n);
+            sb.append(" transition=");
+            sb.append(this.r);
+            sb.append(" event=");
+            sb.append(str);
+            sb.append(" target=");
+            sb.append(h(view));
+            sb.append(" dy=");
+            sb.append(i);
+            sb.append(" used=");
+            sb.append(i2);
+            sb.append(" transitioning=");
+            sb.append(this.h0);
+            sb.append(" progress=");
+            sb.append(this.H.e);
+            sb.append(" ageMs=");
+            long j2 = 0;
+            if (this.h0) {
+                j = uptimeMillis - this.f;
+            } else {
+                j = 0;
+            }
+            sb.append(j);
+            sb.append(" unchangedMs=");
+            if (this.h0) {
+                j2 = uptimeMillis - this.h;
+            }
+            sb.append(j2);
+            sb.append(" depth=");
+            sb.append(this.U);
+            sb.append(" updating=");
+            sb.append(this.g0);
+            sb.append(" callback=");
+            sb.append(h(this.T));
+            sb.append(" common=");
+            sb.append(h(this.I));
+            sb.append(" active=");
+            sb.append(h(this.J));
+            sb.append(" current=");
+            sb.append(h(view2));
+            sb.append(" other=");
+            sb.append(h(view3));
+            sb.append(" source=");
+            sb.append(h(this.O));
+            sb.append(" incoming=");
+            sb.append(h(this.P));
+            sb.append(" boundary=");
+            sb.append(p());
+            sb.append(" pin=");
+            sb.append(this.b0);
+            sb.append(" tail=");
+            sb.append(this.e0);
+            sb.append(" alignPending=");
+            sb.append(this.k0);
+            g3b g3bVar = this.R;
+            int i4 = -1;
+            if (g3bVar == null) {
+                b = -1;
+            } else {
+                b = g3bVar.b();
+            }
+            oo9 oo9Var = this.I;
+            if (oo9Var == null) {
+                layoutManager = null;
+            } else {
+                layoutManager = oo9Var.getLayoutManager();
+            }
+            if (layoutManager != null && b != -1) {
+                view4 = layoutManager.m(b);
+            }
+            StringBuilder l = ayb.l(b, " row=", " anchor=");
+            l.append(h(view4));
+            l.append(" anchorTop=");
+            if (view4 == null) {
+                top = 0;
+            } else {
+                top = view4.getTop();
+            }
+            l.append(top);
+            l.append(" anchorHeight=");
+            if (view4 == null) {
+                height = 0;
+            } else {
+                height = view4.getHeight();
+            }
+            l.append(height);
+            l.append(" decoratedTop=");
+            if (view4 != null) {
+                layoutManager.getClass();
+                i3 = ap9.y(view4);
+            }
+            l.append(i3);
+            l.append(" adapterPosition=");
+            if (view4 != null) {
+                this.I.getClass();
+                i4 = RecyclerView.U(view4);
+            }
+            l.append(i4);
+            l.append(" pageOffset=");
+            RecyclerView recyclerView = this.J;
+            if (recyclerView != null && (i3bVar = this.S) != null) {
+                f = i3bVar.g(recyclerView);
+            } else {
+                f = 0.0f;
+            }
+            l.append(f);
+            l.append(" tabsTop=");
+            l.append(this.f0);
+            l.append(" draw=");
+            l.append(this.c);
+            sb.append(l.toString());
+            Log.d("SiblingScroll", sb.toString());
+        }
+    }
+
+    public final void g(String str) {
+        f(str, this.L, 0, 0, true);
+    }
+
+    public int getBottomBleed() {
+        return this.a0;
+    }
+
+    @Override
+    public int getNestedScrollAxes() {
+        return this.x.b();
+    }
+
+    public float getTabsTop() {
+        return this.f0;
+    }
+
+    public int getTopBleed() {
+        return this.W;
+    }
+
+    public final void i(String str) {
+        k3b k3bVar;
+        if (this.a) {
+            k3bVar = this;
+            k3bVar.f("TRANSITION_END_".concat(str), null, 0, 0, true);
+        } else {
+            k3bVar = this;
+        }
+        k3bVar.h0 = false;
+        k3bVar.P = null;
+        k3bVar.O = null;
+        k3bVar.w.invalidate();
+    }
+
+    @Override
+    public final void k(int i, View view) {
+        String str;
+        if (i == 0) {
+            str = "NESTED_STOP_TOUCH";
+        } else {
+            str = "NESTED_STOP_NON_TOUCH";
+        }
+        f(str, view, 0, 0, true);
+        ai9 ai9Var = this.x;
+        if (i == 1) {
+            ai9Var.c = 0;
+        } else {
+            ai9Var.b = 0;
+        }
+    }
+
+    @Override
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        oo9 oo9Var;
+        boolean z;
+        if (this.U == 0 && (view == (oo9Var = this.I) || view == this.J)) {
+            if (this.h0) {
+                e("POST_BLOCKED", view, i4, i5);
+                iArr[1] = iArr[1] + i4;
+                return;
+            }
+            this.T = view;
+            try {
+                g9a g9aVar = this.m0;
+                int i6 = 0;
+                if (view == oo9Var) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z && i2 > 0 && i4 > 0) {
+                    k3b k3bVar = (k3b) g9aVar.b;
+                    g3b g3bVar = k3bVar.R;
+                    if (g3bVar != null && g3bVar.b() != -1) {
+                        i6 = k3bVar.u(k3bVar.J, i4);
+                    }
+                } else if (!z && i4 < 0) {
+                    k3b k3bVar2 = (k3b) g9aVar.b;
+                    i6 = k3bVar2.u(k3bVar2.I, i4);
+                }
+                iArr[1] = iArr[1] + i6;
+                f("POST", view, i4, i6, false);
+                return;
+            } finally {
+                this.T = null;
+                C();
+            }
+        }
+        f("POST_IGNORED", view, i4, 0, false);
+    }
+
+    @Override
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+        int[] iArr = this.y;
+        iArr[1] = 0;
+        iArr[0] = 0;
+        l(view, i, i2, i3, i4, i5, iArr);
+    }
+
+    @Override
+    public final boolean n(View view, View view2, int i, int i2) {
+        boolean z;
+        String str;
+        boolean z2 = false;
+        if ((i & 2) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.U == 0 && z && (view2 == this.I || view2 == this.J)) {
+            z2 = true;
+        }
+        if (this.a) {
+            if (z2) {
+                str = "NESTED_START";
+            } else {
+                str = "NESTED_REJECT";
+            }
+            f(str + "_axes=" + i + "_type=" + i2, view2, 0, 0, true);
+        }
+        return z2;
+    }
+
+    public final boolean o(float r4, float r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3b.o(float, float):boolean");
+    }
+
+    @Override
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.o0);
+    }
+
+    @Override
+    public void onDetachedFromWindow() {
+        B();
+        getViewTreeObserver().removeOnPreDrawListener(this.o0);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        r(view, i, i2, iArr, 0);
+    }
+
+    @Override
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        m(view, i, i2, i3, i4, 0);
+    }
+
+    @Override
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        q(view, view2, i, 0);
+    }
+
+    @Override
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        return n(view, view2, i, 0);
+    }
+
+    @Override
+    public final void onStopNestedScroll(View view) {
+        k(0, view);
+    }
+
+    public final float p() {
+        View m;
+        oo9 oo9Var = this.I;
+        if (oo9Var != null && this.R != null && oo9Var.getLayoutManager() != null) {
+            ap9 layoutManager = this.I.getLayoutManager();
+            int b = this.R.b();
+            if (b != -1 && (m = layoutManager.m(b)) != null) {
+                return (ap9.y(m) + this.I.getTop()) - ((ViewGroup.MarginLayoutParams) ((bp9) m.getLayoutParams())).topMargin;
+            }
+            return Float.POSITIVE_INFINITY;
+        }
+        return Float.POSITIVE_INFINITY;
+    }
+
+    @Override
+    public final void q(View view, View view2, int i, int i2) {
+        ai9 ai9Var = this.x;
+        if (i2 == 1) {
+            ai9Var.c = i;
+        } else {
+            ai9Var.b = i;
+        }
+    }
+
+    @Override
+    public final void r(android.view.View r12, int r13, int r14, int[] r15, int r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3b.r(android.view.View, int, int, int[], int):void");
+    }
+
+    public final void s() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k3b.s():void");
+    }
+
+    public void setCommonInsetsManagedExternally(boolean z) {
+        if (this.l0 == z) {
+            return;
+        }
+        this.l0 = z;
+        C();
+        requestLayout();
+    }
+
+    public void setDebugLoggingEnabled(boolean z) {
+        this.a = z;
+        if (z) {
+            this.d = 0L;
+            this.e = 0L;
+            long uptimeMillis = SystemClock.uptimeMillis();
+            this.f = uptimeMillis;
+            this.h = uptimeMillis;
+            f("DEBUG_ENABLED", null, 0, 0, true);
+        }
+    }
+
+    public void setGeometry(h3b h3bVar) {
+        this.Q = h3bVar;
+        requestLayout();
+        C();
+    }
+
+    public final void t() {
+        RecyclerView recyclerView;
+        fpe fpeVar = this.L;
+        if (fpeVar != null && this.S != null && fpeVar.getCurrentView() != null) {
+            recyclerView = this.S.i(this.L.getCurrentView());
+        } else {
+            recyclerView = null;
+        }
+        RecyclerView recyclerView2 = recyclerView;
+        if (recyclerView2 != this.J) {
+            f("ACTIVE_CHANGE", recyclerView2, 0, 0, true);
+            RecyclerView recyclerView3 = this.J;
+            bk7 bk7Var = this.n0;
+            if (recyclerView3 != null) {
+                recyclerView3.I0();
+                this.J.w0(bk7Var);
+            }
+            this.J = recyclerView2;
+            if (recyclerView2 != null) {
+                recyclerView2.l(bk7Var);
+            }
+        }
+    }
+
+    public final int u(RecyclerView recyclerView, int i) {
+        int min;
+        String str;
+        if (recyclerView != null && i != 0) {
+            if (recyclerView != this.T) {
+                RecyclerView recyclerView2 = this.K;
+                int i2 = this.V;
+                this.K = recyclerView;
+                this.V = 0;
+                this.U++;
+                try {
+                    recyclerView.scrollBy(0, i);
+                    int i3 = this.V;
+                    if (i > 0) {
+                        min = Math.max(0, Math.min(i, i3));
+                    } else {
+                        min = Math.min(0, Math.max(i, i3));
+                    }
+                    int i4 = min;
+                    if (i3 == 0) {
+                        str = "TRANSFER_ZERO";
+                    } else {
+                        str = "TRANSFER";
+                    }
+                    f(str, recyclerView, i, i4, false);
+                    return i4;
+                } finally {
+                    this.U--;
+                    this.K = recyclerView2;
+                    this.V = i2;
+                }
+            }
+            f("TRANSFER_REENTRY", recyclerView, i, 0, true);
+            dld.b("Reentrant scrollBy on nested source");
+            return 0;
+        }
+        if (i != 0) {
+            f("TRANSFER_NO_TARGET", recyclerView, i, 0, false);
+        }
+        return 0;
+    }
+
+    public final void v(oo9 oo9Var, g3b g3bVar) {
+        oo9 oo9Var2 = this.I;
+        af6 af6Var = this.w;
+        bk7 bk7Var = this.n0;
+        if (oo9Var2 != null) {
+            oo9Var2.I0();
+            this.I.w0(bk7Var);
+            af6Var.removeView(this.I);
+        }
+        this.I = oo9Var;
+        this.R = g3bVar;
+        af6Var.addView(oo9Var, new FrameLayout.LayoutParams(-1, -1));
+        oo9Var.l(bk7Var);
+        oo9Var.setNestedScrollingEnabled(true);
+        C();
+    }
+
+    public final void x(View view, float f) {
+        if (view == null) {
+            return;
+        }
+        RecyclerView i = this.S.i(view);
+        float f2 = this.b0;
+        i.setTranslationY((f + f2) - Math.round(f2));
+    }
+
+    public final void y(View view, fpe fpeVar, i3b i3bVar) {
+        View view2 = this.M;
+        if (view2 != null) {
+            removeView(view2);
+        }
+        this.M = view;
+        this.L = fpeVar;
+        this.S = i3bVar;
+        addView(view, 0, new FrameLayout.LayoutParams(-1, -1));
+        C();
+    }
+
+    public final void z(View view) {
+        View view2 = this.N;
+        if (view2 != null) {
+            removeView(view2);
+        }
+        this.N = view;
+        addView(view, new FrameLayout.LayoutParams(-1, -2, 48));
+        C();
     }
 }

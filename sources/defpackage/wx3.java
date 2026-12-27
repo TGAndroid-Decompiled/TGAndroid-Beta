@@ -1,99 +1,89 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import org.telegram.messenger.ImageReceiver;
-public abstract class wx3 {
-    public static final Rect a = new Rect();
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+public final class wx3 implements Parcelable {
+    public static final Parcelable.Creator<wx3> CREATOR = new a61((byte) 16);
+    public int a;
+    public final UUID b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
-        float O = f3 / cn.O(72.0f);
-        d(drawable, cn.O(9.66f) + (f - cn.O(36.0f)), cn.O(4.66f) + (f2 - cn.O(36.0f)), 53);
-        canvas.save();
-        canvas.scale(O, O, f, f2);
-        drawable.draw(canvas);
-        canvas.restore();
+    public wx3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
+        this.c = parcel.readString();
+        String readString = parcel.readString();
+        String str = ghe.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
     }
 
-    public static void b(Canvas canvas, Drawable drawable, float f) {
-        if (drawable != null && f != 0.0f) {
-            if (f == 1.0f) {
-                drawable.draw(canvas);
-                return;
-            }
-            canvas.save();
-            canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
-            drawable.draw(canvas);
-            canvas.restore();
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = l81.b;
+        UUID uuid3 = this.b;
+        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
+            return false;
         }
+        return true;
     }
 
-    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
-        int round;
-        int round2;
-        int i4 = i3 & 7;
-        if (i4 != 3) {
-            if (i4 != 5) {
-                round = Math.round(f - (i / 2.0f));
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wx3)) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        wx3 wx3Var = (wx3) obj;
+        if (!Objects.equals(this.c, wx3Var.c) || !Objects.equals(this.d, wx3Var.d) || !Objects.equals(this.b, wx3Var.b) || !Arrays.equals(this.e, wx3Var.e)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = this.a;
+        if (i == 0) {
+            int hashCode2 = this.b.hashCode() * 31;
+            String str = this.c;
+            if (str == null) {
+                hashCode = 0;
             } else {
-                round = Math.round(f - i);
+                hashCode = str.hashCode();
             }
-        } else {
-            round = Math.round(f);
+            int hashCode3 = Arrays.hashCode(this.e) + sw2.k((hashCode2 + hashCode) * 31, 31, this.d);
+            this.a = hashCode3;
+            return hashCode3;
         }
-        int i5 = i3 & 112;
-        if (i5 != 48) {
-            if (i5 != 80) {
-                round2 = Math.round(f2 - (i2 / 2.0f));
-            } else {
-                round2 = Math.round(f2 - i2);
-            }
-        } else {
-            round2 = Math.round(f2);
-        }
-        rect.set(round, round2, i + round, i2 + round2);
+        return i;
     }
 
-    public static void d(Drawable drawable, float f, float f2, int i) {
-        if (drawable == null) {
-            return;
-        }
-        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
+        parcel.writeString(this.c);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
     }
 
-    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
-        if (drawable != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, i3);
-            drawable.setBounds(rect);
-        }
-    }
-
-    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
-        if (imageReceiver != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, 17);
-            imageReceiver.i0(rect);
-        }
-    }
-
-    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
-        Rect rect = a;
-        if (drawable.getPadding(rect)) {
-            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
-        } else {
-            drawable.setBounds(i, i2, i3, i4);
-        }
-    }
-
-    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
-        Rect rect2 = a;
-        if (ninePatchDrawable.getPadding(rect2)) {
-            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
-        } else {
-            ninePatchDrawable.setBounds(rect);
-        }
+    public wx3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
+        this.c = str;
+        str2.getClass();
+        this.d = vt7.n(str2);
+        this.e = bArr;
     }
 }

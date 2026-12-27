@@ -1,17 +1,12 @@
 package defpackage;
-public final class z0f implements k68 {
-    public static final z0f a = new Object();
+public final class z0f {
+    public final String a;
+    public final boolean b;
+    public final a1f c;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public z0f(b1f b1fVar, String str, boolean z, a1f a1fVar) {
+        this.a = str;
+        this.b = z;
+        this.c = new a1f(b1fVar, a1fVar, a1fVar.a, true);
     }
 }

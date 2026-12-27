@@ -1,17 +1,12 @@
 package defpackage;
-public enum ss7 implements dd9 {
-    UNKNOWN_EVENT(0),
-    MESSAGE_DELIVERED(1),
-    MESSAGE_OPEN(2);
-    
-    public final byte a;
+public final class ss7 {
+    public int a;
+    public int b;
+    public final int c;
 
-    ss7(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public ss7(int i, int i2, int i3) {
+        this.c = i;
+        this.a = i2;
+        this.b = i3;
     }
 }

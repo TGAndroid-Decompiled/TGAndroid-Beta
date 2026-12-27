@@ -1,62 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import j$.util.DesugarCollections;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLRPC;
 public final class wfe {
-    public static final pr6 j = new pr6("ConnectivityMonitor", null);
-    public final q3g a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final pfe b = new pfe(this);
+    public static final wfe[] f = new wfe[4];
+    public final int a;
+    public final LongSparseLongArray b = new LongSparseLongArray();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final vfe e = new vfe(this);
 
-    public wfe(Context context, q3g q3gVar) {
-        this.a = q3gVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    public wfe(int i) {
+        this.a = i;
     }
 
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d != null && this.e != null) {
-                j.b("a new network is available", new Object[0]);
-                if (this.d.containsKey(network)) {
-                    this.e.remove(network);
+    public final void a(oo9 oo9Var) {
+        long j;
+        TLRPC.UserStatus userStatus;
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        for (int i = 0; i < oo9Var.getChildCount(); i++) {
+            View childAt = oo9Var.getChildAt(i);
+            if (childAt instanceof vl3) {
+                j = ((vl3) childAt).getDialogId();
+            } else if (childAt instanceof jfe) {
+                j = ((jfe) childAt).getDialogId();
+            } else {
+                j = 0;
+            }
+            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            LongSparseLongArray longSparseLongArray = this.b;
+            int i3 = this.a;
+            if (i2 > 0) {
+                TLRPC.User b2 = kq7.w1(i3).b2(Long.valueOf(j));
+                if (b2 != null && !b2.bot && !b2.self && !b2.contact && (userStatus = b2.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
+                    longSparseLongArray.put(j, currentTimeMillis);
+                    arrayList.add(Long.valueOf(j));
                 }
-                this.d.put(network, linkProperties);
-                this.e.add(network);
-                b();
+            } else {
+                TLRPC.Chat O0 = kq7.w1(i3).O0(Long.valueOf(-j));
+                if (yg2.T(O0) && !yg2.p0(O0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
+                    longSparseLongArray.put(j, currentTimeMillis);
+                    arrayList.add(Long.valueOf(j));
+                }
             }
         }
-    }
-
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            for (Object obj : this.i) {
-                if (obj == null) {
-                    if (!this.a.a.isShutdown()) {
-                        this.a.execute(new w3e(this, (byte) 2));
-                    }
-                } else {
-                    throw new ClassCastException();
-                }
-            }
+        if (!arrayList.isEmpty()) {
+            this.d.addAll(arrayList);
+            vfe vfeVar = this.e;
+            an.r(vfeVar);
+            an.i3(vfeVar, 300L);
         }
     }
 }

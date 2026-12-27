@@ -1,26 +1,17 @@
 package defpackage;
-public final class c4g extends y2g implements Runnable {
-    public final Runnable n;
+public final class c4g implements t68 {
+    public static final c4g a = new Object();
 
-    public c4g(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final String a() {
-        return jz6.n("task=[", this.n.toString(), "]");
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (y2g.f.f(this, null, new r2g(e))) {
-                y2g.g(this);
-            }
-            throw e;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,47 +1,26 @@
 package defpackage;
+public final class p33 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
-public final class p33 {
-    public final sb3 a;
-    public final ma7 b;
-
-    public p33(sb3 sb3Var, yl4 yl4Var) {
-        this.a = sb3Var;
-        this.b = new ma7(yl4Var);
+    public p33(qi4 qi4Var, vq7 vq7Var, String str) {
+        this.a = (byte) 23;
+        this.b = qi4Var;
+        this.d = vq7Var;
+        this.c = str;
     }
 
-    public final String a(String str) {
-        String substring;
-        ma7 ma7Var = this.b;
-        synchronized (ma7Var) {
-            if (Objects.equals((String) ma7Var.c, str)) {
-                return (String) ma7Var.d;
-            }
-            o33 o33Var = ma7.n;
-            File file = new File((File) ((yl4) ma7Var.b).d, str);
-            file.mkdirs();
-            List e = yl4.e(file.listFiles(o33Var));
-            if (e.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(e, ma7.r)).getName().substring(4);
-            }
-            return substring;
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p33.run():void");
     }
 
-    public final void b(String str) {
-        ma7 ma7Var = this.b;
-        synchronized (ma7Var) {
-            if (!Objects.equals((String) ma7Var.c, str)) {
-                ma7.k0((yl4) ma7Var.b, str, (String) ma7Var.d);
-                ma7Var.c = str;
-            }
-        }
+    public p33(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

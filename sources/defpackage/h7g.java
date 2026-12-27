@@ -1,172 +1,24 @@
 package defpackage;
+public final class h7g implements t68 {
+    public static final h7g a = new Object();
+    public static final cj4 b = new cj4("durationMs", w50.o(ayb.o(ijf.class, new hif(1))));
+    public static final cj4 c = new cj4("imageSource", w50.o(ayb.o(ijf.class, new hif(2))));
+    public static final cj4 d = new cj4("imageFormat", w50.o(ayb.o(ijf.class, new hif(3))));
+    public static final cj4 e = new cj4("imageByteSize", w50.o(ayb.o(ijf.class, new hif(4))));
+    public static final cj4 f = new cj4("imageWidth", w50.o(ayb.o(ijf.class, new hif(5))));
+    public static final cj4 g = new cj4("imageHeight", w50.o(ayb.o(ijf.class, new hif(6))));
+    public static final cj4 h = new cj4("rotationDegrees", w50.o(ayb.o(ijf.class, new hif(7))));
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-public abstract class h7g {
-    public static final char[] a;
-
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            b(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                sb.append(ayf.a(new a5g(((String) obj).getBytes(h6g.a))));
-                sb.append('\"');
-            } else if (obj instanceof a5g) {
-                sb.append(": \"");
-                sb.append(ayf.a((a5g) obj));
-                sb.append('\"');
-            } else if (obj instanceof y5g) {
-                sb.append(" {");
-                c((y5g) obj, sb, i + 2);
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                int i3 = i + 2;
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                a(sb, i3, "key", entry2.getKey());
-                a(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
-        }
-    }
-
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void c(y5g y5gVar, StringBuilder sb, int i) {
-        int i2;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = y5gVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                a(sb, i, substring.substring(0, substring.length() - 4), y5g.c(method2, y5gVar, new Object[0]));
-            } else if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), y5g.c(method, y5gVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object c = y5g.c(method4, y5gVar, new Object[0]);
-                    if (method5 == null) {
-                        if (c instanceof Boolean) {
-                            if (!((Boolean) c).booleanValue()) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Integer) {
-                            if (((Integer) c).intValue() == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Float) {
-                            if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else if (c instanceof Double) {
-                            if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        } else {
-                            if (c instanceof String) {
-                                equals = c.equals("");
-                            } else if (c instanceof a5g) {
-                                equals = c.equals(a5g.c);
-                            } else if (c instanceof m4g) {
-                                if (c == ((y5g) ((y5g) ((m4g) c)).h(6, null))) {
-                                }
-                                a(sb, i, substring, c);
-                            } else {
-                                if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
-                                }
-                                a(sb, i, substring, c);
-                            }
-                            if (equals) {
-                            }
-                            a(sb, i, substring, c);
-                        }
-                    } else {
-                        if (!((Boolean) y5g.c(method5, y5gVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    }
-                }
-            }
-            i2 = 3;
-        }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        rwg rwgVar = (rwg) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, rwgVar.a);
+        u68Var.a(c, rwgVar.b);
+        u68Var.a(d, rwgVar.c);
+        u68Var.a(e, rwgVar.d);
+        u68Var.a(f, rwgVar.e);
+        u68Var.a(g, rwgVar.f);
+        u68Var.a(h, rwgVar.g);
     }
 }

@@ -1,17 +1,31 @@
 package defpackage;
 
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import org.telegram.messenger.a;
-public final class wt extends ConnectivityManager.NetworkCallback {
-    @Override
-    public final void onAvailable(Network network) {
-        a.r = -1;
+import android.os.Looper;
+public final class wt extends r8h {
+    public static volatile wt b;
+    public final mi3 a = new mi3();
+
+    public static wt a() {
+        if (b != null) {
+            return b;
+        }
+        synchronized (wt.class) {
+            if (b == null) {
+                b = new wt();
+            }
+        }
+        return b;
     }
 
-    @Override
-    public final void onCapabilitiesChanged(Network network, NetworkCapabilities networkCapabilities) {
-        a.r = -1;
+    public final void b(Runnable runnable) {
+        mi3 mi3Var = this.a;
+        if (mi3Var.c == null) {
+            synchronized (mi3Var.a) {
+                if (mi3Var.c == null) {
+                    mi3Var.c = mi3.a(Looper.getMainLooper());
+                }
+            }
+        }
+        mi3Var.c.post(runnable);
     }
 }

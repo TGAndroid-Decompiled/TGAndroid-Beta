@@ -1,125 +1,178 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class pc4 extends oc4 implements ik3 {
-    public final Executor c;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class pc4 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final byte[] d;
 
-    public pc4(Executor executor) {
-        this.c = executor;
-        if (executor instanceof ScheduledThreadPoolExecutor) {
-            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
-        }
+    public pc4(long j, byte[] bArr, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = bArr;
     }
 
-    @Override
-    public final yv3 a(long j, dcc dccVar, i23 i23Var) {
-        ScheduledExecutorService scheduledExecutorService;
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        if (executor instanceof ScheduledExecutorService) {
-            scheduledExecutorService = (ScheduledExecutorService) executor;
-        } else {
-            scheduledExecutorService = null;
-        }
-        if (scheduledExecutorService != null) {
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(dccVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                e86 e86Var = (e86) i23Var.get(zt7.b);
-                if (e86Var != null) {
-                    e86Var.cancel(cancellationException);
+    public static pc4 a(long j, ByteOrder byteOrder) {
+        long[] jArr = {j};
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[tc4.F[4]]);
+        wrap.order(byteOrder);
+        wrap.putInt((int) jArr[0]);
+        return new pc4(4, 1, wrap.array());
+    }
+
+    public static pc4 b(rc4 rc4Var, ByteOrder byteOrder) {
+        rc4[] rc4VarArr = {rc4Var};
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[tc4.F[5]]);
+        wrap.order(byteOrder);
+        rc4 rc4Var2 = rc4VarArr[0];
+        wrap.putInt((int) rc4Var2.a);
+        wrap.putInt((int) rc4Var2.b);
+        return new pc4(5, 1, wrap.array());
+    }
+
+    public static pc4 c(int i, ByteOrder byteOrder) {
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[tc4.F[3]]);
+        wrap.order(byteOrder);
+        wrap.putShort((short) new int[]{i}[0]);
+        return new pc4(3, 1, wrap.array());
+    }
+
+    public final double d(ByteOrder byteOrder) {
+        Serializable g = g(byteOrder);
+        if (g != null) {
+            if (g instanceof String) {
+                return Double.parseDouble((String) g);
+            }
+            if (g instanceof long[]) {
+                long[] jArr = (long[]) g;
+                if (jArr.length == 1) {
+                    return jArr[0];
                 }
-            }
-        }
-        if (scheduledFuture != null) {
-            return new xv3(scheduledFuture);
-        }
-        return sg3.w.a(j, dccVar, i23Var);
-    }
-
-    @Override
-    public final void b(long j, xd1 xd1Var) {
-        ScheduledExecutorService scheduledExecutorService;
-        Executor executor = this.c;
-        ScheduledFuture<?> scheduledFuture = null;
-        if (executor instanceof ScheduledExecutorService) {
-            scheduledExecutorService = (ScheduledExecutorService) executor;
-        } else {
-            scheduledExecutorService = null;
-        }
-        if (scheduledExecutorService != null) {
-            dde ddeVar = new dde(this, xd1Var, (byte) 8);
-            i23 i23Var = xd1Var.e;
-            try {
-                scheduledFuture = scheduledExecutorService.schedule(ddeVar, j, TimeUnit.MILLISECONDS);
-            } catch (RejectedExecutionException e) {
-                CancellationException cancellationException = new CancellationException("The task was rejected");
-                cancellationException.initCause(e);
-                e86 e86Var = (e86) i23Var.get(zt7.b);
-                if (e86Var != null) {
-                    e86Var.cancel(cancellationException);
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof int[]) {
+                int[] iArr = (int[]) g;
+                if (iArr.length == 1) {
+                    return iArr[0];
                 }
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof double[]) {
+                double[] dArr = (double[]) g;
+                if (dArr.length == 1) {
+                    return dArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof rc4[]) {
+                rc4[] rc4VarArr = (rc4[]) g;
+                if (rc4VarArr.length == 1) {
+                    rc4 rc4Var = rc4VarArr[0];
+                    return rc4Var.a / rc4Var.b;
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else {
+                throw new NumberFormatException("Couldn't find a double value");
             }
         }
-        if (scheduledFuture != null) {
-            xd1Var.v(new sd1(scheduledFuture, (byte) 0));
-        } else {
-            sg3.w.b(j, xd1Var);
-        }
+        throw new NumberFormatException("NULL can't be converted to a double value");
     }
 
-    @Override
-    public final void close() {
-        ExecutorService executorService;
-        Executor executor = this.c;
-        if (executor instanceof ExecutorService) {
-            executorService = (ExecutorService) executor;
-        } else {
-            executorService = null;
-        }
-        if (executorService != null) {
-            executorService.shutdown();
-        }
-    }
-
-    @Override
-    public final void d(i23 i23Var, Runnable runnable) {
-        try {
-            this.c.execute(runnable);
-        } catch (RejectedExecutionException e) {
-            CancellationException cancellationException = new CancellationException("The task was rejected");
-            cancellationException.initCause(e);
-            e86 e86Var = (e86) i23Var.get(zt7.b);
-            if (e86Var != null) {
-                e86Var.cancel(cancellationException);
+    public final int e(ByteOrder byteOrder) {
+        Serializable g = g(byteOrder);
+        if (g != null) {
+            if (g instanceof String) {
+                return Integer.parseInt((String) g);
             }
-            ki3 ki3Var = vv3.a;
-            ih3.c.d(i23Var, runnable);
+            if (g instanceof long[]) {
+                long[] jArr = (long[]) g;
+                if (jArr.length == 1) {
+                    return (int) jArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else if (g instanceof int[]) {
+                int[] iArr = (int[]) g;
+                if (iArr.length == 1) {
+                    return iArr[0];
+                }
+                throw new NumberFormatException("There are more than one component");
+            } else {
+                throw new NumberFormatException("Couldn't find a integer value");
+            }
         }
+        throw new NumberFormatException("NULL can't be converted to a integer value");
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof pc4) && ((pc4) obj).c == this.c) {
-            return true;
+    public final String f(ByteOrder byteOrder) {
+        Serializable g = g(byteOrder);
+        if (g != null) {
+            if (g instanceof String) {
+                return (String) g;
+            }
+            StringBuilder sb = new StringBuilder();
+            int i = 0;
+            if (g instanceof long[]) {
+                long[] jArr = (long[]) g;
+                while (i < jArr.length) {
+                    sb.append(jArr[i]);
+                    i++;
+                    if (i != jArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else if (g instanceof int[]) {
+                int[] iArr = (int[]) g;
+                while (i < iArr.length) {
+                    sb.append(iArr[i]);
+                    i++;
+                    if (i != iArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else if (g instanceof double[]) {
+                double[] dArr = (double[]) g;
+                while (i < dArr.length) {
+                    sb.append(dArr[i]);
+                    i++;
+                    if (i != dArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else if (g instanceof rc4[]) {
+                rc4[] rc4VarArr = (rc4[]) g;
+                while (i < rc4VarArr.length) {
+                    sb.append(rc4VarArr[i].a);
+                    sb.append('/');
+                    sb.append(rc4VarArr[i].b);
+                    i++;
+                    if (i != rc4VarArr.length) {
+                        sb.append(",");
+                    }
+                }
+                return sb.toString();
+            } else {
+                return null;
+            }
         }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        return System.identityHashCode(this.c);
+    public final java.io.Serializable g(java.nio.ByteOrder r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pc4.g(java.nio.ByteOrder):java.io.Serializable");
     }
 
-    @Override
     public final String toString() {
-        return this.c.toString();
+        StringBuilder sb = new StringBuilder("(");
+        sb.append(tc4.E[this.a]);
+        sb.append(", data length:");
+        return ayb.j(sb, this.d.length, ")");
+    }
+
+    public pc4(int i, int i2, byte[] bArr) {
+        this(-1L, bArr, i, i2);
     }
 }

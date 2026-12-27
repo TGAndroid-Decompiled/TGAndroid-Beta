@@ -9,21 +9,15 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getAuthorizations;
-import org.telegram.tlgen.TLMethod_account_getWebAuthorizations;
-import org.telegram.tlgen.TLMethod_account_resetAuthorization;
-import org.telegram.tlgen.TLMethod_account_resetWebAuthorization;
-import org.telegram.tlgen.TLMethod_account_resetWebAuthorizations;
-import org.telegram.tlgen.TLMethod_account_updateConnectedBot;
-import org.telegram.tlgen.TLMethod_auth_resetAuthorizations;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.SessionsActivity;
-public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28 {
+public class SessionsActivity extends org.telegram.ui.ActionBar.e implements a38 {
     public int H;
     public int I;
     public int J;
@@ -43,17 +37,17 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
     public int X;
     public int Y;
     public boolean Z;
-    public tsa a;
+    public mta a;
     public boolean a0;
-    public bda b;
-    public u39 b0;
-    public aa4 c;
+    public tda b;
+    public p49 b0;
+    public w94 c;
     public final ArrayList d;
     public final ArrayList e;
     public ArrayList f;
     public TLRPC.TL_authorization h;
     public boolean n;
-    public psa r;
+    public hta r;
     public int s;
     private int terminateAllSessionsRow;
     private int ttlRow;
@@ -73,68 +67,68 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(d7c.qj));
-        hashSet.add(Integer.valueOf(d7c.j7));
-        hashSet.add(Integer.valueOf(d7c.oj));
-        hashSet.add(Integer.valueOf(d7c.u6));
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.F6));
-        hashSet.add(Integer.valueOf(d7c.v6));
-        hashSet.add(Integer.valueOf(d7c.V6));
-        hashSet.add(Integer.valueOf(d7c.X6));
-        hashSet.add(Integer.valueOf(d7c.c6));
-        hashSet.add(Integer.valueOf(d7c.n8));
-        hashSet.add(Integer.valueOf(d7c.u8));
-        hashSet.add(Integer.valueOf(d7c.p8));
-        hashSet.add(Integer.valueOf(d7c.m8));
+        hashSet.add(Integer.valueOf(ord.qj));
+        hashSet.add(Integer.valueOf(ord.j7));
+        hashSet.add(Integer.valueOf(ord.oj));
+        hashSet.add(Integer.valueOf(ord.u6));
+        hashSet.add(Integer.valueOf(ord.A6));
+        hashSet.add(Integer.valueOf(ord.F6));
+        hashSet.add(Integer.valueOf(ord.v6));
+        hashSet.add(Integer.valueOf(ord.V6));
+        hashSet.add(Integer.valueOf(ord.X6));
+        hashSet.add(Integer.valueOf(ord.c6));
+        hashSet.add(Integer.valueOf(ord.n8));
+        hashSet.add(Integer.valueOf(ord.u8));
+        hashSet.add(Integer.valueOf(ord.p8));
+        hashSet.add(Integer.valueOf(ord.m8));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        new nt4(context, null).setIsSingleCell(true);
+        new it4(context, null).setIsSingleCell(true);
         this.simpleActionBar.setBackButtonImage(2131231249);
-        v3b v3bVar = this.simpleActionBar;
+        n4b n4bVar = this.simpleActionBar;
         boolean z = this.w;
         if (!z) {
-            v3bVar.setTitle(uo6.M0(2131751378, null));
+            n4bVar.setTitle(qo6.M0(2131751378, null));
         } else {
-            v3bVar.setTitle(uo6.M0(2131742257, null));
+            n4bVar.setTitle(qo6.M0(2131742257, null));
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new y39(this, (byte) 13));
-        dx5 dx5Var = this.parentLayout;
-        if (dx5Var != null && ((ActionBarLayout) dx5Var).X0) {
+        this.simpleActionBar.setActionBarMenuOnItemClick(new q49(this, (byte) 14));
+        yw5 yw5Var = this.parentLayout;
+        if (yw5Var != null && ((ActionBarLayout) yw5Var).X0) {
             this.simpleActionBar.setBackButtonImage(2131231250);
         }
-        this.a = new tsa(this, context);
+        this.a = new mta(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        aa4 aa4Var = new aa4(context, null);
-        this.c = aa4Var;
-        aa4Var.b();
-        bda bdaVar = new bda((byte) 3, context, this);
-        this.b = bdaVar;
-        bdaVar.z1();
-        this.b.setLayoutManager(new au((byte) 16, 1, false));
+        w94 w94Var = new w94(context, null);
+        this.c = w94Var;
+        w94Var.b();
+        tda tdaVar = new tda((byte) 3, context, this);
+        this.b = tdaVar;
+        tdaVar.z1();
+        this.b.setLayoutManager(new yt((byte) 16, 1, false));
         this.b.setSectionsDrawBackground(true);
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setEmptyView(this.c);
-        bda bdaVar2 = this.b;
-        bdaVar2.a2 = true;
-        bdaVar2.b2 = false;
-        frameLayout.addView(bdaVar2, eff.c(-1.0f, -1));
-        frameLayout.addView(this.c, eff.e(-1, -1, 17));
+        tda tdaVar2 = this.b;
+        tdaVar2.a2 = true;
+        tdaVar2.b2 = false;
+        frameLayout.addView(tdaVar2, tzg.c(-1.0f, -1));
+        frameLayout.addView(this.c, tzg.e(-1, -1, 17));
         this.b.setAdapter(this.a);
-        rh3 rh3Var = new rh3();
-        rh3Var.n(350L);
-        rh3Var.o(k93.h);
-        rh3Var.C = false;
-        this.b.setItemAnimator(rh3Var);
-        this.b.setOnItemClickListener(new nf9(this, (byte) 9));
+        lh3 lh3Var = new lh3();
+        lh3Var.n(350L);
+        lh3Var.o(d93.h);
+        lh3Var.C = false;
+        this.b.setItemAnimator(lh3Var);
+        this.b.setOnItemClickListener(new ig9(this, (byte) 9));
         if (!z) {
-            psa psaVar = new psa(this, context);
-            this.r = psaVar;
-            frameLayout.addView(psaVar, eff.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+            hta htaVar = new hta(this, context);
+            this.r = htaVar;
+            frameLayout.addView(htaVar, tzg.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         }
         z0();
         return this.fragmentView;
@@ -142,26 +136,26 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.w0) {
+        if (i == e38.w0) {
             x0(true);
         }
     }
 
     @Override
-    public final un9 getListViewForSimpleGlass() {
+    public final oo9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new h8c(this.b, 16, new Class[]{u5c.class, tr5.class, cra.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.X5));
-        arrayList.add(new h8c(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.b6));
-        int i = d7c.j7;
-        arrayList.add(new h8c(this.b, 262148, new Class[]{u5c.class}, new String[]{"textView"}, (Drawable[]) null, (g8c) null, i));
-        arrayList.add(new h8c(this.b, 262148, new Class[]{u5c.class}, new String[]{"textView"}, (Drawable[]) null, (g8c) null, d7c.k6));
-        arrayList.add(new h8c(this.b, 262144, new Class[]{cra.class}, new String[]{"onlineTextView"}, (Drawable[]) null, (g8c) null, d7c.C6));
-        arrayList.add(new h8c(this.r, 0, new Class[]{UndoView.class}, new String[]{"undoImageView"}, (Drawable[]) null, (g8c) null, i));
+        arrayList.add(new ssd(this.b, 16, new Class[]{fqd.class, or5.class, ura.class}, (Paint) null, (Drawable[]) null, (rsd) null, ord.X5));
+        arrayList.add(new ssd(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (rsd) null, ord.b6));
+        int i = ord.j7;
+        arrayList.add(new ssd(this.b, 262148, new Class[]{fqd.class}, new String[]{"textView"}, (Drawable[]) null, (rsd) null, i));
+        arrayList.add(new ssd(this.b, 262148, new Class[]{fqd.class}, new String[]{"textView"}, (Drawable[]) null, (rsd) null, ord.k6));
+        arrayList.add(new ssd(this.b, 262144, new Class[]{ura.class}, new String[]{"onlineTextView"}, (Drawable[]) null, (rsd) null, ord.C6));
+        arrayList.add(new ssd(this.r, 0, new Class[]{UndoView.class}, new String[]{"undoImageView"}, (Drawable[]) null, (rsd) null, i));
         return arrayList;
     }
 
@@ -172,9 +166,9 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
 
     @Override
     public final void onBecomeFullyHidden() {
-        psa psaVar = this.r;
-        if (psaVar != null) {
-            psaVar.d(0, true);
+        hta htaVar = this.r;
+        if (htaVar != null) {
+            htaVar.d(0, true);
         }
     }
 
@@ -184,32 +178,32 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
         z0();
         x0(false);
         if (!this.w) {
-            w61.a(this.currentAccount).c(new isa(this, (byte) 0));
+            s61.a(this.currentAccount).c(new ata(this, (byte) 0));
         }
-        v28.f(this.currentAccount).b(this, v28.w0);
+        e38.f(this.currentAccount).b(this, e38.w0);
         return true;
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        v28.f(this.currentAccount).n(this, v28.w0);
+        e38.f(this.currentAccount).n(this, e38.w0);
     }
 
     @Override
     public final void onInsets(int i, int i2, int i3, int i4) {
-        psa psaVar = this.r;
-        if (psaVar != null) {
-            psaVar.setTranslationY(-i4);
+        hta htaVar = this.r;
+        if (htaVar != null) {
+            htaVar.setTranslationY(-i4);
         }
     }
 
     @Override
     public final void onPause() {
         super.onPause();
-        psa psaVar = this.r;
-        if (psaVar != null) {
-            psaVar.d(0, true);
+        hta htaVar = this.r;
+        if (htaVar != null) {
+            htaVar.d(0, true);
         }
     }
 
@@ -217,15 +211,15 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
     public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
         if (getParentActivity() != null && i == 34) {
             if (iArr.length > 0 && iArr[0] == 0) {
-                nd1.q0(getParentActivity(), 2, new ssa(this));
+                jd1.r0(getParentActivity(), 2, new lta(this));
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.a.X = cn.W2(uo6.M0(2131746067, null));
-            alertDialog$Builder.j(uo6.M0(2131746865, null), new nsa(this, (byte) 0));
-            alertDialog$Builder.g(uo6.M0(2131751695, null), null);
-            int i2 = d7c.F5;
-            alertDialog$Builder.l(2131624137, 72, d7c.v0(null, i2, false), null);
+            alertDialog$Builder.a.X = an.X2(qo6.M0(2131746067, null));
+            alertDialog$Builder.j(qo6.M0(2131746865, null), new fta(this, (byte) 0));
+            alertDialog$Builder.g(qo6.M0(2131751695, null), null);
+            int i2 = ord.F5;
+            alertDialog$Builder.l(2131624137, 72, ord.v0(null, i2, false), null);
             alertDialog$Builder.m(i2, null);
             alertDialog$Builder.o();
         }
@@ -234,9 +228,9 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
     @Override
     public final void onResume() {
         super.onResume();
-        tsa tsaVar = this.a;
-        if (tsaVar != null) {
-            tsaVar.f();
+        mta mtaVar = this.a;
+        if (mtaVar != null) {
+            mtaVar.f();
         }
     }
 
@@ -247,14 +241,14 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
             this.a0 = true;
             for (int i = 0; i < this.b.getChildCount(); i++) {
                 View childAt = this.b.getChildAt(i);
-                if (childAt instanceof vsa) {
-                    ((vsa) childAt).b.invalidate();
+                if (childAt instanceof ota) {
+                    ((ota) childAt).b.invalidate();
                 }
             }
         }
     }
 
-    public final int p0() {
+    public final int q0() {
         ArrayList arrayList = this.d;
         if (arrayList.size() == 0 && this.n) {
             return 0;
@@ -262,20 +256,20 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
         return arrayList.size() + (!this.w ? 1 : 0);
     }
 
-    public final void q0() {
+    public final void r0() {
         if (!this.w) {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_auth_resetAuthorizations(), new ksa(this, (byte) 2));
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new cta(this, (byte) 2));
             return;
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_account_resetWebAuthorizations(), new ksa(this, (byte) 3));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new cta(this, (byte) 3));
     }
 
-    public final void r0(int i, boolean[] zArr) {
+    public final void s0(int i, boolean[] zArr) {
         TLRPC.TL_authorization tL_authorization;
         if (getParentActivity() != null) {
-            ef efVar = new ef(3, null, getParentActivity());
-            efVar.m0 = false;
-            efVar.show();
+            df dfVar = new df(3, null, getParentActivity());
+            dfVar.m0 = false;
+            dfVar.show();
             int i2 = this.N;
             ArrayList arrayList = this.d;
             if (!this.w) {
@@ -284,27 +278,27 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                 } else {
                     tL_authorization = (TLRPC.TL_authorization) this.e.get(i - this.J);
                 }
-                TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
-                tLMethod_account_resetAuthorization.hash = tL_authorization.hash;
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_account_resetAuthorization, new q39(this, efVar, tL_authorization, (byte) 13));
+                ?? tLMethod = new TLMethod();
+                tLMethod.hash = tL_authorization.hash;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new ui8(this, dfVar, tL_authorization, (byte) 15));
                 return;
             }
             TLRPC.TL_webAuthorization tL_webAuthorization = (TLRPC.TL_webAuthorization) arrayList.get(i - i2);
-            TLMethod_account_resetWebAuthorization tLMethod_account_resetWebAuthorization = new TLMethod_account_resetWebAuthorization();
-            tLMethod_account_resetWebAuthorization.hash = tL_webAuthorization.hash;
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_account_resetWebAuthorization, new q39(this, efVar, tL_webAuthorization, (byte) 14));
+            ?? tLMethod2 = new TLMethod();
+            tLMethod2.hash = tL_webAuthorization.hash;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod2, new ui8(this, dfVar, tL_webAuthorization, (byte) 16));
             if (zArr[0]) {
-                cq7.w1(this.currentAccount).u(tL_webAuthorization.bot_id);
+                kq7.w1(this.currentAccount).u(tL_webAuthorization.bot_id);
             }
         }
     }
 
-    public final void s0(int r32) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.SessionsActivity.s0(int):void");
+    public final void t0(int r32) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.SessionsActivity.t0(int):void");
     }
 
-    public final void t0() {
-        w61.a(this.currentAccount).b();
+    public final void u0() {
+        s61.a(this.currentAccount).b();
     }
 
     @Override
@@ -315,13 +309,13 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
     public final void v0(Boolean bool) {
         ArrayList arrayList;
         if (bool != null && bool.booleanValue() && (arrayList = this.f) != null && !arrayList.isEmpty()) {
-            TLMethod_account_updateConnectedBot tLMethod_account_updateConnectedBot = new TLMethod_account_updateConnectedBot();
-            tLMethod_account_updateConnectedBot.bot = cq7.w1(this.currentAccount).s1(((TL_account.TL_connectedBot) this.f.get(0)).bot_id);
-            tLMethod_account_updateConnectedBot.deleted = true;
-            tLMethod_account_updateConnectedBot.recipients = new TL_account.TL_inputBusinessBotRecipients();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_account_updateConnectedBot, new ksa(this, (byte) 0));
+            ?? tLMethod = new TLMethod();
+            tLMethod.bot = kq7.w1(this.currentAccount).s1(((TL_account.TL_connectedBot) this.f.get(0)).bot_id);
+            tLMethod.deleted = true;
+            tLMethod.recipients = new TL_account.TL_inputBusinessBotRecipients();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod, new cta(this, (byte) 0));
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_auth_resetAuthorizations(), new ksa(this, (byte) 1));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new cta(this, (byte) 1));
     }
 
     public final void w0(TLObject tLObject, TLRPC.TL_error tL_error, boolean z) {
@@ -329,25 +323,25 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
         if (tL_error == null) {
             ArrayList arrayList = this.d;
             arrayList.clear();
-            TL_account.webAuthorizations webauthorizations = (TL_account.webAuthorizations) tLObject;
-            cq7.w1(this.currentAccount).p4(webauthorizations.users, false);
-            arrayList.addAll(webauthorizations.authorizations);
+            aic aicVar = (aic) tLObject;
+            kq7.w1(this.currentAccount).q4(aicVar.users, false);
+            arrayList.addAll(aicVar.authorizations);
             z0();
         }
-        tsa tsaVar = this.a;
-        if (tsaVar != null) {
-            tsaVar.f();
+        mta mtaVar = this.a;
+        if (mtaVar != null) {
+            mtaVar.f();
         }
-        u39 u39Var = this.b0;
-        if (u39Var != null) {
-            u39Var.a();
+        p49 p49Var = this.b0;
+        if (p49Var != null) {
+            p49Var.a();
         }
         int i = this.Y;
         if (i > 0) {
             int i2 = i - 1;
             this.Y = i2;
             if (i2 > 0) {
-                cn.h3(new lsa(this, z, (byte) 0), 2500L);
+                an.i3(new dta(this, z, (byte) 0), 2500L);
             }
         }
     }
@@ -360,7 +354,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
             this.n = true;
         }
         if (!this.w) {
-            ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_account_getAuthorizations(), new RequestDelegate(this) {
+            ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod<>(), new RequestDelegate(this) {
                 public final SessionsActivity b;
 
                 {
@@ -373,7 +367,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                         case 0:
                             final SessionsActivity sessionsActivity = this.b;
                             final boolean z2 = z;
-                            cn.g3(new Runnable() {
+                            an.h3(new Runnable() {
                                 @Override
                                 public final void run() {
                                     byte b = r5;
@@ -403,25 +397,25 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                                                 }
                                                 sessionsActivity2.s = authorizationsVar.authorization_ttl_days;
                                                 sessionsActivity2.z0();
-                                                u39 u39Var = sessionsActivity2.b0;
-                                                if (u39Var != null) {
-                                                    u39Var.a();
+                                                p49 p49Var = sessionsActivity2.b0;
+                                                if (p49Var != null) {
+                                                    p49Var.a();
                                                 }
                                             }
-                                            tsa tsaVar = sessionsActivity2.a;
-                                            if (tsaVar != null) {
-                                                tsaVar.f();
+                                            mta mtaVar = sessionsActivity2.a;
+                                            if (mtaVar != null) {
+                                                mtaVar.f();
                                             }
-                                            u39 u39Var2 = sessionsActivity2.b0;
-                                            if (u39Var2 != null) {
-                                                u39Var2.a();
+                                            p49 p49Var2 = sessionsActivity2.b0;
+                                            if (p49Var2 != null) {
+                                                p49Var2.a();
                                             }
                                             int i2 = sessionsActivity2.Y;
                                             if (i2 > 0) {
                                                 int i3 = i2 - 1;
                                                 sessionsActivity2.Y = i3;
                                                 if (i3 > 0) {
-                                                    cn.h3(new lsa(sessionsActivity2, z3, (byte) 1), 2500L);
+                                                    an.i3(new dta(sessionsActivity2, z3, (byte) 1), 2500L);
                                                     return;
                                                 }
                                                 return;
@@ -437,7 +431,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                         default:
                             final SessionsActivity sessionsActivity2 = this.b;
                             final boolean z3 = z;
-                            cn.g3(new Runnable() {
+                            an.h3(new Runnable() {
                                 @Override
                                 public final void run() {
                                     byte b = r5;
@@ -467,25 +461,25 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                                                 }
                                                 sessionsActivity22.s = authorizationsVar.authorization_ttl_days;
                                                 sessionsActivity22.z0();
-                                                u39 u39Var = sessionsActivity22.b0;
-                                                if (u39Var != null) {
-                                                    u39Var.a();
+                                                p49 p49Var = sessionsActivity22.b0;
+                                                if (p49Var != null) {
+                                                    p49Var.a();
                                                 }
                                             }
-                                            tsa tsaVar = sessionsActivity22.a;
-                                            if (tsaVar != null) {
-                                                tsaVar.f();
+                                            mta mtaVar = sessionsActivity22.a;
+                                            if (mtaVar != null) {
+                                                mtaVar.f();
                                             }
-                                            u39 u39Var2 = sessionsActivity22.b0;
-                                            if (u39Var2 != null) {
-                                                u39Var2.a();
+                                            p49 p49Var2 = sessionsActivity22.b0;
+                                            if (p49Var2 != null) {
+                                                p49Var2.a();
                                             }
                                             int i2 = sessionsActivity22.Y;
                                             if (i2 > 0) {
                                                 int i3 = i2 - 1;
                                                 sessionsActivity22.Y = i3;
                                                 if (i3 > 0) {
-                                                    cn.h3(new lsa(sessionsActivity22, z32, (byte) 1), 2500L);
+                                                    an.i3(new dta(sessionsActivity22, z32, (byte) 1), 2500L);
                                                     return;
                                                 }
                                                 return;
@@ -503,7 +497,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
             }), this.classGuid);
             return;
         }
-        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TLMethod_account_getWebAuthorizations(), new RequestDelegate(this) {
+        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(new asc((byte) 6), new RequestDelegate(this) {
             public final SessionsActivity b;
 
             {
@@ -516,7 +510,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                     case 0:
                         final SessionsActivity sessionsActivity = this.b;
                         final boolean z2 = z;
-                        cn.g3(new Runnable() {
+                        an.h3(new Runnable() {
                             @Override
                             public final void run() {
                                 byte b = r5;
@@ -546,25 +540,25 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                                             }
                                             sessionsActivity22.s = authorizationsVar.authorization_ttl_days;
                                             sessionsActivity22.z0();
-                                            u39 u39Var = sessionsActivity22.b0;
-                                            if (u39Var != null) {
-                                                u39Var.a();
+                                            p49 p49Var = sessionsActivity22.b0;
+                                            if (p49Var != null) {
+                                                p49Var.a();
                                             }
                                         }
-                                        tsa tsaVar = sessionsActivity22.a;
-                                        if (tsaVar != null) {
-                                            tsaVar.f();
+                                        mta mtaVar = sessionsActivity22.a;
+                                        if (mtaVar != null) {
+                                            mtaVar.f();
                                         }
-                                        u39 u39Var2 = sessionsActivity22.b0;
-                                        if (u39Var2 != null) {
-                                            u39Var2.a();
+                                        p49 p49Var2 = sessionsActivity22.b0;
+                                        if (p49Var2 != null) {
+                                            p49Var2.a();
                                         }
                                         int i2 = sessionsActivity22.Y;
                                         if (i2 > 0) {
                                             int i3 = i2 - 1;
                                             sessionsActivity22.Y = i3;
                                             if (i3 > 0) {
-                                                cn.h3(new lsa(sessionsActivity22, z32, (byte) 1), 2500L);
+                                                an.i3(new dta(sessionsActivity22, z32, (byte) 1), 2500L);
                                                 return;
                                             }
                                             return;
@@ -580,7 +574,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                     default:
                         final SessionsActivity sessionsActivity2 = this.b;
                         final boolean z3 = z;
-                        cn.g3(new Runnable() {
+                        an.h3(new Runnable() {
                             @Override
                             public final void run() {
                                 byte b = r5;
@@ -610,25 +604,25 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
                                             }
                                             sessionsActivity22.s = authorizationsVar.authorization_ttl_days;
                                             sessionsActivity22.z0();
-                                            u39 u39Var = sessionsActivity22.b0;
-                                            if (u39Var != null) {
-                                                u39Var.a();
+                                            p49 p49Var = sessionsActivity22.b0;
+                                            if (p49Var != null) {
+                                                p49Var.a();
                                             }
                                         }
-                                        tsa tsaVar = sessionsActivity22.a;
-                                        if (tsaVar != null) {
-                                            tsaVar.f();
+                                        mta mtaVar = sessionsActivity22.a;
+                                        if (mtaVar != null) {
+                                            mtaVar.f();
                                         }
-                                        u39 u39Var2 = sessionsActivity22.b0;
-                                        if (u39Var2 != null) {
-                                            u39Var2.a();
+                                        p49 p49Var2 = sessionsActivity22.b0;
+                                        if (p49Var2 != null) {
+                                            p49Var2.a();
                                         }
                                         int i2 = sessionsActivity22.Y;
                                         if (i2 > 0) {
                                             int i3 = i2 - 1;
                                             sessionsActivity22.Y = i3;
                                             if (i3 > 0) {
-                                                cn.h3(new lsa(sessionsActivity22, z32, (byte) 1), 2500L);
+                                                an.i3(new dta(sessionsActivity22, z32, (byte) 1), 2500L);
                                                 return;
                                             }
                                             return;
@@ -672,7 +666,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements r28
         this.W = -1;
         this.ttlRow = -1;
         this.X = -1;
-        if (!this.w && getMessagesController().r4.Y0.f) {
+        if (!this.w && getMessagesController().r4.a1.f) {
             int i = this.V;
             this.T = i;
             this.V = i + 2;

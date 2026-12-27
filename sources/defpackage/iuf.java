@@ -1,46 +1,32 @@
 package defpackage;
-public final class iuf extends y5g {
-    private static final iuf zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private g6g zzi;
-    private g6g zzj;
-    private String zzk;
 
-    static {
-        iuf iufVar = new iuf();
-        zzb = iufVar;
-        y5g.e(iuf.class, iufVar);
-    }
+import j$.util.Objects;
+public final class iuf extends crf {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public iuf() {
-        u7g u7gVar = u7g.d;
-        this.zzi = u7gVar;
-        this.zzj = u7gVar;
-        this.zzk = "";
+    public iuf(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new iuf();
-            }
-            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", mqf.n, "zzf", "zzg", zt7.n, "zzh", "zzi", b0g.class, "zzj", b0g.class, "zzk"});
-        }
-        return (byte) 1;
+    public final Object get(int i) {
+        bdh.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

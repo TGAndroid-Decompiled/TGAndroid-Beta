@@ -1,23 +1,23 @@
 package defpackage;
-public final class ae5 implements vwc {
+public final class ae5 implements jhe {
     public final byte a;
-    public final vwc b;
+    public final jhe b;
 
-    public ae5(vwc vwcVar, byte b) {
+    public ae5(jhe jheVar, byte b) {
         this.a = b;
-        this.b = vwcVar;
+        this.b = jheVar;
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        vwc vwcVar = this.b;
+        jhe jheVar = this.b;
         switch (b) {
             case 0:
-                vwcVar.a((ue5) obj, (String) obj2);
+                jheVar.a((re5) obj, (String) obj2);
                 return;
             default:
-                vwcVar.a((Long) obj, (Boolean) obj2);
+                jheVar.a((Long) obj, (Boolean) obj2);
                 return;
         }
     }

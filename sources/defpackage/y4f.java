@@ -1,17 +1,11 @@
 package defpackage;
-public final class y4f implements k68 {
-    public static final y4f a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, new lae(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class y4f extends TLRPC.Photo {
+    public z4f a;
+    public String b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public int e;
 }

@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.text.TextUtils;
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class yyc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public zyc b;
-    public byte c;
+import org.telegram.tgnet.Vector;
+public final class yyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public ArrayList<TLRPC.InputUser> users = new ArrayList<>();
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kmc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "channels.inviteToChannel";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (!TextUtils.isEmpty(this.a)) {
-            outputSerializedData.writeString(this.a);
-        }
+        outputSerializedData.writeInt32(-907854508);
+        this.channel.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

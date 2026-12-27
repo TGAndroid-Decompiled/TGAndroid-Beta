@@ -1,31 +1,39 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_update;
 public final class wma implements Runnable {
     public final byte a;
-    public final epa b;
-    public final TL_update.TL_updateNewMessage c;
+    public final fna b;
 
-    public wma(epa epaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public wma(fna fnaVar, byte b) {
         this.a = b;
-        this.b = epaVar;
-        this.c = tL_updateNewMessage;
+        this.b = fnaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        epa epaVar = this.b;
+        fna fnaVar = this.b;
         switch (b) {
             case 0:
-                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                fnaVar.W0(false);
                 return;
             case 1:
-                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                fnaVar.W0(true);
+                return;
+            case 2:
+                geb gebVar = new geb(fnaVar.getContext(), fnaVar.S1, fnaVar.T1, fnaVar.K0, null);
+                long j = fnaVar.W1.id;
+                String str = fnaVar.Z1;
+                gebVar.r3 = true;
+                sgb.v(gebVar.a, false).H(j, new pu9(gebVar, str, (byte) 15));
+                return;
+            case 3:
+                t10.X0(fnaVar.K0, fnaVar.getContext(), fnaVar.W1);
+                return;
+            case 4:
+                new mib(fnaVar.getContext(), fnaVar.K0).show();
                 return;
             default:
-                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                fnaVar.dismiss();
                 return;
         }
     }

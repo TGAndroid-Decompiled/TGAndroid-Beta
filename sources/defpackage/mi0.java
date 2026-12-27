@@ -1,55 +1,33 @@
 package defpackage;
+public final class mi0 extends oi0 {
+    public final char[] e;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
-public abstract class mi0 implements kc3 {
-    private qc3 dataSpec;
-    private final boolean isNetwork;
-    private int listenerCount;
-    private final ArrayList<kmc> listeners = new ArrayList<>(1);
-
-    public mi0(boolean z) {
-        this.isNetwork = z;
+    public mi0(li0 li0Var) {
+        super(li0Var, (Character) null);
+        boolean z;
+        this.e = new char[512];
+        char[] cArr = li0Var.b;
+        if (cArr.length == 16) {
+            z = true;
+        } else {
+            z = false;
+        }
+        i4h.f(z);
+        for (int i = 0; i < 256; i++) {
+            char[] cArr2 = this.e;
+            cArr2[i] = cArr[i >>> 4];
+            cArr2[i | 256] = cArr[i & 15];
+        }
     }
 
     @Override
-    public final void addTransferListener(kmc kmcVar) {
-        kmcVar.getClass();
-        if (!this.listeners.contains(kmcVar)) {
-            this.listeners.add(kmcVar);
-            this.listenerCount++;
-        }
-    }
-
-    public final void bytesTransferred(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mi0.bytesTransferred(int):void");
-    }
-
-    @Override
-    public Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
-    }
-
-    public final void transferEnded() {
-        qc3 qc3Var = this.dataSpec;
-        String str = swc.a;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((wf3) this.listeners.get(i)).g(qc3Var, this.isNetwork);
-        }
-        this.dataSpec = null;
-    }
-
-    public final void transferInitializing(qc3 qc3Var) {
-        for (int i = 0; i < this.listenerCount; i++) {
-            this.listeners.get(i).getClass();
-        }
-    }
-
-    public final void transferStarted(qc3 qc3Var) {
-        this.dataSpec = qc3Var;
-        for (int i = 0; i < this.listenerCount; i++) {
-            ((wf3) this.listeners.get(i)).h(qc3Var, this.isNetwork);
+    public final void b(StringBuilder sb, byte[] bArr, int i) {
+        i4h.n(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
     }
 }

@@ -1,14 +1,16 @@
 package defpackage;
-public final class xv4 extends w13 {
-    public fp9 a;
-    public vv4 b;
-    public Object c;
-    public int d;
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= Integer.MIN_VALUE;
-        return gaf.b(null, this);
+public abstract class xv4 implements Iterable {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        boolean z = true;
+        for (Object obj : this) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

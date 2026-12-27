@@ -1,127 +1,109 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class zl6 extends Drawable {
-    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-    public int g;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+public final class zl6 implements do9, khe {
+    public final tl8 a;
 
-    public zl6(boolean z) {
-        float f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.g = 255;
-        this.e = z;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = f;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public zl6(tl8 tl8Var) {
+        this.a = tl8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
+    @Override
+    public final void d(float f, float f2, int i, View view) {
         long j;
-        float f;
-        float f2 = 0.0f;
-        if (this.e == z) {
-            if (this.f == null) {
-                float f3 = this.d;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
+        int i2;
+        int i3;
+        int i4;
+        tl8 tl8Var = this.a;
+        cw cwVar = tl8Var.c;
+        ArrayList arrayList = tl8Var.r;
+        pm6 pm6Var = ((nm6) view).f;
+        int i5 = tl8Var.R;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            j = 0;
+            if (i7 >= pm6Var.f.size()) {
+                break;
+            }
+            om6 om6Var = (om6) pm6Var.f.get(i7);
+            long j2 = om6Var.g;
+            if (j2 > 0 && currentTime - om6Var.d <= gs5.b(i5, (int) j2, 0)) {
+                hashSet.add(Integer.valueOf(om6Var.a));
+            }
+            i7++;
+        }
+        ym6 ym6Var = tl8Var.T;
+        if (ym6Var != null) {
+            j = ym6Var.m();
+        }
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 < arrayList.size()) {
+                om6 om6Var2 = (om6) arrayList.get(i8);
+                if (om6Var2.b || !om6Var2.e || om6Var2.g >= j) {
+                    if (!hashSet.contains(Integer.valueOf(om6Var2.a)) || (tl8Var.x == pm6Var.b && (i4 = tl8Var.y) != 0 && om6Var2.a >= i4)) {
+                        i9++;
+                    }
                 }
-                if (f3 == f) {
-                    return;
-                }
+                i8++;
             } else {
-                return;
+                i3 = -1;
+                break;
             }
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        if (!z2) {
-            if (z) {
-                f2 = 1.0f;
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                om6 om6Var3 = (om6) arrayList.get(i6);
+                if (om6Var3.b || !om6Var3.e || om6Var3.g >= j) {
+                    if (hashSet.contains(Integer.valueOf(om6Var3.a))) {
+                        i2 = om6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
             }
-            this.d = f2;
-            invalidateSelf();
+            i9 = i10;
+        } else {
+            i2 = i3;
+        }
+        if (i2 < 0) {
             return;
         }
-        float f4 = this.d;
-        if (z) {
-            f2 = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
-        this.f = ofFloat;
-        if (z) {
-            j = 420;
-        } else {
-            j = 340;
-        }
-        ofFloat.setDuration(j);
-        this.f.setInterpolator(k93.h);
-        this.f.addUpdateListener(new qg6(this, (byte) 1));
-        this.f.start();
+        tl8Var.x = pm6Var.b;
+        tl8Var.y = i2;
+        tl8Var.H = true;
+        yo9 itemAnimator = cwVar.getItemAnimator();
+        cwVar.setItemAnimator(null);
+        tl8Var.d.h1(i9, cwVar.getHeight() / 2, true);
+        tl8Var.e.g(i9);
+        cwVar.setItemAnimator(itemAnimator);
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl6.draw(android.graphics.Canvas):void");
+    public final Object h(Integer num, Object obj) {
+        Long l = (Long) num;
+        return this.a.f((Long) obj);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
+    public final boolean u(View view) {
+        return false;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final void q(View view, float f, float f2) {
     }
 }

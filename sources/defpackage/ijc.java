@@ -1,24 +1,33 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ijc implements rb9 {
-    public final TLRPC.TL_forumTopic a;
-    public final jjc b;
+import org.telegram.tgnet.Vector;
+public final class ijc extends TLObject {
+    public TLRPC.Peer peer;
+    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 
-    public ijc(jjc jjcVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = jjcVar;
-        this.a = tL_forumTopic;
+    @Override
+    public final String getName() {
+        return "contacts.resolvedPeer";
     }
 
     @Override
-    public final void i() {
-        mjc mjcVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        mjcVar.g0(tL_forumTopic.id);
-        cn.h3(new wbc(this, tL_forumTopic, (byte) 6), 300L);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
     @Override
-    public final void h(h58 h58Var) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2131196633);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

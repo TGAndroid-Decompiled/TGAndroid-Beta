@@ -1,93 +1,65 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class zf8 extends ws8 {
-    public final wg8 a;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class zf8 extends kce {
+    public static final int b = 0;
 
-    public zf8(wg8 wg8Var) {
-        this.a = wg8Var;
+    static {
+        kce.h(new kce());
     }
 
     @Override
-    public final void A(int i) {
-        ufa ufaVar;
-        wg8 wg8Var = this.a;
-        byte b = wg8Var.W0;
-        if (b == 1) {
-            ufaVar = wg8Var.n1;
-        } else if (b == 4) {
-            ufaVar = (ufa) wg8Var.o1.get(i);
-        } else if (b == 2) {
-            ufaVar = wg8Var.p1;
-        } else if (b == 3) {
-            ufaVar = wg8Var.q1;
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        ag8 ag8Var = (ag8) view;
+        m6c m6cVar = (m6c) lceVar.H;
+        View.OnClickListener onClickListener = lceVar.E;
+        krd krdVar = ag8Var.d;
+        FrameLayout frameLayout = ag8Var.e;
+        vg0 vg0Var = ag8Var.f;
+        ag8Var.w = m6cVar.id;
+        long j = m6cVar.software_emoji_id;
+        if (j != 0) {
+            vg0Var.setAnimatedEmojiDrawable(pn.m(ag8Var.c, j, null, 3));
+            frameLayout.setBackground(null);
+            vg0Var.setColorFilter(null);
+            ag8Var.a = false;
+            vg0Var.setScaleX(1.0f);
+            vg0Var.setScaleY(1.0f);
         } else {
-            ufaVar = (ufa) wg8Var.m1.get(i);
+            int M = an.M(4.0f);
+            int i = ord.A6;
+            qsd.B(frameLayout, ord.Z(M, ord.q1(0.04f, ord.u0(i, krdVar))), qsd.K(0.04f, i), krdVar);
+            ag8Var.a();
+            vg0Var.setImageResource(2131232047);
+            vg0Var.setScaleX(0.666f);
+            vg0Var.setScaleY(0.666f);
+            vg0Var.setAnimatedEmojiDrawable(null);
         }
-        ug8 ug8Var = (ug8) wg8Var.r1.remove(ufaVar);
-        if (ug8Var == null) {
-            return;
+        boolean isEmpty = TextUtils.isEmpty(m6cVar.name);
+        TextView textView = ag8Var.h;
+        if (isEmpty) {
+            textView.setText(qo6.M0(2131747193, null));
+        } else {
+            textView.setText(m6cVar.name);
         }
-        String o1 = wg8.o1(ufaVar);
-        byte b2 = wg8Var.W0;
-        String str = null;
-        if (b2 == 1) {
-            wg8Var.n1 = null;
-            str = y50.i("selfie", o1);
-        } else if (b2 == 4) {
-            str = y50.i("translation", o1);
-        } else if (b2 == 2) {
-            wg8Var.p1 = null;
-            str = y50.i("front", o1);
-        } else if (b2 == 3) {
-            wg8Var.q1 = null;
-            str = y50.i("reverse", o1);
-        } else if (b2 == 0) {
-            str = y50.i("files", o1);
+        int i2 = m6cVar.last_usage_date;
+        TextView textView2 = ag8Var.n;
+        if (i2 != 0) {
+            textView2.setText(qo6.a0(null, null, 2131747199, qo6.x(i2, false)));
+        } else {
+            textView2.setText(qo6.a0(null, null, 2131747212, qo6.x(m6cVar.date, false)));
         }
-        if (str != null) {
-            HashMap hashMap = wg8Var.B1;
-            if (hashMap != null) {
-                hashMap.remove(str);
-            }
-            HashMap hashMap2 = wg8Var.C1;
-            if (hashMap2 != null) {
-                hashMap2.remove(str);
-            }
-        }
-        wg8Var.e2(wg8Var.W0);
-        wg8Var.m0.removeView(ug8Var);
+        ag8Var.r.setOnClickListener(onClickListener);
+        ag8Var.s = z;
+        ag8Var.setWillNotDraw(!z);
     }
 
     @Override
-    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i >= 0) {
-            wg8 wg8Var = this.a;
-            if (i < wg8Var.m0.getChildCount()) {
-                ug8 ug8Var = (ug8) wg8Var.m0.getChildAt(i);
-                int[] iArr = new int[2];
-                ug8Var.c.getLocationInWindow(iArr);
-                dt8 dt8Var = new dt8();
-                dt8Var.b = iArr[0];
-                dt8Var.c = iArr[1];
-                dt8Var.d = wg8Var.m0;
-                ImageReceiver imageReceiver = ug8Var.c.getImageReceiver();
-                dt8Var.a = imageReceiver;
-                dt8Var.e = imageReceiver.o();
-                return dt8Var;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final String c0() {
-        if (this.a.W0 == 1) {
-            return uo6.a0("PassportDeleteSelfieAlert", null, 2131747146, new Object[0]);
-        }
-        return uo6.a0("PassportDeleteScanAlert", null, 2131747148, new Object[0]);
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new ag8(i, krdVar, context);
     }
 }

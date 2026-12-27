@@ -1,108 +1,151 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import org.telegram.ui.Dictation.DictationLid;
-public final class xl6 {
-    public final int a;
-    public int c;
-    public it3 d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
-    public boolean i;
-    public String k;
-    public int l;
-    public String m;
-    public int n;
-    public int o;
-    public int r;
-    public int s;
-    public int t;
-    public boolean u;
-    public boolean v;
-    public int w;
-    public final yl6 x;
-    public final byte[] b = new byte[16000];
-    public String j = "";
-    public final ByteArrayOutputStream p = new ByteArrayOutputStream();
-    public final ByteArrayOutputStream q = new ByteArrayOutputStream();
+import android.animation.LayoutTransition;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.graphics.Canvas;
+import android.graphics.RenderNode;
+import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class xl6 extends LinearLayout {
+    public final ArrayList a;
+    public RenderNode b;
+    public float c;
+    public wk5 d;
+    public Runnable e;
+    public int f;
+    public final m46 h;
 
-    public xl6(yl6 yl6Var, int i) {
-        this.x = yl6Var;
-        this.a = i;
+    public xl6(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = new ArrayList();
+        this.h = new m46(this, (byte) 10);
+        setOrientation(1);
+        setGravity(80);
+        setPadding(an.M(22.0f), 0, an.M(22.0f), 0);
+        setClipToPadding(false);
+        LayoutTransition layoutTransition = new LayoutTransition();
+        layoutTransition.enableTransitionType(4);
+        layoutTransition.setDuration(320L);
+        d93 d93Var = d93.h;
+        layoutTransition.setInterpolator(4, d93Var);
+        layoutTransition.setInterpolator(0, d93Var);
+        layoutTransition.setInterpolator(1, d93Var);
+        Property property = View.ALPHA;
+        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat(property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.6f, 1.0f)));
+        layoutTransition.setInterpolator(2, d93Var);
+        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, property, 1.0f, 0.0f));
+        layoutTransition.setStartDelay(2, 0L);
+        layoutTransition.setStartDelay(0, 0L);
+        layoutTransition.setStartDelay(3, 0L);
+        layoutTransition.setStartDelay(1, 0L);
+        setLayoutTransition(layoutTransition);
     }
 
-    public final void a() {
-        ByteArrayOutputStream byteArrayOutputStream = this.p;
-        if (this.s >= 0 && !this.u && this.d != null && DictationLid.c != 0) {
-            int size = byteArrayOutputStream.size();
-            if (size - this.t >= 16000) {
-                this.t = size;
-                this.u = true;
-                int i = this.r;
-                DictationLid.j(DictationLid.m[this.s], new ri(this, i, (byte) 12), null, byteArrayOutputStream.toByteArray());
+    public final void a(int i, long j, long j2, String str, boolean z) {
+        wl6 wl6Var;
+        String str2;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                wl6Var = (wl6) obj;
+                if (wl6Var.a == j2) {
+                    break;
+                }
+            } else {
+                wl6Var = null;
+                break;
             }
         }
-    }
-
-    public final void b() {
-        xl6 xl6Var;
-        if (!this.j.isEmpty()) {
-            xl6Var = this;
-            cn.g3(new k91((Object) xl6Var, this.f, (Object) this.j, true, (byte) 2));
-            xl6Var.j = "";
-        } else {
-            xl6Var = this;
-        }
-        yl6 yl6Var = xl6Var.x;
-        long j = yl6Var.f;
-        yl6Var.f = 1 + j;
-        xl6Var.f = j;
-        xl6Var.q.reset();
-    }
-
-    public final void c(int i, int i2, byte[] bArr) {
-        ByteArrayOutputStream byteArrayOutputStream = this.q;
-        ByteArrayOutputStream byteArrayOutputStream2 = this.p;
-        if (this.s >= 0 && DictationLid.c != 0) {
-            if (byteArrayOutputStream2.size() > 1920000) {
-                this.s = -1;
-                byteArrayOutputStream2.reset();
-                byteArrayOutputStream.reset();
+        if (wl6Var == null) {
+            if (!str.trim().isEmpty()) {
+                wl6Var = new wl6(this, getContext(), j2);
+                TLObject f2 = kq7.w1(i).f2(j);
+                if (f2 instanceof TLRPC.User) {
+                    str2 = zfe.k((TLRPC.User) f2, true);
+                } else if (f2 instanceof TLRPC.Chat) {
+                    str2 = ((TLRPC.Chat) f2).title;
+                } else {
+                    str2 = "";
+                }
+                je0 je0Var = new je0((krd) null);
+                je0Var.o(f2);
+                wl6Var.d.T(f2, je0Var, null);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
+                spannableStringBuilder.setSpan(new ice(an.o()), 0, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) "  ");
+                wl6Var.x = spannableStringBuilder.length();
+                wl6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
+                arrayList.add(wl6Var);
+                addView(wl6Var, tzg.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
+                while (arrayList.size() > 3) {
+                    View view = (wl6) arrayList.get(0);
+                    arrayList.remove(view);
+                    removeView(view);
+                }
+            } else {
                 return;
             }
-            byteArrayOutputStream2.write(bArr, i, i2);
-            byteArrayOutputStream.write(bArr, i, i2);
+        }
+        wl6Var.f.e(wl6Var.x, -1, str.trim());
+        wl6Var.b = z;
+        wl6Var.c = SystemClock.uptimeMillis();
+        Runnable runnable = this.h;
+        removeCallbacks(runnable);
+        if (!arrayList.isEmpty()) {
+            postDelayed(runnable, 500L);
         }
     }
 
-    public final void d(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = this.b;
-        if (i2 >= 16000) {
-            System.arraycopy(bArr, (i + i2) - 16000, bArr2, 0, 16000);
-            this.c = 16000;
-            return;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float height = getHeight();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
+                height = Math.min(height, childAt.getY() - an.M(6.0f));
+            }
         }
-        int min = Math.min(this.c, 16000 - i2);
-        System.arraycopy(bArr2, this.c - min, bArr2, 0, min);
-        System.arraycopy(bArr, i, bArr2, min, i2);
-        this.c = min + i2;
+        int max = Math.max(0, Math.round(getHeight() - height));
+        if (max != this.f) {
+            this.f = max;
+            Runnable runnable = this.e;
+            if (runnable != null) {
+                post(runnable);
+            }
+        }
     }
 
-    public final void e() {
-        int i;
-        this.r++;
-        this.p.reset();
-        this.q.reset();
-        if (this.x.c) {
-            i = 0;
-        } else {
-            i = -1;
-        }
-        this.s = i;
-        this.t = 0;
-        this.o = 0;
-        this.v = false;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public int getContentHeight() {
+        return this.f;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.h);
+    }
+
+    public void setOnContentHeightChanged(Runnable runnable) {
+        this.e = runnable;
     }
 }

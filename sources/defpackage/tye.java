@@ -1,17 +1,52 @@
 package defpackage;
-public final class tye implements k68 {
-    public static final tye a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
+public final class tye extends k25 {
+    public final vye m0;
+
+    public tye(vye vyeVar, Context context) {
+        super(context, 1, 4);
+        this.m0 = vyeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void h() {
+        vye vyeVar = this.m0;
+        if (vyeVar.e == this) {
+            vyeVar.h();
         }
-        throw new ClassCastException();
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.H = round;
+        this.y = round;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.m0.y && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 }

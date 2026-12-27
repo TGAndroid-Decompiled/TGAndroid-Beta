@@ -1,39 +1,31 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class lha extends wh5 {
-    public final byte Q;
-    public final xia R;
+import java.util.ArrayList;
+public final class lha extends kha {
+    public final ArrayList j;
 
-    public lha(xia xiaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = xiaVar;
+    public lha(dk9 dk9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(dk9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, so9 so9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    d34 d34Var = new d34((byte) 3, recyclerView.getContext(), this);
-                    d34Var.a = i;
-                    v0(d34Var);
-                    return;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    d34 d34Var2 = new d34((byte) 5, recyclerView.getContext(), this);
-                    d34Var2.a = i;
-                    v0(d34Var2);
-                    return;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                    return;
-                }
-        }
+    public final pha a() {
+        return new lha(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override
+    public final dk9 i(et9 et9Var, long j) {
+        return (dk9) this.j.get((int) (j - this.d));
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
     }
 }

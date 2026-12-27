@@ -1,11 +1,17 @@
 package defpackage;
-public final class o8a extends wz6 {
+
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class o8a extends ViewOutlineProvider {
+    public final y8a a;
+
+    public o8a(y8a y8aVar) {
+        this.a = y8aVar;
+    }
+
     @Override
-    public final df3 M(zz6 zz6Var, gx4 gx4Var, gx4 gx4Var2, boolean z) {
-        df3 M = super.M(zz6Var, gx4Var, gx4Var2, z);
-        if (M.d == 1) {
-            return new df3(zz6Var.a, gx4Var, gx4Var2, 3, 0);
-        }
-        return M;
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.X) * an.M(12.0f));
     }
 }

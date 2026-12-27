@@ -1,68 +1,43 @@
 package defpackage;
 
-import android.webkit.PermissionRequest;
-public final class vx0 implements my2 {
+import android.webkit.JsResult;
+public final class vx0 implements ve {
     public final byte a;
-    public final dy0 b;
-    public final PermissionRequest c;
-    public final String d;
+    public final boolean[] b;
+    public final JsResult c;
 
-    public vx0(dy0 dy0Var, PermissionRequest permissionRequest, String str, byte b) {
+    public vx0(boolean[] zArr, JsResult jsResult, byte b) {
         this.a = b;
-        this.b = dy0Var;
-        this.c = permissionRequest;
-        this.d = str;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        String str = this.d;
-        PermissionRequest permissionRequest = this.c;
-        dy0 dy0Var = this.b;
-        Boolean bool = (Boolean) obj;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                if (dy0Var.a != null) {
-                    dy0Var.a = null;
-                    if (bool.booleanValue()) {
-                        vx0 vx0Var = new vx0(dy0Var, permissionRequest, str, (byte) 2);
-                        boolean z = ly0.U0;
-                        dy0Var.e.U.R(new String[]{"android.permission.RECORD_AUDIO"}, vx0Var);
-                        return;
-                    }
-                    permissionRequest.deny();
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
                     return;
                 }
                 return;
             case 1:
-                if (dy0Var.a != null) {
-                    dy0Var.a = null;
-                    if (bool.booleanValue()) {
-                        vx0 vx0Var2 = new vx0(dy0Var, permissionRequest, str, (byte) 3);
-                        boolean z2 = ly0.U0;
-                        dy0Var.e.U.R(new String[]{"android.permission.CAMERA"}, vx0Var2);
-                        return;
-                    }
-                    permissionRequest.deny();
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
                     return;
                 }
-                return;
-            case 2:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    dy0Var.e.U.a0 = true;
-                    return;
-                }
-                permissionRequest.deny();
                 return;
             default:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    dy0Var.e.U.a0 = true;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
                     return;
                 }
-                permissionRequest.deny();
                 return;
         }
     }

@@ -1,42 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class q56 implements zi6 {
-    public final r56 a;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class q56 extends jfe {
+    public final TextView f0;
+    public final TextView g0;
 
-    public q56(r56 r56Var) {
-        this.a = r56Var;
-    }
-
-    @Override
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        oi1 oi1Var = this.a.a.c.c2;
-        if (oi1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            yi1 yi1Var = oi1Var.a;
-            tL_channelAdminLogEvent.user_id = yuc.h(yi1Var.getAccountInstance().a).n;
-            i = ((e) yi1Var).currentAccount;
-            if (new qh7(i, tL_channelAdminLogEvent, yi1Var.s0, yi1Var.r0, yi1Var.f, yi1Var.X, true).U != ee2.y) {
-                yi1Var.W0();
-                yi1Var.I.f();
-                yi1Var.g1();
-            }
-        }
-    }
-
-    @Override
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void c(TLObject tLObject) {
+    public q56(Context context) {
+        super(context, 6, 0, true);
+        LinearLayout j = de9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.f0 = textView;
+        kl4.w(textView, ord.A6, null, 1, 16.0f);
+        j.addView(textView, tzg.r(-2, -2, 5));
+        TextView textView2 = new TextView(context);
+        this.g0 = textView2;
+        qsd.X(textView2, ord.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        j.addView(textView2, tzg.t(-2, -2, 5, 0, 1, 0, 0));
+        addView(j, tzg.d(-2, -2.0f, (qo6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
     }
 }

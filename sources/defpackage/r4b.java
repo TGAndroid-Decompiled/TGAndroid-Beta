@@ -1,21 +1,45 @@
 package defpackage;
-public final class r4b extends ndc {
-    public final short c;
-    public final short d;
+public final class r4b implements xj6, o7 {
+    public final t4b a;
 
-    public r4b(ndc ndcVar, int i, int i2) {
-        super(ndcVar);
-        this.c = (short) i;
-        this.d = (short) i2;
+    public r4b(t4b t4bVar) {
+        this.a = t4bVar;
     }
 
     @Override
-    public final void a(lm0 lm0Var, byte[] bArr) {
-        lm0Var.b(this.c, this.d);
+    public final void A() {
+        t4b t4bVar = this.a;
+        t4bVar.d();
+        t4bVar.a.invalidate();
     }
 
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean i(float f) {
+        return false;
+    }
+
+    @Override
+    public final void l(int i) {
+        d6 d6Var = this.a.a.n0;
+        if (d6Var != null) {
+            d6Var.b(i);
+        }
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void k() {
+    }
+
+    @Override
+    public final void g(boolean z) {
     }
 }

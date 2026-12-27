@@ -1,17 +1,26 @@
 package defpackage;
-public final class lze implements k68 {
-    public static final lze a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)));
+import android.view.animation.OvershootInterpolator;
+public final class lze implements Runnable {
+    public final byte a;
+    public final ize b;
+
+    public lze(ize izeVar, byte b) {
+        this.a = b;
+        this.b = izeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        ize izeVar = this.b;
+        switch (b) {
+            case 0:
+                izeVar.animate().rotation(0.0f).setDuration(120L).start();
+                return;
+            default:
+                izeVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                return;
         }
-        throw new ClassCastException();
     }
 }

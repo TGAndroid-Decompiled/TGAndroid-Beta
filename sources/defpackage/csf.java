@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class csf {
-    public static int a(Object obj) {
-        int hashCode;
+public final class csf implements t68 {
+    public static final csf a = new Object();
+
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,43 @@
 package defpackage;
-public final class p2f implements k68 {
-    public static final p2f a = new Object();
+public final class p2f implements Runnable {
+    public final byte a = 0;
+    public final r2f b;
+    public final q2f c;
+    public final f2f d;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public p2f(r2f r2fVar, f2f f2fVar, q2f q2fVar) {
+        this.b = r2fVar;
+        this.d = f2fVar;
+        this.c = q2fVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        f2f f2fVar = this.d;
+        q2f q2fVar = this.c;
+        r2f r2fVar = this.b;
+        switch (b) {
+            case 0:
+                if (f2fVar != null) {
+                    r2fVar.a(q2fVar, f2fVar);
+                    return;
+                } else if (q2fVar.e != null) {
+                    r2fVar.c(q2fVar);
+                    return;
+                } else {
+                    r2fVar.e(q2fVar);
+                    return;
+                }
+            default:
+                r2fVar.a(q2fVar, f2fVar);
+                return;
         }
-        throw new ClassCastException();
+    }
+
+    public p2f(r2f r2fVar, q2f q2fVar, f2f f2fVar) {
+        this.b = r2fVar;
+        this.c = q2fVar;
+        this.d = f2fVar;
     }
 }

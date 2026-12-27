@@ -1,174 +1,95 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.ImageView;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class zya implements fca {
-    public final a1b a;
+public final class zya extends we4 {
+    public final v5b X;
+    public final yya Y;
+    public final s1b Z;
 
-    public zya(a1b a1bVar) {
-        this.a = a1bVar;
+    public zya(s1b s1bVar, yya yyaVar) {
+        super(100, false);
+        this.Z = s1bVar;
+        this.Y = yyaVar;
+        this.X = new Object();
     }
 
     @Override
-    public final boolean X0(int i, View view) {
-        TLRPC.UserFull userFull;
-        TLRPC.ProfileTab profileTab;
-        a1b a1bVar = this.a;
-        e eVar = a1bVar.k1;
-        if (eVar != null) {
-            boolean p0 = a1bVar.p0();
-            if (a1b.Z(i, p0) != null) {
-                if (p0) {
-                    if (fh2.w(5, eVar.getMessagesController().O0(Long.valueOf(a1bVar.W0.id)))) {
-                        profileTab = a1bVar.W0.main_tab;
-                        if (profileTab != null || (i != a1b.a0(profileTab) && a1bVar.I1 != i)) {
-                            d76 K = d76.K(eVar, view);
-                            K.Z(d7c.Z(cn.M(24.0f), d7c.u0(d7c.X5, a1bVar.u1)));
-                            K.b(2131232813, uo6.M0(2131746186, null), new zd4(this, p0, i, (byte) 4), false);
-                            K.c0();
-                            return true;
-                        }
-                    }
-                } else if (a1bVar.c1 == eVar.getUserConfig().e() && (userFull = a1bVar.X0) != null) {
-                    profileTab = userFull.main_tab;
-                    if (profileTab != null) {
-                    }
-                    d76 K2 = d76.K(eVar, view);
-                    K2.Z(d7c.Z(cn.M(24.0f), d7c.u0(d7c.X5, a1bVar.u1)));
-                    K2.b(2131232813, uo6.M0(2131746186, null), new zd4(this, p0, i, (byte) 4), false);
-                    K2.c0();
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void a(float f) {
-        wza wzaVar;
-        int i;
+    public final v5b B1(int i) {
+        TLRPC.Document document;
         int i2;
-        wza wzaVar2;
-        a1b a1bVar = this.a;
-        t7 t7Var = a1bVar.e0;
-        wza[] wzaVarArr = a1bVar.b0;
-        int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        if (i3 != 0 || wzaVarArr[1].getVisibility() == 0) {
-            if (a1bVar.a1) {
-                wzaVarArr[0].setTranslationX((-f) * wzaVar2.getMeasuredWidth());
-                wzaVarArr[1].setTranslationX(wzaVarArr[0].getMeasuredWidth() - (wzaVarArr[0].getMeasuredWidth() * f));
-            } else {
-                wzaVarArr[0].setTranslationX(wzaVar.getMeasuredWidth() * f);
-                wzaVarArr[1].setTranslationX((wzaVarArr[0].getMeasuredWidth() * f) - wzaVarArr[0].getMeasuredWidth());
+        int i3;
+        to9 adapter = this.Y.h.getAdapter();
+        s1b s1bVar = this.Z;
+        h1b[] h1bVarArr = s1bVar.i1;
+        if (adapter == s1bVar.H && !h1bVarArr[5].a.isEmpty()) {
+            document = ((vh7) h1bVarArr[5].a.get(i)).I0();
+        } else {
+            document = null;
+        }
+        v5b v5bVar = this.X;
+        v5bVar.b = 100.0f;
+        v5bVar.a = 100.0f;
+        if (document != null) {
+            TLRPC.PhotoSize y = hk4.y(document.thumbs, 90, false, null, false);
+            if (y != null && (i2 = y.w) != 0 && (i3 = y.h) != 0) {
+                v5bVar.a = i2;
+                v5bVar.b = i3;
             }
-            a1bVar.Z0(a1bVar.getTabProgress());
-            float V = a1bVar.V(f);
-            a1bVar.g0 = V;
-            ImageView imageView = a1bVar.i0;
-            int i4 = 4;
-            if (V != 0.0f && a1bVar.q() && !a1bVar.n0()) {
-                i = 0;
-            } else {
-                i = 4;
-            }
-            imageView.setVisibility(i);
-            if (t7Var != null && !a1bVar.q()) {
-                if (a1bVar.y0()) {
-                    i2 = 8;
-                } else {
-                    i2 = 4;
+            ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    v5bVar.a = documentAttribute.w;
+                    v5bVar.b = documentAttribute.h;
+                    break;
                 }
-                a1bVar.setSearchItemVisibility(i2);
-                a1bVar.f0 = 0.0f;
-            } else {
-                a1bVar.f0 = a1bVar.W(f);
-                a1bVar.Q1();
             }
-            a1bVar.L1(false);
-            if (i3 == 0) {
-                wza wzaVar3 = wzaVarArr[0];
-                wzaVarArr[0] = wzaVarArr[1];
-                wzaVarArr[1] = wzaVar3;
-                wzaVar3.setVisibility(8);
-                if (t7Var != null && a1bVar.o0 == 2) {
-                    if (a1bVar.y0()) {
-                        i4 = 8;
-                    }
-                    a1bVar.setSearchItemVisibility(i4);
-                }
-                a1bVar.o0 = (byte) 0;
-                a1bVar.v1();
+        }
+        return v5bVar;
+    }
+
+    @Override
+    public final void S(vl2 vl2Var, mp9 mp9Var, View view, v4 v4Var) {
+        kb5 kb5Var;
+        super.S(vl2Var, mp9Var, view, v4Var);
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+        if (collectionItemInfo != null) {
+            kb5Var = new kb5(collectionItemInfo);
+        } else {
+            kb5Var = null;
+        }
+        if (kb5Var != null) {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) kb5Var.a;
+            if (collectionItemInfo2.isHeading()) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
             }
         }
     }
 
     @Override
-    public final void d(int i, boolean z) {
-        a1b a1bVar = this.a;
-        a1bVar.R0 = true;
-        wza[] wzaVarArr = a1bVar.b0;
-        if (wzaVarArr[0].y == i) {
+    public final void y0(mp9 mp9Var, int[] iArr) {
+        super.y0(mp9Var, iArr);
+        yya yyaVar = this.Y;
+        int i = yyaVar.y;
+        if (i != 0 && !s1b.m0(i)) {
+            if (yyaVar.y == 1) {
+                iArr[1] = Math.max(iArr[1], an.M(56.0f) << 1);
+                return;
+            }
             return;
         }
-        gya gyaVar = a1bVar.P;
-        if (gyaVar != null && i == 8) {
-            gyaVar.b.h(1.0f, 0);
-        }
-        wza wzaVar = wzaVarArr[1];
-        wzaVar.y = i;
-        wzaVar.setVisibility(0);
-        a1bVar.j0();
-        a1bVar.D1(true);
-        a1bVar.a1 = z;
-        a1bVar.Y0();
-        a1bVar.m(!a1bVar.v0(i));
-        a1bVar.L1(true);
+        iArr[1] = Math.max(iArr[1], w1b.a(1) << 1);
     }
 
     @Override
-    public final void e() {
-        int a;
-        int K0;
-        a1b a1bVar = this.a;
-        a1bVar.R0 = true;
-        a1bVar.w();
-        wza[] wzaVarArr = a1bVar.b0;
-        int i = wzaVarArr[0].y;
-        if (i != 0) {
-            if (i != 1 && i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            a = cn.M(58.0f);
-                        } else {
-                            a = cn.M(60.0f);
-                        }
-                    }
-                } else {
-                    a = cn.M(100.0f);
-                }
-            }
-            a = cn.M(56.0f);
-        } else {
-            a = e1b.a(1);
+    public final int z() {
+        if (this.Y.h.getAdapter() != this.Z.H) {
+            return 0;
         }
-        wza wzaVar = wzaVarArr[0];
-        int i2 = wzaVar.y;
-        iya iyaVar = wzaVar.s;
-        if (i2 == 0) {
-            K0 = (iyaVar.K0() / a1bVar.f1[0]) * a;
-        } else {
-            K0 = iyaVar.K0() * a;
-        }
-        if (K0 >= wzaVarArr[0].h.getMeasuredHeight() * 1.2f) {
-            c97 c97Var = wzaVarArr[0].x;
-            c97Var.b = 1;
-            c97Var.d(0, 0, false, false);
-            return;
-        }
-        wzaVarArr[0].h.E0(0);
+        return A();
     }
 }

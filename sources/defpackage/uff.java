@@ -1,23 +1,48 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class uff {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        fle.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(hdf.e(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class uff extends vb5 {
+    public static final zp m = new zp("Auth.Api.Identity.SignIn.API", new f46((byte) 8), new Object());
+    public final String l;
+
+    public uff(Context context, ogf ogfVar) {
+        super(context, m, ogfVar, ub5.c);
+        this.l = wff.a();
     }
 
-    public static AbstractList b(List list, k15 k15Var) {
-        if (list instanceof RandomAccess) {
-            return new kl6(list, k15Var);
+    public static m3b f(Intent intent) {
+        iaa a;
+        Status status = Status.h;
+        if (intent != null) {
+            Parcelable.Creator<Status> creator = Status.CREATOR;
+            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+            iaa iaaVar = null;
+            if (byteArrayExtra == null) {
+                a = null;
+            } else {
+                a = h6h.a(byteArrayExtra, creator);
+            }
+            Status status2 = (Status) a;
+            if (status2 != null) {
+                if (status2.b()) {
+                    Parcelable.Creator<m3b> creator2 = m3b.CREATOR;
+                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+                    if (byteArrayExtra2 != null) {
+                        iaaVar = h6h.a(byteArrayExtra2, creator2);
+                    }
+                    m3b m3bVar = (m3b) iaaVar;
+                    if (m3bVar != null) {
+                        return m3bVar;
+                    }
+                    throw new aq(status);
+                }
+                throw new aq(status2);
+            }
+            throw new aq(Status.r);
         }
-        return new ll6(list, k15Var);
+        throw new aq(status);
     }
 }

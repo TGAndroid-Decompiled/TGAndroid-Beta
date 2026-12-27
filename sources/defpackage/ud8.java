@@ -1,7 +1,6 @@
 package defpackage;
-public final class ud8 extends hn0 {
-    @Override
-    public final void a(hde hdeVar) {
-        hdeVar.n(this);
-    }
+public interface ud8 {
+    void N1(float f);
+
+    float get();
 }

@@ -1,27 +1,30 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public final class kjd extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+import org.telegram.tgnet.TLRPC;
+public final class kjd extends TLMethod {
+    public byte[] file_token;
+    public int limit;
+    public long offset;
 
-    public final String a() {
-        boolean a = ljd.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
-        }
-        return bxb.j(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.upload_CdnFile.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "upload.getCdnFile";
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+        outputSerializedData.writeInt32(962554330);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeInt64(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

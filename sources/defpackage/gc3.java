@@ -1,47 +1,46 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
-public final class gc3 implements DialogInterface.OnClickListener {
-    public final DataSettingsActivity a;
-    public final SharedPreferences b;
-    public final int c;
+import android.content.Context;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+public final class gc3 implements qm0 {
+    public static final ozb e = q7h.a(new d70((byte) 1));
+    public final ru7 a;
+    public final sa7 b;
+    public final BitmapFactory.Options c;
+    public final int d;
 
-    public gc3(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
+    public gc3(bsh bshVar) {
+        this.b = new sa7((Context) bshVar.b, (byte) 20);
+        ru7 ru7Var = (ru7) bshVar.c;
+        if (ru7Var == null) {
+            ru7Var = (ru7) e.get();
+            ru7Var.getClass();
+        }
+        this.a = ru7Var;
+        this.c = (BitmapFactory.Options) bshVar.d;
+        this.d = bshVar.a;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        i2 = -1;
-                    } else {
-                        i2 = 2;
-                    }
-                } else {
-                    i2 = 1;
-                }
-            }
-        } else {
-            i2 = 0;
+    public final xk6 M(t67 t67Var) {
+        byte[] bArr = t67Var.k;
+        if (bArr != null) {
+            return S(bArr);
         }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.Y = true;
+        Uri uri = t67Var.n;
+        if (uri != null) {
+            return a(uri);
         }
-        ra2 ra2Var = dataSettingsActivity.a;
-        if (ra2Var != null) {
-            ra2Var.g(this.c);
-        }
+        return null;
+    }
+
+    @Override
+    public final xk6 S(byte[] bArr) {
+        return this.a.a(new fc3(this, bArr, (byte) 0));
+    }
+
+    public final xk6 a(Uri uri) {
+        return this.a.a(new fc3(this, uri, (byte) 1));
     }
 }

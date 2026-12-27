@@ -1,47 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class uc8 extends FrameLayout {
-    Path a;
-    public final vc8 b;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+public final class uc8 implements Runnable {
+    public final byte a;
+    public final sd8 b;
 
-    public uc8(vc8 vc8Var, Context context) {
-        super(context);
-        this.b = vc8Var;
-        this.a = new Path();
+    public uc8(sd8 sd8Var, byte b) {
+        this.a = b;
+        this.b = sd8Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        vc8 vc8Var = this.b;
-        if (vc8Var.h != null) {
-            if (vc8Var.f) {
-                if (view == vc8Var.d) {
-                    f = vc8Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    public final void run() {
+        int d;
+        byte b = this.a;
+        sd8 sd8Var = this.b;
+        switch (b) {
+            case 0:
+                vd8 vd8Var = sd8Var.H0;
+                if (vd8Var != null) {
+                    vd8Var.invalidate();
+                    return;
                 }
-            } else if (view == vc8Var.c) {
-                f = 1.0f - vc8Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+                return;
+            case 1:
+                new w19((e) new hx0(sd8Var, (byte) 8), 14, true).show();
+                return;
+            case 2:
+                vd8 vd8Var2 = sd8Var.H0;
+                if (vd8Var2 != null) {
+                    vd8Var2.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                sd8Var.s0(false);
+                return;
+            default:
+                boolean z = rn8.e(sd8Var.l1).k;
+                int i = 0;
+                while (true) {
+                    List list = o31.c;
+                    if (i < list.size()) {
+                        o31 o31Var = (o31) list.get(i);
+                        if (z) {
+                            d = o31Var.l();
+                        } else {
+                            d = o31Var.d();
+                        }
+                        String m = o31Var.m();
+                        pf5 pf5Var = new pf5(sd8Var, o31Var, d, (byte) 23);
+                        qd8 qd8Var = new qd8(sd8Var, sd8Var.getContext());
+                        qd8Var.setIcon(d);
+                        qd8Var.setText(m);
+                        qd8Var.setSelected(false);
+                        qd8Var.setOnClickListener(new pw6(pf5Var, (byte) 9));
+                        qd8Var.setOnLongClickListener(new yu(sd8Var, (byte) 7));
+                        sd8Var.o1.a(qd8Var, tzg.o(-1, 48));
+                        i++;
+                    } else {
+                        return;
+                    }
+                }
         }
-        return super.drawChild(canvas, view, j);
     }
 }

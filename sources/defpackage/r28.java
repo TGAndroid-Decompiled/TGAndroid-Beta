@@ -1,4 +1,8 @@
 package defpackage;
+
+import java.util.List;
 public interface r28 {
-    void didReceivedNotification(int i, int i2, Object... objArr);
+    void a(int i);
+
+    List b();
 }

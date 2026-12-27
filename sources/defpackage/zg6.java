@@ -1,68 +1,59 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class zg6 implements Runnable {
-    public final byte a;
-    public final ph6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class zg6 extends View {
+    public final byte a = 1;
+    public final Paint b;
+    public final Drawable c;
 
-    public zg6(ph6 ph6Var, byte b) {
-        this.a = b;
-        this.b = ph6Var;
+    public zg6(Context context, Context context2) {
+        super(context);
+        this.b = new Paint(1);
+        this.c = context2.getDrawable(2131231610).mutate();
     }
 
     @Override
-    public final void run() {
-        String G;
+    public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        ph6 ph6Var = this.b;
+        Paint paint = this.b;
+        Drawable drawable = this.c;
         switch (b) {
             case 0:
-                if (LaunchActivity.R() != null) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    ph6Var.E2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), obj);
-                    return;
-                }
-                return;
-            case 1:
-                ph6Var.r2.h(ph6Var.V1, false);
-                ph6Var.g1();
-                return;
-            case 2:
-                HashSet hashSet = ph6Var.s2;
-                b61 Y = b61.Y();
-                if (Y != null) {
-                    if (hashSet.size() == 1) {
-                        G = uo6.a0(null, null, 2131748785, h03.p((TLRPC.User) hashSet.iterator().next()));
-                    } else {
-                        G = uo6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size()));
-                    }
-                    y50.w(G, Y, 2131624361, 36);
-                    return;
-                }
-                return;
-            case 3:
-                d81 d81Var = ph6Var.M2;
-                TLRPC.ChatFull P0 = cq7.w1(ph6Var.a).P0(-ph6Var.U1);
-                d81Var.c(Math.max(P0.boosts_unrestrict - P0.boosts_applied, 0), false);
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
+                a29.d().f(-an.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - an.M(2.0f), a29.d().e());
+                float M = an.M(18.0f) / 2.0f;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
                 return;
             default:
-                if (fh2.N(ph6Var.a1())) {
-                    if (ph6Var.y2.getParent() != null) {
-                        ((ViewGroup) ph6Var.y2.getParent()).removeView(ph6Var.y2);
-                    }
-                    wb wbVar = ph6Var.F2;
-                    if (wbVar != null && wbVar.getParent() != null) {
-                        ((ViewGroup) ph6Var.F2.getParent()).removeView(ph6Var.F2);
-                    }
-                    ph6Var.m1.setPadding(0, 0, 0, 0);
-                    return;
+                float width = getWidth();
+                float height = getHeight();
+                if (paint.getShader() == null) {
+                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
                 }
+                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
+                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                float min = (int) (Math.min(width, height) * 0.68f);
+                drawable.setBounds(((int) (width - min)) / 2, ((int) (height - min)) / 2, ((int) (width + min)) / 2, ((int) (height + min)) / 2);
+                drawable.draw(canvas);
                 return;
         }
+    }
+
+    public zg6(Context context, Paint paint, Drawable drawable) {
+        super(context);
+        this.b = paint;
+        this.c = drawable;
     }
 }

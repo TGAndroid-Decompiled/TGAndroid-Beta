@@ -1,17 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class dic {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class dic extends TLObject {
+    public static final int a = 0;
+    public int date_connected;
+    public String key_last4;
+    public String provider;
+
+    @Override
+    public final String getName() {
+        return "agent.providerKey";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.provider = inputSerializedData.readString(z);
+        this.key_last4 = inputSerializedData.readString(z);
+        this.date_connected = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2018344464);
+        outputSerializedData.writeString(this.provider);
+        outputSerializedData.writeString(this.key_last4);
+        outputSerializedData.writeInt32(this.date_connected);
+    }
 }

@@ -1,14 +1,22 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class n08 {
-    public final qh7 a;
-    public final TLRPC.PhotoSize b;
-    public final int c;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class n08 extends gi4 {
+    public final int I;
+    public final wp0 J;
 
-    public n08(qh7 qh7Var, TLRPC.PhotoSize photoSize, int i) {
-        this.a = qh7Var;
-        this.b = photoSize;
-        this.c = i;
+    public n08(wp0 wp0Var, Context context, t08 t08Var, krd krdVar, xr7 xr7Var, int i) {
+        super(context, t08Var, krdVar, xr7Var);
+        this.J = wp0Var;
+        this.I = i;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!((y08) this.J.c).b1(this.I) && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 }

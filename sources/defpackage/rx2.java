@@ -1,23 +1,47 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-public final class rx2 {
-    public final Object a;
-    public final r11 b;
-    public era d;
-    public aw8 e;
-    public boolean f;
-    public lbc h;
-    public tlc i;
-    public final ArrayDeque c = new ArrayDeque();
-    public aw8 g = aw8.b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
+public final class rx2 implements Runnable {
+    public final byte a;
+    public final jhe b;
+    public final TLObject c;
+    public final TLRPC.TL_error d;
 
-    public rx2(Object obj, r11 r11Var, era eraVar, aw8 aw8Var, lbc lbcVar, tlc tlcVar) {
-        this.a = obj;
-        this.b = r11Var;
-        this.d = eraVar;
-        this.e = aw8Var;
-        this.h = lbcVar;
-        this.i = tlcVar;
+    public rx2(jhe jheVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = jheVar;
+        this.c = tLObject;
+        this.d = tL_error;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = null;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        jhe jheVar = this.b;
+        switch (b) {
+            case 0:
+                jheVar.a(tLObject, tL_error);
+                return;
+            case 1:
+                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
+                    obj = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
+                }
+                jheVar.a(obj, tL_error);
+                return;
+            case 2:
+                if (tLObject instanceof TL_fragment.TL_collectibleInfo) {
+                    obj = (TL_fragment.TL_collectibleInfo) tLObject;
+                }
+                jheVar.a(obj, tL_error);
+                return;
+            default:
+                jheVar.a(tLObject, tL_error);
+                return;
+        }
     }
 }

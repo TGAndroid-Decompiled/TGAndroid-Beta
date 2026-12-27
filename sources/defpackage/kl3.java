@@ -1,193 +1,205 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.content.res.AssetManager;
-import android.os.Build;
-import android.os.Handler;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.Executor;
-public final class kl3 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public final Serializable f;
-    public final Object g;
-    public Object h;
+import android.app.Activity;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
+public final class kl3 extends e11 {
+    public final jl3 R1;
+    public final q91 S1;
+    public final sa7 T1;
+    public l91 U1;
+    public final gf5[] V1;
+    public final al2[] W1;
+    public final LinearLayout X1;
+    public final i91 Y1;
+    public final long Z1;
+    public final ba1 a2;
 
-    public kl3(AssetManager assetManager, Executor executor, cb9 cb9Var, String str, File file) {
-        this.a = false;
-        this.b = executor;
-        this.c = cb9Var;
-        this.g = str;
-        this.f = file;
-        int i = Build.VERSION.SDK_INT;
-        byte[] bArr = null;
-        if (i >= 24 && i <= 34) {
-            switch (i) {
-                case 24:
-                case 25:
-                    bArr = b4e.e;
-                    break;
-                case 26:
-                    bArr = b4e.d;
-                    break;
-                case 27:
-                    bArr = b4e.c;
-                    break;
-                case 28:
-                case 29:
-                case 30:
-                    bArr = b4e.b;
-                    break;
-                case 31:
-                case 32:
-                case 33:
-                case 34:
-                    bArr = b4e.a;
-                    break;
-            }
-        }
-        this.d = bArr;
-    }
-
-    public final FileInputStream a(AssetManager assetManager, String str) {
-        try {
-            return assetManager.openFd(str).createInputStream();
-        } catch (FileNotFoundException e) {
-            String message = e.getMessage();
-            if (message != null && message.contains("compressed")) {
-                ((cb9) this.c).h();
-                return null;
-            }
-            return null;
-        }
-    }
-
-    public final void b(int i, Serializable serializable) {
-        ((Executor) this.b).execute(new hk4(this, i, serializable, (byte) 1));
-    }
-
-    public final void c() {
-        boolean f;
+    public kl3(x91 x91Var, q91 q91Var, ba1 ba1Var, sa7 sa7Var) {
+        super((e) x91Var, false, !ba1Var.h(), (krd) null);
+        String M0;
         int i;
-        sb5 sb5Var = (sb5) this.c;
-        PackageManager packageManager = (PackageManager) this.e;
-        ArrayList arrayList = (ArrayList) this.f;
-        if (this.a) {
-            ArrayList arrayList2 = new ArrayList();
-            if (Build.VERSION.SDK_INT >= 30) {
-                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
-                ArrayList arrayList3 = new ArrayList();
-                for (ResolveInfo resolveInfo : packageManager.queryIntentServices(intent, 0)) {
-                    arrayList3.add(resolveInfo.serviceInfo);
-                }
-                arrayList2 = arrayList3;
+        long j;
+        String str;
+        ?? r6 = 1;
+        String str2 = null;
+        int i2 = 8;
+        this.V1 = new gf5[8];
+        this.W1 = new al2[8];
+        this.T1 = sa7Var;
+        this.S1 = q91Var;
+        this.a2 = ba1Var;
+        this.Z1 = q91Var.a;
+        this.s0 = false;
+        S0();
+        this.s0 = true;
+        this.t1 = 0.2f;
+        Activity parentActivity = x91Var.getParentActivity();
+        D();
+        this.x0 = false;
+        LinearLayout linearLayout = new LinearLayout(parentActivity);
+        this.X1 = linearLayout;
+        linearLayout.setOrientation(1);
+        jl3 jl3Var = new jl3(getContext(), q91Var.a, sa7Var);
+        this.R1 = jl3Var;
+        linearLayout.addView(jl3Var, tzg.t(-2, -2, 1, 0, 16, 0, 16));
+        int i3 = 0;
+        al2 al2Var = null;
+        while (i3 < i2) {
+            if (i3 == 0) {
+                M0 = qo6.M0(2131748402, str2);
+                i = ord.Uj;
+            } else if (i3 == r6) {
+                M0 = qo6.M0(2131748398, str2);
+                i = ord.Qj;
+            } else if (i3 == 2) {
+                M0 = qo6.M0(2131748407, str2);
+                i = ord.Rj;
+            } else if (i3 == 3) {
+                M0 = qo6.M0(2131748404, str2);
+                i = ord.Sj;
+            } else if (i3 == 4) {
+                M0 = qo6.M0(2131748414, str2);
+                i = ord.Vj;
+            } else if (i3 == 5) {
+                M0 = qo6.M0(2131748400, str2);
+                i = ord.Wj;
+            } else if (i3 == 7) {
+                M0 = qo6.M0(2131748399, str2);
+                i = ord.Xj;
+            } else {
+                M0 = qo6.M0(2131748405, str2);
+                i = ord.Yj;
             }
-            int i2 = 0;
-            for (ResolveInfo resolveInfo2 : packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0)) {
-                ServiceInfo serviceInfo = resolveInfo2.serviceInfo;
-                if (serviceInfo != null) {
-                    if (g97.c == null) {
-                        f = false;
-                    } else {
-                        f = g97.c().f();
-                    }
-                    if (f && !arrayList2.isEmpty()) {
-                        int size = arrayList2.size();
-                        int i3 = 0;
-                        while (i3 < size) {
-                            Object obj = arrayList2.get(i3);
-                            i3++;
-                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
-                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
-                            }
-                        }
-                    }
-                    String str = serviceInfo.packageName;
-                    String str2 = serviceInfo.name;
-                    int size2 = arrayList.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size2) {
-                            ComponentName componentName = ((vp9) arrayList.get(i4)).r;
-                            if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
-                                break;
-                            }
-                            i4++;
-                        } else {
-                            i4 = -1;
-                            break;
-                        }
-                    }
-                    if (i4 < 0) {
-                        vp9 vp9Var = new vp9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
-                        vp9Var.J = new zj9(this, vp9Var);
-                        if (!vp9Var.x) {
-                            vp9Var.x = true;
-                            vp9Var.r();
-                        }
-                        i = i2 + 1;
-                        arrayList.add(i2, vp9Var);
-                        sb5Var.a(vp9Var, false);
-                    } else if (i4 >= i2) {
-                        vp9 vp9Var2 = (vp9) arrayList.get(i4);
-                        if (!vp9Var2.x) {
-                            vp9Var2.x = true;
-                            vp9Var2.r();
-                        }
-                        if (vp9Var2.H == null && vp9Var2.x && (((b87) vp9Var2.h) != null || !vp9Var2.w.isEmpty())) {
-                            vp9Var2.q();
-                            vp9Var2.n();
-                        }
-                        i = i2 + 1;
-                        Collections.swap(arrayList, i4, i2);
-                    }
-                    i2 = i;
-                }
+            String str3 = M0;
+            int i4 = i;
+            r91 r91Var = (r91) q91Var.d.get(i3);
+            if (r91Var != null) {
+                j = r91Var.a;
+            } else {
+                j = 0;
             }
-            if (i2 < arrayList.size()) {
-                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
-                    vp9 vp9Var3 = (vp9) arrayList.get(size3);
-                    d97 d = sb5Var.d(vp9Var3);
-                    if (d != null) {
-                        vp9Var3.getClass();
-                        g97.b();
-                        vp9Var3.f = null;
-                        vp9Var3.h(null);
-                        sb5Var.m(d, null);
-                        sb5Var.a.b(514, d);
-                        sb5Var.l.remove(d);
-                    }
-                    arrayList.remove(vp9Var3);
-                    vp9Var3.J = null;
-                    if (vp9Var3.x) {
-                        vp9Var3.x = false;
-                        vp9Var3.r();
-                    }
+            int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            gf5[] gf5VarArr = this.V1;
+            if (i5 > 0) {
+                ?? obj = new Object();
+                Paint paint = new Paint((int) r6);
+                obj.e = paint;
+                obj.b = r6;
+                obj.c = false;
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(an.M(5.0f));
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeJoin(Paint.Join.ROUND);
+                gf5VarArr[i3] = obj;
+                gf5 gf5Var = this.V1[i3];
+                gf5Var.d = j;
+                gf5Var.a = i4;
+                al2 al2Var2 = new al2(4, 21, null, parentActivity, false);
+                al2Var2.setTag(Integer.valueOf(i3));
+                al2Var2.setBackgroundDrawable(ord.L0(false));
+                this.X1.addView(al2Var2, tzg.o(-1, 50));
+                al2Var2.e(str3, an.j0(j, false, false), true, true, false);
+                if (al2Var2.getTextView() != null) {
+                    qsd.X(al2Var2.getTextView(), ord.d5, null);
+                } else {
+                    al2Var2.setTextColor(ord.v0(null, ord.d5, false));
                 }
+                int i6 = ord.e7;
+                wk2 wk2Var = al2Var2.r;
+                if (wk2Var != null) {
+                    wk2Var.b(i4, i4, i6);
+                }
+                al2Var2.setOnClickListener(new qk3(this, ba1Var, (byte) 1));
+                this.W1[i3] = al2Var2;
+                al2Var = al2Var2;
+                str = null;
+            } else {
+                str = str2;
+                gf5VarArr[i3] = str;
+                this.W1[i3] = str;
             }
+            i3++;
+            str2 = str;
+            i2 = 8;
+            r6 = 1;
+        }
+        if (al2Var != null) {
+            al2Var.setNeedDivider(false);
+        }
+        jl3 jl3Var2 = this.R1;
+        gf5[] gf5VarArr2 = this.V1;
+        jl3Var2.b = gf5VarArr2;
+        jl3Var2.J = ba1Var;
+        jl3Var2.invalidate();
+        jl3Var2.c = new float[gf5VarArr2.length];
+        jl3Var2.d = new float[gf5VarArr2.length];
+        jl3Var2.e = new float[gf5VarArr2.length];
+        jl3Var2.c(false);
+        if (jl3Var2.H > 1) {
+            jl3Var2.f = 0.0f;
+        } else {
+            jl3Var2.f = 1.0f;
+        }
+        i91 i91Var = new i91(this, getContext(), x91Var);
+        this.Y1 = i91Var;
+        int M = an.M(80.0f);
+        if (i91Var.x == null) {
+            i91Var.w = M;
+            int i7 = 0;
+            while (true) {
+                fpe fpeVar = i91Var.n;
+                if (i7 >= fpeVar.getViewPages().length) {
+                    break;
+                }
+                oo9 a = i91Var.a(fpeVar.getViewPages()[i7]);
+                if (a != null) {
+                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
+                }
+                i7++;
+            }
+        }
+        this.Y1.setCacheModel(ba1Var);
+        this.Y1.setDelegate(new sl2(this, ba1Var, (byte) 23));
+        y01 y01Var = this.s1;
+        if (y01Var != null) {
+            y01Var.setChildLayout(this.Y1);
+        } else {
+            U0();
+            this.X1.addView(this.U1, tzg.r(-1, 72, 80));
+        }
+        if (this.U1 != null) {
+            this.U1.a(this.R1.a(), true);
         }
     }
 
-    public kl3(Context context, sb5 sb5Var) {
-        this.f = new ArrayList();
-        this.g = new vl(this, (byte) 11);
-        this.h = new vj7(this, (byte) 16);
-        this.b = context;
-        this.c = sb5Var;
-        this.d = new Handler();
-        this.e = context.getPackageManager();
+    @Override
+    public final no9 C0(oo9 oo9Var) {
+        return new zc(this, (byte) 4);
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return this.q1.getMessagesController().e1(this.Z1);
+    }
+
+    @Override
+    public final void L0(b6b b6bVar) {
+        this.m1.l(new ts2(this, (byte) 6));
+        if (this.s1 != null) {
+            U0();
+            b6bVar.addView(this.U1, tzg.e(-1, 72, 80));
+        }
+    }
+
+    public final void U0() {
+        l91 l91Var = new l91(getContext());
+        this.U1 = l91Var;
+        l91Var.a.setOnClickListener(new pk3(this, (byte) 1));
+        jl3 jl3Var = this.R1;
+        if (jl3Var != null) {
+            this.U1.a(jl3Var.a(), true);
+        }
     }
 }

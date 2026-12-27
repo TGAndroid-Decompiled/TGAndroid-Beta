@@ -1,29 +1,23 @@
 package defpackage;
-public enum ofc extends hgc {
-    public ofc() {
-        super("AfterDoctypeName", 53);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class ofc extends x9c {
+    public long user_id;
+
+    @Override
+    public final String getName() {
+        return "updateUser";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        boolean j = mn1Var.j();
-        cec cecVar = hgc.a;
-        if (j) {
-            rdcVar.l(this);
-            rdcVar.j();
-            rdcVar.c = cecVar;
-        } else if (mn1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            mn1Var.a();
-        } else if (mn1Var.m('>')) {
-            rdcVar.j();
-            rdcVar.a(cecVar);
-        } else if (mn1Var.l("PUBLIC")) {
-            rdcVar.c = hgc.v0;
-        } else if (mn1Var.l("SYSTEM")) {
-            rdcVar.c = hgc.B0;
-        } else {
-            rdcVar.m(this);
-            rdcVar.a(hgc.G0);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(542282808);
+        outputSerializedData.writeInt64(this.user_id);
     }
 }

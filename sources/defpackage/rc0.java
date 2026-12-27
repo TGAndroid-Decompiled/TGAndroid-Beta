@@ -1,18 +1,13 @@
 package defpackage;
 public final class rc0 {
     public final String a;
-    public final String b;
-    public final String c;
+    public final long b;
+    public final long c;
 
-    public rc0(String str, String str2, String str3) {
-        if (str != null) {
-            this.a = str;
-            this.b = str2;
-            this.c = str3;
-            return;
-        }
-        pod.j("Null crashlyticsInstallId");
-        throw null;
+    public rc0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
@@ -21,45 +16,25 @@ public final class rc0 {
         }
         if (obj instanceof rc0) {
             rc0 rc0Var = (rc0) obj;
-            if (this.a.equals(rc0Var.a)) {
-                String str = rc0Var.b;
-                String str2 = this.b;
-                if (str2 != null ? str2.equals(str) : str == null) {
-                    String str3 = rc0Var.c;
-                    String str4 = this.c;
-                    if (str4 != null ? str4.equals(str3) : str3 == null) {
-                        return true;
-                    }
-                }
+            if (this.a.equals(rc0Var.a) && this.b == rc0Var.b && this.c == rc0Var.c) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
-        int i = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i2 = (hashCode2 ^ hashCode) * 1000003;
-        String str2 = this.c;
-        if (str2 != null) {
-            i = str2.hashCode();
-        }
-        return i2 ^ i;
+        long j = this.b;
+        long j2 = this.c;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
         sb.append(this.a);
-        sb.append(", firebaseInstallationId=");
+        sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
-        sb.append(", firebaseAuthenticationToken=");
-        return y50.k(sb, this.c, "}");
+        sb.append(", tokenCreationTimestamp=");
+        return qz6.q(sb, this.c, "}");
     }
 }

@@ -1,8 +1,6 @@
 package defpackage;
-
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 public abstract class m70 {
-    public static BiometricPrompt$AuthenticationCallback a(o70 o70Var) {
-        return new l70(o70Var);
-    }
+    public abstract void a(int i, CharSequence charSequence);
+
+    public abstract void b(yl0 yl0Var);
 }

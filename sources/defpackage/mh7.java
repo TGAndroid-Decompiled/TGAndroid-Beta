@@ -1,11 +1,10 @@
 package defpackage;
-public final class mh7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
+
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class mh7 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(ord.i2.linkColor);
+    }
 }

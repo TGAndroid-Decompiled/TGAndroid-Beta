@@ -1,17 +1,21 @@
 package defpackage;
-public final class n6e implements k68 {
-    public static final n6e a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class n6e extends c4 {
+    public static final Parcelable.Creator<n6e> CREATOR = new zgf((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        int i2 = this.a;
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        g6h.l(parcel, 2, this.b);
+        g6h.l(parcel, 3, this.c);
+        g6h.s(parcel, r);
     }
 }

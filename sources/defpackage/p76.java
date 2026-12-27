@@ -1,37 +1,55 @@
 package defpackage;
+public final class p76 extends x1 {
+    public final o76 a = new ew6();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class p76 implements Iterator {
-    public static final p76 a;
-    public static final p76[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new p76[]{r0};
-    }
-
-    public static p76 valueOf(String str) {
-        return (p76) Enum.valueOf(p76.class, str);
-    }
-
-    public static p76[] values() {
-        return (p76[]) b.clone();
+    public p76(int i) {
+        this.c = i;
     }
 
     @Override
-    public final boolean hasNext() {
-        return false;
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
     }
 
     @Override
-    public final Object next() {
-        throw new NoSuchElementException();
+    public final void d() {
+        this.a.g = this.b.toString();
     }
 
     @Override
-    public final void remove() {
-        tjf.p("no calls to next() since the last call to remove()", false);
+    public final en0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final zo2 h(cw3 cw3Var) {
+        int i;
+        int i2 = cw3Var.e;
+        String str = cw3Var.a;
+        int length = str.length();
+        if (cw3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 < length) {
+                    if ('$' != str.charAt(i3)) {
+                        i = i3 - i2;
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i = length - i2;
+                    break;
+                }
+            }
+            int i4 = this.c;
+            if (i == i4 && j3h.b(' ', str, i2 + i4, length) == length) {
+                return new zo2(-1, -1, true);
+            }
+        }
+        return zo2.a(cw3Var.b);
     }
 }

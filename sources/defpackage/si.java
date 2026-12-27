@@ -1,149 +1,102 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.CancellationSignal;
-import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import com.android.billingclient.api.Purchase;
-import com.google.android.gms.tasks.OnFailureListener;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.text.Editable;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_canPurchaseStore;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class si implements r58, ky2, we, OnFailureListener, ze9, hvb, f57, xk0 {
-    public final Object a;
-    public final Object b;
+public final class si implements View.OnClickListener {
+    public final byte a = 1;
+    public final int[] b;
     public final Object c;
     public final Object d;
-    public final Object e;
+    public final KeyEvent.Callback e;
+    public final ViewGroup f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public si(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-        this.d = obj4;
-        this.e = obj5;
+    public si(FrameLayout frameLayout, krd krdVar, d01 d01Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, dm7 dm7Var) {
+        this.c = frameLayout;
+        this.d = krdVar;
+        this.e = d01Var;
+        this.f = frameLayout2;
+        this.b = iArr;
+        this.h = strArr;
+        this.n = iArr2;
+        this.r = dm7Var;
     }
 
     @Override
-    public final void a(bl0 bl0Var, List list) {
-        cn.g3(new xn7((ku6) this.a, bl0Var, list, (String) this.b, (TLRPC.TL_inputStorePaymentAuthCode) this.c, (TLMethod_payments_canPurchaseStore) this.d, (ti5) this.e, (byte) 13));
-    }
-
-    @Override
-    public final void b(bl0 bl0Var, List list) {
-        cn.g3(new xn7((zfb) this.a, list, (e55) this.b, (TLRPC.TL_inputStorePaymentStarsGift) this.c, (TL_stars.TL_starsGiftOption) this.d, bl0Var, (Activity) this.e, (byte) 18));
-    }
-
-    @Override
-    public final void c(String str, ArrayList arrayList) {
-        TLRPC.TL_availableReaction tL_availableReaction;
-        xia xiaVar = (xia) this.a;
-        LinkedHashSet linkedHashSet = (LinkedHashSet) this.b;
-        HashMap hashMap = (HashMap) this.c;
-        ArrayList arrayList2 = (ArrayList) this.d;
-        Runnable runnable = (Runnable) this.e;
-        for (int i = 0; i < arrayList.size(); i++) {
-            try {
-                if (((e57) arrayList.get(i)).a.startsWith("animated_")) {
-                    linkedHashSet.add(Long.valueOf(Long.parseLong(((e57) arrayList.get(i)).a.substring(9))));
-                } else {
-                    int i2 = xiaVar.d0;
-                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((e57) arrayList.get(i)).a)) != null) {
-                        arrayList2.add(pl9.c(tL_availableReaction));
-                    }
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        int[] iArr = this.b;
+        ViewGroup viewGroup = this.f;
+        KeyEvent.Callback callback = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                my3 my3Var = (my3) obj2;
+                mgf mgfVar = (mgf) obj;
+                ((boolean[]) obj5)[0] = false;
+                int i = iArr[0];
+                o04 o04Var = (o04) my3Var.c;
+                int i2 = my3Var.a;
+                int i3 = my3Var.b;
+                Editable text = o04Var.getText();
+                ?? obj6 = new Object();
+                obj6.a |= 128;
+                obj6.b = i2;
+                obj6.c = i3;
+                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = new TLRPC.TL_messageEntityFormattedDate();
+                tL_messageEntityFormattedDate.date = (int) (dl.c(null, (c68) obj4, (c68) callback, (c68) viewGroup, (c68) obj3) / 1000);
+                tL_messageEntityFormattedDate.flags = i;
+                tL_messageEntityFormattedDate.applyFlags();
+                try {
+                    text.setSpan(new fx4(text.subSequence(i2, i3).toString(), obj6, tL_messageEntityFormattedDate), i2, i3, 33);
+                } catch (Exception unused) {
                 }
-            } catch (Exception unused) {
-            }
-        }
-        runnable.run();
-    }
-
-    @Override
-    public final void d(bl0 bl0Var) {
-        Purchase purchase = (Purchase) this.a;
-        ArrayList arrayList = (ArrayList) this.b;
-        String str = (String) this.c;
-        AtomicInteger atomicInteger = (AtomicInteger) this.d;
-        ol7 ol7Var = (ol7) this.e;
-        if (bl0Var.a == 0) {
-            rk4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
-            arrayList.add(str);
-            if (atomicInteger.get() == arrayList.size()) {
-                ol7Var.run();
+                m04 m04Var = o04Var.X1;
+                if (m04Var != null) {
+                    m04Var.h();
+                }
+                ((d01) mgfVar.b).z0.run();
                 return;
-            }
-            return;
-        }
-        rk4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + bl0Var.a + " " + bl0Var.c);
-        arrayList.add(null);
-        if (atomicInteger.get() == arrayList.size()) {
-            ol7Var.run();
+            default:
+                FrameLayout frameLayout = (FrameLayout) obj5;
+                krd krdVar = (krd) obj4;
+                d01 d01Var = (d01) callback;
+                FrameLayout frameLayout2 = (FrameLayout) viewGroup;
+                String[] strArr = (String[]) obj3;
+                int[] iArr2 = (int[]) obj2;
+                dm7 dm7Var = (dm7) obj;
+                if (!mfe.h(mfe.w0).p()) {
+                    new x51(frameLayout, krdVar).Q(2131624228, 36, an.S2(qo6.M0(2131748136, null), -1, 2, new wd((byte) 1), null)).j();
+                    return;
+                }
+                y66 I = y66.I(d01Var.c, krdVar, frameLayout2);
+                for (int i4 = 0; i4 < iArr.length; i4++) {
+                    I.b(0, strArr[i4], new ps7(iArr2, iArr[i4], dm7Var, (byte) 2), false);
+                }
+                I.i = (byte) 1;
+                I.c0();
+                return;
         }
     }
 
-    @Override
-    public final void g(t58 t58Var, int i) {
-        el.c((d81) this.a, (t58) this.b, (t58) this.c, (t58) this.d, (t58) this.e);
-    }
-
-    @Override
-    public final void j(float f, Canvas canvas, RectF rectF, boolean z) {
-        dv8 dv8Var = (dv8) this.a;
-        RectF rectF2 = (RectF) this.b;
-        ac9 ac9Var = (ac9) this.c;
-        RectF rectF3 = (RectF) this.d;
-        ac9 ac9Var2 = (ac9) this.e;
-        RectF rectF4 = ac9Var.m;
-        rectF2.set(rectF4);
-        RectF rectF5 = ac9Var2.m;
-        rectF3.set(rectF5);
-        rectF4.set(rectF);
-        try {
-            float width = rectF.width() / rectF2.width();
-            float centerX = rectF.centerX() - ((((1.0f - f) * 2.0f) + width) * (rectF2.centerX() - rectF3.centerX()));
-            float centerY = rectF.centerY();
-            float width2 = (rectF3.width() / 2.0f) * width;
-            float height = (rectF3.height() / 2.0f) * width;
-            rectF5.set(centerX - width2, centerY - height, centerX + width2, centerY + height);
-        } catch (Exception unused) {
-        }
-        int i = ProfileStoriesView.w0;
-        ((w69) dv8Var.b).a(canvas, ac9Var, ac9Var2);
-        rectF4.set(rectF2);
-        rectF5.set(rectF3);
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        w45 w45Var = (w45) this.a;
-        s45 s45Var = (s45) this.b;
-        g73 g73Var = (g73) this.c;
-        Executor executor = (Executor) this.d;
-        CancellationSignal cancellationSignal = (CancellationSignal) this.e;
-        exc.getClass();
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        w45Var.getClass();
-        for (j73 j73Var : w45Var.a) {
-        }
-        Log.w("GetCredentialController", "Pre-u credman get flow failed; retrying with gis flow");
-        new o73(s45Var.e).g(w45Var, cancellationSignal, executor, g73Var);
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        u01 u01Var = (u01) this.a;
-        ((boolean[]) this.b)[0] = true;
-        u01Var.h(u01Var.x, (t01) this.c, true);
-        ((cxc) this.d).a(Boolean.TRUE);
-        ((ef[]) this.e)[0].dismiss();
+    public si(boolean[] zArr, c68 c68Var, c68 c68Var2, c68 c68Var3, c68 c68Var4, my3 my3Var, int[] iArr, mgf mgfVar) {
+        this.c = zArr;
+        this.d = c68Var;
+        this.e = c68Var2;
+        this.f = c68Var3;
+        this.h = c68Var4;
+        this.n = my3Var;
+        this.b = iArr;
+        this.r = mgfVar;
     }
 }

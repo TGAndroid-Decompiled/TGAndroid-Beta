@@ -1,6 +1,4 @@
 package defpackage;
-public interface whe {
-    boolean zza(Class cls);
-
-    nle zzb(Class cls);
+public final class whe {
+    public static final whe a = new Object();
 }

@@ -1,37 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
 import java.util.concurrent.Executor;
-public abstract class rl0 {
-    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+import java.util.concurrent.RejectedExecutionException;
+public final class rl0 implements Executor {
+    public final byte a;
+    public final Handler b;
+
+    public rl0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new Handler(Looper.getMainLooper());
+                return;
+            default:
+                this.b = new Handler(Looper.getMainLooper());
+                return;
+        }
     }
 
-    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+    @Override
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Handler handler = this.b;
+        switch (b) {
+            case 0:
+                handler.post(runnable);
+                return;
+            case 1:
+                handler.post(runnable);
+                return;
+            case 2:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+            default:
+                runnable.getClass();
+                if (handler.post(runnable)) {
+                    return;
+                }
+                throw new RejectedExecutionException(handler + " is shutting down");
+        }
     }
 
-    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
-        return builder.build();
-    }
-
-    public static BiometricPrompt.Builder d(Context context) {
-        return new BiometricPrompt.Builder(context);
-    }
-
-    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
-        builder.setNegativeButton(charSequence, executor, onClickListener);
-    }
-
-    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    public rl0(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 }

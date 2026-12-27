@@ -1,581 +1,184 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-public class xd1 extends uv3 implements vd1, s23, pad {
-    public static final long f;
-    public static final long h;
-    public static final long n;
-    private volatile int _decisionAndIndex$volatile;
-    private volatile Object _parentHandle$volatile;
-    private volatile Object _state$volatile;
-    public final v13 d;
-    public final i23 e;
+import android.content.res.ColorStateList;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.RippleDrawable;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
+public final class xd1 {
+    public static final int[] p = {16842910, 16842919};
+    public z13 a;
+    public final ArrayList b = new ArrayList();
+    public int c;
+    public boolean d;
+    public final e4a e;
+    public final View f;
+    public final Paint g;
+    public Runnable h;
+    public boolean i;
+    public Runnable j;
+    public final o1 k;
+    public boolean l;
+    public final CornerPathEffect m;
+    public boolean n;
+    public final Paint o;
 
-    static {
-        Unsafe unsafe = ez.a;
-        f = unsafe.objectFieldOffset(xd1.class.getDeclaredField("_decisionAndIndex$volatile"));
-        n = unsafe.objectFieldOffset(xd1.class.getDeclaredField("_state$volatile"));
-        h = unsafe.objectFieldOffset(xd1.class.getDeclaredField("_parentHandle$volatile"));
+    public xd1(View view) {
+        Paint paint = new Paint(1);
+        this.g = paint;
+        this.k = new o1(this, (byte) 13);
+        this.f = view;
+        CornerPathEffect cornerPathEffect = new CornerPathEffect(an.M(12.0f));
+        this.m = cornerPathEffect;
+        paint.setPathEffect(cornerPathEffect);
+        Paint paint2 = new Paint(1);
+        this.o = paint2;
+        paint2.setFilterBitmap(true);
+        paint2.setPathEffect(new CornerPathEffect(an.M(12.0f)));
+        paint2.setColor(-1);
+        Paint paint3 = new Paint(1);
+        paint3.setFilterBitmap(true);
+        paint3.setColor(-1);
+        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{ord.v0(null, ord.c6, false) & 436207615}), null, new wd1(this, paint3, (byte) 0));
+        this.e = rippleDrawable;
+        rippleDrawable.setCallback(view);
     }
 
-    public xd1(int i, v13 v13Var) {
-        super(i);
-        this.d = v13Var;
-        this.e = v13Var.getContext();
-        this._decisionAndIndex$volatile = 536870911;
-        this._state$volatile = k9.a;
-    }
-
-    public static Object D(d28 d28Var, Object obj, int i, q15 q15Var) {
-        td1 td1Var;
-        if (obj instanceof pu2) {
-            return obj;
+    public final void a(RectF rectF) {
+        int i = this.c + 1;
+        this.c = i;
+        ArrayList arrayList = this.b;
+        if (i > arrayList.size()) {
+            arrayList.add(new RectF());
         }
-        if (i != 1 && i != 2) {
-            return obj;
-        }
-        if (q15Var == null && !(d28Var instanceof td1)) {
-            return obj;
-        }
-        if (d28Var instanceof td1) {
-            td1Var = (td1) d28Var;
-        } else {
-            td1Var = null;
-        }
-        return new nu2(obj, td1Var, q15Var, (CancellationException) null, 16);
+        ((RectF) arrayList.get(this.c - 1)).set(rectF);
     }
 
-    public static void x(d28 d28Var, Object obj) {
-        throw new IllegalStateException(("It's prohibited to register multiple handlers, tried to register " + d28Var + ", already has " + obj).toString());
-    }
-
-    public final void A(Object obj, q15 q15Var) {
-        B(obj, this.c, q15Var);
-    }
-
-    public final void B(Object obj, int i, q15 q15Var) {
-        xd1 xd1Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof d28) {
-                Object D = D((d28) objectVolatile, obj, i, q15Var);
-                while (true) {
-                    Unsafe unsafe2 = ez.a;
-                    xd1Var = this;
-                    if (unsafe2.compareAndSwapObject(xd1Var, n, objectVolatile, D)) {
-                        if (!xd1Var.w()) {
-                            xd1Var.n();
-                        }
-                        xd1Var.o(i);
-                        return;
-                    } else if (unsafe2.getObjectVolatile(xd1Var, j) != objectVolatile) {
-                        break;
-                    } else {
-                        this = xd1Var;
+    public final boolean b(MotionEvent motionEvent) {
+        Runnable runnable;
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        int action = motionEvent.getAction();
+        View view = this.f;
+        o1 o1Var = this.k;
+        e4a e4aVar = this.e;
+        if (action == 0) {
+            for (int i = 0; i < this.c; i++) {
+                float f = x;
+                float f2 = y;
+                if (((RectF) this.b.get(i)).contains(f, f2)) {
+                    this.d = true;
+                    if (e4aVar != null) {
+                        e4aVar.setHotspot(f, f2);
+                        e4aVar.setState(p);
                     }
-                }
-            } else {
-                xd1 xd1Var2 = this;
-                if (objectVolatile instanceof zd1) {
-                    zd1 zd1Var = (zd1) objectVolatile;
-                    if (unsafe.compareAndSwapInt(zd1Var, zd1.c, 0, 1)) {
-                        if (q15Var != null) {
-                            xd1Var2.k(q15Var, zd1Var.a, obj);
-                            return;
-                        }
-                        return;
+                    an.r(o1Var);
+                    if (this.l) {
+                        an.i3(o1Var, ViewConfiguration.getLongPressTimeout());
                     }
+                    view.invalidate();
+                    return true;
                 }
-                bf5.j(obj, "Already resumed, but proposed with update ");
-                return;
             }
-            this = xd1Var;
-        }
-    }
-
-    public final void C(l23 l23Var) {
-        sv3 sv3Var;
-        l23 l23Var2;
-        int i;
-        v13 v13Var = this.d;
-        if (v13Var instanceof sv3) {
-            sv3Var = (sv3) v13Var;
+        } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+            if (motionEvent.getAction() == 2 && this.d && e4aVar != null) {
+                e4aVar.setHotspot(x, y);
+            }
         } else {
-            sv3Var = null;
-        }
-        if (sv3Var != null) {
-            l23Var2 = sv3Var.d;
-        } else {
-            l23Var2 = null;
-        }
-        if (l23Var2 == l23Var) {
-            i = 4;
-        } else {
-            i = this.c;
-        }
-        B(etc.a, i, null);
-    }
-
-    public final a36 E(Object obj, q15 q15Var) {
-        xd1 xd1Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof d28) {
-                Object D = D((d28) objectVolatile, obj, this.c, q15Var);
-                while (true) {
-                    Unsafe unsafe2 = ez.a;
-                    xd1Var = this;
-                    if (unsafe2.compareAndSwapObject(xd1Var, n, objectVolatile, D)) {
-                        boolean w = xd1Var.w();
-                        a36 a36Var = na3.a;
-                        if (!w) {
-                            xd1Var.n();
-                        }
-                        return a36Var;
-                    } else if (unsafe2.getObjectVolatile(xd1Var, j) != objectVolatile) {
-                        break;
-                    } else {
-                        this = xd1Var;
-                    }
+            if (this.d) {
+                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
+                    runnable.run();
                 }
-            } else {
-                return null;
-            }
-            this = xd1Var;
-        }
-    }
-
-    @Override
-    public final void a(rga rgaVar, int i) {
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if ((intVolatile & 536870911) == 536870911) {
-                xd1 xd1Var = this;
-                if (unsafe.compareAndSwapInt(xd1Var, j, intVolatile, ((intVolatile >> 29) << 29) + i)) {
-                    xd1Var.v(rgaVar);
-                    return;
+                view.playSoundEffect(0);
+                if (e4aVar != null) {
+                    e4aVar.setState(StateSet.NOTHING);
                 }
-                this = xd1Var;
-            } else {
-                qac.g("invokeOnCancellation should be called at most once");
-                return;
+                this.d = false;
+                view.invalidate();
             }
+            an.r(o1Var);
         }
-    }
-
-    @Override
-    public final a36 b(Object obj, q15 q15Var) {
-        return E(obj, q15Var);
-    }
-
-    @Override
-    public final void c(CancellationException cancellationException) {
-        CancellationException cancellationException2;
-        xd1 xd1Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof d28)) {
-                if (!(objectVolatile instanceof pu2)) {
-                    if (objectVolatile instanceof nu2) {
-                        nu2 nu2Var = (nu2) objectVolatile;
-                        if (nu2Var.e == null) {
-                            nu2 a = nu2.a(nu2Var, null, cancellationException, 15);
-                            while (true) {
-                                Unsafe unsafe2 = ez.a;
-                                xd1 xd1Var2 = this;
-                                if (unsafe2.compareAndSwapObject(xd1Var2, n, objectVolatile, a)) {
-                                    td1 td1Var = nu2Var.b;
-                                    if (td1Var != null) {
-                                        xd1Var2.j(td1Var, cancellationException);
-                                    }
-                                    q15 q15Var = nu2Var.c;
-                                    if (q15Var != null) {
-                                        xd1Var2.k(q15Var, cancellationException, nu2Var.a);
-                                        return;
-                                    }
-                                    return;
-                                } else if (unsafe2.getObjectVolatile(xd1Var2, j) != objectVolatile) {
-                                    cancellationException2 = cancellationException;
-                                    xd1Var = xd1Var2;
-                                    break;
-                                } else {
-                                    this = xd1Var2;
-                                }
-                            }
-                        } else {
-                            qac.g("Must be called at most once");
-                            return;
-                        }
-                    } else {
-                        xd1 xd1Var3 = this;
-                        CancellationException cancellationException3 = cancellationException;
-                        nu2 nu2Var2 = new nu2(objectVolatile, (td1) null, (q15) null, cancellationException3, 14);
-                        cancellationException2 = cancellationException3;
-                        while (true) {
-                            nu2 nu2Var3 = nu2Var2;
-                            Unsafe unsafe3 = ez.a;
-                            xd1Var = xd1Var3;
-                            boolean compareAndSwapObject = unsafe3.compareAndSwapObject(xd1Var, n, objectVolatile, nu2Var3);
-                            nu2Var2 = nu2Var3;
-                            if (compareAndSwapObject) {
-                                return;
-                            }
-                            if (unsafe3.getObjectVolatile(xd1Var, j) != objectVolatile) {
-                                break;
-                            }
-                            xd1Var3 = xd1Var;
-                        }
-                    }
-                    cancellationException = cancellationException2;
-                    this = xd1Var;
-                } else {
-                    return;
-                }
-            } else {
-                qac.g("Not completed");
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final v13 d() {
         return this.d;
     }
 
-    @Override
-    public final void e(Object obj) {
-        o(this.c);
-    }
-
-    @Override
-    public final Throwable f(Object obj) {
-        Throwable f2 = super.f(obj);
-        if (f2 != null) {
-            return f2;
-        }
-        return null;
-    }
-
-    @Override
-    public final Object g(Object obj) {
-        if (obj instanceof nu2) {
-            return ((nu2) obj).a;
-        }
-        return obj;
-    }
-
-    @Override
-    public final s23 getCallerFrame() {
-        v13 v13Var = this.d;
-        if (v13Var instanceof s23) {
-            return (s23) v13Var;
-        }
-        return null;
-    }
-
-    @Override
-    public final i23 getContext() {
-        return this.e;
-    }
-
-    @Override
-    public final Object i() {
-        return r();
-    }
-
-    public final void j(td1 td1Var, Throwable th) {
-        try {
-            td1Var.a(th);
-        } catch (Throwable th2) {
-            m2f.a(this.e, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
-        }
-    }
-
-    public final void k(q15 q15Var, Throwable th, Object obj) {
-        i23 i23Var = this.e;
-        try {
-            q15Var.a(th, obj, i23Var);
-        } catch (Throwable th2) {
-            m2f.a(i23Var, new RuntimeException("Exception in resume onCancellation handler for " + this, th2));
-        }
-    }
-
-    public final void l(rga rgaVar, Throwable th) {
-        i23 i23Var = this.e;
-        int intVolatile = ez.a.getIntVolatile(this, f) & 536870911;
-        if (intVolatile != 536870911) {
-            try {
-                rgaVar.h(intVolatile, i23Var);
-                return;
-            } catch (Throwable th2) {
-                m2f.a(i23Var, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
-                return;
-            }
-        }
-        qac.g("The index for Segment.onCancellation(..) is broken");
-    }
-
-    public final boolean m(Throwable th) {
-        xd1 xd1Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = n;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            boolean z = false;
-            if (!(objectVolatile instanceof d28)) {
-                return false;
-            }
-            if ((objectVolatile instanceof td1) || (objectVolatile instanceof rga)) {
-                z = true;
-            }
-            zd1 zd1Var = new zd1(this, th, z);
-            while (true) {
-                Unsafe unsafe2 = ez.a;
-                xd1Var = this;
-                if (unsafe2.compareAndSwapObject(xd1Var, n, objectVolatile, zd1Var)) {
-                    d28 d28Var = (d28) objectVolatile;
-                    if (d28Var instanceof td1) {
-                        xd1Var.j((td1) objectVolatile, th);
-                    } else if (d28Var instanceof rga) {
-                        xd1Var.l((rga) objectVolatile, th);
-                    }
-                    if (!xd1Var.w()) {
-                        xd1Var.n();
-                    }
-                    xd1Var.o(xd1Var.c);
-                    return true;
-                } else if (unsafe2.getObjectVolatile(xd1Var, j) != objectVolatile) {
-                    break;
+    public final void c(Canvas canvas, Paint paint) {
+        int i = this.c;
+        CornerPathEffect cornerPathEffect = this.m;
+        e4a e4aVar = this.e;
+        int i2 = 0;
+        ArrayList arrayList = this.b;
+        if (i > 1) {
+            if (!this.i) {
+                z13 z13Var = this.a;
+                if (z13Var == null) {
+                    this.a = new z13(2);
                 } else {
-                    this = xd1Var;
+                    z13Var.rewind();
                 }
+                int i3 = 0;
+                int i4 = 0;
+                int i5 = 0;
+                int i6 = 0;
+                while (true) {
+                    int i7 = this.c;
+                    if (i2 >= i7) {
+                        break;
+                    }
+                    int i8 = i2 + 1;
+                    if (i8 < i7) {
+                        float f = ((RectF) arrayList.get(i2)).right;
+                        float f2 = ((RectF) arrayList.get(i8)).right;
+                        if (Math.abs(f - f2) < an.M(4.0f)) {
+                            float max = Math.max(f, f2);
+                            ((RectF) arrayList.get(i2)).right = max;
+                            ((RectF) arrayList.get(i8)).right = max;
+                        }
+                    }
+                    if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
+                        i3 = (int) ((RectF) arrayList.get(i2)).bottom;
+                    }
+                    if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
+                        i4 = (int) ((RectF) arrayList.get(i2)).right;
+                    }
+                    if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
+                        i5 = (int) ((RectF) arrayList.get(i2)).left;
+                    }
+                    if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
+                        i6 = (int) ((RectF) arrayList.get(i2)).top;
+                    }
+                    this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
+                    if (e4aVar != null) {
+                        e4aVar.setBounds(i5, i6, i4, i3);
+                    }
+                    i2 = i8;
+                }
+                this.a.a();
+                this.i = true;
             }
-            this = xd1Var;
-        }
-    }
-
-    public final void n() {
-        Unsafe unsafe = ez.a;
-        long j = h;
-        yv3 yv3Var = (yv3) unsafe.getObjectVolatile(this, j);
-        if (yv3Var == null) {
-            return;
-        }
-        yv3Var.dispose();
-        unsafe.putObjectVolatile(this, j, c28.a);
-    }
-
-    public final void o(int i) {
-        boolean z;
-        boolean z2;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            int i2 = intVolatile >> 29;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    boolean z3 = false;
-                    if (i == 4) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    v13 v13Var = this.d;
-                    if (!z && (v13Var instanceof sv3)) {
-                        if (i != 1 && i != 2) {
-                            z2 = false;
-                        } else {
-                            z2 = true;
-                        }
-                        int i3 = this.c;
-                        if (i3 == 1 || i3 == 2) {
-                            z3 = true;
-                        }
-                        if (z2 == z3) {
-                            sv3 sv3Var = (sv3) v13Var;
-                            l23 l23Var = sv3Var.d;
-                            i23 context = sv3Var.e.getContext();
-                            if (l23Var.e(context)) {
-                                l23Var.d(context, this);
-                                return;
-                            }
-                            zb4 a = mac.a();
-                            if (a.c >= 4294967296L) {
-                                lu luVar = a.e;
-                                if (luVar == null) {
-                                    luVar = new lu();
-                                    a.e = luVar;
-                                }
-                                luVar.addLast(this);
-                                return;
-                            }
-                            a.j(true);
-                            try {
-                                j6f.a(this, v13Var, true);
-                                do {
-                                } while (a.m());
-                            } finally {
-                                try {
-                                    return;
-                                } finally {
-                                }
-                            }
-                            return;
-                        }
-                    }
-                    j6f.a(this, v13Var, z);
-                    return;
-                }
-                qac.g("Already resumed");
+            paint.setPathEffect(cornerPathEffect);
+            z13 z13Var2 = this.a;
+            if (z13Var2 != null) {
+                canvas.drawPath(z13Var2, paint);
+            }
+        } else if (i == 1) {
+            if (e4aVar != null) {
+                e4aVar.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
+            }
+            if (this.n) {
+                paint.setPathEffect(null);
+                float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
+                canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
                 return;
             }
-            xd1 xd1Var = this;
-            if (unsafe.compareAndSwapInt(xd1Var, j, intVolatile, 1073741824 + (536870911 & intVolatile))) {
-                return;
-            }
-            this = xd1Var;
+            paint.setPathEffect(cornerPathEffect);
+            canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
         }
-    }
-
-    public Throwable p(s86 s86Var) {
-        return s86Var.getCancellationException();
-    }
-
-    public final Object q() {
-        e86 e86Var;
-        boolean w = w();
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            int i = intVolatile >> 29;
-            if (i != 0) {
-                if (i == 2) {
-                    if (w) {
-                        this.z();
-                    }
-                    Object r = this.r();
-                    if (!(r instanceof pu2)) {
-                        int i2 = this.c;
-                        if ((i2 == 1 || i2 == 2) && (e86Var = (e86) this.e.get(zt7.b)) != null && !e86Var.isActive()) {
-                            CancellationException cancellationException = e86Var.getCancellationException();
-                            this.c(cancellationException);
-                            throw cancellationException;
-                        }
-                        return this.g(r);
-                    }
-                    throw ((pu2) r).a;
-                }
-                qac.g("Already suspended");
-                return null;
-            }
-            xd1 xd1Var = this;
-            if (unsafe.compareAndSwapInt(xd1Var, j, intVolatile, 536870912 + (536870911 & intVolatile))) {
-                if (((yv3) unsafe.getObjectVolatile(xd1Var, h)) == null) {
-                    xd1Var.t();
-                }
-                if (w) {
-                    xd1Var.z();
-                }
-                return r23.a;
-            }
-            this = xd1Var;
-        }
-    }
-
-    public final Object r() {
-        return ez.a.getObjectVolatile(this, n);
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        Throwable a = uu9.a(obj);
-        if (a != null) {
-            obj = new pu2(a, false);
-        }
-        B(obj, this.c, null);
-    }
-
-    public final void s() {
-        yv3 t = t();
-        if (t != null && !(r() instanceof d28)) {
-            t.dispose();
-            ez.a.putObjectVolatile(this, h, c28.a);
-        }
-    }
-
-    public final yv3 t() {
-        e86 e86Var = (e86) this.e.get(zt7.b);
-        if (e86Var == null) {
-            return null;
-        }
-        yv3 c = ief.c(e86Var, true, new kl2(this));
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = h;
-            xd1 xd1Var = this;
-            if (unsafe.compareAndSwapObject(xd1Var, j, (Object) null, c) || unsafe.getObjectVolatile(xd1Var, j) != null) {
-                break;
-            }
-            this = xd1Var;
-        }
-        return c;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder(y());
-        sb.append('(');
-        sb.append(oe3.d(this.d));
-        sb.append("){");
-        Object r = r();
-        if (r instanceof d28) {
-            str = "Active";
-        } else if (r instanceof zd1) {
-            str = "Cancelled";
-        } else {
-            str = "Completed";
-        }
-        sb.append(str);
-        sb.append("}@");
-        sb.append(oe3.a(this));
-        return sb.toString();
-    }
-
-    public final void u(a15 a15Var) {
-        v(new sd1(a15Var, (byte) 1));
-    }
-
-    public final void v(defpackage.d28 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd1.v(d28):void");
-    }
-
-    public final boolean w() {
-        if (this.c == 2) {
-            if (ez.a.getObjectVolatile((sv3) this.d, sv3.n) != null) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public String y() {
-        return "CancellableContinuation";
-    }
-
-    public final void z() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd1.z():void");
     }
 }

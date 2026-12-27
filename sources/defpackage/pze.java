@@ -1,17 +1,13 @@
 package defpackage;
-public final class pze implements k68 {
-    public static final pze a = new Object();
+public final class pze implements Runnable {
+    public final uze a;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
+    public pze(uze uzeVar) {
+        this.a = uzeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pze.run():void");
     }
 }

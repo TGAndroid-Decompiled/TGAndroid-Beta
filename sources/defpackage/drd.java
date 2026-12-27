@@ -1,8 +1,5 @@
 package defpackage;
-public abstract class drd {
-    public static final int a = 0;
 
-    static {
-        drd.class.getClassLoader();
-    }
+import android.graphics.drawable.StateListDrawable;
+public final class drd extends StateListDrawable {
 }

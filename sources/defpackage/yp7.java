@@ -1,6 +1,6 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class yp7 {
-    public TLRPC.TL_channels_sendAsPeers a;
+public interface yp7 {
+    void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str);
 }

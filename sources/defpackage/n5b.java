@@ -1,24 +1,20 @@
 package defpackage;
-public final class n5b {
-    public int a;
-    public int b;
-    public int[] c = null;
-    public byte d = 1;
-    public wwc e;
+public final class n5b extends q13 {
+    public sx7 a;
+    public boolean b;
+    public Object c;
+    public final p5b d;
+    public int e;
 
-    public final int a() {
-        int[] iArr = this.c;
-        if (iArr != null) {
-            return iArr[iArr.length - 1];
-        }
-        return this.b;
+    public n5b(p5b p5bVar, p13 p13Var) {
+        super(p13Var);
+        this.d = p5bVar;
     }
 
-    public final int b() {
-        int[] iArr = this.c;
-        if (iArr != null) {
-            return iArr[0];
-        }
-        return this.a;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(null, this);
     }
 }

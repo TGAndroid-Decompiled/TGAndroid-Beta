@@ -1,24 +1,28 @@
 package defpackage;
-public final class rcd implements Runnable {
-    public final byte a;
-    public final scd b;
 
-    public rcd(scd scdVar, byte b) {
-        this.a = b;
-        this.b = scdVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rcd extends TLMethod {
+    public TLRPC.InputStorePaymentPurpose purpose;
+    public l2c receipt;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        scd scdVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new rcd(scdVar, (byte) 1));
-                return;
-            default:
-                scdVar.a();
-                return;
-        }
+    public final String getName() {
+        return "payments.assignPlayMarketTransaction";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-537046829);
+        this.receipt.serializeToStream(outputSerializedData);
+        this.purpose.serializeToStream(outputSerializedData);
     }
 }

@@ -1,43 +1,44 @@
 package defpackage;
-public final class s49 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
 
-    public s49(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class s49 implements g45, eo9, qo5 {
+    public final u49 a;
+
+    public s49(u49 u49Var) {
+        this.a = u49Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof s49) {
-                s49 s49Var = (s49) obj;
-                if (!this.a.equals(s49Var.a) || this.b != s49Var.b || this.c != s49Var.c || this.d != s49Var.d) {
-                    return false;
-                }
+    @Override
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            this.a.i0();
+        } else {
+            Long l = (Long) it.next();
+            throw null;
+        }
+    }
+
+    @Override
+    public final boolean e(int i, View view) {
+        u49 u49Var = this.a;
+        if (i >= u49Var.r && i < u49Var.s) {
+            if (u49Var.H) {
+                u49Var.h0(Long.valueOf(u49Var.getMessagesController().C0.keyAt(i - u49Var.r)), view);
                 return true;
             }
-            return false;
+            throw null;
         }
-        return true;
+        return false;
     }
 
-    public final int hashCode() {
-        int i;
-        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
+    @Override
+    public final Object k(Object obj) {
+        if (((Integer) obj).intValue() != this.a.x) {
+            return null;
         }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+        return Integer.valueOf(ord.q1(0.12f, ord.v0(null, ord.j7, false)));
     }
 }

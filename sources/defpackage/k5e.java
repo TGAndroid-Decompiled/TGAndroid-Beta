@@ -1,54 +1,51 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class k5e extends g2e {
-    public final transient ryd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class k5e extends kce {
+    public static final int b = 0;
 
-    public k5e(ryd rydVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = rydVar;
-        this.n = objArr;
-        this.r = true;
+    static {
+        kce.h(new kce());
     }
 
     @Override
-    public final int c(Object[] objArr) {
-        l1e l1eVar = this.f;
-        if (l1eVar == null) {
-            l1eVar = new f5e(this);
-            this.f = l1eVar;
-        }
-        return l1eVar.c(objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        boolean z2;
+        l5e l5eVar = (l5e) view;
+        boolean z3 = false;
+        if (lceVar.s) {
+            l5eVar.e();
+        } else {
+            Object obj = lceVar.H;
+            if (obj == null) {
+                if (lceVar.C == -2) {
+                    l5eVar.b(lceVar.r, lceVar.e);
+                } else {
+                    if ((lceVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    l5eVar.c(z2, lceVar.r, lceVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (!lceVar.J) {
+                    l5eVar.f((TLRPC.TL_forumTopic) obj, lceVar.e);
+                } else {
+                    l5eVar.a(lceVar.y, (TLRPC.TL_forumTopic) obj, lceVar.e);
+                }
             }
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        l1e l1eVar = this.f;
-        if (l1eVar == null) {
-            l1eVar = new f5e(this);
-            this.f = l1eVar;
+        if (ceeVar != null && ceeVar.n3 && l5eVar.I) {
+            z3 = true;
         }
-        return l1eVar.listIterator(0);
+        l5eVar.setReorder(z3);
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new l5e(i, krdVar, context);
     }
 }

@@ -1,10 +1,4 @@
 package defpackage;
-public final class fz3 {
-    public final int a;
-    public final int b;
-
-    public fz3(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+public interface fz3 {
+    void a(z8b z8bVar, boolean z, float f, float f2);
 }

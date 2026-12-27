@@ -1,6 +1,9 @@
 package defpackage;
 
-import java.util.Iterator;
-public interface tpa {
-    Iterator iterator();
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
+public final class tpa {
+    public volatile TLRPC.TL_photo a;
+    public volatile String b;
+    public CountDownLatch c;
 }

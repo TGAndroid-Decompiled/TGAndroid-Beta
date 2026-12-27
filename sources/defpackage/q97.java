@@ -1,73 +1,154 @@
 package defpackage;
 
+import android.media.MediaRouter;
 import android.os.Bundle;
+import android.view.Display;
+import java.util.ArrayList;
 import java.util.HashSet;
-public final class q97 {
-    public static final era f;
-    public static final era g;
-    public static final aw8 h;
-    public static final aw8 i;
-    public final era a;
-    public final aw8 b;
-    public final x06 c;
-    public final x06 d;
-    public final Bundle e;
+public final class q97 extends MediaRouter.Callback {
+    public final fw8 a;
 
-    static {
-        int i2;
-        HashSet hashSet = new HashSet();
-        zp9 zp9Var = dra.d;
-        int i3 = 0;
-        while (true) {
-            int i4 = zp9Var.d;
-            i2 = zp9Var.d;
-            if (i3 >= i4) {
-                break;
-            }
-            hashSet.add(new dra(((Integer) zp9Var.get(i3)).intValue()));
-            i3++;
-        }
-        zp9 zp9Var2 = dra.e;
-        for (int i5 = 0; i5 < zp9Var2.d; i5++) {
-            hashSet.add(new dra(((Integer) zp9Var2.get(i5)).intValue()));
-        }
-        f = new era(hashSet);
-        HashSet hashSet2 = new HashSet();
-        for (int i6 = 0; i6 < i2; i6++) {
-            hashSet2.add(new dra(((Integer) zp9Var.get(i6)).intValue()));
-        }
-        g = new era(hashSet2);
-        ef9 ef9Var = new ef9((byte) 12);
-        zp9 zp9Var3 = dra.f;
-        ef9Var.b0(zp9Var3);
-        ef9Var.b0(dra.g);
-        ef9Var.b0(dra.d);
-        ef9Var.b0(dra.e);
-        new era((HashSet) ef9Var.b);
-        HashSet hashSet3 = new HashSet();
-        for (int i7 = 0; i7 < zp9Var3.d; i7++) {
-            hashSet3.add(new dra(((Integer) zp9Var3.get(i7)).intValue()));
-        }
-        for (int i8 = 0; i8 < i2; i8++) {
-            hashSet3.add(new dra(((Integer) zp9Var.get(i8)).intValue()));
-        }
-        new era(hashSet3);
-        zv8 zv8Var = new zv8();
-        ft4 ft4Var = zv8.b;
-        l61 l61Var = zv8Var.a;
-        l61Var.c(ft4Var);
-        l61Var.c(zv8.c);
-        h = zv8Var.b();
-        zv8 zv8Var2 = new zv8();
-        zv8Var2.a.c(ft4Var);
-        i = zv8Var2.b();
+    public q97(fw8 fw8Var) {
+        this.a = fw8Var;
     }
 
-    public q97(era eraVar, aw8 aw8Var, x06 x06Var, x06 x06Var2, Bundle bundle) {
-        this.a = eraVar;
-        this.b = aw8Var;
-        this.c = x06Var;
-        this.d = x06Var2;
-        this.e = bundle;
+    @Override
+    public final void onRouteAdded(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        fw8 fw8Var = this.a;
+        if (fw8Var.n(routeInfo)) {
+            fw8Var.y();
+        }
+    }
+
+    @Override
+    public final void onRouteChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        String str;
+        fw8 fw8Var = this.a;
+        fw8Var.getClass();
+        if (fw8.s(routeInfo) == null && (o = fw8Var.o(routeInfo)) >= 0) {
+            dw8 dw8Var = (dw8) fw8Var.K.get(o);
+            String str2 = dw8Var.b;
+            CharSequence name = dw8Var.a.getName(fw8Var.a);
+            if (name != null) {
+                str = name.toString();
+            } else {
+                str = "";
+            }
+            g87 g87Var = new g87(str2, str);
+            fw8Var.u(dw8Var, g87Var);
+            dw8Var.c = g87Var.b();
+            fw8Var.y();
+        }
+    }
+
+    @Override
+    public final void onRouteGrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup, int i) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onRoutePresentationDisplayChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int i;
+        fw8 fw8Var = this.a;
+        int o = fw8Var.o(routeInfo);
+        if (o >= 0) {
+            dw8 dw8Var = (dw8) fw8Var.K.get(o);
+            Display presentationDisplay = routeInfo.getPresentationDisplay();
+            if (presentationDisplay != null) {
+                i = presentationDisplay.getDisplayId();
+            } else {
+                i = -1;
+            }
+            if (i != dw8Var.c.a.getInt("presentationDisplayId", -1)) {
+                h87 h87Var = dw8Var.c;
+                if (h87Var != null) {
+                    Bundle bundle = new Bundle(h87Var.a);
+                    ArrayList c = h87Var.c();
+                    ArrayList b = h87Var.b();
+                    HashSet a = h87Var.a();
+                    bundle.putInt("presentationDisplayId", i);
+                    bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+                    bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+                    bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+                    dw8Var.c = new h87(bundle);
+                    fw8Var.y();
+                    return;
+                }
+                po6.j("descriptor must not be null");
+            }
+        }
+    }
+
+    @Override
+    public final void onRouteRemoved(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        fw8 fw8Var = this.a;
+        fw8Var.getClass();
+        if (fw8.s(routeInfo) == null && (o = fw8Var.o(routeInfo)) >= 0) {
+            fw8Var.K.remove(o);
+            fw8Var.y();
+        }
+    }
+
+    @Override
+    public final void onRouteSelected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        l97 a;
+        fw8 fw8Var = this.a;
+        if (routeInfo == fw8Var.s.getSelectedRoute(8388611)) {
+            ew8 s = fw8.s(routeInfo);
+            if (s != null) {
+                s.a.l();
+                return;
+            }
+            int o = fw8Var.o(routeInfo);
+            if (o >= 0) {
+                pb5 pb5Var = fw8Var.r;
+                String str = ((dw8) fw8Var.K.get(o)).b;
+                pb5Var.a.removeMessages(262);
+                k97 d = pb5Var.d(pb5Var.s);
+                if (d != null && (a = d.a(str)) != null) {
+                    a.l();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onRouteUngrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onRouteUnselected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void onRouteVolumeChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
+        int o;
+        fw8 fw8Var = this.a;
+        fw8Var.getClass();
+        if (fw8.s(routeInfo) == null && (o = fw8Var.o(routeInfo)) >= 0) {
+            dw8 dw8Var = (dw8) fw8Var.K.get(o);
+            int volume = routeInfo.getVolume();
+            if (volume != dw8Var.c.a.getInt("volume")) {
+                h87 h87Var = dw8Var.c;
+                if (h87Var != null) {
+                    Bundle bundle = new Bundle(h87Var.a);
+                    ArrayList c = h87Var.c();
+                    ArrayList b = h87Var.b();
+                    HashSet a = h87Var.a();
+                    bundle.putInt("volume", volume);
+                    bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
+                    bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
+                    bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
+                    dw8Var.c = new h87(bundle);
+                    fw8Var.y();
+                    return;
+                }
+                po6.j("descriptor must not be null");
+            }
+        }
     }
 }

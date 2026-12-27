@@ -1,156 +1,67 @@
 package defpackage;
-public final class fie {
-    public static final fie b = new fie((byte) 0);
-    public static final fie c = new fie((byte) 1);
-    public static final fie d = new fie((byte) 2);
-    public static final fie e = new fie((byte) 3);
-    public static final fie f = new fie((byte) 4);
-    public static final fie g = new fie((byte) 5);
-    public static final fie h = new fie((byte) 6);
-    public static final fie i = new fie((byte) 7);
-    public final byte a;
+public final class fie implements fha {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-    public fie(byte b2) {
-        this.a = b2;
+    public fie(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = y1h.a(j3 - j2, j);
     }
 
-    public final boolean a(int i2) {
-        ibf ibfVar;
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                            case 22:
-                            case 23:
-                            case 24:
-                            case 25:
-                            case 26:
-                            case 27:
-                            case 28:
-                            case 29:
-                            case 30:
-                            case 31:
-                            case 32:
-                            case 33:
-                            case 34:
-                            case 35:
-                            case 36:
-                                break;
-                            default:
-                                return false;
-                        }
-                }
-                return true;
-            case 2:
-                if (u9e.b(i2) == 0) {
-                    return false;
-                }
-                return true;
-            case 3:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 != 3) {
-                                ibfVar = null;
-                            } else {
-                                ibfVar = ibf.ALTERNATIVE_BILLING_ACTION;
-                            }
-                        } else {
-                            ibfVar = ibf.LOCAL_PURCHASES_UPDATED_ACTION;
-                        }
-                    } else {
-                        ibfVar = ibf.PURCHASES_UPDATED_ACTION;
-                    }
-                } else {
-                    ibfVar = ibf.BROADCAST_ACTION_UNSPECIFIED;
-                }
-                if (ibfVar == null) {
-                    return false;
-                }
-                return true;
-            case 4:
-                if (i2 != 0 && i2 != 1 && i2 != 2 && i2 != 3) {
-                    return false;
-                }
-                return true;
-            case 5:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 17:
-                    case 18:
-                    case 19:
-                    case 20:
-                        return true;
-                    case 14:
-                    case 15:
-                    case 16:
-                    default:
-                        return false;
-                }
-            case 6:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                        return true;
-                    default:
-                        return false;
-                }
-            default:
-                if (i2 != 0 && i2 != 1) {
-                    return false;
-                }
-                return true;
+    @Override
+    public final long a() {
+        return this.e;
+    }
+
+    @Override
+    public final long b() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final zga e(long j) {
+        long[] jArr = this.a;
+        int f = ghe.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        cha chaVar = new cha(j2, jArr2[f]);
+        if (j2 < j && f != jArr.length - 1) {
+            int i = f + 1;
+            return new zga(chaVar, new cha(jArr[i], jArr2[i]));
         }
+        return new zga(chaVar, chaVar);
+    }
+
+    @Override
+    public final long f(long j) {
+        return this.a[ghe.f(this.b, j, true)];
+    }
+
+    @Override
+    public final int g() {
+        return this.f;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

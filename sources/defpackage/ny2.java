@@ -1,31 +1,63 @@
 package defpackage;
-public final class ny2 implements Runnable {
-    public final byte a;
-    public final zy2 b;
 
-    public ny2(zy2 zy2Var, byte b) {
-        this.a = b;
-        this.b = zy2Var;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ny2 implements Runnable {
+    public final byte a = 1;
+    public final byte b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+
+    public ny2(ty2 ty2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = ty2Var;
+        this.d = fileLocation;
+        this.f = inputFile;
+        this.h = tLObject;
+        this.e = fileLocation2;
+        this.b = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zy2 zy2Var = this.b;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
         switch (b) {
             case 0:
-                zy2Var.l0();
+                ((ty2) obj5).o0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
-            case 1:
-                if (zy2Var.N) {
-                    zy2Var.d.d.requestFocus();
-                    cn.I3(zy2Var.d.d);
+            default:
+                q57 q57Var = (q57) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                Context context = (Context) obj2;
+                e eVar = (e) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        q57Var.l2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                    }
                     return;
                 }
                 return;
-            default:
-                zy2Var.presentFragment(wx1.oa(zy2Var.L), true);
-                return;
         }
+    }
+
+    public ny2(q57 q57Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = q57Var;
+        this.d = zArr;
+        this.e = arrayList;
+        this.f = context;
+        this.h = eVar;
+        this.b = i;
     }
 }

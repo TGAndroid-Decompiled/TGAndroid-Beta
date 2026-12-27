@@ -1,46 +1,72 @@
 package defpackage;
 
-import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-public final class c38 extends r38 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+public final class c38 extends ArrayList {
+    public HashSet a;
 
     @Override
-    public final void b(o61 o61Var) {
-        Context context = (Context) o61Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) o61Var.c).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                b38.a(bigContentTitle, rcf.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        boolean z = false;
+        for (Object obj : collection) {
+            if (add(obj)) {
+                z = true;
             }
         }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                a38.a(bigContentTitle, rcf.a(iconCompat2, context));
-            }
+        return z;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
         }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            b38.c(bigContentTitle, false);
-            b38.b(bigContentTitle, null);
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
         }
     }
 
     @Override
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

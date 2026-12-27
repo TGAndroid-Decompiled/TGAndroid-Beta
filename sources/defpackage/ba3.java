@@ -1,32 +1,62 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class ba3 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final ea3 d;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class ba3 extends ImageView {
+    public final byte a;
+    public Object b;
+    public final Object c;
 
-    public ba3(ea3 ea3Var) {
-        this.d = ea3Var;
+    public ba3(Object obj, Context context, Object obj2, byte b) {
+        super(context);
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        ea3 ea3Var = this.d;
-        float V1 = cn.V1(ea3Var.e, cn.M(8.0f), ea3Var.j);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight());
-        RectF rectF2 = ea3Var.f;
-        float f = ea3Var.j;
-        RectF rectF3 = this.c;
-        cn.Z1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, V1);
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                FrameLayout frameLayout = (FrameLayout) this.b;
+                int min = Math.min(View.MeasureSpec.getSize(i), an.M(360.0f));
+                cy5 cy5Var = (cy5) this.c;
+                if (cy5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(an.M(120.0f), ((((cy5Var.a.getHeight() - cy5Var.a.getPaddingTop()) - cy5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - an.M(16.0f)));
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                da3 da3Var = (da3) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (da3Var.n || da3Var.f)) {
+                    da3Var.n = false;
+                    da3Var.f = false;
+                    removeCallbacks(da3Var.r);
+                    removeCallbacks(da3Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((hk3) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    public ba3(vl9 vl9Var, Context context) {
+        super(context);
+        this.a = (byte) 2;
+        this.c = vl9Var;
     }
 }

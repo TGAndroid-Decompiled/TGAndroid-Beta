@@ -1,71 +1,57 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class zj8 extends ReplacementSpan {
+import org.telegram.tgnet.tl.TL_stars;
+public final class zj8 implements jhe {
     public final byte a;
-    public int b;
-    public final Object c;
+    public final TL_stars.TL_starGiftUnique b;
+    public final long c;
+    public final a38 d;
+    public final Object e;
+    public final Object f;
 
-    public zj8(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(d7c.q1(0.3f, d7c.v0(null, d7c.Yd, false)));
-    }
-
-    public final void a(int i) {
-        wj8 wj8Var = (wj8) this.c;
-        if (wj8Var != null) {
-            wj8Var.a = i / 2.0f;
-            wj8Var.d();
-            this.b = i;
-        }
+    public zj8(a38 a38Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+        this.a = b;
+        this.d = a38Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void a(Object obj, Object obj2) {
+        boolean z;
         byte b = this.a;
-        Object obj = this.c;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        a38 a38Var = this.d;
         switch (b) {
             case 0:
-                wj8 wj8Var = (wj8) obj;
-                if (wj8Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    wj8Var.setBounds((int) (cn.M(3.0f) + f), i6 - this.b, (int) (f + cn.M(5.0f) + i7), i6 + i7);
-                    wj8Var.draw(canvas);
+                ((yk8) a38Var).P0((boolean[]) obj4, this.b, this.c, (wj8) obj3, (jdb) obj, (f31) obj2);
+                return;
+            default:
+                geb gebVar = (geb) a38Var;
+                g75 g75Var = (g75) obj3;
+                String str = (String) obj2;
+                ((f31) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    pcb pcbVar = gebVar.O2;
+                    if (pcbVar != null) {
+                        if (g75Var != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        pcbVar.a(this.b, this.c, z);
+                    }
+                    if (g75Var != null) {
+                        an.h3(new y65(g75Var, (byte) 3));
+                        gebVar.P0 = true;
+                    }
+                    gebVar.dismiss();
                     return;
                 }
                 return;
-            default:
-                float M = ((i3 + i5) / 2.0f) + cn.M(1.33f);
-                RectF rectF = cn.P;
-                float M2 = cn.M(6.66f) / 2.0f;
-                rectF.set(f, M - M2, this.b + f, M + M2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(d7c.q1(0.3f, d7c.v0(null, d7c.Yd, false)));
-                canvas.drawRoundRect(rectF, M2, M2, paint2);
-                return;
         }
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return cn.M(3.0f) + cn.M(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public zj8(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = cn.M(21.0f);
-        this.c = z ? wj8.c(i, i2) : wj8.a(i, i2);
     }
 }

@@ -1,20 +1,30 @@
 package defpackage;
+public interface bb4 {
+    void A(db4 db4Var);
 
-import java.util.regex.Pattern;
-public final class bb4 extends g26 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    void B(boolean z);
 
-    @Override
-    public final iw6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(ku5.a(a));
-        }
-        return null;
-    }
+    void C();
 
-    @Override
-    public final char c() {
-        return '&';
-    }
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(db4 db4Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(db4 db4Var);
+
+    void x();
 }

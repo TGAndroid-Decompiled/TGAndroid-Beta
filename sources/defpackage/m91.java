@@ -1,45 +1,38 @@
 package defpackage;
+public final class m91 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final pga c;
+    public final long[] d;
+    public final n91 e;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class m91 extends ya1 {
-    public final byte L = 0;
-    public final Object M;
-
-    public m91(pl3 pl3Var, Context context, e eVar) {
-        super(context, eVar, null, null);
-        this.M = pl3Var;
-    }
-
-    public final void f(boolean z) {
-        ba1 ba1Var = (ba1) this.M;
-        if (z) {
-            ep0 ep0Var = ba1Var.W;
-            if (ep0Var != null) {
-                ep0Var.a(true, true);
-            }
-            ba1.i0(ba1Var).g0();
-            return;
-        }
-        ba1.j0(ba1Var).M();
+    public m91(boolean[] zArr, pga pgaVar, long[] jArr, n91 n91Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = pgaVar;
+        this.d = jArr;
+        this.e = n91Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.L) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((pl3) this.M).p1 - a.getCurrentActionBarHeight()) - cn.m, 1073741824));
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                an.h3(new m91(this.b, this.c, this.d, this.e, (byte) 1));
                 return;
             default:
-                super.onMeasure(i, i2);
-                return;
+                this.b[0] = true;
+                this.c.f(1.0f);
+                long[] jArr = this.d;
+                int i = (jArr[0] > 0L ? 1 : (jArr[0] == 0L ? 0 : -1));
+                n91 n91Var = this.e;
+                if (i > 0) {
+                    an.i3(new lu0(n91Var, (byte) 17), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
+                    return;
+                } else {
+                    n91Var.dismiss();
+                    return;
+                }
         }
-    }
-
-    public m91(ba1 ba1Var, Context context, ba1 ba1Var2, ia5 ia5Var, s2b s2bVar) {
-        super(context, ba1Var2, ia5Var, s2bVar);
-        this.M = ba1Var;
     }
 }

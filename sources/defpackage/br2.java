@@ -1,100 +1,95 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
+import android.graphics.Color;
 import android.view.View;
-public final class br2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public float c;
-    public final kr2 d;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class br2 extends FrameLayout {
+    public final TextView a;
+    public final yq2 b;
+    public final EditTextBoldCursor c;
+    public byte d;
+    public boolean e;
+    public final er2 f;
 
-    public br2(kr2 kr2Var, Context context) {
+    public br2(er2 er2Var, Context context) {
         super(context);
-        this.d = kr2Var;
-        this.a = new Paint(1);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(cn.M(3.0f));
+        this.f = er2Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(an.o());
+        addView(textView, tzg.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        yq2 yq2Var = new yq2(er2Var, context);
+        this.b = yq2Var;
+        addView(yq2Var, tzg.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.c = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(ord.Z(an.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(qo6.M0(2131751277, null), 6);
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setTypeface(an.o());
+        editTextBoldCursor.addTextChangedListener(new f10(this));
+        editTextBoldCursor.setOnFocusChangeListener(new lv0(this, (byte) 2));
+        editTextBoldCursor.setOnEditorActionListener(new gj((byte) 2));
+        addView(editTextBoldCursor, tzg.e(72, 36, 85));
     }
 
-    public final void a() {
-        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.o1}, (float[]) null, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(float f) {
-        float M = cn.M(6.0f);
-        float a = igf.a(((f - M) + (cn.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
-        this.c = a;
-        kr2 kr2Var = this.d;
-        kr2Var.A0(mr2.p(kr2Var.o1, (int) (a * 255.0f)), 1);
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        super.onDraw(canvas);
-        float height = getHeight() / 2.0f;
-        float M = cn.M(6.0f);
-        RectF rectF = cn.P;
-        float f = height - M;
-        float f2 = height + M;
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.save();
-        kr2 kr2Var = this.d;
-        path = kr2Var.n1;
-        path.rewind();
-        path2 = kr2Var.n1;
-        path2.addRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), Path.Direction.CW);
-        path3 = kr2Var.n1;
-        canvas.clipPath(path3);
-        ya8.I1(canvas, rectF, cn.M(6.0f));
-        canvas.restore();
-        rectF.set(M, f, getWidth() - M, f2);
-        canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), this.a);
-        float M2 = cn.M(13.0f);
-        Paint paint = this.b;
-        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
-        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
-        canvas.drawCircle(max, height, M2, paint);
-        ya8.J1(max, height, strokeWidth, mr2.p(kr2Var.o1, (int) (this.c * 255.0f)), canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked == 3) {
-                        getParent().requestDisallowInterceptTouchEvent(false);
-                    }
+    public final void a(int i) {
+        this.d = i;
+        this.b.c = i;
+        TextView textView = this.a;
+        if (i != 0) {
+            if (i != 1) {
+                if (i == 2) {
+                    textView.setText(qo6.M0(2131747232, null).toUpperCase());
                 }
             } else {
-                b(motionEvent.getX());
-                getParent().requestDisallowInterceptTouchEvent(false);
+                textView.setText(qo6.M0(2131747231, null).toUpperCase());
             }
-            return true;
+        } else {
+            textView.setText(qo6.M0(2131747229, null).toUpperCase());
         }
-        getParent().requestDisallowInterceptTouchEvent(true);
-        b(motionEvent.getX());
-        return true;
+        b();
+    }
+
+    public final void b() {
+        this.e = true;
+        yq2 yq2Var = this.b;
+        yq2Var.d = gr2.p(yq2Var.e.o1, 255);
+        yq2Var.a();
+        yq2Var.invalidate();
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        int selectionEnd = editTextBoldCursor.getSelectionEnd();
+        byte b = this.d;
+        er2 er2Var = this.f;
+        if (b != 0) {
+            if (b != 1) {
+                if (b == 2) {
+                    editTextBoldCursor.setText(String.valueOf(Color.blue(er2Var.o1)));
+                }
+            } else {
+                editTextBoldCursor.setText(String.valueOf(Color.green(er2Var.o1)));
+            }
+        } else {
+            editTextBoldCursor.setText(String.valueOf(Color.red(er2Var.o1)));
+        }
+        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        this.e = false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(52.0f), 1073741824));
     }
 }

@@ -1,75 +1,78 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.List;
-public final class ood extends sod {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final kg4 f = new kg4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ood extends FrameLayout {
+    public static Paint d;
+    public final TextView a;
+    public int b;
+    public float c;
 
-    public static void e(View view, tod todVar) {
-        fod i = i(view);
-        if (i != null) {
-            i.b(todVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), todVar);
+    public ood(Context context) {
+        super(context);
+        int i;
+        int i2;
+        this.c = 1.0f;
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        if (qo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        textView.setPadding(0, 0, 0, an.M(3.0f));
+        boolean z = qo6.a0;
+        int i3 = (z ? 5 : 3) | 48;
+        if (z) {
+            i2 = 21;
+        } else {
+            i2 = 57;
+        }
+        addView(textView, tzg.d(-1, -1.0f, i3, i2, 0.0f, z ? 57 : 21, 0.0f));
+    }
+
+    @Override
+    public float getAlpha() {
+        return this.c;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth;
+        int i = this.b;
+        if (i != 0) {
+            d.setColor(i);
+            d.setAlpha((int) (this.c * 255.0f));
+            if (!qo6.a0) {
+                measuredWidth = an.M(28.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - an.M(28.0f);
             }
+            canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2, an.M(10.0f), d);
         }
     }
 
-    public static void f(View view, tod todVar, ipd ipdVar, boolean z) {
-        fod i = i(view);
-        if (i != null) {
-            i.a = ipdVar;
-            if (!z) {
-                i.c(todVar);
-                z = true;
-            }
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), todVar, ipdVar, z);
-            }
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
     }
 
-    public static void g(View view, ipd ipdVar, List list) {
-        fod i = i(view);
-        if (i != null) {
-            i.d(ipdVar, list);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), ipdVar, list);
-            }
-        }
-    }
-
-    public static void h(View view, tod todVar, f5b f5bVar) {
-        fod i = i(view);
-        if (i != null) {
-            i.e(todVar, f5bVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), todVar, f5bVar);
-            }
-        }
-    }
-
-    public static fod i(View view) {
-        Object tag = view.getTag(2131296700);
-        if (tag instanceof nod) {
-            return ((nod) tag).a;
-        }
-        return null;
+    @Override
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
     }
 }

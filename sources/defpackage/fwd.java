@@ -1,26 +1,46 @@
 package defpackage;
+public final class fwd implements Runnable {
+    public final byte a;
+    public final owd b;
 
-import android.content.Context;
-public final class fwd implements z3e, nz3, kv2, c6g {
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return pz3.d(context, str, z);
+    public fwd(owd owdVar, byte b) {
+        this.a = b;
+        this.b = owdVar;
     }
 
     @Override
-    public final int b(Context context, String str) {
-        return pz3.a(context, str);
-    }
-
-    @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override
-    public final Object w(pq2 pq2Var) {
-        return new nq9(pq2Var.c(jxe.class));
+    public final void run() {
+        byte b = this.a;
+        owd owdVar = this.b;
+        switch (b) {
+            case 0:
+                owdVar.x();
+                return;
+            case 1:
+                mwd mwdVar = owdVar.Q;
+                if (mwdVar != null) {
+                    long j = mwdVar.a;
+                    if (j > 0) {
+                        owdVar.L = j;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                hwd hwdVar = owdVar.a;
+                if (hwdVar != null) {
+                    hwdVar.T1();
+                    return;
+                }
+                return;
+            default:
+                hwd hwdVar2 = owdVar.a;
+                if (hwdVar2 != null) {
+                    hwdVar2.S();
+                    return;
+                }
+                return;
+        }
     }
 }

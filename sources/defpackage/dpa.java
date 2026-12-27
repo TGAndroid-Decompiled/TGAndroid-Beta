@@ -1,36 +1,36 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class dpa {
-    public long A;
-    public int B;
-    public Uri a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public TLRPC.Photo g;
-    public int h;
-    public ArrayList i;
-    public ArrayList j;
-    public bzc k;
-    public p17 l;
-    public TLRPC.BotInlineResult m;
-    public HashMap n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public TLRPC.VideoSize v;
-    public long w;
-    public boolean x;
-    public l17 y;
-    public long z;
+import org.telegram.ui.ActionBar.e;
+public final class dpa implements Runnable {
+    public final byte a;
+    public final wpa b;
+    public final TLRPC.TL_error c;
+    public final e d;
+    public final a5d e;
+
+    public dpa(wpa wpaVar, TLRPC.TL_error tL_error, e eVar, a5d a5dVar, byte b) {
+        this.a = b;
+        this.b = wpaVar;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = a5dVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        a5d a5dVar = this.e;
+        e eVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        wpa wpaVar = this.b;
+        switch (b) {
+            case 0:
+                dl.c0(wpaVar.currentAccount, tL_error, eVar, a5dVar, new Object[0]);
+                return;
+            default:
+                dl.c0(wpaVar.currentAccount, tL_error, eVar, a5dVar, new Object[0]);
+                return;
+        }
+    }
 }

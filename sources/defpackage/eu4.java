@@ -1,62 +1,60 @@
 package defpackage;
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import java.util.Locale;
 public final class eu4 extends FrameLayout {
-    public dga a;
-    public float b;
-    public float c;
-    public float d;
-    public tp e;
-    public String f;
-    public TextPaint h;
-    public int n;
+    public final byte a;
+    public final mu4 b;
+
+    public eu4(mu4 mu4Var, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = mu4Var;
+    }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.dispatchDraw(canvas);
+                mu4 mu4Var = this.b;
+                dha dhaVar = mu4Var.K;
+                if (dhaVar != null && dhaVar.a()) {
+                    mu4Var.K.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    mu4Var.K.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eu4.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.h;
-        textPaint.setColor(d7c.v0(null, d7c.A6, false));
-        canvas.drawText(this.f, cn.M(24.0f), cn.M(24.0f), textPaint);
-        textPaint.setColor(d7c.v0(null, d7c.C6, false));
-        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
-        canvas.drawText(format, (getMeasuredWidth() - cn.M(8.0f)) - textPaint.measureText(format), this.a.getY() + cn.M(23.0f), textPaint);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.n != size) {
-            dga dgaVar = this.a;
-            float floatValue = ((Float) this.e.get(null)).floatValue();
-            float f = this.b;
-            dgaVar.setProgress((floatValue - f) / (this.c - f));
-            this.n = size;
+        switch (this.a) {
+            case 0:
+                mu4 mu4Var = this.b;
+                yje yjeVar = mu4Var.J;
+                if (yjeVar.j) {
+                    yjeVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    yjeVar.draw(canvas);
+                }
+                canvas.save();
+                canvas.translate(getLeft(), getTop());
+                mu4Var.b.x0(canvas, getRight() - getLeft(), getBottom() - getTop());
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
-        }
-        return true;
     }
 }

@@ -1,30 +1,51 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class f4d extends AnimatorListenerAdapter {
-    public boolean a;
-    public final View b;
-    public final float c;
-    public final o4d d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class f4d extends TLMethod {
+    private int flags;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public boolean revoke;
 
-    public f4d(o4d o4dVar, View view, float f) {
-        this.d = o4dVar;
-        this.b = view;
-        this.c = f;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        if (!this.a) {
-            this.d.F(this.b, this.c);
+    public static f4d a(int i, NativeByteBuffer nativeByteBuffer) {
+        f4d f4dVar;
+        if (-443640366 != i) {
+            f4dVar = null;
+        } else {
+            f4dVar = new f4d();
         }
+        return (f4d) TLObject.TLdeserialize("messages.deleteMessages", f4dVar, (InputSerializedData) nativeByteBuffer, i, false);
+    }
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return ukc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.deleteMessages";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.revoke = TLObject.hasFlag(readInt32, 1);
+        this.id = Vector.deserializeInt(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-443640366);
+        int flag = TLObject.setFlag(this.flags, 1, this.revoke);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

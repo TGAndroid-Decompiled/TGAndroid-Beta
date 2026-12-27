@@ -1,56 +1,26 @@
 package defpackage;
+public final class cb0 extends x33 {
+    public final db0 a;
 
-import java.util.List;
-public final class cb0 extends b43 {
-    public final List a;
-    public final String b;
-
-    public cb0(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public cb0(db0 db0Var) {
+        this.a = db0Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof b43) {
-                cb0 cb0Var = (cb0) ((b43) obj);
-                if (this.a.equals(cb0Var.a)) {
-                    String str = cb0Var.b;
-                    String str2 = this.b;
-                    if (str2 == null) {
-                        if (str == null) {
-                            return true;
-                        }
-                        return false;
-                    } else if (str2.equals(str)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof x33) {
+            return this.a.equals(((cb0) ((x33) obj)).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return hashCode2 ^ hashCode;
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return y50.k(sb, this.b, "}");
+        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
     }
 }

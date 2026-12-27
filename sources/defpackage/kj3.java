@@ -1,87 +1,100 @@
 package defpackage;
 
-import android.opengl.GLES30;
-import java.util.ArrayDeque;
+import android.opengl.EGLDisplay;
+import java.util.ArrayList;
 import java.util.concurrent.ConcurrentLinkedQueue;
-public final class kj3 implements nzc {
+public final class kj3 implements eke {
     public final byte a;
-    public final long b;
-    public final Object c;
+    public final rj3 b;
 
-    public kj3(Object obj, long j, byte b) {
+    public kj3(rj3 rj3Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
+        this.b = rj3Var;
     }
 
     @Override
     public final void run() {
-        boolean z = false;
-        switch (this.a) {
+        boolean z;
+        long j;
+        byte b = this.a;
+        rj3 rj3Var = this.b;
+        switch (b) {
             case 0:
-                pj3 pj3Var = (pj3) this.c;
-                long j = this.b;
-                synchronized (pj3Var) {
-                    while (pj3Var.h.d() < pj3Var.h.c && pj3Var.i.f() <= j) {
-                        d6c d6cVar = pj3Var.h;
-                        ArrayDeque arrayDeque = d6cVar.b;
-                        tjf.q(!arrayDeque.isEmpty());
-                        d6cVar.a.add((s95) arrayDeque.remove());
-                        pj3Var.i.k();
-                        long k = pj3Var.j.k();
-                        if (k != -1) {
-                            GLES30.glDeleteSync(k);
-                        }
-                        i1e.d();
-                    }
-                    pj3Var.c();
+                jq4 jq4Var = rj3Var.k;
+                ks9 ks9Var = rj3Var.v;
+                String str = ghe.a;
+                if (ks9Var.j == 0) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                return;
-            case 1:
-                yj3 yj3Var = (yj3) this.c;
-                long j2 = this.b;
-                qq4 qq4Var = yj3Var.k;
-                l95 l95Var = yj3Var.c;
-                ConcurrentLinkedQueue concurrentLinkedQueue = qq4Var.k;
-                qq4Var.h.h();
-                if (qq4Var.o == null) {
-                    tjf.q(!qq4Var.p);
-                    if (!concurrentLinkedQueue.isEmpty()) {
-                        gbc gbcVar = (gbc) concurrentLinkedQueue.remove();
-                        qq4Var.i(l95Var, gbcVar.a, gbcVar.b, j2);
-                        if (concurrentLinkedQueue.isEmpty() && qq4Var.t) {
-                            pq2 pq2Var = qq4Var.w;
-                            pq2Var.getClass();
-                            pq2Var.z();
-                            qq4Var.t = false;
-                            return;
-                        }
+                vvd[] vvdVarArr = ks9Var.i;
+                if (z) {
+                    j = -9223372036854775807L;
+                } else {
+                    j = vvdVarArr[0].b;
+                }
+                ConcurrentLinkedQueue concurrentLinkedQueue = jq4Var.k;
+                jq4Var.A = j;
+                for (int i = 0; i < concurrentLinkedQueue.size(); i++) {
+                    jq4Var.u.M(((vvd) concurrentLinkedQueue.remove()).a);
+                }
+                if (ks9Var.j != 0) {
+                    vvd vvdVar = vvdVarArr[0];
+                    ks9Var.c.H0(vvdVar.a, vvdVar.b);
+                    if (ks9Var.j > 1) {
+                        vvd vvdVar2 = vvdVarArr[1];
+                        ks9Var.c.H0(vvdVar2.a, vvdVar2.b);
                         return;
                     }
                     return;
                 }
                 return;
-            default:
-                qq4 qq4Var2 = (qq4) this.c;
-                long j3 = this.b;
-                q25 q25Var = qq4Var2.m;
-                d6c d6cVar2 = qq4Var2.l;
-                if (qq4Var2.o != null) {
-                    z = true;
-                }
-                tjf.q(z);
-                while (d6cVar2.d() < d6cVar2.c && q25Var.f() <= j3) {
-                    ArrayDeque arrayDeque2 = d6cVar2.b;
-                    tjf.q(!arrayDeque2.isEmpty());
-                    d6cVar2.a.add((s95) arrayDeque2.remove());
-                    q25Var.k();
-                    long k2 = qq4Var2.n.k();
-                    if (k2 != -1) {
-                        GLES30.glDeleteSync(k2);
+            case 1:
+                rj3Var.c();
+                return;
+            case 2:
+                EGLDisplay eGLDisplay = rj3Var.e;
+                h95 h95Var = rj3Var.c;
+                boolean z2 = rj3Var.d;
+                ArrayList arrayList = rj3Var.l;
+                try {
+                    try {
+                        rj3Var.f.c();
+                        ks9 ks9Var2 = rj3Var.v;
+                        if (ks9Var2 != null) {
+                            ks9Var2.release();
+                        }
+                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                            ((n95) arrayList.get(i2)).release();
+                        }
+                        rj3Var.k.release();
+                    } catch (Exception e) {
+                        rmf.e("DefaultFrameProcessor", "Error releasing shader program", e);
                     }
-                    i1e.d();
-                    qq4Var2.u.J();
+                    if (z2) {
+                        try {
+                            h95Var.H(eGLDisplay);
+                            return;
+                        } catch (q95 e2) {
+                            rmf.e("DefaultFrameProcessor", "Error releasing GL objects", e2);
+                            return;
+                        }
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (z2) {
+                        try {
+                            h95Var.H(eGLDisplay);
+                        } catch (q95 e3) {
+                            rmf.e("DefaultFrameProcessor", "Error releasing GL objects", e3);
+                        }
+                    }
+                    throw th;
                 }
+            default:
+                int i3 = rj3.z;
+                rj3Var.c();
                 return;
         }
     }

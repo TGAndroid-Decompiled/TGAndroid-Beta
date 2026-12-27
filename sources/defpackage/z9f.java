@@ -1,17 +1,76 @@
 package defpackage;
-public final class z9f implements k68 {
-    public static final z9f a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)));
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class z9f extends mbh {
+    public final WindowInsetsController a;
+    public final Window b;
+
+    public z9f(Window window, g9a g9aVar) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void a() {
+        this.a.hide(519);
+    }
+
+    @Override
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 16) == 0) {
+            return false;
         }
-        throw new ClassCastException();
+        return true;
+    }
+
+    @Override
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        if ((this.a.getSystemBarsAppearance() & 8) == 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override
+    public final void e(boolean z) {
+        if (z) {
+            h(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
+        }
+        i(8192);
+        this.a.setSystemBarsAppearance(0, 8);
+    }
+
+    @Override
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(4096);
+    }
+
+    @Override
+    public final void g() {
+        this.a.show(519);
+    }
+
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

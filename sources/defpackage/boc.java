@@ -1,44 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-public final class boc extends ScrollView {
-    public Drawable a;
-    public io b;
-    public boolean c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class boc extends TLObject {
+    public ArrayList<j2c> connected_bots;
+    public int count;
+    public ArrayList<TLRPC.User> users;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        io ioVar = this.b;
-        if (canScrollVertically(-1)) {
-            f = 1.0f;
+    public static boc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1730811363 != i) {
+            tLObject = null;
         } else {
-            f = 0.0f;
+            ?? tLObject2 = new TLObject();
+            tLObject2.connected_bots = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        float f2 = ioVar.f(false, f) * 0.5f;
-        if (f2 > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131231246);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (f2 * 255.0f));
-            this.a.draw(canvas);
-        }
+        return (boc) TLObject.TLdeserialize("payments.connectedStarRefBots", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
-        }
+    public final String getName() {
+        return "payments.connectedStarRefBots";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.connected_bots = Vector.deserialize(inputSerializedData, new fjc((byte) 20), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1730811363);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.connected_bots);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

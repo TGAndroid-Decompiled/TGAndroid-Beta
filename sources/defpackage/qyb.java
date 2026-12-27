@@ -1,39 +1,41 @@
 package defpackage;
-public final class qyb implements oyb {
-    public static final f70 d = new f70((byte) 7);
-    public final Object a = new Object();
-    public volatile oyb b;
-    public Object c;
 
-    public qyb(oyb oybVar) {
-        this.b = oybVar;
+import java.util.List;
+public abstract class qyb extends ve3 implements jyb {
+    public jyb a;
+    public long b;
+
+    @Override
+    public final List C(long j) {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.C(j - this.b);
     }
 
     @Override
-    public final Object get() {
-        oyb oybVar = this.b;
-        f70 f70Var = d;
-        if (oybVar != f70Var) {
-            synchronized (this.a) {
-                if (this.b != f70Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = f70Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
+    public final int Q() {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.Q();
     }
 
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
+
+    @Override
+    public final int d(long j) {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.d(j - this.b);
+    }
+
+    @Override
+    public final long u(int i) {
+        jyb jybVar = this.a;
+        jybVar.getClass();
+        return jybVar.u(i) + this.b;
     }
 }

@@ -1,40 +1,55 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class p5d implements View.OnClickListener {
-    public final byte a;
-    public final h6d b;
-    public final VoIPService c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class p5d extends TLMethod {
+    public byte[] data;
+    private int flags;
+    public boolean game;
+    public int msg_id;
+    public b4c password;
+    public TLRPC.InputPeer peer;
 
-    public p5d(h6d h6dVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = h6dVar;
-        this.c = voIPService;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_botCallbackAnswer.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        h6d h6dVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new r5d(h6dVar, (byte) 8));
-                int i = h6dVar.P;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    return;
-                }
-                return;
-            default:
-                cn.g3(new r5d(h6dVar, (byte) 10));
-                int i2 = h6dVar.P;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    return;
-                }
-                return;
+    public final String getName() {
+        return "messages.getBotCallbackAnswer";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1824339449);
+        int flag = TLObject.setFlag(this.flags, 2, this.game);
+        this.flags = flag;
+        boolean z2 = false;
+        if (this.data != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        if (this.password != null) {
+            z2 = true;
+        }
+        int flag3 = TLObject.setFlag(flag2, 4, z2);
+        this.flags = flag3;
+        outputSerializedData.writeInt32(flag3);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.password.serializeToStream(outputSerializedData);
         }
     }
 }

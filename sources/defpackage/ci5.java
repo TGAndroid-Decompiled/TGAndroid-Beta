@@ -1,384 +1,263 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.view.animation.DecelerateInterpolator;
-public final class ci5 {
-    public final un9 a;
-    public final bi5 b;
-    public final ei5 c;
-    public final di5 d;
-    public byte e;
-    public int f;
-    public int g;
-    public boolean h;
-    public float i;
-    public int j;
-    public ValueAnimator k;
-    public final float[] l;
-    public final int[] m;
-    public zn9 n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public int s;
-    public Object t;
-    public final int[] u;
-    public final ai5 v;
-    public final w85 w;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.media.projection.MediaProjectionManager;
+import android.text.Editable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class ci5 implements View.OnClickListener {
+    public final byte a;
+    public final pl5 b;
 
-    public ci5(un9 un9Var, bi5 bi5Var, ei5 ei5Var) {
-        this.e = (byte) 0;
-        this.l = new float[2];
-        this.m = new int[2];
-        this.s = Integer.MIN_VALUE;
-        this.u = new int[2];
-        this.v = new ai5(this, (byte) 0);
-        this.w = new w85(this, (byte) 10);
-        this.a = un9Var;
-        this.b = bi5Var;
-        this.c = ei5Var;
-        this.d = new di5(un9Var, this);
+    public ci5(pl5 pl5Var, byte b) {
+        this.a = b;
+        this.b = pl5Var;
     }
 
-    public final void a(float f, float f2, int i, int i2) {
-        this.r = true;
-        try {
-            this.b.v(f, f2, i, i2);
-        } finally {
-            this.r = false;
-        }
-    }
-
-    public final boolean b(float r12, float r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ci5.b(float, float):boolean");
-    }
-
-    public final void c() {
-        if (this.e != 0) {
-            f();
-            if (this.e == 3) {
-                boolean z = false;
-                this.e = (byte) 0;
-                this.h = false;
-                m();
-                int i = this.j;
-                if (i != this.f) {
-                    z = true;
-                }
-                this.b.T(i, z);
-            }
-        }
-    }
-
-    public final void d() {
-        int i;
-        ei5 ei5Var = this.c;
-        if (ei5Var.G > 0.0f) {
-            i = ei5Var.w;
-        } else {
-            i = ei5Var.v;
-        }
-        if (i > this.g) {
-            this.g = i;
-            j();
-        } else if (!this.h) {
-            un9 un9Var = this.a;
-            int[] iArr = this.m;
-            if (ei5Var.h(un9Var.getHeight(), iArr)) {
-                int childCount = un9Var.getChildCount();
-                int i2 = Integer.MAX_VALUE;
-                int i3 = Integer.MIN_VALUE;
-                for (int i4 = 0; i4 < childCount; i4++) {
-                    int c = this.b.c(un9Var.getChildAt(i4));
-                    if (c >= 0) {
-                        i2 = Math.min(i2, c);
-                        i3 = Math.max(i3, c);
+    @Override
+    public final void onClick(View view) {
+        String M0;
+        byte b = this.a;
+        int i = 2;
+        pl5 pl5Var = this.b;
+        switch (b) {
+            case 0:
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    if (sharedInstance.getVideoState(true) == 2) {
+                        sharedInstance.stopScreenCapture();
+                        return;
                     }
-                }
-                if (i2 > iArr[0] || i3 < iArr[1]) {
-                    j();
-                }
-            }
-        }
-    }
-
-    public final void e() {
-        int i;
-        int i2 = this.j;
-        ei5 ei5Var = this.c;
-        o(false, ei5Var.d[i2]);
-        this.e = (byte) 3;
-        this.g = this.j;
-        if (ei5Var.c(0) == this.j) {
-            i = 0;
-        } else {
-            i = 1;
-        }
-        float a = ei5Var.a(i);
-        un9 un9Var = this.a;
-        int[] iArr = this.m;
-        if (ei5Var.h(un9Var.getHeight(), iArr)) {
-            int i3 = iArr[0];
-            float[] fArr = this.l;
-            ei5Var.l(i, i3, fArr);
-            a(a, fArr[1], this.j, i3);
-        } else {
-            a(a, 0.0f, this.j, Integer.MIN_VALUE);
-        }
-        un9Var.invalidate();
-    }
-
-    public final void f() {
-        byte b = this.e;
-        if (b == 1) {
-            di5 di5Var = this.d;
-            if (di5Var.e == 2) {
-                di5Var.e = (byte) 3;
-                di5Var.g = -1;
-                di5Var.f = -1;
-            }
-            ei5 ei5Var = this.c;
-            this.j = ei5Var.j(ei5Var.B);
-            this.e = (byte) 2;
-            b = 2;
-        }
-        if (b == 2) {
-            ValueAnimator valueAnimator = this.k;
-            if (valueAnimator != null) {
-                this.k = null;
-                valueAnimator.cancel();
-            }
-            e();
-        }
-    }
-
-    public final boolean g() {
-        if (this.e != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void h() {
-        if (!this.r && this.e != 0) {
-            this.o = true;
-            boolean z = this.p;
-            un9 un9Var = this.a;
-            if (!z) {
-                this.p = true;
-                un9Var.postOnAnimation(this.w);
-            }
-            un9Var.invalidate();
-        }
-    }
-
-    public final void i() {
-        boolean z = false;
-        this.h = false;
-        if (this.e == 3) {
-            this.e = (byte) 0;
-            m();
-            int i = this.j;
-            if (i != this.f) {
-                z = true;
-            }
-            this.b.T(i, z);
-        }
-    }
-
-    public final void j() {
-        this.h = true;
-        ei5 ei5Var = this.c;
-        int[] iArr = this.m;
-        int i = 0;
-        if (ei5Var.h(this.a.getHeight(), iArr)) {
-            int i2 = (iArr[0] + iArr[1]) / 2;
-            if (ei5Var.G > 0.0f) {
-                i = 1;
-            }
-            float[] fArr = this.l;
-            ei5Var.l(i, i2, fArr);
-            a(ei5Var.a(i), fArr[1], this.g, i2);
-            return;
-        }
-        a(ei5.i(ei5Var.a(0), ei5Var.a(1), ei5Var.G), 0.0f, this.g, Integer.MIN_VALUE);
-    }
-
-    public final void k() {
-        Object obj;
-        int m;
-        int i;
-        int i2;
-        int i3;
-        if (!this.o) {
-            ei5 ei5Var = this.c;
-            int i4 = Integer.MIN_VALUE;
-            if (ei5Var.v >= 0) {
-                if (ei5Var.G < 0.5f) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                int c = ei5Var.c(i2);
-                if (i2 == 0) {
-                    i3 = ei5Var.A;
-                } else {
-                    i3 = 0;
-                }
-                int k = ei5Var.k(c, (Math.max(0, (int) Math.floor((ei5Var.s - ei5Var.a(i2)) / ei5Var.F)) * c) + Math.max(0, Math.min(c - 1, ((int) Math.floor((ei5Var.r - ei5Var.H) / ei5Var.E)) - i3)));
-                if (ei5Var.j) {
-                    if (k == 0) {
-                        i4 = -1;
-                    } else {
-                        k--;
+                    LaunchActivity launchActivity = pl5Var.a2;
+                    if (launchActivity != null) {
+                        pl5Var.a2.startActivityForResult(((MediaProjectionManager) launchActivity.getSystemService("media_projection")).createScreenCaptureIntent(), 520);
+                        return;
                     }
+                    return;
                 }
-                ?? r6 = ei5Var.k;
-                if (k < r6) {
-                    i4 = (-3) - k;
-                } else {
-                    int i5 = k - (r6 == true ? 1 : 0);
-                    if (i5 >= 0 && i5 < ei5Var.l) {
-                        i4 = i5;
-                    }
-                }
-            }
-            this.s = i4;
-            if (i4 >= 0) {
-                obj = this.b.o(i4);
-            } else {
-                obj = null;
-            }
-            this.t = obj;
-            int i6 = this.s;
-            for (int i7 = 0; i7 <= 1; i7++) {
-                int c2 = ei5Var.c(i7);
-                if (ei5Var.v < 0) {
-                    m = -1;
-                } else {
-                    m = ei5Var.m(c2, i6);
-                }
-                if (m < 0) {
-                    i = -1;
-                } else {
-                    i = m / c2;
-                }
-                this.u[i7] = i;
-            }
-        }
-    }
-
-    public final void l(int i) {
-        this.e = (byte) 2;
-        this.j = i;
-        ei5 ei5Var = this.c;
-        float log = (float) Math.log(ei5Var.B);
-        float log2 = (float) Math.log(ei5Var.d[i]);
-        float abs = Math.abs(log2 - log);
-        if (abs < 0.002f) {
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.k = ofFloat;
-        ofFloat.setDuration(Math.min(280.0f, (abs * 300.0f) + 160.0f));
-        this.k.setInterpolator(new DecelerateInterpolator(1.5f));
-        this.k.addUpdateListener(new i12(this, log, log2, (byte) 5));
-        this.k.addListener(new qo4(this, (byte) 7));
-        this.k.start();
-    }
-
-    public final void m() {
-        zn9 zn9Var = this.n;
-        if (zn9Var != null) {
-            zn9Var.a.unregisterObserver(this.v);
-            this.n = null;
-        }
-        this.a.removeCallbacks(this.w);
-        this.q = false;
-        this.p = false;
-        this.o = false;
-        this.s = Integer.MIN_VALUE;
-        this.t = null;
-    }
-
-    public final void n() {
-        int i;
-        float f;
-        if (this.o && this.e != 0) {
-            this.o = false;
-            ei5 ei5Var = this.c;
-            boolean z = ei5Var.j;
-            boolean z2 = ei5Var.k;
-            int i2 = ei5Var.m;
-            bi5 bi5Var = this.b;
-            bi5Var.K(ei5Var);
-            if (ei5Var.l > 0 && ei5Var.j == z && ei5Var.k == z2 && ei5Var.m == i2) {
-                int i3 = this.s;
-                if (i3 >= 0) {
-                    Object obj = this.t;
-                    if (obj != null) {
-                        i3 = bi5Var.I(obj);
-                    } else {
-                        i3 = Integer.MIN_VALUE;
-                    }
-                    if (i3 == Integer.MIN_VALUE) {
-                        i3 = Math.min(this.s, ei5Var.l - 1);
-                    }
-                }
-                int i4 = ei5Var.v;
-                if (i4 >= 0) {
-                    int i5 = ei5Var.w;
-                    if (!ei5Var.o) {
-                        int[] iArr = this.u;
-                        if (iArr[0] >= 0 && iArr[1] >= 0) {
-                            i = ei5Var.m(i4, i3);
-                        } else {
-                            i = -1;
-                        }
-                        if (i >= 0) {
-                            int i6 = (i / i4) - iArr[0];
-                            int m = (ei5Var.m(i5, i3) / i5) - iArr[1];
-                            ei5Var.x -= ei5Var.n(i4) * i6;
-                            ei5Var.y -= ei5Var.n(i5) * m;
-                            ei5Var.z -= i6 - m;
-                        }
-                        float b = ei5Var.b(ei5Var.x, i4);
-                        float b2 = ei5Var.b(ei5Var.y, i5);
-                        if (b != ei5Var.x || b2 != ei5Var.y) {
-                            ei5Var.x = b;
-                            ei5Var.y = b2;
-                            ei5Var.z = Math.round(((b - b2) * 2.0f) / (ei5Var.n(i5) + ei5Var.n(i4)));
-                        }
-                        if (ei5Var.t == i4) {
-                            f = ei5Var.x;
-                        } else {
-                            f = ei5Var.y;
-                        }
-                        ei5Var.u = f;
-                    }
-                    ei5Var.o(ei5Var.B);
-                }
-                k();
                 return;
-            }
-            this.q = true;
+            case 1:
+                pl5Var.a3.p();
+                pl5Var.a2.u0(new z7b());
+                pl5Var.dismiss();
+                return;
+            case 2:
+                wg2 wg2Var = pl5Var.S2;
+                if (wg2Var != null && wg2Var.w) {
+                    pl5Var.x1(pl5Var.G1.getTitleTextView());
+                    return;
+                }
+                return;
+            case 3:
+                uj5 uj5Var = pl5Var.z1;
+                if (uj5Var.o()) {
+                    uj5Var.k();
+                    return;
+                } else {
+                    uj5Var.l();
+                    return;
+                }
+            case 4:
+                Editable text = pl5Var.z1.getText();
+                TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                tL_textWithEntities.text = text.toString();
+                tL_textWithEntities.entities = q57.e0(pl5Var.a).Z(new CharSequence[]{text}, true, true);
+                pl5Var.p1(tL_textWithEntities);
+                return;
+            case 5:
+                int B0 = pl5Var.B0();
+                if (B0 > 0 && B0 != Integer.MAX_VALUE) {
+                    pl5Var.I1.C0(0, B0, null);
+                }
+                uj5 uj5Var2 = pl5Var.z1;
+                v04 v04Var = uj5Var2.a;
+                v04Var.requestFocus();
+                a14 a14Var = uj5Var2.T;
+                if (a14Var != null) {
+                    ((t42) ((mgf) a14Var).b).v(v04Var);
+                    return;
+                } else {
+                    an.J3(v04Var);
+                    return;
+                }
+            case 6:
+                wg2 wg2Var2 = pl5Var.S2;
+                if (wg2Var2 != null && !wg2Var2.k()) {
+                    if (VoIPService.getSharedInstance() != null) {
+                        VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(pl5Var.getContext(), false);
+                        return;
+                    }
+                    return;
+                }
+                pl5Var.W0(false);
+                return;
+            case 7:
+                wg2 wg2Var3 = pl5Var.S2;
+                if (wg2Var3 != null && wg2Var3.w) {
+                    pl5Var.x1(pl5Var.G1.getTitleTextView());
+                    return;
+                }
+                return;
+            case 8:
+                wg2 wg2Var4 = pl5Var.S2;
+                if (wg2Var4 != null && wg2Var4.w) {
+                    pl5Var.x1(pl5Var.G1.getTitleTextView());
+                    return;
+                }
+                return;
+            case 9:
+                ArrayList arrayList = pl5Var.Q3;
+                qj9 qj9Var = pl5Var.v4;
+                kj5 kj5Var = pl5Var.S3;
+                u04 u04Var = kj5Var.l0;
+                if (kj5Var.k0) {
+                    an.r(u04Var);
+                }
+                an.i3(u04Var, 3000L);
+                kj5Var.k0 = true;
+                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                if (sharedInstance2 != null && sharedInstance2.getVideoState(false) == 2) {
+                    sharedInstance2.switchCamera();
+                    if (pl5Var.w4 == 18) {
+                        pl5Var.w4 = (byte) 39;
+                        qj9Var.L(39);
+                        qj9Var.start();
+                    } else {
+                        qj9Var.J(0, false, false);
+                        pl5Var.w4 = (byte) 18;
+                        qj9Var.L(18);
+                        qj9Var.start();
+                    }
+                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                        pm5 pm5Var = (pm5) arrayList.get(i2);
+                        xg2 xg2Var = pm5Var.x;
+                        if (xg2Var.a.self && !xg2Var.b) {
+                            lm5 lm5Var = pm5Var.a;
+                            if (pm5Var.K0 == null) {
+                                pm5Var.L0 = false;
+                                ImageView imageView = pm5Var.A0;
+                                if (imageView == null) {
+                                    pm5Var.A0 = new ImageView(pm5Var.getContext());
+                                } else {
+                                    imageView.animate().cancel();
+                                }
+                                if (lm5Var.d.c.S) {
+                                    Bitmap bitmap = lm5Var.e.getBitmap(100, 100);
+                                    if (bitmap != null) {
+                                        Utilities.blurBitmap(bitmap, 3);
+                                        pm5Var.A0.setBackground(new BitmapDrawable(bitmap));
+                                    }
+                                    pm5Var.A0.setAlpha(0.0f);
+                                } else {
+                                    pm5Var.A0.setAlpha(1.0f);
+                                }
+                                if (pm5Var.A0.getParent() == null) {
+                                    lm5Var.addView(pm5Var.A0);
+                                }
+                                ((FrameLayout.LayoutParams) pm5Var.A0.getLayoutParams()).gravity = 17;
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                pm5Var.K0 = ofFloat;
+                                ofFloat.addUpdateListener(new km5(pm5Var, (byte) 1));
+                                pm5Var.K0.addListener(new nm5(pm5Var, (byte) 2));
+                                pm5Var.K0.setDuration(400L);
+                                pm5Var.K0.setInterpolator(d93.f);
+                                pm5Var.K0.start();
+                            }
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 10:
+                if (pl5Var.U0() != 1) {
+                    i = 1;
+                } else {
+                    VoIPService sharedInstance3 = VoIPService.getSharedInstance();
+                    if (sharedInstance3 == null || !sharedInstance3.isBluetoothHeadsetConnected()) {
+                        i = 0;
+                    }
+                }
+                pl5Var.m5 = Integer.valueOf(i);
+                pl5Var.H1(true, true);
+                pl5Var.m5 = null;
+                an.h3(new dz1(pl5Var, i, (byte) 1));
+                return;
+            case 11:
+                t7 t7Var = pl5Var.a3;
+                c8 c8Var = pl5Var.o3;
+                c8 c8Var2 = pl5Var.p3;
+                c8 c8Var3 = pl5Var.f3;
+                wg2 wg2Var5 = pl5Var.S2;
+                if (wg2Var5 != null && !pl5Var.S3.b) {
+                    if (wg2Var5.b.join_muted) {
+                        int i3 = ord.Qg;
+                        c8Var.d(ord.v0(null, i3, false), ord.v0(null, i3, false));
+                        c8Var.setChecked(false);
+                        int i4 = ord.fh;
+                        c8Var2.d(ord.v0(null, i4, false), ord.v0(null, i4, false));
+                        c8Var2.setChecked(true);
+                    } else {
+                        int i5 = ord.fh;
+                        c8Var.d(ord.v0(null, i5, false), ord.v0(null, i5, false));
+                        c8Var.setChecked(true);
+                        int i6 = ord.Qg;
+                        c8Var2.d(ord.v0(null, i6, false), ord.v0(null, i6, false));
+                        c8Var2.setChecked(false);
+                    }
+                    pl5Var.d2 = false;
+                    t7Var.u(1);
+                    t7Var.u(2);
+                    if (VoIPService.getSharedInstance() != null && (VoIPService.getSharedInstance().hasEarpiece() || VoIPService.getSharedInstance().isBluetoothHeadsetConnected())) {
+                        int currentAudioRoute = VoIPService.getSharedInstance().getCurrentAudioRoute();
+                        if (currentAudioRoute == 2) {
+                            c8Var3.setIcon(2131232440);
+                            if (VoIPService.getSharedInstance().currentBluetoothDeviceName != null) {
+                                M0 = VoIPService.getSharedInstance().currentBluetoothDeviceName;
+                            } else {
+                                M0 = qo6.M0(2131742948, null);
+                            }
+                            c8Var3.setSubtext(M0);
+                        } else {
+                            int i7 = 2131742945;
+                            int i8 = 2131232443;
+                            if (currentAudioRoute == 0) {
+                                if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
+                                    i8 = 2131232441;
+                                }
+                                c8Var3.setIcon(i8);
+                                if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
+                                    i7 = 2131742946;
+                                }
+                                c8Var3.setSubtext(qo6.M0(i7, null));
+                            } else if (currentAudioRoute == 1) {
+                                if (VoipAudioManager.get().isSpeakerphoneOn()) {
+                                    c8Var3.setIcon(2131232445);
+                                    c8Var3.setSubtext(qo6.M0(2131742944, null));
+                                } else {
+                                    c8Var3.setIcon(2131232443);
+                                    c8Var3.setSubtext(qo6.M0(2131742945, null));
+                                }
+                            }
+                        }
+                    }
+                    pl5Var.A1();
+                    t7Var.U(null, null);
+                    return;
+                }
+                return;
+            default:
+                wm5.j0 = false;
+                pl5Var.dismiss();
+                return;
         }
-    }
-
-    public final void o(boolean z, float f) {
-        n();
-        this.c.o(f);
-        k();
-        if (z) {
-            d();
-        }
-        this.a.invalidate();
-        this.b.t();
-    }
-
-    public ci5(q0b q0bVar, bi5 bi5Var, int[] iArr) {
-        this(q0bVar, bi5Var, new ei5(iArr));
     }
 }

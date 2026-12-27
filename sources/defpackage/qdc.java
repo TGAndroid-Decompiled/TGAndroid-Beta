@@ -1,48 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class qdc extends c4 {
-    public static final Parcelable.Creator<qdc> CREATOR = new u0e((byte) 9);
-    public final odc a;
-    public final String b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class qdc extends x9c {
+    public TLRPC.Peer peer;
+    public ArrayList<Long> recent_requesters;
+    public int requests_pending;
 
-    static {
-        new qdc("supported", null);
-        new qdc("not-supported", null);
-    }
-
-    public qdc(String str, String str2) {
-        rjf.h(str);
-        try {
-            this.a = odc.a(str);
-            this.b = str2;
-        } catch (pdc e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof qdc)) {
-            return false;
-        }
-        qdc qdcVar = (qdc) obj;
-        if (!lsf.a(this.a, qdcVar.a) || !lsf.a(this.b, qdcVar.b)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override
+    public final String getName() {
+        return "updatePendingJoinRequests";
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.s(parcel, r);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requests_pending = inputSerializedData.readInt32(z);
+        this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1885586395);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.requests_pending);
+        Vector.serializeLong(outputSerializedData, this.recent_requesters);
     }
 }

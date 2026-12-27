@@ -12,7 +12,7 @@ public final class oc implements Executor {
     public final void execute(Runnable runnable) {
         switch (this.a) {
             case 0:
-                cn.g3(runnable);
+                an.h3(runnable);
                 return;
             case 1:
                 runnable.run();

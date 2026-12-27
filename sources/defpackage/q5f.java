@@ -1,35 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-public abstract class q5f {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+import org.telegram.tgnet.ConnectionsManager;
+public final class q5f implements Runnable {
+    public final byte a;
+    public final t5f b;
+    public final s5f c;
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
-        }
-        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
-            Boolean bool2 = b;
-            if (bool2 == null) {
-                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-                b = bool2;
-            }
-            if (bool2.booleanValue()) {
-                if (!njf.a() || Build.VERSION.SDK_INT >= 30) {
-                    return true;
+    public q5f(t5f t5fVar, s5f s5fVar, byte b) {
+        this.a = b;
+        this.b = t5fVar;
+        this.c = s5fVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        s5f s5fVar = this.c;
+        t5f t5fVar = this.b;
+        switch (b) {
+            case 0:
+                if (((s5f) t5fVar.c) == s5fVar) {
+                    t5fVar.d = null;
+                    t5fVar.l(s5fVar);
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            case 1:
+                if (((s5f) t5fVar.c) == s5fVar) {
+                    q5f q5fVar = (q5f) t5fVar.d;
+                    if (q5fVar != null) {
+                        an.r(q5fVar);
+                        t5fVar.d = null;
+                    }
+                    int i = s5fVar.d;
+                    if (i == 0) {
+                        t5fVar.l(s5fVar);
+                        return;
+                    }
+                    q5f q5fVar2 = new q5f(t5fVar, s5fVar, (byte) 2);
+                    t5fVar.e = q5fVar2;
+                    an.i3(q5fVar2, 20000L);
+                    oq2 oq2Var = s5fVar.a;
+                    ((ConnectionsManager) oq2Var.b).checkWebProxyInternal(s5fVar.b, i, new r5f(t5fVar, s5fVar));
+                    return;
+                }
+                return;
+            default:
+                if (((s5f) t5fVar.c) == s5fVar) {
+                    t5fVar.e = null;
+                    t5fVar.l(s5fVar);
+                    return;
+                }
+                return;
         }
-        return true;
     }
 }

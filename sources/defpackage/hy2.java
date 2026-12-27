@@ -1,41 +1,31 @@
 package defpackage;
-public final class hy2 {
-    public final float a;
-    public final double b;
-    public final int c;
-    public final long d;
-    public int e;
+public final class hy2 implements Runnable {
+    public final byte a;
+    public final ty2 b;
 
-    public hy2(float f, int i, long j) {
-        boolean z;
-        boolean z2;
-        if (j > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.f(z);
-        if (f > 0.0f) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        tjf.f(z2);
-        tjf.f(0 < j);
-        this.d = j;
-        this.a = f;
-        this.c = Math.max(Math.round((((float) j) / 1000000.0f) * f), 1);
-        this.b = 1000000.0f / f;
+    public hy2(ty2 ty2Var, byte b) {
+        this.a = b;
+        this.b = ty2Var;
     }
 
-    public final hy2 a() {
-        return new hy2(this.a, 0, this.d);
-    }
-
-    public final boolean b() {
-        if (this.e < this.c) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ty2 ty2Var = this.b;
+        switch (b) {
+            case 0:
+                ty2Var.m0();
+                return;
+            case 1:
+                if (ty2Var.N) {
+                    ty2Var.d.d.requestFocus();
+                    an.J3(ty2Var.d.d);
+                    return;
+                }
+                return;
+            default:
+                ty2Var.presentFragment(rx1.ra(ty2Var.L), true);
+                return;
         }
-        return false;
     }
 }

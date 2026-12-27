@@ -1,141 +1,67 @@
 package defpackage;
 
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
 import java.util.List;
-public final class aw2 implements zpa {
-    public final zp9 a;
-    public long b;
+public abstract class aw2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public aw2(List list, List list2) {
-        boolean z;
-        v06 p = x06.p();
-        if (list.size() == list2.size()) {
-            z = true;
-        } else {
-            z = false;
+    public static yv2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str != null && (c = c(str)) != null) {
+            if (num == null) {
+                num = (Integer) c.first;
+            }
+            zv2 zv2Var = new zv2(num.intValue(), 0);
+            if (num2 == null) {
+                num2 = (Integer) c.second;
+            }
+            zv2 zv2Var2 = new zv2(num2.intValue(), 1);
+            ?? l24Var = new l24();
+            l24Var.c = zv2Var;
+            l24Var.d = zv2Var2;
+            return l24Var;
         }
-        tjf.f(z);
-        for (int i = 0; i < list.size(); i++) {
-            p.c(new zv2((zpa) list.get(i), (List) list2.get(i)));
-        }
-        this.a = p.g();
-        this.b = -9223372036854775807L;
+        return null;
     }
 
-    @Override
-    public final boolean f() {
-        int i = 0;
-        while (true) {
-            zp9 zp9Var = this.a;
-            if (i >= zp9Var.d) {
-                return false;
-            }
-            if (((zv2) zp9Var.get(i)).a.f()) {
-                return true;
-            }
-            i++;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
+        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    @Override
-    public final long h() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (true) {
-            zp9 zp9Var = this.a;
-            if (i >= zp9Var.d) {
-                break;
-            }
-            long h = ((zv2) zp9Var.get(i)).a.h();
-            if (h != Long.MIN_VALUE) {
-                j = Math.min(j, h);
-            }
-            i++;
-        }
-        if (j == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return j;
-    }
-
-    @Override
-    public final boolean t(co6 co6Var) {
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        do {
-            long h = h();
-            if (h == Long.MIN_VALUE) {
-                return z3;
-            }
-            int i = 0;
-            z = false;
-            while (true) {
-                zp9 zp9Var = this.a;
-                if (i < zp9Var.d) {
-                    long h2 = ((zv2) zp9Var.get(i)).a.h();
-                    if (h2 != Long.MIN_VALUE && h2 <= co6Var.a) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        int i2 = -1;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    if (i >= 0) {
+                        i2 = i;
                     }
-                    if (h2 == h || z2) {
-                        z |= ((zv2) zp9Var.get(i)).a.t(co6Var);
+                    split = str.split("\u200d");
+                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
+                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
+                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
+                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+                            }
+                            return null;
+                        }
+                        return null;
                     }
-                    i++;
-                } else {
-                    z3 |= z;
+                    return null;
                 }
             }
-        } while (z);
-        return z3;
-    }
-
-    @Override
-    public final long v() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        long j2 = Long.MAX_VALUE;
-        while (true) {
-            zp9 zp9Var = this.a;
-            if (i >= zp9Var.d) {
-                break;
-            }
-            zv2 zv2Var = (zv2) zp9Var.get(i);
-            long v = zv2Var.a.v();
-            x06 x06Var = zv2Var.b;
-            if ((x06Var.contains(1) || x06Var.contains(2) || x06Var.contains(4)) && v != Long.MIN_VALUE) {
-                j = Math.min(j, v);
-            }
-            if (v != Long.MIN_VALUE) {
-                j2 = Math.min(j2, v);
-            }
-            i++;
+            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
         }
-        if (j != Long.MAX_VALUE) {
-            this.b = j;
-            return j;
-        } else if (j2 == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        } else {
-            long j3 = this.b;
-            if (j3 != -9223372036854775807L) {
-                return j3;
-            }
-            return j2;
-        }
-    }
-
-    @Override
-    public final void w(long j) {
-        int i = 0;
-        while (true) {
-            zp9 zp9Var = this.a;
-            if (i < zp9Var.d) {
-                ((zv2) zp9Var.get(i)).w(j);
-                i++;
-            } else {
-                return;
-            }
-        }
+        i = -1;
+        split = str.split("\u200d");
+        return split.length != 2 ? null : null;
     }
 }

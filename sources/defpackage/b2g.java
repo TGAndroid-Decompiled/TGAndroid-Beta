@@ -1,10 +1,17 @@
 package defpackage;
-public final class b2g {
-    public final rwf a;
-    public final r3g b;
+public final class b2g implements t68 {
+    public static final b2g a = new Object();
 
-    public b2g(f5b f5bVar) {
-        this.a = (rwf) f5bVar.b;
-        this.b = (r3g) f5bVar.c;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,44 +1,71 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-public final class bfb implements Runnable {
+public final class bfb implements qhe {
     public final byte a = 1;
-    public final boolean b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final TLObject h;
-    public final TLObject n;
-    public final Object r;
+    public final sgb b;
+    public final int c;
+    public final qhe d;
+    public final boolean[] e;
+    public final qhe f;
 
-    public bfb(zfb zfbVar, boolean[] zArr, TL_stars.StarGift starGift, boolean z, boolean z2, long j, TLRPC.TL_textWithEntities tL_textWithEntities, cma cmaVar) {
-        this.e = zfbVar;
-        this.f = zArr;
-        this.h = starGift;
-        this.b = z;
-        this.d = z2;
-        this.c = j;
-        this.n = tL_textWithEntities;
-        this.r = cmaVar;
+    public bfb(sgb sgbVar, int i, qhe qheVar, boolean[] zArr, qhe qheVar2) {
+        this.b = sgbVar;
+        this.c = i;
+        this.d = qheVar;
+        this.e = zArr;
+        this.f = qheVar2;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bfb.run():void");
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = "failed";
+        qhe qheVar = this.f;
+        boolean[] zArr = this.e;
+        qhe qheVar2 = this.d;
+        int i = this.c;
+        sgb sgbVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                if (i > 0) {
+                    sgbVar.P();
+                }
+                if (qheVar2 != null) {
+                    if (bool.booleanValue()) {
+                        str = "paid";
+                    }
+                    qheVar2.a(str);
+                }
+                if (qheVar != null) {
+                    qheVar.a(Boolean.TRUE);
+                    return;
+                }
+                return;
+            default:
+                if (i > 0) {
+                    sgbVar.P();
+                }
+                if (qheVar2 != null) {
+                    qheVar2.a(Boolean.TRUE);
+                }
+                zArr[0] = true;
+                if (qheVar != null) {
+                    if (bool.booleanValue()) {
+                        str = "paid";
+                    }
+                    qheVar.a(str);
+                    return;
+                }
+                return;
+        }
     }
 
-    public bfb(uub uubVar, TLObject tLObject, TL_stories.TL_startLive tL_startLive, boolean z, long j, boolean z2, TLRPC.TL_error tL_error, gab gabVar) {
-        this.e = uubVar;
-        this.f = tLObject;
-        this.h = tL_startLive;
-        this.b = z;
-        this.c = j;
-        this.d = z2;
-        this.n = tL_error;
-        this.r = gabVar;
+    public bfb(sgb sgbVar, boolean[] zArr, int i, qhe qheVar, qhe qheVar2) {
+        this.b = sgbVar;
+        this.e = zArr;
+        this.c = i;
+        this.d = qheVar;
+        this.f = qheVar2;
     }
 }

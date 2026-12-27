@@ -1,3 +1,17 @@
 package defpackage;
-public final class n5g extends pqd implements dv5 {
+public final class n5g implements t68 {
+    public static final n5g a = new Object();
+
+    static {
+        ayb.w(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, kuf.k(kuf.i(jwf.class, new bvf(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

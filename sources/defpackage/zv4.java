@@ -1,27 +1,21 @@
 package defpackage;
-public final class zv4 extends u2 {
-    public final byte d = 0;
-    public final Iterable e;
+public final class zv4 implements qhe {
+    public final byte a = 1;
+    public final pw1 b;
+    public final yw5 c;
 
-    public zv4(x06 x06Var, int i) {
-        super(x06Var.size(), i);
-        this.e = x06Var;
+    public zv4(pw1 pw1Var, yw5 yw5Var) {
+        this.b = pw1Var;
+        this.c = yw5Var;
     }
 
     @Override
-    public final Object a(int i) {
-        byte b = this.d;
-        Iterable iterable = this.e;
-        switch (b) {
-            case 0:
-                return ((aw4) iterable).a[i].iterator();
-            default:
-                return ((x06) iterable).get(i);
-        }
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zv4.a(java.lang.Object):void");
     }
 
-    public zv4(aw4 aw4Var, int i) {
-        super(i, 0);
-        this.e = aw4Var;
+    public zv4(yw5 yw5Var, pw1 pw1Var) {
+        this.c = yw5Var;
+        this.b = pw1Var;
     }
 }

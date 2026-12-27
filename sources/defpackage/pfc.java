@@ -1,40 +1,27 @@
 package defpackage;
-public enum pfc extends hgc {
-    public pfc() {
-        super("AfterDoctypePublicKeyword", 54);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class pfc extends x9c {
+    public TLRPC.EmojiStatus emoji_status;
+    public long user_id;
+
+    @Override
+    public final String getName() {
+        return "updateUserEmojiStatus";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    cec cecVar = hgc.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            rdcVar.m(this);
-                            rdcVar.c = hgc.G0;
-                            return;
-                        }
-                        rdcVar.l(this);
-                        rdcVar.j();
-                        rdcVar.c = cecVar;
-                        return;
-                    }
-                    rdcVar.m(this);
-                    rdcVar.j();
-                    rdcVar.c = cecVar;
-                    return;
-                }
-                rdcVar.m(this);
-                rdcVar.c = hgc.y0;
-                return;
-            }
-            rdcVar.m(this);
-            rdcVar.c = hgc.x0;
-            return;
-        }
-        rdcVar.c = hgc.w0;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.emoji_status = TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(674706841);
+        outputSerializedData.writeInt64(this.user_id);
+        this.emoji_status.serializeToStream(outputSerializedData);
     }
 }

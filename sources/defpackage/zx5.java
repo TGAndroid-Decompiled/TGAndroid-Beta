@@ -1,49 +1,14 @@
 package defpackage;
+public abstract class zx5 implements kt7 {
+    public final String a;
 
-import j$.util.Objects;
-public final class zx5 implements at7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-    public final int f;
-
-    public zx5(int i, String str, String str2, String str3, boolean z, int i2) {
-        boolean z2;
-        if (i2 != -1 && i2 <= 0) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        tjf.f(z2);
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = z;
-        this.f = i2;
-    }
-
-    public static defpackage.zx5 d(java.util.Map r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zx5.d(java.util.Map):zx5");
+    public zx5(String str) {
+        this.a = str;
     }
 
     @Override
-    public final gx4 a() {
+    public final cx4 a() {
         return null;
-    }
-
-    @Override
-    public final void b(j67 j67Var) {
-        String str = this.c;
-        if (str != null) {
-            j67Var.H = str;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            j67Var.F = str2;
-        }
     }
 
     @Override
@@ -51,46 +16,11 @@ public final class zx5 implements at7 {
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zx5.class == obj.getClass()) {
-            zx5 zx5Var = (zx5) obj;
-            if (this.a == zx5Var.a && Objects.equals(this.b, zx5Var.b) && Objects.equals(this.c, zx5Var.c) && Objects.equals(this.d, zx5Var.d) && this.e == zx5Var.e && this.f == zx5Var.f) {
-                return true;
-            }
-        }
-        return false;
+    public String toString() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        int i;
-        int i2;
-        int i3 = (527 + this.a) * 31;
-        int i4 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i5 = (i3 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i6 = (i5 + i2) * 31;
-        String str3 = this.d;
-        if (str3 != null) {
-            i4 = str3.hashCode();
-        }
-        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
-    }
-
-    public final String toString() {
-        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
+    @Override
+    public void b(r67 r67Var) {
     }
 }

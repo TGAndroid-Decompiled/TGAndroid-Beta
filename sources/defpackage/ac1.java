@@ -1,47 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class ac1 extends FragmentContextView {
-    public final byte a1 = 1;
-    public final e b1;
+public final class ac1 extends vo5 {
+    public final e A0;
+    public final int z0;
 
-    public ac1(gjc gjcVar, Context context, gjc gjcVar2) {
-        super(context, gjcVar2, null, false, null);
-        this.b1 = gjcVar;
+    public ac1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.z0 = i;
+        this.A0 = eVar;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        boolean z = false;
-        e eVar = this.b1;
-        switch (b) {
-            case 0:
-                kc1 kc1Var = (kc1) eVar;
-                hq3 hq3Var = kc1Var.L;
-                FrameLayout frameLayout = kc1Var.M;
-                if (i == 0) {
-                    z = true;
-                }
-                hq3Var.j(frameLayout, z, true);
+    public final void z0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.z0;
+        if (size == 1) {
+            TLRPC.User b2 = kq7.w1(i).b2((Long) hashSet.iterator().next());
+            TLRPC.UserFull c2 = kq7.w1(i).c2(b2.id);
+            if (c2 == null) {
+                ?? tLMethod = new TLMethod();
+                tLMethod.id = kq7.w1(i).s1(b2.id);
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod, new wo7(this, i, b2, (byte) 2));
                 return;
-            default:
-                gjc gjcVar = (gjc) eVar;
-                hq3 hq3Var2 = gjcVar.Y0;
-                FrameLayout frameLayout2 = gjcVar.J0;
-                if (i == 0) {
-                    z = true;
-                }
-                hq3Var2.j(frameLayout2, z, true);
-                return;
+            }
+            lre.m(b2, false, c2.video_calls_available, getParentActivity(), c2, k5.a(i));
+        } else {
+            ?? tLMethod2 = new TLMethod();
+            tLMethod2.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod2, new wo7(i, hashSet, this.A0, (byte) 3));
         }
-    }
-
-    public ac1(kc1 kc1Var, Context context, kc1 kc1Var2, yb1 yb1Var, z6c z6cVar) {
-        super(context, kc1Var2, yb1Var, false, z6cVar);
-        this.b1 = kc1Var;
+        finishFragment();
     }
 }

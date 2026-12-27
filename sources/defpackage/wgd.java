@@ -1,32 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wgd extends AnimatorListenerAdapter {
-    public final y42 a;
-    public final ded b;
-    public final xgd c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wgd extends TLMethod {
+    public byte[] data;
+    public o4c peer;
 
-    public wgd(xgd xgdVar, y42 y42Var, ded dedVar) {
-        this.c = xgdVar;
-        this.a = y42Var;
-        this.b = dedVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
+    public final String getName() {
+        return "phone.sendSignalingData";
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            cn.x1(this.b);
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-8744061);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.data);
     }
 }

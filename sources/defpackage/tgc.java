@@ -1,24 +1,27 @@
 package defpackage;
 
-import android.view.View;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-public abstract class tgc {
-    public static OnBackInvokedDispatcher a(View view) {
-        return view.findOnBackInvokedDispatcher();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class tgc extends qgc {
+    public l2c sign_data;
+    public TLRPC.TL_userWallet wallet;
+
+    @Override
+    public final String getName() {
+        return "widgetQueryTypeSignData";
     }
 
-    public static OnBackInvokedCallback b(Runnable runnable) {
-        Objects.requireNonNull(runnable);
-        return new vq(runnable, (byte) 5);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.wallet = TLRPC.TL_userWallet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.sign_data = l2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    public static void c(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
-    }
-
-    public static void d(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(421545948);
+        this.wallet.serializeToStream(outputSerializedData);
+        this.sign_data.serializeToStream(outputSerializedData);
     }
 }

@@ -14,16 +14,16 @@ public final class la {
     public Object g;
     public Object h;
 
-    public la(r29 r29Var) {
+    public la(zl8 zl8Var) {
         this.a = (byte) 0;
         this.c = new re(30, (byte) 10);
         this.d = new ArrayList();
         this.e = new ArrayList();
         this.b = 0;
-        boolean z = e41.a;
+        boolean z = a41.a;
         this.f = new ArrayList();
-        this.g = r29Var;
-        this.h = new ci3(this);
+        this.g = zl8Var;
+        this.h = new bl3(this, (byte) 24);
     }
 
     public final boolean a(int i2) {
@@ -59,14 +59,14 @@ public final class la {
         ArrayList arrayList = (ArrayList) this.e;
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
-            ((r29) this.g).u((ka) arrayList.get(i2));
+            ((zl8) this.g).C((ka) arrayList.get(i2));
         }
         l(arrayList);
         this.b = 0;
     }
 
     public final void c() {
-        r29 r29Var = (r29) this.g;
+        zl8 zl8Var = (zl8) this.g;
         b();
         ArrayList arrayList = (ArrayList) this.d;
         int size = arrayList.size();
@@ -77,25 +77,25 @@ public final class la {
                 if (b != 2) {
                     if (b != 4) {
                         if (b == 8) {
-                            r29Var.u(kaVar);
-                            r29Var.B(kaVar.b, kaVar.d);
+                            zl8Var.C(kaVar);
+                            zl8Var.H(kaVar.b, kaVar.d);
                         }
                     } else {
-                        r29Var.u(kaVar);
-                        r29Var.y(kaVar.b, kaVar.d, kaVar.c);
+                        zl8Var.C(kaVar);
+                        zl8Var.E(kaVar.b, kaVar.d, kaVar.c);
                     }
                 } else {
-                    r29Var.u(kaVar);
+                    zl8Var.C(kaVar);
                     int i3 = kaVar.b;
                     int i4 = kaVar.d;
-                    RecyclerView recyclerView = (RecyclerView) r29Var.b;
+                    RecyclerView recyclerView = (RecyclerView) zl8Var.b;
                     recyclerView.j0(i3, i4, true);
                     recyclerView.B0 = true;
                     recyclerView.y0.c += i4;
                 }
             } else {
-                r29Var.u(kaVar);
-                r29Var.z(kaVar.b, kaVar.d);
+                zl8Var.C(kaVar);
+                zl8Var.F(kaVar.b, kaVar.d);
             }
         }
         l(arrayList);
@@ -114,7 +114,7 @@ public final class la {
                 if (b2 == 4) {
                     i2 = 1;
                 } else {
-                    to6.i(kaVar, "op should be remove or update.");
+                    po6.i(kaVar, "op should be remove or update.");
                     return;
                 }
             } else {
@@ -150,24 +150,24 @@ public final class la {
             }
             return;
         }
-        to6.k("should not dispatch add or move for pre layout");
+        po6.j("should not dispatch add or move for pre layout");
     }
 
     public final void e(ka kaVar, int i2) {
-        r29 r29Var = (r29) this.g;
-        r29Var.u(kaVar);
+        zl8 zl8Var = (zl8) this.g;
+        zl8Var.C(kaVar);
         byte b = kaVar.a;
         if (b != 2) {
             if (b == 4) {
-                r29Var.y(i2, kaVar.d, kaVar.c);
+                zl8Var.E(i2, kaVar.d, kaVar.c);
                 return;
             } else {
-                to6.k("only remove and update ops can be dispatched in first pass");
+                po6.j("only remove and update ops can be dispatched in first pass");
                 return;
             }
         }
         int i3 = kaVar.d;
-        RecyclerView recyclerView = (RecyclerView) r29Var.b;
+        RecyclerView recyclerView = (RecyclerView) zl8Var.b;
         recyclerView.j0(i2, i3, true);
         recyclerView.B0 = true;
         recyclerView.y0.c += i3;
@@ -260,31 +260,31 @@ public final class la {
     }
 
     public final void j(ka kaVar) {
-        r29 r29Var = (r29) this.g;
+        zl8 zl8Var = (zl8) this.g;
         ((ArrayList) this.e).add(kaVar);
         byte b = kaVar.a;
         if (b != 1) {
             if (b != 2) {
                 if (b != 4) {
                     if (b == 8) {
-                        r29Var.B(kaVar.b, kaVar.d);
+                        zl8Var.H(kaVar.b, kaVar.d);
                         return;
                     } else {
-                        to6.i(kaVar, "Unknown update op type for ");
+                        po6.i(kaVar, "Unknown update op type for ");
                         return;
                     }
                 }
-                r29Var.y(kaVar.b, kaVar.d, kaVar.c);
+                zl8Var.E(kaVar.b, kaVar.d, kaVar.c);
                 return;
             }
             int i2 = kaVar.b;
             int i3 = kaVar.d;
-            RecyclerView recyclerView = (RecyclerView) r29Var.b;
+            RecyclerView recyclerView = (RecyclerView) zl8Var.b;
             recyclerView.j0(i2, i3, false);
             recyclerView.B0 = true;
             return;
         }
-        r29Var.z(kaVar.b, kaVar.d);
+        zl8Var.F(kaVar.b, kaVar.d);
     }
 
     public final void k() {
@@ -382,7 +382,7 @@ public final class la {
     public final String toString() {
         switch (this.a) {
             case 2:
-                awb awbVar = awb.e;
+                rwb rwbVar = rwb.e;
                 return m();
             default:
                 return super.toString();

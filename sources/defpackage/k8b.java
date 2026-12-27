@@ -1,95 +1,121 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class k8b implements uxb {
-    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
-    public final boolean a;
-    public final bz3 b;
-    public LinkedHashMap d;
-    public float e = -3.4028235E38f;
-    public float f = -3.4028235E38f;
-    public final yd8 c = new yd8();
+import java.util.Iterator;
+public final class k8b implements Iterator {
+    public String b;
+    public final CharSequence c;
+    public final zm1 d;
+    public final qs8 h;
+    public int a = 2;
+    public int e = 0;
+    public int f = Integer.MAX_VALUE;
 
-    public k8b(List list) {
-        if (list != null && !list.isEmpty()) {
-            this.a = true;
-            String t = swc.t((byte[]) list.get(0));
-            tjf.f(t.startsWith("Format:"));
-            bz3 a = bz3.a(t);
-            a.getClass();
-            this.b = a;
-            b(new yd8((byte[]) list.get(1)), StandardCharsets.UTF_8);
-            return;
-        }
-        this.a = false;
-        this.b = null;
+    public k8b(qs8 qs8Var, l8b l8bVar, CharSequence charSequence) {
+        this.h = qs8Var;
+        this.d = (zm1) l8bVar.b;
+        this.c = charSequence;
     }
 
-    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
+    @Override
+    public final boolean hasNext() {
+        boolean z;
+        String str;
         int i;
-        ArrayList arrayList3;
-        int size = arrayList.size() - 1;
-        while (true) {
-            if (size >= 0) {
-                if (((Long) arrayList.get(size)).longValue() == j) {
-                    return size;
-                }
-                if (((Long) arrayList.get(size)).longValue() < j) {
-                    i = size + 1;
+        if (this.a != 4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        i4h.q(z);
+        int F = g19.F(this.a);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.a = 4;
+            int i2 = this.e;
+            while (true) {
+                int i3 = this.e;
+                if (i3 != -1) {
+                    cn1 cn1Var = (cn1) this.h.b;
+                    CharSequence charSequence = this.c;
+                    int length = charSequence.length();
+                    i4h.m(i3, length);
+                    while (true) {
+                        if (i3 < length) {
+                            if (cn1Var.b(charSequence.charAt(i3))) {
+                                break;
+                            }
+                            i3++;
+                        } else {
+                            i3 = -1;
+                            break;
+                        }
+                    }
+                    if (i3 == -1) {
+                        i3 = charSequence.length();
+                        this.e = -1;
+                        i = -1;
+                    } else {
+                        i = i3 + 1;
+                        this.e = i;
+                    }
+                    if (i == i2) {
+                        int i4 = i + 1;
+                        this.e = i4;
+                        if (i4 > charSequence.length()) {
+                            this.e = -1;
+                        }
+                    } else {
+                        zm1 zm1Var = this.d;
+                        if (i2 < i3) {
+                            charSequence.charAt(i2);
+                            zm1Var.getClass();
+                            charSequence.charAt(i3 - 1);
+                            zm1Var.getClass();
+                        }
+                        int i5 = this.f;
+                        if (i5 == 1) {
+                            i3 = charSequence.length();
+                            this.e = -1;
+                            if (i3 > i2) {
+                                charSequence.charAt(i3 - 1);
+                                zm1Var.getClass();
+                            }
+                        } else {
+                            this.f = i5 - 1;
+                        }
+                        str = charSequence.subSequence(i2, i3).toString();
+                    }
+                } else {
+                    this.a = 3;
+                    str = null;
                     break;
                 }
-                size--;
-            } else {
-                i = 0;
-                break;
+            }
+            this.b = str;
+            if (this.a != 3) {
+                this.a = 1;
+                return true;
             }
         }
-        arrayList.add(i, Long.valueOf(j));
-        if (i == 0) {
-            arrayList3 = new ArrayList();
-        } else {
-            arrayList3 = new ArrayList((Collection) arrayList2.get(i - 1));
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.a = 2;
+            String str = this.b;
+            this.b = null;
+            return str;
         }
-        arrayList2.add(i, arrayList3);
-        return i;
-    }
-
-    public static long c(String str) {
-        Matcher matcher = h.matcher(str.trim());
-        if (!matcher.matches()) {
-            return -9223372036854775807L;
-        }
-        String group = matcher.group(1);
-        String str2 = swc.a;
-        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
-    }
-
-    public final void b(defpackage.yd8 r39, java.nio.charset.Charset r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k8b.b(yd8, java.nio.charset.Charset):void");
+        ye5.p();
+        return null;
     }
 
     @Override
-    public final kxb j(int i, int i2, byte[] bArr) {
-        return bxb.d(this, bArr, i2);
-    }
-
-    @Override
-    public final void s(byte[] r44, int r45, int r46, defpackage.txb r47, defpackage.ly2 r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k8b.s(byte[], int, int, txb, ly2):void");
-    }
-
-    @Override
-    public final int t() {
-        return 1;
-    }
-
-    @Override
-    public final void reset() {
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 }

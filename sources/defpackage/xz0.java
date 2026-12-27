@@ -1,61 +1,203 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xz0 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class xz0 extends FrameLayout {
+    public final zn a;
+    public final ImageView b;
+    public final ImageView c;
+    public final byte d;
+    public boolean e;
+    public boolean f;
 
-    public xz0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public xz0(int i, krd krdVar, Context context) {
+        super(context);
+        int i2;
+        int i3;
+        this.f = false;
+        this.d = i;
+        if (i != 4) {
+            setBackgroundDrawable(ord.K0(krdVar, false));
+        }
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        qsd.s(imageView, ord.D5, krdVar, PorterDuff.Mode.MULTIPLY);
+        if (qo6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(imageView, tzg.e(56, 48, i2 | 16));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        qsd.s(imageView2, ord.b7, krdVar, PorterDuff.Mode.SRC_IN);
+        if (qo6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        addView(imageView2, tzg.e(56, 48, i3 | 16));
+        zn znVar = new zn(context);
+        this.a = znVar;
+        znVar.setLines(1);
+        znVar.setSingleLine(true);
+        znVar.setGravity(1);
+        znVar.setEllipsize(TextUtils.TruncateAt.END);
+        if (i != 0 && i != 4) {
+            if (i == 1) {
+                znVar.setGravity(17);
+                qsd.X(znVar, ord.d5, krdVar);
+                znVar.setTextSize(1, 14.0f);
+                znVar.setTypeface(an.o());
+                addView(znVar, tzg.c(-1.0f, -1));
+                return;
+            } else if (i == 2) {
+                znVar.setGravity(17);
+                qsd.X(znVar, ord.Bi, krdVar);
+                znVar.setTextSize(1, 14.0f);
+                znVar.setTypeface(an.o());
+                znVar.setBackground(grd.e(ord.u0(ord.xi, krdVar), 6.0f));
+                addView(znVar, tzg.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                return;
+            } else {
+                return;
+            }
+        }
+        qsd.X(znVar, ord.d5, krdVar);
+        znVar.setTextSize(1, 16.0f);
+        addView(znVar, tzg.e(-2, -2, (qo6.a0 ? 5 : 3) | 16));
+    }
+
+    public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
+        float f;
+        float f2;
+        int M;
+        int i2;
+        float f3;
+        zn znVar = this.a;
+        znVar.setText(charSequence);
+        float f4 = 16.0f;
+        float f5 = 21.0f;
+        ImageView imageView = this.b;
+        if (i == 0 && drawable == null) {
+            imageView.setVisibility(4);
+            if (z) {
+                f3 = 21.0f;
+            } else {
+                f3 = 16.0f;
+            }
+            int M2 = an.M(f3);
+            if (z) {
+                f4 = 21.0f;
+            }
+            znVar.setPadding(M2, 0, an.M(f4), 0);
+            return;
+        }
+        if (drawable != null) {
+            imageView.setImageDrawable(drawable);
+        } else {
+            imageView.setImageResource(i);
+        }
+        imageView.setVisibility(0);
+        boolean z2 = qo6.a0;
+        if (z) {
+            if (z2) {
+                f2 = 21.0f;
+            } else {
+                f2 = 72.0f;
+            }
+            int M3 = an.M(f2);
+            if (qo6.a0) {
+                f5 = 72.0f;
+            }
+            znVar.setPadding(M3, 0, an.M(f5), 0);
+            if (qo6.a0) {
+                M = 0;
+            } else {
+                M = an.M(5.0f);
+            }
+            if (qo6.a0) {
+                i2 = an.M(5.0f);
+            } else {
+                i2 = 5;
+            }
+            imageView.setPadding(M, 0, i2, 0);
+            return;
+        }
+        if (z2) {
+            f = 16.0f;
+        } else {
+            f = 72.0f;
+        }
+        int M4 = an.M(f);
+        if (qo6.a0) {
+            f4 = 72.0f;
+        }
+        znVar.setPadding(M4, 0, an.M(f4), 0);
+        imageView.setPadding(0, 0, 0, 0);
+    }
+
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public zn getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ((h01) obj).s0(i2, intValue, intValue);
-                return;
-            case 1:
-                e14 e14Var = (e14) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e14Var.d.setTranslationY(floatValue);
-                float f = 1.0f - (floatValue / i2);
-                e14Var.b0 = f;
-                if (i2 > 0 && ((i = e14Var.O) == 2 || i == 3)) {
-                    e14Var.d.setAlpha(f);
-                }
-                e14Var.c();
-                return;
-            case 2:
-                zm9 zm9Var = (zm9) ((b72) obj).d;
-                zm9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                zm9Var.d = true;
-                zm9Var.a.invalidate();
-                return;
-            case 3:
-                z7b z7bVar = (z7b) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z7bVar.n = floatValue2;
-                z7bVar.setAlpha((int) ((1.0f - floatValue2) * i2));
-                z7bVar.p = true;
-                z7bVar.invalidateSelf();
-                return;
-            default:
-                dg2 dg2Var = (dg2) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (dg2Var.getMessageObject() != null && dg2Var.getMessageObject().i1() == i2) {
-                    dg2Var.setSelectedBackgroundProgress(floatValue3);
-                    return;
-                }
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f) {
+            accessibilityNodeInfo.setSelected(true);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.d;
+        if (b == 2) {
+            i3 = 80;
+        } else {
+            i3 = 48;
+        }
+        if (b == 0) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(i3), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        this.e = z;
+        if (z) {
+            i = 2131231010;
+        } else {
+            i = 0;
+        }
+        this.c.setImageResource(i);
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setIconColor(int i) {
+        this.b.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

@@ -1,34 +1,35 @@
 package defpackage;
 
-import android.view.View;
-public final class ut0 implements View.OnClickListener {
-    public final byte a;
-    public final cu0 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class ut0 extends it4 {
+    public final Paint b0;
+    public final yt0 c0;
 
-    public ut0(cu0 cu0Var, byte b) {
-        this.a = b;
-        this.b = cu0Var;
+    public ut0(yt0 yt0Var, Context context) {
+        super(context, null);
+        this.c0 = yt0Var;
+        this.b0 = new Paint();
     }
 
     @Override
-    public final void onClick(View view) {
-        String str;
-        byte b = this.a;
-        cu0 cu0Var = this.b;
-        switch (b) {
-            case 0:
-                cya cyaVar = cu0Var.J;
-                hob hobVar = cu0Var.a;
-                if (hobVar == null) {
-                    str = "";
-                } else {
-                    str = hobVar.E;
-                }
-                cyaVar.a(str);
-                return;
-            default:
-                cu0Var.J.b(cu0Var.a.E);
-                return;
-        }
+    public final int getColumnsCount() {
+        return this.c0.b;
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        return 27;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int u0 = ord.u0(ord.X5, this.c0.J.c);
+        Paint paint = this.b0;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

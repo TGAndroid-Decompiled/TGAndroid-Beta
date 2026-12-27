@@ -1,126 +1,137 @@
 package defpackage;
-public abstract class chf {
-    public static kq a(yd8 yd8Var) {
-        String str;
-        int m = yd8Var.m();
-        if (yd8Var.m() == 1684108385) {
-            int m2 = yd8Var.m();
-            byte[] bArr = v11.a;
-            int i = m2 & 16777215;
-            if (i == 13) {
-                str = "image/jpeg";
-            } else if (i == 14) {
-                str = "image/png";
-            } else {
-                str = null;
-            }
-            if (str == null) {
-                k09.q(i, "Unrecognized cover art flags: ", "MetadataUtil");
-                return null;
-            }
-            yd8Var.O(4);
-            int i2 = m - 16;
-            byte[] bArr2 = new byte[i2];
-            yd8Var.k(0, i2, bArr2);
-            return new kq(3, str, null, bArr2);
-        }
-        b2e.g("MetadataUtil", "Failed to parse cover art attribute");
-        return null;
+
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.data.DataHolder;
+public abstract class chf extends dbf implements IInterface {
+    public chf() {
+        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
     }
 
-    public static n4c b(int i, yd8 yd8Var, String str) {
-        int m = yd8Var.m();
-        if (yd8Var.m() == 1684108385 && m >= 22) {
-            yd8Var.O(10);
-            int H = yd8Var.H();
-            if (H > 0) {
-                String valueOf = String.valueOf(H);
-                int H2 = yd8Var.H();
-                if (H2 > 0) {
-                    valueOf = valueOf + "/" + H2;
-                }
-                return new n4c(str, null, x06.u(valueOf));
-            }
-        }
-        b2e.g("MetadataUtil", "Failed to parse index/count attribute: ".concat(g76.e(i)));
-        return null;
+    public void T(yog yogVar) {
+        throw new UnsupportedOperationException();
     }
 
-    public static int c(yd8 yd8Var) {
-        int m = yd8Var.m();
-        if (yd8Var.m() == 1684108385) {
-            yd8Var.O(8);
-            int i = m - 16;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i == 4 && (yd8Var.j() & 128) == 0) {
-                            return yd8Var.E();
-                        }
-                    } else {
-                        return yd8Var.D();
-                    }
-                } else {
-                    return yd8Var.H();
-                }
-            } else {
-                return yd8Var.A();
-            }
-        }
-        b2e.g("MetadataUtil", "Failed to parse data atom to int");
-        return -1;
+    public void U() {
+        throw new UnsupportedOperationException();
     }
 
-    public static ey5 d(int i, String str, yd8 yd8Var, boolean z, boolean z2) {
-        int c = c(yd8Var);
-        if (z2) {
-            c = Math.min(1, c);
+    @Override
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (i) {
+            case 2:
+                h6g h6gVar = (h6g) zsf.a(parcel, h6g.CREATOR);
+                throw ayb.n(parcel);
+            case 3:
+                qmg qmgVar = (qmg) zsf.a(parcel, qmg.CREATOR);
+                throw ayb.n(parcel);
+            case 4:
+                k7g k7gVar = (k7g) zsf.a(parcel, k7g.CREATOR);
+                throw ayb.n(parcel);
+            case 5:
+                DataHolder dataHolder = (DataHolder) zsf.a(parcel, DataHolder.CREATOR);
+                throw ayb.n(parcel);
+            case 6:
+                z1g z1gVar = (z1g) zsf.a(parcel, z1g.CREATOR);
+                throw ayb.n(parcel);
+            case 7:
+                zsf.b(parcel);
+                T((yog) zsf.a(parcel, yog.CREATOR));
+                break;
+            case 8:
+                d8g d8gVar = (d8g) zsf.a(parcel, d8g.CREATOR);
+                throw ayb.n(parcel);
+            case 9:
+                m8g m8gVar = (m8g) zsf.a(parcel, m8g.CREATOR);
+                throw ayb.n(parcel);
+            case 10:
+                b7g b7gVar = (b7g) zsf.a(parcel, b7g.CREATOR);
+                throw ayb.n(parcel);
+            case 11:
+                Status status = (Status) zsf.a(parcel, Status.CREATOR);
+                zsf.b(parcel);
+                U();
+                break;
+            case 12:
+                qpg qpgVar = (qpg) zsf.a(parcel, qpg.CREATOR);
+                throw ayb.n(parcel);
+            case 13:
+                q6g q6gVar = (q6g) zsf.a(parcel, q6g.CREATOR);
+                throw ayb.n(parcel);
+            case 14:
+                glg glgVar = (glg) zsf.a(parcel, glg.CREATOR);
+                throw ayb.n(parcel);
+            case 15:
+                auf aufVar = (auf) zsf.a(parcel, auf.CREATOR);
+                throw ayb.n(parcel);
+            case 16:
+                auf aufVar2 = (auf) zsf.a(parcel, auf.CREATOR);
+                throw ayb.n(parcel);
+            case 17:
+                h3g h3gVar = (h3g) zsf.a(parcel, h3g.CREATOR);
+                throw ayb.n(parcel);
+            case 18:
+                t3g t3gVar = (t3g) zsf.a(parcel, t3g.CREATOR);
+                throw ayb.n(parcel);
+            case 19:
+                qrf qrfVar = (qrf) zsf.a(parcel, qrf.CREATOR);
+                throw ayb.n(parcel);
+            case 20:
+                asf asfVar = (asf) zsf.a(parcel, asf.CREATOR);
+                throw ayb.n(parcel);
+            case 21:
+            case 24:
+            case 25:
+            case 31:
+            case 32:
+            case 33:
+            default:
+                return false;
+            case 22:
+                v2g v2gVar = (v2g) zsf.a(parcel, v2g.CREATOR);
+                throw ayb.n(parcel);
+            case 23:
+                k2g k2gVar = (k2g) zsf.a(parcel, k2g.CREATOR);
+                throw ayb.n(parcel);
+            case 26:
+                pag pagVar = (pag) zsf.a(parcel, pag.CREATOR);
+                throw ayb.n(parcel);
+            case 27:
+                ong ongVar = (ong) zsf.a(parcel, ong.CREATOR);
+                throw ayb.n(parcel);
+            case 28:
+                g4g g4gVar = (g4g) zsf.a(parcel, g4g.CREATOR);
+                throw ayb.n(parcel);
+            case 29:
+                p5g p5gVar = (p5g) zsf.a(parcel, p5g.CREATOR);
+                throw ayb.n(parcel);
+            case 30:
+                r4g r4gVar = (r4g) zsf.a(parcel, r4g.CREATOR);
+                throw ayb.n(parcel);
+            case 34:
+                mog mogVar = (mog) zsf.a(parcel, mog.CREATOR);
+                throw ayb.n(parcel);
+            case 35:
+                t7g t7gVar = (t7g) zsf.a(parcel, t7g.CREATOR);
+                throw ayb.n(parcel);
+            case 36:
+                emg emgVar = (emg) zsf.a(parcel, emg.CREATOR);
+                throw ayb.n(parcel);
+            case 37:
+                v5g v5gVar = (v5g) zsf.a(parcel, v5g.CREATOR);
+                throw ayb.n(parcel);
+            case 38:
+                quf qufVar = (quf) zsf.a(parcel, quf.CREATOR);
+                throw ayb.n(parcel);
+            case 39:
+                w8g w8gVar = (w8g) zsf.a(parcel, w8g.CREATOR);
+                throw ayb.n(parcel);
+            case 40:
+                zkh zkhVar = (zkh) zsf.a(parcel, zkh.CREATOR);
+                throw ayb.n(parcel);
         }
-        if (c >= 0) {
-            if (z) {
-                return new n4c(str, null, x06.u(Integer.toString(c)));
-            }
-            return new ur2("und", str, Integer.toString(c));
-        }
-        b2e.g("MetadataUtil", "Failed to parse uint8 attribute: ".concat(g76.e(i)));
-        return null;
-    }
-
-    public static n4c e(int i, yd8 yd8Var, String str) {
-        int m = yd8Var.m();
-        if (yd8Var.m() == 1684108385) {
-            yd8Var.O(8);
-            return new n4c(str, null, x06.u(yd8Var.w(m - 16)));
-        }
-        b2e.g("MetadataUtil", "Failed to parse text attribute: ".concat(g76.e(i)));
-        return null;
-    }
-
-    public static void f(int i, ct7 ct7Var, fx4 fx4Var, ct7 ct7Var2, ct7... ct7VarArr) {
-        at7[] at7VarArr;
-        if (ct7Var2 == null) {
-            ct7Var2 = new ct7(new at7[0]);
-        }
-        if (ct7Var != null) {
-            v06 p = x06.p();
-            for (at7 at7Var : ct7Var.a) {
-                if (kz6.class.isAssignableFrom(at7Var.getClass())) {
-                    p.c((at7) kz6.class.cast(at7Var));
-                }
-            }
-            zv4 listIterator = p.g().listIterator(0);
-            while (listIterator.hasNext()) {
-                kz6 kz6Var = (kz6) listIterator.next();
-                if (!kz6Var.a.equals("com.android.capture.fps") || i == 2) {
-                    ct7Var2 = ct7Var2.a(kz6Var);
-                }
-            }
-        }
-        for (ct7 ct7Var3 : ct7VarArr) {
-            ct7Var2 = ct7Var2.b(ct7Var3);
-        }
-        if (ct7Var2.a.length > 0) {
-            fx4Var.l = ct7Var2;
-        }
+        parcel2.writeNoException();
+        return true;
     }
 }

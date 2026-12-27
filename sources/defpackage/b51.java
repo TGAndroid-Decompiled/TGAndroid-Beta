@@ -1,82 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public class b51 extends p41 {
-    public final yi9 a;
-    public TextView b;
-    public int c;
+import org.telegram.messenger.support.SparseLongArray;
+import org.telegram.ui.ActionBar.e;
+public final class b51 extends x41 implements a38 {
+    public final y41 d;
+    public SparseLongArray e;
+    public final e f;
+    public final int h;
+    public q51 n;
 
-    public b51(Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, eff.h(56.0f, 48.0f, 8388627));
-        a51 a51Var = new a51(context, null, (byte) 0);
-        a51Var.setDisablePaddingsOffset(true);
-        this.b = a51Var;
-        v28.i(a51Var);
-        this.b.setSingleLine();
-        this.b.setTypeface(Typeface.SANS_SERIF);
-        this.b.setTextSize(1, 15.0f);
-        this.b.setEllipsize(TextUtils.TruncateAt.END);
-        this.b.setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
-        addView(this.b, eff.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        f8c.G(this.b, d7c.pj, z6cVar);
-        setTextColor(getThemedColor(d7c.qj));
-        setBackground(getThemedColor(d7c.oj));
+    public b51(int i, e eVar) {
+        super(eVar.getContext(), eVar.getResourceProvider());
+        this.f = eVar;
+        this.h = i;
+        this.b.setLayoutParams(tzg.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
+        this.a.setLayoutParams(tzg.h(56.0f, 48.0f, 8388659));
+        y41 y41Var = new y41(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
+        this.d = y41Var;
+        y41Var.setPadding(an.M(4.0f), an.M(24.0f), an.M(4.0f), an.M(0.0f));
+        this.d.setDelegate(new a51(this));
+        this.d.setTop(true);
+        this.d.setClipChildren(false);
+        this.d.setClipToPadding(false);
+        this.d.setVisibility(0);
+        this.d.setBubbleOffset(-an.M(80.0f));
+        this.d.setHint(qo6.M0(2131745437, null));
+        addView(this.d, tzg.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
+        this.d.m(null, null, true);
     }
 
-    public final void g(int i, int i2, int i3, String... strArr) {
-        yi9 yi9Var = this.a;
-        yi9Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            yi9Var.h(this.c, str);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.q3) {
+            this.e = (SparseLongArray) objArr[0];
         }
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public int getMeasuredBackgroundHeight() {
+        return an.M(30.0f) + this.b.getMeasuredHeight();
     }
 
-    public final void h(int i, String... strArr) {
-        g(i, 32, 32, strArr);
-    }
-
-    public final void i(TLRPC.Document document, String... strArr) {
-        yi9 yi9Var = this.a;
-        yi9Var.setAutoRepeat(true);
-        yi9Var.g(36, 36, document);
-        for (String str : strArr) {
-            yi9Var.h(this.c, str);
+    public final void j() {
+        if (this.d.getReactionsWindow() != null) {
+            this.d.b();
+            if (this.d.getReactionsWindow().a != null) {
+                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
+            }
         }
     }
 
     @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        e38.f(mfe.w0).b(this, e38.q3);
     }
 
-    public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(eff.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        e38.f(mfe.w0).n(this, e38.q3);
     }
 
-    public void setTextColor(int i) {
-        this.c = i;
-        this.b.setTextColor(i);
-    }
-
-    public b51(int i, int i2, z6c z6cVar, Context context) {
-        this(context, z6cVar);
-        setBackground(i);
-        setTextColor(i2);
+    public void setBulletin(q51 q51Var) {
+        this.n = q51Var;
     }
 }

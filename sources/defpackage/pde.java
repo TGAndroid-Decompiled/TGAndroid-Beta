@@ -1,17 +1,54 @@
 package defpackage;
-public final class pde implements k68 {
-    public static final pde a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)));
-    }
+import android.text.TextUtils;
+import org.json.JSONObject;
+public final class pde {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
+    public pde(String str) {
+        int i;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString("type");
+        this.c = optString;
+        if (jSONObject.has("statusCode")) {
+            i = jSONObject.optInt("statusCode");
+        } else {
+            i = 0;
+        }
+        this.d = i;
+        if (!TextUtils.isEmpty(optString)) {
+            jSONObject.optString("serializedDocid");
+        } else {
+            po6.j("Product type cannot be empty.");
             throw null;
         }
-        throw new ClassCastException();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof pde)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((pde) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return ayb.j(sb, this.d, "}");
     }
 }

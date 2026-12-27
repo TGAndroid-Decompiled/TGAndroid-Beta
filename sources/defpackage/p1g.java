@@ -1,33 +1,17 @@
 package defpackage;
-public final class p1g extends y5g {
-    private static final p1g zzb;
-    private int zzd;
-    private String zze = "";
+public final class p1g implements t68 {
+    public static final p1g a = new Object();
 
     static {
-        p1g p1gVar = new p1g();
-        zzb = p1gVar;
-        y5g.e(p1g.class, p1gVar);
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new p1g();
-            }
-            return new v7g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

@@ -1,64 +1,189 @@
 package defpackage;
 
+import android.app.DownloadManager;
+import android.content.ContentValues;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import android.webkit.MimeTypeMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class p17 extends e17 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
+import org.telegram.ui.PhotoViewer;
+public final class p17 implements a38 {
+    public final k5 a;
+    public final df b;
+    public final ArrayList c;
+    public float e;
+    public boolean f;
+    public boolean h;
+    public int n;
+    public CountDownLatch r;
+    public final ts7 s;
+    public final boolean w;
+    public final HashMap d = new HashMap();
+    public final AtomicBoolean x = new AtomicBoolean();
+
+    public p17(Context context, k5 k5Var, ArrayList arrayList, ts7 ts7Var) {
+        ua3 ua3Var;
+        this.a = k5Var;
+        this.c = arrayList;
+        this.s = ts7Var;
+        this.w = ((vh7) arrayList.get(0)).U3();
+        e38.f(k5Var.a).a(this, e38.a2);
+        int i = k5Var.a;
+        e38.f(i).a(this, e38.Z1);
+        e38.f(i).a(this, e38.b2);
+        if (PhotoViewer.s0().W0()) {
+            ua3Var = new ua3();
+        } else {
+            ua3Var = null;
+        }
+        df dfVar = new df(2, ua3Var, context);
+        this.b = dfVar;
+        dfVar.n(qo6.M0(2131748418, null));
+        dfVar.setCancelable(true);
+        dfVar.L = true;
+        dfVar.setOnCancelListener(new tu0(this, (byte) 14));
+    }
+
+    public final void a(java.io.File r28, java.io.File r29, java.lang.String r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p17.a(java.io.File, java.io.File, java.lang.String):void");
+    }
+
+    public final boolean b(vh7 vh7Var) {
+        TLRPC.MessageMedia r1;
+        TLRPC.Photo photo;
+        TLRPC.PhotoSize y;
+        ?? r2;
+        ?? r6;
+        boolean z = false;
+        if (!vh7Var.P3() || (r1 = vh7.r1(vh7Var.k)) == null || (photo = r1.photo) == null || r1.document == null || (y = hk4.y(photo.sizes, an.b1(true), false, null, true)) == null) {
+            return false;
+        }
+        hk4.I(this.a.a);
+        File M = hk4.M(y, null, false, true);
+        File M2 = hk4.M(r1.document, null, false, true);
+        if (M != null && M.exists()) {
+            r2 = 0;
+        } else {
+            r2 = 1;
+        }
+        if (M2 != null && M2.exists()) {
+            r6 = 0;
+        } else {
+            r6 = 1;
+        }
+        int i = r2 + r6;
+        if (i > 0) {
+            this.r = new CountDownLatch(i);
+            an.h3(new g47(this, (boolean) r2, y, vh7Var, r1.photo, (boolean) r6, r1.document));
+            this.r.await();
+        }
+        if (!this.f) {
+            if (M == null || !M.exists()) {
+                M = hk4.M(y, null, true, true);
+            }
+            if (M2 == null || !M2.exists()) {
+                M2 = hk4.M(r1.document, null, true, true);
+            }
+            if (M != null && M.exists() && M2 != null && M2.exists()) {
+                String F = hk4.F(M);
+                if (TextUtils.isEmpty(F)) {
+                    F = "jpg";
+                }
+                String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(F.toLowerCase());
+                if (TextUtils.isEmpty(mimeTypeFromExtension)) {
+                    mimeTypeFromExtension = "image/jpeg";
+                }
+                String q0 = an.q0(0, F);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues contentValues = new ContentValues();
+                    Uri contentUri = MediaStore.Downloads.getContentUri("external_primary");
+                    contentValues.put("relative_path", new File(Environment.DIRECTORY_DOWNLOADS, "Telegram") + File.separator);
+                    contentValues.put("_display_name", q0);
+                    contentValues.put("mime_type", mimeTypeFromExtension);
+                    Uri insert = a.b.getContentResolver().insert(contentUri, contentValues);
+                    if (insert != null) {
+                        OutputStream openOutputStream = a.b.getContentResolver().openOutputStream(insert);
+                        if (openOutputStream != null) {
+                            try {
+                                MediaController.G0(M, M2, openOutputStream, null);
+                                z = !this.f;
+                                openOutputStream.close();
+                            } catch (Throwable th) {
+                                try {
+                                    openOutputStream.close();
+                                } catch (Throwable th2) {
+                                    th.addSuppressed(th2);
+                                }
+                                throw th;
+                            }
+                        }
+                        if (z) {
+                            this.n++;
+                        } else {
+                            try {
+                                a.b.getContentResolver().delete(insert, null, null);
+                            } catch (Exception unused) {
+                            }
+                        }
+                    }
+                } else {
+                    File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Telegram");
+                    file.mkdirs();
+                    File file2 = new File(file, q0);
+                    if (!file2.exists()) {
+                        file2.createNewFile();
+                    }
+                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                    try {
+                        MediaController.G0(M, M2, fileOutputStream, null);
+                        fileOutputStream.close();
+                        if (this.f) {
+                            file2.delete();
+                        } else {
+                            ((DownloadManager) a.b.getSystemService("download")).addCompletedDownload(file2.getName(), file2.getName(), false, mimeTypeFromExtension, file2.getAbsolutePath(), file2.length(), true);
+                            this.n++;
+                        }
+                    } catch (Throwable th3) {
+                        try {
+                            fileOutputStream.close();
+                        } catch (Throwable th4) {
+                            th3.addSuppressed(th4);
+                        }
+                        throw th3;
+                    }
+                }
+                float size = (100.0f / this.c.size()) + this.e;
+                this.e = size;
+                an.h3(new n17(this, (int) size, (byte) 4));
+                return true;
+            }
+        }
+        return true;
+    }
 
     @Override
-    public final String a() {
-        if (this.L != null) {
-            mk4.I(yuc.w0);
-            return mk4.M(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            mk4.I(yuc.w0);
-            return mk4.M(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return sz5.w(this.C).getAbsolutePath();
-        }
-    }
-
-    public final p17 clone() {
-        ?? obj = new Object();
-        obj.B = this.B;
-        obj.C = this.C;
-        obj.D = this.D;
-        obj.E = this.E;
-        obj.F = this.F;
-        obj.G = this.G;
-        obj.H = this.H;
-        obj.I = this.I;
-        obj.J = this.J;
-        obj.K = this.K;
-        obj.L = this.L;
-        obj.M = this.M;
-        obj.N = this.N;
-        obj.O = this.O;
-        return obj;
-    }
-
-    public final String g() {
-        if (this.L != null) {
-            mk4.I(yuc.w0);
-            return mk4.M(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            mk4.I(yuc.w0);
-            return mk4.M(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return this.C;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = e38.a2;
+        HashMap hashMap = this.d;
+        if (i != i3 && i != e38.b2) {
+            if (i == e38.Z1 && hashMap.containsKey((String) objArr[0])) {
+                an.h3(new n17(this, (int) w50.B(((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()), this.c.size(), 100.0f, this.e), (byte) 0));
+            }
+        } else if (hashMap.remove((String) objArr[0]) != null) {
+            this.r.countDown();
         }
     }
 }

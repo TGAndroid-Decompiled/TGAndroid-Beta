@@ -1,37 +1,84 @@
 package defpackage;
 
-import java.util.Map;
-public abstract class gpf {
-    public static oqc a(oqc oqcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (oqcVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (oqc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                oqc oqcVar2 = new oqc();
-                int length = strArr.length;
-                while (i < length) {
-                    oqcVar2.a((oqc) map.get(strArr[i]));
-                    i++;
-                }
-                return oqcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                oqcVar.a((oqc) map.get(strArr[0]));
-                return oqcVar;
-            } else if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    oqcVar.a((oqc) map.get(strArr[i]));
-                    i++;
-                }
-            }
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public final class gpf {
+    public final nmf a;
+    public boolean b;
+    public long c;
+    public long d;
+
+    public gpf(nmf nmfVar) {
+        if (nmfVar != null) {
+            this.a = nmfVar;
+        } else {
+            yaf.i("ticker");
+            throw null;
         }
-        return oqcVar;
+    }
+
+    public final void a() {
+        if (!this.b) {
+            this.b = true;
+            this.d = this.a.a();
+            return;
+        }
+        dld.b("This stopwatch is already running.");
+    }
+
+    public final String toString() {
+        long j;
+        TimeUnit timeUnit;
+        String str;
+        if (this.b) {
+            j = (this.a.a() - this.d) + this.c;
+        } else {
+            j = this.c;
+        }
+        int i = ((j / 86400000000000L) > 0L ? 1 : ((j / 86400000000000L) == 0L ? 0 : -1));
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        if (i > 0) {
+            timeUnit = TimeUnit.DAYS;
+        } else if (j / 3600000000000L > 0) {
+            timeUnit = TimeUnit.HOURS;
+        } else if (j / 60000000000L > 0) {
+            timeUnit = TimeUnit.MINUTES;
+        } else if (j / 1000000000 > 0) {
+            timeUnit = TimeUnit.SECONDS;
+        } else if (j / 1000000 > 0) {
+            timeUnit = TimeUnit.MILLISECONDS;
+        } else if (j / 1000 > 0) {
+            timeUnit = TimeUnit.MICROSECONDS;
+        } else {
+            timeUnit = timeUnit2;
+        }
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(j / timeUnit2.convert(1L, timeUnit)));
+        switch (bpf.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                ye5.i();
+                return null;
+        }
+        return qz6.n(format, " ", str);
     }
 }

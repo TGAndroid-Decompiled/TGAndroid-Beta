@@ -1,70 +1,81 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.graphics.Rect;
 import android.view.View;
-import java.io.Serializable;
-public final class sh5 implements we, axc {
-    public final byte a;
-    public final th5 b;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class sh5 extends rh5 {
+    public final ArrayList Q;
+    public boolean R;
 
-    public sh5(th5 th5Var, byte b) {
-        this.a = b;
-        this.b = th5Var;
+    public sh5(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
+    }
+
+    public boolean A1(View view) {
+        return false;
     }
 
     @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        yrc yrcVar = (yrc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        th5 th5Var = this.b;
-        if (!th5Var.c.h(yrcVar)) {
-            int i = yrcVar.d;
-            if (i != 2 && yrcVar.a != 17) {
-                if (i == 1) {
-                    th5Var.r = !th5Var.r;
-                    th5Var.b.j3.O(true);
-                    th5Var.g0(true);
-                    return;
-                } else if (i == 3) {
-                    s71 s71Var = th5Var.c;
-                    th5Var.s = true;
-                    s71Var.h = true;
-                    th5Var.b.j3.O(true);
-                    th5Var.g0(true);
-                    return;
-                } else if (i == 4) {
-                    s71 s71Var2 = th5Var.c;
-                    th5Var.s = false;
-                    s71Var2.h = false;
-                    th5Var.b.j3.O(true);
-                    th5Var.g0(true);
-                    return;
-                } else {
+    public final void Y0(defpackage.vl2 r22, defpackage.mp9 r23, defpackage.vh6 r24, defpackage.uh6 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh5.Y0(vl2, mp9, vh6, uh6):void");
+    }
+
+    @Override
+    public final void d1(vl2 vl2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (this.v) {
+                int i3 = r - 1;
+                for (int i4 = i3; i4 >= 0; i4--) {
+                    View q = q(i4);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((bp9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
+                        }
+                    }
+                    c1(vl2Var, i3, i4);
                     return;
                 }
+                return;
             }
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", th5Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "hello");
-            th5Var.presentFragment(new wx1(bundle));
+            for (int i5 = 0; i5 < r; i5++) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((bp9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
+                    }
+                }
+                c1(vl2Var, 0, i5);
+                return;
+            }
         }
     }
 
     @Override
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        th5 th5Var = this.b;
-        switch (b) {
-            case 0:
-                th5Var.j0();
-                return;
-            default:
-                th5Var.finishFragment();
-                return;
-        }
+    public final boolean e() {
+        return this.R;
     }
+
+    @Override
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
+    }
+
+    @Override
+    public final void v1(int i, View view, boolean z) {
+        qh5 qh5Var = (qh5) view.getLayoutParams();
+        Rect rect = qh5Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) qh5Var).topMargin + ((ViewGroup.MarginLayoutParams) qh5Var).bottomMargin;
+        w1(ap9.s(false, this.K[qh5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) qh5Var).leftMargin + ((ViewGroup.MarginLayoutParams) qh5Var).rightMargin, ((ViewGroup.MarginLayoutParams) qh5Var).width), ap9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) qh5Var).height), view, z);
+    }
+
+    public abstract boolean z1(int i);
 }

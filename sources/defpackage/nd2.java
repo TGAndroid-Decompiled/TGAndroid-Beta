@@ -1,65 +1,96 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class nd2 implements View.OnClickListener {
-    public final byte a;
-    public final xd2 b;
+import org.telegram.ui.ActionBar.e;
+public final class nd2 extends h96 {
+    public final Context x;
+    public final qd2 y;
 
-    public nd2(xd2 xd2Var, byte b) {
-        this.a = b;
-        this.b = xd2Var;
+    public nd2(qd2 qd2Var, Context context, TLRPC.Chat chat, Context context2) {
+        super(context, chat);
+        this.y = qd2Var;
+        this.x = context2;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        xd2 xd2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Chat currentChannel = ((nb) view.getParent()).getCurrentChannel();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xd2Var.getParentActivity());
-                String M0 = uo6.M0(2131689472, null);
-                ef efVar = alertDialog$Builder.a;
-                efVar.V = M0;
-                if (xd2Var.e0) {
-                    efVar.X = cn.W2(uo6.a0("RevokeLinkAlertChannel", null, 2131745582, xd2Var.getMessagesController().S2 + "/" + fh2.K(currentChannel, false), currentChannel.title));
-                } else {
-                    efVar.X = cn.W2(uo6.a0("RevokeLinkAlert", null, 2131745583, xd2Var.getMessagesController().S2 + "/" + fh2.K(currentChannel, false), currentChannel.title));
-                }
-                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                alertDialog$Builder.j(uo6.M0(2131745585, null), new jb2(xd2Var, currentChannel, (byte) 2));
-                xd2Var.showDialog(efVar);
-                return;
-            case 1:
-                if (!xd2Var.Z) {
-                    xd2Var.Z = true;
-                    xd2Var.p0();
-                    return;
-                }
-                return;
-            case 2:
-                if (xd2Var.Z) {
-                    if (!xd2Var.g0) {
-                        xd2Var.n0();
-                        return;
-                    }
-                    xd2Var.Z = false;
-                    xd2Var.p0();
-                    return;
-                }
-                return;
-            case 3:
-                nx6 nx6Var = new nx6(xd2Var.d0, 0, 0L);
-                nx6Var.t0(xd2Var.c0, xd2Var.p0);
-                xd2Var.presentFragment(nx6Var);
-                return;
-            default:
-                boolean z = !xd2Var.f0;
-                xd2Var.f0 = z;
-                ((a4c) view).setChecked(z);
-                return;
+    public final boolean a(final boolean z, f96 f96Var) {
+        TLRPC.ChatFull chatFull;
+        int i;
+        String str;
+        krd krdVar;
+        qd2 qd2Var = this.y;
+        if (!qd2Var.Z || (chatFull = qd2Var.c0) == null || (i = chatFull.invitesCount) == 0) {
+            return true;
         }
+        if (qd2Var.e0) {
+            if (z) {
+                str = "ApproveNewMembersEnableForLinksChannel";
+            } else {
+                str = "ApproveNewMembersDisableForLinksChannel";
+            }
+        } else if (z) {
+            str = "ApproveNewMembersEnableForLinks";
+        } else {
+            str = "ApproveNewMembersDisableForLinks";
+        }
+        Context context = this.x;
+        krdVar = ((e) qd2Var).resourceProvider;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, krdVar, context);
+        String M0 = qo6.M0(2131754157, null);
+        df dfVar = alertDialog$Builder.a;
+        dfVar.V = M0;
+        dfVar.X = an.X2(qo6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(qo6.M0(2131754159, null), new ve(this) {
+            public final nd2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void o(df dfVar2, int i2) {
+                byte b = r3;
+                boolean z2 = z;
+                nd2 nd2Var = this.b;
+                switch (b) {
+                    case 0:
+                        nd2Var.setJoinRequest(z2);
+                        nd2Var.y.a0 = true;
+                        return;
+                    default:
+                        nd2Var.setJoinRequest(z2);
+                        nd2Var.y.a0 = false;
+                        return;
+                }
+            }
+        });
+        alertDialog$Builder.g(qo6.M0(2131754158, null), new ve(this) {
+            public final nd2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void o(df dfVar2, int i2) {
+                byte b = r3;
+                boolean z2 = z;
+                nd2 nd2Var = this.b;
+                switch (b) {
+                    case 0:
+                        nd2Var.setJoinRequest(z2);
+                        nd2Var.y.a0 = true;
+                        return;
+                    default:
+                        nd2Var.setJoinRequest(z2);
+                        nd2Var.y.a0 = false;
+                        return;
+                }
+            }
+        });
+        qd2Var.showDialog(dfVar);
+        return false;
     }
 }

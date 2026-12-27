@@ -1,38 +1,40 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class ged implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final byte[] c;
-    public final ah5 d;
-    public final String e;
-    public final vwc f;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ged extends TLMethod {
+    public int hash;
 
-    public ged(WalletEngine2 walletEngine2, byte[] bArr, ah5 ah5Var, String str, vwc vwcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = ah5Var;
-        this.e = str;
-        this.f = vwcVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1551326360) {
+            if (i != 785918357) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.gifts = new ArrayList<>();
+                tLObject2.chats = new ArrayList<>();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (yoc) TLObject.TLdeserialize("payments.StarGifts", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vwc vwcVar = this.f;
-        String str = this.e;
-        ah5 ah5Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$signMessage$14(bArr, ah5Var, str, vwcVar);
-                return;
-            default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, ah5Var, str, vwcVar);
-                return;
-        }
+    public final String getName() {
+        return "payments.getStarGifts";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1000983152);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

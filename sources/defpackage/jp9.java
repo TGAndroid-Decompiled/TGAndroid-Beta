@@ -1,10 +1,19 @@
 package defpackage;
-public final class jp9 {
-    public static String a(y15 y15Var) {
-        String obj = y15Var.getClass().getGenericInterfaces()[0].toString();
-        if (obj.startsWith("kotlin.jvm.functions.")) {
-            return obj.substring(21);
-        }
-        return obj;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jp9 extends w1 {
+    public static final Parcelable.Creator<jp9> CREATOR = new v1((byte) 1);
+    public Parcelable c;
+
+    public jp9(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readParcelable(classLoader == null ? ap9.class.getClassLoader() : classLoader);
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeParcelable(this.c, 0);
     }
 }

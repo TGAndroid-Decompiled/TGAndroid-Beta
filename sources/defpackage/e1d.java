@@ -1,32 +1,40 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class e1d implements Runnable {
-    public final byte a;
-    public final VideoPlayerHolderBase b;
-    public final float c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class e1d extends TLMethod {
+    public String q;
 
-    public e1d(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
-        this.c = f;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -365775695) {
+            if (i != -352114556) {
+                tLObject = null;
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.peers = new ArrayList<>();
+                tLObject2.chats = new ArrayList<>();
+                tLObject2.users = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (jjc) TLObject.TLdeserialize("contacts.SponsoredPeers", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        float f = this.c;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerHolderBase.lambda$setSpeed$5(f);
-                return;
-            case 1:
-                videoPlayerHolderBase.lambda$play$7(f);
-                return;
-            default:
-                videoPlayerHolderBase.lambda$setVolume$10(f);
-                return;
-        }
+    public final String getName() {
+        return "contacts.getSponsoredPeers";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1228356717);
+        outputSerializedData.writeString(this.q);
     }
 }

@@ -1,64 +1,34 @@
 package defpackage;
-public final class qq9 implements yta {
-    public static final int g;
-    public static final kp9 h;
-    public final cbc a;
-    public final or4 b;
-    public final tt c;
-    public final sq9 d;
-    public final vta e;
-    public final ix7 f;
+public final class qq9 {
+    public cr9 a;
+    public cr9 b;
+    public al6 c;
+    public ig4[] d;
+    public boolean e;
+    public short f;
 
-    static {
-        int i = vy3.d;
-        g = (int) vy3.d(d7f.c(24, zy3.HOURS), zy3.SECONDS);
-        h = new kp9("com/google/firebase/sessions//");
-    }
-
-    public qq9(cbc cbcVar, or4 or4Var, tt ttVar, sq9 sq9Var, vta vtaVar) {
-        cbcVar.getClass();
-        or4Var.getClass();
-        ttVar.getClass();
-        sq9Var.getClass();
-        vtaVar.getClass();
-        this.a = cbcVar;
-        this.b = or4Var;
-        this.c = ttVar;
-        this.d = sq9Var;
-        this.e = vtaVar;
-        this.f = new ix7();
-    }
-
-    public static String e(String str) {
-        kp9 kp9Var = h;
-        kp9Var.getClass();
-        String replaceAll = kp9Var.a.matcher(str).replaceAll("");
-        replaceAll.getClass();
-        return replaceAll;
-    }
-
-    @Override
-    public final java.lang.Object a(defpackage.v13 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qq9.a(v13):java.lang.Object");
-    }
-
-    @Override
-    public final Boolean b() {
-        return this.e.a().a;
-    }
-
-    @Override
-    public final vy3 c() {
-        Integer num = this.e.a().c;
-        if (num != null) {
-            int i = vy3.d;
-            return new vy3(d7f.c(num.intValue(), zy3.SECONDS));
+    public final us4 a() {
+        boolean z;
+        boolean z2;
+        boolean z3 = true;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return null;
-    }
-
-    @Override
-    public final Double d() {
-        return this.e.a().b;
+        g4h.a("Must set register function", z);
+        if (this.b != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        g4h.a("Must set unregister function", z2);
+        if (this.c == null) {
+            z3 = false;
+        }
+        g4h.a("Must set holder", z3);
+        yk6 yk6Var = this.c.b;
+        g4h.i(yk6Var, "Key must not be null");
+        return new us4(new hef(this, this.c, this.d, this.e, this.f), new x5b(this, yk6Var, false, (byte) 11), (byte) 24);
     }
 }

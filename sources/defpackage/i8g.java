@@ -1,121 +1,17 @@
 package defpackage;
+public final class i8g implements t68 {
+    public static final i8g a = new Object();
 
-import sun.misc.Unsafe;
-public final class i8g extends duc {
-    public final byte b;
-
-    public i8g(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (j8g.g) {
-                    j8g.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    j8g.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (j8g.g) {
-                    j8g.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    j8g.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (j8g.g) {
-                    j8g.c(obj, j, b);
-                    return;
-                } else {
-                    j8g.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (j8g.g) {
-                    j8g.c(obj, j, b);
-                    return;
-                } else {
-                    j8g.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (j8g.g) {
-                    return j8g.j(obj, j);
-                }
-                return j8g.k(obj, j);
-            default:
-                if (j8g.g) {
-                    return j8g.j(obj, j);
-                }
-                return j8g.k(obj, j);
-        }
+        throw new ClassCastException();
     }
 }

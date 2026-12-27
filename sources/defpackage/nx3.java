@@ -1,67 +1,72 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-public final class nx3 {
-    public final mx3 b;
-    public final mx3 c;
-    public long e;
-    public final RenderNode a = yx1.k();
-    public final Rect d = new Rect();
+import java.io.File;
+import java.util.ArrayList;
+public final class nx3 implements qhe {
+    public final byte a;
+    public final rx3 b;
 
-    public nx3(ox3 ox3Var) {
-        boolean z = ox3Var.a;
-        boolean z2 = ox3Var.c;
-        if (z) {
-            if (z2) {
-                mx3 mx3Var = new mx3(ox3Var, "glass", 0, true);
-                this.c = mx3Var;
-                mx3Var.e = (byte) 4;
-                mx3Var.f = (byte) 4;
-                mx3Var.d(cn.O(6.0f), m00.o());
-            } else {
-                mx3 mx3Var2 = new mx3(ox3Var, "glass", 1, true);
-                this.c = mx3Var2;
-                mx3Var2.e = (byte) 4;
-                mx3Var2.f = (byte) 4;
-                mx3Var2.c(cn.O(6.0f));
-                mx3Var2.e(m00.o());
-            }
-            mx3 mx3Var3 = new mx3(ox3Var, "blur", 0, false);
-            this.b = mx3Var3;
-            mx3Var3.e = (byte) 8;
-            mx3Var3.f = (byte) 8;
-            mx3Var3.c(cn.O(38.34f));
-        } else if (z2) {
-            mx3 mx3Var4 = new mx3(ox3Var, "blur", 0, false);
-            this.b = mx3Var4;
-            byte b = ox3Var.b ? (byte) 16 : (byte) 8;
-            mx3Var4.e = b;
-            mx3Var4.f = b;
-            mx3Var4.d(cn.O(40.0f), m00.o());
-            this.c = null;
-        } else {
-            mx3 mx3Var5 = new mx3(ox3Var, "blur", 1, false);
-            this.b = mx3Var5;
-            mx3Var5.e = (byte) 8;
-            mx3Var5.f = (byte) 8;
-            mx3Var5.c(cn.O(40.0f));
-            mx3Var5.e(m00.o());
-            this.c = null;
-        }
+    public nx3(rx3 rx3Var, byte b) {
+        this.a = b;
+        this.b = rx3Var;
     }
 
-    public final void a(RectF rectF) {
-        float f = rectF.left;
-        int round = Math.round(f - (f % 16.0f));
-        Rect rect = this.d;
-        rect.left = round;
-        float f2 = rectF.top;
-        rect.top = Math.round(f2 - (f2 % 16.0f));
-        float f3 = rectF.right;
-        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
-        float f4 = rectF.bottom;
-        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
+    @Override
+    public final void a(Object obj) {
+        File file;
+        File file2;
+        byte b = this.a;
+        rx3 rx3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                long currentTimeMillis = System.currentTimeMillis();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    urb a = ((qx3) arrayList.get(i)).a();
+                    if ((!a.v() && ((file = a.L) == null || !file.exists())) || currentTimeMillis - a.d > 604800000) {
+                        arrayList3.add(a);
+                    } else {
+                        arrayList4.add(a);
+                        arrayList2.add(Long.valueOf(a.b));
+                    }
+                }
+                rx3Var.c(arrayList3);
+                rx3Var.f = false;
+                rx3Var.e = true;
+                npb S1 = kq7.w1(rx3Var.a).S1();
+                int size = arrayList4.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList4.get(i2);
+                    i2++;
+                    mpb mpbVar = new mpb(S1, (urb) obj2);
+                    S1.c(mpbVar.N, mpbVar, S1.b, false);
+                }
+                e38.f(S1.a).k(334, new Object[0]);
+                return;
+            default:
+                ArrayList arrayList5 = (ArrayList) obj;
+                rx3Var.getClass();
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ArrayList arrayList6 = new ArrayList();
+                ArrayList arrayList7 = new ArrayList();
+                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
+                    urb a2 = ((qx3) arrayList5.get(i3)).a();
+                    if ((!a2.v() && ((file2 = a2.L) == null || !file2.exists())) || (!a2.g ? currentTimeMillis2 - a2.d > 604800000 : currentTimeMillis2 > a2.J)) {
+                        arrayList7.add(a2);
+                    } else {
+                        rx3Var.b.add(a2);
+                        arrayList6.add(Long.valueOf(a2.b));
+                    }
+                }
+                rx3Var.c(arrayList7);
+                rx3Var.d = false;
+                rx3Var.c = true;
+                e38.f(rx3Var.a).k(337, new Object[0]);
+                return;
+        }
     }
 }

@@ -1,30 +1,32 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class cse extends utf {
-    public final f5b a = new f5b((byte) 18);
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+public final class cse implements Runnable {
+    public final byte a;
+    public final TLObject b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final Runnable e;
+
+    public cse(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = tLObject;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = runnable;
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        f5b f5bVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) f5bVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) f5bVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
-        }
-        List<Throwable> list = (List) concurrentHashMap.get(new rre(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
+                return;
+            default:
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
+                return;
         }
     }
 }

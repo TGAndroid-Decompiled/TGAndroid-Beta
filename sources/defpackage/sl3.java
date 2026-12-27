@@ -1,68 +1,60 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class sl3 extends ipb {
-    public final am3 S;
+import org.telegram.messenger.Utilities;
+public final class sl3 {
+    public long a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
+    public int f;
+    public Integer g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public float l;
+    public boolean m;
+    public int n;
+    public boolean o = false;
+    public long p;
+    public final vl3 q;
 
-    public sl3(am3 am3Var) {
-        super(null, false);
-        this.S = am3Var;
+    public sl3(vl3 vl3Var) {
+        this.q = vl3Var;
     }
 
-    @Override
-    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
-        if (((chat != null && chat.linked_community_id != 0) || (user != null && user.linked_community_id != 0)) && !this.S.R0) {
-            return true;
-        }
-        return false;
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sl3.a():boolean");
     }
 
-    @Override
-    public final boolean d(long j) {
-        am3 am3Var = this.S;
-        eq3 eq3Var = am3Var.G4;
-        if (eq3Var != null && !am3Var.R0) {
-            int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            int i2 = am3Var.I0;
-            if (i > 0) {
-                TLRPC.User b2 = cq7.w1(i2).b2(Long.valueOf(j));
-                if (b2 != null && b2.linked_community_id != 0) {
-                    eq3Var.showDialog(new ot2(eq3Var, b2.linked_community_id));
-                    return true;
+    public final void b() {
+        boolean z = this.o;
+        vl3 vl3Var = this.q;
+        if (!z) {
+            Integer num = this.g;
+            if (num != null && vl3Var.j3 != null) {
+                float f = this.l;
+                if (f != 1.0f) {
+                    this.l = f + 0.08f;
+                    vl3Var.invalidate();
+                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
+                    return;
                 }
-                return false;
             }
-            TLRPC.Chat O0 = cq7.w1(i2).O0(Long.valueOf(-j));
-            if (O0 != null && O0.linked_community_id != 0) {
-                eq3Var.showDialog(new ot2(eq3Var, O0.linked_community_id));
-                return true;
+            if (num == null) {
+                float f2 = this.l;
+                if (f2 != 0.0f) {
+                    this.l = f2 - 0.08f;
+                    vl3Var.invalidate();
+                }
             }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void e() {
-        am3 am3Var = this.S;
-        wl3 wl3Var = am3Var.g0;
-        if (wl3Var == null) {
+            this.l = Utilities.i(this.l, 1.0f, 0.0f);
             return;
         }
-        wl3Var.u(am3Var);
-    }
-
-    @Override
-    public final void f(long j) {
-        am3 am3Var = this.S;
-        wl3 wl3Var = am3Var.g0;
-        if (wl3Var == null) {
-            return;
+        if (System.currentTimeMillis() - this.p > 100) {
+            this.o = false;
         }
-        if (am3Var.M0 != 0) {
-            wl3Var.r();
-        } else {
-            wl3Var.k(am3Var);
-        }
+        vl3Var.invalidate();
     }
 }

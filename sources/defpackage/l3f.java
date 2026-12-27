@@ -1,14 +1,8 @@
 package defpackage;
+public interface l3f {
+    boolean a(pg3 pg3Var, long j);
 
-import java.util.concurrent.Executor;
-public final class l3f {
-    public static final l3f d = new l3f(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public l3f c;
+    void b(long j);
 
-    public l3f(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
-    }
+    void c(int i, long j);
 }

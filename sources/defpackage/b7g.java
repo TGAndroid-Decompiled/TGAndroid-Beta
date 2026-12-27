@@ -1,32 +1,24 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class b7g {
-    public static final x6g a = new Object();
-    public static final z6g b = new Object();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class b7g extends c4 {
+    public static final Parcelable.Creator<b7g> CREATOR = new n1g((byte) 23);
+    public final int a;
+    public final ArrayList b;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) j8g.g(obj, j);
-        if (list instanceof v6g) {
-            unmodifiableList = ((v6g) list).zzd();
-        } else if (!x6g.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof s7g) && (list instanceof g6g)) {
-                o4g o4gVar = (o4g) ((g6g) list);
-                boolean z = o4gVar.a;
-                if (z && z) {
-                    o4gVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
-        }
-        j8g.i(obj, j, unmodifiableList);
+    public b7g(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        g6h.p(parcel, 3, this.b);
+        g6h.s(parcel, r);
+    }
 }

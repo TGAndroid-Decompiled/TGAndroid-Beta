@@ -1,114 +1,79 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import j$.util.Objects;
-import java.lang.ref.WeakReference;
-public final class nqa implements ServiceConnection {
-    public final byte a;
-    public Object b;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class nqa implements maa {
+    public final maa a;
+    public final int b;
+    public long c;
+    public final oqa d;
 
-    public nqa(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public nqa(oqa oqaVar, maa maaVar, int i) {
+        this.d = oqaVar;
+        this.a = maaVar;
+        this.b = i;
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        zl2 zl2Var;
-        iv5 iv5Var = null;
-        k1e k1eVar = null;
-        switch (this.a) {
-            case 0:
-                int i = hv5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
-                    if (queryLocalInterface != null && (queryLocalInterface instanceof iv5)) {
-                        iv5Var = (iv5) queryLocalInterface;
-                    } else {
-                        ?? obj = new Object();
-                        obj.a = iBinder;
-                        iv5Var = obj;
-                    }
-                }
-                zl2 zl2Var2 = new zl2(iv5Var, componentName, false, (byte) 18);
-                if (((i31) ((WeakReference) this.b).get()) != null) {
-                    k31.b = zl2Var2;
-                    if (cq7.w1(yuc.w0).Y2() && (zl2Var = k31.b) != null) {
-                        try {
-                            ((gv5) ((iv5) zl2Var.b)).b();
-                            return;
-                        } catch (RemoteException unused) {
-                            return;
-                        } catch (Exception e) {
-                            rk4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                sqd sqdVar = (sqd) this.b;
-                sqdVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
-                sqdVar.a().post(new qqd(this, iBinder));
-                return;
-            default:
-                f8e.g("BillingClientTesting", "Billing Override Service connected.");
-                t9e t9eVar = (t9e) this.b;
-                int i2 = w0e.b;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
-                    if (queryLocalInterface2 instanceof k1e) {
-                        k1eVar = (k1e) queryLocalInterface2;
-                    } else {
-                        k1eVar = new pqd(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
-                    }
-                }
-                t9eVar.E = k1eVar;
-                t9eVar.D = (byte) 2;
-                int i3 = hae.a;
-                k9f c = hae.c(26, ibf.BROADCAST_ACTION_UNSPECIFIED);
-                Objects.requireNonNull(c, "ApiSuccess should not be null");
-                t7b t7bVar = t9eVar.h;
-                t7bVar.getClass();
-                try {
-                    t7bVar.R(c, (qcf) t7bVar.b);
-                    return;
-                } catch (Throwable th) {
-                    f8e.i("BillingLogger", "Unable to log.", th);
-                    return;
-                }
+    public final Surface a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final te3 b() {
+        return this.a.b();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(Bitmap bitmap, by2 by2Var) {
+        return this.a.e(bitmap, by2Var.a());
+    }
+
+    @Override
+    public final void f() {
+        oqa oqaVar = this.d;
+        AtomicInteger atomicInteger = oqaVar.k;
+        atomicInteger.decrementAndGet();
+        if (oqaVar.j()) {
+            this.a.f();
+        } else if (atomicInteger.get() == 0) {
+            oqaVar.f.f(new yja(this, (byte) 11));
         }
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        switch (this.a) {
-            case 0:
-                if (((i31) ((WeakReference) this.b).get()) != null) {
-                    k31.b = null;
-                    return;
+    public final boolean g() {
+        maa maaVar = this.a;
+        te3 b = maaVar.b();
+        b.getClass();
+        if (b.isEndOfStream()) {
+            oqa oqaVar = this.d;
+            oqaVar.k.decrementAndGet();
+            if (!oqaVar.j()) {
+                if (this.b == 1 && oqaVar.p) {
+                    i4h.q(maaVar.g());
+                } else {
+                    b.clear();
+                    b.e = 0L;
                 }
-                return;
-            case 1:
-                sqd sqdVar = (sqd) this.b;
-                sqdVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
-                sqdVar.a().post(new rqd(this, (byte) 0));
-                return;
-            default:
-                f8e.h("BillingClientTesting", "Billing Override Service disconnected.");
-                t9e t9eVar = (t9e) this.b;
-                t9eVar.E = null;
-                t9eVar.D = (byte) 0;
-                return;
+                if (oqaVar.k.get() == 0) {
+                    oqaVar.f.f(new yja(this, (byte) 11));
+                }
+                return true;
+            }
         }
+        i4h.q(maaVar.g());
+        return true;
     }
 
-    public nqa() {
-        this.a = (byte) 0;
+    @Override
+    public final boolean h(long j) {
+        return this.a.h(j);
     }
 }

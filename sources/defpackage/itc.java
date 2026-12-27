@@ -1,23 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
-public final class itc extends ColorDrawable {
-    public final int a;
-    public final z6c b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class itc extends TLMethod {
+    public ArrayList<String> order;
 
-    public itc(int i, z6c z6cVar) {
-        super(d7c.u0(i, z6cVar));
-        this.a = i;
-        this.b = z6cVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int u0 = d7c.u0(this.a, this.b);
-        if (getColor() != u0) {
-            setColor(u0);
-        }
-        super.draw(canvas);
+    public final String getName() {
+        return "account.reorderUsernames";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-279966037);
+        Vector.serializeString(outputSerializedData, this.order);
     }
 }

@@ -1,69 +1,59 @@
 package defpackage;
-
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
 public final class za2 implements Runnable {
     public final byte a;
-    public final ob2 b;
-    public final mn0 c;
+    public final ib2 b;
 
-    public za2(ob2 ob2Var, mn0 mn0Var, byte b) {
+    public za2(ib2 ib2Var, byte b) {
         this.a = b;
-        this.b = ob2Var;
-        this.c = mn0Var;
+        this.b = ib2Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        mn0 mn0Var = this.c;
-        ob2 ob2Var = this.b;
+        ib2 ib2Var = this.b;
         switch (b) {
             case 0:
-                az9 az9Var = ob2Var.N;
-                View L1 = az9Var.L1(mn0Var);
-                if (L1 instanceof rz9) {
-                    ((rz9) L1).h(mn0Var, az9Var.getMapDelegate());
-                    return;
-                } else {
-                    az9Var.j3.O(false);
+                ib2 ib2Var2 = this.b;
+                ib2Var2.W(true, 2147483646, 0, 0L, false);
+                vj7 vj7Var = ib2Var2.o0;
+                if (vj7Var != null) {
+                    vj7Var.f(false);
+                    ib2Var2.o0 = null;
                     return;
                 }
+                return;
             case 1:
-                ob2Var.N.i5(mn0Var, 0);
+                ib2 ib2Var3 = this.b;
+                ib2Var3.W(false, 0, 0, 0L, false);
+                vj7 vj7Var2 = ib2Var3.o0;
+                if (vj7Var2 != null) {
+                    vj7Var2.f(true);
+                    ib2Var3.o0 = null;
+                    return;
+                }
                 return;
             case 2:
-                ob2Var.N.i5(mn0Var, 1);
+                if (!mfe.h(ib2Var.M).p()) {
+                    new w19(ib2Var.d.n1, ib2Var.getContext(), ib2Var.M, 43, true).show();
+                    return;
+                }
                 return;
             case 3:
-                ob2Var.N.i5(mn0Var, 2);
+                if (ib2Var.d0 && ib2Var.f0 == null && ib2Var.g0 == 0) {
+                    ib2Var.q0();
+                    return;
+                }
                 return;
             case 4:
-                ob2Var.N.i5(mn0Var, 3);
-                return;
-            case 5:
-                ob2Var.N.h5(mn0Var, new TL_iv.pageBlockParagraph());
-                return;
-            case 6:
-                az9 az9Var2 = ob2Var.N;
-                ArrayList arrayList = az9.D4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                az9Var2.g5(this.c, pageblockblockquote, 0, 0, false, false);
-                return;
-            case 7:
-                az9 az9Var3 = ob2Var.N;
-                ArrayList arrayList2 = az9.D4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                az9Var3.g5(this.c, pageblockpullquote, 0, 0, false, false);
-                return;
-            case 8:
-                ob2Var.N.h5(mn0Var, new TL_iv.pageBlockPreformatted());
+                zz9 zz9Var = ib2Var.O;
+                if (zz9Var != null) {
+                    zz9Var.setSendEnabled(ib2Var.N.R3());
+                    return;
+                }
                 return;
             default:
-                ob2Var.N.h5(mn0Var, new TL_iv.pageBlockFooter());
+                ib2Var.y0();
                 return;
         }
     }

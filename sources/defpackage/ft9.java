@@ -1,46 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
-public final class ft9 extends TextView {
-    public final nr2 a;
+import android.net.Uri;
+import java.util.ArrayList;
+public final class ft9 extends gt9 {
+    public final dk9 f;
+    public final c89 h;
 
-    public ft9(Context context, z6c z6cVar) {
-        super(context);
-        int i = d7c.s8;
-        int u0 = d7c.u0(i, z6cVar);
-        f8c.X(this, i, z6cVar);
-        k3a X = d7c.X(d7c.q1(0.08f, u0), d7c.q1(0.15f, u0), cn.M(13.0f), cn.M(13.0f));
-        b8c K = f8c.K(0.08f, i);
-        b8c K2 = f8c.K(0.15f, i);
-        setBackground(X);
-        f8c.j(this, X, K, K2, z6cVar);
-        setPadding(cn.M(11.0f), 0, cn.M(11.0f), 0);
-        setGravity(17);
-        setTypeface(cn.o());
-        slf.a(this);
-        nr2 nr2Var = new nr2(2131230877, 0);
-        this.a = nr2Var;
-        nr2Var.K = 0.8f;
-        nr2Var.r = 0.0f;
-        nr2Var.s = cn.M(1.0f);
+    public ft9(cx4 cx4Var, t06 t06Var, oha ohaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(cx4Var, t06Var, ohaVar, arrayList, arrayList2, arrayList3);
+        dk9 dk9Var;
+        Uri.parse(((pj0) t06Var.get(0)).a);
+        long j = ohaVar.e;
+        if (j <= 0) {
+            dk9Var = null;
+        } else {
+            dk9Var = new dk9(ohaVar.d, j, null);
+        }
+        this.f = dk9Var;
+        this.h = dk9Var == null ? new c89(new dk9(0L, -1L, null), (byte) 16) : null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(26.0f), 1073741824));
+    public final String a() {
+        return null;
     }
 
-    public void setSorting(defpackage.nt9 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ft9.setSorting(nt9):void");
+    @Override
+    public final gb3 b() {
+        return this.h;
     }
 
-    public void setValue(CharSequence charSequence) {
-        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
-        int length = append.length();
-        append.setSpan(this.a, append.length() - 1, length, 33);
-        setText(append);
+    @Override
+    public final dk9 c() {
+        return this.f;
     }
 }

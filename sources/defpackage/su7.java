@@ -1,54 +1,69 @@
 package defpackage;
-public final class su7 implements at7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
 
-    public su7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class su7 extends bvg implements ScheduledFuture, xk6, Future {
+    public final t2 b;
+    public final ScheduledFuture c;
+
+    public su7(t2 t2Var, ScheduledFuture scheduledFuture) {
+        this.b = t2Var;
+        this.c = scheduledFuture;
     }
 
     @Override
-    public final gx4 a() {
-        return null;
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final boolean cancel(boolean z) {
+        boolean e = e(z);
+        if (e) {
+            this.c.cancel(z);
         }
-        if (obj != null && su7.class == obj.getClass()) {
-            su7 su7Var = (su7) obj;
-            if (this.a == su7Var.a && this.b == su7Var.b && this.c == su7Var.c && this.d == su7Var.d && this.e == su7Var.e) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int b = bgf.b(this.b);
-        int b2 = bgf.b(this.c);
-        int b3 = bgf.b(this.d);
-        return bgf.b(this.e) + ((b3 + ((b2 + ((b + ((bgf.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+        return e;
     }
 
     @Override
-    public final void b(j67 j67Var) {
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    public final boolean e(boolean z) {
+        return this.b.cancel(z);
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.isCancelled();
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -1,32 +1,47 @@
 package defpackage;
-public final class y1c {
-    public final int a;
-    public final int b;
 
-    public y1c(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class y1c extends TLObject {
+    private int flags;
+    public boolean open_now;
+    public String timezone_id;
+    public ArrayList<x1c> weekly_open = new ArrayList<>();
+
+    public static y1c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        y1c y1cVar;
+        if (-1936543592 != i) {
+            y1cVar = null;
+        } else {
+            y1cVar = new y1c();
+        }
+        return (y1c) TLObject.TLdeserialize("businessWorkHours", y1cVar, inputSerializedData, i, z);
     }
 
-    public final int a() {
-        return this.b - this.a;
+    @Override
+    public final String getName() {
+        return "businessWorkHours";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || y1c.class != obj.getClass()) {
-            return false;
-        }
-        y1c y1cVar = (y1c) obj;
-        if (this.b == y1cVar.b && this.a == y1cVar.a) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.open_now = TLObject.hasFlag(readInt32, 1);
+        this.timezone_id = inputSerializedData.readString(z);
+        this.weekly_open = Vector.deserialize(inputSerializedData, new b1c((byte) 1), z);
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1936543592);
+        int flag = TLObject.setFlag(this.flags, 1, this.open_now);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.timezone_id);
+        Vector.serialize(outputSerializedData, this.weekly_open);
     }
 }

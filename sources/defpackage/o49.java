@@ -1,44 +1,39 @@
 package defpackage;
-public final class o49 {
-    public static final n49 Companion = new Object();
-    public final int a;
-    public final String b;
 
-    public o49(int i, int i2, String str) {
-        if (3 == (i & 3)) {
-            this.a = i2;
-            this.b = str;
-            return;
-        }
-        pjf.a(i, 3, m49.a.d());
-        throw null;
+import org.telegram.ui.PrivacySettingsActivity;
+public final class o49 implements Runnable {
+    public final byte a;
+    public final PrivacySettingsActivity b;
+
+    public o49(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.V = true;
+                return;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                return;
+            default:
+                privacySettingsActivity.getClass();
+                x41 x41Var = new x41(privacySettingsActivity.getParentActivity(), null);
+                x41Var.h(2131624009, new String[0]);
+                x41Var.b.setText(qo6.M0(2131742157, null));
+                q51.g(privacySettingsActivity, x41Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.M0();
+                return;
         }
-        if (!(obj instanceof o49)) {
-            return false;
-        }
-        o49 o49Var = (o49) obj;
-        if (this.a == o49Var.a && n46.a(this.b, o49Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
-    }
-
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
-    }
-
-    public o49(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
     }
 }

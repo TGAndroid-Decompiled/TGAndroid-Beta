@@ -1,22 +1,29 @@
 package defpackage;
-public interface uv9 {
-    f5c D0();
 
-    void M0(CharSequence charSequence);
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public class uv9 implements Parcelable {
+    public static final Parcelable.Creator<uv9> CREATOR = new oa7((byte) 18);
+    public ex5 a;
 
-    e5c V0();
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
 
-    mn0 Z0();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            ex5 ex5Var = this.a;
+            if (ex5Var == null) {
+                ex5Var = new tv9(this);
+                this.a = ex5Var;
+            }
+            parcel.writeStrongBinder(ex5Var.asBinder());
+        }
+    }
 
-    void a(pw9 pw9Var);
-
-    boolean a1();
-
-    void c2();
-
-    void j1(int i, int i2);
-
-    void p();
-
-    void y1();
+    public void a(int i, Bundle bundle) {
+    }
 }

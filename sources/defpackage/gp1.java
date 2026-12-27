@@ -1,48 +1,39 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gp1 implements Runnable {
-    public final byte a = 1;
-    public final wx1 b;
-    public final cq7 c;
-    public final CharSequence d;
-    public final boolean e;
+import android.view.View;
+import java.util.ArrayList;
+public final class gp1 implements View.OnClickListener {
+    public final byte a;
+    public final rx1 b;
+    public final ArrayList c;
 
-    public gp1(wx1 wx1Var, cq7 cq7Var, CharSequence charSequence, boolean z) {
-        this.b = wx1Var;
-        this.c = cq7Var;
-        this.d = charSequence;
-        this.e = z;
+    public gp1(rx1 rx1Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = rx1Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                this.b.J9(this.d, this.c, this.e);
+                rx1 rx1Var = this.b;
+                if (rx1Var.getParentActivity() != null && rx1Var.getParentActivity() != null) {
+                    new i54(rx1Var, rx1Var.getParentActivity(), rx1Var.Na, this.c).show();
+                    rx1Var.T5(true);
+                    return;
+                }
                 return;
             default:
-                wx1 wx1Var = this.b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wx1Var.Ma, wx1Var.getParentActivity());
-                String M0 = uo6.M0(2131689472, null);
-                ef efVar = alertDialog$Builder.a;
-                efVar.V = M0;
-                String M02 = uo6.M0(2131747396, null);
-                cq7 cq7Var = this.c;
-                alertDialog$Builder.j(M02, new vh(wx1Var, cq7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
-                efVar.X = uo6.M0(2131745247, null);
-                wx1Var.showDialog(efVar);
-                cq7Var.E2 = 0;
-                cq7.g1().edit().putInt("secretWebpage2", cq7Var.E2).commit();
+                rx1 rx1Var2 = this.b;
+                qs1 qs1Var = new qs1(rx1Var2, rx1Var2, rx1Var2.getParentActivity(), rx1Var2.Na, this.c);
+                boolean g8 = rx1Var2.g8();
+                qs1Var.j0 = g8;
+                qs1Var.h = g8;
+                qs1Var.q0 = false;
+                rx1Var2.T5(false);
+                rx1Var2.showDialog(qs1Var);
                 return;
         }
-    }
-
-    public gp1(wx1 wx1Var, CharSequence charSequence, cq7 cq7Var, boolean z) {
-        this.b = wx1Var;
-        this.d = charSequence;
-        this.c = cq7Var;
-        this.e = z;
     }
 }

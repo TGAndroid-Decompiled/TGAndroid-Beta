@@ -1,108 +1,28 @@
 package defpackage;
-public final class qa0 extends xl {
-    public final Integer a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final String l;
 
-    public qa0(Integer num, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11) {
-        this.a = num;
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = str4;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = str8;
-        this.j = str9;
-        this.k = str10;
-        this.l = str11;
+import java.util.ArrayList;
+public final class qa0 extends tj0 {
+    public final ArrayList a;
+
+    public qa0(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof xl) {
-                xl xlVar = (xl) obj;
-                if (this.a.equals(((qa0) xlVar).a)) {
-                    if (this.b.equals(((qa0) xlVar).b)) {
-                        if (this.c.equals(((qa0) xlVar).c)) {
-                            if (this.d.equals(((qa0) xlVar).d)) {
-                                if (this.e.equals(((qa0) xlVar).e)) {
-                                    if (this.f.equals(((qa0) xlVar).f)) {
-                                        if (this.g.equals(((qa0) xlVar).g)) {
-                                            if (this.h.equals(((qa0) xlVar).h)) {
-                                                if (this.i.equals(((qa0) xlVar).i)) {
-                                                    if (this.j.equals(((qa0) xlVar).j)) {
-                                                        if (this.k.equals(((qa0) xlVar).k)) {
-                                                            if (this.l.equals(((qa0) xlVar).l)) {
-                                                                return true;
-                                                            }
-                                                            return false;
-                                                        }
-                                                        return false;
-                                                    }
-                                                    return false;
-                                                }
-                                                return false;
-                                            }
-                                            return false;
-                                        }
-                                        return false;
-                                    }
-                                    return false;
-                                }
-                                return false;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof tj0) {
+            return this.a.equals(((qa0) ((tj0) obj)).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((((((((((((((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode()) * 1000003) ^ this.g.hashCode()) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003) ^ this.k.hashCode()) * 1000003) ^ this.l.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("AndroidClientInfo{sdkVersion=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(this.b);
-        sb.append(", hardware=");
-        sb.append(this.c);
-        sb.append(", device=");
-        sb.append(this.d);
-        sb.append(", product=");
-        sb.append(this.e);
-        sb.append(", osBuild=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(this.g);
-        sb.append(", fingerprint=");
-        sb.append(this.h);
-        sb.append(", locale=");
-        sb.append(this.i);
-        sb.append(", country=");
-        sb.append(this.j);
-        sb.append(", mccMnc=");
-        sb.append(this.k);
-        sb.append(", applicationBuild=");
-        return y50.k(sb, this.l, "}");
+        return "BatchedLogRequest{logRequests=" + this.a + "}";
     }
 }

@@ -1,50 +1,45 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public interface vz6 {
-    void c(int i, g93 g93Var, long j, int i2);
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class vz6 implements i0b {
+    public final xz6 a;
 
-    void e(int i, int i2, int i3, long j);
+    public vz6(xz6 xz6Var) {
+        this.a = xz6Var;
+    }
 
-    void f(int i);
+    @Override
+    public final void c0() {
+        this.a.n0();
+    }
 
-    void flush();
+    @Override
+    public final oo9 d() {
+        return null;
+    }
 
-    void g();
+    @Override
+    public final TLRPC.Chat e() {
+        return null;
+    }
 
-    ByteBuffer getInputBuffer(int i);
+    @Override
+    public final boolean f0() {
+        return false;
+    }
 
-    ByteBuffer getOutputBuffer(int i);
+    @Override
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
 
-    MediaFormat getOutputFormat();
+    @Override
+    public final boolean v() {
+        return true;
+    }
 
-    boolean h(mo4 mo4Var);
-
-    void i(int i, long j);
-
-    int j();
-
-    int k(MediaCodec.BufferInfo bufferInfo);
-
-    void l(tac tacVar);
-
-    void m(int i);
-
-    void n(Surface surface);
-
-    void o(ArrayList arrayList);
-
-    void p(m07 m07Var, Handler handler);
-
-    void q(ArrayList arrayList);
-
-    void release();
-
-    void setParameters(Bundle bundle);
+    @Override
+    public final void M() {
+    }
 }

@@ -1,13 +1,59 @@
 package defpackage;
 
-import org.telegram.ui.Components.NumberTextView;
-public final class pea extends NumberTextView {
-    public static final int x = 0;
-    public int w;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class pea implements TextWatcher {
+    public final h40 a;
+    public final n7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
+
+    public pea(n7 n7Var, h40 h40Var) {
+        this.a = h40Var;
+        this.b = n7Var;
+    }
+
+    public final void a() {
+        this.e = true;
+    }
 
     @Override
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
+        }
+        this.c = obj;
+        this.a.l(this.b);
+        if (!isEmpty && isEmpty2 && !this.e) {
+            b(false);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            h40 h40Var = this.a;
+            if (!h40Var.c()) {
+                return;
+            }
+            if (z) {
+                h40Var.i();
+            } else {
+                h40Var.h();
+            }
+            this.d = z;
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

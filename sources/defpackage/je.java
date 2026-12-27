@@ -1,33 +1,33 @@
 package defpackage;
 
 import android.content.DialogInterface;
-public final class je implements lo0, we {
-    public final ef a;
+public final class je implements io0, ve {
+    public final df a;
 
-    public je(ef efVar) {
-        this.a = efVar;
+    public je(df dfVar) {
+        this.a = dfVar;
     }
 
     @Override
-    public final int n(z6c z6cVar, boolean z) {
+    public final int f(krd krdVar, boolean z) {
         float f;
-        ef efVar = this.a;
-        df dfVar = efVar.j1;
-        if (dfVar != null) {
-            f = dfVar.h();
+        df dfVar = this.a;
+        cf cfVar = dfVar.j1;
+        if (cfVar != null) {
+            f = cfVar.h();
         } else {
-            f = efVar.R0;
+            f = dfVar.R0;
         }
-        return mr2.l(d7c.q1(efVar.E0, efVar.V0), mr2.p(-16777216, (int) (f * 255.0f)));
+        return gr2.l(ord.q1(dfVar.E0, dfVar.V0), gr2.p(-16777216, (int) (f * 255.0f)));
     }
 
     @Override
-    public final void y(ef efVar, int i) {
-        ef efVar2 = this.a;
-        DialogInterface.OnCancelListener onCancelListener = efVar2.N;
+    public final void o(df dfVar, int i) {
+        df dfVar2 = this.a;
+        DialogInterface.OnCancelListener onCancelListener = dfVar2.N;
         if (onCancelListener != null) {
-            onCancelListener.onCancel(efVar2);
+            onCancelListener.onCancel(dfVar2);
         }
-        efVar2.dismiss();
+        dfVar2.dismiss();
     }
 }

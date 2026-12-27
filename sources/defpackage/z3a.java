@@ -1,20 +1,104 @@
 package defpackage;
 
-import android.util.Size;
-public final class z3a {
-    public final y5a a;
-    public final z5a b;
-    public final a6a c;
-    public final Size d;
-    public final float e;
-    public final boolean f;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
+public final class z3a extends y2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
+    public int d;
 
-    public z3a(y5a y5aVar, z5a z5aVar, a6a a6aVar, Size size, float f, boolean z) {
-        this.a = y5aVar;
-        this.b = z5aVar;
-        this.c = a6aVar;
-        this.d = size;
-        this.e = f;
-        this.f = z;
+    public z3a(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i >= 0) {
+            if (i <= objArr.length) {
+                this.b = objArr.length;
+                this.d = i;
+                return;
+            }
+            StringBuilder l = ayb.l(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            l.append(objArr.length);
+            throw new IllegalArgumentException(l.toString().toString());
+        }
+        oga.p(ayb.i(i, "ring buffer filled size should not be negative but it is "));
+        throw null;
+    }
+
+    @Override
+    public final int c() {
+        return this.d;
+    }
+
+    public final void g() {
+        if (20 <= this.d) {
+            int i = this.c;
+            int i2 = this.b;
+            int i3 = (i + 20) % i2;
+            Object[] objArr = this.a;
+            if (i > i3) {
+                Arrays.fill(objArr, i, i2, (Object) null);
+                Arrays.fill(objArr, 0, i3, (Object) null);
+            } else {
+                Arrays.fill(objArr, i, i3, (Object) null);
+            }
+            this.c = i3;
+            this.d -= 20;
+            return;
+        }
+        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+    }
+
+    @Override
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i >= 0 && i < i2) {
+            return this.a[(this.c + i) % this.b];
+        }
+        bv3.d(w50.h(i, i2, "index: ", ", size: "));
+        return null;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new y3a(this);
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(new Object[c()]);
     }
 }

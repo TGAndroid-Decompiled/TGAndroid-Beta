@@ -1,59 +1,58 @@
 package defpackage;
-public final class ix4 {
-    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
-    public final rb4 a;
-    public final byte b;
 
-    public ix4(int i) {
-        int i2 = (i >> 3) & 3;
-        if (i2 >= 0 && i2 < 4) {
-            this.a = rb4.e[i2];
-            this.b = (byte) (i & 7);
-            return;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class ix4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
+
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
         }
-        qe8.d();
-        throw null;
     }
 
-    public static ix4 a(int i, int i2) {
-        int bitCount;
-        int i3 = Integer.MAX_VALUE;
-        int i4 = 0;
-        for (int i5 = 0; i5 < 32; i5++) {
-            int[] iArr = c[i5];
-            int i6 = iArr[0];
-            if (i6 != i && i6 != i2) {
-                int bitCount2 = Integer.bitCount(i ^ i6);
-                if (bitCount2 < i3) {
-                    i4 = iArr[1];
-                    i3 = bitCount2;
-                }
-                if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
-                    i4 = iArr[1];
-                    i3 = bitCount;
-                }
-            } else {
-                return new ix4(iArr[1]);
-            }
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        Drawable drawable = this.a;
+        if (i == 0) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) ayb.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) ayb.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) w50.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) w50.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
-        if (i3 <= 3) {
-            return new ix4(i4);
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
         }
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ix4)) {
-            return false;
-        }
-        ix4 ix4Var = (ix4) obj;
-        if (this.a != ix4Var.a || this.b != ix4Var.b) {
-            return false;
-        }
-        return true;
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final int hashCode() {
-        return (this.a.ordinal() << 3) | this.b;
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

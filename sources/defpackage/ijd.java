@@ -1,88 +1,61 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
-public final class ijd implements Runnable {
-    public final cq7 a;
-    public final TLRPC.User[] b;
-    public final double c;
-    public final double d;
-    public final int[] e;
-    public final ConnectionsManager f;
-    public final r82 h;
-    public final String n;
+public final class ijd extends TLMethod {
+    public int date;
+    public int flags;
+    public int pts;
+    public int pts_limit;
+    public int pts_total_limit;
+    public int qts;
+    public int qts_limit;
 
-    public ijd(cq7 cq7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, r82 r82Var, String str) {
-        this.a = cq7Var;
-        this.b = userArr;
-        this.c = d;
-        this.d = d2;
-        this.e = iArr;
-        this.f = connectionsManager;
-        this.h = r82Var;
-        this.n = str;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        eqc eqcVar;
+        switch (i) {
+            case -1215313344:
+                eqcVar = new eqc();
+                break;
+            case 130363219:
+                eqcVar = new eqc();
+                break;
+            case 1258196845:
+                eqcVar = new eqc();
+                break;
+            case 1567990072:
+                eqcVar = new eqc();
+                break;
+            default:
+                eqcVar = null;
+                break;
+        }
+        return (eqc) TLObject.TLdeserialize("updates.Difference", eqcVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        TLMethod_messages_getInlineBotResults tLMethod_messages_getInlineBotResults = new TLMethod_messages_getInlineBotResults();
-        tLMethod_messages_getInlineBotResults.bot = this.a.u1(this.b[0]);
-        tLMethod_messages_getInlineBotResults.query = "";
-        tLMethod_messages_getInlineBotResults.offset = "";
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tLMethod_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
-        final double d = this.c;
-        tL_inputGeoPoint.lat = d;
-        final double d2 = this.d;
-        tL_inputGeoPoint._long = d2;
-        tLMethod_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        final int[] iArr = this.e;
-        final r82 r82Var = this.h;
-        final String str = this.n;
-        iArr[0] = this.f.sendRequest(tLMethod_messages_getInlineBotResults, new RequestDelegate() {
-            @Override
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                final int[] iArr2 = iArr;
-                final r82 r82Var2 = r82Var;
-                final double d3 = d;
-                final double d4 = d2;
-                final String str2 = str;
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        iArr2[0] = 0;
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
-                        r82 r82Var3 = r82Var2;
-                        if (z) {
-                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
-                            if (!messages_botresults.results.isEmpty()) {
-                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
-                                String str3 = botInlineResult.title;
-                                try {
-                                    float parseFloat = Float.parseFloat(botInlineResult.description);
-                                    ?? tLObject3 = new TLObject();
-                                    tLObject3.a = d3;
-                                    tLObject3.b = d4;
-                                    tLObject3.c = str3;
-                                    tLObject3.d = parseFloat;
-                                    ljd.a = str2;
-                                    ljd.b = tLObject3;
-                                    r82Var3.a(tLObject3);
-                                    return;
-                                } catch (Exception unused) {
-                                    r82Var3.a(null);
-                                    return;
-                                }
-                            }
-                        }
-                        r82Var3.a(null);
-                    }
-                });
-            }
-        });
+    public final String getName() {
+        return "updates.getDifference";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(432207715);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.pts);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.pts_limit);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.pts_total_limit);
+        }
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt32(this.qts);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.qts_limit);
+        }
     }
 }

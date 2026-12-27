@@ -1,198 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class qed extends u85 {
-    public TL_wallet.nftItem B0;
-    public dfd C0;
-    public float D0;
-    public boolean E0;
-    public ValueAnimator F0;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qed extends TLMethod {
+    private int flags;
+    public int limit;
+    public String offset;
+    public boolean order_by_date;
+    public boolean order_by_revenue;
+    public TLRPC.InputPeer peer;
 
     @Override
-    public final void b(z66 z66Var, Canvas canvas, float f, float f2, float f3) {
-        if (this.D0 == 1.0f) {
-            super.b(z66Var, canvas, f, f2, f3);
-            return;
-        }
-        canvas.save();
-        float f4 = this.D0;
-        canvas.scale(f4, f4, f / 2.0f, f2 / 2.0f);
-        super.b(z66Var, canvas, f, f2, f3);
-        canvas.restore();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.D0 == 1.0f) {
-            super.draw(canvas);
-            return;
-        }
-        canvas.save();
-        float f = this.D0;
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        dfd dfdVar;
-        float f;
-        float l;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout && (dfdVar = this.C0) != null) {
-            RectF rectF = dfdVar.L;
-            Paint paint = dfdVar.y;
-            cfd cfdVar = dfdVar.o1;
-            if (this == dfdVar.p1 && cfdVar != null && cfdVar.v != null) {
-                paint.setShader(null);
-                paint.setColorFilter(null);
-                float l2 = Utilities.l(dfdVar.t1.a);
-                float[] E = dfdVar.E(dfdVar.r1 % 2.0f);
-                float f5 = E[0] * l2;
-                float f6 = E[1] * l2;
-                float f7 = E[2] * l2;
-                int left = frameLayout.getLeft();
-                yg0 yg0Var = this.H;
-                float left2 = yg0Var.getLeft() + left + (yg0Var.getWidth() / 2.0f);
-                float height = (yg0Var.getHeight() / 2.0f) + yg0Var.getTop() + frameLayout.getTop();
-                float B = bxb.B(f7, 0.025f, (0.07f * f6) + 1.0f, (yg0Var.getWidth() * 288) / 268.0f);
-                if (f6 > 0.01f && cfdVar.w != null) {
-                    float f8 = ((176.0f * B) / 128.0f) / 2.0f;
-                    float M = (cn.M(2.0f) * f6) + height;
-                    f = 0.01f;
-                    rectF.set(left2 - f8, M - f8, left2 + f8, M + f8);
-                    paint.setColor(-16777216);
-                    paint.setAlpha((int) (60.0f * f6));
-                    canvas.drawBitmap(cfdVar.w, (Rect) null, rectF, paint);
-                    paint.setColor(-1);
-                } else {
-                    f = 0.01f;
-                }
-                if (cfdVar.u == null) {
-                    l = 0.0f;
-                } else {
-                    l = Utilities.l(1.4f * f6);
-                }
-                float M2 = height - (cn.M(5.0f) * f6);
-                float f9 = f6 * (-5.0f);
-                if (l < 0.99f) {
-                    paint.setAlpha(255);
-                    f3 = M2;
-                    f4 = f9;
-                    f2 = B;
-                    i = 255;
-                    dfdVar.r(canvas, cfdVar.v, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                } else {
-                    f2 = B;
-                    i = 255;
-                    f3 = M2;
-                    f4 = f9;
-                }
-                if (l > f) {
-                    paint.setAlpha((int) (l * 255.0f));
-                    dfdVar.r(canvas, cfdVar.u, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                }
-                paint.setAlpha(i);
-            }
-        }
-        return drawChild;
-    }
-
-    @Override
-    public final void drawableStateChanged() {
-        OvershootInterpolator overshootInterpolator;
-        float f;
-        long j;
-        super.drawableStateChanged();
-        if (isPressed() == this.E0) {
-            return;
-        }
-        boolean isPressed = isPressed();
-        this.E0 = isPressed;
-        if (isPressed) {
-            f = 0.96f;
-            j = 80;
-            overshootInterpolator = null;
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1261053863 != i) {
+            tLObject = null;
         } else {
-            overshootInterpolator = new OvershootInterpolator(1.5f);
-            f = 1.0f;
-            j = 350;
+            ?? tLObject2 = new TLObject();
+            tLObject2.suggested_bots = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        m(f, j, overshootInterpolator);
-    }
-
-    public final void m(float f, long j, OvershootInterpolator overshootInterpolator) {
-        ValueAnimator valueAnimator = this.F0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.D0, f);
-        this.F0 = ofFloat;
-        ofFloat.addUpdateListener(new oed(this, (byte) 0));
-        if (overshootInterpolator != null) {
-            this.F0.setInterpolator(overshootInterpolator);
-        }
-        this.F0.setDuration(j);
-        this.F0.start();
-    }
-
-    public final void n(float f) {
-        this.D0 = f;
-        invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    public final void o() {
-        ValueAnimator valueAnimator = this.F0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.D0 == 1.0f) {
-            return;
-        }
-        setScaleX(getScaleX() * this.D0);
-        setScaleY(getScaleY() * this.D0);
-        n(1.0f);
+        return (dpc) TLObject.TLdeserialize("payments.suggestedStarRefBots", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dfd dfdVar = this.C0;
-        if (dfdVar != null) {
-            dfdVar.i(this);
-        }
+    public final String getName() {
+        return "payments.getSuggestedStarRefBots";
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        dfd dfdVar = this.C0;
-        if (dfdVar != null) {
-            dfdVar.h.remove(this);
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        gq2.c0 = getMeasuredHeight();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(225134839);
+        int flag = TLObject.setFlag(this.flags, 1, this.order_by_revenue);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.order_by_date);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

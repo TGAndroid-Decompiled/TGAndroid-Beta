@@ -1,9 +1,6 @@
 package defpackage;
+public interface zp7 {
+    void a();
 
-import java.util.ArrayList;
-public final class zp7 {
-    public ArrayList a;
-    public Integer b;
-    public long c;
-    public boolean d;
+    void b();
 }

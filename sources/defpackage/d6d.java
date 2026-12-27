@@ -1,38 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-public final class d6d extends LinearLayout {
-    public final h6d a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class d6d extends TLMethod {
+    public int from_version;
+    public String lang_code;
 
-    public d6d(h6d h6dVar, Activity activity) {
-        super(activity);
-        this.a = h6dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        y2c y2cVar;
+        if (1556570557 != i) {
+            y2cVar = null;
+        } else {
+            y2cVar = new y2c();
+        }
+        return (y2c) TLObject.TLdeserialize("emojiKeywordsDifference", y2cVar, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.I.getText();
-        if (sharedState != null && !TextUtils.isEmpty(text)) {
-            StringBuilder sb = new StringBuilder(text);
-            sb.append(", ");
-            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
-                sb.append(uo6.M0(2131742742, null));
-            } else {
-                sb.append(uo6.M0(2131742745, null));
-            }
-            long callDuration = sharedState.getCallDuration();
-            if (callDuration > 0) {
-                sb.append(", ");
-                sb.append(uo6.z((int) (callDuration / 1000)));
-            }
-            accessibilityNodeInfo.setText(sb);
-        }
+    public final String getName() {
+        return "messages.getEmojiKeywordsDifference";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(352892591);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.from_version);
     }
 }

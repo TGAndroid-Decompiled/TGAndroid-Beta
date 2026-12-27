@@ -2,23 +2,39 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class t2a extends xrc {
+import org.telegram.tgnet.tl.TL_iv;
+public final class t2a extends kce {
     public static final int b = 0;
 
     static {
-        xrc.h(new xrc());
+        kce.h(new kce());
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ((v2a) view).d((mn0) yrcVar.H, (s2a) yrcVar.I, yrcVar.s);
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        TL_iv.RichText richText;
+        u2a u2aVar = (u2a) view;
+        jn0 jn0Var = (jn0) lceVar.H;
+        s2a s2aVar = (s2a) lceVar.I;
+        ix9 ix9Var = u2aVar.r;
+        u2aVar.a = jn0Var;
+        u2aVar.s = s2aVar;
+        u2aVar.f(an.M(16.0f), an.M(1.0f), an.M(16.0f), an.M(8.0f));
+        u2aVar.c(jn0Var);
+        if (s2aVar != null) {
+            richText = (TL_iv.RichText) ((bz9) s2aVar).a.x3.get(Long.valueOf(jn0Var.t));
+        } else {
+            richText = null;
+        }
+        if (!String.valueOf(ix9Var.getText()).equals(r3a.l(richText))) {
+            ix9Var.setTextSilently(p24.m(r3a.r(richText, null, true), ix9Var.getPaint().getFontMetricsInt(), false, null, 0));
+            ix9Var.f();
+        }
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        v2a v2aVar = new v2a(context, z6cVar);
-        v2aVar.setBackground(new hx9(d7c.u0(d7c.X5, z6cVar)));
-        return v2aVar;
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new u2a(context, krdVar);
     }
 
     @Override

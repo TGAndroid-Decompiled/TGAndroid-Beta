@@ -1,16 +1,9 @@
 package defpackage;
-public final class qif {
-    public final Long a;
-    public final dkf b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class qif extends Exception {
+    public final nx2 a;
 
-    public qif(pq2 pq2Var) {
-        this.a = (Long) pq2Var.b;
-        this.b = (dkf) pq2Var.c;
-        this.c = (Boolean) pq2Var.d;
-        this.d = (Boolean) pq2Var.e;
-        this.e = (Boolean) pq2Var.f;
+    public qif(nx2 nx2Var) {
+        g4h.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", nx2Var.b());
+        this.a = nx2Var;
     }
 }

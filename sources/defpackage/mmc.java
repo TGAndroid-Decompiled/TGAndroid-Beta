@@ -1,61 +1,33 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class mmc {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class mmc extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TLRPC.User> users;
+    public ArrayList<TLRPC.TL_messageViews> views;
 
-    public mmc(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
+    @Override
+    public final String getName() {
+        return "messages.messageViews";
     }
 
-    public final js a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.c = this.b;
-        obj.d = this.c;
-        obj.b = this.d;
-        return obj;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.views = Vector.deserialize(inputSerializedData, new fjc((byte) 14), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mmc)) {
-            return false;
-        }
-        mmc mmcVar = (mmc) obj;
-        if (this.a == mmcVar.a && Objects.equals(this.b, mmcVar.b) && Objects.equals(this.c, mmcVar.c) && this.d == mmcVar.d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = this.a * 31;
-        int i3 = 0;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i4 = (i2 + i) * 31;
-        String str2 = this.c;
-        if (str2 != null) {
-            i3 = str2.hashCode();
-        }
-        return ((i4 + i3) * 31) + this.d;
-    }
-
-    public final String toString() {
-        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1228606141);
+        Vector.serialize(outputSerializedData, this.views);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

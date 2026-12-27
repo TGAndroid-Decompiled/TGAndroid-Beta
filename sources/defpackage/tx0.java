@@ -1,37 +1,46 @@
 package defpackage;
-public final class tx0 implements Runnable {
-    public final byte a;
-    public final ux0 b;
 
-    public tx0(ux0 ux0Var, byte b) {
+import android.webkit.GeolocationPermissions;
+public final class tx0 implements gy2 {
+    public final byte a;
+    public final zx0 b;
+    public final GeolocationPermissions.Callback c;
+    public final String d;
+
+    public tx0(zx0 zx0Var, GeolocationPermissions.Callback callback, String str, byte b) {
         this.a = b;
-        this.b = ux0Var;
+        this.b = zx0Var;
+        this.c = callback;
+        this.d = str;
     }
 
     @Override
-    public final void run() {
+    public final void accept(Object obj) {
         byte b = this.a;
-        ux0 ux0Var = this.b;
+        String str = this.d;
+        GeolocationPermissions.Callback callback = this.c;
+        zx0 zx0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                gy0 gy0Var = ux0Var.e;
-                ly0 ly0Var = gy0Var.U;
-                if (ly0Var != null) {
-                    gy0Var.h = false;
-                    ly0Var.B(false, null);
-                    return;
-                }
-                return;
-            case 1:
-                gy0 gy0Var2 = ux0Var.e;
-                ly0 ly0Var2 = gy0Var2.U;
-                if (ly0Var2 != null) {
-                    ly0Var2.G(!gy0Var2.canGoBack(), !gy0Var2.canGoForward());
+                if (zx0Var.a != null) {
+                    zx0Var.a = null;
+                    if (bool.booleanValue()) {
+                        tx0 tx0Var = new tx0(zx0Var, callback, str, (byte) 1);
+                        boolean z = hy0.U0;
+                        zx0Var.e.U.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, tx0Var);
+                        return;
+                    }
+                    callback.invoke(str, false, false);
                     return;
                 }
                 return;
             default:
-                k31.u(ux0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                callback.invoke(str, bool.booleanValue(), false);
+                if (bool.booleanValue()) {
+                    zx0Var.e.U.a0 = true;
+                    return;
+                }
                 return;
         }
     }

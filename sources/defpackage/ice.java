@@ -1,74 +1,53 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public abstract class ice {
-    public static final String a(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
-        }
-        return sb.toString();
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class ice extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
+
+    public ice() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
     }
 
-    public static final void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                x9f x9fVar = x9f.c;
-                sb.append(bxf.a(new x9f(((String) obj).getBytes(lff.a))));
-                sb.append('\"');
-            } else if (obj instanceof x9f) {
-                sb.append(": \"");
-                sb.append(bxf.a((x9f) obj));
-                sb.append('\"');
-            } else if (obj instanceof sef) {
-                sb.append(" {");
-                c((sef) obj, sb, i + 2);
-                sb.append("\n");
-                while (i2 < i) {
-                    sb.append(' ');
-                    i2++;
-                }
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i4 = i + 2;
-                b(sb, i4, "key", entry2.getKey());
-                b(sb, i4, "value", entry2.getValue());
-                sb.append("\n");
-                while (i2 < i) {
-                    sb.append(' ');
-                    i2++;
-                }
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj.toString());
-            }
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = ord.v0(null, i, false);
         }
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    public static void c(defpackage.sef r13, java.lang.StringBuilder r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ice.c(sef, java.lang.StringBuilder, int):void");
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
+    }
+
+    public ice(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
+    }
+
+    public ice(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

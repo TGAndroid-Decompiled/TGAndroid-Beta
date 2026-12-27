@@ -1,16 +1,23 @@
 package defpackage;
-public final class pwc {
-    public final byte a;
 
-    public pwc(byte b) {
-        this.a = b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pwc extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_auth_loggedOut.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pwc.a(int, int, byte[]):java.lang.String");
+    @Override
+    public final String getName() {
+        return "auth.logOut";
     }
 
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pwc.b(java.lang.String, byte[], int, int):int");
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1047706137);
     }
 }

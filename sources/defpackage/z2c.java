@@ -1,18 +1,24 @@
 package defpackage;
-public final class z2c {
-    public iq9 a;
-    public boolean b;
-    public ng4[] c;
-    public char d;
 
-    public final utd a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        rjf.a("execute parameter required", z);
-        return new utd(this, this.c, this.b, this.d);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class z2c extends TLObject {
+    public String url;
+
+    @Override
+    public final String getName() {
+        return "emojiURL";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.url = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1519029347);
+        outputSerializedData.writeString(this.url);
     }
 }

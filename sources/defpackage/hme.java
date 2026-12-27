@@ -1,17 +1,23 @@
 package defpackage;
-public final class hme implements k68 {
-    public static final hme a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+import android.graphics.drawable.Drawable;
+public final class hme extends kr2 {
+    public final ime H;
+
+    public hme(ime imeVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = imeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        ime imeVar = this.H;
+        boolean z = imeVar.n;
+        float f = imeVar.U;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
-        throw new ClassCastException();
     }
 }

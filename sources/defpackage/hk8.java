@@ -1,34 +1,30 @@
 package defpackage;
-
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-public final class hk8 implements NativeLifecycleLock.NativeRunnable {
+public final class hk8 implements Runnable {
     public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final MediaConstraints d;
+    public final rk8 b;
 
-    public hk8(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public hk8(rk8 rk8Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.b = rk8Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
+        rk8 rk8Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                if (rk8Var.K) {
+                    rk8Var.b.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                rk8Var.h();
                 return;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                int i = rk8.u0;
+                rk8Var.h();
                 return;
         }
     }

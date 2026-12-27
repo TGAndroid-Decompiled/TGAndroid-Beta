@@ -1,137 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.SharedPreferences;
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class e58 extends tn9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public d58 f;
-    public final wca h;
-    public final NotificationsCustomSettingsActivity n;
+public final class e58 implements tp3, ve, mc9 {
+    public final NotificationsCustomSettingsActivity a;
 
-    public e58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.n = notificationsCustomSettingsActivity;
-        this.c = context;
-        wca wcaVar = new wca(true);
-        this.h = wcaVar;
-        wcaVar.a = new gs6(this, (byte) 23);
+    public e58(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.a = notificationsCustomSettingsActivity;
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
+    public final boolean I() {
+        return false;
+    }
+
+    @Override
+    public final void i(q58 q58Var) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.x.add(0, q58Var);
+        notificationsCustomSettingsActivity.y0(true);
+    }
+
+    @Override
+    public final void o(df dfVar, int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
+        int size = notificationsCustomSettingsActivity.x.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            q58 q58Var = (q58) notificationsCustomSettingsActivity.x.get(i2);
+            if (notificationsCustomSettingsActivity.s == 3) {
+                edit.remove("stories_" + q58Var.d);
+            } else {
+                edit.remove("notify2_" + q58Var.d).remove("custom_" + q58Var.d);
+            }
+            notificationsCustomSettingsActivity.getMessagesStorage().K1(q58Var.d, 0L);
+            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().W.f(q58Var.d);
+            if (dialog != null) {
+                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+            }
+        }
+        edit.commit();
+        int size2 = notificationsCustomSettingsActivity.x.size();
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = notificationsCustomSettingsActivity.x;
+            if (i3 < size2) {
+                notificationsCustomSettingsActivity.getNotificationsController().c0(((q58) arrayList.get(i3)).d, 0L, false);
+                i3++;
+            } else {
+                arrayList.clear();
+                notificationsCustomSettingsActivity.y.clear();
+                notificationsCustomSettingsActivity.y0(true);
+                notificationsCustomSettingsActivity.getNotificationCenter().k(e38.h0, new Object[0]);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.getClass();
+        int i3 = 0;
+        long j = ((zs7) arrayList.get(0)).a;
+        if (notificationsCustomSettingsActivity.s == 3) {
+            ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
+            if (arrayList2 != null) {
+                Iterator it = arrayList2.iterator();
+                while (it.hasNext()) {
+                    if (((q58) it.next()).d == j) {
+                        it.remove();
+                    }
+                }
+            }
+            ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
+            if (arrayList3 != null) {
+                Iterator it2 = arrayList3.iterator();
+                while (it2.hasNext()) {
+                    if (((q58) it2.next()).d == j) {
+                        it2.remove();
+                    }
+                }
+            }
+            ?? obj = new Object();
+            obj.d = j;
+            obj.e = true;
+            Boolean bool = notificationsCustomSettingsActivity.n;
+            if (bool != null && bool.booleanValue()) {
+                i3 = Integer.MAX_VALUE;
+            }
+            obj.c = i3;
+            ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
+            if (arrayList4 == null) {
+                arrayList4 = new ArrayList();
+                notificationsCustomSettingsActivity.x = arrayList4;
+            }
+            arrayList4.add(obj);
+            notificationsCustomSettingsActivity.y0(true);
+            return true;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", j);
+        bundle.putBoolean("exception", true);
+        nc9 nc9Var = new nc9(bundle, notificationsCustomSettingsActivity.getResourceProvider());
+        nc9Var.s = new e58(notificationsCustomSettingsActivity);
+        notificationsCustomSettingsActivity.presentFragment(nc9Var, true);
         return true;
     }
 
-    public final Object E(int i) {
-        ArrayList arrayList = this.h.e;
-        if (i >= 0 && i < this.d.size()) {
-            return this.d.get(i);
-        }
-        int l = yw2.l(1, i, this.d);
-        if (l >= 0 && l < arrayList.size()) {
-            return arrayList.get(l);
-        }
-        return null;
-    }
-
-    public final void F(String str) {
-        boolean z;
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            this.h.f(null, null);
-            wca wcaVar = this.h;
-            int i = this.n.s;
-            if (i != 1 && i != 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            wcaVar.g(null, true, z, true, false, 0L, false, 0, 0);
-            f();
-            return;
-        }
-        nv3 nv3Var = Utilities.g;
-        d58 d58Var = new d58(this, str, (byte) 0);
-        this.f = d58Var;
-        nv3Var.c(d58Var, 300L);
+    @Override
+    public final boolean w(zp3 zp3Var) {
+        return false;
     }
 
     @Override
-    public final int b() {
-        int size = this.d.size();
-        ArrayList arrayList = this.h.e;
-        if (!arrayList.isEmpty()) {
-            return arrayList.size() + 1 + size;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == this.d.size()) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        int i2 = vo9Var.f;
-        View view = vo9Var.a;
-        boolean z = true;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                return;
-            }
-            ((rh5) view).setText(uo6.M0(2131754369, "AddToExceptions"));
-            return;
-        }
-        vuc vucVar = (vuc) view;
-        int size = this.d.size();
-        ArrayList arrayList = this.d;
-        boolean z2 = false;
-        if (i < size) {
-            h58 h58Var = (h58) arrayList.get(i);
-            CharSequence charSequence = (CharSequence) this.e.get(i);
-            if (i == this.d.size() - 1) {
-                z = false;
-            }
-            vucVar.f(h58Var, charSequence, z);
-            vucVar.setAddButtonVisible(false);
-            return;
-        }
-        int l = yw2.l(1, i, arrayList);
-        ArrayList arrayList2 = this.h.e;
-        TLObject tLObject = (TLObject) arrayList2.get(l);
-        String M0 = uo6.M0(2131747457, "NotificationsOn");
-        if (l != arrayList2.size() - 1) {
-            z2 = true;
-        }
-        vucVar.d(tLObject, null, M0, z2);
-        vucVar.setAddButtonVisible(true);
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        View vucVar;
-        if (i != 0) {
-            vucVar = new rh5(this.c, null);
-            vucVar.setBackgroundColor(0);
-            vucVar.setTag(-33024);
-        } else {
-            vucVar = new vuc(4, 0, null, this.c, false, true);
-        }
-        return new vo9(vucVar);
+    public final void m() {
     }
 }

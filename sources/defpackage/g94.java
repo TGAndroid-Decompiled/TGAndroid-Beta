@@ -1,15 +1,26 @@
 package defpackage;
-public final class g94 implements cxc {
-    public final byte a;
-    public final h94 b;
 
-    public g94(h94 h94Var, byte b) {
-        this.a = b;
-        this.b = h94Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.TLRPC;
+public final class g94 extends vg0 {
+    public final h94 K;
+
+    public g94(h94 h94Var, Context context) {
+        super(context);
+        this.K = h94Var;
     }
 
     @Override
-    public final void a(java.lang.Object r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g94.a(java.lang.Object):void");
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        h94 h94Var = this.K;
+        j94 j94Var = h94Var.d;
+        boolean z = h94Var.c;
+        if (!z) {
+            if (q57.e0(j94Var.g1).y0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && j94Var.w1 != null) {
+                canvas.drawCircle(canvas.getWidth() - an.M(8.0f), an.M(14.0f), an.M(3.0f), j94Var.w1);
+            }
+        }
     }
 }

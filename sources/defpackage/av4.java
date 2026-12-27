@@ -1,11 +1,8 @@
 package defpackage;
+public interface av4 {
+    void a(int i, int i2, int i3);
 
-import android.view.animation.Interpolator;
-public final class av4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+    void b(int i, int i2, int i3);
 
-    @Override
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
-    }
+    int c(int i, int i2);
 }

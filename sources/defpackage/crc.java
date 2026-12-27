@@ -1,81 +1,70 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class crc implements Runnable {
-    public final byte a;
-    public final lrc b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class crc extends TLObject {
+    public long balance;
+    public ArrayList<TLRPC.Chat> chats;
+    private int flags;
+    public String next_offset;
+    public ArrayList<TL_wallet.walletTransaction> transactions;
+    public ArrayList<TLRPC.User> users;
 
-    public crc(lrc lrcVar, byte b) {
-        this.a = b;
-        this.b = lrcVar;
+    public static crc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1126356389 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.transactions = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (crc) TLObject.TLdeserialize("wallet.transactions", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        lrc lrcVar = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = lrcVar.n;
-                if (editTextBoldCursor != null) {
-                    if (editTextBoldCursor.length() != 0) {
-                        lrcVar.f0[2].L(49);
-                        lrcVar.f0[2].P(false, 0.0f);
-                        lrcVar.a.d();
-                        return;
-                    }
-                    lrcVar.N0(true);
-                    return;
-                }
-                return;
-            case 1:
-                EditTextBoldCursor editTextBoldCursor2 = lrcVar.n;
-                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
-                    lrcVar.n.requestFocus();
-                    cn.I3(lrcVar.n);
-                    return;
-                }
-                return;
-            case 2:
-                ks6 ks6Var = lrcVar.s;
-                if (ks6Var != null && ks6Var.getVisibility() == 0) {
-                    lrcVar.s.f[0].requestFocus();
-                    return;
-                }
-                return;
-            case 3:
-                if (lrcVar.g0 != null) {
-                    lrcVar.N0(false);
-                    return;
-                }
-                return;
-            case 4:
-                lrcVar.x0();
-                return;
-            case 5:
-                cn.h3(new crc(lrcVar, (byte) 7), 150L);
-                return;
-            case 6:
-                lrcVar.Q0();
-                return;
-            case 7:
-                cp2[] cp2VarArr = lrcVar.s.f;
-                int length = cp2VarArr.length;
-                while (i < length) {
-                    cp2VarArr[i].B(0.0f);
-                    i++;
-                }
-                return;
+    public final String getName() {
+        return "wallet.transactions";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.balance = inputSerializedData.readInt64(z);
+        this.transactions = Vector.deserialize(inputSerializedData, new npc((byte) 13), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
         }
-        while (true) {
-            cp2[] cp2VarArr2 = lrcVar.s.f;
-            if (i < cp2VarArr2.length) {
-                cp2VarArr2[i].B(0.0f);
-                i++;
-            } else {
-                return;
-            }
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1126356389);
+        int i = this.flags;
+        if (this.next_offset != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.balance);
+        Vector.serialize(outputSerializedData, this.transactions);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

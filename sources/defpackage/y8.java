@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class y8 implements wyb {
+public final class y8 implements wzb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class y8 implements wyb {
     public int p;
 
     @Override
-    public final wyb a(gf7 gf7Var) {
+    public final wzb a(mf7 mf7Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final gf7 b() {
+    public final mf7 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class y8 implements wyb {
     }
 
     @Override
-    public final wyb setContentDescription(CharSequence charSequence) {
+    public final wzb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class y8 implements wyb {
     }
 
     @Override
-    public final wyb setTooltipText(CharSequence charSequence) {
+    public final wzb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

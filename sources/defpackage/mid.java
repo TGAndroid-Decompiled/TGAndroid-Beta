@@ -1,23 +1,28 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.io.File;
-import org.telegram.ui.WallpapersListActivity;
-public final class mid implements jid {
-    public final WallpapersListActivity a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class mid extends TLMethod {
+    public ArrayList<TLRPC.InputPeer> id;
 
-    public mid(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 28));
     }
 
     @Override
-    public final void b(File file, Bitmap bitmap, boolean z) {
-        y9c y9cVar = new y9c(new rid(file, file, ""), bitmap, false);
-        y9cVar.p1(0L);
-        this.a.presentFragment(y9cVar, z);
+    public final String getName() {
+        return "stories.getPeerMaxIDs";
     }
 
     @Override
-    public final void a() {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2018087280);
+        Vector.serialize(outputSerializedData, this.id);
     }
 }

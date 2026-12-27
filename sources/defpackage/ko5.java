@@ -1,25 +1,34 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-public final class ko5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final FrameLayout a;
-    public final mo5 b;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class ko5 implements Runnable {
+    public final byte a;
+    public final vo5 b;
 
-    public ko5(mo5 mo5Var, FrameLayout frameLayout) {
-        this.b = mo5Var;
-        this.a = frameLayout;
+    public ko5(vo5 vo5Var, byte b) {
+        this.a = b;
+        this.b = vo5Var;
     }
 
     @Override
-    public final void onGlobalLayout() {
-        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        mo5 mo5Var = this.b;
-        rk1 rk1Var = mo5Var.D0;
-        if (rk1Var == null) {
-            rk1Var = (rk1) mo5Var.K0(mo5Var.d0);
-            mo5Var.D0 = rk1Var;
+    public final void run() {
+        byte b = this.a;
+        vo5 vo5Var = this.b;
+        switch (b) {
+            case 0:
+                vo5Var.finishFragment();
+                return;
+            case 1:
+                vo5Var.s0();
+                vo5Var.o0();
+                return;
+            case 2:
+                vo5Var.getClass();
+                vo5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            default:
+                vo5Var.n.postOnAnimation(new ko5(vo5Var, (byte) 1));
+                return;
         }
-        rk1Var.f.setOnClickListener(new w75(this, (byte) 9));
     }
 }

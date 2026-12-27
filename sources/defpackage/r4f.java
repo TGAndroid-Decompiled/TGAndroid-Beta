@@ -1,93 +1,71 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class r4f {
-    public static void a(ArrayList arrayList) {
-        boolean z;
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            wu2 wu2Var = (wu2) obj;
-            ua3 ua3Var = new ua3(wu2Var);
-            for (eh9 eh9Var : wu2Var.b) {
-                boolean z2 = wu2Var.e;
-                va3 va3Var = new va3(eh9Var, z2);
-                if (!hashMap.containsKey(va3Var)) {
-                    hashMap.put(va3Var, new HashSet());
-                }
-                Set set = (Set) hashMap.get(va3Var);
-                if (!set.isEmpty() && !z2) {
-                    throw new IllegalArgumentException("Multiple components provide " + eh9Var + ".");
-                }
-                set.add(ua3Var);
-            }
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class r4f extends TLObject {
+    public static final int i = 0;
+    public String a;
+    public TLRPC.InputWebFileLocation b;
+    public ArrayList c;
+    public int d;
+    public String e;
+    public boolean f;
+
+    public static r4f a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
+        ?? tLObject = new TLObject();
+        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
+        tLObject.b = tL_inputWebFileGeoPointLocation;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
+        tL_inputWebFileGeoPointLocation.access_hash = j;
+        tL_inputGeoPoint.lat = d;
+        tL_inputGeoPoint._long = d2;
+        tL_inputWebFileGeoPointLocation.w = i2;
+        tL_inputWebFileGeoPointLocation.h = i3;
+        tL_inputWebFileGeoPointLocation.zoom = i4;
+        tL_inputWebFileGeoPointLocation.scale = i5;
+        tLObject.e = "image/png";
+        tLObject.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
+        tLObject.c = new ArrayList();
+        return tLObject;
+    }
+
+    public static r4f b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
+        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
+    }
+
+    public static r4f c(TLRPC.WebDocument webDocument) {
+        if (webDocument instanceof TLRPC.TL_webDocument) {
+            ?? tLObject = new TLObject();
+            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
+            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
+            tLObject.b = tL_inputWebFileLocation;
+            String str = webDocument.url;
+            tLObject.a = str;
+            tL_inputWebFileLocation.url = str;
+            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
+            tLObject.d = tL_webDocument.size;
+            tLObject.e = tL_webDocument.mime_type;
+            tLObject.c = tL_webDocument.attributes;
+            return tLObject;
+        } else if (webDocument instanceof TLRPC.TL_webDocumentNoProxy) {
+            ?? tLObject2 = new TLObject();
+            TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
+            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
+            tLObject2.b = tL_inputWebFileLocation2;
+            String str2 = webDocument.url;
+            tLObject2.a = str2;
+            tL_inputWebFileLocation2.url = str2;
+            tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
+            tLObject2.d = tL_webDocumentNoProxy.size;
+            tLObject2.e = tL_webDocumentNoProxy.mime_type;
+            tLObject2.c = tL_webDocumentNoProxy.attributes;
+            tLObject2.f = true;
+            return tLObject2;
+        } else {
+            return null;
         }
-        for (Set<ua3> set2 : hashMap.values()) {
-            for (ua3 ua3Var2 : set2) {
-                for (dl3 dl3Var : ua3Var2.a.c) {
-                    if (dl3Var.c == 0) {
-                        eh9 eh9Var2 = dl3Var.a;
-                        if (dl3Var.b == 2) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        Set<ua3> set3 = (Set) hashMap.get(new va3(eh9Var2, z));
-                        if (set3 != null) {
-                            for (ua3 ua3Var3 : set3) {
-                                ua3Var2.b.add(ua3Var3);
-                                ua3Var3.c.add(ua3Var2);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        HashSet hashSet = new HashSet();
-        for (Set set4 : hashMap.values()) {
-            hashSet.addAll(set4);
-        }
-        HashSet hashSet2 = new HashSet();
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ua3 ua3Var4 = (ua3) it.next();
-            if (ua3Var4.c.isEmpty()) {
-                hashSet2.add(ua3Var4);
-            }
-        }
-        while (!hashSet2.isEmpty()) {
-            ua3 ua3Var5 = (ua3) hashSet2.iterator().next();
-            hashSet2.remove(ua3Var5);
-            i++;
-            Iterator it2 = ua3Var5.b.iterator();
-            while (it2.hasNext()) {
-                ua3 ua3Var6 = (ua3) it2.next();
-                ua3Var6.c.remove(ua3Var5);
-                if (ua3Var6.c.isEmpty()) {
-                    hashSet2.add(ua3Var6);
-                }
-            }
-        }
-        if (i == arrayList.size()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        Iterator it3 = hashSet.iterator();
-        while (it3.hasNext()) {
-            ua3 ua3Var7 = (ua3) it3.next();
-            if (!ua3Var7.c.isEmpty() && !ua3Var7.b.isEmpty()) {
-                arrayList2.add(ua3Var7.a);
-            }
-        }
-        throw new RuntimeException("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
     }
 }

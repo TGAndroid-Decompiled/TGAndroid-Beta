@@ -1,112 +1,67 @@
 package defpackage;
 
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
-public final class vab implements cxc {
-    public final ndb a;
-    public final long b;
-    public final j31 c;
-    public final long d;
-    public final TL_stars.TL_starGiftUnique e;
-    public final TL_wallet.nftItem f;
-    public final e85 g;
-    public final boolean h;
-    public final String i;
+public final class vab implements qhe {
+    public final geb a;
+    public final g75 b;
+    public final il c;
+    public final TL_stars.TL_starGiftUnique d;
+    public final long e;
+    public final TLRPC.TL_textWithEntities f;
+    public final boolean g;
 
-    public vab(ndb ndbVar, long j, j31 j31Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, e85 e85Var, boolean z, String str) {
-        this.a = ndbVar;
-        this.b = j;
-        this.c = j31Var;
-        this.d = j2;
-        this.e = tL_starGiftUnique;
-        this.f = nftitem;
-        this.g = e85Var;
-        this.h = z;
-        this.i = str;
+    public vab(geb gebVar, g75 g75Var, il ilVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.a = gebVar;
+        this.b = g75Var;
+        this.c = ilVar;
+        this.d = tL_starGiftUnique;
+        this.e = j;
+        this.f = tL_textWithEntities;
+        this.g = z;
     }
 
     @Override
     public final void a(Object obj) {
-        TLRPC.User user;
-        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
-        ndb ndbVar = this.a;
-        int i = (c.F(ndbVar.a).C() > max ? 1 : (c.F(ndbVar.a).C() == max ? 0 : -1));
-        j31 j31Var = this.c;
-        cxc cxcVar = null;
-        if (i < 0) {
-            j31Var.b();
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ndbVar.K0, ndbVar.getContext());
-            String M0 = uo6.M0(2131742508, null);
-            ef efVar = alertDialog$Builder.a;
-            efVar.V = M0;
-            efVar.X = uo6.V(null, null, 2131742507, c.t(max, false));
-            alertDialog$Builder.g(uo6.M0(2131742506, null), null);
-            alertDialog$Builder.j(uo6.M0(2131742350, null), new mab(ndbVar, (byte) 1));
-            alertDialog$Builder.o();
+        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+        final geb gebVar = this.a;
+        gebVar.e2.setLoading(false);
+        final g75 g75Var = this.b;
+        if (g75Var != null) {
+            g75Var.A0(false);
+        }
+        if (tL_payments_paymentFormStarGift == null) {
             return;
         }
-        final long j = this.d;
-        if (j > 0) {
-            user = cq7.w1(ndbVar.a).b2(Long.valueOf(j));
-        } else {
-            user = null;
-        }
-        final long e = yuc.h(ndbVar.a).e();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
-        final TLRPC.Document document = tL_starGiftUnique.getDocument();
-        final int i2 = ndbVar.a;
-        c F = c.F(i2);
-        z08 z08Var = new z08(ndbVar, j31Var, this.g, (byte) 12);
-        int i3 = (j > e ? 1 : (j == e ? 0 : -1));
-        final boolean z = this.h;
-        final String str = this.i;
-        if (i3 != 0) {
-            if (!z) {
-                cxcVar = new cxc() {
-                    @Override
-                    public final void a(Object obj2) {
-                        Object a0;
-                        Boolean bool = (Boolean) obj2;
-                        if (bool.booleanValue()) {
-                            zfb.v(i2, false).M(e);
-                        }
-                        boolean booleanValue = bool.booleanValue();
-                        String str2 = str;
-                        if (booleanValue) {
-                            a0 = cn.W2(uo6.a0(null, null, 2131749764, str2, im3.s(j)));
-                        } else {
-                            a0 = uo6.a0(null, null, 2131749484, str2);
-                        }
-                        cn.g3(new pxa((Object) null, document, a0, (byte) 16));
-                    }
-                };
+        jdb jdbVar = new jdb(this.c, tL_payments_paymentFormStarGift);
+        Context context = gebVar.getContext();
+        krd krdVar = gebVar.K0;
+        int i = gebVar.a;
+        String r1 = gebVar.r1();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+        final long j = this.e;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
+        final boolean z = this.g;
+        ldb ldbVar = new ldb(context, krdVar, tL_starGiftUnique, jdbVar, i, j, r1, false, new jhe() {
+            @Override
+            public final void a(Object obj2, Object obj3) {
+                jdb jdbVar2 = (jdb) obj2;
+                f31 f31Var = (f31) obj3;
+                f31Var.d();
+                geb gebVar2 = geb.this;
+                sgb u = sgb.u(gebVar2.a, jdbVar2.a);
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = jdbVar2.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                long j2 = j;
+                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new zj8(gebVar2, f31Var, tL_starGiftUnique2, j2, g75Var, (byte) 1));
             }
-        } else {
-            cxcVar = new cxc() {
-                @Override
-                public final void a(Object obj2) {
-                    boolean booleanValue = ((Boolean) obj2).booleanValue();
-                    TLRPC.Document document2 = document;
-                    if (!booleanValue) {
-                        if (!z) {
-                            cn.g3(new pxa((Object) null, (Object) document2, (Object) uo6.a0(null, null, 2131749484, str), (byte) 16));
-                            return;
-                        }
-                        return;
-                    }
-                    int i4 = i2;
-                    zfb v = zfb.v(i4, false);
-                    long j2 = e;
-                    v.M(j2);
-                    b98.z(i4, tL_starGiftUnique.slug, false, null);
-                    cn.g3(new pxa((Object) new oc7((byte) 3, j2), (Object) document2, (Object) uo6.M0(2131749980, null), (byte) 16));
-                }
-            };
+        });
+        ldbVar.p = tL_textWithEntities;
+        ldbVar.q = z;
+        if (u98.g(gebVar.a, tL_starGiftUnique, j)) {
+            ldbVar.k = new mv0(gebVar, tL_starGiftUnique, j, tL_textWithEntities, z, g75Var, (byte) 7);
         }
-        F.j(user, this.f, stargiftdepositpayload, z08Var, cxcVar);
+        ldbVar.b();
     }
 }

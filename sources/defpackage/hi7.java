@@ -1,32 +1,30 @@
 package defpackage;
+
+import android.content.Context;
 public final class hi7 implements Runnable {
     public final byte a;
-    public final ii7 b;
+    public final ri7 b;
+    public final Context c;
 
-    public hi7(ii7 ii7Var, byte b) {
+    public hi7(ri7 ri7Var, Context context, byte b) {
         this.a = b;
-        this.b = ii7Var;
+        this.b = ri7Var;
+        this.c = context;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ii7 ii7Var = this.b;
+        Context context = this.c;
+        ri7 ri7Var = this.b;
         switch (b) {
             case 0:
-                if (ii7Var.W != -1) {
-                    v28.f(ii7Var.Y.g0.x).j(ii7Var.W);
-                    ii7Var.W = -1;
-                    return;
-                }
-                return;
-            case 1:
-                ii7Var.Y.i();
+                ri7Var.g0.a(false);
+                an.h3(new hi7(ri7Var, context, (byte) 1));
                 return;
             default:
-                if (ii7Var.W != -1) {
-                    v28.f(ii7Var.Y.g0.x).j(ii7Var.W);
-                    ii7Var.W = -1;
+                if (an.G1(context)) {
+                    new w19(43, ri7Var.g0.J, context).show();
                     return;
                 }
                 return;

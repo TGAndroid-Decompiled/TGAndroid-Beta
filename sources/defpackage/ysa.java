@@ -1,34 +1,35 @@
 package defpackage;
+
+import android.media.session.MediaSession;
+import android.os.Bundle;
 public final class ysa {
-    public final yta a;
-    public final yta b;
+    public static final String b;
+    public static final String c;
+    public final zsa a;
 
-    public ysa(yta ytaVar, yta ytaVar2) {
-        ytaVar.getClass();
-        ytaVar2.getClass();
-        this.a = ytaVar;
-        this.b = ytaVar2;
+    static {
+        m67.a("media3.session");
+        String str = ghe.a;
+        b = "0";
+        c = "1";
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
+    public ysa(int i, String str, uc7 uc7Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new zsa(i, str, uc7Var, bundle, token);
     }
 
-    public final java.lang.Object b(defpackage.w13 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ysa.b(w13):java.lang.Object");
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ysa)) {
+            return false;
+        }
+        return this.a.equals(((ysa) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

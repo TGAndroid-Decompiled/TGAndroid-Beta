@@ -1,25 +1,33 @@
 package defpackage;
+public final class p85 implements Runnable {
+    public final byte a;
+    public final r85 b;
+    public final boolean c;
 
-import android.view.ViewTreeObserver;
-public final class p85 extends zt9 {
-    public final ViewTreeObserver W;
-    public final h85 X;
-
-    public p85(long j, String str, long j2, z6c z6cVar, ViewTreeObserver viewTreeObserver, h85 h85Var) {
-        super(j, str, j2, z6cVar);
-        this.W = viewTreeObserver;
-        this.X = h85Var;
+    public p85(r85 r85Var, boolean z, byte b) {
+        this.a = b;
+        this.b = r85Var;
+        this.c = z;
     }
 
     @Override
-    public final void onPause() {
-        super.onPause();
-        this.W.removeOnPreDrawListener(this.X);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        this.W.addOnPreDrawListener(this.X);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        r85 r85Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    r85Var.K.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    r85Var.w.setVisibility(8);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,24 +1,43 @@
 package defpackage;
-public final class he8 implements Runnable {
-    public final byte a;
-    public final cp2 b;
 
-    public he8(cp2 cp2Var, byte b) {
-        this.a = b;
-        this.b = cp2Var;
+import j$.util.Objects;
+public final class he8 {
+    public final Object a;
+    public final Object b;
+
+    public he8(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        cp2 cp2Var = this.b;
-        switch (b) {
-            case 0:
-                cp2Var.E(1.0f);
-                return;
-            default:
-                cp2Var.E(1.0f);
-                return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof he8)) {
+            return false;
         }
+        he8 he8Var = (he8) obj;
+        if (!Objects.equals(he8Var.a, this.a) || !Objects.equals(he8Var.b, this.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i = obj2.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    public final String toString() {
+        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

@@ -1,26 +1,44 @@
 package defpackage;
+public final class cd9 implements Runnable {
+    public final byte a;
+    public final gd9 b;
 
-import java.util.HashMap;
-public abstract class cd9 {
-    public static final kd9 a;
+    public cd9(gd9 gd9Var, byte b) {
+        this.a = b;
+        this.b = gd9Var;
+    }
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(cd9.class, ea0.a);
-        hashMap2.remove(cd9.class);
-        hashMap.put(wn2.class, x90.a);
-        hashMap2.remove(wn2.class);
-        hashMap.put(fbc.class, ga0.a);
-        hashMap2.remove(fbc.class);
-        hashMap.put(mr6.class, aa0.a);
-        hashMap2.remove(mr6.class);
-        hashMap.put(kr6.class, z90.a);
-        hashMap2.remove(kr6.class);
-        hashMap.put(tb5.class, y90.a);
-        hashMap2.remove(tb5.class);
-        hashMap.put(unb.class, fa0.a);
-        hashMap2.remove(unb.class);
-        a = new kd9(new HashMap(hashMap), new HashMap(hashMap2));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gd9 gd9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!gd9Var.W && !gd9Var.V) {
+                    gd9Var.a(1.0f);
+                    return;
+                }
+                return;
+            default:
+                if (!gd9Var.W && !gd9Var.V) {
+                    rn0.d(gd9Var.I, gd9Var.h);
+                    gd9Var.J.d();
+                    cye cyeVar = gd9Var.r;
+                    cd9 cd9Var = new cd9(gd9Var, (byte) 0);
+                    vxe vxeVar = cyeVar.H;
+                    if (vxeVar != null) {
+                        if (vxeVar.b != null) {
+                            cd9Var.run();
+                            return;
+                        } else {
+                            vxeVar.d = cd9Var;
+                            return;
+                        }
+                    }
+                    cd9Var.run();
+                    return;
+                }
+                return;
+        }
     }
 }

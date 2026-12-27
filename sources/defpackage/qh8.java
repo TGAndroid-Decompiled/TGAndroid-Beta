@@ -1,31 +1,68 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class qh8 extends c4 {
-    public static final Parcelable.Creator<qh8> CREATOR = new jwd((byte) 4);
-    public String a;
-    public eg1 b;
-    public UserAddress c;
-    public xi8 d;
-    public String e;
-    public Bundle f;
-    public String h;
-    public Bundle n;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class qh8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
+
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 1, this.a);
-        nlf.k(parcel, 2, this.b, i);
-        nlf.k(parcel, 3, this.c, i);
-        nlf.k(parcel, 4, this.d, i);
-        nlf.l(parcel, 5, this.e);
-        nlf.b(parcel, 6, this.f);
-        nlf.l(parcel, 7, this.h);
-        nlf.b(parcel, 8, this.n);
-        nlf.s(parcel, r);
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (qo6.a0) {
+                M = 0.0f;
+            } else {
+                M = an.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (qo6.a0) {
+                i = an.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(64.0f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        ImageView imageView = this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

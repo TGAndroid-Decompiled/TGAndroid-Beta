@@ -1,45 +1,9 @@
 package defpackage;
+public final class xo5 extends na {
+    public final String c;
 
-import android.content.Context;
-import android.view.View;
-public final class xo5 extends plb {
-    public final byte O;
-
-    public xo5(Context context, View view, int i, z6c z6cVar, byte b) {
-        super(context, view, i, z6cVar);
-        this.O = b;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.O) {
-            case 0:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                return;
-            case 1:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.O) {
-            case 2:
-                super.setVisibility(i);
-                if (i != 0) {
-                    e(false, false);
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
-        }
+    public xo5(int i, String str) {
+        super(i, true);
+        this.c = str;
     }
 }

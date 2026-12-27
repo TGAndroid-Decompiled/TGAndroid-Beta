@@ -1,29 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-public final class e4d extends n4d {
-    public final o4d y0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class e4d extends TLMethod {
+    public int flags;
+    public boolean just_clear;
+    public int max_date;
+    public int max_id;
+    public int min_date;
+    public TLRPC.InputPeer peer;
+    public boolean revoke;
 
-    public e4d(o4d o4dVar, Context context, boolean z, int i, z6c z6cVar) {
-        super(i, z6cVar, context, z);
-        this.y0 = o4dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_affectedHistory.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void g(float f, int i, int i2) {
-        int i3;
-        boolean z;
-        super.g(f, i, i2);
-        if (f <= 0.5f) {
-            i3 = i;
-        } else {
-            i3 = i2;
+    public final String getName() {
+        return "messages.deleteHistory";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1332768214);
+        int flag = TLObject.setFlag(this.flags, 1, this.just_clear);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.revoke);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.max_id);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.min_date);
         }
-        if (i < i2) {
-            z = true;
-        } else {
-            z = false;
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.max_date);
         }
-        this.y0.z(i3, z);
     }
 }

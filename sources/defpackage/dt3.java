@@ -1,113 +1,71 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
+import android.content.Context;
 import org.telegram.ui.Dictation.DictationAsr;
 public final class dt3 {
-    public final String a;
-    public final String[] b;
-    public volatile String[] c;
-    public volatile String[] d;
-    public volatile long e;
-    public volatile long f;
-    public long g;
-    public boolean h;
-    public int j;
-    public boolean l;
-    public boolean m;
-    public volatile float n;
-    public final Object i = new Object();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList o = new ArrayList();
-    public final HashSet p = new HashSet();
+    public boolean a;
+    public boolean b;
+    public long c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    public dt3(String str, String[] strArr, String[] strArr2, long j) {
-        this.a = str;
-        this.b = strArr;
-        this.c = strArr2;
-        this.e = j;
+    public dt3(Context context, kke kkeVar) {
+        this.d = context.getApplicationContext();
+        this.e = kkeVar;
+        this.c = 15000L;
+        this.h = new lke();
+        this.g = y0c.a;
     }
 
-    public final String a(String str) {
-        String[] split;
-        StringBuilder sb = new StringBuilder();
-        for (String str2 : str.split(",")) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(DictationAsr.M0(this, str2));
+    public static dt3 c(t63 t63Var, tl6 tl6Var) {
+        int i;
+        long nativeSessionNew;
+        ys3 ys3Var = (ys3) t63Var.b;
+        long n = DictationAsr.n(ys3Var);
+        if (n == 0) {
+            return null;
         }
-        return sb.toString();
-    }
-
-    public final String b() {
-        return y50.k(new StringBuilder(), this.a, ".tzf");
-    }
-
-    public final boolean c(String str) {
-        String u = DictationAsr.u(str);
-        for (String str2 : this.b) {
-            if (str2.equals(u)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String[] d(String str) {
-        String[] strArr;
-        String[] strArr2 = this.c;
-        String[] strArr3 = this.d;
-        ArrayList arrayList = new ArrayList();
-        if (strArr3 != null) {
-            strArr = strArr3;
+        dt3 dt3Var = new dt3(t63Var, tl6Var);
+        String a = ys3Var.a((String) t63Var.c);
+        String str = a.split(",")[0];
+        if (DictationAsr.P()) {
+            i = 4;
         } else {
-            strArr = strArr2;
+            i = 2;
         }
-        for (String str2 : strArr) {
-            if (DictationAsr.u(str2).equals(str)) {
-                arrayList.add(str2);
-            }
+        nativeSessionNew = DictationAsr.nativeSessionNew(n, a, str, i, !DictationAsr.P());
+        dt3Var.c = nativeSessionNew;
+        if (nativeSessionNew == 0) {
+            DictationAsr.s0(ys3Var);
+            return null;
         }
-        if (strArr3 != null) {
-            ArrayList arrayList2 = new ArrayList(arrayList.size());
-            for (String str3 : strArr2) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str4 = (String) obj;
-                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
-                        arrayList2.add(str4);
-                    }
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                String L0 = DictationAsr.L0(arrayList);
-                if (L0 != null) {
-                    arrayList.remove(L0);
-                    arrayList.add(0, L0);
-                }
-            } else {
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    String str5 = (String) obj2;
-                    if (!arrayList2.contains(str5)) {
-                        arrayList2.add(str5);
-                    }
-                }
-                arrayList = arrayList2;
-            }
+        return dt3Var;
+    }
+
+    public final void a() {
+        String nativeSessionFinish;
+        long j = this.c;
+        if (j != 0) {
+            nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
+            b(nativeSessionFinish);
+            DictationAsr.nativeSessionFree(this.c);
+            this.c = 0L;
+            DictationAsr.s0((ys3) this.e);
         }
-        String[] strArr4 = DictationAsr.d[0];
-        if (DictationAsr.u(strArr4[0]).equals(str)) {
-            Collections.sort(arrayList, new g21(strArr4, (byte) 3));
-        }
-        return (String[]) arrayList.toArray(new String[0]);
+    }
+
+    public final void b(java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dt3.b(java.lang.String):void");
+    }
+
+    public dt3(t63 t63Var, tl6 tl6Var) {
+        this.g = new StringBuilder();
+        this.h = "";
+        this.d = t63Var;
+        this.e = (ys3) t63Var.b;
+        this.f = tl6Var;
     }
 }

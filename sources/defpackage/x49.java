@@ -1,13 +1,12 @@
 package defpackage;
-public final class x49 extends w13 {
-    public sl4 a;
-    public Object b;
-    public int c;
+
+import org.webrtc.RendererCommon;
+public final class x49 implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFirstFrameRendered() {
+    }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return bkf.a(null, null, this);
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

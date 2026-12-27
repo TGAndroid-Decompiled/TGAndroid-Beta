@@ -1,17 +1,25 @@
 package defpackage;
-public final class dye implements k68 {
-    public static final dye a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
+public final class dye implements Runnable {
+    public final eye a;
+
+    public dye(eye eyeVar) {
+        this.a = eyeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        eye eyeVar = this.a;
+        WeakHashMap weakHashMap = eyeVar.e;
+        Collection.EL.removeIf(weakHashMap.entrySet(), new bj((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            eyeVar.a();
+        } else {
+            eyeVar.d.postDelayed(this, 250L);
         }
-        throw new ClassCastException();
     }
 }

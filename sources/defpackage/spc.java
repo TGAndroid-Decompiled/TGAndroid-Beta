@@ -1,30 +1,55 @@
 package defpackage;
 
-import android.util.SparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class spc extends zq {
-    public final aqc c;
+import org.telegram.tgnet.Vector;
+public final class spc extends TLObject {
+    public int count;
+    private int flags;
+    public String next_offset;
+    public ArrayList<f7c> forwards = new ArrayList<>();
+    public ArrayList<TLRPC.Chat> chats = new ArrayList<>();
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 
-    public spc(aqc aqcVar) {
-        this.c = aqcVar;
+    @Override
+    public final String getName() {
+        return "stats.publicForwards";
     }
 
     @Override
-    public final int i(int i) {
-        aqc aqcVar = this.c;
-        zn9 adapter = aqcVar.n.getAdapter();
-        zpc zpcVar = aqcVar.s;
-        if (adapter == zpcVar) {
-            if ((zpcVar.d.get(i) instanceof Integer) || i >= zpcVar.x) {
-                return zpcVar.w;
-            }
-            return 1;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.forwards = Vector.deserialize(inputSerializedData, new npc((byte) 5), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
         }
-        qnb qnbVar = aqcVar.w;
-        SparseArray sparseArray = qnbVar.s;
-        if (i != qnbVar.H && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return 1;
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1828487648);
+        int i = this.flags;
+        if (this.next_offset != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return qnbVar.e.a();
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.forwards);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
+        }
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

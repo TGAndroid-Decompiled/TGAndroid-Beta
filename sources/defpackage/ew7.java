@@ -1,61 +1,44 @@
 package defpackage;
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
-public final class ew7 extends ac6 implements y05 {
-    public final byte b;
-    public final hw7 c;
+import android.content.Context;
+public final class ew7 extends z71 {
+    public final byte p0;
+    public final e11 q0;
 
-    public ew7(hw7 hw7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = hw7Var;
+    public ew7(e11 e11Var, Context context, krd krdVar, byte b) {
+        super(krdVar, context, true);
+        this.p0 = b;
+        this.q0 = e11Var;
     }
 
     @Override
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        hw7 hw7Var = this.c;
+    public final float b(float f, float f2) {
+        byte b = this.p0;
+        boolean z = true;
+        e11 e11Var = this.q0;
         switch (b) {
             case 0:
-                System.loadLibrary("datastore_shared_counter");
-                String str = hw7Var.e;
-                File file = new File(hw7Var.b.getAbsolutePath() + str);
-                hw7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = ywa.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
-                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                            if (nativeCreateSharedCounter >= 0) {
-                                ywa ywaVar = new ywa(nativeCreateSharedCounter);
-                                parcelFileDescriptor.close();
-                                return ywaVar;
-                            }
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        throw new IOException("Failed to truncate counter file");
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
+                gw7 gw7Var = (gw7) e11Var;
+                if (gw7Var.h2 != 0.0f) {
+                    z = false;
                 }
+                gw7Var.h2 = f;
+                if (z) {
+                    gw7Var.i2 = new bl2(gw7Var, (byte) 2);
+                    gw7Var.V0(false);
+                }
+                return f;
             default:
-                String str2 = hw7Var.d;
-                File file2 = new File(hw7Var.b.getAbsolutePath() + str2);
-                hw7.f(file2);
-                return file2;
+                gge ggeVar = (gge) e11Var;
+                if (ggeVar.m2 != 0.0f) {
+                    z = false;
+                }
+                ggeVar.m2 = f;
+                if (z) {
+                    ggeVar.n2 = new bl2(ggeVar, (byte) 4);
+                    ggeVar.a1(false);
+                }
+                return f;
         }
     }
 }

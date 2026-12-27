@@ -1,27 +1,27 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class hh0 extends sh6 {
-    public final z6c q;
-    public final Paint r;
-    public int s;
-
-    public hh0(rn1 rn1Var, z6c z6cVar) {
-        super(rn1Var, false, null);
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = 0;
-        this.q = z6cVar;
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hh0 extends c4 {
+    public static final Parcelable.Creator<hh0> CREATOR = new mag((byte) 1);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public gh0 f;
+    public gh0 h;
 
     @Override
-    public final void a() {
-        super.a();
-        this.s = mr2.f(0.3f, d7c.u0(d7c.X5, this.q), this.m);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.l(parcel, 4, this.c);
+        g6h.l(parcel, 5, this.d);
+        g6h.l(parcel, 6, this.e);
+        g6h.k(parcel, 7, this.f, i);
+        g6h.k(parcel, 8, this.h, i);
+        g6h.s(parcel, r);
     }
 }

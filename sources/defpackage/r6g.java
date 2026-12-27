@@ -1,7 +1,16 @@
 package defpackage;
+public interface r6g {
+    Object a();
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class r6g extends Binder implements s6g, IInterface {
-    public static final int a = 0;
+    void b(Object obj);
+
+    void c(Object obj, byte[] bArr, int i, int i2, tmf tmfVar);
+
+    void d(uuf uufVar, uuf uufVar2);
+
+    int e(uuf uufVar);
+
+    boolean f(uuf uufVar, uuf uufVar2);
+
+    boolean g(Object obj);
 }

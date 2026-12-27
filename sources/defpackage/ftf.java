@@ -1,12 +1,8 @@
 package defpackage;
+
+import android.os.StrictMode;
 public abstract class ftf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+    public static StrictMode.VmPolicy.Builder a(StrictMode.VmPolicy.Builder builder) {
+        return builder.permitUnsafeIntentLaunch();
     }
 }

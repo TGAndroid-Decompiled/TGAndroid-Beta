@@ -1,21 +1,21 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public abstract class xbf {
-    public static int a(ByteBuffer byteBuffer, int i, int i2) {
-        int i3 = 0;
-        while (i < i2) {
-            int i4 = byteBuffer.get(i) & 255;
-            if (i3 >= 2 && i4 == 1) {
-                return i - 2;
-            }
-            if (i4 == 0) {
-                i3++;
-            } else {
-                i3 = 0;
-            }
-            i++;
-        }
-        return i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xbf extends c4 {
+    public static final Parcelable.Creator<xbf> CREATOR = new oa7((byte) 21);
+    public final String a;
+
+    public xbf(String str) {
+        str.getClass();
+        this.a = str;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 1, this.a);
+        g6h.s(parcel, r);
     }
 }

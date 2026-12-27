@@ -1,26 +1,26 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class n8d {
-    public float a;
-    public float b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class n8d extends TLMethod {
+    public int version;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = m8d.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                qe8.d();
-                return 0.0f;
-            }
-            return 0.0f;
-        }
-        return 1.0f;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 21));
     }
 
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n8d.b(boolean, int, int, int, int):android.graphics.Point");
+    @Override
+    public final String getName() {
+        return "messages.getTranscriptionModels";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(136274721);
+        outputSerializedData.writeInt32(this.version);
     }
 }

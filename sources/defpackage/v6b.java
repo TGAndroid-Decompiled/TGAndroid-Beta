@@ -1,291 +1,57 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class v6b extends SpannableStringBuilder {
-    public final Class a;
-    public final ArrayList b;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+public class v6b extends yh6 {
+    public final d93 r;
+    public int s;
+    public float t;
 
-    public v6b(Class cls, CharSequence charSequence) {
-        super(charSequence);
-        this.b = new ArrayList();
-        wjf.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+    public v6b(Context context) {
+        super(context);
+        this.r = d93.f;
+        this.t = 1.0f;
     }
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((u6b) arrayList.get(i)).b.incrementAndGet();
-                i++;
-            } else {
-                return;
-            }
+    @Override
+    public final void g(View view, kp9 kp9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            kp9Var.b(-j, -k, m, this.r);
         }
+        an.i3(new w07(this, (byte) 28), Math.max(0, m));
     }
 
     @Override
-    public final Editable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
     }
 
-    public final void b() {
-        e();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((u6b) arrayList.get(i)).onTextChanged(this, 0, length(), length());
-                i++;
-            } else {
-                return;
-            }
+    @Override
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), 150) * this.t);
+    }
+
+    @Override
+    public final void q(kp9 kp9Var) {
+        PointF a = a(this.a);
+        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+            lp9.b(a);
+            this.k = a;
+            this.o = (int) (a.x * 10000.0f);
+            this.p = (int) (a.y * 10000.0f);
+            kp9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+            return;
         }
-    }
-
-    public final u6b c(Object obj) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                u6b u6bVar = (u6b) arrayList.get(i);
-                if (u6bVar.a == obj) {
-                    return u6bVar;
-                }
-                i++;
-            } else {
-                return null;
-            }
-        }
-    }
-
-    public final boolean d(Object obj) {
-        if (obj != null) {
-            if (this.a == obj.getClass()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final Editable delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    public final void e() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((u6b) arrayList.get(i)).b.decrementAndGet();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        u6b c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        u6b c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        u6b c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        if (this.a == cls) {
-            u6b[] u6bVarArr = (u6b[]) super.getSpans(i, i2, u6b.class);
-            Object[] objArr = (Object[]) Array.newInstance(cls, u6bVarArr.length);
-            for (int i3 = 0; i3 < u6bVarArr.length; i3++) {
-                objArr[i3] = u6bVarArr[i3].a;
-            }
-            return objArr;
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? u6b.class : u6b.class);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        u6b u6bVar;
-        if (d(obj)) {
-            u6bVar = c(obj);
-            if (u6bVar != null) {
-                obj = u6bVar;
-            }
-        } else {
-            u6bVar = null;
-        }
-        super.removeSpan(obj);
-        if (u6bVar != null) {
-            this.b.remove(u6bVar);
-        }
-    }
-
-    @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
-        a();
-        super.replace(i, i2, charSequence);
-        e();
-        return this;
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        if (d(obj)) {
-            u6b u6bVar = new u6b(obj);
-            this.b.add(u6bVar);
-            obj = u6bVar;
-        }
-        super.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return new v6b(this.a, this, i, i2);
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final Editable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Editable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        replace(i, i2, charSequence, i3, i4);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence) {
-        replace(i, i2, charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
-        super.append(charSequence, obj, i);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        a();
-        super.replace(i, i2, charSequence, i3, i4);
-        e();
-        return this;
-    }
-
-    public v6b(Class cls, v6b v6bVar, int i, int i2) {
-        super(v6bVar, i, i2);
-        this.b = new ArrayList();
-        wjf.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+        kp9Var.d = this.a;
+        h();
     }
 }

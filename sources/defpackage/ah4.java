@@ -1,193 +1,111 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.graphics.drawable.BitmapDrawable;
-import android.text.TextPaint;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ah4 extends xrc {
+import org.telegram.tgnet.tl.TL_feed;
+public final class ah4 extends kce {
     public static final int b = 0;
 
     static {
-        xrc.h(new xrc());
+        kce.h(new kce());
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ch4 ch4Var;
-        boolean z2;
-        Typeface typeface;
-        TLRPC.PhotoSize photoSize;
-        boolean z3;
-        TLRPC.Document document;
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        TLRPC.PhotoSize photoSize2;
-        boolean z4;
-        float f;
-        tz5 c;
-        tz5 tz5Var;
-        tz5 c2;
-        int i;
-        tz5 tz5Var2;
-        eh4 eh4Var = (eh4) view;
-        eh4Var.Q = z;
-        Bitmap bitmap = null;
-        if (ptcVar instanceof ch4) {
-            ch4Var = (ch4) ptcVar;
-        } else {
-            ch4Var = null;
-        }
-        eh4Var.setHost(ch4Var);
-        eh4Var.setScrimHidden(false);
-        eh4Var.setAlpha(1.0f);
-        eh4Var.setCollapse(0.0f);
-        p08 p08Var = (p08) yrcVar.H;
-        dh4 dh4Var = (dh4) yrcVar.I;
-        ImageReceiver imageReceiver = eh4Var.b;
-        if (eh4Var.M == p08Var) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        eh4Var.M = p08Var;
-        eh4Var.N = dh4Var;
-        if (!z2) {
-            TLRPC.TL_sponsoredMessage tL_sponsoredMessage = p08Var.b;
-            le0 le0Var = new le0((z6c) null);
-            le0Var.j(p08Var.a, p08Var.c, null, null);
-            TLRPC.Photo photo2 = tL_sponsoredMessage.photo;
-            if (photo2 != null) {
-                photoSize = mk4.y(photo2.sizes, cn.M(48.0f), true, null, true);
-            } else {
-                photoSize = null;
-            }
-            if (photoSize != null) {
-                TLRPC.PhotoSize y = mk4.y(tL_sponsoredMessage.photo.sizes, 40, false, null, false);
-                tz5 i2 = tz5.i(photoSize, tL_sponsoredMessage.photo);
-                if (y != null && y != photoSize) {
-                    tz5Var2 = tz5.i(y, tL_sponsoredMessage.photo);
-                } else {
-                    tz5Var2 = null;
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        Drawable drawable;
+        ch4 ch4Var = (ch4) view;
+        bh4 bh4Var = (bh4) lceVar.H;
+        int i = ch4.V;
+        ArrayList arrayList = ch4Var.d;
+        ArrayList arrayList2 = ch4Var.U;
+        if (arrayList2 != null) {
+            ArrayList arrayList3 = bh4Var.a;
+            if (arrayList2.equals(arrayList3)) {
+                for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                    ai4 ai4Var = (ai4) arrayList.get(i2);
+                    int i3 = ((TL_feed.InterestCategory) arrayList3.get(i2)).id;
+                    ai4Var.a(bh4Var.b.contains(Integer.valueOf(i3)), true);
+                    ai4Var.setOnClickListener(new v0(bh4Var, i3, (byte) 7));
                 }
-                z3 = true;
-                imageReceiver.Y(i2, "48_48", tz5Var2, "48_48_b", le0Var, 0L, null, tL_sponsoredMessage, 0);
-            } else {
-                z3 = true;
-                imageReceiver.f0(le0Var);
+                return;
             }
-            TLRPC.MessageMedia messageMedia = tL_sponsoredMessage.media;
-            ImageReceiver imageReceiver2 = eh4Var.c;
-            if (messageMedia != null) {
-                photo = messageMedia.photo;
-                document = messageMedia.document;
+        }
+        ch4Var.U = new ArrayList(bh4Var.a);
+        ch4Var.b();
+        ArrayList arrayList4 = bh4Var.a;
+        int size = arrayList4.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList4.get(i4);
+            i4++;
+            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
+            ai4 ai4Var2 = new ai4(ch4Var, ch4Var.getContext());
+            ai4Var2.setTextSize(13.0f);
+            ai4Var2.setTypeface(an.o());
+            ai4Var2.setIncludeFontPadding(false);
+            ai4Var2.setGravity(17);
+            ai4Var2.setText(interestCategory.title);
+            ai4Var2.setPadding(an.M(8.0f), 0, an.M(11.0f), 0);
+            if (interestCategory.emoji_document_id != 0) {
+                nn nnVar = new nn(an.M(19.0f), ai4Var2);
+                ai4Var2.a = nnVar;
+                nnVar.y = Integer.valueOf(ch4Var.b);
+                ai4Var2.a.j(interestCategory.emoji_document_id, false);
+                drawable = ai4Var2.a;
             } else {
-                document = null;
-                photo = null;
-            }
-            if (photo != null) {
-                arrayList = photo.sizes;
-            } else if (document != null) {
-                arrayList = document.thumbs;
-            } else {
-                arrayList = null;
-            }
-            if (arrayList != null) {
-                photoSize2 = mk4.y(arrayList, cn.b1(false), false, null, false);
-            } else {
-                photoSize2 = null;
-            }
-            if (photoSize2 != null && !(photoSize2 instanceof TLRPC.TL_photoStrippedSize)) {
-                int i3 = photoSize2.w;
-                int i4 = photoSize2.h;
-                if (document != null) {
-                    ArrayList<TLRPC.DocumentAttribute> arrayList2 = document.attributes;
-                    int size = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        TLRPC.DocumentAttribute documentAttribute = arrayList2.get(i5);
-                        i5++;
-                        TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
-                        if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize)) {
-                            int i6 = documentAttribute2.w;
-                            if (i6 > 0 && (i = documentAttribute2.h) > 0) {
-                                i4 = i;
-                                i3 = i6;
-                            }
-                        }
+                String str = interestCategory.emoji;
+                if (str != null) {
+                    drawable = p24.g(str);
+                    if (drawable == null) {
+                        drawable = p24.g(interestCategory.emoji.replace("️", ""));
                     }
-                }
-                if (i3 > 0 && i4 > 0) {
-                    f = i3 / i4;
-                } else {
-                    f = 1.5f;
-                }
-                eh4Var.O = f;
-                BitmapDrawable i7 = sz5.i(arrayList);
-                TLRPC.PhotoSize y2 = mk4.y(arrayList, 40, false, null, false);
-                if (photo != null) {
-                    c = tz5.i(photoSize2, photo);
-                } else {
-                    c = tz5.c(photoSize2, document);
-                }
-                if (y2 != null && y2 != photoSize2) {
-                    if (photo != null) {
-                        c2 = tz5.i(y2, photo);
-                    } else {
-                        c2 = tz5.c(y2, document);
+                    if (drawable == null) {
+                        ai4Var2.setText(interestCategory.emoji + " " + interestCategory.title);
                     }
-                    tz5Var = c2;
                 } else {
-                    tz5Var = null;
+                    drawable = null;
                 }
-                imageReceiver2.Y(c, null, tz5Var, "b", i7, 0L, null, tL_sponsoredMessage, 0);
-                z4 = z3;
-                bitmap = null;
-            } else {
-                imageReceiver2.f0(null);
-                z4 = false;
             }
-            eh4Var.P = z4;
-            eh4Var.U = bitmap;
+            if (drawable != null) {
+                drawable.setBounds(0, 0, an.M(19.0f), an.M(19.0f));
+                ai4Var2.setCompoundDrawablesRelative(drawable, null, null, null);
+                ai4Var2.setCompoundDrawablePadding(an.M(5.0f));
+            }
+            ai4Var2.a(bh4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
+            m6h.a(ai4Var2);
+            ai4Var2.setContentDescription(interestCategory.title);
+            ai4Var2.setOnClickListener(new qk3(bh4Var, interestCategory, (byte) 11));
+            arrayList.add(ai4Var2);
+            ch4Var.addView(ai4Var2);
         }
-        TextPaint textPaint = eh4Var.e;
-        if (dh4Var.d) {
-            typeface = cn.o();
-        } else {
-            typeface = Typeface.DEFAULT;
-        }
-        textPaint.setTypeface(typeface);
-        p08Var.getClass();
-        eh4Var.d0 = new CharSequence[0];
-        eh4Var.setContentDescription(dh4Var.c + ", " + p08Var.c + ", " + p08Var.d);
-        eh4Var.p();
-        eh4Var.requestLayout();
-        eh4Var.invalidate();
     }
 
     @Override
-    public final boolean c(yrc yrcVar, yrc yrcVar2) {
-        if (yrcVar.H == yrcVar2.H && Objects.equals(yrcVar.I, yrcVar2.I) && yrcVar.j == yrcVar2.j) {
+    public final boolean c(lce lceVar, lce lceVar2) {
+        bh4 bh4Var = (bh4) lceVar.H;
+        bh4 bh4Var2 = (bh4) lceVar2.H;
+        if (bh4Var.a.equals(bh4Var2.a) && bh4Var.b.equals(bh4Var2.b)) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new eh4(context, z6cVar);
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        fi4 fi4Var = new fi4(i, krdVar, context);
+        fi4Var.c.setText(qo6.M0(2131747868, null));
+        return fi4Var;
     }
 
     @Override
-    public final boolean e(yrc yrcVar, yrc yrcVar2) {
-        if (yrcVar.d == yrcVar2.d) {
-            return true;
-        }
+    public final boolean e(lce lceVar, lce lceVar2) {
+        return true;
+    }
+
+    @Override
+    public final boolean f() {
         return false;
     }
 }

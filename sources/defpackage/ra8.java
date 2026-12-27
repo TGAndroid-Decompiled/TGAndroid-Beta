@@ -1,35 +1,38 @@
 package defpackage;
 
+import android.os.Build;
 import java.util.ArrayList;
-public final class ra8 implements Runnable {
-    public final byte a;
-    public final ta8 b;
+import org.telegram.ui.LaunchActivity;
+public final class ra8 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = Integer.MIN_VALUE;
 
-    public ra8(ta8 ta8Var, byte b) {
-        this.a = b;
-        this.b = ta8Var;
+    public ra8(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ta8 ta8Var = this.b;
-        switch (b) {
-            case 0:
-                ta8Var.invalidate();
-                ta8Var.b();
-                return;
-            default:
-                ArrayList arrayList = ta8Var.e;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((vi9) obj).y(true);
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (!isEmpty && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (Build.VERSION.SDK_INT < 24 || !launchActivity.isInMultiWindowMode())) {
+                if (this.c == Integer.MIN_VALUE) {
+                    this.c = launchActivity.getRequestedOrientation();
                 }
-                arrayList.clear();
+                if (launchActivity.getRequestedOrientation() != 1) {
+                    launchActivity.setRequestedOrientation(1);
+                    return;
+                }
                 return;
+            }
+            int i = this.c;
+            if (i != Integer.MIN_VALUE) {
+                launchActivity.setRequestedOrientation(i);
+                this.c = Integer.MIN_VALUE;
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 }

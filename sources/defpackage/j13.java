@@ -1,9 +1,11 @@
 package defpackage;
 public final class j13 implements Runnable {
-    public final n13 a;
+    public final boolean a;
+    public final l13 b;
 
-    public j13(n13 n13Var) {
-        this.a = n13Var;
+    public j13(l13 l13Var, boolean z) {
+        this.b = l13Var;
+        this.a = z;
     }
 
     @Override

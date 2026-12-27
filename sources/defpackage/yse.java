@@ -1,79 +1,141 @@
 package defpackage;
-public final class yse extends sef {
-    private static final yse zzi;
-    private static volatile hnf zzj;
-    private int zzc;
-    private int zzd;
-    private long zze;
-    private long zzf;
-    private long zzg;
-    private long zzh;
 
-    static {
-        ?? sefVar = new sef();
-        zzi = sefVar;
-        sef.g(yse.class, sefVar);
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class yse extends View {
+    public StaticLayout a;
+    public final RectF b;
+    public final Paint c;
+    public final Paint d;
+    public String e;
+    public final TextPaint f;
+    public int h;
+    public boolean n;
+    public final Drawable r;
+    public final mre s;
+
+    public yse(Activity activity) {
+        super(activity);
+        this.b = new RectF();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = 4;
+        this.n = false;
+        this.s = new mre(this, (byte) 7);
+        textPaint.setTextSize(an.M(15.0f));
+        textPaint.setColor(-1);
+        paint.setColor(gr2.p(-1, 229));
+        paint2.setColor(gr2.p(-1, 102));
+        Drawable drawable = activity.getDrawable(2131230922);
+        this.r = drawable;
+        drawable.setBounds(0, 0, an.M(24.0f), an.M(24.0f));
     }
 
-    public static xse j() {
-        return (xse) ((oef) zzi.d(5));
+    public final void a() {
+        mre mreVar = this.s;
+        removeCallbacks(mreVar);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
+        }
+        String h0 = an.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
+        String str = this.e;
+        if (str == null || !str.equals(h0)) {
+            this.e = h0;
+            if (this.a == null) {
+                requestLayout();
+            }
+            String str2 = this.e;
+            TextPaint textPaint = this.f;
+            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        postDelayed(mreVar, 300L);
+        invalidate();
     }
 
     @Override
-    public final Object d(int i) {
-        hnf hnfVar;
-        switch (ste.a[i - 1]) {
-            case 1:
-                return new sef();
-            case 2:
-                return new oef(zzi);
-            case 3:
-                return new wnf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", iue.g, "zze", "zzf", "zzh", "zzg"});
-            case 4:
-                return zzi;
-            case 5:
-                hnf hnfVar2 = zzj;
-                if (hnfVar2 == null) {
-                    synchronized (yse.class) {
-                        hnf hnfVar3 = zzj;
-                        hnfVar = hnfVar3;
-                        if (hnfVar3 == null) {
-                            ?? obj = new Object();
-                            zzj = obj;
-                            hnfVar = obj;
-                        }
-                    }
-                    return hnfVar;
-                }
-                return hnfVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                pod.b();
-                break;
+    public final void onDraw(Canvas canvas) {
+        int M;
+        Paint paint;
+        StaticLayout staticLayout = this.a;
+        int i = 0;
+        if (staticLayout == null) {
+            M = 0;
+        } else {
+            M = an.M(21.0f) + staticLayout.getWidth();
         }
-        return null;
+        canvas.save();
+        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
+        canvas.save();
+        if (this.n) {
+            canvas.translate(-an.M(7.0f), -an.M(3.0f));
+            this.r.draw(canvas);
+        } else {
+            canvas.translate(0.0f, (getMeasuredHeight() - an.M(11.0f)) / 2.0f);
+            while (i < 4) {
+                int i2 = i + 1;
+                if (i2 > this.h) {
+                    paint = this.d;
+                } else {
+                    paint = this.c;
+                }
+                float f = i;
+                float O = an.O(2.75f);
+                RectF rectF = this.b;
+                rectF.set(an.O(4.16f) * f, an.O(2.75f) * (3 - i), O + (an.O(4.16f) * f), an.M(11.0f));
+                canvas.drawRoundRect(rectF, an.O(0.7f), an.O(0.7f), paint);
+                i = i2;
+            }
+        }
+        canvas.restore();
+        if (staticLayout != null) {
+            canvas.translate(an.M(21.0f), 0.0f);
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
     }
 
-    public final void k(long j) {
-        this.zzc |= 2;
-        this.zze = j;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
+        } else {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(15.0f));
+        }
     }
 
-    public final void l(long j) {
-        this.zzc |= 4;
-        this.zzf = j;
+    public void setSignalBarCount(int i) {
+        this.h = i;
+        invalidate();
     }
 
-    public final void m(long j) {
-        this.zzc |= 8;
-        this.zzg = j;
-    }
-
-    public final void n(long j) {
-        this.zzc |= 16;
-        this.zzh = j;
+    @Override
+    public void setVisibility(int i) {
+        if (getVisibility() != i) {
+            if (i == 0) {
+                this.e = "00:00";
+                String str = this.e;
+                TextPaint textPaint = this.f;
+                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                a();
+            } else {
+                this.e = null;
+                this.a = null;
+            }
+        }
+        super.setVisibility(i);
     }
 }

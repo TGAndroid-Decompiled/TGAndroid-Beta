@@ -1,4 +1,7 @@
 package defpackage;
-public abstract class w0e extends oqd implements k1e {
-    public static final int b = 0;
+public final class w0e {
+    public int a;
+    public int b;
+    public byte[] c;
+    public int[] d;
 }

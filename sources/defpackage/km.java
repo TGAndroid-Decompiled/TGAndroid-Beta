@@ -1,66 +1,183 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
-public final class km implements PixelCopy.OnPixelCopyFinishedListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.net.Uri;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.URLSpan;
+import android.text.util.Linkify;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class km implements ihe {
+    public final SpannableStringBuilder a;
+    public final byte b;
+    public final boolean c;
+    public final boolean d;
 
-    public km(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public km(SpannableStringBuilder spannableStringBuilder, int i, boolean z, boolean z2) {
+        this.a = spannableStringBuilder;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
     }
 
     @Override
-    public final void onPixelCopyFinished(int i) {
+    public final Object run() {
         boolean z;
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = (boolean[]) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                if (i == 0) {
-                    z = true;
-                } else {
-                    z = false;
+        boolean z2;
+        boolean z3;
+        SpannableStringBuilder spannableStringBuilder;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        boolean z4;
+        SpannableStringBuilder spannableStringBuilder2 = this.a;
+        String obj = spannableStringBuilder2.toString();
+        int i7 = 0;
+        if (!obj.contains("\u202c") && !obj.contains("\u202d") && !obj.contains("\u202e")) {
+            if (!an.T.matcher(obj).find()) {
+                URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder2.getSpans(0, spannableStringBuilder2.length(), URLSpan.class);
+                boolean z5 = true;
+                int length = uRLSpanArr.length - 1;
+                while (true) {
+                    z3 = this.d;
+                    if (length < 0) {
+                        break;
+                    }
+                    URLSpan uRLSpan = uRLSpanArr[length];
+                    if (!(uRLSpan instanceof rce) || z3) {
+                        spannableStringBuilder2.removeSpan(uRLSpan);
+                    }
+                    length--;
                 }
-                zArr[0] = z;
-                countDownLatch.countDown();
-                return;
-            case 1:
-                mu0 mu0Var = (mu0) this.b;
-                Bitmap bitmap = (Bitmap) this.c;
-                mu0Var.getClass();
-                if (i == 0) {
-                    float f = 0.0f;
-                    for (int i2 = 0; i2 < 16; i2++) {
-                        for (int i3 = 0; i3 < 4; i3++) {
-                            f += cn.B(bitmap.getPixel(i2, i3));
+                ArrayList arrayList = new ArrayList();
+                boolean z6 = this.c;
+                int i8 = 4;
+                if (!z6 && (this.b & 4) != 0) {
+                    Linkify.addLinks(spannableStringBuilder2, 4);
+                }
+                Pattern pattern = vj6.a;
+                String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
+                bm bmVar = an.d0;
+                if (TextUtils.indexOf((CharSequence) spannableStringBuilder2, (char) 9472) >= 0) {
+                    spannableStringBuilder = new SpannableStringBuilder(spannableStringBuilder2.toString().replace((char) 9472, ' '));
+                } else {
+                    spannableStringBuilder = spannableStringBuilder2;
+                }
+                if (!TextUtils.isEmpty(spannableStringBuilder) && TextUtils.lastIndexOf(spannableStringBuilder, '_') == spannableStringBuilder.length() - 1) {
+                    spannableStringBuilder = new SpannableStringBuilder(spannableStringBuilder.toString()).replace(spannableStringBuilder.length() - 1, spannableStringBuilder.length(), (CharSequence) "a");
+                }
+                Matcher matcher = pattern.matcher(spannableStringBuilder);
+                while (matcher.find()) {
+                    int start = matcher.start();
+                    int end = matcher.end();
+                    if (bmVar != null && !bmVar.acceptMatch(spannableStringBuilder, start, end)) {
+                        i5 = i7;
+                        z4 = z5;
+                    } else {
+                        ?? obj2 = new Object();
+                        String group = matcher.group(i7);
+                        i5 = i7;
+                        while (true) {
+                            if (i7 < i8) {
+                                String str = strArr[i7];
+                                if (group.regionMatches(true, 0, str, 0, str.length())) {
+                                    String str2 = strArr[i7];
+                                    if (!group.regionMatches(false, 0, str2, 0, str2.length())) {
+                                        group = strArr[i7] + group.substring(strArr[i7].length());
+                                    }
+                                    i6 = 1;
+                                } else {
+                                    i7++;
+                                    i8 = 4;
+                                }
+                            } else {
+                                i6 = i5;
+                                break;
+                            }
+                        }
+                        if (i6 == 0) {
+                            group = w50.k(new StringBuilder(), strArr[i5], group);
+                        }
+                        if (z6) {
+                            z4 = true;
+                            if (!g31.g(Uri.parse(group), true, null)) {
+                            }
+                        } else {
+                            z4 = true;
+                        }
+                        obj2.a = group;
+                        obj2.b = start;
+                        obj2.c = end;
+                        arrayList.add(obj2);
+                    }
+                    z5 = z4;
+                    i7 = i5;
+                    i8 = 4;
+                }
+                int i9 = i7;
+                boolean z7 = z5;
+                Collections.sort(arrayList, new wa((byte) 2));
+                int size = arrayList.size();
+                int i10 = i9;
+                while (i10 < size - 1) {
+                    xm xmVar = (xm) arrayList.get(i10);
+                    int i11 = i10 + 1;
+                    xm xmVar2 = (xm) arrayList.get(i11);
+                    int i12 = xmVar.b;
+                    int i13 = xmVar2.b;
+                    if (i12 <= i13 && (i = xmVar.c) > i13) {
+                        int i14 = xmVar2.c;
+                        if (i14 <= i || (i3 = i - i12) > (i4 = i14 - i13)) {
+                            i2 = i11;
+                        } else if (i3 < i4) {
+                            i2 = i10;
+                        } else {
+                            i2 = -1;
+                        }
+                        if (i2 != -1) {
+                            arrayList.remove(i2);
+                            size--;
                         }
                     }
-                    float f2 = f / 64.0f;
-                    bitmap.recycle();
-                    if (Math.abs(f2 - mu0Var.r) >= 0.02f) {
-                        mu0Var.r = f2;
-                        mu0Var.checkSystemBarColors();
-                        return;
+                    i10 = i11;
+                }
+                z = i9;
+                if (arrayList.size() != 0) {
+                    int size2 = arrayList.size();
+                    for (int i15 = i9; i15 < size2; i15++) {
+                        xm xmVar3 = (xm) arrayList.get(i15);
+                        URLSpan[] uRLSpanArr2 = (URLSpan[]) spannableStringBuilder2.getSpans(xmVar3.b, xmVar3.c, URLSpan.class);
+                        if (uRLSpanArr2 != null && uRLSpanArr2.length > 0) {
+                            for (int i16 = i9; i16 < uRLSpanArr2.length; i16++) {
+                                URLSpan uRLSpan2 = uRLSpanArr2[i16];
+                                spannableStringBuilder2.removeSpan(uRLSpan2);
+                                if (!(uRLSpan2 instanceof rce) || z3) {
+                                    spannableStringBuilder2.removeSpan(uRLSpan2);
+                                }
+                            }
+                        }
+                        String str3 = xmVar3.a;
+                        if (str3 != null) {
+                            str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
+                        }
+                        if (!g31.l(str3)) {
+                            spannableStringBuilder2.setSpan(new URLSpan(str3), xmVar3.b, xmVar3.c, 33);
+                        }
                     }
-                    return;
+                    z2 = z7;
+                    return Boolean.valueOf(z2);
                 }
-                return;
-            default:
-                ux6 ux6Var = (ux6) this.b;
-                Bitmap bitmap2 = (Bitmap) this.c;
-                ux6Var.h = false;
-                if (!ux6Var.i && i == 0) {
-                    ux6Var.f = ux6Var.e;
-                    ux6Var.e = bitmap2;
-                    ux6Var.a.run();
-                    return;
-                }
-                return;
+                z2 = z;
+                return Boolean.valueOf(z2);
+            }
         }
+        z = 0;
+        z2 = z;
+        return Boolean.valueOf(z2);
     }
 }

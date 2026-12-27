@@ -1,88 +1,37 @@
 package defpackage;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Map;
-public final class rl4 extends ac6 implements a15 {
-    public static final rl4 c = new rl4(1, (byte) 0);
-    public static final rl4 d = new rl4(1, (byte) 1);
-    public static final rl4 e = new rl4(1, (byte) 2);
-    public final byte b;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class rl4 implements bo2 {
+    public final File a;
+    public final bra b;
+    public final b46 c;
+    public final nl4 d;
+    public final AtomicBoolean e;
+    public final sx7 f;
 
-    public rl4(int i, byte b) {
-        super(i);
-        this.b = b;
+    public rl4(File file, bra braVar, b46 b46Var, nl4 nl4Var) {
+        braVar.getClass();
+        b46Var.getClass();
+        this.a = file;
+        this.b = braVar;
+        this.c = b46Var;
+        this.d = nl4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new sx7();
+    }
+
+    public final java.lang.Object a(defpackage.uc3 r8, defpackage.q13 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rl4.a(uc3, q13):java.lang.Object");
+    }
+
+    public final java.lang.Object b(defpackage.kd3 r10, defpackage.q13 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rl4.b(kd3, q13):java.lang.Object");
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        String valueOf;
-        byte[] bArr;
-        int i;
-        switch (this.b) {
-            case 0:
-                File file = (File) obj;
-                file.getClass();
-                String absolutePath = file.getCanonicalFile().getAbsolutePath();
-                absolutePath.getClass();
-                return new x4b(absolutePath);
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                entry.getClass();
-                Object value = entry.getValue();
-                if (value instanceof byte[]) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((CharSequence) "[");
-                    int i2 = 0;
-                    for (byte b : (byte[]) value) {
-                        i2++;
-                        if (i2 > 1) {
-                            sb.append((CharSequence) ", ");
-                        }
-                        sb.append((CharSequence) String.valueOf((int) b));
-                    }
-                    sb.append((CharSequence) "]");
-                    valueOf = sb.toString();
-                } else {
-                    valueOf = String.valueOf(entry.getValue());
-                }
-                return jz6.p(((b09) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
-            default:
-                ArrayList arrayList = ((qrd) obj).a;
-                ArrayList arrayList2 = new ArrayList(jq2.c(arrayList, 10));
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    mrd mrdVar = (mrd) obj2;
-                    int i4 = mrdVar.c;
-                    if (i4 != 0) {
-                        if (i4 != 1) {
-                            i = 2;
-                            if (i4 != 2) {
-                                i = 3;
-                                if (i4 != 3) {
-                                    i = 4;
-                                    if (i4 != 4) {
-                                        pod.g(mrdVar.c, "Unknown capability status: ");
-                                        return null;
-                                    }
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else {
-                            i = 1;
-                        }
-                    } else {
-                        i = 0;
-                    }
-                    arrayList2.add(new iyc(mrdVar.a, i, mrdVar.b));
-                }
-                return arrayList2;
-        }
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

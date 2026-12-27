@@ -1,220 +1,110 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-public final class qx5 implements rx5 {
-    public IBinder a;
+import android.content.Context;
+import android.graphics.Bitmap;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.FloatBuffer;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class qx5 {
+    public static final String[] e0 = {"models/star.binobj"};
+    public static final String[] f0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/coin_logo.binobj", "models/coin_stars.binobj"};
+    public static final String[] g0 = {"models/coin_outer.binobj", "models/coin_inner.binobj", "models/deal_logo.binobj", "models/coin_stars.binobj"};
+    public int E;
+    public int F;
+    public boolean J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final int W;
+    public final int X;
+    public final Bitmap Y;
+    public Bitmap Z;
+    public zr3 a;
+    public final int a0;
+    public float b;
+    public final byte b0;
+    public float c;
+    public final int[] c0;
+    public float d;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final FloatBuffer[] i;
+    public final FloatBuffer[] j;
+    public final FloatBuffer[] k;
+    public final int l;
+    public final int m;
+    public final int n;
+    public final int o;
+    public final int p;
+    public final int q;
+    public final int r;
+    public final int s;
+    public final int t;
+    public final int u;
+    public final int v;
+    public final int w;
+    public float x;
+    public final int[] y;
+    public float e = 1.0f;
+    public float z = 0.0f;
+    public float A = 1.0f;
+    public float B = 2.0f;
+    public float C = 0.13f;
+    public final float D = 1.0f;
+    public final float G = 0.2f;
+    public final int H = -1;
+    public final int I = -1;
+    public float d0 = 0.0f;
 
-    @Override
-    public final void A(long j, boolean z) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeInt(z ? 1 : 0);
-            this.a.transact(3, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    public qx5(android.content.Context r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qx5.<init>(android.content.Context, int):void");
     }
 
-    @Override
-    public final void D(long j, float f) {
-        Parcel obtain = Parcel.obtain();
+    public static String a(Context context, String str) {
+        StringBuilder sb = new StringBuilder();
         try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeFloat(f);
-            this.a.transact(5, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+            InputStream open = context.getAssets().open(str);
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(open, StandardCharsets.UTF_8));
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine == null) {
+                    break;
+                }
+                sb.append(readLine);
+                sb.append("\n");
+            }
+            bufferedReader.close();
+            open.close();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
+        return sb.toString();
     }
 
-    @Override
-    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, tx5 tx5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeByteArray(bArr);
-            obtain.writeByteArray(bArr2);
-            obtain.writeFloat(f);
-            obtain.writeFloat(f2);
-            obtain.writeInt(i);
-            obtain.writeByteArray(bArr3);
-            obtain.writeByteArray(bArr4);
-            obtain.writeByteArray(bArr5);
-            obtain.writeByteArray(bArr6);
-            obtain.writeInt(z ? 1 : 0);
-            obtain.writeStrongInterface(tx5Var);
-            this.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.readLong();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public static String b(String str) {
+        Matcher matcher = Pattern.compile("RGB#([0-9a-fA-F]{6})").matcher(str);
+        StringBuffer stringBuffer = new StringBuffer();
+        while (matcher.find()) {
+            String group = matcher.group(1);
+            matcher.appendReplacement(stringBuffer, String.format(Locale.US, "vec3(%.3f, %.3f, %.3f)", Double.valueOf(Integer.parseInt(group.substring(0, 2), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(2, 4), 16) / 255.0d), Double.valueOf(Integer.parseInt(group.substring(4, 6), 16) / 255.0d)));
         }
-    }
-
-    @Override
-    public final void H(long j) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            this.a.transact(9, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void K(long j, int i, float f, float f2, int i2) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeInt(i);
-            obtain.writeFloat(f);
-            obtain.writeFloat(f2);
-            obtain.writeInt(i2);
-            this.a.transact(12, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void L() {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            this.a.transact(13, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void M(long j, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeByteArray(bArr);
-            this.a.transact(7, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    @Override
-    public final void k(long j, float f, boolean z, boolean z2, boolean z3) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeFloat(f);
-            obtain.writeInt(z ? 1 : 0);
-            obtain.writeInt(z2 ? 1 : 0);
-            obtain.writeInt(z3 ? 1 : 0);
-            this.a.transact(10, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void l(long j, long j2, int i, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeLong(j2);
-            obtain.writeInt(i);
-            obtain.writeByteArray(bArr);
-            this.a.transact(8, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void r(long j) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            this.a.transact(2, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void s(long j, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeByteArray(bArr);
-            this.a.transact(6, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void u(long j, byte[] bArr) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeByteArray(bArr);
-            this.a.transact(4, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void v(IBinder iBinder) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeStrongBinder(iBinder);
-            this.a.transact(14, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("org.telegram.utils.twidget.IWidgetEngine");
-            obtain.writeLong(j);
-            obtain.writeInt(i);
-            obtain.writeFloat(f);
-            obtain.writeFloat(f2);
-            obtain.writeInt(i2);
-            obtain.writeInt(z ? 1 : 0);
-            obtain.writeInt(z2 ? 1 : 0);
-            obtain.writeInt(i3);
-            obtain.writeInt(i4);
-            this.a.transact(11, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+        matcher.appendTail(stringBuffer);
+        return stringBuffer.toString();
     }
 }

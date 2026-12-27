@@ -5,32 +5,32 @@ import android.text.SpannableString;
 import android.text.TextUtils;
 import android.widget.FrameLayout;
 import java.util.Iterator;
-public abstract class g6 extends FrameLayout implements nr9 {
-    public final z6c a;
-    public final tq4 b;
-    public final or9 c;
+public abstract class g6 extends FrameLayout implements hs9 {
+    public final krd a;
+    public final mq4 b;
+    public final is9 c;
 
-    public g6(Context context, z6c z6cVar, tq4 tq4Var) {
+    public g6(Context context, krd krdVar, mq4 mq4Var) {
         super(context);
-        this.c = new or9(this, k93.h, 350L);
-        this.a = z6cVar;
-        this.b = tq4Var;
+        this.c = new is9(this, d93.h, 350L);
+        this.a = krdVar;
+        this.b = mq4Var;
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
+    public final void b(CharSequence charSequence, boolean z) {
         boolean z2;
         SpannableString spannableString;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        or9 or9Var = this.c;
+        is9 is9Var = this.c;
         if (isEmpty) {
-            or9Var.a.m(null, true);
+            is9Var.a.m(null, true);
             return;
         }
         int indexOf = TextUtils.indexOf(charSequence, "...");
-        tq4 tq4Var = this.b;
+        mq4 mq4Var = this.b;
         if (indexOf >= 0) {
             SpannableString valueOf = SpannableString.valueOf(charSequence);
-            tq4Var.K(valueOf, indexOf);
+            mq4Var.K(valueOf, indexOf);
             z2 = true;
             spannableString = valueOf;
         } else {
@@ -38,49 +38,49 @@ public abstract class g6 extends FrameLayout implements nr9 {
             spannableString = charSequence;
         }
         f6 f6Var = new f6(this, getContext());
-        int i = d7c.Pl;
-        z6c z6cVar = this.a;
-        f8c.X(f6Var, i, z6cVar);
-        f8c.G(f6Var, i, z6cVar);
+        int i = ord.Pl;
+        krd krdVar = this.a;
+        qsd.X(f6Var, i, krdVar);
+        qsd.G(f6Var, i, krdVar);
         f6Var.setTextSize(1, 14.0f);
         f6Var.setAlpha(0.0f);
         f6Var.setText(spannableString);
         if (z2) {
-            tq4Var.c(f6Var);
+            mq4Var.c(f6Var);
         }
-        addView(f6Var, eff.c(-2.0f, -2));
-        or9Var.c(f6Var, true);
+        addView(f6Var, tzg.c(-2.0f, -2));
+        is9Var.c(f6Var, true);
     }
 
-    public final void b() {
+    public final void c() {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            ck6 ck6Var = (ck6) it.next();
-            int i = d7c.Pl;
-            z6c z6cVar = this.a;
-            ((f6) ck6Var.a).setTextColor(d7c.u0(i, z6cVar));
-            ((f6) ck6Var.a).setLinkTextColor(d7c.u0(i, z6cVar));
+            yj6 yj6Var = (yj6) it.next();
+            int i = ord.Pl;
+            krd krdVar = this.a;
+            ((f6) yj6Var.a).setTextColor(ord.u0(i, krdVar));
+            ((f6) yj6Var.a).setLinkTextColor(ord.u0(i, krdVar));
         }
     }
 
-    public void e(or9 or9Var) {
+    public void g(is9 is9Var) {
         float f;
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            ck6 ck6Var = (ck6) it.next();
-            float c = ck6Var.c();
-            Object obj = ck6Var.a;
-            float V1 = cn.V1(0.85f, 1.0f, c);
+            yj6 yj6Var = (yj6) it.next();
+            float c = yj6Var.c();
+            Object obj = yj6Var.a;
+            float V1 = an.V1(0.85f, 1.0f, c);
             f6 f6Var = (f6) obj;
             f6Var.setAlpha(c);
             f6Var.setScaleX(V1);
             f6Var.setScaleY(V1);
-            if (!ck6Var.h) {
+            if (!yj6Var.h) {
                 f = 9.0f;
             } else {
                 f = -9.0f;
             }
-            f6Var.setTranslationY(cn.Y1(c, cn.M(f), 0));
+            f6Var.setTranslationY(an.Y1(c, an.M(f), 0));
         }
     }
 
@@ -89,6 +89,6 @@ public abstract class g6 extends FrameLayout implements nr9 {
     }
 
     @Override
-    public final void c() {
+    public final void a() {
     }
 }

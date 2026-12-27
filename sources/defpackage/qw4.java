@@ -1,49 +1,51 @@
 package defpackage;
 
-import android.util.Base64;
-import java.util.List;
-public final class qw4 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final List d;
-    public final String e;
+import java.util.ArrayList;
+public final class qw4 implements gy2 {
+    public final byte a;
+    public final Object b;
 
-    public qw4(String str, String str2, String str3, List list) {
-        str.getClass();
-        this.a = str;
-        str2.getClass();
-        this.b = str2;
-        this.c = str3;
-        list.getClass();
-        this.d = list;
-        this.e = y50.j(str, "-", str2, "-", str3);
+    public qw4(dy2 dy2Var, ey2 ey2Var) {
+        this.a = (byte) 3;
+        this.b = ey2Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FontRequest {mProviderAuthority: ");
-        sb.append(this.a);
-        sb.append(", mProviderPackage: ");
-        sb.append(this.b);
-        sb.append(", mQuery: ");
-        StringBuilder sb2 = new StringBuilder(y50.k(sb, this.c, ", mCertificates:"));
-        int i = 0;
-        while (true) {
-            List list = this.d;
-            if (i < list.size()) {
-                sb2.append(" [");
-                List list2 = (List) list.get(i);
-                for (int i2 = 0; i2 < list2.size(); i2++) {
-                    sb2.append(" \"");
-                    sb2.append(Base64.encodeToString((byte[]) list2.get(i2), 0));
-                    sb2.append("\"");
+    @Override
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 0:
+                rw4 rw4Var = (rw4) obj;
+                if (rw4Var == null) {
+                    rw4Var = new rw4(-3);
                 }
-                sb2.append(" ]");
-                i++;
-            } else {
-                sb2.append("}mCertificatesArray: 0");
-                return sb2.toString();
-            }
+                ((sa7) this.b).C(rw4Var);
+                return;
+            case 1:
+                rw4 rw4Var2 = (rw4) obj;
+                synchronized (sw4.c) {
+                    x4b x4bVar = sw4.d;
+                    ArrayList arrayList = (ArrayList) x4bVar.get((String) this.b);
+                    if (arrayList != null) {
+                        x4bVar.remove((String) this.b);
+                        for (int i = 0; i < arrayList.size(); i++) {
+                            ((gy2) arrayList.get(i)).accept(rw4Var2);
+                        }
+                        return;
+                    }
+                    return;
+                }
+            case 2:
+                ArrayList arrayList2 = new ArrayList();
+                ((uk0) ((tg0) this.b).b).b((yk0) obj, arrayList2);
+                return;
+            default:
+                ((ey2) this.b).e((yk0) obj);
+                return;
         }
+    }
+
+    public qw4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

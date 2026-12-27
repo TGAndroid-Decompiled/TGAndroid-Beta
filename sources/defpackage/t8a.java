@@ -1,47 +1,27 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-public final class t8a implements r8a {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class t8a extends bxa {
+    public final y8a T2;
 
-    public t8a() {
-        EglBase.Context context;
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        if (eglBase != null) {
-            context = eglBase.getEglBaseContext();
+    public t8a(y8a y8aVar, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.T2 = y8aVar;
+    }
+
+    @Override
+    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        int m = fv6Var.m();
+        UndoView undoView = this.T2.M;
+        if (m == 1) {
+            undoView.m(((TLRPC.Dialog) fv6Var.n(0)).id, Integer.valueOf(i), 41);
         } else {
-            context = null;
+            undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(fv6Var.m()), null, null);
         }
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new z21(this, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t8a.b():boolean");
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.c;
     }
 }

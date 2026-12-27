@@ -1,28 +1,25 @@
 package defpackage;
 
-import android.view.View;
-public abstract class w2d {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class w2d extends TLMethod {
+    public int hash;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return lkc.a(inputSerializedData, i, z);
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
+    @Override
+    public final String getName() {
+        return "help.getPeerColors";
     }
 
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-629083089);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

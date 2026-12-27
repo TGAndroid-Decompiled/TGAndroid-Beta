@@ -1,57 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class s64 extends un9 {
-    public boolean i3;
-    public boolean j3;
-    public final n94 k3;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class s64 implements Runnable {
+    public final byte a;
+    public final d94 b;
 
-    public s64(n94 n94Var, Context context) {
-        super(context, null);
-        this.k3 = n94Var;
+    public s64(d94 d94Var, byte b) {
+        this.a = b;
+        this.b = d94Var;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        n13 e = n13.e();
-        n94 n94Var = this.k3;
-        boolean h = e.h(motionEvent, n94Var.l0, n94Var.j2, this.r2);
-        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        d94 d94Var = this.b;
+        switch (b) {
+            case 0:
+                w64 w64Var = d94Var.x.U.K0;
+                if (!w64Var.J) {
+                    w64Var.d(true);
+                    Utilities.B(new s64(d94Var, (byte) 1), new c94(d94Var, (byte) 0));
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList = d94Var.r;
+                ArrayList arrayList2 = d94Var.h;
+                e94 e94Var = d94Var.x;
+                j94 j94Var = e94Var.U;
+                if (e94Var.Q == d94Var.b) {
+                    arrayList2.remove(arrayList);
+                    e94Var.I = d94Var.c;
+                    e94Var.J = d94Var.d;
+                    e94Var.K = d94Var.e;
+                    e94Var.L = d94Var.f;
+                    e94Var.M = arrayList2;
+                    e94Var.N = d94Var.n;
+                    e94Var.O = new ArrayList(arrayList);
+                    j94Var.K0.d(false);
+                    to9 adapter = j94Var.H0.getAdapter();
+                    e94 e94Var2 = j94Var.D0;
+                    if (adapter != e94Var2) {
+                        j94Var.H0.setAdapter(e94Var2);
+                    }
+                    e94Var.f();
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        n94 n94Var = this.k3;
-        if (n94Var.u0 && n94Var.r0.K > 1) {
-            this.i3 = true;
-            n94Var.m0.g1(0, 0);
-            n94Var.s0.setVisibility(0);
-            n94Var.t0.k(0, 0);
-            n94Var.u0 = false;
-            this.i3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        n94Var.k(true);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (!this.j3) {
-            this.k3.r0.f();
-            this.j3 = true;
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.i3) {
-            return;
-        }
-        super.requestLayout();
     }
 }

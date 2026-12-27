@@ -108,10 +108,10 @@ public abstract class m4 extends AccessibilityNodeProvider {
             n4 n4Var = ((l4) this).g.U;
             if (n4Var != null) {
                 if (i == 0) {
-                    ((f6d) n4Var).a();
+                    ((wqe) n4Var).a();
                     return true;
                 } else if (i == 1) {
-                    ((f6d) n4Var).b();
+                    ((wqe) n4Var).b();
                 }
             }
             return true;

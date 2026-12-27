@@ -1,24 +1,24 @@
 package defpackage;
+public final class d78 implements Runnable {
+    public final byte a;
+    public final f78 b;
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-public final class d78 {
-    public static final d78 a = new Object();
-
-    public final OnBackInvokedCallback a(y05 y05Var) {
-        y05Var.getClass();
-        return new vq(y05Var, (byte) 1);
+    public d78(f78 f78Var, byte b) {
+        this.a = b;
+        this.b = f78Var;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        f78 f78Var = this.b;
+        switch (b) {
+            case 0:
+                f78Var.k0();
+                return;
+            default:
+                f78Var.j0();
+                return;
+        }
     }
 }

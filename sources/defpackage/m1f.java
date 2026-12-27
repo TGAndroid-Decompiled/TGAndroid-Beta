@@ -1,17 +1,26 @@
 package defpackage;
-public final class m1f implements k68 {
-    public static final m1f a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)));
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class m1f extends FrameLayout {
+    public final o1f a;
+
+    public m1f(o1f o1fVar, Context context) {
+        super(context);
+        this.a = o1fVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        e1f e1fVar = this.a.j;
+        e1fVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (e1fVar.d()) {
+            postInvalidateOnAnimation();
         }
-        throw new ClassCastException();
     }
 }

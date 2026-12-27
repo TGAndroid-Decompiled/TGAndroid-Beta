@@ -1,22 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class pq7 implements Runnable {
     public final byte a = 0;
-    public final qs7 b;
-    public final int c;
-    public final boolean d;
-    public final int e;
-    public final int f;
+    public final boolean b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final Object f;
     public final Object h;
+    public final Object n;
+    public final Object r;
+    public final Object s;
 
-    public pq7(qs7 qs7Var, int i, int i2, int i3, long[] jArr, boolean z) {
-        this.b = qs7Var;
-        this.c = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = jArr;
-        this.d = z;
+    public pq7(at7 at7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
+        this.f = at7Var;
+        this.c = j;
+        this.b = z;
+        this.h = str;
+        this.e = j2;
+        this.d = i;
+        this.n = str2;
+        this.r = str3;
+        this.s = str4;
     }
 
     @Override
@@ -24,12 +31,15 @@ public final class pq7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.pq7.run():void");
     }
 
-    public pq7(qs7 qs7Var, int i, ArrayList arrayList, int i2, int i3, int i4) {
-        this.b = qs7Var;
-        this.c = i;
-        this.h = arrayList;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public pq7(sgb sgbVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, vh7 vh7Var, long j2) {
+        this.f = sgbVar;
+        this.h = tLObject;
+        this.n = runnable;
+        this.r = tL_error;
+        this.b = z;
+        this.c = j;
+        this.d = i;
+        this.s = vh7Var;
+        this.e = j2;
     }
 }

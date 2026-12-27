@@ -1,121 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-public final class jo8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
-    public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public io8 r;
+import android.view.KeyEvent;
+public final class jo8 implements f35, m8, bl {
+    public final byte a;
+    public final no8 b;
 
-    public final void a(int i, boolean z) {
-        io8 io8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
-        } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
-        }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (z && (io8Var = this.r) != null) {
-            io8Var.g(((Integer) getTag()).intValue(), getProgress());
-        }
-    }
-
-    public int getProgress() {
-        int i = this.h;
-        return (int) ((this.e * (this.n - i)) + i);
+    public jo8(no8 no8Var, byte b) {
+        this.a = b;
+        this.b = no8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i2 = this.c;
-        int i3 = (measuredHeight - i2) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i2) * this.e);
-        float f2 = i2 / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - cn.M(1.0f), getMeasuredWidth() - i, cn.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - cn.M(1.0f), measuredWidth, cn.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
-        } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - cn.M(1.0f), (getMeasuredHeight() - i2) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - cn.M(1.0f), measuredWidth, cn.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i2) / 2, cn.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i2) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - cn.M(1.0f), getMeasuredWidth() / 2, cn.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            }
+    public final void D(int i, int i2, boolean z) {
+        byte b = this.a;
+        no8 no8Var = this.b;
+        switch (b) {
+            case 3:
+                no8Var.i0(no8Var.b, no8Var.c, z, i);
+                no8Var.finishFragment();
+                return;
+            default:
+                no8Var.i0(no8Var.b, no8Var.c, z, i);
+                no8Var.finishFragment();
+                return;
         }
-        canvas.drawCircle(measuredWidth + i, i + i3, f, paint);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            float f = 0.0f;
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-                if (motionEvent.getAction() == 2 && this.f) {
-                    float f2 = (int) (x - this.d);
-                    if (f2 >= 0.0f) {
-                        if (f2 > getMeasuredWidth() - i) {
-                            f = getMeasuredWidth() - i;
-                        } else {
-                            f = f2;
-                        }
-                    }
-                    this.e = f / (getMeasuredWidth() - i);
-                    io8 io8Var = this.r;
-                    if (io8Var != null) {
-                        io8Var.g(((Integer) getTag()).intValue(), getProgress());
-                    }
-                    invalidate();
-                    return true;
-                }
-            } else if (this.f) {
-                this.f = false;
-                invalidate();
-                return true;
-            }
+    public final boolean d(t17 t17Var) {
+        byte b = this.a;
+        no8 no8Var = this.b;
+        switch (b) {
+            case 0:
+                return no8Var.b.containsValue(t17Var);
+            default:
+                return no8Var.b.containsValue(t17Var);
         }
-        return false;
     }
 
-    public void setDelegate(io8 io8Var) {
-        this.r = io8Var;
-    }
-
-    public void setProgress(int i) {
-        a(i, true);
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        no8 no8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (no8Var = this.b).O) != null && o8Var.isShowing()) {
+            no8Var.O.d(true);
+        }
     }
 }

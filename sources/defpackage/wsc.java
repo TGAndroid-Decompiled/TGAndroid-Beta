@@ -1,29 +1,23 @@
 package defpackage;
-public final class wsc implements g23, h23 {
-    public static final wsc a = new Object();
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wsc extends TLMethod {
     @Override
-    public final Object fold(Object obj, o15 o15Var) {
-        return o15Var.invoke(obj, this);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final g23 get(h23 h23Var) {
-        return q1f.a(this, h23Var);
+    public final String getName() {
+        return "account.getSimBindState";
     }
 
     @Override
-    public final i23 minusKey(h23 h23Var) {
-        return q1f.b(this, h23Var);
-    }
-
-    @Override
-    public final i23 plus(i23 i23Var) {
-        return q1f.c(this, i23Var);
-    }
-
-    @Override
-    public final h23 getKey() {
-        return this;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1317694125);
     }
 }

@@ -1,75 +1,62 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class kn8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public Switch d;
-    public boolean e;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public final class kn8 extends b6f {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public re d;
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        Switch r0 = this.d;
-        if (r0 != null) {
-            r0.invalidate();
-        }
+    public static byte[] a(byte[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kn8.a(byte[]):byte[]");
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.e) {
-            if (uo6.a0) {
-                M = 0.0f;
-            } else {
-                M = cn.M(70.0f);
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i == 32768 || bArr.length < i) {
+            try {
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                Deflater deflater = new Deflater(-1, true);
+                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+                deflaterOutputStream.write(bArr, 0, bArr.length);
+                deflaterOutputStream.close();
+                deflater.end();
+                return a(byteArrayOutputStream.toByteArray());
+            } catch (Exception e2) {
+                throw new a6f(42, w50.i("Failed to compress the message: ", e2.getMessage()), e2);
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (uo6.a0) {
-                i = cn.M(70.0f);
-            } else {
-                i = 0;
+        }
+        return bArr;
+    }
+
+    public final byte[] c(byte[] bArr) {
+        re reVar = new re(bArr.length + 4, (byte) 3);
+        reVar.u0(bArr);
+        reVar.u0(e);
+        re reVar2 = this.d;
+        if (reVar2 == null) {
+            reVar2 = new re(0, (byte) 3);
+            this.d = reVar2;
+        }
+        int i = reVar2.b;
+        try {
+            zj3.a(reVar, reVar2);
+            re reVar3 = this.d;
+            byte[] y0 = reVar3.y0(i, reVar3.b);
+            re reVar4 = this.d;
+            if (((ByteBuffer) reVar4.c).capacity() > 0) {
+                int i2 = reVar4.b;
+                byte[] y02 = reVar4.y0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(y02);
+                reVar4.c = wrap;
+                wrap.position(y02.length);
+                reVar4.b = y02.length;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, d7c.h0);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = cn.M(13.0f) + this.a.getMeasuredHeight();
-        TextView textView = this.b;
-        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TextView textView = this.a;
-        measureChildWithMargins(textView, i, 0, i2, 0);
-        TextView textView2 = this.b;
-        measureChildWithMargins(textView2, i, 0, i2, 0);
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        Switch r7 = this.d;
-        if (r7 != null) {
-            measureChildWithMargins(r7, i, 0, i2, 0);
-        }
-        setMeasuredDimension(View.MeasureSpec.getSize(i), jz6.d(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), cn.M(64.0f)) + (this.e ? 1 : 0));
-    }
-
-    public void setChecked(boolean z) {
-        Switch r1 = this.d;
-        if (r1 != null) {
-            r1.c(z, true);
+            return y0;
+        } catch (Exception e2) {
+            throw new a6f(43, w50.i("Failed to decompress the message: ", e2.getMessage()), e2);
         }
     }
 }

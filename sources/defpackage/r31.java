@@ -1,12 +1,12 @@
 package defpackage;
-public final class r31 extends t31 {
-    @Override
-    public final int b() {
-        return -47814;
-    }
+public final class r31 {
+    public final long a;
+    public final int b;
+    public final int c;
 
-    @Override
-    public final int d() {
-        return 2131624151;
+    public r31(long j, int i, int i2) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
     }
 }

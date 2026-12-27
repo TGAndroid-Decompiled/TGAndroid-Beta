@@ -1,55 +1,35 @@
 package defpackage;
-public final class u76 extends x1 {
-    public final t76 a = new iw6();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
+public final class u76 extends b0c implements k15 {
+    public Object a;
+    public final x09 b;
+    public final Long c;
 
-    public u76(int i) {
-        this.c = i;
+    public u76(x09 x09Var, Long l, p13 p13Var) {
+        super(2, p13Var);
+        this.b = x09Var;
+        this.c = l;
     }
 
     @Override
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
+    public final p13 create(Object obj, p13 p13Var) {
+        u76 u76Var = new u76(this.b, this.c, p13Var);
+        u76Var.a = obj;
+        return u76Var;
     }
 
     @Override
-    public final void d() {
-        this.a.g = this.b.toString();
+    public final Object invoke(Object obj, Object obj2) {
+        rde rdeVar = rde.a;
+        ((u76) create((mx7) obj, (p13) obj2)).invokeSuspend(rdeVar);
+        return rdeVar;
     }
 
     @Override
-    public final hn0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final fp2 h(gw3 gw3Var) {
-        int i;
-        int i2 = gw3Var.e;
-        String str = gw3Var.a;
-        int length = str.length();
-        if (gw3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 < length) {
-                    if ('$' != str.charAt(i3)) {
-                        i = i3 - i2;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i = length - i2;
-                    break;
-                }
-            }
-            int i4 = this.c;
-            if (i == i4 && uif.b(' ', str, i2 + i4, length) == length) {
-                return new fp2(-1, -1, true);
-            }
-        }
-        return fp2.a(gw3Var.b);
+    public final Object invokeSuspend(Object obj) {
+        q5h.b(obj);
+        mx7 mx7Var = (mx7) this.a;
+        mx7Var.getClass();
+        mx7Var.d(this.b, this.c);
+        return rde.a;
     }
 }

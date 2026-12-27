@@ -1,127 +1,94 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-public abstract class q0b extends vza {
-    public TextPaint n3;
-    public StaticLayout o3;
-    public float p3;
-    public float q3;
-    public ivc r3;
-    public ci5 s3;
-    public gi5 t3;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class q0b extends FrameLayout implements hrd {
+    public final krd a;
+    public final pc9 b;
+    public final View c;
 
-    public final void J1(View view) {
-        if (view instanceof zh5) {
-            ci5 ci5Var = this.s3;
-            if (ci5Var != null && ci5Var.g()) {
-                if (view.getWidth() > 0) {
-                    ((zh5) view).a(this.s3.c.B / view.getWidth(), 1.0f);
-                    return;
-                }
-                return;
-            }
-            ((zh5) view).a(1.0f, 1.0f);
-        }
-    }
-
-    public final void K1() {
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            J1(getChildAt(i));
-        }
-    }
-
-    @Override
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        ci5 ci5Var = this.s3;
-        if (ci5Var != null && ci5Var.g()) {
-            int itemDecorationCount = getItemDecorationCount();
-            for (int i = 0; i < itemDecorationCount; i++) {
-                fo9 b0 = b0(i);
-                if (b0 instanceof fv5) {
-                    ((fv5) b0).e(canvas, rectF);
-                }
-            }
-            this.t3.a(canvas, rectF, j);
-            return;
-        }
-        super.Q0(canvas, rectF, j);
-    }
-
-    @Override
-    public final void a(txb txbVar, RectF rectF) {
-        ci5 ci5Var = this.s3;
-        if (ci5Var != null && ci5Var.g()) {
-            txbVar.b = true;
+    public q0b(int i, Context context, boolean z, krd krdVar, yja yjaVar) {
+        super(context);
+        int i2;
+        int i3;
+        this.a = krdVar;
+        pc9 pc9Var = new pc9(context, krdVar);
+        pc9Var.I0 = true;
+        this.b = pc9Var;
+        int i4 = ord.c6;
+        e4a d0 = ord.d0(ord.u0(i4, krdVar), 2, -1);
+        msd M = qsd.M(i4);
+        pc9Var.setBackground(d0);
+        qsd.j(pc9Var, d0, null, M, krdVar);
+        addView(pc9Var, tzg.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i5 = ord.X5;
+        view.setBackground(new GradientDrawable(orientation, new int[]{ord.q1(0.4f, ord.u0(i5, krdVar)), ord.u0(i5, krdVar)}));
+        addView(view, tzg.c(60.0f, -1));
+        z71 z71Var = new z71(krdVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (z) {
+            i2 = 2131747963;
         } else {
-            super.a(txbVar, rectF);
+            i2 = 2131747961;
         }
+        spannableStringBuilder.append((CharSequence) qo6.M0(i2, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new hr2(2131232257, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        z71Var.i(spannableStringBuilder, false, true);
+        addView(z71Var, tzg.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        z71Var.setOnClickListener(new nta(yjaVar, (byte) 3));
+        pj6 pj6Var = new pj6(context, krdVar);
+        pj6Var.setTextSize(1, 13.0f);
+        pj6Var.setTextAlignment(4);
+        pj6Var.setGravity(17);
+        qsd.X(pj6Var, ord.A6, krdVar);
+        qsd.G(pj6Var, ord.h6, krdVar);
+        pj6Var.setLineSpacing(an.M(3.0f), 1.0f);
+        if (z) {
+            i3 = 2131747962;
+        } else {
+            i3 = 2131747960;
+        }
+        SpannableStringBuilder S2 = an.S2(qo6.M0(i3, null), -1, 2, new yja(yjaVar, (byte) 19), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(kq7.w1(i).r4.i2.f()));
+        spannableString2.setSpan(new ice(an.o()), 0, spannableString2.length(), 33);
+        pj6Var.setText(an.L2(S2, spannableString2, "%s"));
+        addView(pj6Var, tzg.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            int R = a1b.R(childAt);
-            float f = 1.0f;
-            if (R != 0 && messageAlphaEnter != null && messageAlphaEnter.get(R, null) != null) {
-                f = messageAlphaEnter.get(R, Float.valueOf(1.0f)).floatValue();
-            }
-            if (childAt instanceof d1b) {
-                d1b d1bVar = (d1b) childAt;
-                I1(d1bVar);
-                if (d1bVar.w != f) {
-                    d1bVar.w = f;
-                    d1bVar.invalidate();
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ord.X5));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(145.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        krd krdVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    int i = ord.X5;
+                    ((GradientDrawable) view.getBackground()).setColors(new int[]{ord.q1(0.4f, ord.u0(i, krdVar)), ord.u0(i, krdVar)});
                 }
-            } else if (childAt instanceof zwa) {
-                ((zwa) childAt).setEnterAnimationAlpha(f);
-            } else if (childAt instanceof vwa) {
-                ((vwa) childAt).setEnterAnimationAlpha(f);
+            } catch (Exception e) {
+                mk4.g(e, true);
             }
         }
-        super.dispatchDraw(canvas);
-        gi5 gi5Var = this.t3;
-        if (gi5Var != null) {
-            gi5Var.a(canvas, null, getDrawingTime());
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        gi5 gi5Var = this.t3;
-        if (gi5Var != null && !gi5Var.d && gi5Var.b.g() && (view.getLayoutParams() instanceof ho9)) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public SparseArray<Float> getMessageAlphaEnter() {
-        return null;
-    }
-
-    @Override
-    public final void k0(View view) {
-        super.k0(view);
-        J1(view);
-    }
-
-    @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        ci5 ci5Var = this.s3;
-        if (ci5Var != null) {
-            ci5Var.i();
-        }
-        K1();
-    }
-
-    public void I1(d1b d1bVar) {
     }
 }

@@ -1,75 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_editMessage;
-import org.telegram.ui.ProfileActivity;
-public final class ip1 implements ik9, we {
+import org.telegram.tgnet.TLObject;
+public final class ip1 implements Runnable {
     public final byte a;
-    public final wx1 b;
-    public final qh7 c;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public ip1(wx1 wx1Var, qh7 qh7Var, byte b) {
+    public ip1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
         this.a = b;
-        this.b = wx1Var;
-        this.c = qh7Var;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+        this.f = obj4;
+        this.h = obj5;
     }
 
     @Override
-    public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
-        byte b = this.a;
-        qh7 qh7Var = this.c;
-        wx1 wx1Var = this.b;
-        switch (b) {
-            case 0:
-                wx1Var.getClass();
-                Bundle bundle = new Bundle();
-                if (j > 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle.putInt("report_reaction_message_id", qh7Var.i1());
-                    bundle.putLong("report_reaction_from_dialog_id", wx1Var.p6);
-                }
-                wx1Var.presentFragment(new ProfileActivity(bundle, null));
-                wx1Var.S5(true);
-                return;
-            default:
-                Bundle bundle2 = new Bundle();
-                if (j > 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle2.putInt("report_reaction_message_id", qh7Var.i1());
-                    bundle2.putLong("report_reaction_from_dialog_id", wx1Var.p6);
-                }
-                wx1Var.presentFragment(new ProfileActivity(bundle2, null));
-                wx1Var.S5(true);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip1.run():void");
     }
 
-    @Override
-    public final void y(ef efVar, int i) {
-        wx1 wx1Var = this.b;
-        ef[] efVarArr = {new ef(3, wx1Var.Ma, wx1Var.getParentActivity())};
-        TLMethod_messages_editMessage tLMethod_messages_editMessage = new TLMethod_messages_editMessage();
-        qh7 qh7Var = this.c;
-        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-        tL_inputMediaPoll.poll = tL_poll;
-        TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) qh7Var.k.media).poll;
-        tL_poll.id = poll.id;
-        tL_poll.question = poll.question;
-        tL_poll.answers = poll.answers;
-        tL_poll.closed = true;
-        tLMethod_messages_editMessage.media = tL_inputMediaPoll;
-        tLMethod_messages_editMessage.peer = wx1Var.getMessagesController().n1(wx1Var.p6);
-        tLMethod_messages_editMessage.id = qh7Var.i1();
-        cn.h3(new xp1(wx1Var, efVarArr, wx1Var.getConnectionsManager().sendRequest(tLMethod_messages_editMessage, new dq0(wx1Var, efVarArr, tLMethod_messages_editMessage, (byte) 16)), (byte) 2), 500L);
+    public ip1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = tLObject;
+        this.h = obj4;
+        this.b = j;
     }
 }

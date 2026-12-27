@@ -1,10 +1,11 @@
 package defpackage;
 
 import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
 public interface qw5 extends IInterface {
-    void g(int i);
+    void C(mw5 mw5Var);
 
-    void i(int i);
+    void F(mw5 mw5Var);
 
-    void j(sv8 sv8Var);
+    PlaybackStateCompat h();
 }

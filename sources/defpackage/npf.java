@@ -1,17 +1,5 @@
 package defpackage;
-public final class npf implements k68 {
-    public static final npf a = new Object();
-
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class npf {
+    public static final dy2 a = new dy2("NONE", (byte) 3);
+    public static final dy2 b = new dy2("PENDING", (byte) 3);
 }

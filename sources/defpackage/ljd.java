@@ -1,15 +1,28 @@
 package defpackage;
 
-import java.util.TimeZone;
-public abstract class ljd {
-    public static String a;
-    public static kjd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class ljd extends TLMethod {
+    public byte[] file_token;
+    public long offset;
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new cld((byte) 7));
+    }
+
+    @Override
+    public final String getName() {
+        return "upload.getCdnFileHashes";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1847836879);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeInt64(this.offset);
     }
 }

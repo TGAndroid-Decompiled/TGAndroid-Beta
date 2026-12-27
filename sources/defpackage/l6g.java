@@ -1,37 +1,17 @@
 package defpackage;
+public final class l6g implements t68 {
+    public static final l6g a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class l6g extends c4 {
-    public static final Parcelable.Creator<l6g> CREATOR = new a7g((byte) 5);
-    public final boolean a;
-
-    public l6g(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof l6g) && this.a == ((l6g) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        if (this.a) {
-            return 1;
-        }
-        return 0;
+    static {
+        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        nlf.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

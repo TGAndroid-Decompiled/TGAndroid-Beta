@@ -1,289 +1,408 @@
 package defpackage;
 
-import android.content.Context;
+import android.security.keystore.KeyGenParameterSpec;
+import android.text.TextUtils;
+import android.util.Pair;
+import j$.util.Collection;
+import j$.util.stream.Collectors;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tlgen.TLMethod_bots_getAdminedBots;
-import org.telegram.tlgen.TLMethod_channels_getAdminedPublicChannels;
-import org.telegram.tlgen.TLMethod_payments_getConnectedStarRefBot;
-import org.telegram.tlgen.TLMethod_payments_getStarsRevenueStats;
-import org.telegram.tlgen.TLMethod_payments_getStarsTransactions;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
 public final class fw0 {
-    public static volatile fw0[] m = new fw0[4];
-    public static final Object[] n = new Object[4];
     public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashMap f = new HashMap();
-    public final HashMap g = new HashMap();
-    public final HashMap h = new HashMap();
-    public boolean i;
-    public ArrayList j;
-    public boolean k;
-    public ArrayList l;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public String e;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            n[i] = new Object();
-        }
-    }
-
-    public fw0(int i) {
+    public fw0(int i, long j, long j2, boolean z) {
         this.a = i;
+        this.b = j2;
+        this.c = j;
+        this.d = z;
     }
 
-    public static fw0 g(int i) {
-        fw0 fw0Var;
-        fw0 fw0Var2 = m[i];
-        if (fw0Var2 == null) {
-            synchronized (n[i]) {
-                fw0Var = m[i];
-                if (fw0Var == null) {
-                    fw0[] fw0VarArr = m;
-                    fw0 fw0Var3 = new fw0(i);
-                    fw0VarArr[i] = fw0Var3;
-                    fw0Var = fw0Var3;
+    public static File b() {
+        try {
+            File filesDir = a.b.getFilesDir();
+            if (filesDir != null) {
+                File file = new File(filesDir, "apps_storage/");
+                file.mkdirs();
+                if (filesDir.exists() || filesDir.mkdirs()) {
+                    if (filesDir.canWrite()) {
+                        return file;
+                    }
                 }
             }
-            return fw0Var;
+        } catch (Exception unused) {
         }
-        return fw0Var2;
+        return new File("");
     }
 
-    public final boolean a(long j) {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        TLRPC.TL_payments_starsRevenueStats h = h(j, false);
-        if (h == null || (tL_starsRevenueStatus = h.status) == null || (tL_starsRevenueStatus.available_balance.amount <= 0 && tL_starsRevenueStatus.overall_revenue.amount <= 0 && tL_starsRevenueStatus.current_balance.amount <= 0)) {
-            return false;
+    public static SecretKey g() {
+        KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+        keyStore.load(null);
+        if (!keyStore.containsAlias("MiniAppsKey")) {
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            keyGenerator.init(new KeyGenParameterSpec.Builder("MiniAppsKey", 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(false).build());
+            keyGenerator.generateKey();
         }
-        return true;
+        return (SecretKey) keyStore.getKey("MiniAppsKey", null);
     }
 
-    public final boolean b(long j) {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        TLRPC.TL_payments_starsRevenueStats j2 = j(j, false);
-        if (j2 == null || (tL_starsRevenueStatus = j2.status) == null || (tL_starsRevenueStatus.current_balance.amount <= 0 && tL_starsRevenueStatus.available_balance.amount <= 0 && tL_starsRevenueStatus.overall_revenue.amount <= 0)) {
-            return false;
+    public static HashMap i() {
+        HashMap hashMap = new HashMap();
+        try {
+            File file = new File(b(), "secure_config.json");
+            FileInputStream fileInputStream = new FileInputStream(file);
+            try {
+                byte[] bArr = new byte[(int) file.length()];
+                fileInputStream.read(bArr);
+                fileInputStream.close();
+                JSONObject jSONObject = new JSONObject(new String(bArr));
+                Iterator<String> keys = jSONObject.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    JSONObject jSONObject2 = jSONObject.getJSONObject(next);
+                    ?? obj = new Object();
+                    obj.a = next;
+                    obj.b = jSONObject2.getLong("user_id");
+                    obj.c = jSONObject2.getString("user_name");
+                    obj.d = jSONObject2.getLong("created_at");
+                    obj.e = jSONObject2.getLong("edited_at");
+                    hashMap.put(next, obj);
+                }
+                return hashMap;
+            } catch (OutOfMemoryError e) {
+                mk4.g(e, true);
+                throw new RuntimeException("QUOTA_EXCEEDED");
+            }
+        } catch (Exception e2) {
+            mk4.g(e2, true);
+            return hashMap;
         }
-        return true;
     }
 
-    public final TL_stars.StarsAmount c(long j) {
-        TLRPC.TL_payments_starsRevenueStats h = h(j, false);
-        if (h == null) {
-            return TL_stars.StarsAmount.ofStars(0L);
+    public static void k(HashMap hashMap) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            for (Map.Entry entry : hashMap.entrySet()) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("user_id", ((ew0) entry.getValue()).b);
+                jSONObject2.put("user_name", ((ew0) entry.getValue()).c);
+                jSONObject2.put("created_at", ((ew0) entry.getValue()).d);
+                jSONObject2.put("edited_at", ((ew0) entry.getValue()).e);
+                jSONObject.put((String) entry.getKey(), jSONObject2);
+            }
+            File file = new File(b(), "secure_config.json");
+            byte[] bytes = jSONObject.toString().getBytes();
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            fileOutputStream.write(bytes);
+            fileOutputStream.close();
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
-        return h.status.current_balance;
     }
 
-    public final cw0 d(long j) {
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.g;
-        cw0 cw0Var = (cw0) hashMap.get(valueOf);
-        if (cw0Var == null) {
-            Long valueOf2 = Long.valueOf(j);
-            cw0 cw0Var2 = new cw0(this.a, j);
-            hashMap.put(valueOf2, cw0Var2);
-            return cw0Var2;
+    public final byte[] a(File file) {
+        byte[] bArr;
+        FileInputStream fileInputStream = new FileInputStream(file);
+        int length = (int) file.length();
+        boolean z = this.d;
+        if (z) {
+            int read = fileInputStream.read();
+            bArr = new byte[read];
+            length = (length - 1) - read;
+            fileInputStream.read(bArr);
+        } else {
+            bArr = null;
         }
-        return cw0Var;
+        try {
+            byte[] bArr2 = new byte[length];
+            fileInputStream.read(bArr2);
+            fileInputStream.close();
+            if (z) {
+                try {
+                    Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                    cipher.init(2, g(), new GCMParameterSpec(128, bArr));
+                    return cipher.doFinal(bArr2);
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    this.l(file, "{}".getBytes());
+                    ar4.i("UNKNOWN_ERROR");
+                    return null;
+                }
+            }
+            return bArr2;
+        } catch (OutOfMemoryError e2) {
+            mk4.g(e2, true);
+            ar4.i("QUOTA_EXCEEDED");
+            return null;
+        }
     }
 
-    public final dw0 e(long j) {
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.h;
-        dw0 dw0Var = (dw0) hashMap.get(valueOf);
-        if (dw0Var == null) {
-            Long valueOf2 = Long.valueOf(j);
-            dw0 dw0Var2 = new dw0(this.a, j);
-            hashMap.put(valueOf2, dw0Var2);
-            return dw0Var2;
+    public final File c() {
+        long j;
+        if (this.d && TextUtils.isEmpty(this.e)) {
+            HashMap i = i();
+            Iterator it = i.entrySet().iterator();
+            while (true) {
+                boolean hasNext = it.hasNext();
+                j = this.c;
+                if (!hasNext) {
+                    break;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                if (((ew0) entry.getValue()).b == j) {
+                    this.e = (String) entry.getKey();
+                    break;
+                }
+            }
+            if (TextUtils.isEmpty(this.e)) {
+                String uuid = UUID.randomUUID().toString();
+                this.e = uuid;
+                ?? obj = new Object();
+                obj.a = uuid;
+                obj.b = j;
+                obj.c = dm3.l(mfe.h(this.a).f());
+                long currentTimeMillis = System.currentTimeMillis();
+                obj.e = currentTimeMillis;
+                obj.d = currentTimeMillis;
+                i.put(this.e, obj);
+                k(i);
+            }
         }
-        return dw0Var;
+        return d(this.e);
     }
 
-    public final void f(Context context, long j, long j2, cxc cxcVar) {
-        cw0 cw0Var = (cw0) this.g.get(Long.valueOf(j));
-        if (cw0Var != null) {
-            ArrayList arrayList = cw0Var.e;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (!((TL_payments.connectedBotStarRef) arrayList.get(i)).revoked && ((TL_payments.connectedBotStarRef) arrayList.get(i)).bot_id == j2) {
-                    cxcVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
+    public final File d(String str) {
+        String str2;
+        File b = b();
+        StringBuilder sb = new StringBuilder();
+        long j = this.c;
+        boolean z = this.d;
+        Object obj = str;
+        if (!z) {
+            obj = Long.valueOf(j);
+        }
+        sb.append(obj);
+        sb.append("_");
+        long j2 = this.b;
+        sb.append(j2);
+        String str3 = "";
+        if (!z) {
+            str2 = "";
+        } else {
+            str2 = "_s";
+        }
+        sb.append(str2);
+        File file = new File(b, sb.toString());
+        File b2 = b();
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(j2);
+        if (z) {
+            str3 = "_s";
+        }
+        sb2.append(str3);
+        File file2 = new File(b2, sb2.toString());
+        if (!file.exists() && file2.exists()) {
+            file2.renameTo(file);
+            return file;
+        }
+        if (z) {
+            File b3 = b();
+            File file3 = new File(b3, j + "_" + j2 + "_s");
+            if (!file.exists() && file3.exists()) {
+                file3.renameTo(file);
+            }
+        }
+        return file;
+    }
+
+    public final JSONObject e(File file) {
+        if (file.exists() && file.length() <= 5242880) {
+            try {
+                return new JSONObject(new String(a(file)));
+            } catch (Exception e) {
+                mk4.g(e, true);
+                return new JSONObject();
+            }
+        }
+        return new JSONObject();
+    }
+
+    public final Pair f(String str) {
+        JSONObject e = e(c());
+        String optString = e.optString(str);
+        boolean z = false;
+        if (this.d && optString == null && !e.keys().hasNext()) {
+            HashSet hashSet = new HashSet();
+            for (int i = 0; i < 4; i++) {
+                mfe h = mfe.h(i);
+                if (h.o()) {
+                    hashSet.add(Long.valueOf(h.e()));
+                }
+            }
+            Iterator it = ((Set) Collection.EL.stream(i().values()).filter(new cw0(hashSet, (byte) 0)).collect(Collectors.toSet())).iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                try {
+                    File d = d(((ew0) it.next()).a);
+                    if (d.exists() && e(d).has(str)) {
+                        z = true;
+                        break;
+                    }
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                }
+            }
+        }
+        return new Pair(optString, Boolean.valueOf(z));
+    }
+
+    public final ArrayList h(String str) {
+        if (!e(c()).keys().hasNext()) {
+            ArrayList arrayList = new ArrayList();
+            HashSet hashSet = new HashSet();
+            for (int i = 0; i < 4; i++) {
+                mfe h = mfe.h(i);
+                if (h.o()) {
+                    hashSet.add(Long.valueOf(h.e()));
+                }
+            }
+            for (ew0 ew0Var : (Set) Collection.EL.stream(i().values()).filter(new cw0(hashSet, (byte) 1)).collect(Collectors.toSet())) {
+                try {
+                    File d = d(ew0Var.a);
+                    if (d.exists() && e(d).has(str)) {
+                        arrayList.add(ew0Var);
+                    }
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
+            }
+            return arrayList;
+        }
+        ar4.i("STORAGE_NOT_EMPTY");
+        return null;
+    }
+
+    public final void j(String str) {
+        if (!e(c()).keys().hasNext()) {
+            HashSet hashSet = new HashSet();
+            for (int i = 0; i < 4; i++) {
+                mfe h = mfe.h(i);
+                if (h.o()) {
+                    hashSet.add(Long.valueOf(h.e()));
+                }
+            }
+            HashMap i2 = i();
+            ew0 ew0Var = (ew0) i2.get(str);
+            if (ew0Var != null) {
+                ew0Var.b = this.c;
+                ew0Var.c = dm3.l(mfe.h(this.a).f());
+                ew0Var.e = System.currentTimeMillis();
+                k(i2);
+                this.e = ew0Var.a;
+                return;
+            }
+            ar4.i("STORAGE_NOT_FOUND");
+            return;
+        }
+        ar4.i("STORAGE_NOT_EMPTY");
+    }
+
+    public final void l(File file, byte[] bArr) {
+        FileOutputStream fileOutputStream = new FileOutputStream(file);
+        if (this.d) {
+            try {
+                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                cipher.init(1, g());
+                byte[] iv = cipher.getIV();
+                fileOutputStream.write(iv.length);
+                fileOutputStream.write(iv);
+                bArr = cipher.doFinal(bArr);
+            } catch (Exception e) {
+                mk4.g(e, true);
+                ar4.i("UNKNOWN_ERROR");
+                return;
+            }
+        }
+        fileOutputStream.write(bArr);
+        fileOutputStream.close();
+    }
+
+    public final void m(JSONObject jSONObject) {
+        try {
+            byte[] bytes = jSONObject.toString().getBytes();
+            if (bytes.length <= 5242880) {
+                try {
+                    l(c(), bytes);
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    ar4.i("UNKNOWN_ERROR");
                     return;
                 }
             }
-        }
-        ef efVar = new ef(3, null, context);
-        TLMethod_payments_getConnectedStarRefBot tLMethod_payments_getConnectedStarRefBot = new TLMethod_payments_getConnectedStarRefBot();
-        int i2 = this.a;
-        tLMethod_payments_getConnectedStarRefBot.peer = cq7.w1(i2).n1(j);
-        tLMethod_payments_getConnectedStarRefBot.bot = cq7.w1(i2).s1(j2);
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_getConnectedStarRefBot, new aw0(this, efVar, j2, cxcVar, (byte) 0));
-        efVar.m0 = true;
-        efVar.setOnCancelListener(new bw0(this, sendRequest, (byte) 0));
-        efVar.r(200L);
-    }
-
-    public final TLRPC.TL_payments_starsRevenueStats h(long j, boolean z) {
-        Long l = (Long) this.b.get(Long.valueOf(j));
-        TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) this.c.get(Long.valueOf(j));
-        if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
-            return tL_payments_starsRevenueStats;
-        }
-        TLMethod_payments_getStarsRevenueStats tLMethod_payments_getStarsRevenueStats = new TLMethod_payments_getStarsRevenueStats();
-        tLMethod_payments_getStarsRevenueStats.dark = d7c.I.o();
-        int i = this.a;
-        tLMethod_payments_getStarsRevenueStats.peer = cq7.w1(i).n1(j);
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getStarsRevenueStats, new wv0(this, j, (byte) 0));
-        return tL_payments_starsRevenueStats;
-    }
-
-    public final long i(long j) {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        TL_stars.StarsAmount starsAmount;
-        TLRPC.TL_payments_starsRevenueStats j2 = j(j, false);
-        if (j2 != null && (tL_starsRevenueStatus = j2.status) != null && (starsAmount = tL_starsRevenueStatus.current_balance) != null) {
-            return starsAmount.amount;
-        }
-        return 0L;
-    }
-
-    public final TLRPC.TL_payments_starsRevenueStats j(long j, boolean z) {
-        int i;
-        Long l = (Long) this.d.get(Long.valueOf(j));
-        TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) this.e.get(Long.valueOf(j));
-        if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
-            return tL_payments_starsRevenueStats;
-        }
-        TLMethod_payments_getStarsRevenueStats tLMethod_payments_getStarsRevenueStats = new TLMethod_payments_getStarsRevenueStats();
-        tLMethod_payments_getStarsRevenueStats.ton = true;
-        tLMethod_payments_getStarsRevenueStats.dark = d7c.I.o();
-        int i2 = this.a;
-        tLMethod_payments_getStarsRevenueStats.peer = cq7.w1(i2).n1(j);
-        TLRPC.ChatFull P0 = cq7.w1(i2).P0(-j);
-        if (P0 != null) {
-            i = P0.stats_dc;
-        } else {
-            i = Integer.MAX_VALUE;
-        }
-        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_getStarsRevenueStats, new wv0(this, j, (byte) 1), null, null, 0, i, 1, true);
-        return tL_payments_starsRevenueStats;
-    }
-
-    public final ew0 k(long j) {
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.f;
-        ew0 ew0Var = (ew0) hashMap.get(valueOf);
-        if (ew0Var == null) {
-            Long valueOf2 = Long.valueOf(j);
-            ew0 ew0Var2 = new ew0();
-            hashMap.put(valueOf2, ew0Var2);
-            return ew0Var2;
-        }
-        return ew0Var;
-    }
-
-    public final void l(long j) {
-        ew0 k = k(j);
-        boolean[] zArr = k.d;
-        for (int i = 0; i < 3; i++) {
-            if (!zArr[i]) {
-                k.a[i].clear();
-                k.c[i] = null;
-                zArr[i] = false;
-                k.e[i] = false;
-                p(i, j);
-            }
+            ar4.i("QUOTA_EXCEEDED");
+        } catch (Exception e2) {
+            mk4.g(e2, true);
+            ar4.i("UNKNOWN_ERROR");
+        } catch (OutOfMemoryError e3) {
+            mk4.g(e3, true);
+            ar4.i("QUOTA_EXCEEDED");
         }
     }
 
-    public final boolean m(long j) {
-        if (j(j, false) == null) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void n() {
-        if (!this.i && this.j == null) {
-            this.i = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_bots_getAdminedBots(), new zv0(this, (byte) 1));
-        }
-    }
-
-    public final void o() {
-        if (!this.k && this.l == null) {
-            this.k = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TLMethod_channels_getAdminedPublicChannels(), new zv0(this, (byte) 0));
-        }
-    }
-
-    public final void p(int i, long j) {
-        boolean z;
-        ew0 k = k(j);
-        boolean[] zArr = k.d;
-        if (!zArr[i] && !k.e[i]) {
-            boolean z2 = true;
-            zArr[i] = true;
-            TLMethod_payments_getStarsTransactions tLMethod_payments_getStarsTransactions = new TLMethod_payments_getStarsTransactions();
-            int i2 = this.a;
-            tLMethod_payments_getStarsTransactions.peer = cq7.w1(i2).n1(j);
-            if (i == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tLMethod_payments_getStarsTransactions.inbound = z;
-            if (i != 2) {
-                z2 = false;
-            }
-            tLMethod_payments_getStarsTransactions.outbound = z2;
-            String str = k.c[i];
-            tLMethod_payments_getStarsTransactions.offset = str;
-            if (str == null) {
-                tLMethod_payments_getStarsTransactions.offset = "";
-            }
-            tLMethod_payments_getStarsTransactions.limit = 50;
-            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_getStarsTransactions, new bi(this, k, i, j, (byte) 1));
-        }
-    }
-
-    public final void q(TL_update.TL_updateStarsRevenueStatus tL_updateStarsRevenueStatus) {
-        long n2 = im3.n(tL_updateStarsRevenueStatus.peer);
-        if (n2 < 0) {
-            nm1 nm1Var = nm1.w1;
-            if (nm1Var != null && nm1Var.s0 == im3.n(tL_updateStarsRevenueStatus.peer)) {
-                nm1 nm1Var2 = nm1.w1;
-                TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus = tL_updateStarsRevenueStatus.status;
-                nm1Var2.M(tL_starsRevenueStatus.current_balance instanceof TL_stars.TL_starsTonAmount, tL_starsRevenueStatus);
-                nm1.w1.K();
+    public final void n(String str, String str2) {
+        if (str2.length() + str.length() <= 5242880) {
+            JSONObject e = e(c());
+            try {
+                e.put(str, str2);
+                int length = e.length();
+                boolean z = this.d;
+                if (length > 10 && z) {
+                    ar4.i("QUOTA_EXCEEDED");
+                    return;
+                }
+                m(e);
+                if (z) {
+                    try {
+                        HashMap i = i();
+                        ew0 ew0Var = (ew0) i.get(this.e);
+                        if (ew0Var != null) {
+                            ew0Var.e = System.currentTimeMillis();
+                            k(i);
+                            return;
+                        }
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            } catch (Exception e2) {
+                mk4.g(e2, true);
+                ar4.i("UNKNOWN_ERROR");
                 return;
             }
-            return;
         }
-        TLRPC.TL_payments_starsRevenueStats h = h(n2, true);
-        if (h != null) {
-            h.status = tL_updateStarsRevenueStatus.status;
-            v28.f(this.a).k(v28.I3, Long.valueOf(n2));
-        }
-        l(n2);
-    }
-
-    public final void r(long j) {
-        boolean z;
-        Long l = (Long) this.b.get(Long.valueOf(j));
-        if (l != null && System.currentTimeMillis() - l.longValue() <= 30000) {
-            z = false;
-        } else {
-            z = true;
-        }
-        h(j, z);
+        ar4.i("QUOTA_EXCEEDED");
     }
 }

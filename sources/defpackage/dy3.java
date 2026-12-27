@@ -1,20 +1,12 @@
 package defpackage;
-
-import java.util.UUID;
 public interface dy3 {
-    UUID a();
+    void J(int i, xc7 xc7Var);
 
-    boolean b();
+    void a(int i, xc7 xc7Var, Exception exc);
 
-    void c(gy3 gy3Var);
+    void m(int i, xc7 xc7Var, vqh vqhVar);
 
-    void d(gy3 gy3Var);
+    void o(int i, xc7 xc7Var, int i2);
 
-    int e();
-
-    boolean f(String str);
-
-    cy3 g();
-
-    t05 h();
+    void z(int i, xc7 xc7Var);
 }

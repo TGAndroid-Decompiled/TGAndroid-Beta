@@ -1,82 +1,83 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class gma implements ao1 {
-    @Override
-    public final boolean X0(do1 do1Var, float f, float f2) {
+import android.content.Context;
+import android.view.MotionEvent;
+public final class gma extends poe {
+    public boolean A0;
+    public final lma B0;
+    public final lma C0;
+
+    public gma(lma lmaVar, Context context) {
+        super(context);
+        this.C0 = lmaVar;
+        this.B0 = lmaVar;
+    }
+
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
+        }
+        if (this.A0 && this.B0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.A0 = true;
+        }
+        if (this.A0 && this.B0.y <= 0) {
+            return super.onTouchEvent(motionEvent);
+        }
         return false;
     }
 
     @Override
-    public final long a() {
-        return 0L;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.C0.getCurrentTopOffset();
+        if (y < currentTopOffset && motionEvent.getAction() == 0) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final long c() {
-        return 0L;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        lma lmaVar = this.C0;
+        currentTopOffset = lmaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = lmaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - lmaVar.d) > an.M(1.0f)) {
+                return false;
+            }
+            return A(motionEvent);
+        }
+        return false;
     }
 
     @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final e x() {
-        return null;
-    }
-
-    @Override
-    public final void A0(do1 do1Var) {
-    }
-
-    @Override
-    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void l(do1 do1Var) {
-    }
-
-    @Override
-    public final void p0(long j) {
-    }
-
-    @Override
-    public final void r(do1 do1Var) {
-    }
-
-    @Override
-    public final void t0(do1 do1Var) {
-    }
-
-    @Override
-    public final void y0(do1 do1Var) {
-    }
-
-    @Override
-    public final void L(do1 do1Var, int i) {
-    }
-
-    @Override
-    public final void n(do1 do1Var, String str) {
-    }
-
-    @Override
-    public final void C0(yd2 yd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void M0(do1 do1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void p(do1 do1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void K(do1 do1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        lma lmaVar = this.C0;
+        currentTopOffset = lmaVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = lmaVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - lmaVar.d) > an.M(1.0f)) {
+                return false;
+            }
+            return B(motionEvent);
+        }
+        return false;
     }
 }

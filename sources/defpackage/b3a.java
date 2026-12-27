@@ -1,46 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class b3a extends AnimatorListenerAdapter {
-    public final byte a;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class b3a extends ViewGroup {
+    public final int a;
     public final c3a b;
 
-    public b3a(c3a c3aVar, byte b) {
-        this.a = b;
+    public b3a(c3a c3aVar, Context context) {
+        super(context);
         this.b = c3aVar;
+        this.a = an.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        c3a c3aVar = this.b;
-        switch (b) {
-            case 0:
-                if (c3aVar.h != null) {
-                    c3aVar.h = null;
-                    c3aVar.e = 0.0f;
-                    c3aVar.g();
-                    c3aVar.n.e();
-                    dp3 dp3Var = c3aVar.a;
-                    if (dp3Var != null) {
-                        dp3Var.onPause();
-                        c3aVar.a.onFragmentDestroy();
-                        c3aVar.removeAllViews();
-                        c3aVar.a = null;
-                        v28.e().k(278, new Object[0]);
-                    }
-                    c3aVar.d(false);
-                    return;
-                }
-                return;
-            default:
-                if (c3aVar.h != null) {
-                    c3aVar.h = null;
-                    c3aVar.d(true);
-                    return;
-                }
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        e3a e3aVar = this.b.w;
+        int measuredWidth = e3aVar.getMeasuredWidth();
+        int measuredHeight = e3aVar.getMeasuredHeight();
+        int i5 = this.a;
+        e3aVar.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        e3a e3aVar = this.b.w;
+        e3aVar.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
+        int measuredWidth = e3aVar.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), e3aVar.getMeasuredHeight());
     }
 }

@@ -1,28 +1,24 @@
 package defpackage;
-public enum lfc extends hgc {
-    public lfc() {
-        super("Doctype", 50);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class lfc extends x9c {
+    public TLRPC.TL_theme theme;
+
+    @Override
+    public final String getName() {
+        return "updateTheme";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        mfc mfcVar = hgc.s0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '>') {
-                if (d != 65535) {
-                    rdcVar.m(this);
-                    rdcVar.c = mfcVar;
-                    return;
-                }
-                rdcVar.l(this);
-            }
-            rdcVar.m(this);
-            rdcVar.m.s();
-            rdcVar.j();
-            rdcVar.c = hgc.a;
-            return;
-        }
-        rdcVar.c = mfcVar;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.theme = TLRPC.Theme.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2112423005);
+        this.theme.serializeToStream(outputSerializedData);
     }
 }

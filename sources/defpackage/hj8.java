@@ -1,39 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class hj8 extends xrc {
-    public static final int b = 0;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
+public final class hj8 implements TextWatcher {
+    public final byte a;
+    public final p b;
 
-    static {
-        xrc.h(new xrc());
+    public hj8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ij8 ij8Var = (ij8) view;
-        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) yrcVar.H;
-        v85 v85Var = ij8Var.h;
-        r85 r85Var = ij8Var.e;
-        ij8Var.a = savedStarGift.gift.id;
-        ij8Var.setPadding(0, 0, 0, 0);
-        ij8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
-        ij8Var.b = (TL_stars.starGiftAttributeBackdrop) zfb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        ij8Var.c = (TL_stars.starGiftAttributePattern) zfb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
-        r85Var.d(ij8Var.b);
-        r85Var.e(ij8Var.c);
-        if (v85Var != null) {
-            v85Var.setBackdrop(ij8Var.b);
-            String concat = "#".concat(uo6.E(savedStarGift.gift.num, ','));
-            v85Var.b = concat;
-            v85Var.a.h(9, concat, false);
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.g0 != 0 && editable.length() == pVar.g0) {
+                    pVar.O0(false);
+                    return;
+                }
+                return;
+            default:
+                HashMap hashMap = pVar.c;
+                if (!pVar.q0) {
+                    pVar.q0 = true;
+                    String i = wn8.i(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(i);
+                    is5 is5Var = (is5) pVar.f[9];
+                    if (i.length() == 0) {
+                        is5Var.setHintText((String) null);
+                        is5Var.setHint(qo6.M0(2131746937, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        pVar.f[8].setText(substring);
+                                        str = i.substring(i2) + pVar.f[9].getText().toString();
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
+                            is5Var.setHintText(str2.replace('X', (char) 8211));
+                            is5Var.setHint((CharSequence) null);
+                        } else {
+                            is5Var.setHintText((String) null);
+                            is5Var.setHint(qo6.M0(2131746937, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            is5Var.requestFocus();
+                            is5Var.setText(str);
+                            is5Var.setSelection(is5Var.length());
+                        }
+                    }
+                    pVar.q0 = false;
+                    return;
+                }
+                return;
         }
-        ij8Var.b(yrcVar.e, false);
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new ij8(z6cVar, context, true);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

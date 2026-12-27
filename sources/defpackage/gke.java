@@ -1,17 +1,7 @@
 package defpackage;
-public final class gke implements k68 {
-    public static final gke a = new Object();
-
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
-    }
-
+public final class gke implements r14 {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final long g(long j) {
+        return j;
     }
 }

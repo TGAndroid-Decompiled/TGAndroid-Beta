@@ -1,17 +1,19 @@
 package defpackage;
-public final class pcf implements k68 {
-    public static final pcf a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
-    }
-
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class pcf extends tbf {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            ybf.b(parcel);
+            b((Bundle) ybf.a(parcel));
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
+
+    public abstract void b(Bundle bundle);
 }

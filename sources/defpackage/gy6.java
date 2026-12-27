@@ -1,12 +1,15 @@
 package defpackage;
+public final class gy6 implements g15 {
+    public final zo4 a;
+    public final Object b;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class gy6 {
-    public final TL_iv.PageBlock a;
-    public final int b;
+    public gy6(zo4 zo4Var, Object obj) {
+        this.a = zo4Var;
+        this.b = obj;
+    }
 
-    public gy6(int i, TL_iv.PageBlock pageBlock) {
-        this.a = pageBlock;
-        this.b = i;
+    @Override
+    public final Object apply(Object obj) {
+        return ((g15) this.a.b).apply(obj);
     }
 }

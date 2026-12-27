@@ -1,16 +1,13 @@
 package defpackage;
 public final class lzb {
-    public int a;
-    public float b;
-    public float c;
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-    public lzb(float f, float f2, int i) {
-        this.a = i;
-        this.b = f;
-        this.c = f2;
-    }
-
-    public final Object clone() {
-        return new lzb(this.b, this.c, this.a);
+    public lzb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

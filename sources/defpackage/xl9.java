@@ -1,70 +1,50 @@
 package defpackage;
 
-import android.os.CountDownTimer;
+import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Date;
-import org.telegram.tgnet.tl.TL_stories;
-public final class xl9 extends CountDownTimer {
-    public final cm9 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class xl9 extends pja {
+    public final zl9 i2;
+    public final gja[] j2;
+    public final am9 k2;
 
-    public xl9(cm9 cm9Var) {
-        super(Long.MAX_VALUE, 1000L);
-        this.a = cm9Var;
+    public xl9(am9 am9Var, am9 am9Var2, Activity activity, Integer num, zl9 zl9Var, gja[] gjaVarArr) {
+        super(am9Var2, activity, false, num, 2, null);
+        this.k2 = am9Var;
+        this.i2 = zl9Var;
+        this.j2 = gjaVarArr;
     }
 
     @Override
-    public final void onTick(long j) {
-        cm9 cm9Var = this.a;
-        un9 un9Var = cm9Var.m1;
-        ArrayList arrayList = cm9Var.S1;
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
-            if (tL_myBoost.cooldown_until_date > 0) {
-                arrayList2.add(tL_myBoost);
-            }
-            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
-                tL_myBoost.cooldown_until_date = 0;
-            }
-        }
-        if (!arrayList2.isEmpty()) {
-            for (int i2 = 0; i2 < un9Var.getChildCount(); i2++) {
-                View childAt = un9Var.getChildAt(i2);
-                if (childAt instanceof qka) {
-                    qka qkaVar = (qka) childAt;
-                    if (arrayList2.contains(qkaVar.getBoost())) {
-                        q4b q4bVar = qkaVar.e;
-                        ai0 ai0Var = qkaVar.d;
-                        int i3 = qkaVar.N.cooldown_until_date;
-                        if (i3 > 0) {
-                            qkaVar.setSubtitle(uo6.a0(null, null, 2131753549, qka.f((i3 * 1000) - System.currentTimeMillis())));
-                            ai0Var.setAlpha(0.65f);
-                            q4bVar.setAlpha(0.65f);
-                            qkaVar.i(false, 0.3f);
-                        } else {
-                            qkaVar.setSubtitle(uo6.a0(null, null, 2131753616, uo6.D0().n0().format(new Date(qkaVar.N.expires * 1000))));
-                            if (ai0Var.getAlpha() < 1.0f) {
-                                ai0Var.animate().alpha(1.0f).start();
-                                q4bVar.animate().alpha(1.0f).start();
-                                qkaVar.i(true, 1.0f);
-                            } else {
-                                ai0Var.setAlpha(1.0f);
-                                q4bVar.setAlpha(1.0f);
-                                qkaVar.i(false, 1.0f);
-                            }
-                        }
-                    }
-                }
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        if (l != null) {
+            am9 am9Var = this.k2;
+            i = ((e) am9Var).currentAccount;
+            q57 e0 = q57.e0(i);
+            e0.e2("animated_" + l);
+            this.i2.a(true);
+            gja gjaVar = this.j2[0];
+            if (gjaVar != null) {
+                am9Var.n = null;
+                gjaVar.dismiss();
             }
         }
     }
 
     @Override
-    public final void onFinish() {
+    public final void p(zia ziaVar, jm9 jm9Var) {
+        int i;
+        am9 am9Var = this.k2;
+        i = ((e) am9Var).currentAccount;
+        q57.e0(i).e2(jm9Var.f);
+        this.i2.a(true);
+        gja gjaVar = this.j2[0];
+        if (gjaVar != null) {
+            am9Var.n = null;
+            gjaVar.dismiss();
+        }
     }
 }

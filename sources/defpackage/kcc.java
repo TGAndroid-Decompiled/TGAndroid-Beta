@@ -1,128 +1,32 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class kcc {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class kcc extends x9c {
+    public TLRPC.InputGroupCall call;
+    public ArrayList<TLRPC.GroupCallParticipant> participants;
+    public int version;
 
-    public kcc(long j) {
-        g(j);
+    @Override
+    public final String getName() {
+        return "updateGroupCallParticipants";
     }
 
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
-            }
-            this.b = j2 - j;
-            notifyAll();
-        }
-        this.c = j;
-        return j + this.b;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.call = TLRPC.InputGroupCall.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants = Vector.deserialize(inputSerializedData, new dld((byte) 4), z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = swc.a;
-            long g0 = swc.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + g0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            if (Math.abs(j4 - g0) < Math.abs(j5 - g0)) {
-                j = j4;
-            } else {
-                j = j5;
-            }
-        }
-        long j6 = j;
-        String str2 = swc.a;
-        return a(swc.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = swc.a;
-            long g0 = swc.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = g0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            long j5 = ((j3 + 1) * 8589934592L) + j;
-            if (j4 >= g0) {
-                j = j4;
-            } else {
-                j = j5;
-            }
-        }
-        long j6 = j;
-        String str2 = swc.a;
-        return a(swc.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
-    }
-
-    public final synchronized long e() {
-        return this.b;
-    }
-
-    public final synchronized boolean f() {
-        boolean z;
-        if (this.b != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return z;
-    }
-
-    public final synchronized void g(long j) {
-        long j2;
-        this.a = j;
-        if (j == Long.MAX_VALUE) {
-            j2 = 0;
-        } else {
-            j2 = -9223372036854775807L;
-        }
-        this.b = j2;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        boolean z2;
-        if (this.a == 9223372036854775806L) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        tjf.q(z2);
-        if (f()) {
-            return;
-        }
-        if (z) {
-            this.d.set(Long.valueOf(j));
-        } else {
-            while (!f()) {
-                wait();
-            }
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-219423922);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.participants);
+        outputSerializedData.writeInt32(this.version);
     }
 }

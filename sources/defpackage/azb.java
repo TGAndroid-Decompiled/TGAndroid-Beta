@@ -1,32 +1,25 @@
 package defpackage;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class azb implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public interface azb {
+    boolean a();
 
-    public azb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
-    }
+    void c(TextWatcher textWatcher);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                SurfaceTextureHelper.c(surfaceTextureHelper);
-                return;
-            case 1:
-                SurfaceTextureHelper.b(surfaceTextureHelper);
-                return;
-            case 2:
-                SurfaceTextureHelper.a(surfaceTextureHelper);
-                return;
-            default:
-                SurfaceTextureHelper.g(surfaceTextureHelper);
-                return;
-        }
-    }
+    EditTextBoldCursor getEditField();
+
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

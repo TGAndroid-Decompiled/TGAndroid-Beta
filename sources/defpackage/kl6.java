@@ -1,53 +1,53 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class kl6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final k15 b;
+import android.text.TextUtils;
+public final class kl6 extends na {
+    public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    public kl6(List list, k15 k15Var) {
-        list.getClass();
-        this.a = list;
-        this.b = k15Var;
+    public kl6(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
+    public static kl6 b(int i, String str) {
+        return new kl6(4, 0, i, 0, str);
     }
 
-    @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    public static kl6 c(int i, int i2, String str) {
+        return new kl6(3, i, i2, 0, str);
     }
 
-    @Override
-    public final Iterator iterator() {
-        return listIterator();
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new jl6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof kl6) {
+                kl6 kl6Var = (kl6) obj;
+                int i = kl6Var.a;
+                int i2 = this.a;
+                if (i == i2) {
+                    if (i2 != 3 || kl6Var.d == this.d) {
+                        if (i2 != 5 || kl6Var.f == this.f) {
+                            if ((i2 != 3 && i2 != 4) || kl6Var.e == this.e) {
+                                if ((i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) && !TextUtils.equals(kl6Var.c, this.c)) {
+                                    return false;
+                                }
+                                return true;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

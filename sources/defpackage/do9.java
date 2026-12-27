@@ -1,9 +1,10 @@
 package defpackage;
 
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public class do9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
-    }
+import android.view.View;
+public interface do9 {
+    void d(float f, float f2, int i, View view);
+
+    void q(View view, float f, float f2);
+
+    boolean u(View view);
 }

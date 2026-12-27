@@ -1,18 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
-public final class l85 extends nma {
-    public final b95 t2;
+import android.view.View;
+public final class l85 extends geb {
+    public final byte F3 = 1;
+    public final e11 G3;
 
-    public l85(b95 b95Var, Context context, int i, TL_stars.StarGift starGift, long j, g85 g85Var, boolean z, boolean z2) {
-        super(context, i, starGift, null, j, g85Var, z, z2);
-        this.t2 = b95Var;
+    public l85(x85 x85Var, Context context, int i, long j, krd krdVar) {
+        super(context, i, j, krdVar, null);
+        this.G3 = x85Var;
     }
 
     @Override
-    public final b61 V0() {
-        b95 b95Var = this.t2;
-        return new b61(b95Var.c, b95Var.K0);
+    public final int I() {
+        switch (this.F3) {
+            case 1:
+                return ((geb) this.G3).I();
+            default:
+                return super.I();
+        }
+    }
+
+    @Override
+    public final x51 j() {
+        switch (this.F3) {
+            case 0:
+                x85 x85Var = (x85) this.G3;
+                return new x51(x85Var.c, x85Var.K0);
+            default:
+                return super.j();
+        }
+    }
+
+    public l85(geb gebVar, Context context, int i, long j, krd krdVar, View view) {
+        super(context, i, j, krdVar, view);
+        this.G3 = gebVar;
     }
 }

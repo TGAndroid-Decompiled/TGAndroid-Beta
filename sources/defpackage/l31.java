@@ -1,33 +1,36 @@
 package defpackage;
-
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class l31 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public qkd d;
-
+public final class l31 extends p31 {
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        qkd qkdVar = new qkd();
-        this.d = qkdVar;
-        qkdVar.readParams(inputSerializedData, z);
+    public final float a() {
+        return 1.0f;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624148;
+    }
+
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskEraser";
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
+        return "blitWithMaskEraser";
     }
 }

@@ -1,25 +1,36 @@
 package defpackage;
-public final class hl6 {
-    public final Object a;
-    public l61 b = new l61();
-    public boolean c;
-    public boolean d;
 
-    public hl6(Object obj) {
-        this.a = obj;
+import java.io.Serializable;
+import java.util.AbstractSequentialList;
+import java.util.List;
+import java.util.ListIterator;
+public final class hl6 extends AbstractSequentialList implements Serializable {
+    public final List a;
+    public final g15 b;
+
+    public hl6(List list, g15 g15Var) {
+        list.getClass();
+        this.a = list;
+        this.b = g15Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hl6.class == obj.getClass()) {
-            return this.a.equals(((hl6) obj).a);
-        }
-        return false;
+    @Override
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new fl6(this, this.a.listIterator(i), (byte) 1);
+    }
+
+    @Override
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
     }
 }

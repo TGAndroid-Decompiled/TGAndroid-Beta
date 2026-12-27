@@ -1,13 +1,33 @@
 package defpackage;
-public final class zl extends c2 implements g23 {
-    private volatile Object _preHandler;
 
-    public zl() {
-        super(zt7.a);
-        this._preHandler = this;
+import android.app.Notification;
+import android.app.PictureInPictureParams;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.FilesMigrationService;
+public abstract class zl {
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    public final void d(java.lang.Throwable r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl.d(java.lang.Throwable):void");
+    public static Notification.Builder b(FilesMigrationService filesMigrationService, String str) {
+        return new Notification.Builder(filesMigrationService, str);
+    }
+
+    public static PictureInPictureParams.Builder c() {
+        return new PictureInPictureParams.Builder();
+    }
+
+    public static SurfaceTexture d() {
+        return new SurfaceTexture(false);
+    }
+
+    public static void e() {
+    }
+
+    public static void f() {
+    }
+
+    public static void g() {
     }
 }

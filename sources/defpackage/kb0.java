@@ -1,52 +1,80 @@
 package defpackage;
-public final class kb0 {
-    public int a;
-    public String b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
-    public int g;
-    public String h;
-    public String i;
-    public byte j;
+
+import java.util.Collections;
+import java.util.List;
+public final class kb0 implements lz {
+    public byte a;
+    public long b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
 
     public final lb0 a() {
         String str;
-        String str2;
-        String str3;
-        if (this.j == 63 && (str = this.b) != null && (str2 = this.h) != null && (str3 = this.i) != null) {
-            return new lb0(this.a, str, this.c, this.d, this.e, this.f, this.g, str2, str3);
+        nb0 nb0Var;
+        xb0 xb0Var;
+        if (this.a == 1 && (str = (String) this.c) != null && (nb0Var = (nb0) this.d) != null && (xb0Var = (xb0) this.e) != null) {
+            return new lb0(this.b, str, nb0Var, xb0Var, (yb0) this.f, (cc0) this.g);
         }
         StringBuilder sb = new StringBuilder();
-        if ((this.j & 1) == 0) {
-            sb.append(" arch");
+        if ((this.a & 1) == 0) {
+            sb.append(" timestamp");
         }
-        if (this.b == null) {
-            sb.append(" model");
+        if (((String) this.c) == null) {
+            sb.append(" type");
         }
-        if ((this.j & 2) == 0) {
-            sb.append(" cores");
+        if (((nb0) this.d) == null) {
+            sb.append(" app");
         }
-        if ((this.j & 4) == 0) {
-            sb.append(" ram");
+        if (((xb0) this.e) == null) {
+            sb.append(" device");
         }
-        if ((this.j & 8) == 0) {
-            sb.append(" diskSpace");
-        }
-        if ((this.j & 16) == 0) {
-            sb.append(" simulator");
-        }
-        if ((this.j & 32) == 0) {
-            sb.append(" state");
-        }
-        if (this.h == null) {
-            sb.append(" manufacturer");
-        }
-        if (this.i == null) {
-            sb.append(" modelClass");
-        }
-        qac.g(yw2.o("Missing required properties:", sb));
+        dld.b(sw2.o("Missing required properties:", sb));
         return null;
+    }
+
+    @Override
+    public final int b(x50 x50Var) {
+        if (this.a == 2) {
+            long j = this.b / 1000;
+            x50Var.a = ghe.b0(Math.min(((td4) this.f).j(), j), j);
+        }
+        return this.a;
+    }
+
+    @Override
+    public final x06 e() {
+        jr jrVar = new jr(4);
+        ta7 ta7Var = (ta7) this.e;
+        String str = (String) ta7Var.c;
+        if (str != null) {
+            jrVar.x(1, str);
+        }
+        String str2 = (String) ta7Var.d;
+        if (str2 != null) {
+            jrVar.x(2, str2);
+        }
+        return jrVar.e(true);
+    }
+
+    @Override
+    public final void release() {
+        ((td4) this.f).h1();
+        this.a = (byte) 0;
+    }
+
+    @Override
+    public final void start() {
+        td4 td4Var = (td4) this.f;
+        kj0 d = ((vh3) this.g).d(((l14) this.d).a);
+        td4Var.B1();
+        List singletonList = Collections.singletonList(d);
+        td4Var.B1();
+        td4Var.B1();
+        td4Var.p1(-1, -9223372036854775807L, singletonList, true);
+        td4Var.d();
+        this.a = (byte) 1;
     }
 }

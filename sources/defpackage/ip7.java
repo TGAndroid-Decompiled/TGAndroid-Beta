@@ -1,70 +1,56 @@
 package defpackage;
+public final class ip7 implements a38 {
+    public final int a;
+    public final byte b;
+    public final int c;
+    public final long d;
+    public final zp7 e;
+    public final kq7 f;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-public final class ip7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
-
-    public ip7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public ip7(kq7 kq7Var, int i, int i2, int i3, long j, zp7 zp7Var) {
+        this.f = kq7Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = zp7Var;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) cq7.w1(k5Var.a).W.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
-    }
-
-    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = cq7.A5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = cq7.A5;
-            if ((i & 1024) > 0) {
-                return true;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = e38.H;
+        zp7 zp7Var = this.e;
+        int i4 = this.a;
+        kq7 kq7Var = this.f;
+        int i5 = e38.G;
+        if (i == i5 && ((Integer) objArr[0]).intValue() == i4) {
+            int intValue = ((Integer) objArr[1]).intValue();
+            boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
+            boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
+            int intValue2 = ((Integer) objArr[4]).intValue();
+            byte b = this.b;
+            if (intValue < b / 2 && !booleanValue2 && booleanValue) {
+                int i6 = this.c;
+                long j = this.d;
+                if (i6 != 0) {
+                    kq7Var.m3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+                    return;
+                } else {
+                    kq7Var.m3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+                    return;
+                }
             }
-            return false;
+            kq7Var.getNotificationCenter().n(this, i5);
+            kq7Var.getNotificationCenter().n(this, i3);
+            if (zp7Var != null) {
+                zp7Var.b();
+            }
+        } else if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
+            kq7Var.getNotificationCenter().n(this, i5);
+            kq7Var.getNotificationCenter().n(this, i3);
+            if (zp7Var != null) {
+                zp7Var.a();
+            }
         }
-        return false;
     }
 }

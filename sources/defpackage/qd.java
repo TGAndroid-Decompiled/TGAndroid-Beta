@@ -20,12 +20,12 @@ public final class qd {
     public float[] F;
     public int G;
     public long I;
-    public final c02 a;
+    public final xz1 a;
     public boolean b;
     public boolean c;
     public boolean d;
-    public final io e;
-    public final io f;
+    public final go e;
+    public final go f;
     public long g;
     public LinearGradient r;
     public SweepGradient s;
@@ -59,19 +59,19 @@ public final class qd {
     public final float[] P = new float[5];
     public final ArrayList Q = new ArrayList();
 
-    public qd(c02 c02Var) {
-        this.a = c02Var;
+    public qd(xz1 xz1Var) {
+        this.a = xz1Var;
         Random random = new Random(31249L);
         float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
         for (int i = 0; i < 5; i++) {
             this.L[i] = random.nextFloat() * 2.0f;
-            this.M[i] = k09.f(random, 0.55f, 0.75f);
-            this.N[i] = fArr[i] * cn.M(random.nextInt(5) + 9);
-            this.O[i] = cn.M((random.nextFloat() * 1.4f) + 1.6f);
-            this.P[i] = cn.M(random.nextInt(6) + 6);
+            this.M[i] = g19.f(random, 0.55f, 0.75f);
+            this.N[i] = fArr[i] * an.M(random.nextInt(5) + 9);
+            this.O[i] = an.M((random.nextFloat() * 1.4f) + 1.6f);
+            this.P[i] = an.M(random.nextInt(6) + 6);
         }
-        this.e = new io(c02Var, 0L, 420L, k93.h);
-        this.f = new io(c02Var, 0L, 360L, k93.g);
+        this.e = new go(xz1Var, 0L, 420L, d93.h);
+        this.f = new go(xz1Var, 0L, 360L, d93.g);
         this.i.moveTo(0.0f, -1.0f);
         this.i.quadTo(0.2f, -0.2f, 1.0f, 0.0f);
         this.i.quadTo(0.2f, 0.2f, 0.0f, 1.0f);
@@ -100,8 +100,8 @@ public final class qd {
         SweepGradient sweepGradient = new SweepGradient(0.0f, 0.0f, new int[]{9497855, 9497855, -1935871745, -421988097, -1}, new float[]{0.0f, 0.55f, 0.8f, 0.95f, 1.0f});
         this.s = sweepGradient;
         this.k.setShader(sweepGradient);
-        int f2 = mr2.f(0.55f, i, -6297345) & 16777215;
-        this.n.setShader(new RadialGradient(0.0f, 0.0f, f + cn.M(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - cn.M(1.0f)) / (cn.M(4.0f) + f), (cn.M(0.5f) + f) / (f + cn.M(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
+        int f2 = gr2.f(0.55f, i, -6297345) & 16777215;
+        this.n.setShader(new RadialGradient(0.0f, 0.0f, f + an.M(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - an.M(1.0f)) / (an.M(4.0f) + f), (an.M(0.5f) + f) / (f + an.M(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
     }
 
     public final void b(android.graphics.Canvas r56, android.graphics.RectF r57, int r58, int r59) {
@@ -141,8 +141,8 @@ public final class qd {
             int floor = (int) Math.floor(f8);
             float f9 = f8 - floor;
             float f10 = ((((104729 * i2) + (floor * 7919)) & 1023) / 1023.0f) - 0.5f;
-            float M = (cn.M(3.0f) * f10) + this.N[i2];
-            float y = y50.y(f9, height, 2.1f, 1.05f * f5);
+            float M = (an.M(3.0f) * f10) + this.N[i2];
+            float y = w50.y(f9, height, 2.1f, 1.05f * f5);
             float f11 = (y * (-0.848f)) - (M * 0.53f);
             float f12 = (M * (-0.848f)) + (y * 0.53f);
             float sin = ((float) Math.sin(f9 * 3.141592653589793d)) * e * 0.5f;
@@ -151,7 +151,7 @@ public final class qd {
                 f2 = f6;
                 f3 = f7;
             } else {
-                float A = bxb.A(f10, 0.3f, f6, this.O[i2]);
+                float A = ayb.A(f10, 0.3f, f6, this.O[i2]);
                 float f13 = this.P[i2];
                 int i3 = 0;
                 while (i3 < 4) {
@@ -161,7 +161,7 @@ public final class qd {
                     float f16 = f6;
                     float f17 = f16 - f14;
                     float f18 = f7;
-                    float max = Math.max(cn.M(0.5f), A * 0.55f * f17);
+                    float max = Math.max(an.M(0.5f), A * 0.55f * f17);
                     Paint paint2 = this.m;
                     paint2.setStrokeWidth(max);
                     paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), 255, 255, 255));

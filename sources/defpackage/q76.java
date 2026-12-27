@@ -1,25 +1,22 @@
 package defpackage;
-public final class q76 extends wtc {
-    public final Object b;
-    public boolean c;
 
-    public q76(Object obj) {
-        super((byte) 0);
-        this.b = obj;
-    }
+import java.util.regex.Pattern;
+public final class q76 extends c26 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
     @Override
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.c) {
-            this.c = true;
-            return this.b;
+    public final ew6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        bf5.n();
-        return null;
+        ?? ew6Var = new ew6();
+        ew6Var.g = sw2.n(2, 2, a);
+        return ew6Var;
+    }
+
+    @Override
+    public final char c() {
+        return '$';
     }
 }

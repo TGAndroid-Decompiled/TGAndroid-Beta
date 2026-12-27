@@ -1,31 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class pcd extends xrc {
-    public static final int b = 0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class pcd extends TLMethod {
+    public int offer_msg_id;
 
-    static {
-        xrc.h(new xrc());
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return roc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        ((qcd) view).a(yrcVar.k, yrcVar.m, yrcVar.n);
+    public final String getName() {
+        return "payments.acceptStarGiftOnchainOffer";
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new qcd(context, z6cVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-71655714);
+        outputSerializedData.writeInt32(this.offer_msg_id);
     }
 }

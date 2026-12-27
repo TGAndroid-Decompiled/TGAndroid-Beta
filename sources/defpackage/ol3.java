@@ -1,53 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ProfileActivity;
-public final class ol3 extends tnb {
-    public final la7 M;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ol3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vl3 b;
 
-    public ol3(Context context, long j, la7 la7Var) {
-        super(context);
-        this.M = la7Var;
-        this.a = new RectF();
-        this.f = 0.0f;
-        jp jpVar = new jp(false, true, true);
-        this.r = jpVar;
-        jp jpVar2 = new jp(false, true, false);
-        this.s = jpVar2;
-        jpVar.setCallback(this);
-        jpVar2.setCallback(this);
-        this.n = Long.valueOf(j);
-        le0 le0Var = new le0((z6c) null);
-        le0Var.p = 1.5f;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.h = imageReceiver;
-        imageReceiver.o0(this);
-        if (j == Long.MAX_VALUE) {
-            this.w = uo6.M0(2131752590, null);
-            le0Var.f(14);
-            imageReceiver.T(null, le0Var, null);
-            return;
-        }
-        String G = im3.G(imageReceiver, le0Var, cq7.w1(yuc.w0).f2(j));
-        this.w = G;
-        this.w = s24.m(G, null, false, null, 0);
+    public ol3(vl3 vl3Var, byte b) {
+        this.a = b;
+        this.b = vl3Var;
     }
 
     @Override
-    public final void b() {
-        la7 la7Var = this.M;
-        ba1 ba1Var = (ba1) la7Var.c;
-        ba1Var.d0.dismiss();
-        Bundle bundle = new Bundle();
-        long j = ((u91) la7Var.b).a;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        vl3 vl3Var = this.b;
+        switch (b) {
+            case 0:
+                vl3Var.Z3 = 1.0f;
+                vl3Var.c4 = null;
+                vl3Var.d4 = null;
+                vl3Var.e4 = null;
+                vl3Var.invalidate();
+                return;
+            case 1:
+                vl3Var.a4 = 1.0f;
+                vl3Var.invalidate();
+                return;
+            default:
+                boolean z = vl3Var.W2;
+                if (vl3Var.U2) {
+                    i = 2;
+                } else {
+                    i = 0;
+                }
+                int i3 = (z ? 1 : 0) + i;
+                if (vl3Var.V2) {
+                    i2 = 4;
+                } else {
+                    i2 = 0;
+                }
+                int i4 = i3 + i2;
+                int i5 = vl3Var.z4;
+                if (i5 != i4) {
+                    vl3Var.B(i5, i4);
+                } else {
+                    vl3Var.D4 = false;
+                    vl3Var.B4 = i5;
+                }
+                vl3Var.invalidate();
+                return;
         }
-        ba1Var.presentFragment(new ProfileActivity(bundle, null));
     }
 }

@@ -1,8 +1,16 @@
 package defpackage;
-public final class vtd {
-    public final la7 a;
 
-    public vtd(la7 la7Var) {
-        this.a = la7Var;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class vtd extends p7 {
+    @Override
+    public final void h() {
+    }
+
+    @Override
+    public final void i() {
+    }
+
+    @Override
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
     }
 }

@@ -1,47 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class n64 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class n64 extends FrameLayout {
+    public final j94 a;
 
-    public n64(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    public n64(j94 j94Var, Context context) {
+        super(context);
+        this.a = j94Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((n94) obj).O(false, z2, z);
-                return;
-            case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                return;
-            case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
-                return;
-            case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
-                return;
-            case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((vwc) obj, z2, z);
-                return;
-            default:
-                ((f5b) ((sad) obj).c).g(z2, z);
-                return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        j94 j94Var = this.a;
+        q64 q64Var = j94Var.s0;
+        if (view == j94Var.l0) {
+            canvas.save();
+            canvas.clipRect(0.0f, q64Var.getY() + q64Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
+        return super.drawChild(canvas, view, j);
     }
 }

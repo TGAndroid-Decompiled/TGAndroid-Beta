@@ -1,197 +1,211 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import j$.util.Collection;
-import j$.util.function.Predicate$CC;
-import j$.util.stream.Collectors;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Predicate;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tlgen.TLMethod_phone_getGroupCall;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class xn5 {
-    public static void a(ef efVar, j31 j31Var, TLObject tLObject, final int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
-        ConferenceCall conferenceCall;
-        TLRPC.GroupCall groupCall;
-        LaunchActivity launchActivity;
-        if (efVar != null) {
-            efVar.dismiss();
-        }
-        if (j31Var != null) {
-            j31Var.b();
-        }
-        if (tLObject instanceof TL_phone.groupCall) {
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-            cq7.w1(i).p4(groupcall.users, false);
-            cq7.w1(i).i4(groupcall.chats, false);
-            if (VoIPService.getSharedInstance() != null && (conferenceCall = VoIPService.getSharedInstance().conference) != null && (groupCall = conferenceCall.groupCall) != null && groupcall.call.id == groupCall.id && (launchActivity = LaunchActivity.N1) != null) {
-                ul5.O0(launchActivity, k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
-                return;
-            }
-            ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
-            ab3 ab3Var = new ab3();
-            h01 h01Var = new h01(1, (z6c) ab3Var, (Context) activity, false);
-            h01Var.E();
-            LinearLayout m = pl4.m(activity, 1);
-            m.setPadding(cn.M(14.0f), 0, cn.M(14.0f), cn.M(8.0f));
-            FrameLayout frameLayout = new FrameLayout(activity);
-            int M = cn.M(80.0f);
-            int i2 = d7c.xi;
-            ShapeDrawable I = d7c.I(M, d7c.u0(i2, ab3Var));
-            b8c M2 = f8c.M(i2);
-            frameLayout.setBackground(I);
-            f8c.j(frameLayout, I, M2, null, ab3Var);
-            ImageView imageView = new ImageView(activity);
-            imageView.setImageResource(2131231097);
-            frameLayout.addView(imageView, eff.e(56, 56, 17));
-            m.addView(frameLayout, eff.t(80, 80, 1, 2, 21, 2, 13));
-            int i3 = d7c.A6;
-            tj6 a = eof.a(activity, 20.0f, i3, true, ab3Var);
-            a.setText(uo6.M0(2131749104, null));
-            a.setGravity(17);
-            m.addView(a, eff.t(-1, -2, 1, 2, 0, 2, 4));
-            List list = (List) Collection.EL.stream(arrayList).map(new m20((byte) 9)).filter(new Predicate() {
-                public final Predicate and(Predicate predicate) {
-                    return Predicate$CC.$default$and(this, predicate);
-                }
+import java.util.HashSet;
+public abstract class xn5 extends FrameLayout implements hrd {
+    public i5b a;
+    public i5b b;
+    public ImageView c;
+    public ImageView d;
+    public byte e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public Paint r;
 
-                public final Predicate negate() {
-                    return Predicate$CC.$default$negate(this);
-                }
+    public final void a(int i, int i2) {
+        i5b i5bVar = this.a;
+        qsd.q(i5bVar);
+        ImageView imageView = this.c;
+        qsd.q(imageView);
+        i5bVar.setTextColor(i2);
+        i5bVar.setTag(null);
+        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        imageView.setTag(null);
+    }
 
-                public final Predicate or(Predicate predicate) {
-                    return Predicate$CC.$default$or(this, predicate);
-                }
+    public final void b(int i, String str, boolean z) {
+        this.a.l(str, false);
+        i5b i5bVar = this.b;
+        i5bVar.l(null, false);
+        ImageView imageView = this.c;
+        imageView.setImageResource(i);
+        imageView.setVisibility(0);
+        i5bVar.setVisibility(8);
+        this.d.setVisibility(8);
+        imageView.setPadding(0, an.M(7.0f), 0, 0);
+        this.f = z;
+        setWillNotDraw(!z);
+    }
 
-                @Override
-                public final boolean test(Object obj) {
-                    Long l = (Long) obj;
-                    if (l.longValue() != yuc.h(i).e() && l.longValue() != 0) {
-                        return true;
-                    }
-                    return false;
-                }
-            }).collect(Collectors.toList());
-            boolean isEmpty = list.isEmpty();
-            tj6 a2 = eof.a(activity, 14.0f, i3, false, ab3Var);
-            a2.setText(cn.W2(uo6.M0(2131749110, null)));
-            a2.setGravity(17);
-            a2.setMaxWidth(ss5.a(a2.getText(), a2.getPaint()));
-            m.addView(a2, eff.t(-1, -2, 1, 2, 0, 2, 23));
-            if (!isEmpty) {
-                View view = new View(activity);
-                view.setBackgroundColor(-14012362);
-                m.addView(view, eff.n(0.66f, -1, 7, 0, 0, 0, 0));
-                df0 df0Var = new df0(activity, false);
-                df0Var.setCentered(true);
-                df0Var.setSize(cn.M(38.0f));
-                int min = Math.min(3, list.size());
-                df0Var.setCount(min);
-                for (int i4 = 0; i4 < min; i4++) {
-                    df0Var.b(i4, i, cq7.w1(i).b2((Long) list.get(i4)));
-                }
-                df0Var.a(false);
-                m.addView(df0Var, eff.k(2.0f, 11.0f, 5.0f, 0.0f, -1, 58));
-                tj6 a3 = eof.a(activity, 14.0f, d7c.A6, false, ab3Var);
-                a3.setGravity(17);
-                if (list.size() == 1) {
-                    a3.setText(cn.W2(uo6.a0(null, null, 2131749106, im3.r(i, ((Long) list.get(0)).longValue()))));
-                } else if (list.size() == 2) {
-                    a3.setText(cn.W2(uo6.a0(null, null, 2131749105, im3.r(i, ((Long) list.get(0)).longValue()), im3.r(i, ((Long) list.get(1)).longValue()))));
+    public i5b getTextView() {
+        return this.a;
+    }
+
+    public ImageView getValueImageView() {
+        return this.d;
+    }
+
+    public i5b getValueTextView() {
+        return this.b;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float M;
+        int i;
+        ImageView imageView = this.c;
+        if (this.f) {
+            float f2 = 20.0f;
+            if (qo6.a0) {
+                M = 0.0f;
+            } else {
+                if (imageView.getVisibility() == 0) {
+                    f = 68.0f;
                 } else {
-                    a3.setText(cn.W2(uo6.K("GroupCallLinkText2Many", arrayList.size() - 2, ',', im3.r(i, ((Long) list.get(0)).longValue()), im3.r(i, ((Long) list.get(1)).longValue()))));
+                    f = 20.0f;
                 }
-                a3.setMaxWidth(ss5.a(a3.getText(), a3.getPaint()));
-                m.addView(a3, eff.t(-1, -2, 1, 2, 0, 2, 25));
+                M = an.M(f);
             }
-            LinearLayout linearLayout = new LinearLayout(activity);
-            linearLayout.setPadding(cn.M(12.0f), cn.M(8.0f), cn.M(12.0f), cn.M(8.0f));
-            linearLayout.setClipToPadding(false);
-            linearLayout.setOrientation(0);
-            int i5 = d7c.c6;
-            k3a W = d7c.W(d7c.u0(i5, ab3Var), 20, 20);
-            b8c M3 = f8c.M(i5);
-            linearLayout.setBackground(W);
-            f8c.j(linearLayout, W, null, M3, ab3Var);
-            dl2 dl2Var = new dl2(24, ab3Var, activity);
-            dl2Var.b(d7c.b7, d7c.d7, d7c.e7);
-            dl2Var.setDrawUnchecked(true);
-            dl2Var.a(cq7.g1().getBoolean("callmiconstart", true), false);
-            dl2Var.setDrawBackgroundAsArc(10);
-            linearLayout.addView(dl2Var, eff.t(26, 26, 16, 0, 0, 0, 0));
-            TextView textView = new TextView(activity);
-            f8c.X(textView, d7c.d5, ab3Var);
-            yw2.q(14.0f, 1, 2131749111, textView, null);
-            linearLayout.addView(textView, eff.t(-2, -2, 16, 9, 0, 0, 0));
-            m.addView(linearLayout, eff.t(-2, 38, 1, 0, 4, 0, 12));
-            slf.b(linearLayout, 0.025f, 1.5f);
-            linearLayout.setOnClickListener(new w75(dl2Var, (byte) 7));
-            d81 d81Var = new d81(ab3Var, activity, true);
-            d81Var.setRoundRadius(24);
-            d81Var.i(uo6.M0(2131749112, null), false, true);
-            m.addView(d81Var, eff.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 48));
-            h01Var.Q = m;
-            d81Var.setOnClickListener(new tg2(h01Var, activity, dl2Var, i, tL_inputGroupCallSlug, (byte) 2));
-            h01Var.E();
-            h01Var.show();
-        } else if (tL_error != null) {
-            if ("GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    yw2.v(null, 2131748540, b61.b0(T), 2131624012, 36);
-                    return;
+            float f3 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (qo6.a0) {
+                if (imageView.getVisibility() == 0) {
+                    f2 = 68.0f;
                 }
-                return;
+                i = an.M(f2);
+            } else {
+                i = 0;
             }
-            e T2 = LaunchActivity.T();
-            if (T2 != null) {
-                b61.b0(T2).g0(tL_error, false);
-            }
+            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
         }
     }
 
-    public static void b(Activity activity, int i, String str, j31 j31Var) {
-        ef efVar;
-        ConferenceCall conferenceCall;
-        LaunchActivity launchActivity;
-        TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug = new TLRPC.TL_inputGroupCallSlug();
-        tL_inputGroupCallSlug.slug = str;
-        if (VoIPService.getSharedInstance() != null && (conferenceCall = VoIPService.getSharedInstance().conference) != null) {
-            TLRPC.InputGroupCall inputGroupCall = conferenceCall.inputGroupCall;
-            if ((inputGroupCall instanceof TLRPC.TL_inputGroupCallSlug) && TextUtils.equals(inputGroupCall.slug, tL_inputGroupCallSlug.slug) && (launchActivity = LaunchActivity.N1) != null) {
-                ul5.O0(launchActivity, k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        CharSequence text = this.a.getText();
+        if (!TextUtils.isEmpty(text)) {
+            CharSequence text2 = this.b.getText();
+            if (!TextUtils.isEmpty(text2)) {
+                accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
                 return;
             }
+            accessibilityNodeInfo.setText(text);
         }
-        if (j31Var == null) {
-            ef efVar2 = new ef(3, null, activity);
-            efVar2.r(300L);
-            efVar = efVar2;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        float f;
+        int M;
+        int measuredWidth;
+        int measuredWidth2;
+        float f2;
+        byte b = this.n;
+        byte b2 = this.e;
+        i5b i5bVar = this.a;
+        ImageView imageView = this.d;
+        ImageView imageView2 = this.c;
+        int i6 = i4 - i2;
+        int i7 = i3 - i;
+        i5b i5bVar2 = this.b;
+        int textHeight = (i6 - i5bVar2.getTextHeight()) / 2;
+        if (qo6.a0) {
+            i5 = an.M(b2);
         } else {
-            efVar = null;
+            i5 = 0;
         }
-        TLMethod_phone_getGroupCall tLMethod_phone_getGroupCall = new TLMethod_phone_getGroupCall();
-        tLMethod_phone_getGroupCall.call = tL_inputGroupCallSlug;
-        tLMethod_phone_getGroupCall.limit = 10;
-        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_getGroupCall, new zw0(efVar, j31Var, i, activity, tL_inputGroupCallSlug, (byte) 4));
-        if (j31Var != null) {
-            j31Var.b = new wx2(i, sendRequest, (byte) 4);
-            j31Var.d();
+        i5bVar2.layout(i5, textHeight, i5bVar2.getMeasuredWidth() + i5, i5bVar2.getMeasuredHeight() + textHeight);
+        int textHeight2 = (i6 - i5bVar.getTextHeight()) / 2;
+        if (qo6.a0) {
+            int measuredWidth3 = getMeasuredWidth() - i5bVar.getMeasuredWidth();
+            if (imageView2.getVisibility() == 0) {
+                f2 = this.h;
+            } else {
+                f2 = b2;
+            }
+            M = measuredWidth3 - an.M(f2);
+        } else {
+            if (imageView2.getVisibility() == 0) {
+                f = this.h;
+            } else {
+                f = b2;
+            }
+            M = an.M(f);
         }
+        i5bVar.layout(M, textHeight2, i5bVar.getMeasuredWidth() + M, i5bVar.getMeasuredHeight() + textHeight2);
+        if (imageView2.getVisibility() == 0) {
+            int M2 = an.M(5.0f);
+            if (!qo6.a0) {
+                measuredWidth2 = an.M(b);
+            } else {
+                measuredWidth2 = (i7 - imageView2.getMeasuredWidth()) - an.M(b);
+            }
+            imageView2.layout(measuredWidth2, M2, imageView2.getMeasuredWidth() + measuredWidth2, imageView2.getMeasuredHeight() + M2);
+        }
+        if (imageView.getVisibility() == 0) {
+            int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
+            if (qo6.a0) {
+                measuredWidth = an.M(23.0f);
+            } else {
+                measuredWidth = (i7 - imageView.getMeasuredWidth()) - an.M(23.0f);
+            }
+            imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
+        }
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        ImageView imageView = this.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = an.M(48.0f);
+        i5b i5bVar = this.b;
+        byte b = this.e;
+        i5bVar.measure(g19.g(b, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - an.M(b + 71)) - i5bVar.getTextWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(20.0f), 1073741824));
+        ImageView imageView2 = this.c;
+        if (imageView2.getVisibility() == 0) {
+            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
+        }
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
+        }
+        setMeasuredDimension(size, an.M(50.0f) + (this.f ? 1 : 0));
+    }
+
+    public void setOffsetFromImage(int i) {
+        this.h = i;
+    }
+
+    public void setTextColor(int i) {
+        i5b i5bVar = this.a;
+        qsd.q(i5bVar);
+        i5bVar.setTextColor(i);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.r.setColor(ord.v0(null, ord.Pg, false));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

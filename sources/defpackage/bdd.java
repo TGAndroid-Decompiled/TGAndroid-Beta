@@ -1,26 +1,26 @@
 package defpackage;
-public final class bdd implements Runnable {
-    public final byte a;
-    public final edd b;
 
-    public bdd(edd eddVar, byte b) {
-        this.a = b;
-        this.b = eddVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bdd extends TLMethod {
+    public t4c stargift;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        edd eddVar = this.b;
-        switch (b) {
-            case 0:
-                eddVar.performClick();
-                return;
-            default:
-                eddVar.h.invalidate();
-                eddVar.n.invalidate();
-                eddVar.e.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "payments.convertStarGift";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1958676331);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

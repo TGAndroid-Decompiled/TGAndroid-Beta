@@ -1,26 +1,27 @@
 package defpackage;
-public final class hxd extends m6g {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class hxd implements Runnable {
+    public final byte a;
+    public final nxd b;
 
-    public hxd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public hxd(nxd nxdVar, byte b) {
+        this.a = b;
+        this.b = nxdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        yvf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void run() {
+        byte b = this.a;
+        nxd nxdVar = this.b;
+        switch (b) {
+            case 0:
+                nxdVar.b(false);
+                return;
+            case 1:
+                nxdVar.c();
+                return;
+            default:
+                nxdVar.b(false);
+                return;
+        }
     }
 }

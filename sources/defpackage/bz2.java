@@ -1,59 +1,44 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
-public final class bz2 implements Runnable {
-    public final byte a;
-    public final ContactsActivity b;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class bz2 implements TextWatcher {
+    public final EditTextBoldCursor a;
 
-    public bz2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public bz2(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 
     @Override
-    public final void run() {
-        float f;
-        int i;
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                contactsActivity.i0 = null;
-                return;
-            default:
-                gg4 gg4Var = contactsActivity.a;
-                if (contactsActivity.r) {
-                    f = 0.0f;
-                } else {
-                    f = 1.0f;
+    public final void afterTextChanged(Editable editable) {
+        try {
+            String obj = editable.toString();
+            if (!obj.isEmpty()) {
+                int intValue = Utilities.z(obj).intValue();
+                EditTextBoldCursor editTextBoldCursor = this.a;
+                if (intValue < 0) {
+                    editTextBoldCursor.setText("0");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (intValue > 300) {
+                    editTextBoldCursor.setText("300");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (!obj.equals(String.valueOf(intValue))) {
+                    editTextBoldCursor.setText(String.valueOf(intValue));
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 }
-                gg4Var.c(f);
-                fz2 fz2Var = contactsActivity.b;
-                float f2 = gg4Var.f;
-                ArrayList arrayList = fz2Var.R;
-                fz2Var.P = f2;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((vf6) arrayList.get(i2)).setLetterProgress(f2);
-                }
-                fz2 fz2Var2 = contactsActivity.b;
-                if (contactsActivity.r) {
-                    i = 1;
-                } else {
-                    i = 2;
-                }
-                fz2Var2.Y(i, false);
-                contactsActivity.d.B0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(k93.h).withEndAction(new bz2(contactsActivity, (byte) 0));
-                contactsActivity.i0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    gg4Var.e = (byte) 80;
-                    gg4Var.a(1.0f);
-                    return;
-                }
-                return;
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

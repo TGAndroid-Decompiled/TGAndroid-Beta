@@ -1,20 +1,23 @@
 package defpackage;
-public final class dcc extends nba implements Runnable {
-    public final long f;
 
-    public dcc(long j, v13 v13Var) {
-        super(v13Var, v13Var.getContext());
-        this.f = j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class dcc extends x9c {
+    public i3c settings;
+
+    @Override
+    public final String getName() {
+        return "updateForYouSettings";
     }
 
     @Override
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.settings = i3c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void run() {
-        p5f.b(this.d);
-        i(new ccc("Timed out waiting for " + this.f + " ms", this));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1239997010);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

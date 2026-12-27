@@ -1,35 +1,127 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class oee extends c4 {
-    public static final Parcelable.Creator<oee> CREATOR = new yge((byte) 15);
-    public final long a;
-    public final vq5[] b;
-    public final int c;
-    public final boolean d;
+import sun.misc.Unsafe;
+public final class oee extends qee {
+    public final byte b;
 
-    public oee(long j, vq5[] vq5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = vq5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
-        } else {
-            this.c = -1;
+    public oee(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (ree.g) {
+                    return ree.e(j, obj);
+                }
+                if (((byte) ((ree.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (ree.g) {
+                    return ree.e(j, obj);
+                }
+                if (((byte) ((ree.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
         }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        nlf.o(parcel, 3, this.b, i);
-        nlf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        nlf.s(parcel, r);
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (ree.g) {
+                    ree.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ree.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (ree.g) {
+                    ree.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    ree.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (ree.g) {
+                    ree.k(j, obj, b);
+                    return;
+                } else {
+                    ree.l(j, obj, b);
+                    return;
+                }
+            default:
+                if (ree.g) {
+                    ree.k(j, obj, b);
+                    return;
+                } else {
+                    ree.l(j, obj, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        byte b = this.b;
+        return false;
     }
 }

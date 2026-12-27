@@ -1,50 +1,66 @@
 package defpackage;
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public abstract class bi9 {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
-    public static final LinearInterpolator b;
-    public static final ai9 c;
-    public static final ai9 d;
-    public static final ai9 e;
-    public static final ai9 f;
-    public static final ai9 g;
-    public static final ai9 h;
-    public static final ai9 i;
-    public static final ai9 j;
-    public static final ai9 k;
-    public static final ai9 l;
-    public static final ai9 m;
-    public static final ai9 n;
-    public static final ai9 o;
-    public static final ai9 p;
-    public static final ai9 q;
-    public static final ai9 r;
-    public static final ai9 s;
-    public static final ai9 t;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+public final class bi9 extends InputStream {
+    public int a;
+    public int b;
+    public final di9 c;
 
-    static {
-        LinearInterpolator linearInterpolator = new LinearInterpolator();
-        b = linearInterpolator;
-        c = ci9.j(new DecelerateInterpolator(), 0, 240, 240, false);
-        d = ci9.j(linearInterpolator, 0, 240, 240, false);
-        e = ci9.j(new DecelerateInterpolator(), 220, 240, 240, false);
-        f = ci9.j(new k93(0.7f, -0.6f, 0.4f, 1.0f), 0, 200, 560, false);
-        g = ci9.j(new k93(0.7f, -0.6f, 0.4f, 1.0f), 200, 400, 560, true);
-        h = ci9.j(new DecelerateInterpolator(), 0, 150, 560, false);
-        i = ci9.j(new DecelerateInterpolator(), 210, 425, 560, false);
-        k93 k93Var = k93.h;
-        j = ci9.j(k93Var, 0, 320, 560, false);
-        k = ci9.j(k93Var, 40, 320, 560, false);
-        l = ci9.j(new DecelerateInterpolator(), 0, 250, 560, false);
-        m = ci9.j(k93Var, 0, 460, 560, false);
-        n = ci9.j(k93Var, 0, 325, 560, false);
-        o = ci9.j(new DecelerateInterpolator(), 150, 250, 560, false);
-        p = ci9.j(new DecelerateInterpolator(), 200, 480, 560, false);
-        q = ci9.j(k93Var, 60, 320, 560, false);
-        r = ci9.j(k93Var, 90, 380, 560, false);
-        s = ci9.j(k93Var, 110, 440, 560, false);
-        t = ci9.j(new DecelerateInterpolator(), 200, 460, 560, false);
+    public bi9(di9 di9Var, ai9 ai9Var) {
+        this.c = di9Var;
+        this.a = di9Var.e(ai9Var.b + 4);
+        this.b = ai9Var.c;
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    di9 di9Var = this.c;
+                    int e = di9Var.e(i4);
+                    int i5 = e + i2;
+                    int i6 = di9Var.b;
+                    RandomAccessFile randomAccessFile = di9Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - e;
+                        randomAccessFile.seek(e);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = di9Var.e(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
+            }
+            throw new ArrayIndexOutOfBoundsException();
+        }
+        yaf.i("buffer");
+        return 0;
+    }
+
+    @Override
+    public final int read() {
+        di9 di9Var = this.c;
+        RandomAccessFile randomAccessFile = di9Var.a;
+        if (this.b == 0) {
+            return -1;
+        }
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = di9Var.e(this.a + 1);
+        this.b--;
+        return read;
     }
 }

@@ -1,25 +1,36 @@
 package defpackage;
-public final class t45 extends u45 {
-    public t45(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                return;
-            default:
-                return;
-        }
-    }
 
-    public t45(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
+import java.util.Collection;
+import java.util.List;
+public final class t45 {
+    public final List a;
+    public final boolean b;
+
+    public t45(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (!list.isEmpty()) {
+            if (list.size() > 1) {
+                List<c73> list2 = list;
+                int i = 0;
+                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                    for (c73 c73Var : list2) {
+                        if ((c73Var instanceof v45) && (i = i + 1) < 0) {
+                            throw new ArithmeticException("Count overflow has happened.");
+                        }
+                    }
+                }
+                if (i > 0 && i != this.a.size()) {
+                    po6.j("Digital Credential Option cannot be used with other credential option.");
+                    throw null;
+                }
+                for (c73 c73Var2 : this.a) {
+                }
+                return;
+            }
             return;
         }
-        to6.k("type must not be empty");
+        po6.j("credentialOptions should not be empty");
         throw null;
     }
 }

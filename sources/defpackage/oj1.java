@@ -1,23 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-public final class oj1 extends tr5 {
-    public final tj6 r;
+import java.util.concurrent.CountDownLatch;
+public final class oj1 implements Runnable {
+    public final byte a;
+    public final rj1 b;
 
-    public oj1(Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        int i;
-        tj6 tj6Var = new tj6(context, z6cVar);
-        this.r = tj6Var;
-        tj6Var.setTextSize(1, 14.0f);
-        f8c.X(tj6Var, d7c.t6, z6cVar);
-        f8c.G(tj6Var, d7c.F6, z6cVar);
-        tj6Var.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
-        if (uo6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    public oj1(rj1 rj1Var, byte b) {
+        this.a = b;
+        this.b = rj1Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        rj1 rj1Var = this.b;
+        switch (b) {
+            case 0:
+                CountDownLatch countDownLatch = new CountDownLatch(2);
+                rj1Var.a(countDownLatch, null);
+                rj1Var.b(countDownLatch, null);
+                try {
+                    countDownLatch.await();
+                } catch (InterruptedException unused) {
+                }
+                an.h3(new oj1(rj1Var, (byte) 3));
+                return;
+            case 1:
+                rj1Var.K = false;
+                rj1Var.d(true);
+                return;
+            case 2:
+                rj1Var.K = false;
+                rj1Var.d(true);
+                return;
+            default:
+                rj1Var.K = false;
+                rj1Var.d(true);
+                return;
         }
-        addView(tj6Var, eff.d(-2, -2.0f, i | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

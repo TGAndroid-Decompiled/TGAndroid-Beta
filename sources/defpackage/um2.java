@@ -1,17 +1,31 @@
 package defpackage;
-public abstract class um2 extends na8 {
-    public abstract int j();
 
-    public final int k(int i) {
-        int size = ((p99) this).c.size();
-        int j = j();
-        if (i < j) {
-            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
+import java.lang.reflect.Method;
+public final class um2 {
+    public final byte a;
+    public final Method b;
+
+    public um2(int i, Method method) {
+        this.a = i;
+        this.b = method;
+        method.setAccessible(true);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof um2) {
+                um2 um2Var = (um2) obj;
+                if (this.a == um2Var.a && this.b.getName().equals(um2Var.b.getName())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        int i2 = size - j;
-        if (i >= i2) {
-            return i - i2;
-        }
-        return i - j;
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

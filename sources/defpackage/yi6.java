@@ -1,50 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class yi6 extends t04 {
-    public boolean I;
-    public final aj6 J;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
+public final class yi6 implements jhe {
+    public final byte a;
+    public final ej6 b;
+    public final String c;
 
-    public yi6(aj6 aj6Var, Context context, String str, z6c z6cVar) {
-        super(context, str, false, false, -1, z6cVar);
-        this.J = aj6Var;
+    public yi6(ej6 ej6Var, String str, byte b) {
+        this.a = b;
+        this.b = ej6Var;
+        this.c = str;
     }
 
     @Override
-    public final void b(Editable editable) {
-        int i;
-        int i2;
-        if (this.I) {
-            return;
-        }
-        if (TextUtils.isEmpty(editable)) {
-            this.J.s.setText("");
-            return;
-        }
-        try {
-            long parseLong = Long.parseLong(editable.toString());
-            if (parseLong > this.J.getMessagesController().r4.O2.f()) {
-                this.I = true;
-                parseLong = this.J.getMessagesController().r4.O2.f();
-                setText(Long.toString(parseLong));
-                this.I = false;
-            }
-            aj6 aj6Var = this.J;
-            TextView textView = aj6Var.s;
-            if (aj6Var.getConnectionsManager().isTestBackend()) {
-                i = 2131745714;
-            } else {
-                i = 2131745717;
-            }
-            yk0 h = yk0.h();
-            i2 = ((e) this.J).currentAccount;
-            textView.setText(uo6.a0(null, null, i, h.e((long) ((parseLong / 1000.0d) * cq7.w1(i2).r4.H3.i), "USD")));
-        } catch (Exception e) {
-            rk4.g(e, true);
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = this.c;
+        ej6 ej6Var = this.b;
+        switch (b) {
+            case 0:
+                ghc ghcVar = (ghc) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                ej6Var.c();
+                if (ghcVar != null) {
+                    ej6Var.v(new PasskeysActivity(ghcVar.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        ej6Var.y("addPasskeyRow");
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                sg5 sg5Var = (sg5) obj;
+                String str2 = (String) obj2;
+                ej6Var.c();
+                if (sg5Var == null) {
+                    if (str2 == null) {
+                        str2 = qo6.M0(2131742351, null);
+                    }
+                    x51.c0(str2);
+                    return;
+                }
+                e T = LaunchActivity.T();
+                if (T != null && T.getContext() != null) {
+                    wg5.D(T.getContext(), ej6Var.b, sg5Var, null, T.getResourceProvider(), null, new xi6(ej6Var, str, (byte) 2));
+                    return;
+                }
+                return;
         }
     }
 }

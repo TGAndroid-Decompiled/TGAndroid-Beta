@@ -1,3 +1,7 @@
 package defpackage;
-public final class f30 extends Exception {
+public final class f30 {
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public byte d;
 }

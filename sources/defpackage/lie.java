@@ -1,52 +1,93 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class lie {
-    public static final xd1 a(v13 v13Var) {
-        Unsafe unsafe;
-        xd1 xd1Var;
-        xd1 xd1Var2;
-        if (!(v13Var instanceof sv3)) {
-            return new xd1(1, v13Var);
+import android.graphics.Paint;
+public final class lie extends oie {
+    public jr d;
+    public float e;
+    public jr f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
+
+    @Override
+    public final boolean a() {
+        if (!this.f.o() && !this.d.o()) {
+            return false;
         }
-        sv3 sv3Var = (sv3) v13Var;
-        long j = sv3.n;
-        loop0: while (true) {
-            unsafe = ez.a;
-            Object objectVolatile = unsafe.getObjectVolatile(sv3Var, j);
-            xd1Var = null;
-            a36 a36Var = nrc.b;
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(sv3Var, j, a36Var);
-                xd1Var2 = null;
-                break;
-            } else if (objectVolatile instanceof xd1) {
-                do {
-                    unsafe = ez.a;
-                    if (unsafe.compareAndSwapObject(sv3Var, sv3.n, objectVolatile, a36Var)) {
-                        xd1Var2 = (xd1) objectVolatile;
-                        break loop0;
-                    }
-                } while (unsafe.getObjectVolatile(sv3Var, j) == objectVolatile);
-            } else if (objectVolatile != a36Var && !(objectVolatile instanceof Throwable)) {
-                bf5.j(objectVolatile, "Inconsistent state ");
-                return null;
-            }
-        }
-        if (xd1Var2 != null) {
-            long j2 = xd1.n;
-            Object objectVolatile2 = unsafe.getObjectVolatile(xd1Var2, j2);
-            if ((objectVolatile2 instanceof nu2) && ((nu2) objectVolatile2).d != null) {
-                xd1Var2.n();
-            } else {
-                unsafe.putIntVolatile(xd1Var2, xd1.f, 536870911);
-                unsafe.putObjectVolatile(xd1Var2, j2, k9.a);
-                xd1Var = xd1Var2;
-            }
-            if (xd1Var != null) {
-                return xd1Var;
-            }
-        }
-        return new xd1(2, v13Var);
+        return true;
+    }
+
+    @Override
+    public final boolean b(int[] r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lie.b(int[]):boolean");
+    }
+
+    public float getFillAlpha() {
+        return this.h;
+    }
+
+    public int getFillColor() {
+        return this.f.b;
+    }
+
+    public float getStrokeAlpha() {
+        return this.g;
+    }
+
+    public int getStrokeColor() {
+        return this.d.b;
+    }
+
+    public float getStrokeWidth() {
+        return this.e;
+    }
+
+    public float getTrimPathEnd() {
+        return this.j;
+    }
+
+    public float getTrimPathOffset() {
+        return this.k;
+    }
+
+    public float getTrimPathStart() {
+        return this.i;
+    }
+
+    public void setFillAlpha(float f) {
+        this.h = f;
+    }
+
+    public void setFillColor(int i) {
+        this.f.b = i;
+    }
+
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

@@ -1,169 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_updateProfile;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class lh1 extends e {
-    public c71 a;
-    public t04 b;
-    public y3b c;
-    public tfa d;
-    public z6c e;
-    public int f;
+public final class lh1 implements Runnable {
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final Object e;
+    public final Serializable f;
+    public final TLObject h;
+    public final Object n;
+    public final Object r;
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(d7c.U6));
-        hashSet.add(Integer.valueOf(d7c.X5));
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.B6));
+    public lh1(mh1 mh1Var, String str, TLObject tLObject, int i, boolean z, TLRPC.TL_error tL_error, cgc cgcVar, boolean z2) {
+        this.e = mh1Var;
+        this.f = str;
+        this.h = tLObject;
+        this.d = i;
+        this.b = z;
+        this.n = tL_error;
+        this.r = cgcVar;
+        this.c = z2;
     }
 
     @Override
-    public final View createView(Context context) {
-        c71 c71Var;
-        z6c z6cVar = this.e;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231249);
-        this.simpleActionBar.setTitle(uo6.M0(2131751187, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 19));
-        this.c = this.simpleActionBar.E(1, uo6.M0(2131751277, null), null, null);
-        TLRPC.User b2 = cq7.w1(this.currentAccount).b2(Long.valueOf(yuc.h(this.currentAccount).e()));
-        if (b2 == null) {
-            b2 = yuc.h(this.currentAccount).f();
-        }
-        TLRPC.User user = b2;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        t1 t1Var = new t1(context, (byte) 9);
-        t1Var.setOrientation(1);
-        tfa tfaVar = new tfa(context, t1Var, z6cVar, false);
-        this.d = tfaVar;
-        tfaVar.setFillViewport(true);
-        this.d.setVerticalScrollBarEnabled(false);
-        f8c.h(d7c.U6, z6cVar, this.d);
-        this.d.addView(t1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.d, eff.c(-1.0f, -1));
-        c71 c71Var2 = new c71(this, context, uo6.M0(2131750612, null), z6cVar);
-        this.a = c71Var2;
-        int i = d7c.X5;
-        f8c.h(i, z6cVar, c71Var2);
-        this.a.setDivider(true);
-        this.a.d.setInputType(49153);
-        this.a.d.setImeOptions(5);
-        this.a.d.setOnEditorActionListener(new t6(this, (byte) 4));
-        t1Var.addView(this.a, eff.o(-1, -2));
-        t04 t04Var = new t04(context, uo6.M0(2131748671, null), false, false, -1, this.e);
-        this.b = t04Var;
-        f8c.h(i, z6cVar, t04Var);
-        this.b.d.setInputType(49153);
-        this.b.d(new kh1(this, (byte) 1));
-        t1Var.addView(this.b, eff.o(-1, -2));
-        if (user != null) {
-            this.a.setText(user.first_name);
-            s04 s04Var = this.a.d;
-            s04Var.setSelection(s04Var.length());
-            this.b.setText(user.last_name);
-        }
-        y3b y3bVar = this.c;
-        if (y3bVar != null && (c71Var = this.a) != null) {
-            y3bVar.a(!TextUtils.isEmpty(c71Var.getText()), false);
-        }
-        return this.fragmentView;
-    }
-
-    public final void g0() {
-        String str;
-        if (TextUtils.isEmpty(this.a.getText())) {
-            sz0.APP_ERROR.a();
-            c71 c71Var = this.a;
-            int i = -this.f;
-            this.f = i;
-            cn.E3(i, c71Var, null);
-            return;
-        }
-        TLRPC.User f = yuc.h(this.currentAccount).f();
-        if (f != null && this.b.getText() != null && this.a.getText() != null) {
-            String charSequence = this.a.getText().toString();
-            String charSequence2 = this.b.getText().toString();
-            String str2 = f.first_name;
-            if (str2 == null || !str2.equals(charSequence) || (str = f.last_name) == null || !str.equals(charSequence2)) {
-                TLMethod_account_updateProfile tLMethod_account_updateProfile = new TLMethod_account_updateProfile();
-                tLMethod_account_updateProfile.first_name = charSequence;
-                f.first_name = charSequence;
-                tLMethod_account_updateProfile.last_name = charSequence2;
-                f.last_name = charSequence2;
-                TLRPC.User b2 = cq7.w1(this.currentAccount).b2(Long.valueOf(yuc.h(this.currentAccount).e()));
-                if (b2 != null) {
-                    b2.first_name = tLMethod_account_updateProfile.first_name;
-                    b2.last_name = tLMethod_account_updateProfile.last_name;
+    public final void run() {
+        int i;
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        TLObject tLObject = this.h;
+        Serializable serializable = this.f;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                mh1 mh1Var = (mh1) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cgc cgcVar = (cgc) obj;
+                uh1 uh1Var = mh1Var.a;
+                ArrayList arrayList = uh1Var.x;
+                ArrayList arrayList2 = uh1Var.w;
+                arrayList.remove((String) serializable);
+                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+                int i2 = this.d;
+                boolean z2 = this.b;
+                cgc cgcVar2 = null;
+                if (z) {
+                    uh1Var.v0(i2, z2, false);
+                } else {
+                    boolean z3 = this.c;
+                    if (tL_error != null && "USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
+                        cgcVar.active = z2;
+                        uh1Var.v0(i2, z2, false);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uh1Var.getResourceProvider(), uh1Var.getParentActivity());
+                        String M0 = qo6.M0(2131743121, null);
+                        df dfVar = alertDialog$Builder.a;
+                        dfVar.V = M0;
+                        dfVar.X = qo6.M0(2131743122, null);
+                        alertDialog$Builder.j(qo6.M0(2131747396, null), new vi(mh1Var, cgcVar, z3, (byte) 4));
+                        alertDialog$Builder.o();
+                    } else {
+                        uh1Var.w0(cgcVar, z3, true);
+                    }
                 }
-                yuc.h(this.currentAccount).u(true);
-                v28.f(this.currentAccount).k(v28.l0, new Object[0]);
-                v28.f(this.currentAccount).k(2, 1);
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_account_updateProfile, new jj2((byte) 0));
-            }
-        }
-        finishFragment();
-    }
-
-    @Override
-    public final z6c getResourceProvider() {
-        return this.e;
-    }
-
-    @Override
-    public final tfa getScrollViewForSimpleGlass() {
-        return this.d;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final ipd onInsetsInternal(View view, ipd ipdVar) {
-        ipd onInsetsInternal = super.onInsetsInternal(view, ipdVar);
-        int i = ipdVar.a.f(8).d;
-        tfa tfaVar = this.d;
-        if (tfaVar != null && i > this.mSystemInsets.d) {
-            tfaVar.setPadding(tfaVar.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
-        }
-        return onInsetsInternal;
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        if (!cq7.g1().getBoolean("view_animations", true)) {
-            this.a.d.requestFocus();
-            cn.I3(this.a.d);
+                i = ((e) uh1Var).currentAccount;
+                TLRPC.User b2 = kq7.w1(i).b2(Long.valueOf(uh1Var.n0()));
+                uh1Var.getMessagesController().P5(cgcVar.username, b2, cgcVar.active);
+                if (uh1Var.y != 0 && arrayList2 != null) {
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj4 = arrayList2.get(i3);
+                        i3++;
+                        if (((cgc) obj4).active) {
+                            return;
+                        }
+                    }
+                    int size2 = arrayList2.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            Object obj5 = arrayList2.get(i4);
+                            i4++;
+                            cgc cgcVar3 = (cgc) obj5;
+                            if (cgcVar3.editable) {
+                                cgcVar2 = cgcVar3;
+                            }
+                        }
+                    }
+                    if (cgcVar2 != null) {
+                        uh1Var.w0(cgcVar2, true, false);
+                        uh1Var.getMessagesController().P5(cgcVar2.username, b2, cgcVar2.active);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                wpa wpaVar = (wpa) obj3;
+                at7 messagesStorage = wpaVar.getMessagesStorage();
+                boolean z4 = this.b;
+                messagesStorage.o1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
+                an.h3(new a08(wpaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                return;
         }
     }
 
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (z) {
-            cn.h3(new kh1(this, (byte) 0), 100L);
-        }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public lh1(wpa wpaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = wpaVar;
+        this.f = arrayList;
+        this.b = z;
+        this.c = z2;
+        this.h = message;
+        this.n = arrayList2;
+        this.r = arrayList3;
+        this.d = i;
     }
 }

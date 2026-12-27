@@ -1,42 +1,16 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public abstract class q94 implements Application.ActivityLifecycleCallbacks {
+import java.util.Map;
+public final class q94 extends u06 {
+    public static final q94 h = new u06(yq9.h, 0);
+
     @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    public final Map a() {
+        return this.e;
     }
 
     @Override
-    public void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityResumed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final x06 m() {
+        return this.e;
     }
 }

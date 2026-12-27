@@ -1,36 +1,20 @@
 package defpackage;
 
-import java.math.BigInteger;
-public final class ei3 implements iga {
-    public final fi3 a;
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+public final class ei3 {
+    public static final Logger f = Logger.getLogger(s9e.class.getName());
+    public final t63 a;
+    public final Executor b;
+    public final nt7 c;
+    public final w9a d;
+    public final w9a e;
 
-    public ei3(fi3 fi3Var) {
-        this.a = fi3Var;
-    }
-
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final hga f(long j) {
-        fi3 fi3Var = this.a;
-        long j2 = fi3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((fi3Var.d.i * j) / 1000000);
-        long j3 = fi3Var.c;
-        kga kgaVar = new kga(j, swc.k((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(fi3Var.f)).longValue() + j2) - 30000, fi3Var.b, j3 - 1));
-        return new hga(kgaVar, kgaVar);
-    }
-
-    @Override
-    public final long h() {
-        fi3 fi3Var = this.a;
-        return (fi3Var.f * 1000000) / fi3Var.d.i;
+    public ei3(Executor executor, nt7 nt7Var, t63 t63Var, w9a w9aVar, w9a w9aVar2) {
+        this.b = executor;
+        this.c = nt7Var;
+        this.a = t63Var;
+        this.d = w9aVar;
+        this.e = w9aVar2;
     }
 }

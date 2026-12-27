@@ -1,57 +1,250 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class yxf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import java.util.Set;
+public final class yxf extends uvf {
+    public static final yxf y;
+    public final transient vtf x;
+
+    static {
+        bsf bsfVar = vtf.n;
+        y = new yxf(nxf.w, bxf.b);
+    }
+
+    public yxf(vtf vtfVar, Comparator comparator) {
+        super(comparator);
+        this.x = vtfVar;
+    }
+
+    @Override
+    public final vtf A() {
+        return this.x;
+    }
+
+    public final int F(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        if (binarySearch >= 0) {
+            if (z) {
+                return binarySearch + 1;
             }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
+            return binarySearch;
+        }
+        return ~binarySearch;
+    }
+
+    public final int G(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        if (binarySearch >= 0) {
+            if (z) {
+                return binarySearch;
+            }
+            return binarySearch + 1;
+        }
+        return ~binarySearch;
+    }
+
+    public final yxf H(int i, int i2) {
+        vtf vtfVar = this.x;
+        if (i == 0) {
+            if (i2 != vtfVar.size()) {
+                i = 0;
             } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String n = jz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
-                    j = y50.j("<", n, " threw ", e.getClass().getName(), ">");
+                return this;
+            }
+        }
+        Comparator comparator = this.s;
+        if (i < i2) {
+            return new yxf(vtfVar.subList(i, i2), comparator);
+        }
+        return uvf.E(comparator);
+    }
+
+    @Override
+    public final Object ceiling(Object obj) {
+        int G = G(obj, true);
+        vtf vtfVar = this.x;
+        if (G == vtfVar.size()) {
+            return null;
+        }
+        return vtfVar.get(G);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            try {
+                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
+                    return true;
+                }
+            } catch (ClassCastException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (collection instanceof axf) {
+            collection = ((axf) collection).zza();
+        }
+        Comparator comparator = this.s;
+        if (wdh.a(comparator, collection) && collection.size() > 1) {
+            bsf listIterator = this.x.listIterator(0);
+            Iterator it = collection.iterator();
+            if (listIterator.hasNext()) {
+                Object next = it.next();
+                Object next2 = listIterator.next();
+                while (true) {
+                    try {
+                        int compare = comparator.compare(next2, next);
+                        if (compare < 0) {
+                            if (!listIterator.hasNext()) {
+                                break;
+                            }
+                            next2 = listIterator.next();
+                        } else if (compare != 0) {
+                            break;
+                        } else if (!it.hasNext()) {
+                            return true;
+                        } else {
+                            next = it.next();
+                        }
+                    } catch (ClassCastException | NullPointerException unused) {
+                    }
                 }
             }
-            objArr[i2] = j;
-            i2++;
+            return false;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
+        return super.containsAll(collection);
+    }
+
+    @Override
+    public final Iterator descendingIterator() {
+        return this.x.y().listIterator(0);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof Set) {
+                Set set = (Set) obj;
+                vtf vtfVar = this.x;
+                if (vtfVar.size() == set.size()) {
+                    if (!isEmpty()) {
+                        Comparator comparator = this.s;
+                        if (wdh.a(comparator, set)) {
+                            Iterator it = set.iterator();
+                            try {
+                                bsf listIterator = vtfVar.listIterator(0);
+                                while (listIterator.hasNext()) {
+                                    Object next = listIterator.next();
+                                    Object next2 = it.next();
+                                    if (next2 != null) {
+                                        if (comparator.compare(next, next2) != 0) {
+                                        }
+                                    }
+                                }
+                                return true;
+                            } catch (ClassCastException | NoSuchElementException unused) {
+                            }
+                        } else {
+                            return containsAll(set);
+                        }
+                    } else {
+                        return true;
+                    }
+                }
             }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+            return false;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
+        return true;
+    }
+
+    @Override
+    public final Object first() {
+        if (!isEmpty()) {
+            return this.x.get(0);
         }
-        return sb.toString();
+        ye5.p();
+        return null;
+    }
+
+    @Override
+    public final Object floor(Object obj) {
+        int F = F(obj, true) - 1;
+        if (F == -1) {
+            return null;
+        }
+        return this.x.get(F);
+    }
+
+    @Override
+    public final Object higher(Object obj) {
+        int G = G(obj, false);
+        vtf vtfVar = this.x;
+        if (G == vtfVar.size()) {
+            return null;
+        }
+        return vtfVar.get(G);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.x.listIterator(0);
+    }
+
+    @Override
+    public final Object last() {
+        if (!isEmpty()) {
+            vtf vtfVar = this.x;
+            return vtfVar.get(vtfVar.size() - 1);
+        }
+        ye5.p();
+        return null;
+    }
+
+    @Override
+    public final Object lower(Object obj) {
+        int F = F(obj, false) - 1;
+        if (F == -1) {
+            return null;
+        }
+        return this.x.get(F);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.x.p(objArr);
+    }
+
+    @Override
+    public final int q() {
+        return this.x.q();
+    }
+
+    @Override
+    public final int s() {
+        return this.x.s();
+    }
+
+    @Override
+    public final int size() {
+        return this.x.size();
+    }
+
+    @Override
+    public final jee u() {
+        return this.x.listIterator(0);
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.x.v();
     }
 }

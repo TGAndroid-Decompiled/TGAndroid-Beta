@@ -1,5 +1,9 @@
 package defpackage;
 
-import java.util.RandomAccess;
-public abstract class bke extends jje implements RandomAccess {
+import java.util.concurrent.Callable;
+public final class bke implements Callable {
+    @Override
+    public final Object call() {
+        return Thread.currentThread();
+    }
 }

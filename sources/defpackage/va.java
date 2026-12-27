@@ -1,5 +1,5 @@
 package defpackage;
-public final class va implements cxc {
+public final class va implements qhe {
     public final byte a;
     public final boolean b;
     public final Object c;

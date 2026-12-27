@@ -1,18 +1,9 @@
 package defpackage;
+public final class bif {
+    public static final lr6 b = new lr6("DiscoveryManager", null);
+    public final skf a;
 
-import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Map;
-public abstract class bif {
-    public static int a(String str) {
-        try {
-            Map map = ResourceProvider.a;
-            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
-            if (num != null) {
-                return num.intValue();
-            }
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-        }
-        return 0;
+    public bif(skf skfVar) {
+        this.a = skfVar;
     }
 }

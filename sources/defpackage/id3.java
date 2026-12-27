@@ -1,20 +1,33 @@
 package defpackage;
-public final class id3 extends w13 {
-    public rd3 a;
-    public int b;
-    public Object c;
-    public final rd3 d;
-    public int e;
 
-    public id3(rd3 rd3Var, w13 w13Var) {
-        super(w13Var);
-        this.d = rd3Var;
+import java.io.File;
+public final class id3 extends vb6 implements w05 {
+    public final byte b;
+    public final Object c;
+
+    public id3(Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = obj;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.f(this);
+    public final Object invoke(Object obj) {
+        switch (this.b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                ld3 ld3Var = (ld3) this.c;
+                if (th != null) {
+                    ld3Var.h.d1(new hq4(th));
+                }
+                if (ld3Var.j.b != yhg.c) {
+                    ((rl4) ld3Var.j.getValue()).close();
+                }
+                return rde.a;
+            default:
+                File file = (File) obj;
+                file.getClass();
+                return new rw7(((n13) this.c).a, file);
+        }
     }
 }

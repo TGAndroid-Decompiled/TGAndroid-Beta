@@ -1,136 +1,91 @@
 package defpackage;
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
-public final class b2b {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public wm8[] i;
-    public Set j;
-    public gr6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+public final class b2b extends b0c implements m15 {
+    public e2b a;
+    public mx7 b;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new a2b(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        ?? b0cVar = new b0c(3, (p13) obj3);
+        b0cVar.a = (e2b) obj;
+        b0cVar.b = (mx7) obj2;
+        return b0cVar.invokeSuspend(rde.a);
     }
 
-    public final Intent b() {
-        Intent[] intentArr = this.c;
-        return intentArr[intentArr.length - 1];
-    }
-
-    public final ShortcutInfo c() {
-        String str;
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(rcf.a(iconCompat, this.a));
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        q5h.b(obj);
+        e2b e2bVar = this.a;
+        mx7 mx7Var = this.b;
+        Set<x09> keySet = mx7Var.a().keySet();
+        ArrayList arrayList = new ArrayList(dq2.c(keySet, 10));
+        for (x09 x09Var : keySet) {
+            arrayList.add(x09Var.a);
         }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            wm8[] wm8VarArr = this.i;
-            if (wm8VarArr != null && wm8VarArr.length > 0) {
-                int length = wm8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    wm8 wm8Var = this.i[i];
-                    wm8Var.getClass();
-                    personArr[i] = hq.G(wm8Var);
-                    i++;
-                }
-                intents.setPersons(personArr);
+        Map<String, ?> all = e2bVar.a.getAll();
+        all.getClass();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        Iterator<Map.Entry<String, ?>> it = all.entrySet().iterator();
+        while (true) {
+            boolean z = true;
+            if (!it.hasNext()) {
+                break;
             }
-            gr6 gr6Var = this.k;
-            if (gr6Var != null) {
-                intents.setLocusId(gr6Var.b);
+            Map.Entry<String, ?> next = it.next();
+            String key = next.getKey();
+            LinkedHashSet linkedHashSet = e2bVar.b;
+            if (linkedHashSet != null) {
+                z = linkedHashSet.contains(key);
             }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
+            if (z) {
+                linkedHashMap.put(next.getKey(), next.getValue());
             }
-            wm8[] wm8VarArr2 = this.i;
-            if (wm8VarArr2 != null && wm8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", wm8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    wm8 wm8Var2 = this.i[i];
-                    wm8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = wm8Var2.a;
-                    if (charSequence != null) {
-                        str = charSequence.toString();
-                    } else {
-                        str = null;
-                    }
-                    persistableBundle4.putString("name", str);
-                    persistableBundle4.putString("uri", wm8Var2.c);
-                    persistableBundle4.putString("key", wm8Var2.d);
-                    persistableBundle4.putBoolean("isBot", wm8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", wm8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
-                }
-            }
-            gr6 gr6Var2 = this.k;
-            if (gr6Var2 != null) {
-                this.n.putString("extraLocusId", gr6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.k(intents);
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap(ny6.b(linkedHashMap.size()));
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            Object key2 = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Set) {
+                value = bq2.m((Iterable) value);
+            }
+            linkedHashMap2.put(key2, value);
         }
-        return intents.build();
+        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+            if (!arrayList.contains((String) entry2.getKey())) {
+                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
+            }
+        }
+        mx7 mx7Var2 = new mx7(new LinkedHashMap(mx7Var.a()), false);
+        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+            String str = (String) entry3.getKey();
+            Object value2 = entry3.getValue();
+            if (value2 instanceof Boolean) {
+                str.getClass();
+                mx7Var2.d(new x09(str), value2);
+            } else if (value2 instanceof Float) {
+                str.getClass();
+                mx7Var2.d(new x09(str), value2);
+            } else if (value2 instanceof Integer) {
+                str.getClass();
+                mx7Var2.d(new x09(str), value2);
+            } else if (value2 instanceof Long) {
+                str.getClass();
+                mx7Var2.d(new x09(str), value2);
+            } else if (value2 instanceof String) {
+                str.getClass();
+                mx7Var2.d(new x09(str), value2);
+            } else if (value2 instanceof Set) {
+                str.getClass();
+                mx7Var2.d(new x09(str), (Set) value2);
+            }
+        }
+        return new mx7(new LinkedHashMap(mx7Var2.a()), true);
     }
 }

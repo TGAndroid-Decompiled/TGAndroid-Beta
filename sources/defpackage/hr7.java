@@ -1,84 +1,64 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stars;
 public final class hr7 implements Runnable {
     public final byte a;
-    public final qs7 b;
-    public final int c;
+    public final at7 b;
+    public final ArrayList c;
     public final ArrayList d;
-    public final long e;
 
-    public hr7(qs7 qs7Var, ArrayList arrayList, int i, long j) {
-        this.a = (byte) 2;
-        this.b = qs7Var;
-        this.d = arrayList;
-        this.c = i;
-        this.e = j;
+    public hr7(at7 at7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
+        this.a = b;
+        this.b = at7Var;
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.e;
-        int i = this.c;
         ArrayList arrayList = this.d;
-        qs7 qs7Var = this.b;
+        ArrayList arrayList2 = this.c;
+        at7 at7Var = this.b;
         switch (b) {
             case 0:
-                qs7Var.getMessagesController().D4(i, j, arrayList);
-                return;
-            case 1:
-                qs7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
+                if (!arrayList2.isEmpty()) {
+                    at7Var.getMessagesController().q4(arrayList2, true);
+                }
+                if (!arrayList.isEmpty()) {
+                    at7Var.getMessagesController().j4(arrayList, true);
+                    return;
+                }
                 return;
             default:
-                SQLiteDatabase sQLiteDatabase = qs7Var.b;
                 SQLitePreparedStatement sQLitePreparedStatement = null;
                 try {
                     try {
-                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
-                        if (arrayList != null) {
-                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList.get(i2);
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindLong(1, starGift.id);
-                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(starGift.getObjectSize());
-                                starGift.serializeToStream(nativeByteBuffer);
-                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
-                                sQLitePreparedStatement.bindLong(3, i);
-                                sQLitePreparedStatement.bindLong(4, j);
-                                sQLitePreparedStatement.bindInteger(5, i2);
-                                sQLitePreparedStatement.step();
-                                nativeByteBuffer.reuse();
-                            }
+                        sQLitePreparedStatement = at7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                        int size = arrayList2.size();
+                        for (int i = 0; i < size; i++) {
+                            sQLitePreparedStatement.requery();
+                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
+                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
+                            sQLitePreparedStatement.step();
                         }
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
+                        sQLitePreparedStatement.dispose();
+                        return;
                     } catch (Exception e) {
-                        rk4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
+                        at7Var.p(e, true);
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
                             return;
                         }
+                        return;
                     }
-                    return;
-                } finally {
+                } catch (Throwable th) {
                     if (sQLitePreparedStatement != null) {
                         sQLitePreparedStatement.dispose();
                     }
+                    throw th;
                 }
         }
-    }
-
-    public hr7(qs7 qs7Var, int i, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = qs7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = j;
     }
 }

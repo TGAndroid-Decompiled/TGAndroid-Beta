@@ -1,28 +1,37 @@
 package defpackage;
-public final class nvc implements cxc {
-    public final byte a;
-    public final svc b;
 
-    public nvc(svc svcVar, byte b) {
-        this.a = b;
-        this.b = svcVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class nvc extends TLMethod {
+    public s2c purpose;
+    public p2c verification;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -507835039) {
+            if (i != 731303195) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (bhc) TLObject.TLdeserialize("account.EmailVerified", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        svc svcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                svcVar.dismiss();
-                return;
-            default:
-                svcVar.h2 = (String) obj;
-                l2b l2bVar = svcVar.o2;
-                cn.r(l2bVar);
-                cn.h3(l2bVar, 350L);
-                return;
-        }
+    public final String getName() {
+        return "account.verifyEmail";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(53322959);
+        this.purpose.serializeToStream(outputSerializedData);
+        this.verification.serializeToStream(outputSerializedData);
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public final class i0g extends oqd {
-    public final xre b;
+public final class i0g implements t68 {
+    public static final i0g a = new Object();
 
-    public i0g(xre xreVar) {
-        super((byte) 11, false);
-        this.b = xreVar;
-        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

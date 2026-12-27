@@ -1,91 +1,40 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.messenger.support.LongSparseIntArray;
 public final class al7 implements Runnable {
-    public final byte a = 1;
-    public final cq7 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final byte a;
+    public final kq7 b;
+    public final ldc c;
 
-    public al7(cq7 cq7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, jv6 jv6Var, int i, long j2) {
-        this.b = cq7Var;
-        this.f = arrayList;
-        this.c = j;
-        this.h = updates_channeldifference;
-        this.n = chat;
-        this.r = jv6Var;
-        this.d = i;
-        this.e = j2;
+    public al7(kq7 kq7Var, ldc ldcVar, byte b) {
+        this.a = b;
+        this.b = kq7Var;
+        this.c = ldcVar;
     }
 
     @Override
     public final void run() {
-        int i = 0;
-        switch (this.a) {
+        byte b = this.a;
+        ldc ldcVar = this.c;
+        kq7 kq7Var = this.b;
+        switch (b) {
             case 0:
-                cq7 cq7Var = this.b;
-                boolean[] zArr = (boolean[]) this.f;
-                qs7 qs7Var = (qs7) this.h;
-                long j = this.c;
-                ?? r8 = (Runnable[]) this.n;
-                long j2 = this.e;
-                int i2 = this.d;
-                rp7 rp7Var = (rp7) this.r;
-                if (!zArr[0]) {
-                    cn.g3(new mg(cq7Var, zArr, qs7Var.P(j), r8, j2, i2, rp7Var, (byte) 3));
-                    return;
-                }
+                an.h3(new al7(kq7Var, ldcVar, (byte) 1));
                 return;
             default:
-                cq7 cq7Var2 = this.b;
-                ArrayList arrayList = (ArrayList) this.f;
-                long j3 = this.c;
-                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
-                TLRPC.Chat chat = (TLRPC.Chat) this.n;
-                jv6 jv6Var = (jv6) this.r;
-                int i3 = this.d;
-                long j4 = this.e;
-                if (!arrayList.isEmpty()) {
-                    SparseArray sparseArray = new SparseArray();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        int i4 = i + 1;
-                        TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) obj;
-                        ArrayList arrayList2 = arrayList;
-                        long[] f2 = cq7Var2.getMessagesStorage().f2(tL_updateMessageID.random_id, -j3, null, tL_updateMessageID.id, 0, -1, 0);
-                        if (f2 != null) {
-                            sparseArray.put(tL_updateMessageID.id, f2);
-                        }
-                        i = i4;
-                        arrayList = arrayList2;
+                long F1 = vh7.F1(ldcVar.peer_id);
+                boolean z = ldcVar.blocked;
+                LongSparseIntArray longSparseIntArray = kq7Var.C0;
+                if (z) {
+                    if (longSparseIntArray.indexOfKey(F1) < 0) {
+                        longSparseIntArray.put(F1, 1);
                     }
-                    if (sparseArray.size() != 0) {
-                        cn.g3(new wl7(cq7Var2, sparseArray, (byte) 1));
-                    }
+                } else {
+                    longSparseIntArray.delete(F1);
                 }
-                Utilities.d.b(new hn7(cq7Var2, updates_channeldifference, j3, chat, jv6Var, i3, j4));
+                kq7Var.getNotificationCenter().k(46, new Object[0]);
+                kq7Var.S1().m0(F1, ldcVar.blocked_my_stories_from, false);
                 return;
         }
-    }
-
-    public al7(cq7 cq7Var, boolean[] zArr, qs7 qs7Var, long j, Runnable[] runnableArr, long j2, int i, rp7 rp7Var) {
-        this.b = cq7Var;
-        this.f = zArr;
-        this.h = qs7Var;
-        this.c = j;
-        this.n = runnableArr;
-        this.e = j2;
-        this.d = i;
-        this.r = rp7Var;
     }
 }

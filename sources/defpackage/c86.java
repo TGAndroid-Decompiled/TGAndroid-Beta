@@ -1,10 +1,8 @@
 package defpackage;
-
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
-public final class c86 {
-    public final JsReplyProxyBoundaryInterface a;
-
-    public c86(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
-        this.a = jsReplyProxyBoundaryInterface;
+public final class c86 extends w15 implements w05 {
+    @Override
+    public final Object invoke(Object obj) {
+        ((d86) this.receiver).l((Throwable) obj);
+        return rde.a;
     }
 }

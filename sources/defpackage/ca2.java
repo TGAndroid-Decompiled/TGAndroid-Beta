@@ -1,33 +1,47 @@
 package defpackage;
-public final class ca2 extends ws8 {
-    public boolean a;
-    public final int b;
-    public final ta2 c;
 
-    public ca2(ta2 ta2Var, int i) {
-        this.c = ta2Var;
-        this.b = i;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class ca2 implements p62 {
+    public final qhe a;
+    public final z61 b;
+    public final e c;
+
+    public ca2(z61 z61Var, qhe qheVar, e eVar) {
+        this.a = qheVar;
+        this.b = z61Var;
+        this.c = eVar;
     }
 
     @Override
-    public final void C() {
-        if (this.a) {
-            this.c.r0(this.b);
+    public final void D() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 
     @Override
-    public final void I() {
-        this.c.w0(this.b, null);
+    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new yx8((String) arrayList.get(0)));
+        }
+        this.b.V(true);
     }
 
     @Override
-    public final void W() {
-        this.a = true;
+    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new zx8((vpa) arrayList.get(0)));
+        }
+        this.b.V(true);
     }
 
     @Override
-    public final boolean y() {
-        return false;
+    public final void Y() {
     }
 }

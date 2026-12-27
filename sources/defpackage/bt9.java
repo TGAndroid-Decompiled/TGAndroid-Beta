@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.view.View;
-public final class bt9 extends c8 {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = cn.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+import android.app.Activity;
+import defpackage.ct9;
+public final class bt9 {
+    public static void a(Activity activity) {
+        activity.getClass();
+        activity.registerActivityLifecycleCallbacks(new ct9.a());
     }
 }

@@ -1,24 +1,28 @@
 package defpackage;
-public abstract class g3d {
-    public final h3d a = new h3d();
 
-    public final void a() {
-        h3d h3dVar = this.a;
-        if (!h3dVar.d) {
-            h3dVar.d = true;
-            synchronized (h3dVar.a) {
-                for (AutoCloseable autoCloseable : h3dVar.b.values()) {
-                    h3d.a(autoCloseable);
-                }
-                for (AutoCloseable autoCloseable2 : h3dVar.c) {
-                    h3d.a(autoCloseable2);
-                }
-                h3dVar.c.clear();
-            }
-        }
-        b();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class g3d extends TLMethod {
+    public String lang_code;
+    public String lang_pack;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_langPackLanguage.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public void b() {
+    @Override
+    public final String getName() {
+        return "langpack.getLanguage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1784243458);
+        outputSerializedData.writeString(this.lang_pack);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

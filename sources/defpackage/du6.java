@@ -1,77 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-public final class du6 extends bs6 {
-    public final byte e;
-    public final p5b f;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class du6 implements Runnable {
+    public final byte a;
+    public final hu6 b;
 
-    public du6(fu6 fu6Var, Context context, byte b) {
-        super(fu6Var.y0, context);
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = fu6Var;
-                super(fu6Var.y0, context);
-                return;
-            default:
-                this.f = fu6Var;
-                return;
-        }
+    public du6(hu6 hu6Var, byte b) {
+        this.a = b;
+        this.b = hu6Var;
     }
 
     @Override
-    public final boolean a() {
-        byte b = this.e;
-        p5b p5bVar = this.f;
+    public final void run() {
+        int i;
+        byte b = this.a;
+        hu6 hu6Var = this.b;
         switch (b) {
             case 0:
-                return ((fu6) p5bVar).o0;
+                hu6Var.o();
+                return;
             case 1:
-                return ((fu6) p5bVar).o0;
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
+                xu6 xu6Var = hu6Var.w;
+                i = ((e) xu6Var).currentAccount;
+                premiumPreviewFragment.setCurrentAccount(i);
+                xu6Var.presentFragment(premiumPreviewFragment);
+                return;
+            case 2:
+                xu6 xu6Var2 = hu6Var.w;
+                xu6Var2.a2(0, true, null, true);
+                xu6Var2.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, null));
+                return;
+            case 3:
+                xu6 xu6Var3 = hu6Var.w;
+                xu6Var3.a2(0, true, null, true);
+                xu6Var3.P1(qo6.M0(2131745632, null), qo6.M0(2131751944, null));
+                return;
             default:
-                return ((ct6) p5bVar).Q;
+                hu6Var.b.setLoading(false);
+                return;
         }
-    }
-
-    @Override
-    public final boolean b() {
-        byte b = this.e;
-        p5b p5bVar = this.f;
-        switch (b) {
-            case 0:
-                if (getVisibility() != 0) {
-                    return false;
-                }
-                fu6 fu6Var = (fu6) p5bVar;
-                if (fu6Var.e0 > 0 && fu6Var.a0 != null) {
-                    return false;
-                }
-                return true;
-            case 1:
-                fu6 fu6Var2 = (fu6) p5bVar;
-                if (!isClickable() || getVisibility() != 0 || fu6Var2.j0) {
-                    return false;
-                }
-                du6 du6Var = fu6Var2.w;
-                if ((du6Var != null && du6Var.getVisibility() != 8) || fu6Var2.o0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (getVisibility() != 0) {
-                    return false;
-                }
-                ct6 ct6Var = (ct6) p5bVar;
-                if (ct6Var.T > 0 && ct6Var.R != null) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    public du6(ct6 ct6Var, Context context) {
-        super(ct6Var.e0, context);
-        this.e = (byte) 2;
-        this.f = ct6Var;
     }
 }

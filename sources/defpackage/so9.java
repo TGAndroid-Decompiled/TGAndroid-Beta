@@ -1,37 +1,41 @@
 package defpackage;
-public final class so9 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
 
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
-            return;
-        }
-        String binaryString = Integer.toBinaryString(i);
-        String binaryString2 = Integer.toBinaryString(this.d);
-        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
+import androidx.recyclerview.widget.RecyclerView;
+public final class so9 implements Runnable {
+    public final byte a;
+    public final RecyclerView b;
+
+    public so9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    public final int b() {
-        if (this.g) {
-            return this.b - this.c;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.K) {
+                        recyclerView.requestLayout();
+                        return;
+                    } else if (recyclerView.P) {
+                        recyclerView.O = true;
+                        return;
+                    } else {
+                        recyclerView.s();
+                        return;
+                    }
+                }
+                return;
+            default:
+                yo9 yo9Var = recyclerView.g0;
+                if (yo9Var != null) {
+                    yo9Var.m();
+                }
+                recyclerView.E0 = false;
+                return;
         }
-        return this.e;
-    }
-
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

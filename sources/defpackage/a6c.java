@@ -1,42 +1,37 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
-public class a6c extends ViewSwitcher {
-    public final void a(CharSequence charSequence, boolean z, boolean z2) {
-        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
-            if (z) {
-                getNextView().setText(charSequence);
-                showNext();
-                return;
-            }
-            getCurrentView().setText(charSequence);
-        }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class a6c extends TLObject {
+    public static final int a = 0;
+    private int flags;
+    public boolean premium_required_for_pm;
+    public boolean premium_would_allow_invite;
+    public long user_id;
+
+    @Override
+    public final String getName() {
+        return "missingInvitee";
     }
 
     @Override
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (view instanceof TextView) {
-            super.addView(view, i, layoutParams);
-        } else {
-            qe8.d();
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.premium_would_allow_invite = TLObject.hasFlag(readInt32, 1);
+        this.premium_required_for_pm = TLObject.hasFlag(this.flags, 2);
+        this.user_id = inputSerializedData.readInt64(z);
     }
 
     @Override
-    public TextView getCurrentView() {
-        return (TextView) super.getCurrentView();
-    }
-
-    @Override
-    public TextView getNextView() {
-        return (TextView) super.getNextView();
-    }
-
-    public void setText(CharSequence charSequence) {
-        a(charSequence, true, false);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1653379620);
+        int flag = TLObject.setFlag(this.flags, 1, this.premium_would_allow_invite);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.premium_required_for_pm);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.user_id);
     }
 }

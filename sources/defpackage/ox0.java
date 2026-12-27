@@ -1,60 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface ox0 {
-    su0 A();
+import android.view.View;
+import android.webkit.WebView;
+public final class ox0 implements View.OnLongClickListener {
+    public final cy0 a;
 
-    void a();
+    public ox0(cy0 cy0Var) {
+        this.a = cy0Var;
+    }
 
-    void b();
+    @Override
+    public final boolean onLongClick(View view) {
+        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
+        if (hitTestResult.getType() == 7) {
+            final String extra = hitTestResult.getExtra();
+            an.h3(new Runnable(this) {
+                public final ox0 b;
 
-    void c();
+                {
+                    this.b = this;
+                }
 
-    void d(TLRPC.Document document);
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.mx0.run():void");
+                }
+            });
+            return true;
+        } else if (hitTestResult.getType() != 5) {
+            return false;
+        } else {
+            final String extra2 = hitTestResult.getExtra();
+            an.h3(new Runnable(this) {
+                public final ox0 b;
 
-    void e(String str);
+                {
+                    this.b = this;
+                }
 
-    void f(ArrayList arrayList);
-
-    String g(boolean z, boolean z2);
-
-    boolean h();
-
-    void i(boolean z);
-
-    void j();
-
-    void k(boolean z);
-
-    void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
-
-    void m(int i);
-
-    void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject);
-
-    void o(int i, boolean z);
-
-    void p(boolean z);
-
-    void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
-
-    void r(int i);
-
-    void s();
-
-    void t(boolean z);
-
-    void u(int i, int i2, boolean z);
-
-    void v(TLRPC.User user, String str, ArrayList arrayList);
-
-    void w(boolean z);
-
-    void x(int i);
-
-    void y(boolean z);
-
-    void z();
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.mx0.run():void");
+                }
+            });
+            return true;
+        }
+    }
 }

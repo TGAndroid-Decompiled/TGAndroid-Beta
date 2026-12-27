@@ -1,46 +1,54 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yf9 implements r28 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final fe5 d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class yf9 extends FrameLayout {
+    public final byte a = 1;
+    public float b;
+    public final ImageView c;
+    public final KeyEvent.Callback d;
 
-    public yf9(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, fe5 fe5Var) {
-        this.a = i;
-        this.b = document;
-        this.c = i2;
-        this.d = fe5Var;
-        v28.f(i).a(this, v28.a2);
-        mk4.I(i);
-        if (!mk4.M(document, null, true, true).exists()) {
-            mk4.I(i).a0(document, tL_starGiftUnique, 3, 1);
-        }
-        a();
+    public yf9(Context context) {
+        super(context);
+        this.b = 12.0f;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, tzg.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTypeface(an.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        addView(textView, tzg.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
     }
 
-    public final void a() {
-        if (!this.e && !this.f) {
-            mk4.I(this.a);
-            if (mk4.M(this.b, null, true, true).exists()) {
-                this.f = true;
-                v28.f(this.a).n(this, v28.a2);
-                mk4.I(this.a);
-                Utilities.e.b(new x39(this, mk4.M(this.b, null, true, true), (byte) 25));
-            }
+    public final void a(int i, CharSequence charSequence, boolean z) {
+        ImageView imageView = this.c;
+        if (z) {
+            an.Q3(imageView, i);
+        } else {
+            imageView.setImageResource(i);
         }
+        ((TextView) this.d).setText(charSequence);
+        requestLayout();
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.a2) {
-            a();
-        }
+    public final void onMeasure(int r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf9.onMeasure(int, int):void");
+    }
+
+    public yf9(zf9 zf9Var, Context context, x61 x61Var) {
+        super(context);
+        this.d = zf9Var;
+        this.c = x61Var;
     }
 }

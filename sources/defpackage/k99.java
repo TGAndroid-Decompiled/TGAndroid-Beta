@@ -1,84 +1,61 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class k99 implements w3d {
-    public final u69 a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
+public final class k99 implements Runnable {
+    public final byte a;
+    public final e b;
 
-    public k99(u69 u69Var) {
-        this.a = u69Var;
+    public k99(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        u69 u69Var = this.a;
-        int i2 = u69Var.s1;
-        int i3 = 0;
-        if (i >= i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i != i2) {
-            u69Var.s1 = i;
-        }
-        lp7 lp7Var = u69Var.W0;
-        if (lp7Var != null) {
-            p99 p99Var = u69Var.H0;
-            if (p99Var != null) {
-                i3 = p99Var.j();
-            }
-            lp7Var.b(i - i3, z);
-        }
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
-        tz5 tz5Var;
-        u69 u69Var = this.a;
-        u69Var.B(f, i);
-        if (i2 == 0) {
-            int k = u69Var.H0.k(i);
-            u69Var.getCurrentItemView();
-            int childCount = u69Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = u69Var.getChildAt(i3);
-                if (childAt instanceof yg0) {
-                    p99 p99Var = u69Var.H0;
-                    int k2 = p99Var.k(p99Var.d.indexOf(childAt));
-                    ImageReceiver imageReceiver = ((yg0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.x0;
-                    if (k2 >= 0 && k2 < u69Var.a1.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.x0 = true;
-                                imageReceiver.v0(false);
-                            }
-                            tz5 tz5Var2 = (tz5) u69Var.a1.get(k2);
-                            if (tz5Var2 != null) {
-                                mk4 I = mk4.I(u69Var.P0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tz5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    mk4.N.b(new h34(I, tL_fileLocationToBeDeprecated, (byte) 22));
-                                }
-                            }
-                        } else if (z) {
-                            ho l = imageReceiver.l();
-                            if (l != null && (tz5Var = (tz5) u69Var.a1.get(k2)) != null) {
-                                l.y(tz5Var.j, false, true);
-                            }
-                            imageReceiver.x0 = false;
-                            imageReceiver.w0();
-                        }
-                    }
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 1:
+                eVar.presentFragment(new DataSettingsActivity());
+                return;
+            case 2:
+                eVar.presentFragment(new am9());
+                return;
+            case 3:
+                eVar.presentFragment(new pxe());
+                return;
+            case 4:
+                pxe.X0(eVar.getContext(), eVar.getResourceProvider());
+                return;
+            case 5:
+                dl.q0(7, null, eVar);
+                return;
+            case 6:
+                dl.q0(8, null, eVar);
+                return;
+            case 7:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.b1 = true;
+                eVar.presentFragment(themeActivity);
+                return;
+            case 8:
+                ayb.s(1, eVar);
+                return;
+            case 9:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
+                return;
+            default:
+                if (x51.a(eVar)) {
+                    x51.b0(eVar).I(2131623990, qo6.M0(2131742593, null), qo6.M0(2131742592, null)).j();
+                    return;
                 }
-            }
+                return;
         }
-    }
-
-    @Override
-    public final void c(int i) {
     }
 }

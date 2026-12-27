@@ -1,43 +1,17 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class apd extends zod {
-    public x26 n;
-
-    public apd(ipd ipdVar, WindowInsets windowInsets) {
-        super(ipdVar, windowInsets);
-        this.n = null;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class apd extends c4 {
+    public static final Parcelable.Creator<apd> CREATOR = new ltg((byte) 16);
+    public String a;
+    public String b;
 
     @Override
-    public ipd b() {
-        return ipd.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override
-    public ipd c() {
-        return ipd.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override
-    public final x26 i() {
-        x26 x26Var = this.n;
-        if (x26Var == null) {
-            WindowInsets windowInsets = this.c;
-            x26 b = x26.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-            this.n = b;
-            return b;
-        }
-        return x26Var;
-    }
-
-    @Override
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override
-    public void s(x26 x26Var) {
-        this.n = x26Var;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.s(parcel, r);
     }
 }

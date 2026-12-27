@@ -13,7 +13,7 @@ public final class d extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.a;
-        sy syVar = oVar.O;
+        qy qyVar = oVar.O;
         if (oVar.j0.e) {
             oVar.y0[0].setBackgroundDrawable(null);
             m[] mVarArr = oVar.y0;
@@ -23,26 +23,26 @@ public final class d extends AnimatorListenerAdapter {
             oVar.l0.i();
             oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
             oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
-            if (syVar != null) {
-                syVar.z();
+            if (qyVar != null) {
+                qyVar.z();
             }
-            Object n = pl4.n(1, oVar.h0);
+            Object n = kl4.n(1, oVar.h0);
             oVar.T0.Q(oVar.y0[0].b);
-            f5c f5cVar = oVar.T0;
-            f5cVar.z0 = oVar.y0[0].d;
-            f5cVar.e(true);
+            qpd qpdVar = oVar.T0;
+            qpdVar.z0 = oVar.y0[0].d;
+            qpdVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.y0[1].a();
             oVar.y0[1].setVisibility(8);
-            if (n instanceof yx) {
-                ((yx) n).a();
+            if (n instanceof wx) {
+                ((wx) n).a();
             }
             if (n instanceof TLRPC.WebPage) {
-                jkd.o((TLRPC.WebPage) n);
+                z4f.o((TLRPC.WebPage) n);
             }
-        } else if (syVar != null) {
-            syVar.release();
+        } else if (qyVar != null) {
+            qyVar.release();
             oVar.p();
         } else {
             oVar.S();

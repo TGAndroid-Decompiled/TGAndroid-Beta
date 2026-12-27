@@ -1,46 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
-public final class hta implements axc, bxc, a78 {
-    public final rta a;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
+public final class hta extends UndoView {
+    public final SessionsActivity n0;
 
-    public hta(rta rtaVar) {
-        this.a = rtaVar;
+    public hta(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.n0 = sessionsActivity;
     }
 
     @Override
-    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.q0(yrcVar, view));
-    }
-
-    @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.p0((yrc) obj);
-    }
-
-    @Override
-    public final ipd z1(View view, ipd ipdVar) {
-        x26 J0 = cn.J0(ipdVar, false);
-        int i = J0.d;
-        rta rtaVar = this.a;
-        rtaVar.g0 = i;
-        int i2 = J0.b;
-        if (rtaVar.T != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = rtaVar.T.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                rtaVar.T.setLayoutParams(layoutParams);
-            }
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            ?? tLMethod = new TLMethod();
+            tLMethod.hash = tL_authorization.hash;
+            i2 = ((e) this.n0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(tLMethod, new pk7(this, tL_authorization, (byte) 24));
         }
-        zi0.i(rtaVar.c, i2, i, cn.M(12.0f), rtaVar.h0);
-        return ipd.b;
+        super.d(i, z);
     }
 }

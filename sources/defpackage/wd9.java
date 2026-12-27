@@ -1,26 +1,59 @@
 package defpackage;
+public abstract class wd9 extends qc1 implements z96 {
+    public final boolean a;
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class wd9 implements kn9, we {
-    public final ProxyListActivity a;
-
-    public wd9(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    public wd9(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wd9.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.N(i);
+    public final z96 getReflected() {
+        if (!this.a) {
+            w96 compute = compute();
+            if (compute != this) {
+                return (z96) compute;
+            }
+            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+        }
+        y5f.c("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+        return null;
+    }
+
+    @Override
+    public final w96 compute() {
+        if (this.a) {
+            return this;
+        }
+        return super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
             return true;
         }
-        return false;
+        if (obj instanceof wd9) {
+            wd9 wd9Var = (wd9) obj;
+            if (getOwner().equals(wd9Var.getOwner()) && getName().equals(wd9Var.getName()) && getSignature().equals(wd9Var.getSignature()) && i46.a(getBoundReceiver(), wd9Var.getBoundReceiver())) {
+                return true;
+            }
+            return false;
+        } else if (!(obj instanceof z96)) {
+            return false;
+        } else {
+            return obj.equals(compute());
+        }
     }
 
-    @Override
-    public final void y(ef efVar, int i) {
-        this.a.m0();
+    public final int hashCode() {
+        int hashCode = getName().hashCode();
+        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        w96 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

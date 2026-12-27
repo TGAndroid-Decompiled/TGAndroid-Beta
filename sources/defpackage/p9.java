@@ -38,7 +38,7 @@ public final class p9 implements Runnable {
                                 Application application = activity.getApplication();
                                 r9 r9Var = new r9(activity);
                                 application.registerActivityLifecycleCallbacks(r9Var);
-                                handler.post(new dde(r9Var, obj2, (byte) 1));
+                                handler.post(new sxf(r9Var, obj2, (byte) 1));
                                 if (i != 26 && i != 27) {
                                     z = false;
                                 } else {
@@ -50,7 +50,7 @@ public final class p9 implements Runnable {
                                 } else {
                                     activity.recreate();
                                 }
-                                handler.post(new d25(application, r9Var, (byte) 2));
+                                handler.post(new z15(application, r9Var, (byte) 2));
                                 return;
                             }
                         } catch (Throwable unused) {
@@ -62,19 +62,19 @@ public final class p9 implements Runnable {
                 return;
             case 1:
                 float f = ChatActivityEnterView.s9;
-                cn.O3(activity);
+                an.P3(activity);
                 return;
             case 2:
-                k31.u(activity, "https://promote.telegram.org/guidelines");
+                g31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 3:
-                k31.u(activity, "https://promote.telegram.org/guidelines");
+                g31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             case 4:
-                k31.u(activity, "https://promote.telegram.org/guidelines");
+                g31.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             default:
-                k31.u(activity, uo6.M0(2131744419, null));
+                g31.u(activity, qo6.M0(2131744419, null));
                 return;
         }
     }

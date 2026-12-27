@@ -1,281 +1,209 @@
 package defpackage;
 
-import android.graphics.Color;
-public abstract class che {
-    public static mo0 a(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 28);
-        mo0Var.f(385875968, 402653183);
-        mo0Var.e(385875968, 402653183);
-        mo0Var.d(285212672, 83886079);
-        float O = cn.O(2.0f);
-        float O2 = cn.O(0.33333334f);
-        mo0Var.n = O;
-        mo0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        mo0Var.f = O3;
-        mo0Var.h = O4;
-        return mo0Var;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.UsersSelectActivity;
+public final class che extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public cp5 d;
+    public cp5 e;
+    public final UsersSelectActivity f;
+
+    public che(UsersSelectActivity usersSelectActivity, Context context) {
+        super(context);
+        this.f = usersSelectActivity;
+        this.c = new ArrayList();
     }
 
-    public static mo0 b(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new no0(z6cVar, (byte) 0);
-        mo0Var.f(-1, 687865855);
-        mo0Var.e(-1, 352321535);
-        mo0Var.d(536870912, 0);
-        float O = cn.O(0.5f);
-        float O2 = cn.O(0.5f);
-        mo0Var.f = O;
-        mo0Var.h = O2;
-        return mo0Var;
+    public final void a(cp5 cp5Var, boolean z) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.T.add(cp5Var);
+        long uid = cp5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x++;
+        }
+        usersSelectActivity.S.k(uid, cp5Var);
+        n7 n7Var = usersSelectActivity.c;
+        n7Var.u(false, TextUtils.isEmpty(n7Var.getText()));
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            this.a.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        if (z) {
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.a = animatorSet2;
+            animatorSet2.addListener(new wcb(this, (byte) 26));
+            this.a.setDuration(150L);
+            this.d = cp5Var;
+            ArrayList arrayList = this.c;
+            arrayList.clear();
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_X, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_Y, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.ALPHA, 0.0f, 1.0f));
+        }
+        addView(cp5Var);
     }
 
-    public static mo0 c(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 25);
-        float O = cn.O(0.5f);
-        float O2 = cn.O(0.5f);
-        mo0Var.f = O;
-        mo0Var.h = O2;
-        return mo0Var;
+    public final void b(cp5 cp5Var) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.w = true;
+        long uid = cp5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x--;
+        }
+        usersSelectActivity.S.l(uid);
+        usersSelectActivity.T.remove(cp5Var);
+        cp5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.a = animatorSet2;
+        animatorSet2.addListener(new ah8((Object) this, (Object) cp5Var, (byte) 22));
+        this.a.setDuration(150L);
+        this.e = cp5Var;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.SCALE_X, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.SCALE_Y, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
     }
 
-    public static boolean d(int i, z6c z6cVar) {
-        boolean o;
-        if (z6cVar != null) {
-            o = z6cVar.a();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        Property property;
+        Property property2;
+        ArrayList arrayList;
+        int E;
+        int i3;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - an.M(26.0f);
+        int M2 = an.M(10.0f);
+        int M3 = an.M(10.0f);
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            property = View.TRANSLATION_Y;
+            property2 = View.TRANSLATION_X;
+            arrayList = this.c;
+            if (i4 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i4);
+            if (childAt instanceof cp5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), 1073741824));
+                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
+                    M2 = de9.v(8.0f, childAt.getMeasuredHeight(), M2);
+                    i5 = 0;
+                }
+                if (childAt.getMeasuredWidth() + i6 > M) {
+                    M3 = de9.v(8.0f, childAt.getMeasuredHeight(), M3);
+                    i6 = 0;
+                }
+                int M4 = an.M(13.0f) + i5;
+                if (!this.b) {
+                    cp5 cp5Var = this.e;
+                    if (childAt == cp5Var) {
+                        childAt.setTranslationX(an.M(13.0f) + i6);
+                        childAt.setTranslationY(M3);
+                    } else if (cp5Var != null) {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, property2, f));
+                        } else {
+                            i3 = 1;
+                        }
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, property, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
+                    }
+                }
+                if (childAt != this.e) {
+                    i5 = de9.v(9.0f, childAt.getMeasuredWidth(), i5);
+                }
+                i6 = de9.v(9.0f, childAt.getMeasuredWidth(), i6);
+            }
+            i4++;
+        }
+        if (an.S1()) {
+            E = an.M(372.0f) / 3;
         } else {
-            o = d7c.I.o();
+            Point point = an.q;
+            E = g19.E(158.0f, Math.min(point.x, point.y), 3);
         }
-        boolean f = xwa.f();
-        if (f && !o && cq7.w1(i).r4.T.f) {
-            f = false;
+        if (M - i5 < E) {
+            M2 += an.M(40.0f);
+            i5 = 0;
         }
-        if (f && o && cq7.w1(i).r4.U.f) {
-            return false;
+        if (M - i6 < E) {
+            M3 += an.M(40.0f);
         }
-        return f;
-    }
-
-    public static mo0 e(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 15);
-        mo0Var.f(-1, 687865855);
-        mo0Var.e(-1, 352321535);
-        mo0Var.d(1073741824, 0);
-        float O = cn.O(3.6666667f);
-        float O2 = cn.O(0.6666667f);
-        mo0Var.n = O;
-        mo0Var.r = O2;
-        float O3 = cn.O(0.5f);
-        float O4 = cn.O(0.5f);
-        mo0Var.f = O3;
-        mo0Var.h = O4;
-        return mo0Var;
-    }
-
-    public static mo0 f(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 17);
-        mo0Var.f(687865855, 687865855);
-        mo0Var.e(352321535, 352321535);
-        mo0Var.d(536870912, 0);
-        float O = cn.O(3.3333333f);
-        float O2 = cn.O(0.6666667f);
-        mo0Var.n = O;
-        mo0Var.r = O2;
-        float O3 = cn.O(1.0f);
-        float O4 = cn.O(0.6666667f);
-        mo0Var.f = O3;
-        mo0Var.h = O4;
-        return mo0Var;
-    }
-
-    public static mo0 g(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 27);
-        mo0Var.f(285212672, 117440511);
-        mo0Var.e(536870912, 301989887);
-        mo0Var.d(536870912, 83886079);
-        float O = cn.O(2.667f);
-        float O2 = cn.O(0.85f);
-        mo0Var.n = O;
-        mo0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        mo0Var.f = O3;
-        mo0Var.h = O4;
-        return mo0Var;
-    }
-
-    public static mo0 h(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 16);
-        mo0Var.f(1157627903, 0);
-        mo0Var.e(587202559, 0);
-        mo0Var.d(939524096, 0);
-        mo0Var.n = cn.O(3.5f);
-        mo0Var.r = 0.0f;
-        float O = cn.O(0.6666667f);
-        float O2 = cn.O(0.6666667f);
-        mo0Var.f = O;
-        mo0Var.h = O2;
-        return mo0Var;
-    }
-
-    public static mo0 i(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 14);
-        mo0Var.f(687865855, 687865855);
-        mo0Var.e(352321535, 352321535);
-        float O = cn.O(0.6666667f);
-        float O2 = cn.O(0.6666667f);
-        mo0Var.f = O;
-        mo0Var.h = O2;
-        return mo0Var;
-    }
-
-    public static mo0 j(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 29);
-        mo0Var.f(-1, 553648127);
-        mo0Var.e(0, 553648127);
-        mo0Var.d(1207959552, 83886079);
-        mo0Var.n = cn.O(0.6666667f);
-        mo0Var.r = 0.0f;
-        float O = cn.O(0.67f);
-        float O2 = cn.O(0.67f);
-        mo0Var.f = O;
-        mo0Var.h = O2;
-        return mo0Var;
-    }
-
-    public static mo0 k(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 26);
-        mo0Var.f(1157627903, 0);
-        mo0Var.e(587202559, 0);
-        mo0Var.d(637534208, 0);
-        mo0Var.n = cn.O(4.0f);
-        mo0Var.r = 0.0f;
-        float O = cn.O(0.6666667f);
-        float O2 = cn.O(0.6666667f);
-        mo0Var.f = O;
-        mo0Var.h = O2;
-        return mo0Var;
-    }
-
-    public static mo0 l(int i, int i2, z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new vf(i, (byte) 2);
-        mo0Var.f(-1, 553648127);
-        mo0Var.e(-1, 352321535);
-        mo0Var.d(i2, 0);
-        float O = cn.O(8.0f);
-        float O2 = cn.O(2.3333333f);
-        mo0Var.n = O;
-        mo0Var.r = O2;
-        float O3 = cn.O(0.55f);
-        float O4 = cn.O(0.55f);
-        mo0Var.f = O3;
-        mo0Var.h = O4;
-        return mo0Var;
-    }
-
-    public static mo0 m(z6c z6cVar) {
-        return l(d7c.U6, 372454195, z6cVar);
-    }
-
-    public static int n(float f, int i, int i2) {
-        float a = igf.a(f, 0.0f, 1.0f);
-        if (a <= 0.0f) {
-            return 0;
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), 1073741824));
+        if (!this.b) {
+            int M5 = an.M(42.0f) + M3;
+            int M6 = an.M(16.0f) + i5;
+            usersSelectActivity.V = M2;
+            if (this.a != null) {
+                int M7 = an.M(42.0f) + M2;
+                if (usersSelectActivity.H != M7) {
+                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
+                }
+                float f3 = M6;
+                if (usersSelectActivity.c.getTranslationX() != f3) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, property2, f3));
+                }
+                float translationY = usersSelectActivity.c.getTranslationY();
+                float f4 = usersSelectActivity.V;
+                if (translationY != f4) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, property, f4));
+                }
+                usersSelectActivity.c.setAllowDrawCursor(false);
+                this.a.playTogether(arrayList);
+                this.a.start();
+                this.b = true;
+            } else {
+                usersSelectActivity.H = M5;
+                usersSelectActivity.c.setTranslationX(M6);
+                usersSelectActivity.c.setTranslationY(usersSelectActivity.V);
+            }
+        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
+            n7 n7Var = usersSelectActivity.c;
+            n7Var.bringPointIntoView(n7Var.getSelectionStart());
         }
-        if (a >= 1.0f) {
-            return Color.argb(255, Color.red(i2), Color.green(i2), Color.blue(i2));
-        }
-        int red = Color.red(i);
-        int green = Color.green(i);
-        int blue = Color.blue(i);
-        int red2 = Color.red(i2);
-        int green2 = Color.green(i2);
-        int blue2 = Color.blue(i2);
-        float f2 = 1.0f - a;
-        return Color.argb(igf.b(Math.round(a * 255.0f), 0, 255), igf.b(Math.round((red2 - (red * f2)) / a), 0, 255), igf.b(Math.round((green2 - (green * f2)) / a), 0, 255), igf.b(Math.round((blue2 - (blue * f2)) / a), 0, 255));
-    }
-
-    public static mo0 o(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 18);
-        mo0Var.f(285212672, 117440511);
-        mo0Var.e(536870912, 301989887);
-        mo0Var.d(536870912, 83886079);
-        float O = cn.O(2.667f);
-        float O2 = cn.O(0.85f);
-        mo0Var.n = O;
-        mo0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        mo0Var.f = O3;
-        mo0Var.h = O4;
-        return mo0Var;
-    }
-
-    public static po0 p(z6c z6cVar) {
-        po0 po0Var = new po0(z6cVar, z6cVar);
-        po0Var.e = new no0(z6cVar, (byte) 2);
-        po0Var.f(-1, 553648127);
-        po0Var.e(-1, 352321535);
-        po0Var.d(536870912, 0);
-        float O = cn.O(0.55f);
-        float O2 = cn.O(0.55f);
-        po0Var.f = O;
-        po0Var.h = O2;
-        return po0Var;
-    }
-
-    public static mo0 q(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new oo0((byte) 0);
-        mo0Var.f(0, 0);
-        mo0Var.e(0, 0);
-        mo0Var.d(0, 0);
-        mo0Var.n = 0.0f;
-        mo0Var.r = 0.0f;
-        mo0Var.f = 0.0f;
-        mo0Var.h = 0.0f;
-        return mo0Var;
-    }
-
-    public static mo0 r(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new no0(z6cVar, (byte) 1);
-        mo0Var.f(0, 0);
-        mo0Var.e(0, 0);
-        mo0Var.d(0, 0);
-        mo0Var.n = 0.0f;
-        mo0Var.r = 0.0f;
-        mo0Var.f = 0.0f;
-        mo0Var.h = 0.0f;
-        return mo0Var;
-    }
-
-    public static mo0 s(z6c z6cVar) {
-        mo0 mo0Var = new mo0(z6cVar);
-        mo0Var.e = new a00((byte) 19);
-        mo0Var.f(285212672, 117440511);
-        mo0Var.e(536870912, 301989887);
-        mo0Var.d(536870912, 83886079);
-        float O = cn.O(1.75f);
-        float O2 = cn.O(0.6f);
-        mo0Var.n = O;
-        mo0Var.r = O2;
-        float O3 = cn.O(0.4f);
-        float O4 = cn.O(0.4f);
-        mo0Var.f = O3;
-        mo0Var.h = O4;
-        return mo0Var;
+        setMeasuredDimension(size, usersSelectActivity.H);
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public interface k15 {
-    Object apply(Object obj);
-
-    boolean equals(Object obj);
+public interface k15 extends l15 {
+    Object invoke(Object obj, Object obj2);
 }

@@ -1,40 +1,27 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class o33 implements FilenameFilter {
+public final class o33 implements Runnable {
     public final byte a;
+    public final yf1 b;
+    public final ff1 c;
 
-    public o33(byte b) {
+    public o33(yf1 yf1Var, ff1 ff1Var, byte b) {
         this.a = b;
+        this.b = yf1Var;
+        this.c = ff1Var;
     }
 
     @Override
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        ff1 ff1Var = this.c;
+        yf1 yf1Var = this.b;
+        switch (b) {
             case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
+                yf1Var.a(ff1Var);
+                return;
             default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
-                }
-                return true;
+                yf1Var.a(ff1Var);
+                return;
         }
     }
 }

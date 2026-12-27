@@ -1,49 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class tr8 extends AnimatorListenerAdapter {
+import android.net.Uri;
+public final class tr8 implements qhe {
     public final byte a;
-    public final View b;
-    public final PhotoViewer c;
+    public final yr8 b;
+    public final boolean c;
 
-    public tr8(PhotoViewer photoViewer, View view, byte b) {
+    public tr8(yr8 yr8Var, boolean z, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = view;
+        this.b = yr8Var;
+        this.c = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        View view = this.b;
-        PhotoViewer photoViewer = this.c;
+        boolean z = this.c;
+        yr8 yr8Var = this.b;
+        Uri uri = (Uri) obj;
         switch (b) {
             case 0:
-                photoViewer.E3 = false;
-                photoViewer.l4.run();
-                cn.h3(new vk8(this, view, (byte) 9), 100L);
+                x51.F(yr8Var.b.i0, z).j();
                 return;
             default:
-                photoViewer.E3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.A3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
-                }
-                xs8 xs8Var = photoViewer.I2;
-                if (xs8Var != null) {
-                    xs8Var.setOutlineProvider(null);
-                }
-                SurfaceView surfaceView = photoViewer.G2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    return;
-                }
+                x51.F(yr8Var.b.i0, z).j();
                 return;
         }
     }

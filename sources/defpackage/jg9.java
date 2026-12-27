@@ -1,17 +1,7 @@
 package defpackage;
-public final class jg9 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public jg9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
+public final class jg9 extends yh6 {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg9.run():void");
+    public final int p() {
+        return -1;
     }
 }

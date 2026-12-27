@@ -1,69 +1,141 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Matrix;
+import android.graphics.Outline;
 import android.graphics.Paint;
-import android.graphics.Shader;
-import java.lang.ref.WeakReference;
-public final class co0 extends wge {
-    public final Paint a;
-    public final Paint b;
-    public final Matrix c;
-    public WeakReference d;
-    public BitmapShader e;
-    public final ho0 f;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.os.Build;
+public final class co0 extends l1g {
+    public final float a = an.O(0.55f);
+    public final Outline b = new Outline();
+    public final Rect c = new Rect();
+    public final RenderNode d;
+    public final RenderNode e;
+    public final Paint f;
+    public wj6 g;
+    public boolean h;
+    public boolean i;
+    public final RectF j;
+    public final eo0 k;
 
-    public co0(ho0 ho0Var) {
-        this.f = ho0Var;
+    public co0(eo0 eo0Var) {
+        this.k = eo0Var;
+        RenderNode renderNode = new RenderNode("BlurredNode");
+        this.d = renderNode;
+        this.e = new RenderNode("BlurredFill");
         Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Matrix();
-        this.d = new WeakReference(null);
-        paint.setFilterBitmap(true);
+        this.f = paint;
+        this.h = true;
+        this.i = true;
+        this.j = new RectF();
+        renderNode.setClipToOutline(true);
+        renderNode.setClipToBounds(true);
+        paint.setColor(0);
     }
 
     @Override
-    public final void b(Canvas canvas, ab5 ab5Var) {
-        eb5 eb5Var = (eb5) ho0.w(ab5Var);
-        ho0 ho0Var = this.f;
-        go0 go0Var = ho0Var.V;
-        int i = ho0Var.c;
-        Bitmap bitmap = eb5Var.f;
-        Object obj = this.d.get();
-        Paint paint = this.a;
-        if (bitmap != obj) {
-            this.d = new WeakReference(bitmap);
-            if (bitmap != null && !bitmap.isRecycled()) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
-            } else {
-                this.e = null;
-                paint.setShader(null);
+    public final void a() {
+        this.d.discardDisplayList();
+        this.e.discardDisplayList();
+        this.h = true;
+    }
+
+    @Override
+    public final void b(Canvas canvas, wa5 wa5Var) {
+        eo0 eo0Var = this.k;
+        do0 do0Var = eo0Var.V;
+        if (!this.d.hasDisplayList() || this.h) {
+            e();
+        }
+        int q1 = ord.q1(this.d.getAlpha() * eo0Var.a0, eo0Var.x);
+        int alpha = Color.alpha(q1);
+        Paint paint = this.f;
+        if (alpha != 0) {
+            paint.setShadowLayer(eo0Var.Y, 0.0f, eo0Var.Z, q1);
+            do0Var.d(canvas, paint, eo0Var.X);
+        }
+        int q12 = ord.q1(this.d.getAlpha() * eo0Var.a0, eo0Var.J);
+        if (Color.alpha(q12) != 0) {
+            paint.setShadowLayer(this.a, 0.0f, 0.0f, q12);
+            do0Var.d(canvas, paint, eo0Var.X);
+        }
+        Rect rect = do0Var.m;
+        canvas.save();
+        if (do0Var.e()) {
+            canvas.clipPath(do0Var.k);
+        }
+        canvas.translate(rect.left, rect.top);
+        canvas.drawRenderNode(this.d);
+        canvas.restore();
+    }
+
+    public final boolean c() {
+        return this.d.hasDisplayList();
+    }
+
+    public final void d() {
+        do0 do0Var = this.k.V;
+        Rect rect = do0Var.m;
+        int width = rect.width();
+        int height = rect.height();
+        Rect rect2 = this.c;
+        boolean z = false;
+        rect2.set(0, 0, width, height);
+        float[] fArr = do0Var.b;
+        Outline outline = this.b;
+        eo0.l(outline, rect2, fArr);
+        outline.setAlpha(1.0f);
+        if (!rect.isEmpty()) {
+            this.e.setPosition(0, 0, rect.width(), rect.height());
+            this.d.setPosition(0, 0, rect.width(), rect.height());
+            this.d.setOutline(outline);
+            RenderNode renderNode = this.d;
+            if (this.i && !do0Var.e()) {
+                z = true;
             }
+            renderNode.setClipToOutline(z);
+            this.h = true;
         }
-        if (Color.alpha(ho0Var.x) > 0) {
-            ho0Var.h0.c(canvas, 0);
+    }
+
+    public final void e() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.co0.e():void");
+    }
+
+    public final void f(float f) {
+        this.d.setAlpha(f);
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        this.i = z;
+        RenderNode renderNode = this.d;
+        if (z && !this.k.V.e()) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix a = eb5Var.a();
-            Matrix matrix = this.c;
-            matrix.set(a);
-            matrix.postTranslate(-ho0Var.d, -ho0Var.e);
-            this.e.setLocalMatrix(matrix);
-            paint.setAlpha(i);
-            go0Var.c(canvas, paint);
+        renderNode.setClipToOutline(z2);
+    }
+
+    public final void h(boolean z) {
+        boolean z2;
+        if (this.g != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        int q1 = d7c.q1(i / 255.0f, ho0Var.y);
-        if (Color.alpha(q1) > 0) {
-            Paint paint2 = this.b;
-            paint2.setColor(q1);
-            go0Var.c(canvas, paint2);
+        if (z != z2 && Build.VERSION.SDK_INT >= 33) {
+            if (z) {
+                this.g = new wj6(this.e);
+            } else {
+                this.g = null;
+                this.e.setRenderEffect(null);
+            }
+            this.h = true;
         }
     }
 }

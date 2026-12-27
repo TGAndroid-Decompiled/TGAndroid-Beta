@@ -1,40 +1,28 @@
 package defpackage;
-public final class xm8 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
 
-    public xm8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+import android.view.View;
+public final class xm8 implements View.OnClickListener {
+    public final byte a;
+    public final an8 b;
+    public final ua3 c;
+    public final ewb d;
+
+    public xm8(an8 an8Var, ewb ewbVar, ua3 ua3Var) {
+        this.a = (byte) 2;
+        this.b = an8Var;
+        this.d = ewbVar;
+        this.c = ua3Var;
     }
 
-    public static xm8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new xm8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
-        }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = y50.c(f12, f10, f14 * f9, f15);
-        float c2 = y50.c(f9, f13, f11 * f10, f15);
-        return new xm8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
+    @Override
+    public final void onClick(android.view.View r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xm8.onClick(android.view.View):void");
+    }
+
+    public xm8(an8 an8Var, ua3 ua3Var, ewb ewbVar, byte b) {
+        this.a = b;
+        this.b = an8Var;
+        this.c = ua3Var;
+        this.d = ewbVar;
     }
 }

@@ -1,26 +1,35 @@
 package defpackage;
-public final class fta implements Runnable {
-    public final byte a;
-    public final rta b;
 
-    public fta(rta rtaVar, byte b) {
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
+public final class fta implements ve {
+    public final byte a;
+    public final SessionsActivity b;
+
+    public fta(SessionsActivity sessionsActivity, byte b) {
         this.a = b;
-        this.b = rtaVar;
+        this.b = sessionsActivity;
     }
 
     @Override
-    public final void run() {
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        rta rtaVar = this.b;
+        SessionsActivity sessionsActivity = this.b;
         switch (b) {
             case 0:
-                rtaVar.j0();
-                return;
-            case 1:
-                k31.u(rtaVar.getParentActivity(), uo6.M0(2131752077, null));
-                return;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
+                }
             default:
-                rtaVar.c.j3.O(true);
+                sessionsActivity.r0();
                 return;
         }
     }

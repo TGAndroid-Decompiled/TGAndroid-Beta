@@ -1,14 +1,30 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class l3d {
-    public final LinkedHashMap a = new LinkedHashMap();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class l3d extends TLMethod {
+    public long chat_id;
+    public int fwd_limit;
+    public TLRPC.InputUser user_id;
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (g3d g3dVar : linkedHashMap.values()) {
-            g3dVar.a();
-        }
-        linkedHashMap.clear();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return kmc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.addChatUser";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-876162809);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.fwd_limit);
     }
 }

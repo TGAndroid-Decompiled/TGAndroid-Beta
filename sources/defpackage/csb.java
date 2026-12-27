@@ -1,15 +1,17 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class csb extends lo9 {
-    public final esb a;
+import android.content.Context;
+public final class csb extends hj6 {
+    public final esb x0;
 
-    public csb(esb esbVar) {
-        this.a = esbVar;
+    public csb(esb esbVar, Context context, float f) {
+        super(context, f);
+        this.x0 = esbVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    public final void invalidate() {
+        this.x0.d.invalidate();
+        super.invalidate();
     }
 }

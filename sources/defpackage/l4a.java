@@ -1,54 +1,79 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CaptureRequest;
+import android.view.Surface;
 public final class l4a implements Runnable {
-    public final qmc[] a;
-    public final CountDownLatch b;
-    public final AtomicBoolean c;
-    public final cxc d;
-    public final z50 e;
-    public final Handler f;
+    public final byte a;
+    public final w4a b;
+    public final boolean c;
 
-    public l4a(qmc[] qmcVarArr, CountDownLatch countDownLatch, AtomicBoolean atomicBoolean, cxc cxcVar, z50 z50Var, Handler handler) {
-        this.a = qmcVarArr;
-        this.b = countDownLatch;
-        this.c = atomicBoolean;
-        this.d = cxcVar;
-        this.e = z50Var;
-        this.f = handler;
+    public l4a(w4a w4aVar, boolean z, byte b) {
+        this.a = b;
+        this.b = w4aVar;
+        this.c = z;
     }
 
     @Override
     public final void run() {
-        qmc[] qmcVarArr = this.a;
-        int i = 0;
-        if (qmcVarArr[0] != null) {
-            CountDownLatch countDownLatch = this.b;
-            if (countDownLatch.getCount() != 0) {
-                if (this.c.get()) {
-                    qmcVarArr[0].b();
-                    countDownLatch.countDown();
+        String str;
+        CameraDevice cameraDevice;
+        u4a u4aVar;
+        Surface surface;
+        boolean z = false;
+        switch (this.a) {
+            case 0:
+                w4a w4aVar = this.b;
+                boolean z2 = this.c;
+                if (w4aVar.P != z2) {
+                    w4aVar.P = z2;
+                    CameraCaptureSession cameraCaptureSession = w4aVar.A;
+                    z4a z4aVar = w4aVar.j;
+                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
+                    sb.append(z2);
+                    sb.append(", available=");
+                    u4a u4aVar2 = w4aVar.t0;
+                    if (u4aVar2 != null && u4aVar2.b == r6a.b && w4a.D(u4aVar2.c)) {
+                        z = true;
+                    }
+                    sb.append(z);
+                    sb.append(", standbyId=");
+                    CameraDevice cameraDevice2 = w4aVar.s0;
+                    if (cameraDevice2 != null) {
+                        str = cameraDevice2.getId();
+                    } else {
+                        str = null;
+                    }
+                    sb.append(str);
+                    z4aVar.b(sb.toString());
+                    if (w4aVar.n0 && cameraCaptureSession != null && (cameraDevice = w4aVar.s0) != null && (u4aVar = w4aVar.t0) != null && (surface = w4aVar.u) != null) {
+                        try {
+                            CaptureRequest.Builder v = w4aVar.v(cameraDevice, surface, u4aVar, false, false);
+                            w4aVar.C = v;
+                            cameraCaptureSession.setRepeatingRequest(v.build(), w4aVar.B1, w4aVar.n);
+                            return;
+                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
+                            z4a z4aVar2 = w4aVar.j;
+                            z4aVar2.b("standby torch request failed: " + e.getMessage());
+                            return;
+                        }
+                    }
                     return;
                 }
-                qmc qmcVar = qmcVarArr[0];
-                qmcVar.getClass();
-                if (Looper.myLooper() == qmcVar.k) {
-                    ug3 ug3Var = qmcVar.o;
-                    z50 z50Var = this.e;
-                    if (ug3Var != null) {
-                        i = ug3Var.b(z50Var);
-                    }
-                    if (i == 2) {
-                        this.d.a(Float.valueOf(z50Var.a / 100.0f));
-                    }
-                    this.f.postDelayed(this, 250L);
-                    return;
-                }
-                qac.g("Transformer is accessed on the wrong thread.");
-            }
+                return;
+            default:
+                w4a w4aVar2 = this.b;
+                boolean z3 = this.c;
+                w4aVar2.O = z3;
+                w4aVar2.Q = w4aVar2.I();
+                w4aVar2.R = 0;
+                w4aVar2.S = 0;
+                z4a z4aVar3 = w4aVar2.j;
+                z4aVar3.b("torch requested: enabled=" + z3 + ", available=" + w4aVar2.I() + ", cameraId=" + w4aVar2.o + ", facing=" + w4aVar2.F);
+                w4aVar2.a();
+                return;
         }
     }
 }

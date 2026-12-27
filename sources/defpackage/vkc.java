@@ -1,29 +1,30 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class vkc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xkc b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class vkc extends TLObject {
+    public int count;
+    public ArrayList<TLRPC.StickerSetCovered> sets;
 
-    public vkc(xkc xkcVar, byte b) {
-        this.a = b;
-        this.b = xkcVar;
+    @Override
+    public final String getName() {
+        return "messages.archivedStickers";
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xkc xkcVar = this.b;
-        switch (b) {
-            case 0:
-                xkcVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xkcVar.h();
-                xkcVar.g();
-                return;
-            default:
-                xkcVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                xkcVar.h.invalidate();
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1338747336);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.sets);
     }
 }

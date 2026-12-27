@@ -1,30 +1,17 @@
 package defpackage;
-public final class d7g implements g7g {
-    public final g7g[] a;
+public final class d7g implements t68 {
+    public static final d7g a = new Object();
 
-    public d7g(g7g... g7gVarArr) {
-        this.a = g7gVarArr;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)));
     }
 
     @Override
-    public final v7g zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            g7g g7gVar = this.a[i];
-            if (g7gVar.zzc(cls)) {
-                return g7gVar.zzb(cls);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        bid.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

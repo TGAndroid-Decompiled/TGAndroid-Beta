@@ -1,17 +1,16 @@
 package defpackage;
-public final class w6f implements k68 {
-    public static final w6f a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, new j7e(1)));
-    }
+import java.util.Set;
+public final class w6f {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Set d;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public w6f(String str, int i, String str2, Set set) {
+        this.b = i;
+        this.a = str;
+        this.c = str2;
+        this.d = set;
     }
 }

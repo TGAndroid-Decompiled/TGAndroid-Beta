@@ -1,17 +1,16 @@
 package defpackage;
-public final class r8f implements k68 {
-    public static final r8f a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+import android.text.TextPaint;
+import java.util.ArrayList;
+public final class r8f {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
+
+    public r8f(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static defpackage.r8f a(java.lang.String r38, defpackage.xxe r39, float r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r8f.a(java.lang.String, xxe, float):r8f");
     }
 }

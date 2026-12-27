@@ -1,246 +1,182 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public class y85 extends iu2 {
-    public t3c c;
-    public t3c d;
-    public final io e;
-    private Path f;
-    private final Path h;
-    public final Paint n;
-    public final Paint r;
-    public final float s;
-    public pib w;
-    public boolean x;
-    public int y;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
+public final class y85 extends jfe {
+    public final TextView f0;
+    public final FrameLayout g0;
+    public Drawable h0;
+    public Drawable i0;
+    public TL_stories.Boost j0;
+    public final s23 k0;
 
-    public y85(View view, float f) {
-        super(view);
-        this.e = new io(new w85(this, (byte) 0), 320L, k93.h, 0);
-        this.f = new Path();
-        this.h = new Path();
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.y = -1;
-        Path path = this.f;
-        this.s = f;
-        d(path, f, false);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        ((Paint) this.b).setColor(-698031);
-        ((Paint) this.b).setPathEffect(new CornerPathEffect(cn.M(2.33f)));
-        paint2.setColor(0);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+    public y85(Context context) {
+        super(context, 0, 0, false);
+        int i;
+        int i2;
+        this.k0 = new s23(getContext());
+        this.g0 = new FrameLayout(getContext());
+        TextView textView = new TextView(getContext());
+        this.f0 = textView;
+        textView.setTextColor(ord.u0(ord.A6, this.H));
+        this.f0.setTypeface(an.o());
+        this.f0.setTextSize(12.0f);
+        this.f0.setGravity(17);
+        this.g0.addView(this.f0, tzg.c(22.0f, -2));
+        this.g0.setPadding(an.M(8.0f), 0, an.M(8.0f), 0);
+        FrameLayout frameLayout = this.g0;
+        boolean z = qo6.a0;
+        if (z) {
+            i = 3;
+        } else {
+            i = 5;
+        }
+        int i3 = i | 48;
+        if (z) {
+            i2 = 9;
+        } else {
+            i2 = 0;
+        }
+        addView(frameLayout, tzg.d(-2, -2.0f, i3, i2, 9.0f, z ? 0 : 9, 0.0f));
     }
 
-    public static void d(Path path, float f, final boolean z) {
-        dxc dxcVar = new dxc() {
-            @Override
-            public final Object a(Object obj) {
-                float floatValue;
-                Float f2 = (Float) obj;
-                if (z) {
-                    floatValue = 48.0f - f2.floatValue();
-                } else {
-                    floatValue = f2.floatValue();
-                }
-                return Float.valueOf(floatValue);
-            }
-        };
-        path.rewind();
-        float f2 = f * 24.5f;
-        path.moveTo(pl4.j((Float) dxcVar.a(Float.valueOf(46.83f)), f), cn.M(f2));
-        path.lineTo(pl4.j((Float) dxcVar.a(Float.valueOf(23.5f)), f), cn.M(1.17f * f));
-        path.cubicTo(pl4.j((Float) dxcVar.a(Float.valueOf(22.75f)), f), cn.M(0.42f * f), pl4.j((Float) dxcVar.a(Float.valueOf(21.73f)), f), 0.0f, pl4.j((Float) dxcVar.a(Float.valueOf(20.68f)), f), 0.0f);
-        float f3 = f * 0.05f;
-        path.cubicTo(pl4.j((Float) dxcVar.a(Float.valueOf(19.62f)), f), 0.0f, pl4.j((Float) dxcVar.a(Float.valueOf(2.73f)), f), cn.M(f3), pl4.j((Float) dxcVar.a(Float.valueOf(1.55f)), f), cn.M(f3));
-        path.cubicTo(pl4.j((Float) dxcVar.a(Float.valueOf(0.36f)), f), cn.M(f3), pl4.j((Float) dxcVar.a(Float.valueOf(-0.23f)), f), cn.M(1.4885f * f), pl4.j((Float) dxcVar.a(Float.valueOf(0.6f)), f), cn.M(2.32f * f));
-        path.lineTo(pl4.j((Float) dxcVar.a(Float.valueOf(45.72f)), f), cn.M(47.44f * f));
-        Float valueOf = Float.valueOf(48.0f);
-        path.cubicTo(pl4.j((Float) dxcVar.a(Float.valueOf(46.56f)), f), cn.M(48.28f * f), pl4.j((Float) dxcVar.a(valueOf), f), cn.M(47.68f * f), pl4.j((Float) dxcVar.a(valueOf), f), cn.M(46.5f * f));
-        path.cubicTo(pl4.j((Float) dxcVar.a(valueOf), f), cn.M(45.31f * f), pl4.j((Float) dxcVar.a(valueOf), f), cn.M(28.38f * f), pl4.j((Float) dxcVar.a(valueOf), f), cn.M(27.32f * f));
-        path.cubicTo(pl4.j((Float) dxcVar.a(valueOf), f), cn.M(26.26f * f), pl4.j((Float) dxcVar.a(Float.valueOf(47.5f)), f), cn.M(25.24f * f), pl4.j((Float) dxcVar.a(Float.valueOf(46.82f)), f), cn.M(f2));
-        path.close();
+    private void setAvatarColorByMonths(int i) {
+        je0 je0Var = this.I;
+        if (i == 12) {
+            je0Var.h(-31392, -2796986);
+        } else if (i == 6) {
+            je0Var.h(-10703110, -12481584);
+        } else {
+            je0Var.h(-6631068, -11945404);
+        }
     }
 
-    public final void c(Canvas canvas, t3c t3cVar, float f) {
-        float f2;
-        float f3;
-        canvas.save();
-        canvas.translate(f, f);
-        float width = getBounds().width() / 2.0f;
-        float f4 = 6.0f;
-        if (this.x) {
-            f2 = -7.0f;
-        } else {
-            f2 = 6.0f;
-        }
-        float M = width + cn.M(f2);
-        float height = getBounds().height() / 2.0f;
-        if (this.x) {
-            f4 = 5.0f;
-        }
-        float M2 = height - cn.M(f4);
-        if (this.x) {
-            f3 = -45.0f;
-        } else {
-            f3 = 45.0f;
-        }
-        canvas.rotate(f3, M, M2);
-        float min = Math.min(1.0f, cn.M(40.0f) / t3cVar.c);
-        canvas.scale(min, min, M, M2);
-        t3cVar.c(M - (t3cVar.j() / 2.0f), M2 + cn.M(1.0f), 1.0f, this.y, canvas);
-        canvas.restore();
+    public TL_stories.Boost getBoost() {
+        return this.j0;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        canvas.save();
-        canvas.translate(getBounds().right - cn.M(48.0f), getBounds().top);
-        Paint paint = this.r;
-        if (paint.getAlpha() > 0) {
-            paint.setStrokeWidth(cn.M(1.33f) << 1);
-            canvas.drawPath(this.f, paint);
-        }
-        canvas.drawPath(this.f, (Paint) this.b);
-        pib pibVar = this.w;
-        float f = this.s;
-        if (pibVar != null) {
-            float f2 = f * 48.0f;
-            canvas2 = canvas;
-            canvas2.saveLayer(0.0f, 0.0f, cn.M(f2), cn.M(f2), null);
-            this.w.f(0, 0, cn.M(48.0f), cn.M(48.0f));
-            this.w.d();
-            this.w.a(canvas2, -1);
-            this.h.set(this.f);
-            this.h.toggleInverseFillType();
-            canvas2.drawPath(this.h, this.n);
-            canvas2.restore();
-            invalidateSelf();
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.c != null) {
-            io ioVar = this.e;
-            float f3 = ioVar.f(false, 1.0f);
-            if (!ioVar.i) {
-                this.d = null;
-            }
-            canvas2.save();
-            if (this.d != null && ioVar.i) {
-                canvas2.clipPath(this.f);
-                float M = cn.M(f * 64.0f);
-                c(canvas2, this.d, M * f3);
-                c(canvas2, this.c, (1.0f - f3) * (-M));
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.W) {
+            if (qo6.a0) {
+                M = 0.0f;
             } else {
-                c(canvas2, this.c, 0.0f);
+                M = an.M(70.0f);
             }
-            canvas2.restore();
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (qo6.a0) {
+                i = an.M(70.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
         }
-        canvas2.restore();
     }
 
-    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, boolean z, boolean z2) {
-        boolean z3;
-        float f;
-        float f2;
-        float f3;
-        Paint paint = (Paint) this.b;
-        if (stargiftattributebackdrop == null) {
-            paint.setShader(null);
+    public void setStatus(TL_stories.Boost boost) {
+        int i;
+        this.j0 = boost;
+        boolean z = boost.gift;
+        FrameLayout frameLayout = this.g0;
+        TextView textView = this.f0;
+        int i2 = 0;
+        i5b i5bVar = this.b;
+        if (!z && !boost.giveaway) {
+            frameLayout.setVisibility(8);
+        } else {
+            frameLayout.setVisibility(0);
+            int i3 = ((boost.expires - boost.date) / 30) / 86400;
+            long j = boost.stars;
+            int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            ee0 ee0Var = this.a;
+            je0 je0Var = this.I;
+            if (i4 > 0) {
+                i5bVar.l(qo6.G((int) j, "BoostingBoostStars", new Object[0]), false);
+                je0Var.f(26);
+                ee0Var.g(null, je0Var);
+                i5bVar.i(null);
+            } else if (boost.unclaimed) {
+                i5bVar.l(qo6.M0(2131753132, null), false);
+                je0Var.f(18);
+                setAvatarColorByMonths(i3);
+                ee0Var.g(null, je0Var);
+                i5bVar.i(null);
+            } else if (boost.user_id == -1) {
+                i5bVar.l(qo6.M0(2131753133, null), false);
+                je0Var.f(19);
+                setAvatarColorByMonths(i3);
+                ee0Var.g(null, je0Var);
+                i5bVar.i(null);
+            }
+            String format = qo6.D0().n0().format(new Date(boost.expires * 1000));
+            int i5 = (boost.stars > 0L ? 1 : (boost.stars == 0L ? 0 : -1));
+            i5b i5bVar2 = this.c;
+            if (i5 > 0) {
+                i5bVar2.l(qo6.a0(null, null, 2131753199, format), false);
+            } else {
+                i5bVar2.l(qo6.a0(null, null, 2131753479, format), false);
+            }
+            if (boost.gift) {
+                if (this.i0 == null) {
+                    Drawable drawable = getResources().getDrawable(2131231960);
+                    this.i0 = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(-3240417, PorterDuff.Mode.MULTIPLY));
+                }
+                textView.setTextColor(-3240417);
+                textView.setCompoundDrawablesWithIntrinsicBounds(this.i0, (Drawable) null, (Drawable) null, (Drawable) null);
+                textView.setCompoundDrawablePadding(an.M(4.0f));
+                textView.setText(qo6.M0(2131753456, null));
+                frameLayout.setBackground(ord.a0(an.M(12.0f), an.M(12.0f), ord.q1(0.2f, -3240417)));
+            }
+            if (boost.giveaway) {
+                if (this.h0 == null) {
+                    Drawable drawable2 = getResources().getDrawable(2131231966);
+                    this.h0 = drawable2;
+                    drawable2.setColorFilter(new PorterDuffColorFilter(-13397548, PorterDuff.Mode.MULTIPLY));
+                }
+                textView.setTextColor(-13397548);
+                textView.setCompoundDrawablesWithIntrinsicBounds(this.h0, (Drawable) null, (Drawable) null, (Drawable) null);
+                textView.setCompoundDrawablePadding(an.M(4.0f));
+                textView.setText(qo6.M0(2131753447, null));
+                frameLayout.setBackground(ord.a0(an.M(12.0f), an.M(12.0f), ord.q1(0.2f, -13397548)));
+            }
+        }
+        int i6 = boost.multiplier;
+        if (i6 > 0) {
+            String valueOf = String.valueOf(i6);
+            s23 s23Var = this.k0;
+            s23Var.c = valueOf;
+            s23Var.e = s23Var.b.measureText(valueOf);
+            s23Var.invalidateSelf();
+            i5bVar.i(s23Var);
+        } else {
+            i5bVar.i(null);
+        }
+        if (frameLayout.getVisibility() == 0) {
+            int M = an.M(22.0f) + ((int) g19.e(textView, textView.getPaint()));
+            if (qo6.a0) {
+                i = M;
+            } else {
+                i = 0;
+            }
+            int paddingTop = i5bVar.getPaddingTop();
+            if (!qo6.a0) {
+                i2 = M;
+            }
+            i5bVar.setPadding(i, paddingTop, i2, i5bVar.getPaddingBottom());
             return;
         }
-        if (this.x) {
-            z3 = !z;
-        } else {
-            z3 = z;
-        }
-        float M = cn.M(48.0f);
-        float M2 = cn.M(48.0f);
-        int i = stargiftattributebackdrop.center_color | (-16777216);
-        float f4 = -0.1f;
-        float f5 = 0.05f;
-        if (z3) {
-            f = -0.15f;
-            f2 = 0.07f;
-        } else {
-            f = -0.1f;
-            f2 = 0.05f;
-        }
-        float f6 = 0.125f;
-        float f7 = 0.0f;
-        if (z2) {
-            f3 = 0.125f;
-        } else {
-            f3 = 0.0f;
-        }
-        int a = d7c.a(f2, f - f3, i);
-        int i2 = stargiftattributebackdrop.edge_color | (-16777216);
-        if (z3) {
-            f4 = -0.15f;
-            f5 = 0.07f;
-        }
-        if (!z2) {
-            f6 = 0.0f;
-        }
-        int[] iArr = {a, d7c.a(f5, f4 - f6, i2)};
-        float f8 = 1.0f;
-        if (!z3) {
-            f7 = 1.0f;
-            f8 = 0.0f;
-        }
-        paint.setShader(new LinearGradient(0.0f, 0.0f, M, M2, iArr, new float[]{f8, f7}, Shader.TileMode.CLAMP));
-    }
-
-    public final void f(int i) {
-        Paint paint = (Paint) this.b;
-        paint.setShader(null);
-        paint.setColor(i);
-    }
-
-    public final void g() {
-        Path path = this.f;
-        this.x = true;
-        d(path, this.s, true);
-    }
-
-    public final void h(int i, String str, boolean z) {
-        Typeface typeface = null;
-        this.d = null;
-        this.e.f(true, 1.0f);
-        float f = i;
-        if (z) {
-            typeface = cn.o();
-        }
-        this.c = new t3c(str, f, typeface);
-        invalidateSelf();
-    }
-
-    public final void i(int i, String str) {
-        t3c t3cVar = this.c;
-        if (t3cVar == null) {
-            h(i, str, true);
-        } else if (TextUtils.equals(t3cVar.i(), str)) {
-        } else {
-            this.d = this.c;
-            this.c = new t3c(str, i, cn.o());
-            this.e.f(true, 0.0f);
-            invalidateSelf();
-        }
+        i5bVar.setPadding(0, i5bVar.getPaddingTop(), 0, i5bVar.getPaddingBottom());
     }
 }

@@ -1,30 +1,26 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class cff {
-    public static ic6 a() {
-        String a;
-        hc6 hc6Var = (hc6) rt7.c().a(hc6.class);
-        kxe kxeVar = hc6Var.b;
-        kxeVar.getClass();
-        xof xofVar = hc6Var.a;
-        ic6 ic6Var = new ic6(kxeVar, xofVar, (Executor) hc6Var.c.a.get());
-        fld fldVar = new fld((byte) 21, false);
-        fldVar.d = ic6Var.f;
-        x3e x3eVar = new x3e((byte) 13);
-        x3eVar.c = ic6.f();
-        fldVar.e = new mff(x3eVar);
-        tz tzVar = new tz(fldVar, 1);
-        Task task = xofVar.e;
-        if (task.isSuccessful()) {
-            a = (String) task.getResult();
-        } else {
-            a = xf6.c.a(xofVar.g);
-        }
-        u9e.a(1, new gg1(xofVar, tzVar, o8f.ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE, a, (byte) 3));
-        ((AtomicInteger) ((kxe) ic6Var.d.get()).b).incrementAndGet();
-        return ic6Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cff extends c4 {
+    public static final Parcelable.Creator<cff> CREATOR = new bdf((byte) 12);
+    public final int a;
+    public final nx2 b;
+    public final nff c;
+
+    public cff(int i, nx2 nx2Var, nff nffVar) {
+        this.a = i;
+        this.b = nx2Var;
+        this.c = nffVar;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.k(parcel, 2, this.b, i);
+        g6h.k(parcel, 3, this.c, i);
+        g6h.s(parcel, r);
     }
 }

@@ -1,85 +1,67 @@
 package defpackage;
 
-import android.graphics.Matrix;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class tl5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public Shader g;
-    public final byte i;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+import android.view.View;
+public final class tl5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final View f;
 
-    public tl5(int i) {
-        this.i = i;
+    public tl5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    public final void a() {
-        byte b = this.i;
-        if (ul5.d1(b)) {
-            this.a = jz6.c(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
-            this.b = 1.0f;
-        } else if (b == 1) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = jz6.c(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = jz6.c(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
-        } else {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = y50.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom2.nextInt(100) / 100.0f;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                ul5 ul5Var = (ul5) view;
+                ul5Var.P = gr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                ul5Var.Q = gr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ul5Var.J.setColorFilter(new PorterDuffColorFilter(ul5Var.P, PorterDuff.Mode.MULTIPLY));
+                ul5Var.I.setColor(ul5Var.P);
+                ul5Var.r.setColor(ul5Var.Q);
+                ul5Var.N.d(gr2.p(ul5Var.Q, 38));
+                ul5Var.invalidate();
+                return;
+            case 1:
+                pm5 pm5Var = (pm5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pm5Var.E0 = gr2.f(floatValue, i4, i3);
+                int f = gr2.f(floatValue, i2, i);
+                pm5Var.G0 = f;
+                pm5Var.W.setColor(f);
+                if (pm5Var.V > 0.0f) {
+                    pm5Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                kjb kjbVar = (kjb) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kjbVar.r = gr2.f(floatValue2, i4, i3);
+                kjbVar.s = gr2.f(floatValue2, i2, i);
+                kjbVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{kjbVar.r, kjbVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                kjbVar.invalidate();
+                return;
         }
-    }
-
-    public final void b(int i, int i2, int i3, long j, float f) {
-        float f2;
-        if (this.g == null) {
-            return;
-        }
-        float f3 = this.e;
-        if (f3 == 0.0f || this.f >= f3) {
-            this.e = Utilities.b.nextInt(200) + 1500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                a();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            a();
-        }
-        float f4 = (float) j;
-        float f5 = 1.0f;
-        float f6 = (f4 * 0.02f * f) + (f4 * 1.0f) + this.f;
-        this.f = f6;
-        float f7 = this.e;
-        if (f6 > f7) {
-            this.f = f7;
-            f6 = f7;
-        }
-        float interpolation = k93.g.getInterpolation(f6 / f7);
-        float f8 = i3;
-        float f9 = this.c;
-        float f10 = (((((this.a - f9) * interpolation) + f9) * f8) + i2) - 200.0f;
-        float f11 = this.d;
-        float f12 = (((((this.b - f11) * interpolation) + f11) * f8) + i) - 200.0f;
-        byte b = this.i;
-        if (!ul5.d1(b)) {
-            if (b == 1) {
-                f2 = 4.0f;
-            } else {
-                f2 = 2.5f;
-            }
-            f5 = f2;
-        }
-        float M = (cn.M(122.0f) / 400.0f) * f5;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f10, f12);
-        matrix.postScale(M, M, f10 + 200.0f, f12 + 200.0f);
-        this.g.setLocalMatrix(matrix);
     }
 }

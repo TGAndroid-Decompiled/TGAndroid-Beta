@@ -1,68 +1,148 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class hg7 extends FrameLayout implements w6c {
-    public TLRPC.User a;
-    public tj6 b;
-    public nt4 c;
-    public boolean d;
-    public int e;
+import java.util.List;
+public final class hg7 implements ge4 {
+    public final ge4 a;
+    public final v5e b;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        tj6 tj6Var = this.b;
-        nt4 nt4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(cn.M(36.0f), 1073741824);
-        boolean z = true;
-        this.d = true;
-        if (nt4Var.getVisibility() != 0) {
-            z = false;
-        }
-        tj6Var.setVisibility(8);
-        if (z) {
-            nt4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            nt4Var.getLayoutParams().width = getMeasuredWidth();
-            nt4Var.setVisibility(0);
-        }
-        tj6Var.setVisibility(0);
-        tj6Var.getLayoutParams().width = getMeasuredWidth() - cn.M(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+    public hg7(ge4 ge4Var, v5e v5eVar) {
+        this.a = ge4Var;
+        this.b = v5eVar;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+    public final boolean a(int i, long j) {
+        return this.a.a(i, j);
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            int v0 = d7c.v0(null, d7c.C5, false);
-            if (v0 != this.e) {
-                this.e = v0;
-                d7c.G1(getBackground(), v0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    public final void b(long j, long j2, long j3, List list, zz6[] zz6VarArr) {
+        this.a.b(j, j2, j3, list, zz6VarArr);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final v5e c() {
+        return this.b;
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(cx4 cx4Var) {
+        return this.a.u(this.b.a(cx4Var));
+    }
+
+    @Override
+    public final void enable() {
+        this.a.enable();
+    }
+
+    public final boolean equals(Object obj) {
+        if (v(obj) && (obj instanceof hg7)) {
+            return this.b.equals(((hg7) obj).b);
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override
+    public final boolean g(long j, yl2 yl2Var, List list) {
+        return this.a.g(j, yl2Var, list);
+    }
+
+    @Override
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    @Override
+    public final cx4 i(int i) {
+        return this.b.d[this.a.j(i)];
+    }
+
+    @Override
+    public final int j(int i) {
+        return this.a.j(i);
+    }
+
+    @Override
+    public final int k(long j, List list) {
+        return this.a.k(j, list);
+    }
+
+    @Override
+    public final void l() {
+        this.a.l();
+    }
+
+    @Override
+    public final int length() {
+        return this.a.length();
+    }
+
+    @Override
+    public final int m() {
+        return this.a.m();
+    }
+
+    @Override
+    public final cx4 n() {
+        return this.b.d[this.a.m()];
+    }
+
+    @Override
+    public final int o() {
+        return this.a.o();
+    }
+
+    @Override
+    public final boolean p(int i, long j) {
+        return this.a.p(i, j);
+    }
+
+    @Override
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override
+    public final Object r() {
+        return this.a.r();
+    }
+
+    @Override
+    public final void s() {
+        this.a.s();
+    }
+
+    @Override
+    public final void t() {
+        this.a.t();
+    }
+
+    @Override
+    public final int u(int i) {
+        return this.a.u(i);
+    }
+
+    public final boolean v(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof hg7)) {
+            return false;
+        }
+        return this.a.equals(((hg7) obj).a);
     }
 }

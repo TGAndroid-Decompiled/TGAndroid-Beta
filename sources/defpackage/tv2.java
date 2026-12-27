@@ -1,41 +1,37 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
-public final class tv2 extends qv2 {
-    public final oua d;
-    public final oua e;
+import java.util.List;
+public final class tv2 implements rqa {
+    public final rqa a;
+    public final t06 b;
 
-    public tv2() {
-        super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new oua(tileMode);
-        this.e = new oua(tileMode);
+    public tv2(rqa rqaVar, List list) {
+        this.a = rqaVar;
+        this.b = t06.q(list);
     }
 
     @Override
-    public final void t0(Canvas canvas, vhd vhdVar) {
-        Paint paint = (Paint) this.a;
-        boolean r = r(vhdVar.k, vhdVar);
-        Bitmap bitmap = vhdVar.h;
-        oua ouaVar = this.d;
-        boolean c = r | ouaVar.c(bitmap);
-        Bitmap d = vhdVar.d();
-        oua ouaVar2 = this.e;
-        boolean c2 = c | ouaVar2.c(d);
-        BitmapShader bitmapShader = ouaVar.d;
-        Matrix matrix = vhdVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        ouaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ouaVar.d, new ComposeShader(ouaVar2.d, ((oua) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
-        }
-        c(canvas, vhdVar);
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override
+    public final long h() {
+        return this.a.h();
+    }
+
+    @Override
+    public final boolean s(yn6 yn6Var) {
+        return this.a.s(yn6Var);
+    }
+
+    @Override
+    public final long t() {
+        return this.a.t();
+    }
+
+    @Override
+    public final void v(long j) {
+        this.a.v(j);
     }
 }

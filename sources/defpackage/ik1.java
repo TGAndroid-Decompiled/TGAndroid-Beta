@@ -1,107 +1,174 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class ik1 extends View {
-    public final byte a;
-    public final Canvas b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Paint f;
-    public final Bitmap h;
-    public final Paint n;
-    public final float r;
-    public final float s;
-    public final e w;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class ik1 extends FrameLayout implements hrd {
+    public i5b a;
+    public eod b;
+    public nn c;
+    public krd d;
+    public boolean e;
+    public int f;
 
-    public ik1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
-        super(activity);
-        this.a = b;
-        this.w = eVar;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+    public final void a(int i, int i2, boolean z) {
+        bq7 bq7Var;
+        aq7 aq7Var = null;
+        if (i2 < 0) {
+            b(null);
+        } else if (i2 < 7) {
+            this.f = ord.u0(ord.l8[i2], this.d);
+        } else {
+            kq7 w1 = kq7.w1(i);
+            if (z) {
+                bq7Var = w1.K3;
+            } else {
+                bq7Var = w1.L3;
+            }
+            if (bq7Var != null) {
+                aq7Var = bq7Var.d(i2);
+            }
+            b(aq7Var);
+        }
+        invalidate();
+    }
+
+    public final void b(aq7 aq7Var) {
+        krd krdVar = this.d;
+        if (aq7Var == null) {
+            int i = ord.m8;
+            if (an.B(ord.u0(i, krdVar)) > 0.8f) {
+                this.f = ord.u0(ord.h6, krdVar);
+                return;
+            } else if (an.B(ord.u0(i, krdVar)) < 0.2f) {
+                this.f = ord.q1(0.5f, ord.u0(ord.u8, krdVar));
+                return;
+            } else {
+                this.f = ord.s(ord.u0(ord.X5, krdVar), ord.q1(0.7f, yk8.H0(ord.u0(i, krdVar))));
+                return;
+            }
+        }
+        this.f = aq7Var.e(0, krdVar);
+    }
+
+    public final void c(long j, boolean z, boolean z2) {
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        nn nnVar = this.c;
+        if (i == 0) {
+            nnVar.g(null, z2);
+            if (this.b == null) {
+                this.b = new eod(qo6.M0(2131752236, null), 16.0f, null);
+            }
+        } else {
+            nnVar.j(j, z2);
+            this.b = null;
+        }
+        nnVar.m(z, z2);
+    }
+
+    public final void d(TLRPC.Document document) {
+        nn nnVar = this.c;
+        if (document == null) {
+            nnVar.g(null, false);
+            if (this.b == null) {
+                this.b = new eod(qo6.M0(2131752236, null), 16.0f, null);
+            }
+        } else {
+            nnVar.i(document, false);
+            this.b = null;
+        }
+        nnVar.m(false, false);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        float f = this.s;
-        float f2 = this.r;
-        Bitmap bitmap = this.h;
-        Paint paint = this.f;
-        Canvas canvas2 = this.b;
-        e eVar = this.w;
-        float f3 = this.c;
-        float f4 = this.d;
-        float f5 = this.e;
-        Paint paint2 = this.n;
-        switch (b) {
-            case 0:
-                super.onDraw(canvas);
-                yk1 yk1Var = (yk1) eVar;
-                boolean z = yk1Var.N;
-                float f6 = yk1Var.r0;
-                if (z) {
-                    if (f6 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                yk1Var.P.draw(canvas);
-                canvas.restore();
-                return;
-            case 1:
-                super.onDraw(canvas);
-                ck8 ck8Var = (ck8) eVar;
-                boolean z2 = ck8Var.W;
-                float f7 = ck8Var.c0;
-                if (z2) {
-                    if (f7 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                ck8Var.O.draw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
-                y9c y9cVar = (y9c) eVar;
-                boolean a = y9cVar.a.a();
-                float f8 = y9cVar.n2;
-                if (a) {
-                    if (f8 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
-                }
-                canvas.save();
-                canvas.translate(f2, f);
-                y9cVar.T1.draw(canvas);
-                canvas.restore();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        Paint paint;
+        float M;
+        int i;
+        krd krdVar = this.d;
+        super.dispatchDraw(canvas);
+        f();
+        nn nnVar = this.c;
+        nnVar.k(Integer.valueOf(this.f));
+        eod eodVar = this.b;
+        if (eodVar != null) {
+            canvas2 = canvas;
+            eodVar.c((getMeasuredWidth() - this.b.j()) - an.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, ord.u0(ord.k6, krdVar), canvas2);
+        } else {
+            canvas2 = canvas;
+            nnVar.draw(canvas2);
         }
+        if (this.e) {
+            if (krdVar != null) {
+                paint = krdVar.c("paintDivider");
+            } else {
+                paint = ord.h0;
+            }
+            Paint paint2 = paint;
+            if (paint2 != null) {
+                if (qo6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = an.M(23.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (qo6.a0) {
+                    i = an.M(23.0f);
+                } else {
+                    i = 0;
+                }
+                canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
+            }
+        }
+    }
+
+    public final void e(int i) {
+        i5b i5bVar = this.a;
+        if (i <= 0) {
+            i5bVar.i(null);
+            return;
+        }
+        i5bVar.i(new ud(i, this.d, getContext(), false));
+        i5bVar.setDrawablePadding(an.M(6.0f));
+    }
+
+    public final void f() {
+        nn nnVar = this.c;
+        nnVar.setBounds((getWidth() - nnVar.s) - an.M(21.0f), (getHeight() - nnVar.s) / 2, getWidth() - an.M(21.0f), (getHeight() + nnVar.s) / 2);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        i5b i5bVar = this.a;
+        if (i5bVar != null) {
+            i5bVar.setTextColor(ord.u0(ord.A6, this.d));
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

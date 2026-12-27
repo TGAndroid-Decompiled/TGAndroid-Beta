@@ -1,26 +1,23 @@
 package defpackage;
-public final class w8g extends jyf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public w8g(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class w8g extends c4 {
+    public static final Parcelable.Creator<w8g> CREATOR = new n1g((byte) 28);
+    public final int a;
+    public final String b;
+
+    public w8g(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final Object get(int i) {
-        qtf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        g6h.l(parcel, 3, this.b);
+        g6h.s(parcel, r);
     }
 }

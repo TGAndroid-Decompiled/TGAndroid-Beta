@@ -1,24 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.PostProcessor;
-public final class o48 implements PostProcessor {
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class o48 extends Switch {
+    public final p48 e0;
+
+    public o48(p48 p48Var, Context context, krd krdVar) {
+        super(context, krdVar);
+        this.e0 = p48Var;
+    }
+
     @Override
-    public final int onPostProcess(Canvas canvas) {
-        Path path = new Path();
-        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
-        int width = canvas.getWidth();
-        float f = width / 2;
-        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
-        Paint paint = new Paint();
-        paint.setAntiAlias(true);
-        paint.setColor(0);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        canvas.drawPath(path, paint);
-        return -3;
+    public final int a(int i) {
+        return this.e0.a(i);
     }
 }

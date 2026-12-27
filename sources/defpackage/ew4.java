@@ -1,85 +1,82 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class ew4 extends tn9 {
-    public final lw4 c;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class ew4 extends FrameLayout {
+    public final ip a;
+    public final ip b;
 
-    public ew4(lw4 lw4Var) {
-        this.c = lw4Var;
-    }
-
-    @Override
-    public final boolean D(vo9 vo9Var) {
-        if (vo9Var.f == 2) {
-            int b = vo9Var.b();
-            lw4 lw4Var = this.c;
-            if (b >= lw4Var.l2 && vo9Var.b() <= lw4Var.m2) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.i2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        lw4 lw4Var = this.c;
-        if (i != lw4Var.j2 && i != lw4Var.n2 && i != lw4Var.r2) {
-            if (i != lw4Var.k2 && i != lw4Var.o2) {
-                return 2;
-            }
-            return 3;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(defpackage.vo9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew4.t(vo9, int):void");
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        kw4 kw4Var;
-        kw4 kw4Var2;
-        boolean z;
-        lw4 lw4Var = this.c;
-        if (i == 0) {
-            Context context = lw4Var.getContext();
-            if (!(lw4Var.T1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) && lw4Var.U1 == null) {
-                z = false;
-            } else {
-                z = true;
-            }
-            kw4Var = new kw4(lw4Var, context, z, lw4Var.Z1, lw4Var.X1, lw4Var.Y1);
-            lw4Var.h2 = kw4Var;
+    public ew4(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        ip ipVar = new ip(context, true, true, false);
+        this.a = ipVar;
+        ipVar.setTextSize(an.M(15.0f));
+        ipVar.setTypeface(an.o());
+        int i4 = ord.F6;
+        qsd.U(ipVar, i4, null);
+        if (qo6.a0) {
+            i = 5;
         } else {
-            kw4Var = null;
-            if (i == 1) {
-                ?? m4cVar = new m4c(lw4Var.getContext());
-                f8c.h(d7c.U6, null, m4cVar);
-                kw4Var2 = m4cVar;
-            } else if (i == 2) {
-                ?? ip5Var = new ip5(lw4Var.getContext(), 1, 0, false);
-                f8c.h(d7c.X5, null, ip5Var);
-                kw4Var2 = ip5Var;
-            } else if (i == 3) {
-                ?? iw4Var = new iw4(lw4Var.getContext());
-                f8c.h(d7c.X5, null, iw4Var);
-                kw4Var2 = iw4Var;
-            }
-            kw4Var = kw4Var2;
+            i = 3;
         }
-        return new vo9(kw4Var);
+        ipVar.setGravity(i);
+        if (qo6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(ipVar, tzg.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        ip ipVar2 = new ip(context, true, true, true);
+        this.b = ipVar2;
+        ipVar2.b(0.45f, 250L, d93.h);
+        ipVar2.setTextSize(an.M(15.0f));
+        qsd.U(ipVar2, i4, null);
+        if (qo6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        ipVar2.setGravity(i3);
+        addView(ipVar2, tzg.d(-2, 20.0f, (qo6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        WeakHashMap weakHashMap = sne.a;
+        new gne(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    }
+
+    public final void a(String str, Runnable runnable) {
+        ip ipVar = this.b;
+        ipVar.c(str, !qo6.a0, true);
+        ipVar.setOnClickListener(new jr3(runnable, (byte) 3));
+    }
+
+    public final void b(String str, boolean z) {
+        boolean z2;
+        ip ipVar = this.a;
+        if (z) {
+            ipVar.a();
+            if (!qo6.a0) {
+                z2 = true;
+                ipVar.c(str, z2, true);
+            }
+        }
+        z2 = false;
+        ipVar.c(str, z2, true);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setText(this.a.getText());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

@@ -1,91 +1,91 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class au extends bi6 {
-    public final byte I;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class au extends oa {
+    public final bu d;
 
-    public au(yi1 yi1Var) {
-        this.I = (byte) 2;
+    public au(bu buVar) {
+        this.d = buVar;
     }
 
     @Override
-    public final int V0(so9 so9Var) {
-        switch (this.I) {
-            case 4:
-                return 5000;
-            case 12:
-                return cn.M(4000.0f);
-            default:
-                return super.V0(so9Var);
+    public final int b() {
+        return this.d.h.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        ArrayList arrayList = this.d.h;
+        if (i >= 0 && i < arrayList.size()) {
+            return ((zt) arrayList.get(i)).a;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(pp9 pp9Var, int i) {
+        boolean z;
+        boolean z2;
+        if (i >= 0 && i < this.d.h.size()) {
+            zt ztVar = (zt) this.d.h.get(i);
+            int i2 = i + 1;
+            int i3 = 0;
+            if (i2 < this.d.h.size() && ((zt) this.d.h.get(i2)).a == ztVar.a) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i4 = pp9Var.f;
+            if (i4 == 0) {
+                ((or5) pp9Var.a).setText(ztVar.c);
+            } else if (i4 == 2) {
+                xod xodVar = (xod) pp9Var.a;
+                if (TextUtils.isEmpty(ztVar.c)) {
+                    xodVar.setFixedSize(12);
+                    xodVar.setText(null);
+                    return;
+                }
+                xodVar.setFixedSize(0);
+                xodVar.setText(ztVar.c);
+            } else if (i4 == 1) {
+                lod lodVar = (lod) pp9Var.a;
+                byte b = ztVar.d;
+                if (b == 1) {
+                    z2 = this.d.d.keep_archived_unmuted;
+                    lodVar.setCheckBoxIcon(0);
+                } else if (b == 4) {
+                    z2 = this.d.d.keep_archived_folders;
+                    lodVar.setCheckBoxIcon(0);
+                } else if (b == 7) {
+                    bu buVar = this.d;
+                    boolean z3 = buVar.d.archive_and_mute_new_noncontact_peers;
+                    if (!buVar.getUserConfig().p() && !this.d.getMessagesController().r4.c1.f) {
+                        i3 = 2131232544;
+                    }
+                    lodVar.setCheckBoxIcon(i3);
+                    z2 = z3;
+                } else {
+                    return;
+                }
+                lodVar.f(ztVar.c, z2, z);
+            }
         }
     }
 
     @Override
-    public final boolean e() {
-        switch (this.I) {
-            case 7:
-                return false;
-            default:
-                return super.e();
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View xodVar;
+        bu buVar = this.d;
+        if (i == 0) {
+            xodVar = new or5(buVar.getParentActivity());
+        } else if (i == 1) {
+            xodVar = new lod(buVar.getParentActivity());
+        } else {
+            xodVar = new xod(buVar.getParentActivity());
         }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, so9 so9Var, int i) {
-        switch (this.I) {
-            case 2:
-                di6 di6Var = new di6(recyclerView.getContext(), 0);
-                di6Var.a = i;
-                v0(di6Var);
-                return;
-            case 11:
-                pr8 pr8Var = new pr8(recyclerView.getContext());
-                pr8Var.a = i;
-                v0(pr8Var);
-                return;
-            default:
-                super.u0(recyclerView, so9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.I) {
-            case 0:
-            case 3:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 13:
-            case 14:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return false;
-            case 1:
-            case 4:
-            case 7:
-            case 11:
-            case 12:
-            default:
-                return super.x0();
-            case 2:
-            case 15:
-            case 16:
-                return true;
-        }
-    }
-
-    public au(byte b, int i, boolean z) {
-        super(i, z);
-        this.I = b;
-    }
-
-    public au(byte b) {
-        this.I = b;
+        return new pp9(xodVar);
     }
 }

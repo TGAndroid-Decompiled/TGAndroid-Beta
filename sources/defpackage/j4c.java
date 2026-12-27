@@ -1,19 +1,24 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class j4c {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final j16 e = j16.p(2, "auto", "none");
-    public static final j16 f = j16.p(3, "dot", "sesame", "circle");
-    public static final j16 g = j16.p(2, "filled", "open");
-    public static final j16 h = j16.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class j4c extends h4c {
+    public TLRPC.InputChannel community;
 
-    public j4c(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override
+    public final String getName() {
+        return "inputDialogPeerCommunity";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.community = TLRPC.InputChannel.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1777300164);
+        this.community.serializeToStream(outputSerializedData);
     }
 }

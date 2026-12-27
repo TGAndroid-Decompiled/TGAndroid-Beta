@@ -1,161 +1,146 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Process;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.UndoView;
-public final class kn3 implements jn9, kn9, kp4, we, ea5, a78, fa5, rwa, ym9 {
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.ThemeActivity;
+public final class kn3 implements Runnable {
     public final byte a;
-    public final eq3 b;
+    public final zp3 b;
 
-    public kn3(eq3 eq3Var, byte b) {
+    public kn3(zp3 zp3Var, byte b) {
         this.a = b;
-        this.b = eq3Var;
+        this.b = zp3Var;
     }
 
     @Override
-    public final boolean G(View view) {
+    public final void run() {
+        u3e u3eVar;
         byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final boolean d(int i, View view) {
-        this.b.V3(i);
-        return false;
-    }
-
-    @Override
-    public final void e() {
-        eq3 eq3Var = this.b;
-        eq3Var.U = true;
-        eq3Var.fragmentView.invalidate();
-    }
-
-    @Override
-    public final void f(float r5, float r6, int r7, android.view.View r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kn3.f(float, float, int, android.view.View):void");
-    }
-
-    public final void g(int i) {
-        mo3 mo3Var = this.b.G1;
-        if (mo3Var == null) {
-            return;
-        }
-        if (i == 0) {
-            mo3Var.U0(true);
-        } else {
-            mo3Var.s2(true, false);
-        }
-    }
-
-    public final void h(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
-        this.b.B5(z, arrayList, arrayList2, z2, true);
-    }
-
-    @Override
-    public final int i() {
-        return this.b.getThemedColor(d7c.X5);
-    }
-
-    @Override
-    public final void l(int i) {
-        this.b.K3(i);
-    }
-
-    @Override
-    public final void x(View view, float f, float f2) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        eq3 eq3Var = this.b;
+        zp3 zp3Var = this.b;
         switch (b) {
+            case 0:
+                zp3Var.fragmentView.dispatchTouchEvent(an.S());
+                return;
+            case 1:
+                zp3Var.presentFragment(new ThemeActivity(1));
+                return;
+            case 2:
+                zp3Var.getMessagesController().d5(zp3Var.E3(), false);
+                return;
+            case 3:
+                if (LaunchActivity.R() != null) {
+                    zp3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                    return;
+                }
+                return;
+            case 4:
+                yp3[] yp3VarArr = zp3Var.i0;
+                if (yp3VarArr != null) {
+                    for (yp3 yp3Var : yp3VarArr) {
+                        yp3Var.a.requestLayout();
+                    }
+                }
+                zp3Var.w5();
+                View view = zp3Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
             case 5:
-                eq3Var.o4();
+                gp3 gp3Var = zp3Var.G0;
+                if (gp3Var != null && gp3Var.E0) {
+                    gp3Var.R(false);
+                    return;
+                }
+                zp3Var.b0.r.getText().clear();
+                an.x1(zp3Var.b0.r);
+                zp3Var.b0.r.clearFocus();
+                zp3Var.c0.b(false);
                 return;
             case 6:
+                if (zp3Var.W0 != 10) {
+                    zp3Var.I3(false);
+                }
+                if (zp3Var.P && zp3Var.C3().H()) {
+                    zp3Var.I0.h();
+                    return;
+                } else {
+                    zp3Var.Z4(true, true);
+                    return;
+                }
             case 7:
-            default:
-                eq3Var.getMessagesController().k2();
-                eq3Var.H3(false);
+                wd2 wd2Var = zp3Var.D1;
+                if (wd2Var != null) {
+                    wd2Var.d();
+                }
+                zp3Var.V2();
+                zp3Var.W2();
+                jo3 jo3Var = zp3Var.H1;
+                if (jo3Var != null) {
+                    jo3Var.setTranslationY(-zp3Var.w.d());
+                    return;
+                }
                 return;
             case 8:
-                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
-                intent.setPackage("com.miui.securitycenter");
-                intent.putExtra("extra_package_uid", Process.myUid());
-                intent.putExtra("extra_pkgname", a.b.getPackageName());
-                try {
-                    try {
-                        eq3Var.getParentActivity().startActivity(intent);
-                        return;
-                    } catch (Exception unused) {
-                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                        eq3Var.getParentActivity().startActivity(intent2);
-                        return;
-                    }
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
+                zp3Var.E4();
+                return;
             case 9:
-                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
-                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                try {
-                    eq3Var.getParentActivity().startActivity(intent3);
-                    return;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
+                zp3Var.c4();
+                return;
+            case 10:
+                zp3Var.getNotificationCenter().k(24, new Object[0]);
+                return;
+            case 11:
+                zp3Var.p3();
+                return;
+            case 12:
+                zp3Var.y5();
+                return;
+            case 13:
+                zp3Var.Y3();
+                return;
+            case 14:
+                zp3Var.T3();
+                return;
+            case 15:
+                zp3Var.getMessagesController().C4(0L, "SETUP_LOGIN_EMAIL");
+                return;
+            case 16:
+                ns5 ns5Var = zp3Var.u0;
+                if (ns5Var != null) {
+                    ns5Var.f(true);
+                }
+                zp3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                return;
+            case 17:
+                zp3Var.i0[0].a.requestLayout();
+                ro3 ro3Var = zp3Var.K3;
+                if (ro3Var != null && (ro3Var.getFragment() instanceof u3e)) {
+                    u3eVar = (u3e) zp3Var.K3.getFragment();
+                } else {
+                    u3eVar = null;
+                }
+                if (u3eVar != null) {
+                    u3eVar.K0();
+                }
+                zp3Var.j3(false);
+                zp3Var.w5();
+                gp3 gp3Var2 = zp3Var.G0;
+                if (gp3Var2 != null) {
+                    gp3Var2.invalidate();
                     return;
                 }
+                return;
+            case 18:
+                zp3Var.G5();
+                return;
+            default:
+                q51.e();
+                zp3Var.presentFragment(new SessionsActivity(0));
+                return;
         }
-    }
-
-    @Override
-    public final ipd z1(View view, ipd ipdVar) {
-        UndoView[] undoViewArr;
-        eq3 eq3Var = this.b;
-        eq3Var.w.j(ipdVar);
-        x26 J0 = cn.J0(ipdVar, false);
-        eq3Var.o4 = J0.b;
-        eq3Var.p4 = J0.d;
-        int i = ipdVar.a.f(8).d;
-        if (eq3Var.q4 != i) {
-            eq3Var.q4 = i;
-            eq3Var.fragmentView.requestLayout();
-        }
-        eq3Var.J0.setPadding(0, eq3Var.o4, 0, 0);
-        eq3Var.C5();
-        for (UndoView undoView : eq3Var.C0) {
-            if (undoView != null) {
-                int i2 = eq3Var.p4 + eq3Var.r4;
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
-                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                    marginLayoutParams.bottomMargin = i2;
-                    undoView.setLayoutParams(marginLayoutParams);
-                }
-            }
-        }
-        wo3 wo3Var = eq3Var.K3;
-        if (wo3Var != null) {
-            b3d.b(wo3Var, ipdVar);
-        }
-        return ipd.b;
-    }
-
-    private final void a(View view, float f, float f2) {
-    }
-
-    private final void b(View view, float f, float f2) {
-    }
-
-    private final void c(View view, float f, float f2) {
     }
 }

@@ -1,63 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class aq2 extends FrameLayout {
-    public final kp a;
-    public final View b;
-    public final z6c c;
+import android.view.ViewGroup;
+public final class aq2 extends it4 {
+    public static int c0;
+    public final byte b0;
 
-    public aq2(Context context, z6c z6cVar) {
-        super(context);
-        int i;
-        this.c = z6cVar;
-        kp kpVar = new kp(context, false, false, false);
-        this.a = kpVar;
-        int i2 = d7c.A6;
-        f8c.U(kpVar, i2, z6cVar);
-        kpVar.setTextSize(cn.M(14.0f));
-        if (uo6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        kpVar.setGravity(i);
-        kpVar.setImportantForAccessibility(2);
-        kpVar.setOnWidthUpdatedListener(new dd2(this, (byte) 11));
-        addView(kpVar, eff.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
-        View view = new View(context);
-        this.b = view;
-        Drawable mutate = getContext().getResources().getDrawable(2131230875).mutate();
-        f8c.x(this, mutate, i2, z6cVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        addView(view, eff.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+    public aq2(Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.b0 = b;
     }
 
-    public final void a() {
-        float c = this.a.getDrawable().c() + cn.M(1.0f);
-        boolean z = uo6.a0;
-        View view = this.b;
-        if (z) {
-            view.setTranslationX(-c);
-        } else {
-            view.setTranslationX(c);
+    public static int g(View view) {
+        int i = 0;
+        if (view.getParent() instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view.getParent();
+            int i2 = 0;
+            while (i < viewGroup.getChildCount()) {
+                View childAt = viewGroup.getChildAt(i);
+                if ((childAt instanceof ize) && childAt.getMeasuredHeight() > 0) {
+                    i2 = Math.max(i2, childAt.getMeasuredHeight());
+                }
+                i++;
+            }
+            i = i2;
+        }
+        if (i > 0) {
+            return i;
+        }
+        return c0;
+    }
+
+    @Override
+    public final int getColumnsCount() {
+        switch (this.b0) {
+            case 1:
+            case 3:
+                return 3;
+            case 2:
+            default:
+                return super.getColumnsCount();
+        }
+    }
+
+    @Override
+    public final int getViewType() {
+        switch (this.b0) {
+            case 3:
+                return 2;
+            default:
+                return super.getViewType();
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(46.0f), 1073741824));
-        a();
-    }
-
-    public void setColor(int i) {
-        z6c z6cVar = this.c;
-        int u0 = d7c.u0(i, z6cVar);
-        f8c.U(this.a, i, z6cVar);
-        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
+        switch (this.b0) {
+            case 0:
+                int g = g(this);
+                if (g <= 0) {
+                    super.onMeasure(i, i2);
+                    return;
+                } else {
+                    setMeasuredDimension(View.MeasureSpec.getSize(i), g);
+                    return;
+                }
+            case 1:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(104.0f));
+                return;
+        }
     }
 }

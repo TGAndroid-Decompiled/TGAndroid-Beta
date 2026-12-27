@@ -1,42 +1,44 @@
 package defpackage;
 
-import android.view.View;
-public final class wad implements kz3 {
-    public final byte a;
-    public final cbd b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class wad extends TLMethod {
+    public NativeByteBuffer data;
+    private int flags;
+    public l4c peer;
+    public long random_id;
+    public boolean silent;
 
-    public wad(cbd cbdVar, byte b) {
-        this.a = b;
-        this.b = cbdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return jnc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a(h8b h8bVar, float f, float f2) {
-        byte b = this.a;
-        cbd cbdVar = this.b;
-        switch (b) {
-            case 0:
-                cbdVar.C = f;
-                cbdVar.a.invalidate();
-                return;
-            case 1:
-                cbdVar.c0 = f;
-                qk2 qk2Var = cbdVar.a;
-                qk2Var.invalidate();
-                if (qk2Var.getParent() instanceof View) {
-                    ((View) qk2Var.getParent()).invalidate();
-                    return;
-                }
-                return;
-            default:
-                cbdVar.a0 = f;
-                qk2 qk2Var2 = cbdVar.a;
-                qk2Var2.invalidate();
-                if (qk2Var2.getParent() instanceof View) {
-                    ((View) qk2Var2.getParent()).invalidate();
-                    return;
-                }
-                return;
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (!this.disableFree && (nativeByteBuffer = this.data) != null) {
+            nativeByteBuffer.reuse();
+            this.data = null;
         }
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.sendEncrypted";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1157265941);
+        int flag = TLObject.setFlag(this.flags, 1, this.silent);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeByteBuffer(this.data);
     }
 }

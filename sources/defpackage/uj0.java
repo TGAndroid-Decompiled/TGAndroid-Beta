@@ -1,102 +1,84 @@
 package defpackage;
+public final class uj0 implements vk6 {
+    public final vk6 a;
+    public byte b = 0;
+    public int c = -1;
+    public int d = -1;
 
-import java.io.Closeable;
-import java.nio.channels.WritableByteChannel;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public abstract class uj0 implements m03, Iterator, Closeable {
-    public static final tj0 c = new y1("eof ");
-    public m11 a;
-    public ArrayList b;
-
-    static {
-        or6.a(uj0.class);
-    }
-
-    public final void a(m11 m11Var) {
-        if (m11Var != null) {
-            this.b = new ArrayList(this.b);
-            m11Var.setParent(this);
-            this.b.add(m11Var);
-        }
-    }
-
-    public final long b() {
-        long j = 0;
-        for (int i = 0; i < this.b.size(); i++) {
-            j += ((m11) this.b.get(i)).getSize();
-        }
-        return j;
+    public uj0(vk6 vk6Var) {
+        this.a = vk6Var;
     }
 
     @Override
-    public final void close() {
-        throw null;
+    public final void G0(int i, int i2) {
+        int i3;
+        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
+            this.d += i2;
+            this.c = i;
+            return;
+        }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 2;
     }
 
-    public final void d(WritableByteChannel writableByteChannel) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((m11) obj).getBox(writableByteChannel);
+    public final void a() {
+        byte b = this.b;
+        if (b == 0) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        m11 m11Var = this.a;
-        tj0 tj0Var = c;
-        if (m11Var == tj0Var) {
-            return false;
-        }
-        if (m11Var != null) {
-            return true;
-        }
-        try {
-            if (m11Var != null && m11Var != tj0Var) {
-                this.a = m11Var;
-                return true;
+        vk6 vk6Var = this.a;
+        if (b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    vk6Var.o1(this.c, this.d);
+                }
+            } else {
+                vk6Var.G0(this.c, this.d);
             }
-            this.a = tj0Var;
-            throw new NoSuchElementException();
-        } catch (NoSuchElementException unused) {
-            this.a = tj0Var;
-            return false;
+        } else {
+            vk6Var.h0(this.c, this.d);
         }
+        this.b = (byte) 0;
     }
 
     @Override
-    public final Object next() {
-        m11 m11Var = this.a;
-        tj0 tj0Var = c;
-        if (m11Var != null && m11Var != tj0Var) {
-            this.a = null;
-            return m11Var;
-        }
-        this.a = tj0Var;
-        bf5.n();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException();
-    }
-
-    public String toString() {
-        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
-        sb.append("[");
-        for (int i = 0; i < this.b.size(); i++) {
-            if (i > 0) {
-                sb.append(";");
+    public final void h0(int i, int i2) {
+        int i3;
+        if (this.b == 1 && i >= (i3 = this.c)) {
+            int i4 = this.d;
+            if (i <= i3 + i4) {
+                this.d = i4 + i2;
+                this.c = Math.min(i, i3);
+                return;
             }
-            sb.append(((m11) this.b.get(i)).toString());
         }
-        sb.append("]");
-        return sb.toString();
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 1;
+    }
+
+    @Override
+    public final void o1(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
+            this.c = Math.min(i, i3);
+            this.d = Math.max(i4, i5) - this.c;
+            return;
+        }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 3;
+    }
+
+    @Override
+    public final void y(int i, int i2) {
+        a();
+        this.a.y(i, i2);
     }
 }

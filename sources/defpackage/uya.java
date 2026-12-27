@@ -1,17 +1,12 @@
 package defpackage;
 
 import android.content.Context;
-public final class uya extends plb {
-    public final a1b O;
+import org.telegram.ui.ActionBar.e;
+public final class uya extends ob9 {
+    public final s1b e0;
 
-    public uya(a1b a1bVar, Context context, sya syaVar, z6c z6cVar) {
-        super(context, syaVar, 1, z6cVar);
-        this.O = a1bVar;
-    }
-
-    @Override
-    public final void a() {
-        invalidate();
-        this.O.Q0();
+    public uya(s1b s1bVar, e eVar, Context context, int i, long j, krd krdVar, go0 go0Var) {
+        super(eVar, context, i, j, krdVar, go0Var);
+        this.e0 = s1bVar;
     }
 }

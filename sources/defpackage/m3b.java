@@ -1,218 +1,61 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_reportSimBindDiagnostics;
-public final class m3b {
-    public static final String[] j = {"AUTH_KEY_UNREGISTERED", "SESSION_REVOKED", "USER_DEACTIVATED", "BAD_REQUEST", "UNAUTHORIZED", "INTERNAL"};
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public TL_account.inputSimBindDiagnosticEvent i;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class m3b extends c4 {
+    public static final Parcelable.Creator<m3b> CREATOR = new bdf((byte) 24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final String n;
+    public final if9 r;
 
-    public m3b(int i) {
-        this.a = i;
+    public m3b(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, if9 if9Var) {
+        g4h.h(str);
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = uri;
+        this.f = str5;
+        this.h = str6;
+        this.n = str7;
+        this.r = if9Var;
     }
 
-    public static String h(TLRPC.TL_error tL_error) {
-        String str;
-        boolean z;
-        if (tL_error != null && (str = tL_error.text) != null) {
-            int i = 0;
-            if (!str.matches("FLOOD_WAIT_[0-9]{1,9}") && !str.matches("(SIM_BIND|PHONE_CODE)_[A-Z0-9_]{1,25}")) {
-                z = false;
-            } else {
-                z = true;
-            }
-            while (!z) {
-                if (i < 6) {
-                    z = j[i].equals(str);
-                    i++;
-                } else {
-                    return "other";
-                }
-            }
-            return "error:".concat(str);
-        }
-        return null;
-    }
-
-    public final void a(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        if (!this.g && f()) {
-            d(inputsimbinddiagnosticevent);
-            l();
-        }
-    }
-
-    public final void b() {
-        this.b.clear();
-        this.h = false;
-        this.c = true;
-        i().edit().remove("queue").remove("flush").apply();
-    }
-
-    public final void c() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            long j2 = currentTimeMillis - ((l3b) arrayList.get(size)).a;
-            if (j2 > 2592000000L || j2 < -2592000000L) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void d(TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
-        String str;
-        e();
-        c();
-        l3b l3bVar = new l3b(System.currentTimeMillis(), inputsimbinddiagnosticevent);
-        ArrayList arrayList = this.b;
-        arrayList.add(l3bVar);
-        while (arrayList.size() > 20) {
-            arrayList.remove(0);
-        }
-        String str2 = inputsimbinddiagnosticevent.trigger;
-        if (!"foreground".equals(str2) && !"resume".equals(str2) && !"background".equals(str2)) {
-            this.h = true;
-        }
-        j();
-        StringBuilder sb = new StringBuilder("queued ");
-        sb.append(inputsimbinddiagnosticevent.trigger);
-        String str3 = "";
-        if (inputsimbinddiagnosticevent.ui_event == null) {
-            str = "";
-        } else {
-            str = "/" + inputsimbinddiagnosticevent.ui_event;
-        }
-        sb.append(str);
-        if (inputsimbinddiagnosticevent.reason != null) {
-            str3 = " reason=" + inputsimbinddiagnosticevent.reason;
-        }
-        sb.append(str3);
-        sb.append(", pending ");
-        sb.append(arrayList.size());
-        g(sb.toString());
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        if (!this.c) {
-            this.c = true;
-            this.h = i().getBoolean("flush", false);
-            SerializedData serializedData = null;
-            String string = i().getString("queue", null);
-            if (string == null) {
-                return;
-            }
-            try {
-                SerializedData serializedData2 = new SerializedData(Base64.decode(string, 0));
-                try {
-                    int readInt32 = serializedData2.readInt32(true);
-                    for (int i = 0; i < readInt32; i++) {
-                        long readInt64 = serializedData2.readInt64(true);
-                        TL_account.inputSimBindDiagnosticEvent TLdeserialize = TL_account.inputSimBindDiagnosticEvent.TLdeserialize(serializedData2, serializedData2.readInt32(true), true);
-                        if (TLdeserialize != null) {
-                            arrayList.add(new l3b(readInt64, TLdeserialize));
-                        }
-                    }
-                    serializedData2.cleanup();
-                } catch (Throwable th) {
-                    th = th;
-                    serializedData = serializedData2;
-                    try {
-                        rk4.g(th, true);
-                        arrayList.clear();
-                        c();
-                    } finally {
-                        if (serializedData != null) {
-                            serializedData.cleanup();
-                        }
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-            c();
-        }
-    }
-
-    public final boolean f() {
-        return cq7.w1(this.a).r4.B.f;
-    }
-
-    public final void g(String str) {
-        if (e41.a) {
-            rk4.b("simbind" + this.a + " diag: " + str);
-        }
-    }
-
-    public final SharedPreferences i() {
-        return bs1.l(new StringBuilder("simbind_diag"), this.a, a.b, 0);
-    }
-
-    public final void j() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            this.h = false;
-            i().edit().remove("queue").remove("flush").apply();
-            return;
-        }
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            l3b l3bVar = (l3b) obj;
-            serializedData.writeInt64(l3bVar.a);
-            l3bVar.b.serializeToStream(serializedData);
-        }
-        i().edit().putString("queue", Base64.encodeToString(serializedData.toByteArray(), 2)).putBoolean("flush", this.h).apply();
-        serializedData.cleanup();
-    }
-
-    public final boolean k(pxa pxaVar) {
-        c();
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof m3b)) {
             return false;
         }
-        TLMethod_account_reportSimBindDiagnostics tLMethod_account_reportSimBindDiagnostics = new TLMethod_account_reportSimBindDiagnostics();
-        HashSet hashSet = new HashSet();
-        for (int i = 0; i < arrayList.size() && i < 20; i++) {
-            tLMethod_account_reportSimBindDiagnostics.events.add(((l3b) arrayList.get(i)).b);
-            hashSet.add(((l3b) arrayList.get(i)).b.event_id);
+        m3b m3bVar = (m3b) obj;
+        if (!a3h.a(this.a, m3bVar.a) || !a3h.a(this.b, m3bVar.b) || !a3h.a(this.c, m3bVar.c) || !a3h.a(this.d, m3bVar.d) || !a3h.a(this.e, m3bVar.e) || !a3h.a(this.f, m3bVar.f) || !a3h.a(this.h, m3bVar.h) || !a3h.a(this.n, m3bVar.n) || !a3h.a(this.r, m3bVar.r)) {
+            return false;
         }
-        this.d = true;
-        g("upload " + tLMethod_account_reportSimBindDiagnostics.events.size());
-        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_reportSimBindDiagnostics, new q39(this, hashSet, pxaVar, (byte) 16), 2);
         return true;
     }
 
-    public final void l() {
-        int currentTime;
-        if (!this.d && !this.g && f()) {
-            e();
-            ArrayList arrayList = this.b;
-            if (!arrayList.isEmpty() && (currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime()) >= this.f && currentTime >= this.e) {
-                if (this.h || arrayList.size() >= 20 || System.currentTimeMillis() - ((l3b) arrayList.get(0)).a >= 86400000) {
-                    k(null);
-                }
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 1, this.a);
+        g6h.l(parcel, 2, this.b);
+        g6h.l(parcel, 3, this.c);
+        g6h.l(parcel, 4, this.d);
+        g6h.k(parcel, 5, this.e, i);
+        g6h.l(parcel, 6, this.f);
+        g6h.l(parcel, 7, this.h);
+        g6h.l(parcel, 8, this.n);
+        g6h.k(parcel, 9, this.r, i);
+        g6h.s(parcel, r);
     }
 }

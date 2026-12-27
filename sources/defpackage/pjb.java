@@ -1,12 +1,10 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class pjb extends yjb {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(d7c.v0(null, d7c.X5, false));
-        }
-        super.onDraw(canvas);
+import java.util.HashSet;
+public final class pjb {
+    public static final HashSet a = new HashSet();
+
+    public pjb() {
+        a.add(this);
     }
 }

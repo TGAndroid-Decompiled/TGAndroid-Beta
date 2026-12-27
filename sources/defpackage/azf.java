@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class azf {
+public final class azf extends ebf {
 }

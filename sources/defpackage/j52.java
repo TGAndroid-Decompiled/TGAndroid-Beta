@@ -1,66 +1,52 @@
 package defpackage;
-
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_prolongWebView;
-public final class j52 implements Runnable {
+public final class j52 implements fz3 {
     public final byte a;
-    public final s52 b;
+    public final float b;
+    public final Object c;
 
-    public j52(s52 s52Var, byte b) {
+    public j52(Object obj, float f, byte b) {
         this.a = b;
-        this.b = s52Var;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void run() {
-        TLRPC.ChatFull P0;
-        TLRPC.Peer peer;
+    public final void a(z8b z8bVar, boolean z, float f, float f2) {
         byte b = this.a;
-        s52 s52Var = this.b;
+        float f3 = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                s52Var.M.O();
+                m52 m52Var = (m52) obj;
+                m52Var.w = null;
+                if (!z) {
+                    m52Var.f = f3;
+                    m52Var.c();
+                    return;
+                }
+                m52Var.h = f3;
                 return;
             case 1:
-                s52Var.d0();
-                return;
-            case 2:
-                if (!s52Var.j0) {
-                    TLMethod_messages_prolongWebView tLMethod_messages_prolongWebView = new TLMethod_messages_prolongWebView();
-                    tLMethod_messages_prolongWebView.bot = cq7.w1(s52Var.T).s1(s52Var.O);
-                    tLMethod_messages_prolongWebView.peer = cq7.w1(s52Var.T).n1(s52Var.P);
-                    tLMethod_messages_prolongWebView.query_id = s52Var.Q;
-                    tLMethod_messages_prolongWebView.silent = false;
-                    if (s52Var.R != 0) {
-                        epa.B(s52Var.T);
-                        int i = s52Var.R;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (s52Var.S != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = cq7.w1(s52Var.T).n1(s52Var.S);
-                            tLMethod_messages_prolongWebView.reply_to.flags |= 32;
-                        }
-                    } else if (s52Var.S != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = cq7.w1(s52Var.T).n1(s52Var.S);
+                x8a x8aVar = (x8a) obj;
+                y8a y8aVar = x8aVar.S;
+                if (y8aVar.o0 == z8bVar) {
+                    y8aVar.o0 = null;
+                    if (!z) {
+                        x8aVar.k(f3);
+                        return;
                     }
-                    if (s52Var.P < 0 && (P0 = cq7.w1(s52Var.T).P0(-s52Var.P)) != null && (peer = P0.default_send_as) != null) {
-                        tLMethod_messages_prolongWebView.send_as = cq7.w1(s52Var.T).q1(peer);
-                    }
-                    ConnectionsManager.getInstance(s52Var.T).sendRequest(tLMethod_messages_prolongWebView, new ug(s52Var, (byte) 11));
                     return;
                 }
                 return;
-            case 3:
-                s52Var.d.q1(s52Var, 0);
-                s52Var.M.l(false, false);
-                System.currentTimeMillis();
-                return;
             default:
-                s52Var.M.l(true, false);
+                lvb lvbVar = (lvb) obj;
+                if (!z) {
+                    lvbVar.Q0.setTranslationY(f3);
+                    lvbVar.Q0.O = false;
+                    lvbVar.s2 = null;
+                    lvbVar.t2 = null;
+                    return;
+                }
                 return;
         }
     }

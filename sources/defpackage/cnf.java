@@ -1,17 +1,10 @@
 package defpackage;
-public final class cnf implements k68 {
-    public static final cnf a = new Object();
+public abstract class cnf {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final dy2 c = new dy2("NO_OWNER", (byte) 3);
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static synchronized java.lang.ClassLoader a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cnf.a():java.lang.ClassLoader");
     }
 }

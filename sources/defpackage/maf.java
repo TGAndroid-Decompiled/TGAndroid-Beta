@@ -1,15 +1,12 @@
 package defpackage;
-public abstract class maf {
-    public final byte a = 1;
 
-    public abstract Object d();
+import android.content.Intent;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class maf {
+    public final Intent a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
-        }
+    public maf(Intent intent) {
+        this.a = intent;
     }
 }

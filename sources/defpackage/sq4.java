@@ -1,10 +1,11 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class sq4 implements Comparator, Serializable {
+import android.content.Context;
+public final class sq4 implements rbf {
+    public final Context a;
+
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return Float.compare(((rq4) obj).c, ((rq4) obj2).c);
+    public final Object a() {
+        return this.a;
     }
 }

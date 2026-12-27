@@ -1,64 +1,17 @@
 package defpackage;
-public abstract class pxf {
-    public s2g a(y2g y2gVar) {
-        s2g s2gVar;
-        s2g s2gVar2 = s2g.d;
-        synchronized (y2gVar) {
-            s2gVar = y2gVar.b;
-            if (s2gVar != s2gVar2) {
-                y2gVar.b = s2gVar2;
-            }
+public final class pxf implements t68 {
+    public static final pxf a = new Object();
+
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return s2gVar;
-    }
-
-    public w2g b(y2g y2gVar) {
-        w2g w2gVar;
-        w2g w2gVar2 = w2g.c;
-        synchronized (y2gVar) {
-            w2gVar = y2gVar.c;
-            if (w2gVar != w2gVar2) {
-                y2gVar.c = w2gVar2;
-            }
-        }
-        return w2gVar;
-    }
-
-    public void c(w2g w2gVar, w2g w2gVar2) {
-        w2gVar.b = w2gVar2;
-    }
-
-    public void d(w2g w2gVar, Thread thread) {
-        w2gVar.a = thread;
-    }
-
-    public boolean e(y2g y2gVar, s2g s2gVar, s2g s2gVar2) {
-        synchronized (y2gVar) {
-            if (y2gVar.b == s2gVar) {
-                y2gVar.b = s2gVar2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean f(y2g y2gVar, Object obj, Object obj2) {
-        synchronized (y2gVar) {
-            if (y2gVar.a == obj) {
-                y2gVar.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean g(y2g y2gVar, w2g w2gVar, w2g w2gVar2) {
-        synchronized (y2gVar) {
-            if (y2gVar.c == w2gVar) {
-                y2gVar.c = w2gVar2;
-                return true;
-            }
-            return false;
-        }
+        throw new ClassCastException();
     }
 }

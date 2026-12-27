@@ -1,19 +1,22 @@
 package defpackage;
 
 import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class b70 implements Executor {
-    public final byte a;
-    public final Handler b;
+public final class b70 {
+    public final Handler a;
+    public final a70 b;
+    public final c70 c;
 
-    public b70(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
+    public b70(c70 c70Var) {
+        this.c = c70Var;
+        Handler r = ghe.r(null);
+        this.a = r;
+        a70 a70Var = new a70(this);
+        this.b = a70Var;
+        c70Var.a.registerStreamEventCallback(new z60(r, (byte) 0), a70Var);
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+    public final void a() {
+        this.c.a.unregisterStreamEventCallback(this.b);
+        this.a.removeCallbacksAndMessages(null);
     }
 }

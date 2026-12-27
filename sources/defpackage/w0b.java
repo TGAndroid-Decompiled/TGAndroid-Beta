@@ -1,7 +1,9 @@
 package defpackage;
-public final class w0b extends qh7 {
+
+import org.telegram.tgnet.TLRPC;
+public final class w0b extends vh7 {
     @Override
-    public final float K1() {
-        return this.m.h;
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
     }
 }

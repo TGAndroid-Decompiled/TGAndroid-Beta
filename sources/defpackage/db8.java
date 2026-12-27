@@ -1,12 +1,32 @@
 package defpackage;
-public interface db8 {
-    void D();
+public final class db8 implements qm2 {
+    public final Class a;
 
-    void a();
+    public db8(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
 
-    void b();
+    @Override
+    public final Class a() {
+        return this.a;
+    }
 
-    void c(int i);
+    public final boolean equals(Object obj) {
+        if (obj instanceof db8) {
+            if (i46.a(this.a, ((db8) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
 
-    void t();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
+    }
 }

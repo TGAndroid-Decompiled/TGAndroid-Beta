@@ -1,32 +1,16 @@
 package defpackage;
+public final class j36 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.s;
-public final class j36 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final s b;
-
-    public j36(s sVar, byte b) {
-        this.a = b;
-        this.b = sVar;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
-            case 0:
-                sVar.postDelayed(new e36(sVar, (byte) 2), 1500L);
-                return;
-            default:
-                if (animator == sVar.h0) {
-                    sVar.v();
-                    sVar.setVisibility(4);
-                    return;
-                }
-                return;
-        }
+    public j36(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
     }
 }

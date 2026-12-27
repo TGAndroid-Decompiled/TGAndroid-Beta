@@ -1,14 +1,26 @@
 package defpackage;
-public final class m60 extends Exception {
-    public final gx4 a;
+public interface m60 {
+    void D();
 
-    public m60(Exception exc, gx4 gx4Var) {
-        super(exc);
-        this.a = gx4Var;
-    }
+    void I0();
 
-    public m60(gx4 gx4Var, String str) {
-        super(str);
-        this.a = gx4Var;
-    }
+    void K();
+
+    void M0(long j, int i, long j2);
+
+    void Z(yhg yhgVar);
+
+    void h(int i);
+
+    void k(boolean z);
+
+    void k0();
+
+    void n(long j);
+
+    void n0(Exception exc);
+
+    void o0();
+
+    void r0(yhg yhgVar);
 }

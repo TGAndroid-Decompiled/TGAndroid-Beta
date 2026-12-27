@@ -1,45 +1,47 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicReference;
 public final class nua {
-    public int a;
-    public HashMap b;
+    public final rvd a;
+    public final lc3 b;
+    public final AtomicReference c;
 
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
+    public nua(c23 c23Var, rvd rvdVar, lc3 lc3Var) {
+        c23Var.getClass();
+        rvdVar.getClass();
+        lc3Var.getClass();
+        this.a = rvdVar;
+        this.b = lc3Var;
+        this.c = new AtomicReference();
+        i2g.b(fng.a(c23Var), new lua(this, null, (byte) 0));
     }
 
-    public static gh9 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && e41.a) {
-            rk4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+    public final zra a() {
+        AtomicReference atomicReference = this.c;
+        if (atomicReference.get() == null) {
+            Object a = h2g.a(new lua(this, null, (byte) 1));
+            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
+            }
         }
-        int i2 = iArr[0];
-        gh9 gh9Var = new gh9((byte) 5);
-        gh9Var.b = glCreateShader;
-        gh9Var.c = i2;
-        return gh9Var;
+        Object obj = atomicReference.get();
+        obj.getClass();
+        return (zra) obj;
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
+    public final boolean b() {
+        Long l = a().e;
+        Integer num = a().d;
+        if (l != null && num != null) {
+            this.a.getClass();
+            if (rvd.a().c - l.longValue() < num.intValue()) {
+                return false;
+            }
+            return true;
         }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
+        return true;
     }
 
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
+    public final java.lang.Object c(defpackage.zra r5, defpackage.q13 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nua.c(zra, q13):java.lang.Object");
     }
 }

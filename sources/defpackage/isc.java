@@ -1,30 +1,26 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class isc implements Executor {
-    public static final isc a;
-    public static final Handler b;
-    public static final isc[] c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class isc extends TLMethod {
+    public long hash;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        c = new isc[]{r0};
-        b = new Handler(Looper.getMainLooper());
-    }
-
-    public static isc valueOf(String str) {
-        return (isc) Enum.valueOf(isc.class, str);
-    }
-
-    public static isc[] values() {
-        return (isc[]) c.clone();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.EmojiList.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    public final String getName() {
+        return "account.getDefaultBackgroundEmojis";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1509246514);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

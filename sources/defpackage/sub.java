@@ -1,52 +1,76 @@
 package defpackage;
 
-import android.view.ScaleGestureDetector;
-import org.telegram.messenger.Utilities;
-public final class sub extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final tub a;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
+public final class sub extends e {
+    public final byte a;
+    public final lvb b;
 
-    public sub(tub tubVar) {
-        this.a = tubVar;
+    public sub(lvb lvbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = lvbVar;
+                super(null);
+                this.currentAccount = lvbVar.c;
+                return;
+            default:
+                this.b = lvbVar;
+                return;
+        }
     }
 
     @Override
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        ztb ztbVar;
-        tub tubVar = this.a;
-        uub uubVar = tubVar.i0;
-        if (!tubVar.e0 || (ztbVar = uubVar.F0) == null || uubVar.j0 != 0 || ztbVar.s || uubVar.E0.getFilledProgress() >= 1.0f) {
-            return false;
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        lvb lvbVar = this.b;
+        switch (b) {
+            case 0:
+                return lvbVar.b;
+            default:
+                return lvbVar.b;
         }
-        float scaleFactor = uubVar.X1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        uubVar.X1 = scaleFactor;
-        uubVar.X1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        uubVar.F0.setZoom(uubVar.X1);
-        lqd lqdVar = uubVar.Z0;
-        if (lqdVar != null) {
-            lqdVar.b(false, uubVar.X1);
-        }
-        uubVar.j0(true);
-        return true;
     }
 
     @Override
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        tub tubVar = this.a;
-        uub uubVar = tubVar.i0;
-        if (uubVar.F0 != null && uubVar.j0 == 0 && !uubVar.O0) {
-            tubVar.e0 = true;
-            return super.onScaleBegin(scaleGestureDetector);
+    public final krd getResourceProvider() {
+        byte b = this.a;
+        lvb lvbVar = this.b;
+        switch (b) {
+            case 0:
+                return new gx0(lvbVar.a, (byte) 8);
+            default:
+                return new gx0(lvbVar.a, (byte) 9);
         }
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
         return false;
     }
 
     @Override
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        tub tubVar = this.a;
-        tubVar.e0 = false;
-        uub uubVar = tubVar.i0;
-        uubVar.d(false);
-        uubVar.c();
-        super.onScaleEnd(scaleGestureDetector);
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
+        }
     }
 }

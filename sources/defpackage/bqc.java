@@ -1,108 +1,31 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class bqc extends zh0 {
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public byte[] m;
-    public int n;
-    public long o;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stories;
+public final class bqc extends TLObject {
+    public ArrayList<TLRPC.User> users;
+    public ArrayList<TL_stories.StoryViews> views;
 
     @Override
-    public final d50 a(d50 d50Var) {
-        if (swc.P(d50Var.c)) {
-            this.k = true;
-            if (this.i == 0 && this.j == 0) {
-                return d50.e;
-            }
-            return d50Var;
-        }
-        throw new g50(d50Var);
+    public final String getName() {
+        return "stories.storyViews";
     }
 
     @Override
-    public final void b() {
-        if (this.k) {
-            this.k = false;
-            int i = this.j;
-            int i2 = this.b.d;
-            this.m = new byte[i * i2];
-            this.l = this.i * i2;
-        }
-        this.n = 0;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.views = Vector.deserialize(inputSerializedData, new npc((byte) 8), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
     @Override
-    public final boolean c() {
-        if (super.c() && this.n == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final ByteBuffer d() {
-        int i;
-        if (super.c() && (i = this.n) > 0) {
-            l(i).put(this.m, 0, this.n).flip();
-            this.n = 0;
-        }
-        return super.d();
-    }
-
-    @Override
-    public final void f(ByteBuffer byteBuffer) {
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int i = limit - position;
-        if (i != 0) {
-            int min = Math.min(i, this.l);
-            this.o += min / this.b.d;
-            this.l -= min;
-            byteBuffer.position(position + min);
-            if (this.l > 0) {
-                return;
-            }
-            int i2 = i - min;
-            int length = (this.n + i2) - this.m.length;
-            ByteBuffer l = l(length);
-            int j = swc.j(length, 0, this.n);
-            l.put(this.m, 0, j);
-            int j2 = swc.j(length - j, 0, i2);
-            byteBuffer.limit(byteBuffer.position() + j2);
-            l.put(byteBuffer);
-            byteBuffer.limit(limit);
-            int i3 = i2 - j2;
-            int i4 = this.n - j;
-            this.n = i4;
-            byte[] bArr = this.m;
-            System.arraycopy(bArr, j, bArr, 0, i4);
-            byteBuffer.get(this.m, this.n, i3);
-            this.n += i3;
-            l.flip();
-        }
-    }
-
-    @Override
-    public final long i(long j) {
-        return Math.max(0L, j - swc.e0(this.b.a, this.j + this.i));
-    }
-
-    @Override
-    public final void j() {
-        int i;
-        if (this.k) {
-            if (this.n > 0) {
-                this.o += i / this.b.d;
-            }
-            this.n = 0;
-        }
-    }
-
-    @Override
-    public final void k() {
-        this.m = swc.b;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-560009955);
+        Vector.serialize(outputSerializedData, this.views);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

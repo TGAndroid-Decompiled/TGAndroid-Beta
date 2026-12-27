@@ -1,61 +1,48 @@
 package defpackage;
 
-import java.util.concurrent.locks.ReentrantLock;
-public final class lb9 {
-    public static final lb9 x = new lb9();
-    public volatile int b;
-    public int c;
-    public int d;
-    public int e;
-    public kb9 f;
-    public long g;
-    public int h;
-    public int k;
-    public int l;
-    public double m;
-    public double t;
-    public boolean w;
-    public final ReentrantLock a = new ReentrantLock();
-    public double i = Double.NaN;
-    public final float[] j = new float[1024];
-    public final float[] n = new float[1024];
-    public final float[] o = new float[1024];
-    public final float[] p = new float[1024];
-    public final float[] q = new float[512];
-    public final float[] r = new float[512];
-    public final float[] s = new float[512];
-    public final jb9 u = new jb9();
-    public final jb9 v = new jb9();
+import android.content.Context;
+import android.graphics.Typeface;
+import android.view.View;
+public final class lb9 extends kce {
+    public static final int b = 0;
 
-    public lb9() {
-        for (int i = 0; i < 1024; i++) {
-            this.p[i] = (float) (0.5d - (Math.cos((i * 6.283185307179586d) / 1024.0d) * 0.5d));
-        }
-        for (int i2 = 0; i2 < 512; i2++) {
-            double d = (i2 * (-6.283185307179586d)) / 1024.0d;
-            this.q[i2] = (float) Math.cos(d);
-            this.r[i2] = (float) Math.sin(d);
-        }
+    static {
+        kce.h(new kce());
     }
 
-    public final void a(float r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb9.a(float):void");
-    }
-
-    public final double b(double d) {
-        int i = 0;
-        double d2 = 0.0d;
-        while (true) {
-            jb9 jb9Var = this.u;
-            if (i < jb9Var.f) {
-                double d3 = jb9Var.d[i] - d;
-                if (d3 > 0.0d && d3 < 3.0d) {
-                    d2 += Math.sin(d3 * 13.0d) * Math.exp((-d3) / 0.32d) * jb9Var.e[i];
-                }
-                i++;
+    @Override
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        krd krdVar;
+        pj6 pj6Var = (pj6) view;
+        pj6Var.setGravity(lceVar.A);
+        Object obj = lceVar.I;
+        Typeface typeface = null;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = lceVar.H;
+            if (obj2 instanceof krd) {
+                krdVar = (krd) obj2;
             } else {
-                return d2 * this.t;
+                krdVar = null;
             }
+            qsd.X(pj6Var, intValue, krdVar);
+        } else {
+            psd psdVar = qsd.a;
+            pj6Var.setTag(2131296711, null);
+            pj6Var.setTextColor((int) lceVar.C);
         }
+        pj6Var.setTextSize(1, lceVar.B);
+        if (lceVar.r) {
+            typeface = an.o();
+        }
+        pj6Var.setTypeface(typeface);
+        int i = lceVar.i;
+        pj6Var.setPadding(i, 0, i, lceVar.k);
+        pj6Var.setText(lceVar.m);
+    }
+
+    @Override
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new w41(context, null, (byte) 7);
     }
 }

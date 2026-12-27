@@ -1,63 +1,40 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.util.SparseArray;
-public final class ny {
-    public TextPaint a;
-    public final SparseArray b = new SparseArray();
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public final SparseArray h = new SparseArray();
-    public final SparseArray i = new SparseArray();
-    public final SparseArray j = new SparseArray();
-    public final SparseArray k = new SparseArray();
-    public final SparseArray l = new SparseArray();
-    public final SparseArray m = new SparseArray();
-    public final SparseArray n = new SparseArray();
-    public final SparseArray o = new SparseArray();
-    public final SparseArray p = new SparseArray();
-    public final SparseArray q = new SparseArray();
-    public final SparseArray r = new SparseArray();
-    public final SparseArray s = new SparseArray();
-    public final SparseArray t = new SparseArray();
-    public final SparseArray u = new SparseArray();
-    public final SparseArray v = new SparseArray();
-    public final SparseArray w = new SparseArray();
-    public final SparseArray x = new SparseArray();
-    public final SparseArray y = new SparseArray();
-    public final SparseArray z = new SparseArray();
-    public final SparseArray A = new SparseArray();
+import android.animation.ValueAnimator;
+public final class ny implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final qy b;
 
-    public static void a(ev5 ev5Var, SparseArray sparseArray) {
-        for (int i = 0; i < sparseArray.size(); i++) {
-            int keyAt = sparseArray.keyAt(i);
-            TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
-            if (textPaint != null) {
-                if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
-                    textPaint.setColor(d7c.v0(null, d7c.A6, false));
-                } else {
-                    textPaint.setColor(d7c.v0(null, d7c.D6, false));
-                }
-            }
-        }
+    public ny(qy qyVar, byte b) {
+        this.a = b;
+        this.b = qyVar;
     }
 
-    public static void b(int i, TextPaint textPaint, Typeface typeface, Typeface typeface2, Typeface typeface3, Typeface typeface4) {
-        if ((i & 1) != 0) {
-            if ((i & 2) != 0) {
-                textPaint.setTypeface(typeface2);
-            } else {
-                textPaint.setTypeface(typeface3);
-            }
-        } else if ((i & 2) != 0) {
-            textPaint.setTypeface(typeface4);
-        } else if ((i & 4) != 0) {
-        } else {
-            textPaint.setTypeface(typeface);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qy qyVar = this.b;
+        switch (b) {
+            case 0:
+                qyVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qyVar.c.invalidate();
+                qyVar.u();
+                qyVar.r();
+                return;
+            case 1:
+                qyVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qyVar.A();
+                qyVar.u();
+                qyVar.r();
+                return;
+            default:
+                qyVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!qyVar.n) {
+                    qyVar.A();
+                }
+                qyVar.u();
+                qyVar.r();
+                return;
         }
     }
 }

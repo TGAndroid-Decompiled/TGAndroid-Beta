@@ -1,34 +1,10 @@
 package defpackage;
 public abstract class rof {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
-        }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case ':':
-                    case ';':
-                    case '<':
-                    case '=':
-                    case '>':
-                    case '?':
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case '[':
-                            case '\\':
-                            case ']':
-                                break;
-                            default:
-                        }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
+    public static final byte[] a = {48, 49, 53, 0};
+    public static final byte[] b = {48, 49, 48, 0};
+    public static final byte[] c = {48, 48, 57, 0};
+    public static final byte[] d = {48, 48, 53, 0};
+    public static final byte[] e = {48, 48, 49, 0};
+    public static final byte[] f = {48, 48, 49, 0};
+    public static final byte[] g = {48, 48, 50, 0};
 }

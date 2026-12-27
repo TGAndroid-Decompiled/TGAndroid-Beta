@@ -1,45 +1,32 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class m8b {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+import android.graphics.Path;
+import android.text.Layout;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
+public class m8b extends Path {
+    public final View a;
+    public final Layout b;
+    public final Stack c;
+    public final List d;
+    public final int e;
+    public final int f;
+    public final ArrayList g;
 
-    static {
-        String str = swc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public m8b(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
+        this.a = view;
+        this.b = layout;
+        this.c = stack;
+        this.d = list;
+        this.e = i;
+        this.f = i2;
+        this.g = arrayList;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                b2e.f("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else if (find2) {
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
-        } else {
-            return null;
-        }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+    @Override
+    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m8b.addRect(float, float, float, float, android.graphics.Path$Direction):void");
     }
 }

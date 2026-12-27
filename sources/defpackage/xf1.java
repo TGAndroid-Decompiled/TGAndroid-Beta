@@ -1,3 +1,3 @@
 package defpackage;
-public interface xf1 {
+public final class xf1 {
 }

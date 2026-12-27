@@ -1,28 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class o0g extends pqd {
-    public final hx5 Z(m68 m68Var, String str, int i, m68 m68Var2) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        u7e.b(R, m68Var2);
-        Parcel P = P(R, 2);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+import android.util.Base64;
+public abstract class o0g {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Base64.decode(str, 11);
     }
 
-    public final hx5 a0(m68 m68Var, String str, int i, m68 m68Var2) {
-        Parcel R = R();
-        u7e.b(R, m68Var);
-        R.writeString(str);
-        R.writeInt(i);
-        u7e.b(R, m68Var2);
-        Parcel P = P(R, 3);
-        hx5 T = m68.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
+        }
+        return Base64.encodeToString(bArr, 11);
     }
 }

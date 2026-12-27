@@ -1,32 +1,80 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class ji7 implements in9 {
-    public final mi7 a;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ji7 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final FrameLayout c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public ji7(mi7 mi7Var) {
-        this.a = mi7Var;
+    public ji7(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = z;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
     }
 
     @Override
-    public final void d(int i, View view) {
-        mi7 mi7Var = this.a;
-        if (mi7Var.a == 1 && mi7Var.r.f.size() > 1) {
-            int i1 = ((qh7) mi7Var.r.f.get(i)).i1();
-            boolean z = mi7Var.r.g.get(i1, false);
-            boolean z2 = !z;
-            if (mi7Var.r.g.size() != 1 || !z) {
-                sh7 sh7Var = mi7Var.r;
-                if (z) {
-                    sh7Var.g.delete(i1);
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                ri7 ri7Var = (ri7) frameLayout;
+                Context context = (Context) obj3;
+                wi7 wi7Var = (wi7) obj2;
+                wi7 wi7Var2 = (wi7) obj;
+                xi7 xi7Var = ri7Var.g0;
+                zh7 zh7Var = xi7Var.d;
+                if (!z) {
+                    new x51(xi7Var, xi7Var.J).Q(2131624228, 36, an.S2(qo6.M0(2131750501, null), -1, 0, new hi7(ri7Var, context, (byte) 0), null)).j();
+                    return;
+                }
+                boolean z2 = zh7Var.k;
+                zh7Var.k = !z2;
+                xi7Var.y = false;
+                if (z2) {
+                    zh7Var.l = false;
+                    if (wi7Var != null) {
+                        wi7Var.a(false, true);
+                    }
+                }
+                wi7Var2.a(zh7Var.k, true);
+                ri7Var.i();
+                ri7Var.l(true);
+                return;
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj3;
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj2;
+                y66 y66Var = (y66) obj;
+                uya uyaVar = ((kb9) frameLayout).a;
+                if (!z) {
+                    igb igbVar = uyaVar.e;
+                    int i = tL_starGiftCollection.collection_id;
+                    igbVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(savedStarGift);
+                    igbVar.a(i, arrayList);
+                    x51.b0(uyaVar.a).R(savedStarGift.gift.getDocument(), an.X2(qo6.a0(null, null, 2131750273, geb.s1(savedStarGift.gift), tL_starGiftCollection.title))).j();
                 } else {
-                    sh7Var.g.put(i1, z2);
+                    uyaVar.e.k(tL_starGiftCollection.collection_id, savedStarGift);
+                    x51.b0(uyaVar.a).R(savedStarGift.gift.getDocument(), an.X2(qo6.a0(null, null, 2131749914, geb.s1(savedStarGift.gift), tL_starGiftCollection.title))).j();
                 }
-                if (view instanceof dg2) {
-                    ((dg2) view).A3(z2, z2, true);
-                }
-                mi7Var.l(true);
-            }
+                y66Var.v();
+                uyaVar.r();
+                return;
         }
     }
 }

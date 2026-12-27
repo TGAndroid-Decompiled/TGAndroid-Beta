@@ -1,42 +1,57 @@
 package defpackage;
-public enum mfc extends hgc {
-    public mfc() {
-        super("BeforeDoctypeName", 51);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class mfc extends x9c {
+    private int flags;
+    public int msg_id;
+    public TLRPC.Peer peer;
+    public boolean pending;
+    public String text;
+    public ArrayList<TLRPC.TL_transcriptionTimestamp> timestamps;
+    public long transcription_id;
+
+    @Override
+    public final String getName() {
+        return "updateTranscribedAudio";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        idc idcVar = rdcVar.m;
-        boolean o = mn1Var.o();
-        nfc nfcVar = hgc.t0;
-        if (o) {
-            idcVar.s();
-            rdcVar.c = nfcVar;
-            return;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pending = TLObject.hasFlag(readInt32, 1);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_id = inputSerializedData.readInt32(z);
+        this.transcription_id = inputSerializedData.readInt64(z);
+        this.text = inputSerializedData.readString(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.timestamps = Vector.deserialize(inputSerializedData, new akd((byte) 6), z);
         }
-        char d = mn1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        idcVar.s();
-                        idcVar.e.append(d);
-                        rdcVar.c = nfcVar;
-                        return;
-                    }
-                    return;
-                }
-                rdcVar.l(this);
-                idcVar.s();
-                rdcVar.j();
-                rdcVar.c = hgc.a;
-                return;
-            }
-            return;
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-272964338);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.pending);
+        this.flags = flag;
+        if (this.timestamps == null) {
+            z = false;
         }
-        rdcVar.m(this);
-        idcVar.s();
-        idcVar.e.append((char) 65533);
-        rdcVar.c = nfcVar;
+        int flag2 = TLObject.setFlag(flag, 2, z);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt64(this.transcription_id);
+        outputSerializedData.writeString(this.text);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.timestamps);
+        }
     }
 }

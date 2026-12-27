@@ -1,74 +1,84 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.UserInfoActivity;
-public final class lq0 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
-
-    public lq0(UserInfoActivity userInfoActivity, TLRPC.TL_error tL_error, TLMethod tLMethod, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, TLObject tLObject, int[] iArr, ArrayList arrayList) {
-        this.a = (byte) 12;
-        this.h = userInfoActivity;
-        this.b = tL_error;
-        this.d = tLMethod;
-        this.e = tL_birthday;
-        this.n = userFull;
-        this.c = tLObject;
-        this.f = iArr;
-        this.r = arrayList;
-    }
-
+import org.telegram.tgnet.tl.TL_stories;
+public final class lq0 extends kq0 {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lq0.run():void");
+    public final void d() {
+        int i;
+        int i2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i3 = 3;
+        if (qo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        this.c.setLayoutParams(tzg.d(40, 40.0f, i | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        boolean z = qo6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i4 = i2 | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = 69.0f;
+        }
+        if (z) {
+            f2 = 69.0f;
+        } else {
+            f2 = 20.0f;
+        }
+        this.d.setLayoutParams(tzg.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = qo6.a0;
+        if (z2) {
+            i3 = 5;
+        }
+        int i5 = i3 | 16;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            f3 = 69.0f;
+        }
+        if (z2) {
+            f4 = 69.0f;
+        } else {
+            f4 = 20.0f;
+        }
+        this.e.setLayoutParams(tzg.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
     }
 
-    public lq0(Object obj, TLRPC.TL_error tL_error, TLObject tLObject, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.h = obj;
-        this.b = tL_error;
-        this.c = tLObject;
-        this.d = obj2;
-        this.e = obj3;
-        this.n = obj4;
-        this.f = obj5;
-        this.r = obj6;
-    }
-
-    public lq0(TLObject tLObject, c59 c59Var, bl0 bl0Var, vwc vwcVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.c = tLObject;
-        this.h = c59Var;
-        this.e = bl0Var;
-        this.n = vwcVar;
-        this.f = activity;
-        this.r = inputStorePaymentPurpose;
-        this.d = list;
-        this.b = tL_error;
-    }
-
-    public lq0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, Object obj8, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.h = obj2;
-        this.c = obj3;
-        this.d = obj4;
-        this.e = obj5;
-        this.n = obj6;
-        this.f = obj7;
-        this.r = obj8;
+    public void setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        qsd.W(this.e, ord.l5, this.a);
+        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
+        xh0 xh0Var = this.d;
+        je0 je0Var = this.b;
+        if (z) {
+            TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
+            je0Var.f(26);
+            xh0Var.k(qo6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
+            setSubtitle(qo6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
+        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
+            xh0Var.k(qo6.M0(2131753283, null));
+            je0Var.f(16);
+            TL_stories.TL_prepaidGiveaway tL_prepaidGiveaway = (TL_stories.TL_prepaidGiveaway) prepaidGiveaway;
+            int i = tL_prepaidGiveaway.months;
+            if (i == 12) {
+                je0Var.h(-31392, -2796986);
+            } else if (i == 6) {
+                je0Var.h(-10703110, -12481584);
+            } else {
+                je0Var.h(-6631068, -11945404);
+            }
+            setSubtitle(qo6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", qo6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
+        }
+        vg0 vg0Var = this.c;
+        vg0Var.setImageDrawable(je0Var);
+        vg0Var.setRoundRadius(an.M(20.0f));
     }
 }

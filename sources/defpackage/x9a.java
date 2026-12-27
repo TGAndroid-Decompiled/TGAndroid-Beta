@@ -1,58 +1,28 @@
 package defpackage;
-public abstract class x9a {
-    public final nx7 a;
-    public final int b;
-    public final ct7 c;
-    public boolean d;
 
-    public x9a(gx4 gx4Var, nx7 nx7Var) {
-        this.a = nx7Var;
-        this.c = gx4Var.m;
-        this.b = cpf.b(gx4Var.t);
-    }
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+import com.google.android.gms.common.data.DataHolder;
+public final class x9a extends c4 {
+    public static final Parcelable.Creator<x9a> CREATOR = new ltg((byte) 8);
+    public String a;
+    public DataHolder b;
+    public ParcelFileDescriptor c;
+    public long d;
+    public byte[] e;
 
-    public static String i(gx4 gx4Var, x06 x06Var) {
-        String str = gx4Var.t;
-        rq2 rq2Var = gx4Var.L;
-        str.getClass();
-        boolean m = lt7.m(str);
-        ?? q06Var = new q06(4);
-        q06Var.f(str);
-        if (m) {
-            q06Var.c("video/hevc");
-            q06Var.c("video/avc");
-        }
-        q06Var.g(x06Var);
-        x06 c = q06Var.h().c();
-        for (int i = 0; i < c.size(); i++) {
-            String str2 = (String) c.get(i);
-            if (x06Var.contains(str2)) {
-                if (m && rq2.h(rq2Var)) {
-                    if (!oa4.f(str2, rq2Var).isEmpty()) {
-                        return str2;
-                    }
-                } else if (!oa4.e(str2).isEmpty()) {
-                    return str2;
-                }
-            }
-        }
-        return null;
-    }
-
-    public abstract qh5 j(o14 o14Var, gx4 gx4Var, int i);
-
-    public abstract ze3 k();
-
-    public abstract gx4 l();
-
-    public abstract boolean m();
-
-    public boolean n() {
-        return false;
-    }
-
-    public abstract void p();
-
-    public void o() {
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.k(parcel, 3, this.b, i);
+        g6h.k(parcel, 4, this.c, i);
+        long j = this.d;
+        g6h.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        g6h.c(parcel, 6, this.e);
+        g6h.s(parcel, r);
+        this.c = null;
     }
 }

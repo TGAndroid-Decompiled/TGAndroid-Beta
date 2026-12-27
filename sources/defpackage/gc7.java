@@ -1,201 +1,148 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import j$.util.Objects;
-public final class gc7 implements r97 {
-    public final nw5 a;
-    public final int b;
-
-    public gc7(nw5 nw5Var, int i) {
-        this.a = nw5Var;
-        this.b = i;
-    }
-
-    @Override
-    public final void a(int i, dra draVar) {
-        Bundle bundle = Bundle.EMPTY;
-        Bundle a = draVar.a();
-        mw5 mw5Var = (mw5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            hcf.a(obtain, a);
-            hcf.a(obtain, bundle);
-            mw5Var.a.transact(3005, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
+import java.util.List;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.webrtc.MediaSource;
+import org.webrtc.MediaStream;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+public final class gc7 implements rc7, fy2, pc7, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer {
+    public final byte a;
 
     @Override
-    public final void b(int i) {
-        mw5 mw5Var = (mw5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            mw5Var.a.transact(3011, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-        mw5 mw5Var = (mw5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeInt(i3);
-            mw5Var.a.transact(3018, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void d(int i, wf6 wf6Var) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(wf6.d, wf6Var.a);
-        bundle.putLong(wf6.e, wf6Var.b);
-        bundle.putBundle(wf6.g, wf6Var.c.a());
-        bundle.putInt(wf6.f, 4);
-        mw5 mw5Var = (mw5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            hcf.a(obtain, bundle);
-            mw5Var.a.transact(3003, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void e() {
-        zlf.a(this.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && obj.getClass() == gc7.class) {
-            return Objects.equals(this.a.asBinder(), ((gc7) obj).a.asBinder());
-        }
-        return false;
-    }
-
-    @Override
-    public final void f(int i, aw8 aw8Var) {
-        Bundle b = aw8Var.b();
-        mw5 mw5Var = (mw5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            hcf.a(obtain, b);
-            mw5Var.a.transact(3009, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void h(int i, csa csaVar) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(csa.e, csaVar.a);
-        bundle.putBundle(csa.f, csaVar.b);
-        bundle.putLong(csa.g, csaVar.c);
-        pra praVar = csaVar.d;
-        if (praVar != null) {
-            bundle.putBundle(csa.h, praVar.a());
-        }
-        mw5 mw5Var = (mw5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            hcf.a(obtain, bundle);
-            mw5Var.a.transact(3002, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a.asBinder());
-    }
-
-    @Override
-    public final void i(int i, lw8 lw8Var, aw8 aw8Var, boolean z, boolean z2) {
-        boolean z3;
-        ?? r3;
-        Parcel obtain;
-        boolean z4 = false;
-        int i2 = this.b;
-        if (i2 != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        tjf.q(z3);
-        if (!z && aw8Var.a(17)) {
-            r3 = 0;
-        } else {
-            r3 = 1;
-        }
-        if (z2 || !aw8Var.a(30)) {
-            z4 = true;
-        }
-        nw5 nw5Var = this.a;
-        if (i2 >= 2) {
-            Bundle f = lw8Var.e(aw8Var, z, z2).f(i2);
-            Bundle bundle = new Bundle();
-            bundle.putBoolean(kw8.a, r3);
-            bundle.putBoolean(kw8.b, z4);
-            mw5 mw5Var = (mw5) nw5Var;
-            obtain = Parcel.obtain();
-            try {
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(i);
-                hcf.a(obtain, f);
-                hcf.a(obtain, bundle);
-                mw5Var.a.transact(3013, obtain, null, 1);
+    public final void a(kx8 kx8Var, z97 z97Var, List list) {
+        switch (this.a) {
+            case 2:
+                kx8Var.w0(list);
                 return;
-            } finally {
-            }
-        }
-        Bundle f2 = lw8Var.e(aw8Var, z, true).f(i2);
-        mw5 mw5Var2 = (mw5) nw5Var;
-        obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            hcf.a(obtain, f2);
-            obtain.writeInt(r3);
-            mw5Var2.a.transact(3007, obtain, null, 1);
-        } finally {
+            default:
+                kx8Var.w0(list);
+                return;
         }
     }
 
     @Override
-    public final void j(int i, zra zraVar, boolean z, boolean z2, int i2) {
-        Bundle b = zraVar.a(z, z2).b(i2);
-        mw5 mw5Var = (mw5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            hcf.a(obtain, b);
-            mw5Var.a.transact(3008, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    public final void accept(Object obj) {
+        kx8 kx8Var = (kx8) obj;
+        switch (this.a) {
+            case 1:
+                kx8Var.I();
+                return;
+            case 2:
+            case 3:
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+            case 15:
+            default:
+                kx8Var.stop();
+                return;
+            case 5:
+                kx8Var.a0();
+                return;
+            case 7:
+                kx8Var.E();
+                return;
+            case 8:
+                kx8Var.d();
+                return;
+            case 10:
+                kx8Var.t();
+                return;
+            case 12:
+                kx8Var.b();
+                return;
+            case 13:
+                kx8Var.L0();
+                return;
+            case 14:
+                kx8Var.S();
+                return;
+            case 16:
+                kx8Var.K0();
+                return;
+            case 17:
+                kx8Var.J0();
+                return;
         }
+    }
+
+    @Override
+    public final Object call(long j) {
+        MediaSource.State lambda$state$1;
+        Boolean lambda$enabled$2;
+        MediaStreamTrack.State lambda$state$4;
+        String lambda$kind$1;
+        String lambda$id$0;
+        switch (this.a) {
+            case 20:
+                lambda$state$1 = MediaSource.lambda$state$1(j);
+                return lambda$state$1;
+            case 21:
+                return MediaStream.h(j);
+            case 22:
+                lambda$enabled$2 = MediaStreamTrack.lambda$enabled$2(j);
+                return lambda$enabled$2;
+            case 23:
+                lambda$state$4 = MediaStreamTrack.lambda$state$4(j);
+                return lambda$state$4;
+            case 24:
+                lambda$kind$1 = MediaStreamTrack.lambda$kind$1(j);
+                return lambda$kind$1;
+            default:
+                lambda$id$0 = MediaStreamTrack.lambda$id$0(j);
+                return lambda$id$0;
+        }
+    }
+
+    @Override
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 26:
+                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override
+    public final Object l(ab7 ab7Var, z97 z97Var, int i) {
+        switch (this.a) {
+            case 0:
+                wph wphVar = ab7Var.e;
+                ab7Var.q(z97Var);
+                wphVar.getClass();
+                return kvg.c(new usa(-6));
+            case 4:
+                ab7Var.getClass();
+                throw new ClassCastException();
+            case 6:
+                ab7Var.getClass();
+                throw new ClassCastException();
+            case 9:
+                ab7Var.getClass();
+                throw new ClassCastException();
+            case 11:
+                ab7Var.getClass();
+                throw new ClassCastException();
+            default:
+                wph wphVar2 = ab7Var.e;
+                ab7Var.q(z97Var);
+                wphVar2.getClass();
+                return kvg.c(new usa(-6));
+        }
+    }
+
+    public gc7(byte b) {
+        this.a = b;
     }
 }

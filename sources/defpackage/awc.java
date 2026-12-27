@@ -1,14 +1,34 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-public final class awc {
-    public final WeakReference a;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public wbc d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class awc extends TLMethod {
+    public int num;
+    public TL_aicompose.InputAiComposeTone tone;
 
-    public awc(h01 h01Var) {
-        this.a = new WeakReference(h01Var);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-237623060 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (j1c) TLObject.TLdeserialize("aiComposeToneExample", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "aicompose.getToneExample";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-776688876);
+        this.tone.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.num);
     }
 }

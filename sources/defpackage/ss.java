@@ -1,19 +1,15 @@
 package defpackage;
-public final class ss extends bw6 {
-    public final ts e;
 
-    public ss(ts tsVar) {
-        super(tsVar);
-        this.e = tsVar;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.TextView;
+public abstract class ss {
+    public static StaticLayout a(CharSequence charSequence, Layout.Alignment alignment, int i, TextView textView, TextPaint textPaint) {
+        return new StaticLayout(charSequence, textPaint, i, alignment, textView.getLineSpacingMultiplier(), textView.getLineSpacingExtra(), textView.getIncludeFontPadding());
     }
 
-    @Override
-    public final void S(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
-    }
-
-    @Override
-    public final void b(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    public static int b(TextView textView) {
+        return textView.getMaxLines();
     }
 }

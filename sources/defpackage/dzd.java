@@ -1,41 +1,17 @@
 package defpackage;
-
-import java.util.Set;
-public abstract class dzd extends vqd implements Set, j$.util.Set {
-    public transient dyd n;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+public enum dzd extends u0e {
+    public dzd() {
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final void c(eyd eydVar, in1 in1Var) {
+        if (in1Var.m('/')) {
+            eydVar.f('/');
+            eydVar.e();
+            eydVar.a(u0e.Z);
+            return;
         }
-        return i2;
+        eydVar.c = u0e.V;
     }
 }

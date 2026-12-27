@@ -1,34 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class o8c implements cxc {
-    public final byte a;
-    public final y9c b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class o8c extends h8c {
+    public byte[] file_hash;
+    public String text;
+    public TLRPC.SecureValueType type;
 
-    public o8c(y9c y9cVar, byte b) {
-        this.a = b;
-        this.b = y9cVar;
+    @Override
+    public final String getName() {
+        return "secureValueErrorSelfie";
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        y9c y9cVar = this.b;
-        switch (b) {
-            case 0:
-                y9cVar.s1 = ((Float) obj).floatValue();
-                y9cVar.C0.invalidate();
-                y9cVar.f1();
-                return;
-            case 1:
-                y9cVar.a2 = (TL_stories.TL_premium_boostsStatus) obj;
-                y9cVar.Z1 = true;
-                y9cVar.u1(true);
-                y9cVar.Y1 = false;
-                return;
-            default:
-                y9cVar.g1((yj1) obj);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = TLRPC.SecureValueType.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.text = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-449327402);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeString(this.text);
     }
 }

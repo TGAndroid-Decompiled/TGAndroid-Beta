@@ -1,10 +1,6 @@
 package defpackage;
-public final class qo5 {
-    public final byte a;
-    public final Object b;
 
-    public qo5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import java.util.ArrayList;
+public interface qo5 {
+    void a(ArrayList arrayList, boolean z, boolean z2);
 }

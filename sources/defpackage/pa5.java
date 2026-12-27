@@ -1,14 +1,16 @@
 package defpackage;
 public final class pa5 {
-    public static final pa5 b = new pa5(-1);
-    public final int a;
+    public static final pa5 c = new pa5(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-    public pa5(int i) {
-        if (i != -1 && i <= 0) {
-            to6.k("height must be positive or -1");
-            throw null;
-        } else {
-            this.a = i;
+    public pa5(boolean z, float f) {
+        if (!Float.isNaN(f) && f >= 0.0f) {
+            this.a = f;
+            this.b = z;
+            return;
         }
+        po6.j("distance must be >= 0");
+        throw null;
     }
 }

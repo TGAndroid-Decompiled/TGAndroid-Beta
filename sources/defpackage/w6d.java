@@ -1,33 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
-public final class w6d implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final z6d b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class w6d extends TLMethod {
+    public int version;
 
-    public w6d(z6d z6dVar, byte b) {
-        this.a = b;
-        this.b = z6dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1567563288 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (w5c) TLObject.TLdeserialize("mapIndex", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        z6d z6dVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = z6dVar.d;
-                layoutParams.x = (int) floatValue;
-                cn.R3(z6dVar.c, z6dVar.a, layoutParams);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = z6dVar.d;
-                layoutParams2.y = (int) floatValue2;
-                cn.R3(z6dVar.c, z6dVar.a, layoutParams2);
-                return;
-        }
+    public final String getName() {
+        return "messages.getMapIndex";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1230682608);
+        outputSerializedData.writeInt32(this.version);
     }
 }

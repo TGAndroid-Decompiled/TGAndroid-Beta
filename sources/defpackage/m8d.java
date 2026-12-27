@@ -1,23 +1,27 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public abstract class m8d {
-    public static final int[] a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class m8d extends TLMethod {
+    public long hash;
+    public int limit;
 
-    static {
-        int[] iArr = new int[RendererCommon.ScalingType.values().length];
-        a = iArr;
-        try {
-            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return tmc.a(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.getTopReactions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1149164102);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

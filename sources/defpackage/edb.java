@@ -1,102 +1,96 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class edb extends FrameLayout {
-    public final aab a;
-    public final ddb b;
-    public final ddb c;
-    public final ddb d;
-    public boolean e;
-    public final z63 f;
-    public final RectF h;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class edb extends Drawable {
+    public Drawable g;
+    public int h;
+    public int i;
+    public final Paint b = new Paint(1);
+    public final Shader[] c = new Shader[2];
+    public final Matrix d = new Matrix();
+    public final go e = new go(1.0f, new tcb(this, (byte) 4), 0, 420, d93.h);
+    public final RectF f = new RectF();
+    public final boolean a = true;
 
-    public edb(Context context, z6c z6cVar, aab aabVar) {
-        super(context);
-        this.f = new z63((byte) 13);
-        this.h = new RectF();
-        this.a = aabVar;
-        ddb ddbVar = new ddb(context, z6cVar);
-        this.b = ddbVar;
-        ddb ddbVar2 = new ddb(context, z6cVar);
-        this.c = ddbVar2;
-        ddb ddbVar3 = new ddb(context, z6cVar);
-        this.d = ddbVar3;
-        addView(ddbVar, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(ddbVar2, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(ddbVar3, eff.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-    }
-
-    public final void a(ucb ucbVar, float f, boolean z, ucb ucbVar2, float f2, boolean z2, ucb ucbVar3, float f3, boolean z3) {
-        float f4;
-        aab aabVar = this.a;
-        ddb ddbVar = this.b;
-        if (ucbVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
-            }
-            ddbVar.setVisibility(0);
-            ddbVar.e(ucbVar.a, ucbVar.b, aabVar);
-            ddbVar.setTranslationY(cn.M(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            ddbVar.setVisibility(4);
-        }
-        ddb ddbVar2 = this.c;
-        if (ucbVar2 != null) {
-            if (z2) {
-                f4 = Math.max(0.5f, f2);
-            } else {
-                f4 = f2;
-            }
-            float f5 = (f4 - 0.5f) / 1.5f;
-            ddbVar2.setVisibility(0);
-            ddbVar2.e(ucbVar2.a, ucbVar2.b, aabVar);
-            ddbVar2.setTranslationY(cn.M(36.0f) * f5);
-            if (z2 && f5 <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new jm(ddbVar2, (byte) 2));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
-            }
-        } else {
-            ddbVar2.setVisibility(4);
-        }
-        ddb ddbVar3 = this.d;
-        if (ucbVar3 != null) {
-            float f6 = f3;
-            if (z3) {
-                f6 = Math.max(0.5f, f6);
-            }
-            ddbVar3.setVisibility(0);
-            ddbVar3.e(ucbVar3.a, ucbVar3.b, aabVar);
-            ddbVar3.setTranslationY(cn.M(36.0f) * ((f6 - 0.5f) / 1.5f));
+    public final void a(int i, int i2) {
+        if (this.h == i && this.i == i2) {
             return;
         }
-        ddbVar3.setVisibility(4);
+        Shader[] shaderArr = this.c;
+        shaderArr[0] = shaderArr[1];
+        if (!this.a) {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        } else {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new RadialGradient(0.0f, 0.0f, an.M(340.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        }
+        this.e.f(true, 0.0f);
+        invalidateSelf();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, getWidth(), cn.M(8.0f));
-        z63 z63Var = this.f;
-        z63Var.l(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - cn.M(8.0f), getWidth(), getHeight());
-        z63Var.l(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        rectF.right = rectF.width() + rectF.left;
+        int i = 0;
+        float f = this.e.f(false, 1.0f);
+        while (true) {
+            Shader[] shaderArr = this.c;
+            if (i >= shaderArr.length) {
+                break;
+            }
+            if (shaderArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.25d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.d;
+                    matrix.reset();
+                    if (this.a) {
+                        matrix.postTranslate(rectF.centerX(), an.M(145.0f));
+                    } else {
+                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+                    }
+                    shaderArr[i].setLocalMatrix(matrix);
+                    Shader shader = shaderArr[i];
+                    Paint paint = this.b;
+                    paint.setShader(shader);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+                }
+            }
+            i++;
+        }
+        if (this.g != null) {
+            canvas.save();
+            canvas.translate(rectF.centerX(), an.M(145.0f));
+            z9b.a(canvas, 0, this.g, rectF.width(), an.M(290.0f), 2.0f, 1.0f);
+            canvas.restore();
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(37.66f), 1073741824));
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

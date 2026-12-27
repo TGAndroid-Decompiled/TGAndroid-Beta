@@ -1,166 +1,165 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.RandomAccessFile;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class fm4 {
-    public byte[] A;
-    public final boolean B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public String F;
-    public long G;
-    public int H;
-    public RandomAccessFile I;
-    public boolean J;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+public class fm4 extends xh6 {
+    public final SparseArray I;
+    public int J;
     public int K;
-    public SharedPreferences L;
-    public final int M;
-    public int N;
-    public long O;
+    public int L;
+    public int M;
+    public final oo9 N;
+    public boolean O;
     public boolean P;
-    public long S;
-    public volatile boolean T;
-    public boolean U;
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public ArrayList j;
-    public int k;
-    public final String l;
-    public byte m;
-    public byte[] n;
-    public jk4 o;
-    public int r;
-    public long s;
-    public long t;
-    public int u;
-    public long v;
-    public long w;
-    public int x;
-    public byte[] y;
-    public byte[] z;
-    public byte f = 4;
-    public final int[] g = new int[8];
-    public int h = 65536;
-    public final SparseIntArray p = new SparseIntArray();
-    public final ArrayList q = new ArrayList();
-    public final SparseArray Q = new SparseArray();
-    public final boolean[] R = {false, false};
+    public final boolean Q;
+    public boolean R;
+    public int S;
+    public final boolean T;
 
-    public fm4(int i, int i2, long j, String str, boolean z) {
-        boolean z2;
-        this.a = i;
-        this.l = str;
-        this.B = z;
-        this.G = j;
-        this.M = i2;
-        if (j != 0 && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.P = z2;
+    public fm4(int i, int i2, oo9 oo9Var) {
+        super(1, false);
+        this.I = new SparseArray();
+        this.J = -1;
+        this.P = true;
+        this.Q = true;
+        this.T = true;
+        this.N = oo9Var;
+        this.M = i;
     }
 
-    public final void a() {
-        if (this.P) {
-            boolean z = this.D;
-            long j = this.t;
-            int i = this.h;
+    @Override
+    public final void O(View view) {
+        pp9 W;
+        if (this.T) {
+            oo9 oo9Var = this.N;
+            View I = oo9Var.I(view);
+            if (I == null) {
+                W = null;
+            } else {
+                W = oo9Var.W(I);
+            }
+            if (W.b() == A() - 1) {
+                ((ViewGroup.MarginLayoutParams) ((bp9) view.getLayoutParams())).height = Math.max(this.J, 0);
+            }
+        }
+        super.O(view);
+    }
+
+    @Override
+    public final void P() {
+        this.I.clear();
+        o1();
+    }
+
+    @Override
+    public final void U(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override
+    public final void V(RecyclerView recyclerView) {
+        this.I.clear();
+        o1();
+    }
+
+    @Override
+    public final void W(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override
+    public final void X(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override
+    public final void Y() {
+        o1();
+    }
+
+    @Override
+    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
+        o1();
+        o1();
+    }
+
+    @Override
+    public final void c0(vl2 vl2Var, mp9 mp9Var, int i, int i2) {
+        int i3 = this.K;
+        this.L = View.MeasureSpec.getSize(i);
+        int size = View.MeasureSpec.getSize(i2);
+        this.K = size;
+        if (i3 != size) {
+            o1();
+        }
+        super.c0(vl2Var, mp9Var, i, i2);
+    }
+
+    @Override
+    public final boolean e() {
+        return this.Q;
+    }
+
+    public final void o1() {
+        oo9 oo9Var;
+        to9 adapter;
+        if (this.K <= 0 || (adapter = (oo9Var = this.N).getAdapter()) == null) {
+            return;
+        }
+        int b = adapter.b() - 1;
+        int i = 0;
+        int i2 = 0;
+        for (int i3 = this.O; i3 < b; i3++) {
+            int d = adapter.d(i3);
+            SparseArray sparseArray = this.I;
+            pp9 pp9Var = (pp9) sparseArray.get(d, null);
+            if (pp9Var == null) {
+                pp9Var = adapter.a(oo9Var, d);
+                View view = pp9Var.a;
+                sparseArray.put(d, pp9Var);
+                if (view.getLayoutParams() == null) {
+                    view.setLayoutParams(n());
+                }
+            }
+            View view2 = pp9Var.a;
+            if (this.P) {
+                adapter.t(pp9Var, i3);
+            }
+            bp9 bp9Var = (bp9) view2.getLayoutParams();
+            view2.measure(ap9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) bp9Var).leftMargin + ((ViewGroup.MarginLayoutParams) bp9Var).rightMargin, ((ViewGroup.MarginLayoutParams) bp9Var).width), ap9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) bp9Var).topMargin + ((ViewGroup.MarginLayoutParams) bp9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) bp9Var).height));
+            i += view2.getMeasuredHeight();
+            if (i3 == 0) {
+                i2 = view2.getMeasuredHeight();
+            }
+            boolean z = this.R;
+            int i4 = this.K;
             if (z) {
-                long j2 = i;
-                this.u = ((int) ((((j - j2) + j2) - 1) / j2)) + 1;
-                return;
+                if (i >= i4 + i2) {
+                    break;
+                }
+            } else if (i >= i4) {
+                break;
             }
-            long j3 = i;
-            this.u = ((int) ((((j - 1024) + j3) - 1) / j3)) + 1;
-            return;
         }
-        long j4 = this.t;
-        long j5 = this.h;
-        this.u = (int) (((j4 + j5) - 1) / j5);
-    }
-
-    public final void b() {
-        SharedPreferences sharedPreferences = this.L;
-        if (sharedPreferences == null) {
-            sharedPreferences = a.b.getSharedPreferences("uploadinfo", 0);
-            this.L = sharedPreferences;
-        }
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        SharedPreferences.Editor remove = edit.remove(this.F + "_time");
-        SharedPreferences.Editor remove2 = remove.remove(this.F + "_size");
-        SharedPreferences.Editor remove3 = remove2.remove(this.F + "_uploaded");
-        SharedPreferences.Editor remove4 = remove3.remove(this.F + "_id");
-        SharedPreferences.Editor remove5 = remove4.remove(this.F + "_iv");
-        SharedPreferences.Editor remove6 = remove5.remove(this.F + "_key");
-        remove6.remove(this.F + "_ivc").commit();
-        try {
-            RandomAccessFile randomAccessFile = this.I;
-            if (randomAccessFile != null) {
-                randomAccessFile.close();
-                this.I = null;
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-        String str = this.l;
-        if (str == null) {
-            Set set = n90.a;
+        boolean z2 = this.R;
+        int i5 = this.S;
+        int i6 = this.K - i;
+        if (z2) {
+            this.J = Math.max(i5, ((i6 - this.M) - oo9Var.getPaddingBottom()) + i2);
         } else {
-            n90.a.remove(str);
+            this.J = Math.max(i5, (i6 - this.M) - oo9Var.getPaddingBottom());
         }
     }
 
-    public final void c() {
-        if (this.m != 0) {
-            return;
-        }
-        this.m = (byte) 1;
-        String str = this.l;
-        if (str == null) {
-            Set set = n90.a;
-        } else {
-            n90.a.add(str);
-        }
-        Utilities.d.b(new bm4(this, (byte) 0));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fm4.d():void");
-    }
-
-    public final void e() {
-        int i;
-        while (this.m == 1 && (i = this.K) < this.e) {
-            d();
-            if (this.K == i) {
-                return;
-            }
-        }
-    }
-
-    public final void f() {
-        SharedPreferences.Editor edit = this.L.edit();
-        edit.putInt(y50.k(new StringBuilder(), this.F, "_time"), this.H);
-        edit.putLong(y50.k(new StringBuilder(), this.F, "_size"), this.t);
-        edit.putLong(y50.k(new StringBuilder(), this.F, "_id"), this.s);
-        edit.remove(this.F + "_uploaded");
-        if (this.B) {
-            edit.putString(y50.k(new StringBuilder(), this.F, "_iv"), Utilities.f(this.z));
-            edit.putString(y50.k(new StringBuilder(), this.F, "_ivc"), Utilities.f(this.A));
-            edit.putString(y50.k(new StringBuilder(), this.F, "_key"), Utilities.f(this.y));
-        }
-        edit.commit();
+    public fm4(int i, oo9 oo9Var) {
+        this.I = new SparseArray();
+        this.J = -1;
+        this.P = true;
+        this.Q = true;
+        this.T = true;
+        this.N = oo9Var;
+        this.M = i;
     }
 }

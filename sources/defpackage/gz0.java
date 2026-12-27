@@ -1,57 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class gz0 extends AnimatorListenerAdapter {
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class gz0 implements Runnable {
     public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
+    public final iz0 b;
 
-    public gz0(Object obj, int i, int i2, byte b) {
+    public gz0(iz0 iz0Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+        this.b = iz0Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
+        iz0 iz0Var = this.b;
         switch (b) {
             case 0:
-                rz0 rz0Var = (rz0) obj;
-                rz0Var.W = mr2.f(1.0f, i2, i);
-                rz0Var.h();
+                ?? tLMethod = new TLMethod();
+                nz0 nz0Var = iz0Var.d;
+                tLMethod.bot = kq7.w1(nz0Var.L).s1(nz0Var.M);
+                tLMethod.enabled = false;
+                ConnectionsManager.getInstance(nz0Var.L).sendRequest(tLMethod, new hz0(iz0Var, (byte) 1));
                 return;
             case 1:
-                zl5 zl5Var = (zl5) obj;
-                zl5Var.P = i2;
-                zl5Var.Q = i;
-                zl5Var.J.setColorFilter(new PorterDuffColorFilter(zl5Var.P, PorterDuff.Mode.MULTIPLY));
-                zl5Var.I.setColor(zl5Var.P);
-                zl5Var.r.setColor(zl5Var.Q);
-                zl5Var.N.d(mr2.p(zl5Var.Q, 38));
-                return;
-            case 2:
-                um5 um5Var = (um5) obj;
-                um5Var.E0 = i2;
-                um5Var.F0 = i2;
-                um5Var.G0 = i;
-                um5Var.W.setColor(i);
-                if (um5Var.V > 0.0f) {
-                    um5Var.invalidate();
-                    return;
-                }
+                nz0 nz0Var2 = iz0Var.d;
+                nt0.d(nz0Var2.getContext(), nz0Var2.L, nz0Var2.M).k(false, null);
                 return;
             default:
-                if (i2 != i) {
-                    ((uub) obj).Q(i2, i);
+                nz0 nz0Var3 = iz0Var.d;
+                e T = LaunchActivity.T();
+                if (T != null && T.getParentLayout() != null) {
+                    yw5 parentLayout = T.getParentLayout();
+                    T.presentFragment(ProfileActivity.m3(nz0Var3.M));
+                    an.k3(parentLayout, "botPermissionLocation");
+                    nz0Var3.m(true);
                     return;
                 }
                 return;

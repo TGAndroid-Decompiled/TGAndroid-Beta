@@ -1,34 +1,30 @@
 package defpackage;
-public final class kab implements Runnable {
-    public final byte a;
-    public final ndb b;
-    public final j75 c;
 
-    public kab(ndb ndbVar, j75 j75Var, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class kab implements RequestDelegate {
+    public final byte a;
+    public final geb b;
+    public final TwoStepVerificationActivity c;
+    public final boolean d;
+
+    public kab(geb gebVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
         this.a = b;
-        this.b = ndbVar;
-        this.c = j75Var;
+        this.b = gebVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        j75 j75Var = this.c;
-        ndb ndbVar = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                if (j75Var != null) {
-                    j75Var.dismiss();
-                    ndbVar.P0 = true;
-                }
-                ndbVar.dismiss();
+                an.h3(new rab(this.b, tL_error, this.c, tLObject, this.d));
                 return;
             default:
-                if (j75Var != null) {
-                    j75Var.dismiss();
-                    ndbVar.P0 = true;
-                }
-                ndbVar.dismiss();
+                an.h3(new rab(this.b, tLObject, this.c, this.d, tL_error));
                 return;
         }
     }

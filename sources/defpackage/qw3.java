@@ -1,45 +1,43 @@
 package defpackage;
-public final class qw3 implements fa6 {
-    public static final qw3 a = new Object();
-    public static final u29 b = new u29("kotlin.Double", t29.c);
+public final class qw3 implements Runnable {
+    public final byte a;
+    public final ww3 b;
 
-    @Override
-    public final void b(u50 u50Var, Object obj) {
-        double doubleValue = ((Number) obj).doubleValue();
-        an1 an1Var = (an1) ((l61) u50Var.b).c;
-        if (u50Var.a) {
-            u50Var.k(String.valueOf(doubleValue));
-        } else {
-            an1Var.c(String.valueOf(doubleValue));
-        }
-        if (!Double.isInfinite(doubleValue) && !Double.isNaN(doubleValue)) {
-            return;
-        }
-        Double valueOf = Double.valueOf(doubleValue);
-        String an1Var2 = an1Var.toString();
-        throw new IllegalArgumentException("Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) pef.b(-1, an1Var2)));
+    public qw3(ww3 ww3Var, byte b) {
+        this.a = b;
+        this.b = ww3Var;
     }
 
     @Override
-    public final Object c(l7g l7gVar) {
-        rlc rlcVar = (rlc) l7gVar.d;
-        String k = rlcVar.k();
-        try {
-            double parseDouble = Double.parseDouble(k);
-            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
-                return Double.valueOf(parseDouble);
-            }
-            Double valueOf = Double.valueOf(parseDouble);
-            rlc.m(rlcVar, "Unexpected special floating-point value " + valueOf + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
-            throw null;
-        } catch (IllegalArgumentException unused) {
-            rlc.m(rlcVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        ww3 ww3Var = this.b;
+        switch (b) {
+            case 0:
+                ww3Var.b();
+                return;
+            case 1:
+                ww3Var.e = false;
+                tw3 tw3Var = ww3Var.s;
+                if (tw3Var != null) {
+                    tw3Var.a(true);
+                    ww3Var.s = null;
+                }
+                vw3 vw3Var = ww3Var.n;
+                if (vw3Var != null) {
+                    vw3Var.a();
+                }
+                ww3Var.c = false;
+                ww3Var.d();
+                return;
+            default:
+                if (ww3Var.c && ww3Var.r != null) {
+                    ww3Var.n.b(2131624012, 3500, qo6.N0("VideoConvertFail"));
+                    ww3Var.c = false;
+                    ww3Var.d();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final fqa d() {
-        return b;
     }
 }

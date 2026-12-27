@@ -1,6 +1,4 @@
 package defpackage;
-public abstract class vq4 {
-    public static int a() {
-        return 2130968730;
-    }
+public final class vq4 {
+    public final yq4 a;
 }

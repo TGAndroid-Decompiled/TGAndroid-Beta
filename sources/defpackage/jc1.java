@@ -1,68 +1,150 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class jc1 extends FrameLayout implements w6c {
-    public final ub9 a;
-    public final mc9 b;
-    public TLRPC.Chat c;
+public final class jc1 extends View {
+    public final ImageReceiver a;
+    public final ImageReceiver b;
+    public final je0 c;
+    public final dn0 d;
+    public final dn0 e;
+    public final Paint f;
+    public final Paint h;
+    public float n;
+    public float r;
+    public float s;
+    public boolean w;
+    public long x;
 
     public jc1(Context context) {
         super(context);
-        int i;
-        int M;
-        String M0 = uo6.M0(2131742887, null);
-        mc9 mc9Var = new mc9(context);
-        this.b = mc9Var;
-        int ceil = (int) Math.ceil(mc9Var.getPaint().measureText(M0));
-        ub9 ub9Var = new ub9(context, null);
-        this.a = ub9Var;
-        ub9Var.Q0 = true;
-        ub9Var.I0 = true;
-        if (uo6.a0) {
-            i = cn.M(44.0f) + ceil;
-        } else {
-            i = 0;
-        }
-        if (uo6.a0) {
-            M = 0;
-        } else {
-            M = cn.M(44.0f) + ceil;
-        }
-        ub9Var.setPadding(i, 0, M, 0);
-        ub9Var.e0 = 0;
-        ub9Var.f0 = -cn.M(4.0f);
-        addView(ub9Var, eff.c(-1.0f, -1));
-        mc9Var.setText(M0);
-        mc9Var.setTextSize(1, 14.0f);
-        f8c.X(mc9Var, d7c.Bi, null);
-        mc9Var.setProgressColor(d7c.v0(null, d7c.wi, false));
-        int i2 = d7c.Ql;
-        int v0 = d7c.v0(null, i2, false);
-        d7c.v0(null, d7c.zi, false);
-        mc9Var.setBackground(v6c.e(v0, 16.0f));
-        Drawable background = mc9Var.getBackground();
-        b8c M2 = f8c.M(i2);
-        mc9Var.setBackground(background);
-        f8c.j(mc9Var, background, M2, null, null);
-        mc9Var.setPadding(cn.M(14.0f), 0, cn.M(14.0f), 0);
-        addView(mc9Var, eff.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+        this.a = new ImageReceiver(this);
+        this.b = new ImageReceiver(this);
+        this.c = new je0((krd) null);
+        dn0 dn0Var = new dn0(9);
+        this.d = dn0Var;
+        dn0 dn0Var2 = new dn0(12);
+        this.e = dn0Var2;
+        Paint paint = new Paint(1);
+        this.f = paint;
+        Paint paint2 = new Paint();
+        this.h = paint2;
+        paint2.setColor(Integer.MIN_VALUE);
+        paint.setColor(ord.v0(null, ord.Zg, false));
+        dn0Var.a = 48.0f;
+        dn0Var.b = 58.999996f;
+        dn0Var2.a = 51.0f;
+        dn0Var2.b = 61.0f;
+        dn0Var.b();
+        dn0Var2.b();
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(d7c.v0(null, d7c.wi, false));
+    public final void a(TLObject tLObject) {
+        oz5 oz5Var;
+        oz5 a;
+        je0 je0Var = this.c;
+        je0Var.o(tLObject);
+        this.a.T(tLObject, je0Var, null);
+        if (tLObject instanceof TLRPC.User) {
+            a = oz5.l(mfe.w0, 1, (TLRPC.User) tLObject);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            a = oz5.a(1, (TLRPC.Chat) tLObject);
+        } else {
+            oz5Var = null;
+            this.b.c0(oz5Var, "50_50_b", new ColorDrawable(ord.v0(null, ord.ch, false)), null, tLObject, 0);
             invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
         }
+        oz5Var = a;
+        this.b.c0(oz5Var, "50_50_b", new ColorDrawable(ord.v0(null, ord.ch, false)), null, tLObject, 0);
+        invalidate();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+        this.b.H();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+        this.b.J();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int height;
+        long min;
+        float f;
+        int width = getWidth();
+        float f2 = width;
+        float height2 = getHeight();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(0.0f, 0.0f, f2, height2);
+        imageReceiver.g(canvas);
+        canvas.drawRect(0.0f, 0.0f, f2, height2, this.h);
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.x;
+        if (j == 0) {
+            min = 16;
+        } else {
+            min = Math.min(48L, uptimeMillis - j);
+        }
+        this.x = uptimeMillis;
+        float f3 = this.n;
+        float f4 = (float) min;
+        this.n = (Math.min(1.0f, f4 / 120.0f) * (this.r - f3)) + f3;
+        float f5 = this.s;
+        if (this.w) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.s = (Math.min(1.0f, f4 / 200.0f) * (f - f5)) + f5;
+        float min2 = Math.min(width, height) * 0.42f;
+        float f6 = f2 / 2.0f;
+        float min3 = (height2 / 2.0f) - (Math.min(width, height) * 0.04f);
+        if (this.s > 0.01f) {
+            float f7 = this.n;
+            dn0 dn0Var = this.e;
+            dn0Var.e(f7, 1.0f);
+            float f8 = this.n;
+            dn0 dn0Var2 = this.d;
+            dn0Var2.e(f8, 1.0f);
+            float f9 = (((this.n * 0.8f) + 1.0f) * min2) / 100.0f;
+            canvas.save();
+            canvas.translate(f6, min3);
+            canvas.scale(f9, f9);
+            int i = (int) (this.s * 76.0f);
+            Paint paint = this.f;
+            paint.setAlpha(i);
+            dn0Var.a(0.0f, 0.0f, canvas, paint);
+            paint.setAlpha((int) (this.s * 110.0f));
+            dn0Var2.a(0.0f, 0.0f, canvas, paint);
+            canvas.restore();
+        }
+        float f10 = (this.n * 0.2f * this.s) + 1.0f;
+        float f11 = min2 / 2.0f;
+        ImageReceiver imageReceiver2 = this.a;
+        imageReceiver2.p0((int) f11);
+        imageReceiver2.h0(f6 - f11, min3 - f11, min2, min2);
+        canvas.save();
+        canvas.scale(f10, f10, f6, min3);
+        imageReceiver2.g(canvas);
+        canvas.restore();
+        if (this.s <= 0.01f && Math.abs(this.r - this.n) <= 0.005f) {
+            this.x = 0L;
+        } else {
+            invalidate();
+        }
     }
 }

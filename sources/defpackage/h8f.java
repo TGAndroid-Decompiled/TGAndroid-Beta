@@ -1,27 +1,25 @@
 package defpackage;
 
-import java.io.Serializable;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 public abstract class h8f {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (int i = 0; i < bArr.length; i++) {
-            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
-        }
-        return sb.toString();
-    }
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new o50((byte) 11));
+    public static File b;
 
-    public static long[] b(Serializable serializable) {
-        if (serializable instanceof int[]) {
-            int[] iArr = (int[]) serializable;
-            long[] jArr = new long[iArr.length];
-            for (int i = 0; i < iArr.length; i++) {
-                jArr[i] = iArr[i];
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[16384];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
             }
-            return jArr;
-        } else if (serializable instanceof long[]) {
-            return (long[]) serializable;
-        } else {
-            return null;
         }
     }
 }

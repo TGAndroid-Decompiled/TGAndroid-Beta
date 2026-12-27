@@ -1,36 +1,22 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class l74 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final n94 c;
+import androidx.recyclerview.widget.RecyclerView;
+public final class l74 extends rh5 {
+    public final j94 Q;
 
-    public l74(n94 n94Var, boolean z, byte b) {
-        this.a = b;
-        this.c = n94Var;
-        this.b = z;
+    public l74(j94 j94Var) {
+        super(8);
+        this.Q = j94Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        n94 n94Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    n94Var.y.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    n94Var.H.setVisibility(4);
-                    return;
-                }
-                return;
+    public final void u0(RecyclerView recyclerView, mp9 mp9Var, int i) {
+        try {
+            a34 a34Var = new a34((byte) 2, recyclerView.getContext(), this);
+            a34Var.a = i;
+            v0(a34Var);
+        } catch (Exception e) {
+            mk4.g(e, true);
         }
     }
 }

@@ -1,23 +1,49 @@
 package defpackage;
+public final class gle {
+    public float a;
+    public float b;
+    public long c;
+    public long d;
+    public short e;
+    public d93 f;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gle extends c4 {
-    public static final Parcelable.Creator<gle> CREATOR = new yge((byte) 20);
-    public final int a;
-    public final String b;
-
-    public gle(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public final boolean a(long j) {
+        long j2 = this.e;
+        if (j2 > 0 && j - this.c < this.d + j2) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.s(parcel, r);
+    public final void b(float f) {
+        this.b = f;
+        this.a = f;
+        this.e = (short) 0;
+    }
+
+    public final void c(long j, float f, long j2, long j3, d93 d93Var) {
+        this.a = d(j);
+        this.b = f;
+        this.c = j;
+        this.d = j2;
+        this.e = (int) j3;
+        this.f = d93Var;
+    }
+
+    public final float d(long j) {
+        long j2 = this.e;
+        if (j2 <= 0) {
+            return this.b;
+        }
+        long j3 = (j - this.c) - this.d;
+        if (j3 <= 0) {
+            return this.a;
+        }
+        if (j3 >= j2) {
+            this.e = (short) 0;
+            return this.b;
+        }
+        float f = this.a;
+        return (this.f.getInterpolation(((float) j3) / ((float) j2)) * (this.b - f)) + f;
     }
 }

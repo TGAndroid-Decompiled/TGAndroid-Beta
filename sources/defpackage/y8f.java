@@ -1,49 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class y8f extends c4 {
-    public static final Parcelable.Creator<y8f> CREATOR = new w8f((byte) 11);
+import android.view.View;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
+public final class y8f extends npe {
     public final byte a;
-    public final byte b;
-    public final String c;
+    public final a9f b;
 
-    public y8f(byte b, byte b2, String str) {
+    public y8f(a9f a9fVar, byte b) {
         this.a = b;
-        this.b = b2;
-        this.c = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || y8f.class != obj.getClass()) {
-            return false;
-        }
-        y8f y8fVar = (y8f) obj;
-        if (this.a == y8fVar.a && this.b == y8fVar.b && this.c.equals(y8fVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return y50.k(yw2.p("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
+        this.b = a9fVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        nlf.l(parcel, 4, this.c);
-        nlf.s(parcel, r);
+    public final void c() {
+        View view;
+        byte b = this.a;
+        a9f a9fVar = this.b;
+        switch (b) {
+            case 0:
+                if (a9fVar.o && (view = a9fVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    a9fVar.d.setTranslationY(0.0f);
+                }
+                a9fVar.d.setVisibility(8);
+                a9fVar.d.setTransitioning(false);
+                a9fVar.s = null;
+                sa7 sa7Var = a9fVar.k;
+                if (sa7Var != null) {
+                    sa7Var.t(a9fVar.j);
+                    a9fVar.j = null;
+                    a9fVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = a9fVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = sne.a;
+                    ine.c(actionBarOverlayLayout);
+                    return;
+                }
+                return;
+            default:
+                a9fVar.s = null;
+                a9fVar.d.requestLayout();
+                return;
+        }
     }
 }

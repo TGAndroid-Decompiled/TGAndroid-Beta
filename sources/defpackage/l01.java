@@ -1,54 +1,54 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class l01 extends View implements w6c {
-    public final n01 a;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class l01 {
+    public final p01 a;
+    public final RectF b = new RectF();
+    public final float[] c = new float[8];
+    private final Path d = new Path();
+    public final Paint e = new Paint(1);
 
-    public l01(n01 n01Var, Context context) {
-        super(context);
-        this.a = n01Var;
+    public l01(p01 p01Var) {
+        this.a = p01Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.n);
-        setTranslationY(cn.n);
-    }
-
-    @Override
-    public final void updateColors() {
-        n01 n01Var = this.a;
-        Paint paint = n01Var.d;
-        try {
-            z01 z01Var = n01Var.a;
-            if (z01Var != null) {
-                boolean z = false;
-                int e = z01Var.e(d7c.v0(null, d7c.U6, false));
-                if (paint.getColor() != e) {
-                    paint.setColor(e);
-                    invalidate();
-                    cn.s3(n01Var, e, true, null);
-                    if (cn.B(e) >= 0.721f) {
-                        z = true;
-                    }
-                    cn.m3(n01Var, z);
-                }
-            }
-        } catch (Exception e2) {
-            rk4.g(e2, true);
+    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
+        int i2;
+        p01 p01Var = this.a;
+        if (z2) {
+            i2 = 0;
+        } else {
+            i2 = (int) p01Var.K;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        int i3 = (int) (i2 * f);
+        int M = an.M(10.0f) * Math.min(1, i3 / an.M(60.0f));
+        if (i3 <= 0) {
+            return;
+        }
+        float[] fArr = this.c;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float f2 = M;
+        fArr[7] = f2;
+        fArr[6] = f2;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        this.d.rewind();
+        float y = (p01Var.getY() + p01Var.getHeight()) - i3;
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, i, y);
+        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
+        Paint paint = this.e;
+        paint.setAlpha(0);
+        if (z) {
+            paint.setShadowLayer(an.M(2.0f), 0.0f, an.M(1.0f), 268435456);
+            canvas.drawPath(this.d, paint);
+        }
+        canvas.clipPath(this.d);
     }
 }

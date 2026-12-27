@@ -1,110 +1,138 @@
 package defpackage;
 
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
 public final class wl1 implements RequestDelegate {
     public final byte a;
-    public final nm1 b;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-    public wl1(nm1 nm1Var, byte b) {
+    public wl1(Object obj, Object obj2, boolean z, byte b) {
         this.a = b;
-        this.b = nm1Var;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final nm1 nm1Var = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                if (tL_error != null) {
-                    cn.g3(new yl1(tL_error, (byte) 0));
-                    return;
-                } else if (tLObject instanceof TLRPC.Updates) {
-                    cn.g3(new sl1(nm1Var, (byte) 3));
-                    cq7.w1(nm1Var.r0).e4((TLRPC.Updates) tLObject, false);
-                    return;
-                } else {
+                an.h3(new io7((jm1) this.c, tL_error, tLObject, (TwoStepVerificationActivity) this.d, this.b, (byte) 6));
+                return;
+            case 1:
+                an.h3(new fi((wg2) this.c, this.b, tLObject, (ggd) this.d, (byte) 12));
+                return;
+            case 2:
+                an.h3(new io7((kp3) this.c, tL_error, tLObject, (String) this.d, this.b, (byte) 8));
+                return;
+            case 3:
+                an.h3(new fi((f34) this.c, tLObject, (String) this.d, this.b, (byte) 16));
+                return;
+            case 4:
+                an.h3(new fi((pl5) this.c, tLObject, (TLRPC.ChatFull) this.d, this.b, (byte) 20));
+                return;
+            case 5:
+                jx6 jx6Var = (jx6) this.c;
+                TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.d;
+                boolean z = this.b;
+                if (tL_error == null) {
+                    ulc ulcVar = (ulc) tLObject;
+                    if (ulcVar.invites.size() > 0 && tL_chatInviteExported2 != null) {
+                        while (i < ulcVar.invites.size()) {
+                            if (ulcVar.invites.get(i).link.equals(tL_chatInviteExported2.link)) {
+                                tL_chatInviteExported = ulcVar.invites.remove(i);
+                                an.h3(new yw6(jx6Var, tL_chatInviteExported, tL_error, tLObject, z, (byte) 0));
+                                return;
+                            }
+                            i++;
+                        }
+                    }
+                }
+                tL_chatInviteExported = null;
+                an.h3(new yw6(jx6Var, tL_chatInviteExported, tL_error, tLObject, z, (byte) 0));
+                return;
+            case 6:
+                an.h3(new fi((q57) this.c, tL_error, tLObject, (String) this.d, this.b));
+                return;
+            case 7:
+                an.h3(new fi((q57) this.c, tLObject, (SharedPreferences) this.d, this.b, (byte) 26));
+                return;
+            case 8:
+                kq7 kq7Var = (kq7) this.c;
+                kq7Var.getClass();
+                an.h3(new fi(kq7Var, tLObject, this.b, (c1d) this.d, (byte) 28));
+                return;
+            case 9:
+                an.h3(new y47((kq7) this.c, this.b, (wi8) this.d, (byte) 2));
+                return;
+            case 10:
+                an.h3(new np7((op7) this.c, (int[]) this.d, tLObject, this.b, (byte) 0));
+                return;
+            case 11:
+                an.h3(new np7((e18) this.c, (String) this.d, tLObject, this.b, (byte) 2));
+                return;
+            case 12:
+                m18 m18Var = (m18) this.c;
+                boolean z2 = this.b;
+                m18Var.getClass();
+                an.h3(new np7((Object) m18Var, tLObject, (Object) ((kp1) this.d), z2, (byte) 4));
+                return;
+            case 13:
+                an.h3(new io7((p) this.c, tL_error, this.b, tLObject, (String) this.d, (byte) 16));
+                return;
+            case 14:
+                oda odaVar = (oda) this.c;
+                String str = (String) this.d;
+                boolean z3 = this.b;
+                fv6 fv6Var = odaVar.h;
+                ArrayList arrayList = odaVar.g;
+                int i2 = odaVar.m;
+                if (tL_error == null) {
+                    pic picVar = (pic) tLObject;
+                    odaVar.n = str.toLowerCase();
+                    kq7.w1(i2).q4(picVar.users, false);
+                    kq7.w1(i2).j4(picVar.chats, false);
+                    arrayList.clear();
+                    fv6Var.b();
+                    arrayList.addAll(picVar.participants);
+                    long e = mfe.h(i2).e();
+                    int size = picVar.participants.size();
+                    while (i < size) {
+                        TLRPC.ChannelParticipant channelParticipant = picVar.participants.get(i);
+                        long F1 = vh7.F1(channelParticipant.peer);
+                        if (!z3 && F1 == e) {
+                            arrayList.remove(channelParticipant);
+                        } else {
+                            fv6Var.k(F1, channelParticipant);
+                        }
+                        i++;
+                    }
                     return;
                 }
-            case 1:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        nm1 nm1Var2 = nm1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    nm1Var2.o1 = mkb.n0(tL_payments_starsRevenueStats.top_hours_graph, uo6.M0(2131748036, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    nm1Var2.p1 = mkb.n0(statsGraph, uo6.M0(2131748035, null), 2, false);
-                                    zjb zjbVar = nm1Var2.o1;
-                                    if (zjbVar != null) {
-                                        zjbVar.n = true;
-                                    }
-                                    nm1Var2.j1 = tL_payments_starsRevenueStats.usd_rate;
-                                    nm1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    nm1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(k93.h).withEndAction(new sl1(nm1Var2, (byte) 5)).start();
-                                    nm1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    nm1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                return;
+            case 15:
+                Utilities.d.b(new io7((c4b) this.c, this.b, tLObject, tL_error, (y3b) this.d));
                 return;
             default:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        nm1 nm1Var2 = nm1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    nm1Var2.o1 = mkb.n0(tL_payments_starsRevenueStats.top_hours_graph, uo6.M0(2131748036, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    nm1Var2.p1 = mkb.n0(statsGraph, uo6.M0(2131748035, null), 2, false);
-                                    zjb zjbVar = nm1Var2.o1;
-                                    if (zjbVar != null) {
-                                        zjbVar.n = true;
-                                    }
-                                    nm1Var2.j1 = tL_payments_starsRevenueStats.usd_rate;
-                                    nm1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    nm1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(k93.h).withEndAction(new sl1(nm1Var2, (byte) 5)).start();
-                                    nm1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    nm1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                an.h3(new np7((qnb) this.c, tLObject, this.b, (df) this.d));
                 return;
         }
+    }
+
+    public wl1(Object obj, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+        this.d = obj2;
     }
 }

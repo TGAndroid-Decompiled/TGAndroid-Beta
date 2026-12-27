@@ -1,17 +1,15 @@
 package defpackage;
-public final class wne implements k68 {
-    public static final wne a = new Object();
+public final class wne {
+    public static final re d = new re(20, (byte) 10);
+    public int a;
+    public ai9 b;
+    public ai9 c;
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public static wne a() {
+        wne wneVar = (wne) d.a0();
+        if (wneVar == null) {
+            return new Object();
         }
-        throw new ClassCastException();
+        return wneVar;
     }
 }

@@ -1,129 +1,101 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class sge extends LinkedHashMap {
-    public static final sge b;
-    public boolean a = true;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+public final class sge extends e11 {
+    public final rge R1;
+    public wde S1;
+    public final n4b T1;
+    public final ka5 U1;
+    public boolean V1;
 
-    static {
-        sge sgeVar = new sge();
-        b = sgeVar;
-        sgeVar.a = false;
+    public sge(rge rgeVar) {
+        super(1, 0, rgeVar.f, (Context) rgeVar.a, false);
+        this.R1 = rgeVar;
+        this.t1 = 0.3f;
+        q0(ord.U6);
+        an.F2(this.n1);
+        this.u1 = false;
+        wi0 wi0Var = new wi0(this.Y0, new ryb(this, (byte) 20));
+        oo9 oo9Var = this.m1;
+        int i = this.v0;
+        oo9Var.setPadding(i, 0, i, an.n);
+        this.m1.setClipToPadding(false);
+        this.m1.z1();
+        this.m1.setOnScrollListener(new ncb(this, (byte) 12));
+        this.m1.addOnLayoutChangeListener(new pn1(this, (byte) 13));
+        this.m1.setOnItemClickListener(new k0(this, rgeVar, (byte) 24));
+        n4b n4bVar = new n4b(rgeVar.a, this.K0);
+        this.T1 = n4bVar;
+        n4bVar.setBackButtonImage(2131231249);
+        n4bVar.setTitle(qo6.M0(2131750429, null));
+        n4bVar.setActionBarMenuOnItemClick(new q49(this, (byte) 28));
+        wi0Var.j((FrameLayout) this.b, this.m1, n4bVar, this.K0);
+        int i2 = this.v0;
+        an.A3(n4bVar, i2, 0, i2, 0);
+        ka5 b = wi0Var.b(n4bVar);
+        this.U1 = b;
+        n4bVar.setBackground(b);
+        this.Y0.i(this.b);
+        this.S1.O(false);
     }
 
-    public static int c(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = nae.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
-            }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof mye)) {
-            return obj.hashCode();
+    @Override
+    public final no9 C0(oo9 oo9Var) {
+        wde wdeVar = new wde(oo9Var, getContext(), this.a, 0, false, new sib(this, (byte) 13), this.K0);
+        this.S1 = wdeVar;
+        wdeVar.r = false;
+        return wdeVar;
+    }
+
+    @Override
+    public final CharSequence F0() {
+        return qo6.M0(2131750429, null);
+    }
+
+    @Override
+    public final int J() {
+        return an.n;
+    }
+
+    @Override
+    public final void N0(Canvas canvas, View view) {
+        U0();
+        super.N0(canvas, view);
+    }
+
+    public final void U0() {
+        float f;
+        oo9 oo9Var = this.m1;
+        if (oo9Var.getChildCount() == 0) {
+            f = oo9Var.getHeight();
         } else {
-            pod.b();
-            return 0;
+            f = 0.0f;
         }
-    }
-
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        pod.b();
-    }
-
-    @Override
-    public final void clear() {
-        b();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
         int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += c(entry.getKey()) ^ c(entry.getValue());
+        while (true) {
+            if (i >= oo9Var.getChildCount()) {
+                break;
+            }
+            View childAt = oo9Var.getChildAt(i);
+            if (RecyclerView.U(childAt) == 1) {
+                f = childAt.getY() + oo9Var.getY();
+                break;
+            }
+            i++;
         }
-        return i;
+        float max = Math.max(0.0f, f - an.m);
+        this.T1.setTranslationY(max);
+        this.U1.setAlpha((int) (Utilities.l(1.0f - (max / an.M(24.0f))) * 255.0f));
     }
 
     @Override
-    public final Object put(Object obj, Object obj2) {
-        b();
-        Charset charset = nae.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        b();
-        for (Object obj : map.keySet()) {
-            Charset charset = nae.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        b();
-        return super.remove(obj);
+    public final void W(Configuration configuration) {
+        this.S1.O(false);
     }
 }

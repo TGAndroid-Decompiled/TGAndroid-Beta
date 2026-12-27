@@ -1,27 +1,28 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class o53 implements TextWatcher {
-    public final yz2 a;
-    public final m53 b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class o53 extends c4 {
+    public static final Parcelable.Creator<o53> CREATOR = new a61((byte) 10);
+    public final PendingIntent a;
+    public final u53 b;
 
-    public o53(yz2 yz2Var, m53 m53Var) {
-        this.a = yz2Var;
-        this.b = m53Var;
+    public o53(PendingIntent pendingIntent, u53 u53Var) {
+        this.a = pendingIntent;
+        this.b = u53Var;
+        if (pendingIntent == null && u53Var == null) {
+            po6.j("pendingIntent or createCredentialResponse must be specified.");
+            throw null;
+        }
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.run();
-        this.b.run();
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 1, this.a, i);
+        g6h.k(parcel, 2, this.b, i);
+        g6h.s(parcel, r);
     }
 }

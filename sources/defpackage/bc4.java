@@ -1,19 +1,38 @@
 package defpackage;
-public final class bc4 extends cc4 {
-    public final dcc c;
 
-    public bc4(long j, dcc dccVar) {
-        super(j);
-        this.c = dccVar;
+import java.util.Map;
+public final class bc4 {
+    public final String a;
+    public final long b;
+    public final Map c;
+
+    public bc4(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
     }
 
-    @Override
-    public final void run() {
-        this.c.run();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof bc4) {
+                bc4 bc4Var = (bc4) obj;
+                if (!this.a.equals(bc4Var.a) || this.b != bc4Var.b || !i46.a(this.c, bc4Var.c)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
+    public final int hashCode() {
+        long j = this.b;
+        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
+    }
+
     public final String toString() {
-        return super.toString() + this.c;
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

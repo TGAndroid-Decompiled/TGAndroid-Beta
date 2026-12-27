@@ -1,39 +1,30 @@
 package defpackage;
-public final class abc implements caa {
-    public final caa a;
-    public final long b;
 
-    public abc(caa caaVar, long j) {
-        this.a = caaVar;
-        this.b = j;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class abc extends x9c {
+    public TLRPC.SendMessageAction action;
+    public long chat_id;
+    public TLRPC.Peer from_id;
+
+    @Override
+    public final String getName() {
+        return "updateChatUserTyping";
     }
 
     @Override
-    public final int a() {
-        return this.a.a();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.from_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.action = TLRPC.SendMessageAction.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.a.j();
-    }
-
-    @Override
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override
-    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
-        int r = this.a.r(yi4Var, ze3Var, i);
-        if (r == -4) {
-            ze3Var.e += this.b;
-        }
-        return r;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2092401936);
+        outputSerializedData.writeInt64(this.chat_id);
+        this.from_id.serializeToStream(outputSerializedData);
+        this.action.serializeToStream(outputSerializedData);
     }
 }

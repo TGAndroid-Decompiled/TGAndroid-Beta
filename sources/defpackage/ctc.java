@@ -1,54 +1,38 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-public final class ctc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class ctc extends TLMethod {
+    public long hash;
 
-    public ctc(String str) {
-        int i;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString("type");
-        this.c = optString;
-        if (jSONObject.has("statusCode")) {
-            i = jSONObject.optInt("statusCode");
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -842824308) {
+            if (i != 471437699) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
         } else {
-            i = 0;
+            ?? tLObject2 = new TLObject();
+            tLObject2.wallpapers = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        this.d = i;
-        if (!TextUtils.isEmpty(optString)) {
-            jSONObject.optString("serializedDocid");
-        } else {
-            to6.k("Product type cannot be empty.");
-            throw null;
-        }
+        return (xhc) TLObject.TLdeserialize("account.WallPapers", tLObject, inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ctc)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((ctc) obj).a);
+    @Override
+    public final String getName() {
+        return "account.getWallPapers";
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return bxb.j(sb, this.d, "}");
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(127302966);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

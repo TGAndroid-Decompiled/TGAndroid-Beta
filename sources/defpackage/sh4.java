@@ -1,23 +1,26 @@
 package defpackage;
+public final class sh4 implements Runnable {
+    public final byte a;
+    public final xh4 b;
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-public final class sh4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
-
-    public sh4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
+    public sh4(xh4 xh4Var, byte b) {
+        this.a = b;
+        this.b = xh4Var;
     }
 
     @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        xh4 xh4Var = this.b;
+        switch (b) {
+            case 0:
+                xh4Var.a0 = false;
+                xh4Var.W = true;
+                xh4Var.h();
+                return;
+            default:
+                xh4Var.post(new sh4(xh4Var, (byte) 0));
+                return;
         }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

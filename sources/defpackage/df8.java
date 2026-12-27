@@ -1,51 +1,74 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.PasskeysActivity;
-public final class df8 implements vwc {
-    public final byte a;
-    public final PasskeysActivity b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+public final class df8 extends b6b {
+    public final FrameLayout a0;
+    public final PasscodeActivity b0;
 
-    public df8(PasskeysActivity passkeysActivity, byte b) {
-        this.a = b;
-        this.b = passkeysActivity;
+    public df8(PasscodeActivity passcodeActivity, Context context, FrameLayout frameLayout) {
+        super(context, null);
+        this.b0 = passcodeActivity;
+        this.a0 = frameLayout;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PasskeysActivity passkeysActivity = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                jtc jtcVar = (jtc) obj2;
-                ArrayList arrayList2 = passkeysActivity.b;
-                passkeysActivity.addPasskeyRow = -1;
-                String M0 = uo6.M0(2131747194, null);
-                yrc yrcVar = new yrc(2);
-                yrcVar.m = M0;
-                yrcVar.k = 2131624134;
-                arrayList.add(yrcVar);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    tw6 tw6Var = new tw6(passkeysActivity, (byte) 13);
-                    int i2 = ef8.b;
-                    yrc M = yrc.M(ef8.class);
-                    M.H = (TL_account.Passkey) arrayList2.get(i);
-                    M.E = tw6Var;
-                    arrayList.add(M);
-                }
-                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.M.f()) {
-                    passkeysActivity.addPasskeyRow = arrayList.size();
-                    yrc c = yrc.c(-1, 2131231858, uo6.M0(2131747215, null));
-                    c.r = true;
-                    arrayList.add(c);
-                }
-                arrayList.add(yrc.E(cn.H2(cn.R2(uo6.M0(2131747200, null), -1, 0, new p18(passkeysActivity, (byte) 15), null), true)));
-                return;
-            default:
-                passkeysActivity.i0((TL_account.Passkey) obj, (String) obj2);
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        n4b n4bVar;
+        PasscodeActivity passcodeActivity = this.b0;
+        int visibility = passcodeActivity.w.getVisibility();
+        FrameLayout frameLayout = this.a0;
+        if (visibility != 8 && J() >= an.M(20.0f)) {
+            if (passcodeActivity.w0()) {
+                int measuredWidth = getMeasuredWidth();
+                measuredHeight = J() + (getMeasuredHeight() - an.M(230.0f));
+                frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+            } else {
+                int measuredWidth2 = getMeasuredWidth();
+                measuredHeight = getMeasuredHeight();
+                frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+            }
+        } else if (passcodeActivity.w.getVisibility() != 8) {
+            int measuredWidth3 = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight() - an.M(230.0f);
+            frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
+        } else {
+            int measuredWidth4 = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight();
+            frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
+        }
+        n4bVar = ((e) passcodeActivity).simpleActionBar;
+        View view = n4bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view != null && view.getParent() == this) {
+            view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        }
+        passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), an.M(230.0f) + measuredHeight);
+        K();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        n4b n4bVar;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        PasscodeActivity passcodeActivity = this.b0;
+        if (passcodeActivity.w.getVisibility() != 8 && J() < an.M(20.0f)) {
+            i3 = size2 - an.M(230.0f);
+        } else {
+            i3 = size2;
+        }
+        this.a0.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+        passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(230.0f), 1073741824));
+        n4bVar = ((e) passcodeActivity).simpleActionBar;
+        View view = n4bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view != null && view.getParent() == this) {
+            view.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
         }
     }
 }

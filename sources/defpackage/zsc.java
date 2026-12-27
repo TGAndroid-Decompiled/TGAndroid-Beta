@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class zsc implements View.OnClickListener {
-    public final byte a;
-    public final UndoView b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class zsc extends TLMethod {
+    public b4c password;
+    public int period;
 
-    public zsc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-614138572 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (whc) TLObject.TLdeserialize("account.tmpPassword", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.m0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    return;
-                }
-                return;
-            default:
-                int i2 = UndoView.m0;
-                undoView.d(1, false);
-                return;
-        }
+    public final String getName() {
+        return "account.getTmpPassword";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1151208273);
+        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

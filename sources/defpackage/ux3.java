@@ -1,763 +1,497 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import java.io.File;
+import android.content.Context;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.media3.decoder.SimpleDecoderOutputBuffer;
+import androidx.media3.decoder.ffmpeg.FfmpegAudioDecoder;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.OnTokenCanceledListener;
+import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ux3 {
-    public final long A;
-    public final ArrayList B;
-    public final ArrayList C;
-    public final String D;
-    public final n17 E;
-    public final int F;
-    public boolean G;
-    public int H;
-    public long I;
-    public long J;
-    public long K;
-    public long L;
-    public final boolean M;
-    public final TLRPC.TL_error N;
-    public final String O;
-    public final TLRPC.InputDocument P;
-    public final String Q;
-    public final String R;
-    public final long S;
-    public final long T;
-    public final float U;
-    public final float V;
-    public final float W;
-    public final String X;
-    public final String Y;
-    public final long Z;
-    public long a;
-    public final long a0;
-    public final long b;
-    public final float b0;
-    public final String c;
-    public final float c0;
-    public final String d;
-    public final float d0;
-    public final boolean e;
-    public final float e0;
-    public final String f;
-    public final TLRPC.InputPeer f0;
-    public final boolean g;
-    public final long g0;
-    public final boolean h;
-    public final String h0;
-    public final long i;
-    public final TLRPC.InputMedia i0;
-    public final long j;
-    public final pp2 j0;
-    public final int k;
-    public final ArrayList k0;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final d17 o;
-    public final int p;
-    public final int q;
-    public final long r;
-    public final float[] s;
-    public final int t;
-    public final int u;
-    public final String v;
-    public final ArrayList w;
-    public final ArrayList x;
-    public final String y;
-    public final String z;
+import org.telegram.tgnet.WriteToSocketDelegate;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.FiltersSetupActivity;
+public final class ux3 implements s78, v8b, ve, sn9, o7, ohe, bl6, tf8, ue3, WriteToSocketDelegate, m8, zn9, OnTokenCanceledListener, el0, es9, eo9, OnSuccessListener {
+    public final byte a;
+    public final Object b;
 
-    public ux3(NativeByteBuffer nativeByteBuffer) {
-        int readInt32;
-        this.s = new float[9];
-        this.x = new ArrayList();
-        this.V = 1.0f;
-        this.W = 1.0f;
-        this.d0 = 1.0f;
-        this.e0 = 1.0f;
-        if (nativeByteBuffer.readInt32(true) == -1318387531) {
-            this.b = nativeByteBuffer.readInt64(true);
-            String readString = nativeByteBuffer.readString(true);
-            this.c = readString;
-            if (readString != null && readString.length() == 0) {
-                this.c = null;
-            }
-            this.e = nativeByteBuffer.readBool(true);
-            String readString2 = nativeByteBuffer.readString(true);
-            this.f = readString2;
-            if (readString2 != null && readString2.length() == 0) {
-                this.f = null;
-            }
-            this.g = nativeByteBuffer.readBool(true);
-            this.h = nativeByteBuffer.readBool(true);
-            this.i = nativeByteBuffer.readInt64(true);
-            this.j = nativeByteBuffer.readInt64(true);
-            this.k = nativeByteBuffer.readInt32(true);
-            this.l = nativeByteBuffer.readInt32(true);
-            this.m = nativeByteBuffer.readInt32(true);
-            this.n = nativeByteBuffer.readInt32(true);
-            this.p = nativeByteBuffer.readInt32(true);
-            this.q = nativeByteBuffer.readInt32(true);
-            this.r = nativeByteBuffer.readInt64(true);
-            int i = 0;
-            while (true) {
-                float[] fArr = this.s;
-                if (i >= fArr.length) {
-                    break;
-                }
-                fArr[i] = nativeByteBuffer.readFloat(true);
-                i++;
-            }
-            this.t = nativeByteBuffer.readInt32(true);
-            this.u = nativeByteBuffer.readInt32(true);
-            String readString3 = nativeByteBuffer.readString(true);
-            this.v = readString3;
-            if (readString3 != null && readString3.length() == 0) {
-                this.v = null;
-            }
-            if (nativeByteBuffer.readInt32(true) == 481674261) {
-                int readInt322 = nativeByteBuffer.readInt32(true);
-                for (int i2 = 0; i2 < readInt322; i2++) {
-                    if (this.w == null) {
-                        this.w = new ArrayList();
-                    }
-                    this.w.add(TLRPC.MessageEntity.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true));
-                }
-                if (nativeByteBuffer.readInt32(true) == 481674261) {
-                    int readInt323 = nativeByteBuffer.readInt32(true);
-                    this.x.clear();
-                    for (int i3 = 0; i3 < readInt323; i3++) {
-                        this.x.add(TLRPC.InputPrivacyRule.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true));
-                    }
-                    nativeByteBuffer.readBool(true);
-                    String readString4 = nativeByteBuffer.readString(true);
-                    this.y = readString4;
-                    if (readString4 != null && readString4.length() == 0) {
-                        this.y = null;
-                    }
-                    this.A = nativeByteBuffer.readInt64(true);
-                    if (nativeByteBuffer.readInt32(true) == 481674261) {
-                        int readInt324 = nativeByteBuffer.readInt32(true);
-                        for (int i4 = 0; i4 < readInt324; i4++) {
-                            if (this.B == null) {
-                                this.B = new ArrayList();
-                            }
-                            this.B.add(new zyc(nativeByteBuffer, true, true));
-                        }
-                        if (nativeByteBuffer.readInt32(true) == 481674261) {
-                            int readInt325 = nativeByteBuffer.readInt32(true);
-                            for (int i5 = 0; i5 < readInt325; i5++) {
-                                if (this.C == null) {
-                                    this.C = new ArrayList();
-                                }
-                                this.C.add(TLRPC.InputDocument.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true));
-                            }
-                            String readString5 = nativeByteBuffer.readString(true);
-                            this.D = readString5;
-                            if (readString5 != null && readString5.length() == 0) {
-                                this.D = null;
-                            }
-                            int readInt326 = nativeByteBuffer.readInt32(true);
-                            if (readInt326 == 1450380236) {
-                                this.E = null;
-                            } else if (readInt326 == -1318387530) {
-                                n17 n17Var = new n17();
-                                this.E = n17Var;
-                                n17Var.a = nativeByteBuffer.readFloat(true);
-                                n17Var.b = nativeByteBuffer.readFloat(true);
-                                n17Var.c = nativeByteBuffer.readFloat(true);
-                                n17Var.d = nativeByteBuffer.readFloat(true);
-                                n17Var.e = nativeByteBuffer.readFloat(true);
-                                n17Var.f = nativeByteBuffer.readFloat(true);
-                                n17Var.g = nativeByteBuffer.readFloat(true);
-                                n17Var.h = nativeByteBuffer.readInt32(true);
-                                n17Var.i = nativeByteBuffer.readInt32(true);
-                                n17Var.j = nativeByteBuffer.readFloat(true);
-                                n17Var.k = nativeByteBuffer.readFloat(true);
-                                n17Var.l = nativeByteBuffer.readFloat(true);
-                                n17Var.m = nativeByteBuffer.readFloat(true);
-                                n17Var.n = nativeByteBuffer.readInt32(true);
-                                n17Var.o = nativeByteBuffer.readFloat(true);
-                                w35 w35Var = n17Var.p;
-                                ((to8) w35Var.b).c(nativeByteBuffer);
-                                ((to8) w35Var.c).c(nativeByteBuffer);
-                                ((to8) w35Var.d).c(nativeByteBuffer);
-                                ((to8) w35Var.e).c(nativeByteBuffer);
-                                n17Var.q = nativeByteBuffer.readFloat(true);
-                                if (nativeByteBuffer.readInt32(true) == 1450380236) {
-                                    n17Var.r = null;
-                                } else {
-                                    PointF pointF = n17Var.r;
-                                    if (pointF == null) {
-                                        pointF = new PointF();
-                                        n17Var.r = pointF;
-                                    }
-                                    pointF.x = nativeByteBuffer.readFloat(true);
-                                    n17Var.r.y = nativeByteBuffer.readFloat(true);
-                                }
-                                n17Var.s = nativeByteBuffer.readFloat(true);
-                                n17Var.t = nativeByteBuffer.readFloat(true);
-                            }
-                            if (nativeByteBuffer.remaining() >= 4) {
-                                this.F = nativeByteBuffer.readInt32(true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0) {
-                                if (nativeByteBuffer.readInt32(true) == 481674261) {
-                                    nativeByteBuffer.readInt32(true);
-                                } else {
-                                    hr4.g("Vector magic in StoryDraft parse error (5)");
-                                    throw null;
-                                }
-                            }
-                            if (nativeByteBuffer.remaining() > 0) {
-                                this.G = nativeByteBuffer.readBool(true);
-                                this.H = nativeByteBuffer.readInt32(true);
-                                this.I = nativeByteBuffer.readInt64(true);
-                                this.L = nativeByteBuffer.readInt64(true);
-                                this.K = nativeByteBuffer.readInt64(true);
-                                this.J = nativeByteBuffer.readInt64(true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0) {
-                                String readString6 = nativeByteBuffer.readString(true);
-                                this.z = readString6;
-                                if (readString6 != null && readString6.length() == 0) {
-                                    this.z = null;
-                                }
-                            }
-                            if (nativeByteBuffer.remaining() > 0) {
-                                this.M = nativeByteBuffer.readBool(true);
-                                int readInt327 = nativeByteBuffer.readInt32(true);
-                                if (readInt327 == 1450380236) {
-                                    this.N = null;
-                                } else {
-                                    this.N = TLRPC.TL_error.TLdeserialize(nativeByteBuffer, readInt327, true);
-                                }
-                                this.d = nativeByteBuffer.readString(true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == -1739392570) {
-                                this.O = nativeByteBuffer.readString(true);
-                                if (nativeByteBuffer.readInt32(true) == -1222740358) {
-                                    this.Q = nativeByteBuffer.readString(true);
-                                }
-                                if (nativeByteBuffer.readInt32(true) == -1222740358) {
-                                    this.R = nativeByteBuffer.readString(true);
-                                }
-                                this.S = nativeByteBuffer.readInt64(true);
-                                this.T = nativeByteBuffer.readInt64(true);
-                                this.U = nativeByteBuffer.readFloat(true);
-                                this.V = nativeByteBuffer.readFloat(true);
-                                this.W = nativeByteBuffer.readFloat(true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0) {
-                                this.f0 = TLRPC.InputPeer.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 884090137) {
-                                this.X = nativeByteBuffer.readString(true);
-                                this.Z = nativeByteBuffer.readInt64(true);
-                                this.a0 = nativeByteBuffer.readInt64(true);
-                                this.b0 = nativeByteBuffer.readFloat(true);
-                                this.c0 = nativeByteBuffer.readFloat(true);
-                                this.d0 = nativeByteBuffer.readFloat(true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0) {
-                                this.e0 = nativeByteBuffer.readFloat(true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0) {
-                                this.g0 = nativeByteBuffer.readInt64(true);
-                                this.h0 = nativeByteBuffer.readString(true);
-                                int readInt328 = nativeByteBuffer.readInt32(true);
-                                if (readInt328 != 1450380236) {
-                                    this.i0 = TLRPC.InputMedia.TLdeserialize(nativeByteBuffer, readInt328, true);
-                                }
-                            }
-                            if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == -559038737) {
-                                this.j0 = new pp2(nativeByteBuffer.readString(true));
-                                this.k0 = new ArrayList();
-                                for (int i6 = 0; i6 < this.j0.e.size(); i6++) {
-                                    azc azcVar = new azc();
-                                    azcVar.readParams(nativeByteBuffer, true);
-                                    azcVar.r = (op2) this.j0.e.get(i6);
-                                    this.k0.add(azcVar);
-                                }
-                            }
-                            if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 1151577037) {
-                                d17 d17Var = new d17();
-                                this.o = d17Var;
-                                d17Var.readParams(nativeByteBuffer, true);
-                            }
-                            if (nativeByteBuffer.remaining() > 0 && (readInt32 = nativeByteBuffer.readInt32(true)) == 448771445) {
-                                this.P = TLRPC.InputDocument.TLdeserialize(nativeByteBuffer, readInt32, true);
-                                return;
-                            }
-                            return;
-                        }
-                        hr4.g("Vector magic in StoryDraft parse error (4)");
-                        throw null;
-                    }
-                    hr4.g("Vector magic in StoryDraft parse error (3)");
-                    throw null;
-                }
-                hr4.g("Vector magic in StoryDraft parse error (2)");
-                throw null;
-            }
-            hr4.g("Vector magic in StoryDraft parse error (1)");
-            throw null;
-        }
-        hr4.g("StoryDraft parse error");
-        throw null;
+    public ux3(jq2 jq2Var, y6e y6eVar) {
+        this.a = (byte) 19;
+        this.b = jq2Var;
     }
 
-    public final crb a() {
-        crb crbVar = new crb();
-        crbVar.b = this.a;
-        crbVar.c = true;
-        crbVar.d = this.b;
-        String str = this.c;
-        if (!TextUtils.isEmpty(str)) {
-            crbVar.O0 = new File(str);
+    @Override
+    public final w9f D1(View view, w9f w9fVar) {
+        vx3 vx3Var = (vx3) this.b;
+        vx3Var.e = w9fVar;
+        t26 J0 = an.J0(w9fVar, false);
+        t26 J02 = an.J0(w9fVar, true);
+        if (!vx3Var.f.equals(J0) || !vx3Var.h.equals(J02)) {
+            an.m = J0.b;
+            an.n = J0.d;
+            vx3Var.f = J0;
+            vx3Var.h = J02;
+            vx3Var.requestLayout();
         }
-        String str2 = this.d;
-        if (!TextUtils.isEmpty(str2)) {
-            crbVar.N0 = new File(str2);
-        }
-        crbVar.K = this.e;
-        String str3 = this.f;
-        if (str3 != null) {
-            crbVar.L = new File(str3);
-        }
-        crbVar.M = this.g;
-        crbVar.Y = this.h;
-        long j = this.r;
-        crbVar.h0 = j;
-        if (j > 0) {
-            float f = (float) j;
-            crbVar.Z = ((float) this.i) / f;
-            crbVar.a0 = ((float) this.j) / f;
-        } else {
-            crbVar.Z = 0.0f;
-            crbVar.a0 = 1.0f;
-        }
-        crbVar.Q = this.k;
-        crbVar.R = this.l;
-        crbVar.k0 = this.m;
-        crbVar.l0 = this.n;
-        crbVar.m0 = this.o;
-        crbVar.i0 = this.p;
-        crbVar.j0 = this.q;
-        crbVar.n0.setValues(this.s);
-        crbVar.A0 = this.t;
-        crbVar.B0 = this.u;
-        ArrayList arrayList = null;
-        String str4 = this.v;
-        int i = 0;
-        if (str4 != null) {
-            SpannableString spannableString = new SpannableString(str4);
-            if (d7c.i2 == null) {
-                d7c.N();
-            }
-            CharSequence m = s24.m(spannableString, d7c.i2.getFontMetricsInt(), true, null, 0);
-            qh7.b(m, this.w, true, false, true, false, 0);
-            crbVar.C0 = qh7.O5(m, this.w, d7c.i2.getFontMetricsInt(), false);
-        } else {
-            crbVar.C0 = "";
-        }
-        ArrayList arrayList2 = crbVar.F0;
-        arrayList2.clear();
-        arrayList2.addAll(this.x);
-        String str5 = this.y;
-        if (str5 != null) {
-            crbVar.P0 = new File(str5);
-        }
-        String str6 = this.z;
-        if (str6 != null) {
-            crbVar.R0 = new File(str6);
-        }
-        crbVar.S0 = this.A;
-        crbVar.T0 = this.B;
-        crbVar.U0 = this.C;
-        String str7 = this.D;
-        if (str7 != null) {
-            crbVar.Z0 = new File(str7);
-        }
-        crbVar.a1 = this.E;
-        crbVar.I0 = this.F;
-        crbVar.g = this.G;
-        crbVar.f = this.H;
-        crbVar.e = this.I;
-        crbVar.J = this.L;
-        crbVar.I = this.K;
-        crbVar.H = this.J;
-        crbVar.w = this.M;
-        crbVar.x = this.N;
-        crbVar.y = this.O;
-        crbVar.z = this.P;
-        crbVar.A = this.Q;
-        crbVar.B = this.R;
-        crbVar.C = this.S;
-        crbVar.D = this.T;
-        crbVar.E = this.U;
-        crbVar.F = this.V;
-        crbVar.G = this.W;
-        String str8 = this.X;
-        if (str8 != null) {
-            crbVar.o0 = new File(str8);
-        }
-        crbVar.p0 = this.Y;
-        crbVar.q0 = this.Z;
-        crbVar.r0 = this.a0;
-        crbVar.s0 = this.b0;
-        crbVar.t0 = this.c0;
-        crbVar.u0 = this.d0;
-        crbVar.P = this.e0;
-        crbVar.v0 = this.f0;
-        crbVar.J0 = this.g0;
-        crbVar.K0 = this.h0;
-        crbVar.L0 = this.i0;
-        crbVar.S = this.j0;
-        int i2 = azc.C;
-        ArrayList arrayList3 = this.k0;
-        if (arrayList3 != null) {
-            arrayList = new ArrayList();
-            int size = arrayList3.size();
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                azc azcVar = (azc) obj;
-                crb crbVar2 = new crb();
-                crbVar2.K = azcVar.b;
-                crbVar2.Y = azcVar.c;
-                crbVar2.L = new File(azcVar.d);
-                crbVar2.P = azcVar.e;
-                crbVar2.U = azcVar.i;
-                crbVar2.X = azcVar.f;
-                crbVar2.V = azcVar.j;
-                crbVar2.W = azcVar.k;
-                crbVar2.k0 = azcVar.l;
-                crbVar2.l0 = azcVar.m;
-                crbVar2.h0 = azcVar.o;
-                arrayList.add(crbVar2);
+        int childCount = vx3Var.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = vx3Var.getChildAt(i);
+            if ((childAt instanceof ActionBarLayout) || childAt.getTag() == null) {
+                sne.b(childAt, w9fVar);
             }
         }
-        crbVar.T = arrayList;
-        return crbVar;
+        vx3Var.invalidate();
+        return w9f.b;
     }
 
-    public final void b(NativeByteBuffer nativeByteBuffer) {
-        int size;
-        int size2;
-        int size3;
-        int size4;
+    @Override
+    public final void a(ve3 ve3Var) {
+        ((FfmpegAudioDecoder) this.b).o((SimpleDecoderOutputBuffer) ve3Var);
+    }
+
+    @Override
+    public final void b(vf8 vf8Var) {
+        ExternalActionActivity externalActionActivity = (ExternalActionActivity) this.b;
+        ArrayList arrayList = ExternalActionActivity.y;
+        pxa.A = false;
+        Intent intent = externalActionActivity.h;
+        if (intent != null) {
+            externalActionActivity.d(intent, externalActionActivity.n, externalActionActivity.w, true, externalActionActivity.r, externalActionActivity.s ? 1 : 0);
+            externalActionActivity.h = null;
+        }
+        externalActionActivity.c.e0();
+        if (an.S1()) {
+            externalActionActivity.d.e0();
+        }
+        e38.e().k(e38.q0, vf8Var);
+    }
+
+    @Override
+    public final long c(long j) {
+        vs4 vs4Var = (vs4) this.b;
+        return ghe.k((j * vs4Var.e) / 1000000, 0L, vs4Var.j - 1);
+    }
+
+    @Override
+    public final boolean e(int i, View view) {
+        c35 c35Var = (c35) this.b;
+        ArrayList arrayList = c35Var.f0;
+        ArrayList arrayList2 = c35Var.n0;
+        if (i >= 2 && c35Var.d0 != null && (view instanceof y25)) {
+            int i2 = i - 2;
+            if (c35Var.g0) {
+                if (i2 != 0) {
+                    i2 = i - 3;
+                } else {
+                    return false;
+                }
+            } else if (c35Var.h0) {
+                if (i2 < 0 || i2 >= arrayList.size()) {
+                    i2 -= arrayList.size();
+                } else {
+                    return false;
+                }
+            }
+            if (i2 >= 0 && i2 < c35Var.j0.size()) {
+                t17 t17Var = (t17) c35Var.j0.get(i2);
+                if (arrayList2.isEmpty() && !c35Var.U) {
+                    if (arrayList2.contains(t17Var)) {
+                        arrayList2.remove(t17Var);
+                    } else if (arrayList2.size() + 1 > c35Var.V) {
+                        int i3 = -c35Var.R;
+                        c35Var.R = i3;
+                        an.F3(i3, view, null);
+                        oz0.APP_ERROR.a();
+                        return true;
+                    } else {
+                        arrayList2.add(t17Var);
+                    }
+                    an.a4(c35Var.d);
+                    c35Var.k();
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        ((c34) this.b).invalidate();
+    }
+
+    @Override
+    public final void i(r8b r8bVar, float f, float f2) {
+        ((s04) this.b).i(r8bVar, f, f2);
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 10:
+                ((xw8) obj).C((t67) obj2);
+                return;
+            case 11:
+                ((xw8) obj).l((c20) obj2);
+                return;
+            case 12:
+                ((xw8) obj).n((e6e) obj2);
+                return;
+            case 13:
+                ((xw8) obj).y((g93) obj2);
+                return;
+            case 14:
+                ((xw8) obj).C(((nd4) obj2).a.Q);
+                return;
+            case 15:
+                ((xw8) obj).M((mt7) obj2);
+                return;
+            case 16:
+                ((xw8) obj).H((tq9) obj2);
+                return;
+            default:
+                ((jq2) obj2).getClass();
+                ((f5a) obj).getClass();
+                return;
+        }
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        TLRPC.StickerSet stickerSet;
+        TLRPC.Document document;
+        boolean z;
+        boolean z2;
+        float f;
+        TLRPC.StickerSet stickerSet2;
+        TLRPC.Document document2;
+        boolean z3;
+        boolean z4;
+        byte b = this.a;
+        boolean z5 = false;
+        Object obj3 = this.b;
+        switch (b) {
+            case 6:
+                j84 j84Var = (j84) obj3;
+                lce lceVar = (lce) obj;
+                View view = (View) obj2;
+                Integer num = (Integer) number;
+                Float f2 = (Float) serializable;
+                Float f3 = (Float) serializable2;
+                e84 e84Var = j84Var.c;
+                j94 j94Var = j84Var.J;
+                bp0 bp0Var = j94Var.b;
+                Object obj4 = lceVar.H;
+                if (obj4 instanceof TLRPC.StickerSetCovered) {
+                    c84 c84Var = (c84) lceVar.I;
+                    long j = j84Var.d;
+                    TLRPC.StickerSet stickerSet3 = ((TLRPC.StickerSetCovered) obj4).set;
+                    long j2 = stickerSet3.id;
+                    if (j == j2) {
+                        j84Var.d = 0L;
+                        stickerSet3 = null;
+                    } else {
+                        j84Var.d = j2;
+                        j84Var.f = c84Var.d;
+                        j84Var.e = stickerSet3;
+                    }
+                    stickerSet = stickerSet3;
+                } else {
+                    if (obj4 instanceof TLRPC.TL_messages_stickerSet) {
+                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj4;
+                        long j3 = j84Var.d;
+                        TLRPC.StickerSet stickerSet4 = tL_messages_stickerSet.set;
+                        long j4 = stickerSet4.id;
+                        if (j3 == j4) {
+                            j84Var.d = 0L;
+                        } else {
+                            j84Var.d = j4;
+                            j84Var.f = tL_messages_stickerSet.documents;
+                            j84Var.e = stickerSet4;
+                            stickerSet = stickerSet4;
+                        }
+                    }
+                    stickerSet = null;
+                }
+                int childCount = e84Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    sx4 sx4Var = (sx4) e84Var.getChildAt(i);
+                    if (sx4Var != view) {
+                        sx4Var.a(false, true);
+                    }
+                }
+                if (j84Var.d != 0 && j84Var.f.size() < j84Var.e.count) {
+                    q57 e0 = q57.e0(j94Var.g1);
+                    TLRPC.StickerSet stickerSet5 = j84Var.e;
+                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                    tL_inputStickerSetID.id = stickerSet5.id;
+                    tL_inputStickerSetID.access_hash = stickerSet5.access_hash;
+                    TLRPC.TL_messages_stickerSet o0 = e0.o0(tL_inputStickerSetID, false);
+                    if (o0 != null) {
+                        j84Var.f = o0.documents;
+                    }
+                }
+                TLObject tLObject = (TLObject) lceVar.H;
+                rx4 rx4Var = j94Var.P;
+                ArrayList arrayList = j84Var.f;
+                if (arrayList != null && !arrayList.isEmpty()) {
+                    document = (TLRPC.Document) j84Var.f.get(0);
+                } else {
+                    document = null;
+                }
+                if (bp0Var.e > 0.0f) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                j94Var.H(rx4Var, tLObject, stickerSet, document, true, z);
+                sx4 sx4Var2 = (sx4) view;
+                if (j84Var.d != 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                sx4Var2.a(z2, true);
+                if (j84Var.d != 0) {
+                    z5 = true;
+                }
+                bp0Var.a(z5, true);
+                j84Var.f();
+                j94Var.c0.a();
+                if (j84Var.d != 0) {
+                    e84Var.U1(view);
+                    return;
+                }
+                return;
+            case 7:
+            default:
+                ca4 ca4Var = (ca4) obj3;
+                View view2 = (View) obj2;
+                Integer num2 = (Integer) number;
+                Float f4 = (Float) serializable;
+                Float f5 = (Float) serializable2;
+                if (((lce) obj).d == 1 && ca4Var.b != null) {
+                    boolean z6 = !ca4Var.c;
+                    ca4Var.c = z6;
+                    kr0 kr0Var = ca4Var.h;
+                    if (kr0Var != null) {
+                        kr0Var.a(Boolean.valueOf(z6), Boolean.valueOf(ca4Var.d), Boolean.valueOf(ca4Var.e));
+                    }
+                    ((lod) view2).setChecked(ca4Var.c);
+                    ca4Var.f.j3.O(true);
+                    return;
+                }
+                return;
+            case 8:
+                e94 e94Var = (e94) obj3;
+                lce lceVar2 = (lce) obj;
+                View view3 = (View) obj2;
+                Integer num3 = (Integer) number;
+                Float f6 = (Float) serializable;
+                Float f7 = (Float) serializable2;
+                e84 e84Var2 = e94Var.c;
+                j94 j94Var2 = e94Var.U;
+                bp0 bp0Var2 = j94Var2.a;
+                Object obj5 = lceVar2.H;
+                if (obj5 instanceof TLRPC.StickerSetCovered) {
+                    c84 c84Var2 = (c84) lceVar2.I;
+                    long j5 = e94Var.d;
+                    TLRPC.StickerSet stickerSet6 = ((TLRPC.StickerSetCovered) obj5).set;
+                    f = 0.0f;
+                    long j6 = stickerSet6.id;
+                    if (j5 == j6) {
+                        e94Var.d = 0L;
+                        stickerSet6 = null;
+                    } else {
+                        e94Var.d = j6;
+                        e94Var.f = c84Var2.d;
+                        e94Var.e = stickerSet6;
+                    }
+                    stickerSet2 = stickerSet6;
+                } else {
+                    f = 0.0f;
+                    if (obj5 instanceof TLRPC.TL_messages_stickerSet) {
+                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj5;
+                        long j7 = e94Var.d;
+                        stickerSet2 = tL_messages_stickerSet2.set;
+                        long j8 = stickerSet2.id;
+                        if (j7 == j8) {
+                            e94Var.d = 0L;
+                        } else {
+                            e94Var.d = j8;
+                            e94Var.f = tL_messages_stickerSet2.documents;
+                            e94Var.e = stickerSet2;
+                        }
+                    }
+                    stickerSet2 = null;
+                }
+                int childCount2 = e84Var2.getChildCount();
+                for (int i2 = 0; i2 < childCount2; i2++) {
+                    sx4 sx4Var3 = (sx4) e84Var2.getChildAt(i2);
+                    if (sx4Var3 != view3) {
+                        sx4Var3.a(false, true);
+                    }
+                }
+                if (e94Var.d != 0 && e94Var.f.size() < e94Var.e.count) {
+                    q57 e02 = q57.e0(j94Var2.g1);
+                    TLRPC.StickerSet stickerSet7 = e94Var.e;
+                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID2 = new TLRPC.TL_inputStickerSetID();
+                    tL_inputStickerSetID2.id = stickerSet7.id;
+                    tL_inputStickerSetID2.access_hash = stickerSet7.access_hash;
+                    TLRPC.TL_messages_stickerSet o02 = e02.o0(tL_inputStickerSetID2, false);
+                    if (o02 != null) {
+                        e94Var.f = o02.documents;
+                    }
+                }
+                TLObject tLObject2 = (TLObject) lceVar2.H;
+                rx4 rx4Var2 = j94Var2.R;
+                ArrayList arrayList2 = e94Var.f;
+                if (arrayList2 != null && !arrayList2.isEmpty()) {
+                    document2 = (TLRPC.Document) e94Var.f.get(0);
+                } else {
+                    document2 = null;
+                }
+                if (bp0Var2.e > f) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                j94Var2.H(rx4Var2, tLObject2, stickerSet2, document2, false, z3);
+                sx4 sx4Var4 = (sx4) view3;
+                if (e94Var.d != 0) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                sx4Var4.a(z4, true);
+                if (e94Var.d != 0) {
+                    z5 = true;
+                }
+                bp0Var2.a(z5, true);
+                e94Var.f();
+                j94Var2.K0.a();
+                if (e94Var.d != 0) {
+                    e84Var2.U1(view3);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void l(int i) {
         ArrayList arrayList;
-        nativeByteBuffer.writeInt32(-1318387531);
-        nativeByteBuffer.writeInt64(this.b);
-        nativeByteBuffer.writeString(this.c);
-        nativeByteBuffer.writeBool(this.e);
-        nativeByteBuffer.writeString(this.f);
-        nativeByteBuffer.writeBool(this.g);
-        nativeByteBuffer.writeBool(this.h);
-        nativeByteBuffer.writeInt64(this.i);
-        nativeByteBuffer.writeInt64(this.j);
-        nativeByteBuffer.writeInt32(this.k);
-        nativeByteBuffer.writeInt32(this.l);
-        nativeByteBuffer.writeInt32(this.m);
-        nativeByteBuffer.writeInt32(this.n);
-        nativeByteBuffer.writeInt32(this.p);
-        nativeByteBuffer.writeInt32(this.q);
-        nativeByteBuffer.writeInt64(this.r);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            float[] fArr = this.s;
-            if (i2 >= fArr.length) {
-                break;
-            }
-            nativeByteBuffer.writeFloat(fArr[i2]);
-            i2++;
-        }
-        nativeByteBuffer.writeInt32(this.t);
-        nativeByteBuffer.writeInt32(this.u);
-        nativeByteBuffer.writeString(this.v);
-        nativeByteBuffer.writeInt32(481674261);
-        ArrayList arrayList2 = this.w;
-        if (arrayList2 == null) {
-            size = 0;
-        } else {
-            size = arrayList2.size();
-        }
-        nativeByteBuffer.writeInt32(size);
-        if (arrayList2 != null) {
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                ((TLRPC.MessageEntity) arrayList2.get(i3)).serializeToStream(nativeByteBuffer);
-            }
-        }
-        nativeByteBuffer.writeInt32(481674261);
-        ArrayList arrayList3 = this.x;
-        if (arrayList3 == null) {
-            size2 = 0;
-        } else {
-            size2 = arrayList3.size();
-        }
-        nativeByteBuffer.writeInt32(size2);
-        if (arrayList3 != null) {
-            for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                ((TLRPC.InputPrivacyRule) arrayList3.get(i4)).serializeToStream(nativeByteBuffer);
-            }
-        }
-        nativeByteBuffer.writeBool(false);
-        nativeByteBuffer.writeString(this.y);
-        nativeByteBuffer.writeInt64(this.A);
-        nativeByteBuffer.writeInt32(481674261);
-        ArrayList arrayList4 = this.B;
-        if (arrayList4 == null) {
-            size3 = 0;
-        } else {
-            size3 = arrayList4.size();
-        }
-        nativeByteBuffer.writeInt32(size3);
-        if (arrayList4 != null) {
-            for (int i5 = 0; i5 < arrayList4.size(); i5++) {
-                ((zyc) arrayList4.get(i5)).b(nativeByteBuffer, true);
-            }
-        }
-        nativeByteBuffer.writeInt32(481674261);
-        ArrayList arrayList5 = this.C;
-        if (arrayList5 == null) {
-            size4 = 0;
-        } else {
-            size4 = arrayList5.size();
-        }
-        nativeByteBuffer.writeInt32(size4);
-        if (arrayList5 != null) {
-            for (int i6 = 0; i6 < arrayList5.size(); i6++) {
-                ((TLRPC.InputDocument) arrayList5.get(i6)).serializeToStream(nativeByteBuffer);
-            }
-        }
-        String str = "";
-        String str2 = this.D;
-        if (str2 == null) {
-            str2 = "";
-        }
-        nativeByteBuffer.writeString(str2);
-        n17 n17Var = this.E;
-        if (n17Var == null) {
-            nativeByteBuffer.writeInt32(1450380236);
-        } else {
-            nativeByteBuffer.writeInt32(-1318387530);
-            nativeByteBuffer.writeFloat(n17Var.a);
-            nativeByteBuffer.writeFloat(n17Var.b);
-            nativeByteBuffer.writeFloat(n17Var.c);
-            nativeByteBuffer.writeFloat(n17Var.d);
-            nativeByteBuffer.writeFloat(n17Var.e);
-            nativeByteBuffer.writeFloat(n17Var.f);
-            nativeByteBuffer.writeFloat(n17Var.g);
-            nativeByteBuffer.writeInt32(n17Var.h);
-            nativeByteBuffer.writeInt32(n17Var.i);
-            nativeByteBuffer.writeFloat(n17Var.j);
-            nativeByteBuffer.writeFloat(n17Var.k);
-            nativeByteBuffer.writeFloat(n17Var.l);
-            nativeByteBuffer.writeFloat(n17Var.m);
-            nativeByteBuffer.writeInt32(n17Var.n);
-            nativeByteBuffer.writeFloat(n17Var.o);
-            w35 w35Var = n17Var.p;
-            ((to8) w35Var.b).d(nativeByteBuffer);
-            ((to8) w35Var.c).d(nativeByteBuffer);
-            ((to8) w35Var.d).d(nativeByteBuffer);
-            ((to8) w35Var.e).d(nativeByteBuffer);
-            nativeByteBuffer.writeFloat(n17Var.q);
-            if (n17Var.r == null) {
-                nativeByteBuffer.writeInt32(1450380236);
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
+        String str;
+        Context context;
+        i54 i54Var = (i54) this.b;
+        Pattern pattern = i54.O1;
+        e eVar = i54Var.l1;
+        v44 v44Var = i54Var.n1;
+        if (v44Var != null && (arrayList = v44Var.b) != null && !arrayList.isEmpty()) {
+            TLRPC.StickerSet stickerSet = ((TLRPC.TL_messages_stickerSet) v44Var.b.get(0)).set;
+            if (stickerSet != null && stickerSet.emojis) {
+                str = "https://" + kq7.w1(i54Var.a).S2 + "/addemoji/" + tL_messages_stickerSet.set.short_name;
             } else {
-                nativeByteBuffer.writeInt32(-559038737);
-                nativeByteBuffer.writeFloat(n17Var.r.x);
-                nativeByteBuffer.writeFloat(n17Var.r.y);
+                str = "https://" + kq7.w1(i54Var.a).S2 + "/addstickers/" + tL_messages_stickerSet.set.short_name;
             }
-            nativeByteBuffer.writeFloat(n17Var.s);
-            nativeByteBuffer.writeFloat(n17Var.t);
-        }
-        nativeByteBuffer.writeInt32(this.F);
-        nativeByteBuffer.writeInt32(481674261);
-        nativeByteBuffer.writeInt32(0);
-        nativeByteBuffer.writeBool(this.G);
-        nativeByteBuffer.writeInt32(this.H);
-        nativeByteBuffer.writeInt64(this.I);
-        nativeByteBuffer.writeInt64(this.L);
-        nativeByteBuffer.writeInt64(this.K);
-        nativeByteBuffer.writeInt64(this.J);
-        nativeByteBuffer.writeString(this.z);
-        nativeByteBuffer.writeBool(this.M);
-        TLRPC.TL_error tL_error = this.N;
-        if (tL_error == null) {
-            nativeByteBuffer.writeInt32(1450380236);
-        } else {
-            tL_error.serializeToStream(nativeByteBuffer);
-        }
-        nativeByteBuffer.writeString(this.d);
-        String str3 = this.O;
-        if (str3 == null) {
-            nativeByteBuffer.writeInt32(1450380236);
-        } else {
-            nativeByteBuffer.writeInt32(-1739392570);
-            nativeByteBuffer.writeString(str3);
-            String str4 = this.Q;
-            if (str4 == null) {
-                nativeByteBuffer.writeInt32(1450380236);
-            } else {
-                nativeByteBuffer.writeInt32(-1222740358);
-                nativeByteBuffer.writeString(str4);
+            String str2 = str;
+            if (i == 1) {
+                if (eVar != null) {
+                    context = eVar.getParentActivity();
+                } else {
+                    context = null;
+                }
+                if (context == null) {
+                    context = i54Var.getContext();
+                }
+                y44 y44Var = new y44(i54Var, context, str2, str2, i54Var.K0);
+                if (eVar != null) {
+                    eVar.showDialog(y44Var);
+                } else {
+                    y44Var.show();
+                }
+            } else if (i == 2) {
+                try {
+                    an.g(str2);
+                    new x51((FrameLayout) i54Var.b, i54Var.K0).k(false).j();
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
             }
-            String str5 = this.R;
-            if (str5 == null) {
-                nativeByteBuffer.writeInt32(1450380236);
-            } else {
-                nativeByteBuffer.writeInt32(-1222740358);
-                nativeByteBuffer.writeString(str5);
-            }
-            nativeByteBuffer.writeInt64(this.S);
-            nativeByteBuffer.writeInt64(this.T);
-            nativeByteBuffer.writeFloat(this.U);
-            nativeByteBuffer.writeFloat(this.V);
-            nativeByteBuffer.writeFloat(this.W);
-        }
-        TLRPC.InputPeer inputPeer = this.f0;
-        if (inputPeer != null) {
-            inputPeer.serializeToStream(nativeByteBuffer);
-        } else {
-            new TLRPC.TL_inputPeerSelf().serializeToStream(nativeByteBuffer);
-        }
-        String str6 = this.X;
-        if (TextUtils.isEmpty(str6)) {
-            nativeByteBuffer.writeInt32(1450380236);
-        } else {
-            nativeByteBuffer.writeInt32(884090137);
-            nativeByteBuffer.writeString(str6);
-            nativeByteBuffer.writeInt64(this.Z);
-            nativeByteBuffer.writeInt64(this.a0);
-            nativeByteBuffer.writeFloat(this.b0);
-            nativeByteBuffer.writeFloat(this.c0);
-            nativeByteBuffer.writeFloat(this.d0);
-        }
-        nativeByteBuffer.writeFloat(this.e0);
-        nativeByteBuffer.writeInt64(this.g0);
-        String str7 = this.h0;
-        if (str7 != null) {
-            str = str7;
-        }
-        nativeByteBuffer.writeString(str);
-        TLRPC.InputMedia inputMedia = this.i0;
-        if (inputMedia == null) {
-            nativeByteBuffer.writeInt32(1450380236);
-        } else {
-            inputMedia.serializeToStream(nativeByteBuffer);
-        }
-        pp2 pp2Var = this.j0;
-        if (pp2Var != null && pp2Var.e.size() > 1 && (arrayList = this.k0) != null && arrayList.size() > 1) {
-            nativeByteBuffer.writeInt32(-559038737);
-            nativeByteBuffer.writeString(pp2Var.a);
-            int size5 = arrayList.size();
-            while (i < size5) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((azc) obj).serializeToStream(nativeByteBuffer);
-            }
-        } else {
-            nativeByteBuffer.writeInt32(1450380236);
-        }
-        d17 d17Var = this.o;
-        if (d17Var == null) {
-            nativeByteBuffer.writeInt32(1450380236);
-        } else {
-            d17Var.serializeToStream(nativeByteBuffer);
-        }
-        TLRPC.InputDocument inputDocument = this.P;
-        if (inputDocument == null) {
-            nativeByteBuffer.writeInt32(1450380236);
-        } else {
-            inputDocument.serializeToStream(nativeByteBuffer);
         }
     }
 
-    public ux3(crb crbVar) {
-        float[] fArr = new float[9];
-        this.s = fArr;
-        ArrayList arrayList = new ArrayList();
-        this.x = arrayList;
-        this.V = 1.0f;
-        this.W = 1.0f;
-        this.d0 = 1.0f;
-        this.e0 = 1.0f;
-        this.a = crbVar.b;
-        this.b = crbVar.d;
-        File file = crbVar.O0;
-        this.c = file == null ? "" : file.toString();
-        File file2 = crbVar.N0;
-        this.d = file2 == null ? "" : file2.toString();
-        this.e = crbVar.K;
-        File file3 = crbVar.L;
-        this.f = file3 == null ? "" : file3.toString();
-        this.g = crbVar.M;
-        this.h = crbVar.Y;
-        float f = crbVar.Z;
-        long j = crbVar.h0;
-        float f2 = (float) j;
-        this.i = f * f2;
-        this.j = crbVar.a0 * f2;
-        this.k = crbVar.Q;
-        this.l = crbVar.R;
-        this.m = crbVar.k0;
-        this.n = crbVar.l0;
-        this.o = crbVar.m0;
-        this.p = crbVar.i0;
-        this.q = crbVar.j0;
-        this.r = j;
-        crbVar.n0.getValues(fArr);
-        this.t = crbVar.A0;
-        this.u = crbVar.B0;
-        CharSequence[] charSequenceArr = {crbVar.C0};
-        this.w = crbVar.D0 ? i57.e0(crbVar.a).Z(charSequenceArr, true, true) : null;
-        CharSequence charSequence = charSequenceArr[0];
-        this.v = charSequence == null ? "" : charSequence.toString();
-        arrayList.addAll(crbVar.F0);
-        File file4 = crbVar.P0;
-        this.y = file4 == null ? "" : file4.toString();
-        File file5 = crbVar.R0;
-        this.z = file5 == null ? "" : file5.toString();
-        this.A = crbVar.S0;
-        this.B = crbVar.T0;
-        this.C = crbVar.U0;
-        File file6 = crbVar.Z0;
-        this.D = file6 != null ? file6.toString() : "";
-        this.E = crbVar.a1;
-        this.F = crbVar.I0;
-        this.M = crbVar.w;
-        this.N = crbVar.x;
-        this.O = crbVar.y;
-        this.P = crbVar.z;
-        this.Q = crbVar.A;
-        this.R = crbVar.B;
-        this.S = crbVar.C;
-        this.T = crbVar.D;
-        this.U = crbVar.E;
-        this.V = crbVar.F;
-        this.W = crbVar.G;
-        File file7 = crbVar.o0;
-        this.X = file7 != null ? file7.getAbsolutePath() : null;
-        this.Y = crbVar.p0;
-        this.Z = crbVar.q0;
-        this.a0 = crbVar.r0;
-        this.b0 = crbVar.s0;
-        this.c0 = crbVar.t0;
-        this.d0 = crbVar.u0;
-        this.e0 = crbVar.P;
-        this.f0 = crbVar.v0;
-        this.g0 = crbVar.J0;
-        this.h0 = crbVar.K0;
-        this.i0 = crbVar.L0;
-        this.j0 = crbVar.S;
-        this.k0 = azc.a(crbVar);
+    @Override
+    public final void n(KeyEvent keyEvent) {
+        um4 um4Var = (um4) this.b;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && um4Var.y.isShowing()) {
+            um4Var.y.d(true);
+        }
+    }
+
+    @Override
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                ((y04) obj).a.d.p();
+                return;
+            case 7:
+                q57 e0 = q57.e0(((b94) obj).w.g1);
+                e0.getConnectionsManager().sendRequest(new TLMethod<>(), new m27(e0, (byte) 2));
+                return;
+            default:
+                ((ps7) obj).run();
+                return;
+        }
+    }
+
+    @Override
+    public final void onCanceled() {
+        Runnable runnable = ((Runnable[]) this.b)[0];
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        ((e63) this.b).invoke(obj);
+    }
+
+    @Override
+    public final void r(long j, te8 te8Var) {
+        m3g.a(j, te8Var, ((h05) this.b).K);
+    }
+
+    @Override
+    public final void run() {
+        Utilities.d.b(new wl4((am4) this.b, (byte) 3));
+    }
+
+    public ux3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final int run() {
+        return ((FiltersSetupActivity) this.b).x;
     }
 }

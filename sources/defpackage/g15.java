@@ -1,3 +1,6 @@
 package defpackage;
-public interface g15 extends p15 {
+public interface g15 {
+    Object apply(Object obj);
+
+    boolean equals(Object obj);
 }

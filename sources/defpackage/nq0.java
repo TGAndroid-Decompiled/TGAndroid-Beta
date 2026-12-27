@@ -1,79 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-public class nq0 extends ci0 {
-    public static final int w = 0;
-    public byte s;
+import android.view.View;
+public final class nq0 implements bl, d6b, cc2, ta4 {
+    public final vq0 a;
 
-    public nq0(Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.d.setTypeface(cn.o());
+    public nq0(vq0 vq0Var) {
+        this.a = vq0Var;
     }
 
     @Override
-    public final boolean b() {
-        return !(this instanceof oq0);
+    public final void D(int i, int i2, boolean z) {
+        vq0 vq0Var = this.a;
+        vq0Var.g2 = i * 1000;
+        vq0Var.b1(false, true);
     }
 
     @Override
-    public void d() {
-        int i;
+    public final void m(int i) {
+        String str;
         int i2;
-        float f;
-        float f2;
-        int i3;
-        float f3;
-        float f4;
-        int i4 = 3;
-        if (uo6.a0) {
-            i = 5;
+        String M0;
+        String str2;
+        String G;
+        vq0 vq0Var = this.a;
+        int i3 = vq0Var.b2;
+        int i4 = kq0.w;
+        if (i3 == 2) {
+            vq0Var.h2 = i;
         } else {
-            i = 3;
+            vq0Var.i2 = i;
         }
-        this.c.setLayoutParams(eff.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
-        boolean z = uo6.a0;
-        if (z) {
-            i2 = 5;
+        vq0Var.k2.a.c(vq0Var.W0(), true);
+        if (vq0Var.b2 == 3) {
+            vq0Var.b1(true, true);
         } else {
-            i2 = 3;
+            vq0Var.b1(false, false);
         }
-        int i5 = i2 | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 109.0f;
+        gp0 gp0Var = vq0Var.a2;
+        int W0 = vq0Var.W0();
+        for (int i5 = 0; i5 < gp0Var.f.getChildCount(); i5++) {
+            View childAt = gp0Var.f.getChildAt(i5);
+            if (childAt instanceof wyb) {
+                ip ipVar = ((wyb) childAt).r;
+                if (W0 <= 0) {
+                    G = "";
+                } else {
+                    G = qo6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
+                }
+                ipVar.a();
+                ipVar.c(G, true, true);
+            }
+            if (childAt instanceof dc2) {
+                dc2 dc2Var = (dc2) childAt;
+                int F = gp0Var.F(dc2Var.getChat());
+                boolean V = yg2.V(dc2Var.x);
+                if (dc2Var.y) {
+                    if (F >= 1) {
+                        if (V) {
+                            str2 = "Subscribers";
+                        } else {
+                            str2 = "Members";
+                        }
+                        M0 = qo6.G(F, str2, new Object[0]);
+                    } else {
+                        if (V) {
+                            i2 = 2131751313;
+                        } else {
+                            i2 = 2131754872;
+                        }
+                        M0 = qo6.M0(i2, null);
+                    }
+                    dc2Var.setSubtitle(M0);
+                } else {
+                    if (V) {
+                        str = "BoostingChannelWillReceiveBoost";
+                    } else {
+                        str = "BoostingGroupWillReceiveBoost";
+                    }
+                    dc2Var.setSubtitle(qo6.G(W0, str, new Object[0]));
+                }
+            }
         }
-        if (z) {
-            f2 = 109.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        this.d.setLayoutParams(eff.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
-        boolean z2 = uo6.a0;
-        if (z2) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        int i6 = i3 | 16;
-        if (z2) {
-            f3 = 20.0f;
-        } else {
-            f3 = 109.0f;
-        }
-        if (z2) {
-            f4 = 109.0f;
-        } else {
-            f4 = 20.0f;
-        }
-        this.e.setLayoutParams(eff.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
-        if (uo6.a0) {
-            i4 = 5;
-        }
-        this.f.setLayoutParams(eff.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+        gp0Var.g(8);
+        gp0Var.m(gp0Var.e.size() - 12, 12);
     }
 
-    public int getSelectedType() {
-        return this.s;
+    @Override
+    public final void p() {
     }
 }

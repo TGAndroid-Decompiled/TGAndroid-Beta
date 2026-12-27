@@ -1,34 +1,38 @@
 package defpackage;
+public final class z35 implements hh7 {
+    public static final z35 b = new z35((byte) 0);
+    public final byte a;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class z35 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
-
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (matcher.find()) {
-            try {
-                String group = matcher.group(1);
-                String str2 = swc.a;
-                int parseInt = Integer.parseInt(group, 16);
-                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-                if (parseInt > 0 || parseInt2 > 0) {
-                    this.a = parseInt;
-                    this.b = parseInt2;
-                    return true;
-                }
-                return false;
-            } catch (NumberFormatException unused) {
-                return false;
-            }
-        }
-        return false;
+    public z35(byte b2) {
+        this.a = b2;
     }
 
-    public final void b(defpackage.ct7 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z35.b(ct7):void");
+    @Override
+    public final lk9 a(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (c45.class.isAssignableFrom(cls)) {
+                    try {
+                        return (lk9) c45.d(cls.asSubclass(c45.class)).c(3);
+                    } catch (Exception e) {
+                        zwd.h("Unable to get message info for ".concat(cls.getName()), e);
+                        return null;
+                    }
+                }
+                po6.j("Unsupported message type: ".concat(cls.getName()));
+                return null;
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
+    }
+
+    @Override
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return c45.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 }

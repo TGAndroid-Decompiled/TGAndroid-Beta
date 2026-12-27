@@ -117,7 +117,7 @@ public class PeerConnectionFactory {
         if (j != 0) {
             this.lifecycleLock = new NativeLifecycleLock("PeerConnectionFactory", j);
         } else {
-            hr4.g("Failed to initialize PeerConnectionFactory!");
+            ar4.i("Failed to initialize PeerConnectionFactory!");
             throw null;
         }
     }
@@ -130,7 +130,7 @@ public class PeerConnectionFactory {
         if (NativeLibrary.isLoaded() && ContextUtils.getApplicationContext() != null) {
             return;
         }
-        qac.g("PeerConnectionFactory.initialize was not called before creating a PeerConnectionFactory.");
+        dld.b("PeerConnectionFactory.initialize was not called before creating a PeerConnectionFactory.");
     }
 
     public static void initialize(InitializationOptions initializationOptions) {
@@ -162,10 +162,6 @@ public class PeerConnectionFactory {
         PeerConnectionFactoryJni.get().initializeInternalTracer();
     }
 
-    public static AudioTrack l(AudioSource audioSource, String str, long j) {
-        return lambda$createAudioTrack$7(audioSource, str, j);
-    }
-
     public static AudioSource lambda$createAudioSource$5(MediaConstraints mediaConstraints, long j) {
         return new AudioSource(PeerConnectionFactoryJni.get().createAudioSource(j, mediaConstraints));
     }
@@ -175,7 +171,7 @@ public class PeerConnectionFactory {
     }
 
     public static AudioTrack lambda$createAudioTrack$7(AudioSource audioSource, String str, long j) {
-        return (AudioTrack) audioSource.lifecycleLock.call(new mk8(j, str, (byte) 0));
+        return (AudioTrack) audioSource.lifecycleLock.call(new jl8(j, str, (byte) 0));
     }
 
     public static MediaStream lambda$createLocalMediaStream$1(String str, long j) {
@@ -203,7 +199,7 @@ public class PeerConnectionFactory {
     }
 
     public static VideoTrack lambda$createVideoTrack$4(VideoSource videoSource, String str, long j) {
-        return (VideoTrack) videoSource.lifecycleLock.call(new mk8(j, str, (byte) 1));
+        return (VideoTrack) videoSource.lifecycleLock.call(new jl8(j, str, (byte) 1));
     }
 
     public static void lambda$dispose$12(long j) {
@@ -228,6 +224,10 @@ public class PeerConnectionFactory {
 
     public static void lambda$stopAecDump$11(long j) {
         PeerConnectionFactoryJni.get().stopAecDump(j);
+    }
+
+    public static PeerConnection m(PeerConnection.Observer observer, PeerConnection.RTCConfiguration rTCConfiguration, MediaConstraints mediaConstraints, SSLCertificateVerifier sSLCertificateVerifier, long j) {
+        return lambda$createPeerConnectionInternal$0(observer, rTCConfiguration, mediaConstraints, sSLCertificateVerifier, j);
     }
 
     private void onNetworkThreadReady() {
@@ -287,15 +287,15 @@ public class PeerConnectionFactory {
     }
 
     public AudioSource createAudioSource(MediaConstraints mediaConstraints) {
-        return (AudioSource) this.lifecycleLock.call(new dc8(mediaConstraints, (byte) 5));
+        return (AudioSource) this.lifecycleLock.call(new ha8(mediaConstraints, (byte) 7));
     }
 
     public AudioTrack createAudioTrack(String str, AudioSource audioSource) {
-        return (AudioTrack) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new tu6(audioSource, str, (byte) 29));
+        return (AudioTrack) this.lifecycleLock.call(new il8(audioSource, str, (byte) 0));
     }
 
     public MediaStream createLocalMediaStream(String str) {
-        return (MediaStream) this.lifecycleLock.call(new ng3(str, (byte) 4));
+        return (MediaStream) this.lifecycleLock.call(new hg3(str, (byte) 4));
     }
 
     @Deprecated
@@ -306,7 +306,7 @@ public class PeerConnectionFactory {
     }
 
     public PeerConnection createPeerConnectionInternal(PeerConnection.RTCConfiguration rTCConfiguration, MediaConstraints mediaConstraints, PeerConnection.Observer observer, SSLCertificateVerifier sSLCertificateVerifier) {
-        return (PeerConnection) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new ov(observer, rTCConfiguration, mediaConstraints, sSLCertificateVerifier, (byte) 18));
+        return (PeerConnection) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new mv(observer, rTCConfiguration, mediaConstraints, sSLCertificateVerifier, (byte) 18));
     }
 
     public VideoSource createVideoSource(final boolean z, final boolean z2) {
@@ -321,11 +321,11 @@ public class PeerConnectionFactory {
     }
 
     public VideoTrack createVideoTrack(String str, VideoSource videoSource) {
-        return (VideoTrack) this.lifecycleLock.call(new nk8(videoSource, str, (byte) 0));
+        return (VideoTrack) this.lifecycleLock.call(new il8(videoSource, str, (byte) 1));
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new qe8((byte) 5));
+        this.lifecycleLock.dispose(new lf8((byte) 5));
         this.networkThread = null;
         this.workerThread = null;
         this.signalingThread = null;
@@ -336,15 +336,15 @@ public class PeerConnectionFactory {
     }
 
     public long getNativePeerConnectionFactory() {
-        return ((Long) this.lifecycleLock.call(new qe8((byte) 4))).longValue();
+        return ((Long) this.lifecycleLock.call(new lf8((byte) 4))).longValue();
     }
 
     public RtpCapabilities getRtpReceiverCapabilities(MediaStreamTrack.MediaType mediaType) {
-        return (RtpCapabilities) this.lifecycleLock.call(new lk8(mediaType, (byte) 0));
+        return (RtpCapabilities) this.lifecycleLock.call(new hl8(mediaType, (byte) 0));
     }
 
     public RtpCapabilities getRtpSenderCapabilities(MediaStreamTrack.MediaType mediaType) {
-        return (RtpCapabilities) this.lifecycleLock.call(new lk8(mediaType, (byte) 1));
+        return (RtpCapabilities) this.lifecycleLock.call(new hl8(mediaType, (byte) 1));
     }
 
     public void printInternalStackTraces(boolean z) {
@@ -354,11 +354,11 @@ public class PeerConnectionFactory {
     }
 
     public boolean startAecDump(int i, int i2) {
-        return ((Boolean) this.lifecycleLock.call(new ko0(i, i2, (byte) 6))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new ho0(i, i2, (byte) 6))).booleanValue();
     }
 
     public void stopAecDump() {
-        this.lifecycleLock.runIfAlive(new qe8((byte) 6));
+        this.lifecycleLock.runIfAlive(new lf8((byte) 6));
     }
 
     @Deprecated
@@ -567,7 +567,7 @@ public class PeerConnectionFactory {
                 this.audioDecoderFactoryFactory = audioDecoderFactoryFactory;
                 return this;
             }
-            to6.k("PeerConnectionFactory.Builder does not accept a null AudioDecoderFactoryFactory.");
+            po6.j("PeerConnectionFactory.Builder does not accept a null AudioDecoderFactoryFactory.");
             return null;
         }
 
@@ -581,7 +581,7 @@ public class PeerConnectionFactory {
                 this.audioEncoderFactoryFactory = audioEncoderFactoryFactory;
                 return this;
             }
-            to6.k("PeerConnectionFactory.Builder does not accept a null AudioEncoderFactoryFactory.");
+            po6.j("PeerConnectionFactory.Builder does not accept a null AudioEncoderFactoryFactory.");
             return null;
         }
 
@@ -595,7 +595,7 @@ public class PeerConnectionFactory {
                 this.audioProcessingFactory = audioProcessingFactory;
                 return this;
             }
-            pod.j("PeerConnectionFactory builder does not accept a null AudioProcessingFactory.");
+            yaf.i("PeerConnectionFactory builder does not accept a null AudioProcessingFactory.");
             return null;
         }
 

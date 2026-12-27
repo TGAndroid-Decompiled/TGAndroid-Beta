@@ -1,67 +1,57 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-public final class m77 implements Animation.AnimationListener {
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
+public final class m77 extends MediaRouter2$RouteCallback {
     public final byte a;
-    public final w77 b;
+    public final o77 b;
 
-    public m77(w77 w77Var, byte b) {
+    public m77(o77 o77Var, byte b) {
         this.a = b;
-        this.b = w77Var;
+        this.b = o77Var;
     }
 
-    @Override
-    public final void onAnimationEnd(Animation animation) {
+    public final void onRoutesAdded(List list) {
         switch (this.a) {
             case 0:
-                this.b.j(true);
+                this.b.q();
                 return;
             default:
+                super.onRoutesAdded(list);
                 return;
         }
     }
 
-    @Override
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onAnimationStart(Animation animation) {
+    public final void onRoutesChanged(List list) {
         switch (this.a) {
             case 0:
+                this.b.q();
                 return;
             default:
-                w77 w77Var = this.b;
-                OverlayListView overlayListView = w77Var.Y;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    fa8 fa8Var = (fa8) obj;
-                    if (!fa8Var.j) {
-                        fa8Var.i = overlayListView.getDrawingTime();
-                        fa8Var.j = true;
-                    }
-                }
-                w77Var.Y.postDelayed(w77Var.I0, w77Var.B0);
+                super.onRoutesChanged(list);
                 return;
         }
     }
 
-    private final void a(Animation animation) {
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesRemoved(list);
+                return;
+        }
     }
 
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesUpdated(list);
+                return;
+        }
     }
 }

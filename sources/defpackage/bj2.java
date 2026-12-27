@@ -1,40 +1,28 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class bj2 implements Executor {
+import android.graphics.Bitmap;
+public final class bj2 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final long b;
+    public final Bitmap c;
 
-    public bj2(Object obj, byte b) {
+    public bj2(long j, Bitmap bitmap, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = j;
+        this.c = bitmap;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        Bitmap bitmap = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                ((nv3) obj).b(runnable);
-                return;
-            case 1:
-                ((pb5) obj).post(runnable);
-                return;
-            case 2:
-                swc.c0(((ta7) obj).l, runnable);
-                return;
-            case 3:
-                ((lb7) obj).m0(runnable);
-                return;
-            case 4:
-                ((nc7) obj).R(runnable);
-                return;
-            case 5:
-                ((s8a) obj).b.post(runnable);
+                hbh.d(hbh.c(j), bitmap);
                 return;
             default:
-                ((ov3) obj).postRunnable(runnable);
+                hbh.d("thumb_" + j, bitmap);
                 return;
         }
     }

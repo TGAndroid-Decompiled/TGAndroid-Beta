@@ -1,25 +1,19 @@
 package defpackage;
 
-import android.view.Surface;
-public final class u7a implements r8a {
-    public final f8a a;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
+public final class u7a extends VoIPService.ProxyVideoSink {
+    public final x7a a;
 
-    public u7a(f8a f8aVar) {
-        this.a = f8aVar;
+    public u7a(x7a x7aVar) {
+        this.a = x7aVar;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        cn.g3(new iv(this, i / i2, (byte) 5));
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.u0;
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            an.h3(new ay9(this, (byte) 11));
+        }
     }
 }

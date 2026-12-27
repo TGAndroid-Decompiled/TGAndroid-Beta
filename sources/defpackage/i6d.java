@@ -1,23 +1,31 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class i6d implements Continuation, pmc, c6g {
-    public static final i6d a = new Object();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class i6d extends TLMethod {
+    public String lang_code;
 
     @Override
-    public final Object apply(Object obj) {
-        return ((zff) obj).a();
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1519029347 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (z2c) TLObject.TLdeserialize("emojiURL", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new ko2(intent);
-        }
-        return null;
+    public final String getName() {
+        return "messages.getEmojiURL";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-709817306);
+        outputSerializedData.writeString(this.lang_code);
     }
 }

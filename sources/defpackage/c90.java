@@ -1,21 +1,23 @@
 package defpackage;
-public final class c90 implements k68 {
+public final class c90 implements t68 {
     public static final c90 a = new Object();
-    public static final hj4 b = hj4.c("pc");
-    public static final hj4 c = hj4.c("symbol");
-    public static final hj4 d = hj4.c("file");
-    public static final hj4 e = hj4.c("offset");
-    public static final hj4 f = hj4.c("importance");
+    public static final cj4 b = cj4.c("batteryLevel");
+    public static final cj4 c = cj4.c("batteryVelocity");
+    public static final cj4 d = cj4.c("proximityOn");
+    public static final cj4 e = cj4.c("orientation");
+    public static final cj4 f = cj4.c("ramUsed");
+    public static final cj4 g = cj4.c("diskUsed");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        k43 k43Var = (k43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.g(b, ((wb0) k43Var).a);
-        wb0 wb0Var = (wb0) k43Var;
-        l68Var.a(c, wb0Var.b);
-        l68Var.a(d, wb0Var.c);
-        l68Var.g(e, wb0Var.d);
-        l68Var.e(f, wb0Var.e);
+        j43 j43Var = (j43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((xb0) j43Var).a);
+        xb0 xb0Var = (xb0) j43Var;
+        u68Var.e(c, xb0Var.b);
+        u68Var.d(d, xb0Var.c);
+        u68Var.e(e, xb0Var.d);
+        u68Var.g(f, xb0Var.e);
+        u68Var.g(g, xb0Var.f);
     }
 }

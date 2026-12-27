@@ -1,9 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-public abstract class scf {
-    public static evd a(Context context) {
-        rjf.h(context);
-        return new evd(context, new Object());
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class scf implements Runnable {
+    private final TaskCompletionSource a;
+
+    public scf() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public scf(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

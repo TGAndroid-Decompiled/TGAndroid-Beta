@@ -1,3 +1,4 @@
 package defpackage;
-public interface ea6 extends ba6 {
+public interface ea6 {
+    void a(int i);
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public interface t36 {
+
+import java.util.RandomAccess;
+public abstract class t36 extends t3 implements RandomAccess {
 }

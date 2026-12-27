@@ -1,41 +1,50 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class adb extends Drawable {
-    public final float a;
-    public final Paint b;
+import android.view.View;
+public final class adb extends View {
+    public final Paint a;
+    public final go b;
+    public final go c;
+    public float d;
+    public float e;
 
-    public adb(float f, int i) {
+    public adb(Context context) {
+        super(context);
         Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
+        this.a = paint;
+        tcb tcbVar = new tcb(this, (byte) 3);
+        d93 d93Var = d93.h;
+        this.b = new go(tcbVar, 420L, d93Var, 0);
+        this.c = new go(new tcb(this, (byte) 3), 420L, d93Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = cn.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        cn.Q(canvas, rectF, f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = false;
+        float f = this.b.f(false, this.d);
+        if (this.d > 0.0f) {
+            z = true;
+        }
+        float e = this.c.e(z);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = an.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int q1 = ord.q1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(ord.q1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
+        }
     }
 }

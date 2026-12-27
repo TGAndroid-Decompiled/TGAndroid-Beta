@@ -1,29 +1,80 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class c81 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final d81 b;
+import android.net.Uri;
+public final class c81 extends ji0 {
+    public final b81 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public c81(d81 d81Var, byte b) {
-        this.a = b;
-        this.b = d81Var;
+    public c81(byte[] bArr) {
+        super(false);
+        b81 b81Var = new b81(bArr);
+        this.a = b81Var;
+        i4h.f(bArr.length > 0);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        d81 d81Var = this.b;
-        switch (b) {
-            case 0:
-                d81Var.Q = false;
-                d81Var.e.t(null, false, true);
-                return;
-            default:
-                d81Var.a0 = 1.0f;
-                d81Var.invalidate();
-                return;
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
         }
+        this.b = null;
+        this.c = null;
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(kc3 kc3Var) {
+        transferInitializing(kc3Var);
+        Uri uri = kc3Var.a;
+        long j = kc3Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = kc3Var.e;
+        if (j2 <= bArr.length) {
+            int i = (int) j2;
+            this.d = i;
+            int length = bArr.length - i;
+            this.e = length;
+            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+            if (i2 != 0) {
+                this.e = (int) Math.min(length, j);
+            }
+            this.f = true;
+            transferStarted(kc3Var);
+            if (i2 != 0) {
+                return j;
+            }
+            return this.e;
+        }
+        throw new hc3(2008);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

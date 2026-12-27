@@ -1,37 +1,67 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.content.DialogInterface;
-public final class hf extends AnimatorListenerAdapter {
+import android.view.animation.Animation;
+public final class hf implements Animation.AnimationListener {
     public final byte a;
-    public final lf b;
+    public final Object b;
 
-    public hf(lf lfVar, byte b) {
+    public hf(Object obj, byte b) {
         this.a = b;
-        this.b = lfVar;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationEnd(Animation animation) {
         byte b = this.a;
-        lf lfVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                DialogInterface.OnShowListener onShowListener = lfVar.t1;
-                if (onShowListener != null) {
-                    onShowListener.onShow(lfVar);
-                    return;
-                }
+                ((kf) obj).r1.setAlpha(0.0f);
+                return;
+            case 1:
+                ((zu4) obj).f.post(new bp4(this, (byte) 9));
                 return;
             default:
-                lfVar.u().removeView(lfVar.q1);
-                DialogInterface.OnDismissListener onDismissListener = lfVar.u1;
-                if (onDismissListener != null) {
-                    onDismissListener.onDismiss(lfVar);
-                    return;
-                }
+                z87 z87Var = ((x87) obj).x;
+                z87Var.S = false;
+                z87Var.o();
                 return;
         }
+    }
+
+    @Override
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onAnimationStart(Animation animation) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return;
+            case 1:
+                zu4 zu4Var = (zu4) obj;
+                zu4Var.i.setEnabled(false);
+                zu4Var.g.setVisibility(0);
+                zu4Var.h.setVisibility(0);
+                return;
+            default:
+                ((x87) obj).x.S = true;
+                return;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

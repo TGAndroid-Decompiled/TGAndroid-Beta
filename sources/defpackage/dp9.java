@@ -1,10 +1,4 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class dp9 implements Serializable {
-    public int a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+public abstract class dp9 {
+    public abstract boolean a(int i, int i2);
 }

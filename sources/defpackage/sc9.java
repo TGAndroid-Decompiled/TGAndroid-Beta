@@ -1,88 +1,111 @@
 package defpackage;
 
-import java.io.IOException;
-public final class sc9 implements caa {
-    public final int a;
-    public final boolean b;
-    public final uc9 c;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+public final class sc9 extends xoe {
+    public boolean a;
+    public final xya b;
 
-    public sc9(uc9 uc9Var, int i, boolean z) {
-        this.c = uc9Var;
-        this.a = i;
-        this.b = z;
+    public sc9(xya xyaVar) {
+        this.b = xyaVar;
     }
 
     @Override
-    public final int a() {
-        if (this.b) {
-            return 4;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void g() {
-        int i = this.a;
-        uc9 uc9Var = this.c;
-        uc9Var.P[i].C();
-        ma7 ma7Var = uc9Var.y;
-        int g = uc9Var.d.g(uc9Var.Z);
-        IOException iOException = (IOException) ma7Var.d;
-        if (iOException == null) {
-            sn6 sn6Var = (sn6) ma7Var.c;
-            if (sn6Var != null) {
-                if (g == Integer.MIN_VALUE) {
-                    g = sn6Var.a;
-                }
-                IOException iOException2 = sn6Var.e;
-                if (iOException2 != null && sn6Var.f > g) {
-                    throw iOException2;
-                }
-                return;
+    public final void a(ArrayList arrayList) {
+        xya xyaVar = this.b;
+        epe epeVar = xyaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
             }
-            return;
         }
-        throw iOException;
+        int f = f(epeVar.getCurrentPosition());
+        xyaVar.c.e(arrayList2);
+        if (f >= 0) {
+            int i2 = i(f);
+            epeVar.g(0.0f, i2, i2);
+        }
     }
 
     @Override
-    public final boolean j() {
-        uc9 uc9Var = this.c;
-        if (!uc9Var.D() && uc9Var.P[this.a].A(uc9Var.m0)) {
-            return true;
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
         }
-        return false;
+        if (this.a && i == e() - 1) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int o(long j) {
-        uc9 uc9Var = this.c;
-        if (uc9Var.D()) {
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
+    }
+
+    @Override
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override
+    public final int f(int i) {
+        if (i == 0) {
             return 0;
         }
-        int i = this.a;
-        uc9Var.y(i);
-        aaa aaaVar = uc9Var.P[i];
-        int x = aaaVar.x(j, uc9Var.m0);
-        aaaVar.L(x);
-        if (x == 0) {
-            uc9Var.z(i);
+        if (this.a && i == e() - 1) {
+            return -1;
         }
-        return x;
+        return ((gpb) this.b.c.h.get(i - 1)).a;
     }
 
     @Override
-    public final int r(yi4 yi4Var, ze3 ze3Var, int i) {
-        uc9 uc9Var = this.c;
-        if (uc9Var.D()) {
-            return -3;
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return qo6.M0(2131744239, null);
         }
-        int i2 = this.a;
-        uc9Var.y(i2);
-        int F = uc9Var.P[i2].F(yi4Var, ze3Var, i, uc9Var.m0);
-        if (F == -3) {
-            uc9Var.z(i2);
+        if (this.a && i == e() - 1) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+            spannableStringBuilder.append((CharSequence) qo6.M0(2131744260, null));
+            hr2 hr2Var = new hr2(2131232591, 0);
+            hr2Var.K = 0.8f;
+            spannableStringBuilder.setSpan(hr2Var, 0, 1, 33);
+            return spannableStringBuilder;
         }
-        return F;
+        return ((gpb) this.b.c.h.get(i - 1)).b;
+    }
+
+    @Override
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

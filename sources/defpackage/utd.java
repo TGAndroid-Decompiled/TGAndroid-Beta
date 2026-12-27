@@ -1,16 +1,28 @@
 package defpackage;
+public final class utd implements bud {
+    public boolean a;
+    public final rx1 b;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class utd extends a3c {
-    public final z2c d;
-
-    public utd(z2c z2cVar, ng4[] ng4VarArr, boolean z, int i) {
-        super(ng4VarArr, z, i);
-        this.d = z2cVar;
+    public utd(rx1 rx1Var, boolean z) {
+        this.b = rx1Var;
+        this.a = z;
     }
 
     @Override
-    public final void c(vb5 vb5Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(vb5Var, taskCompletionSource);
+    public final void N0(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        px1 px1Var = this.b.Na;
+        px1Var.s(px1Var.f, px1Var.g, z, Boolean.valueOf(z2), false);
+    }
+
+    @Override
+    public final boolean a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean c0() {
+        return true;
     }
 }

@@ -1,81 +1,68 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-import org.telegram.tgnet.TLRPC;
-public final class xw3 implements r28 {
-    public final int a;
-    public final File b;
-    public qh7 c;
-    public final vw3 d;
-    public final ww3 e;
-    public final uw3 f;
+import java.util.Locale;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+public final class xw3 implements Runnable {
+    public final byte a;
+    public final cx3 b;
+    public final vh7 c;
 
-    public xw3(int i, crb crbVar, File file, vw3 vw3Var, ww3 ww3Var, uw3 uw3Var) {
-        this.a = i;
-        this.b = file;
-        this.d = vw3Var;
-        this.e = ww3Var;
-        this.f = uw3Var;
-        if (this.c != null) {
-            return;
-        }
-        v28.f(i).a(this, v28.c2);
-        v28.f(i).a(this, v28.d2);
-        v28.f(i).a(this, v28.e2);
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = 1;
-        tL_message.attachPath = file.getAbsolutePath();
-        this.c = new qh7(i, tL_message, null, false, false);
-        crbVar.s(new jq3(this, (byte) 4));
-    }
-
-    public final void a(boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        int i = this.a;
-        v28.f(i).n(this, v28.c2);
-        v28.f(i).n(this, v28.d2);
-        v28.f(i).n(this, v28.e2);
-        if (z) {
-            MediaController.x().c(this.c);
-        }
-        this.c = null;
+    public xw3(cx3 cx3Var, vh7 vh7Var, byte b) {
+        this.a = b;
+        this.b = cx3Var;
+        this.c = vh7Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.c2) {
-            qh7 qh7Var = (qh7) objArr[0];
-        } else if (i == v28.d2) {
-            if (((qh7) objArr[0]) == this.c) {
-                String str = (String) objArr[1];
-                ((Long) objArr[2]).getClass();
-                long longValue = ((Long) objArr[3]).longValue();
-                Float f = (Float) objArr[4];
-                f.getClass();
-                this.e.a(f);
-                if (longValue > 0) {
-                    this.d.run();
-                    VideoEncodingService videoEncodingService = VideoEncodingService.e;
-                    if (videoEncodingService != null) {
-                        videoEncodingService.stopSelf();
-                    }
-                    a(false);
+    public final void run() {
+        byte b = this.a;
+        vh7 vh7Var = this.c;
+        cx3 cx3Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLitePreparedStatement executeFast = cx3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
+                    executeFast.bindInteger(1, vh7Var.I0().dc_id);
+                    executeFast.bindLong(2, vh7Var.I0().id);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
                 }
-            }
-        } else if (i == v28.e2 && ((qh7) objArr[0]) == this.c) {
-            a(false);
-            try {
-                File file = this.b;
-                if (file != null) {
-                    file.delete();
+            case 1:
+                try {
+                    Locale locale = Locale.ENGLISH;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    int i = vh7Var.I0().dc_id;
+                    long j = vh7Var.I0().id;
+                    cx3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + currentTimeMillis + " WHERE hash = " + i + " AND id = " + j).stepThis().dispose();
+                    cx3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    mk4.g(e2, true);
+                    return;
                 }
-            } catch (Exception unused) {
-            }
-            this.f.run();
+            default:
+                try {
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(vh7Var.k.getObjectSize());
+                    vh7Var.k.serializeToStream(nativeByteBuffer);
+                    SQLitePreparedStatement executeFast2 = cx3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
+                    executeFast2.bindInteger(2, vh7Var.I0().dc_id);
+                    executeFast2.bindLong(3, vh7Var.I0().id);
+                    executeFast2.bindInteger(4, 0);
+                    executeFast2.bindLong(5, System.currentTimeMillis());
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    nativeByteBuffer.reuse();
+                    return;
+                } catch (Exception e3) {
+                    mk4.g(e3, true);
+                    return;
+                }
         }
     }
 }

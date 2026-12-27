@@ -1,41 +1,42 @@
 package defpackage;
 
-import android.text.style.URLSpan;
+import android.app.Activity;
 import android.view.View;
-import java.util.HashSet;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.ui.o;
-public final class ky extends URLSpan {
-    public final byte a;
-    public final ly b;
+public final class ky extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
+    public final boolean d;
 
-    public ky(ly lyVar, String str, byte b) {
-        super(str);
-        this.a = b;
-        this.b = lyVar;
+    public ky(o oVar, Activity activity, boolean z) {
+        super(activity);
+        int i;
+        this.d = z;
+        setTag(90);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        if (z) {
+            i = 2131746482;
+        } else {
+            i = 2131746483;
+        }
+        kl4.u(12.0f, i, 1, textView, null);
+        textView.setGravity(17);
+        textView.setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
+        addView(textView, tzg.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setGravity(19);
+        textView2.setPadding(an.M(18.0f), 0, an.M(18.0f), 0);
+        addView(textView2, tzg.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void onClick(View view) {
-        uv uvVar;
-        byte b = this.a;
-        ly lyVar = this.b;
-        switch (b) {
-            case 0:
-                o oVar = lyVar.c;
-                String url = getURL();
-                uj6 uj6Var = oVar.b;
-                ay ayVar = oVar.d;
-                HashSet hashSet = o.g1;
-                if (uj6Var == null) {
-                    uvVar = null;
-                } else {
-                    uvVar = new uv(oVar, ayVar, uj6Var);
-                }
-                oVar.O(url, null, uvVar);
-                return;
-            default:
-                lyVar.c.O(getURL(), null, null);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(44.0f), 1073741824));
     }
 }

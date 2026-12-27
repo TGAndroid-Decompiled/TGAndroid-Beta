@@ -1,18 +1,51 @@
 package defpackage;
-public final class h6b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public int j;
-    public final i6b k;
 
-    public h6b(i6b i6bVar) {
-        this.k = i6bVar;
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class h6b extends LinearLayout {
+    public boolean a() {
+        return this instanceof js6;
+    }
+
+    public boolean b() {
+        return this instanceof js6;
+    }
+
+    public boolean c(boolean z) {
+        return true;
+    }
+
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void updateColors() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

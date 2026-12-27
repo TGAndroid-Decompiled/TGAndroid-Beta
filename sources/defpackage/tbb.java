@@ -1,54 +1,34 @@
 package defpackage;
-public final class tbb implements q41 {
-    public final int[] a = new int[2];
-    public final yz0 b;
-    public final ndb c;
+public final class tbb implements Runnable {
+    public final byte a;
+    public final geb b;
+    public final rx1 c;
+    public final long d;
 
-    public tbb(ndb ndbVar, yz0 yz0Var) {
-        this.c = ndbVar;
-        this.b = yz0Var;
+    public tbb(geb gebVar, rx1 rx1Var, long j, byte b) {
+        this.a = b;
+        this.b = gebVar;
+        this.c = rx1Var;
+        this.d = j;
     }
 
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        yz0 yz0Var = this.b;
-        int[] iArr = this.a;
-        yz0Var.getLocationInWindow(iArr);
-        int i2 = iArr[1];
-        zbb zbbVar = this.c.S1;
-        zbbVar.getLocationInWindow(iArr);
-        return cn.M(4.0f) + (((yz0Var.getHeight() + i2) - yz0Var.getPaddingBottom()) - ((int) (zbbVar.b() + iArr[1])));
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(u51 u51Var) {
-    }
-
-    @Override
-    public final void g(u51 u51Var) {
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        rx1 rx1Var = this.c;
+        geb gebVar = this.b;
+        switch (b) {
+            case 0:
+                q51 I = x51.b0(rx1Var).I(2131624029, qo6.M0(2131749763, null), an.X2(qo6.a0(null, null, 2131749764, gebVar.r1(), dm3.s(j))));
+                I.u = true;
+                I.j();
+                return;
+            default:
+                q51 I2 = x51.b0(rx1Var).I(2131624029, qo6.M0(2131749763, null), an.X2(qo6.a0(null, null, 2131749764, gebVar.r1(), dm3.s(j))));
+                I2.u = true;
+                I2.j();
+                return;
+        }
     }
 }

@@ -1,36 +1,54 @@
 package defpackage;
+public final class cv7 implements kt7 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-import j$.util.Objects;
-public final class cv7 {
-    public final dlc a;
-    public final mlc b;
-    public final llc c;
-    public final dqc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public gx4 h;
+    public cv7(long j, long j2, long j3, long j4, long j5) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = j4;
+        this.e = j5;
+    }
 
-    public cv7(dlc dlcVar, mlc mlcVar, llc llcVar) {
-        boolean z;
-        dqc dqcVar;
-        this.a = dlcVar;
-        this.b = mlcVar;
-        this.c = llcVar;
-        int i = dlcVar.b;
-        gx4 gx4Var = dlcVar.g;
-        if (i == 2) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final cx4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.e = z;
-        this.f = Objects.equals(gx4Var.t, "application/x-itut-t35");
-        if ("audio/true-hd".equals(gx4Var.t)) {
-            dqcVar = new dqc();
-        } else {
-            dqcVar = null;
+        if (obj != null && cv7.class == obj.getClass()) {
+            cv7 cv7Var = (cv7) obj;
+            if (this.a == cv7Var.a && this.b == cv7Var.b && this.c == cv7Var.c && this.d == cv7Var.d && this.e == cv7Var.e) {
+                return true;
+            }
         }
-        this.d = dqcVar;
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = q0h.b(this.b);
+        int b2 = q0h.b(this.c);
+        int b3 = q0h.b(this.d);
+        return q0h.b(this.e) + ((b3 + ((b2 + ((b + ((q0h.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    }
+
+    @Override
+    public final void b(r67 r67Var) {
     }
 }

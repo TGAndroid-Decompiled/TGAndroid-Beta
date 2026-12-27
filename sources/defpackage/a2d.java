@@ -1,44 +1,98 @@
 package defpackage;
-public final class a2d {
-    public static final a2d d = new a2d(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
 
-    static {
-        String str = swc.a;
-        e = "0";
-        f = "1";
-        g = "3";
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_feed;
+public final class a2d extends TLMethod {
+    public int add_offset;
+    public int filter_id;
+    private int flags;
+    public long hash;
+    public int limit;
+    public h3c max_position;
+    public h3c min_position;
+    public h3c offset_position;
+    public boolean offset_to_max_read;
+    public TL_feed.FeedSourcesSettings settings;
 
-    public a2d(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof a2d) {
-            a2d a2dVar = (a2d) obj;
-            if (this.a == a2dVar.a && this.b == a2dVar.b && this.c == a2dVar.c) {
-                return true;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1250931436) {
+            if (i != -945711390) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
             }
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.messages = new ArrayList<>();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        return false;
+        return (tjc) TLObject.TLdeserialize("feed.FeedMessages", tLObject, inputSerializedData, i, z);
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    @Override
+    public final String getName() {
+        return "feed.getFeed";
     }
 
-    public a2d(int i, int i2) {
-        this(1.0f, i, i2);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        outputSerializedData.writeInt32(-1679650959);
+        int flag = TLObject.setFlag(this.flags, 8, this.offset_to_max_read);
+        this.flags = flag;
+        boolean z4 = false;
+        if (this.settings != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 16, z);
+        this.flags = flag2;
+        if (this.offset_position != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 1, z2);
+        this.flags = flag3;
+        if (this.max_position != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int flag4 = TLObject.setFlag(flag3, 2, z3);
+        this.flags = flag4;
+        if (this.min_position != null) {
+            z4 = true;
+        }
+        int flag5 = TLObject.setFlag(flag4, 4, z4);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt32(this.filter_id);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.settings.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.offset_position.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.max_position.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.min_position.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

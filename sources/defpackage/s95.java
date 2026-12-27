@@ -1,30 +1,58 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public final class s95 {
-    public static final s95 e = new s95(-1, -1, -1, -1);
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class s95 implements wa5, fa5 {
     public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public final t95 b;
 
-    public s95(int i, int i2, int i3, int i4) {
+    public s95(t95 t95Var, int i) {
+        this.b = t95Var;
         this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
     }
 
-    public final void a() {
-        int i = this.a;
-        if (i != -1) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            i1e.d();
+    @Override
+    public final int a() {
+        boolean e = kl4.e(this.a);
+        t95 t95Var = this.b;
+        if (e) {
+            return t95Var.s;
         }
-        int i2 = this.b;
-        if (i2 != -1) {
-            GLES20.glDeleteFramebuffers(1, new int[]{i2}, 0);
-            i1e.d();
+        return t95Var.q;
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
+    }
+
+    @Override
+    public final int f() {
+        boolean e = kl4.e(this.a);
+        t95 t95Var = this.b;
+        if (e) {
+            return t95Var.n;
         }
+        return t95Var.m;
+    }
+
+    @Override
+    public final int g() {
+        boolean e = kl4.e(this.a);
+        t95 t95Var = this.b;
+        if (e) {
+            return t95Var.r;
+        }
+        return t95Var.p;
+    }
+
+    @Override
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(f, f2, f3, f4, this.a, canvas);
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
     }
 }

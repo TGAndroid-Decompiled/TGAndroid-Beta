@@ -1,57 +1,32 @@
 package defpackage;
-public final class tlc {
-    public static final tlc b;
-    public static final String c;
-    public final x06 a;
 
-    static {
-        zv4 zv4Var = x06.b;
-        b = new tlc(zp9.e);
-        String str = swc.a;
-        c = "0";
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class tlc extends rlc {
+    public TLRPC.TL_chatInviteExported invite;
+    public TLRPC.TL_chatInviteExported new_invite;
+    public ArrayList<TLRPC.User> users;
+
+    @Override
+    public final String getName() {
+        return "messages.exportedChatInviteReplaced";
     }
 
-    public tlc(zp9 zp9Var) {
-        this.a = x06.q(zp9Var);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.new_invite = TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            x06 x06Var = this.a;
-            if (i2 >= x06Var.size()) {
-                return false;
-            }
-            slc slcVar = (slc) x06Var.get(i2);
-            boolean[] zArr = slcVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    break;
-                } else if (zArr[i3]) {
-                    if (slcVar.b.c == i) {
-                        return true;
-                    }
-                } else {
-                    i3++;
-                }
-            }
-            i2++;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && tlc.class == obj.getClass()) {
-            return this.a.equals(((tlc) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(572915951);
+        this.invite.serializeToStream(outputSerializedData);
+        this.new_invite.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

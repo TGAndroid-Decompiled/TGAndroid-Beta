@@ -1,50 +1,17 @@
 package defpackage;
+public final class h8g implements t68 {
+    public static final h8g a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class h8g extends AbstractList implements RandomAccess, v6g {
-    public final t6g a;
-
-    public h8g(t6g t6gVar) {
-        this.a = t6gVar;
+    static {
+        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
     @Override
-    public final Object b(int i) {
-        return this.a.b.get(i);
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new n3e(this);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new mqe(this, i);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final v6g zzd() {
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

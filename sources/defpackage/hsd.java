@@ -1,29 +1,33 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class hsd extends dsd {
-    public final TaskCompletionSource h;
-    public final dsd n;
-    public final sqd r;
+import android.animation.ValueAnimator;
+public final class hsd implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final jsd b;
 
-    public hsd(sqd sqdVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, dsd dsdVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = dsdVar;
-        this.r = sqdVar;
+    public hsd(jsd jsdVar, byte b) {
+        this.a = b;
+        this.b = jsdVar;
     }
 
     @Override
-    public final void b() {
-        synchronized (this.r.f) {
-            sqd sqdVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            sqdVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new f5b(sqdVar, taskCompletionSource, (byte) 10));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
-            }
-            sqd.b(this.r, this.n);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jsd jsdVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jsdVar.a.setStyleMorphProgress(floatValue);
+                jsdVar.x = floatValue;
+                jsdVar.requestLayout();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jsdVar.s = floatValue2;
+                jsdVar.x = floatValue2;
+                jsdVar.requestLayout();
+                jsdVar.invalidate();
+                return;
         }
     }
 }

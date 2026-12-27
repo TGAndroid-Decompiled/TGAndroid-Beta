@@ -1,14 +1,25 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class eja extends EditTextBoldCursor {
+import android.content.Context;
+public final class eja extends bmb {
+    public final hia K3;
+
+    public eja(hia hiaVar, Context context, int i, krd krdVar) {
+        super(i, krdVar, context);
+        this.K3 = hiaVar;
+    }
+
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && !cn.I3(this)) {
-            clearFocus();
-            requestFocus();
+    public final boolean K1() {
+        if (!il6.e(16388) && this.K3.J.d0 != 4) {
+            return false;
         }
-        return super.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override
+    public final void Q1(int i) {
+        super.Q1(i);
+        this.K3.d(false);
     }
 }

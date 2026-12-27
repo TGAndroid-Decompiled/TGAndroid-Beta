@@ -1,57 +1,42 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.RandomAccessFile;
-public abstract class y20 {
-    public String a;
-    public long b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public short g;
-    public String h;
-    public String i;
-    public short j;
-    public short k;
-    public String l;
-    public String m;
-    public String n;
-    public Bitmap o;
-    public Bitmap p;
-    public File q;
+import java.util.ArrayList;
+public final class y20 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public static y20 a(File file) {
-        byte b;
-        try {
-            byte[] bArr = new byte[12];
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-            randomAccessFile.readFully(bArr, 0, 8);
-            randomAccessFile.close();
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
-            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
-                return new vv6(bufferedInputStream);
-            }
-            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
-                aa8 aa8Var = new aa8(file);
-                if (!aa8Var.s) {
-                    return aa8Var;
+    public y20(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    private final void a() {
+        y50 y50Var = (y50) this.b;
+        File file = (File) this.c;
+        synchronized (y50Var.m) {
+            int i = 0;
+            while (true) {
+                int size = y50Var.m.size();
+                ArrayList arrayList = y50Var.m;
+                if (i < size) {
+                    File file2 = (File) arrayList.get(i);
+                    if ((file == null || !file.equals(file2)) && file2.exists() && !file2.delete()) {
+                        g50 g50Var = y50Var.h;
+                        g50Var.b("temporary file deletion failed: " + file2.getName());
+                    }
+                    i++;
+                } else {
+                    arrayList.clear();
                 }
-                return null;
-            } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
-                aa8 aa8Var2 = new aa8(file);
-                if (!aa8Var2.s) {
-                    return aa8Var2;
-                }
-                return null;
-            } else {
-                return new fw6(bufferedInputStream, file.length());
             }
-        } catch (Exception unused) {
-            return null;
         }
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y20.run():void");
     }
 }

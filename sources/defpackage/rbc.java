@@ -1,103 +1,54 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
-public final class rbc {
-    public final io a;
-    public final int b;
-    public final short[] d;
-    public short e;
-    public final MediaExtractor f;
-    public final MediaFormat g;
-    public final long h;
-    public final FfmpegAudioWaveformLoader k;
-    public final acc l;
-    public int c = 0;
-    public final Object i = new Object();
-    public boolean j = false;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rbc extends x9c {
+    public TLRPC.DraftMessage draft;
+    private int flags;
+    public TLRPC.Peer peer;
+    public TLRPC.Peer saved_peer_id;
+    public int top_msg_id;
 
-    public rbc(acc accVar, String str, int i) {
-        long j;
-        this.l = accVar;
-        this.a = new io(accVar, 0L, 600L, k93.h);
-        int i2 = 0;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.f = mediaExtractor;
-        String str2 = null;
-        try {
-            mediaExtractor.setDataSource(str);
-            int trackCount = mediaExtractor.getTrackCount();
-            while (true) {
-                if (i2 < trackCount) {
-                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
-                    str2 = trackFormat.getString("mime");
-                    if (str2 != null && str2.startsWith("audio/")) {
-                        this.f.selectTrack(i2);
-                        this.g = trackFormat;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-            MediaFormat mediaFormat = this.g;
-            if (mediaFormat != null) {
-                this.h = mediaFormat.getLong("durationUs") / 1000000;
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
+    @Override
+    public final String getName() {
+        return "updateDraftMessage";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.top_msg_id = inputSerializedData.readInt32(z);
         }
-        tbc tbcVar = accVar.h;
-        if (tbcVar != null) {
-            j = tbcVar.e;
-        } else if (!accVar.s.isEmpty()) {
-            j = accVar.getBaseDuration();
-        } else if (accVar.I) {
-            j = accVar.L;
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.draft = TLRPC.DraftMessage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-302247650);
+        int i = this.flags;
+        if (this.saved_peer_id != null) {
+            z = true;
         } else {
-            j = this.h * 1000;
+            z = false;
         }
-        int min = Math.min(Math.round(((((float) (this.h * 1000)) / ((float) Math.min(j, accVar.getMaxScrollDuration()))) * i) / Math.round(cn.O(3.3333f))), 4000);
-        this.b = min;
-        this.d = new short[min];
-        if (this.h > 0 && this.g != null) {
-            if (!"audio/mpeg".equals(str2) && !"audio/mp3".equals(str2) && !"audio/mp4a".equals(str2) && !"audio/mp4a-latm".equals(str2)) {
-                Utilities.h.b(new tsb(this, (byte) 23));
-            } else {
-                this.k = new FfmpegAudioWaveformLoader(str, min, new aib(this, (byte) 7));
-            }
+        int flag = TLObject.setFlag(i, 2, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
         }
-    }
-
-    public final void a() {
-        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
-        if (ffmpegAudioWaveformLoader != null) {
-            ffmpegAudioWaveformLoader.destroy();
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
         }
-        Utilities.h.a(new tsb(this, (byte) 23));
-        synchronized (this.i) {
-            this.j = true;
-        }
-    }
-
-    public final void b(short[] sArr, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = this.c + i2;
-            short[] sArr2 = this.d;
-            if (i3 >= sArr2.length) {
-                break;
-            }
-            sArr2[i3] = sArr[i2];
-            short s = this.e;
-            short s2 = sArr[i2];
-            if (s < s2) {
-                this.e = s2;
-            }
-        }
-        this.c += i;
-        this.l.invalidate();
+        this.draft.serializeToStream(outputSerializedData);
     }
 }

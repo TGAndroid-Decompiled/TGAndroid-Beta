@@ -1,50 +1,70 @@
 package defpackage;
-public final class vef implements jlf {
-    public static final vef b = new vef((byte) 0);
-    public final byte a;
 
-    public vef(byte b2) {
-        this.a = b2;
-    }
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
+public final class vef extends cef {
+    public final lnd b;
+    public final TaskCompletionSource c;
+    public final mlb d;
 
-    @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return sef.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public vef(int i, lnd lndVar, TaskCompletionSource taskCompletionSource, mlb mlbVar) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = lndVar;
+        this.d = mlbVar;
+        if (i == 2 && lndVar.b) {
+            po6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
         }
     }
 
     @Override
-    public final wnf zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!sef.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (wnf) sef.f(cls.asSubclass(sef.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public final void a(Status status) {
+        this.c.trySetException(this.d.e(status));
+    }
+
+    @Override
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
+    }
+
+    @Override
+    public final void c(l8b l8bVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        TaskCompletionSource taskCompletionSource = this.c;
+        ((Map) l8bVar.c).put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new x5b(l8bVar, taskCompletionSource));
+    }
+
+    @Override
+    public final void d(udf udfVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(udfVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(xef.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
         }
+    }
+
+    @Override
+    public final ig4[] f(udf udfVar) {
+        return this.b.a;
+    }
+
+    @Override
+    public final boolean g(udf udfVar) {
+        return this.b.b;
+    }
+
+    @Override
+    public final int h(udf udfVar) {
+        return this.b.c;
     }
 }

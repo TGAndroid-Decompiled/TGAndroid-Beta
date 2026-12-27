@@ -1,45 +1,55 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PopupNotificationActivity;
-public final class ez8 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final PopupNotificationActivity b;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class ez8 extends wf2 {
+    public final byte Ke;
+    public final int Le;
+    public final int Me;
 
-    public ez8(PopupNotificationActivity popupNotificationActivity, byte b) {
-        this.a = b;
-        this.b = popupNotificationActivity;
+    public ez8(Context context, int i, krd krdVar, int i2, int i3, byte b) {
+        super(context, i, false, null, krdVar);
+        this.Ke = b;
+        this.Le = i2;
+        this.Me = i3;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        PopupNotificationActivity popupNotificationActivity = this.b;
-        switch (b) {
+    public final void l1(Canvas canvas) {
+        switch (this.Ke) {
             case 0:
-                FrameLayout frameLayout = popupNotificationActivity.f;
-                if (frameLayout != null) {
-                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                int E = k09.E(48.0f, a.getCurrentActionBarHeight(), 2);
-                FrameLayout frameLayout2 = popupNotificationActivity.f;
-                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), E, popupNotificationActivity.f.getPaddingRight(), E);
-                return true;
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.l1(canvas);
+                return;
             default:
-                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (!popupNotificationActivity.c() && !popupNotificationActivity.b0) {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
-                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
-                    marginLayoutParams.bottomMargin = cn.M(48.0f);
-                    marginLayoutParams.width = -1;
-                    marginLayoutParams.height = -1;
-                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
-                    popupNotificationActivity.a(0);
-                }
-                return true;
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.l1(canvas);
+                return;
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.Ke) {
+            case 0:
+                setMeasuredDimension(this.Le, this.Me);
+                return;
+            default:
+                setMeasuredDimension(this.Le, this.Me);
+                return;
+        }
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        byte b = this.Ke;
+    }
+
+    private final void A4(boolean z) {
+    }
+
+    private final void B4(boolean z) {
     }
 }

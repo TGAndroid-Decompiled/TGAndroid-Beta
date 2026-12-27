@@ -1,14 +1,23 @@
 package defpackage;
-public final class b8c {
-    public final int a;
-    public final int b;
-    public final byte c;
-    public final float d;
 
-    public b8c(int i, int i2, float f, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class b8c extends a8c {
+    public String email;
+
+    @Override
+    public final String getName() {
+        return "securePlainEmail";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.email = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(569137759);
+        outputSerializedData.writeString(this.email);
     }
 }

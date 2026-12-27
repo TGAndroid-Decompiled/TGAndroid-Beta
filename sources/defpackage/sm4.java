@@ -1,73 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class sm4 extends FrameLayout implements w6c {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class sm4 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public sm4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(d7c.v0(null, d7c.xi, false));
-    }
-
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
+    public sm4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - cn.Y1(this.d, 0, cn.M(4.0f)), getMeasuredHeight());
-        a(cn.M(8.0f), cn.Y1(this.d, 0, cn.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + cn.Y1(this.d, 0, cn.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(cn.Y1(this.d, 0, cn.M(8.0f)), cn.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(d7c.v0(null, d7c.xi, false));
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                an.x1(editTextBoldCursor);
+                return;
+            case 1:
+                an.x1(editTextBoldCursor);
+                return;
+            case 2:
+                an.x1(editTextBoldCursor);
+                return;
+            default:
+                an.x1(editTextBoldCursor);
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

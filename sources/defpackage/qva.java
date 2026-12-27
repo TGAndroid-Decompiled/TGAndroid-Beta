@@ -1,39 +1,59 @@
 package defpackage;
+public final class qva extends sva {
+    public final byte f;
+    public final pva g;
+    public final tva h;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qva implements as3 {
-    public final jwa a;
-
-    public qva(jwa jwaVar) {
-        this.a = jwaVar;
+    public qva(tva tvaVar, pva pvaVar, byte b) {
+        this.f = b;
+        this.h = tvaVar;
+        this.g = pvaVar;
     }
 
     @Override
-    public final void a(jv6 jv6Var, ArrayList arrayList) {
-        int i = 0;
-        while (i < arrayList.size()) {
-            TLObject tLObject = ((bs3) arrayList.get(i)).a;
-            if ((tLObject instanceof TLRPC.Chat) && !fh2.B((TLRPC.Chat) tLObject)) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+    public final void a() {
+        byte b = this.f;
+        tva tvaVar = this.h;
+        switch (b) {
+            case 0:
+                kva kvaVar = tvaVar.h;
+                float f = kvaVar.i;
+                float f2 = kvaVar.j;
+                this.d = f;
+                this.e = f2;
+                return;
+            default:
+                kva kvaVar2 = tvaVar.h;
+                float f3 = kvaVar2.d;
+                float f4 = kvaVar2.e;
+                this.d = f3;
+                this.e = f4;
+                return;
         }
-        jwa jwaVar = this.a;
-        jwaVar.y2 = arrayList;
-        for (int i2 = 0; i2 < jwaVar.y2.size(); i2++) {
-            bs3 bs3Var = (bs3) jwaVar.y2.get(i2);
-            TLObject tLObject2 = bs3Var.a;
-            if (tLObject2 instanceof TLRPC.User) {
-                cq7.w1(jwaVar.a).o4((TLRPC.User) bs3Var.a, true, false);
-            } else if (tLObject2 instanceof TLRPC.Chat) {
-                cq7.w1(jwaVar.a).g4((TLRPC.Chat) bs3Var.a, true);
-            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
-                cq7.w1(jwaVar.a).l4((TLRPC.EncryptedChat) bs3Var.a, true);
-            }
+    }
+
+    @Override
+    public final void b(float f, float f2) {
+        byte b = this.f;
+        pva pvaVar = this.g;
+        tva tvaVar = this.h;
+        switch (b) {
+            case 0:
+                kva kvaVar = tvaVar.h;
+                kvaVar.i = f;
+                kvaVar.j = f2;
+                this.d = f;
+                this.e = f2;
+                pvaVar.a();
+                return;
+            default:
+                kva kvaVar2 = tvaVar.h;
+                kvaVar2.d = f;
+                kvaVar2.e = f2;
+                this.d = f;
+                this.e = f2;
+                pvaVar.a();
+                return;
         }
-        jwaVar.G1.f();
     }
 }

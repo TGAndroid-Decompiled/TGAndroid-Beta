@@ -1,9 +1,20 @@
 package defpackage;
-public final class x36 extends mld {
-    public final int b;
+public final class x36 implements aa6 {
+    public static final x36 a = new Object();
+    public static final p39 b = new p39("kotlin.Int", o39.d);
 
-    public x36(int i) {
-        super(20, "The end of the stream has been reached unexpectedly.");
-        this.b = i;
+    @Override
+    public final void b(s50 s50Var, Object obj) {
+        s50Var.d(((Number) obj).intValue());
+    }
+
+    @Override
+    public final Object c(bsh bshVar) {
+        return Integer.valueOf(bshVar.d());
+    }
+
+    @Override
+    public final xqa d() {
+        return b;
     }
 }

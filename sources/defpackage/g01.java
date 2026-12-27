@@ -1,77 +1,54 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.DrawableWrapper;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class g01 extends DrawableWrapper {
-    public final byte a = 0;
-    public Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
+public final class g01 extends View implements hrd {
+    public final i01 a;
 
-    public g01(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, k3a k3aVar) {
-        super(k3aVar);
-        this.b = scrollSlidingTextTabStrip;
+    public g01(i01 i01Var, Context context) {
+        super(context);
+        this.a = i01Var;
     }
 
     @Override
-    public final ColorFilter getColorFilter() {
-        switch (this.a) {
-            case 0:
-                return (ColorFilter) this.b;
-            default:
-                return super.getColorFilter();
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
     }
 
     @Override
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                if (((ScrollSlidingTextTabStrip) this.b).p0) {
-                    rect.set(0, 0, 0, 0);
-                    return false;
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.n);
+        setTranslationY(an.n);
+    }
+
+    @Override
+    public final void updateColors() {
+        i01 i01Var = this.a;
+        Paint paint = i01Var.d;
+        try {
+            u01 u01Var = i01Var.a;
+            if (u01Var != null) {
+                boolean z = false;
+                int e = u01Var.e(ord.v0(null, ord.U6, false));
+                if (paint.getColor() != e) {
+                    paint.setColor(e);
+                    invalidate();
+                    an.t3(i01Var, e, true, null);
+                    if (an.B(e) >= 0.721f) {
+                        z = true;
+                    }
+                    an.n3(i01Var, z);
                 }
-                rect.set(cn.M(4.0f), cn.M(4.0f), cn.M(4.0f), cn.M(4.0f));
-                return true;
-            default:
-                return super.getPadding(rect);
+            }
+        } catch (Exception e2) {
+            mk4.g(e2, true);
         }
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = getDrawable();
-                if (drawable != null) {
-                    int height = rect.height();
-                    int i = ScrollSlidingTextTabStrip.t0;
-                    int d = ((ScrollSlidingTextTabStrip) this.b).d(height);
-                    drawable.setBounds(cn.M(4.0f) + rect.left, rect.top + d, rect.right - cn.M(4.0f), rect.bottom - d);
-                    return;
-                }
-                return;
-            default:
-                super.onBoundsChange(rect);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                this.b = colorFilter;
-                super.setColorFilter(colorFilter);
-                return;
-            default:
-                super.setColorFilter(colorFilter);
-                return;
-        }
-    }
-
-    public g01(Drawable drawable) {
-        super(drawable);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

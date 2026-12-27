@@ -1,220 +1,64 @@
 package defpackage;
-public abstract class cd4 extends qj0 {
-    public long N;
-    public u9a O;
-    public xf3 P;
-    public boolean Q;
-    public gx4 R;
-    public gx4 S;
-    public final nl2 T;
-    public final mz U;
-    public final ze3 V;
-    public boolean W;
-    public boolean X;
-    public boolean Y;
 
-    public cd4(int i, nl2 nl2Var, mz mzVar) {
-        super(i);
-        this.T = nl2Var;
-        this.U = mzVar;
-        this.V = new ze3(0, 0);
+import android.os.Bundle;
+public final class cd4 extends Exception {
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final cx4 h;
+    public final int n;
+    public final xc7 r;
+    public final boolean s;
+
+    static {
+        String str = ghe.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        H = "3";
+        I = "4";
+        J = "5";
     }
 
-    @Override
-    public final void B(long j, long j2) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        try {
-            if (this.W && !this.Q && S()) {
-                if (this.P != null) {
-                    do {
-                        if (K()) {
-                            z2 = L();
-                        } else {
-                            z2 = false;
-                        }
-                        xf3 xf3Var = this.P;
-                        ze3 ze3Var = this.V;
-                        if (!xf3Var.f(ze3Var) || !R(ze3Var)) {
-                            z3 = false;
-                        } else {
-                            if (!T(ze3Var)) {
-                                N(ze3Var);
-                                this.P.h(ze3Var);
-                            }
-                            z3 = true;
-                        }
-                    } while (z2 | z3);
-                } else if (K()) {
-                    do {
-                        ze3 b = this.O.b();
-                        if (b != null) {
-                            if (!this.Y) {
-                                if (R(b)) {
-                                    if (T(b)) {
-                                        z = true;
-                                        continue;
-                                    } else {
-                                        this.Y = true;
-                                    }
-                                }
-                            }
-                            boolean isEndOfStream = b.isEndOfStream();
-                            if (this.O.g()) {
-                                this.Y = false;
-                                this.Q = isEndOfStream;
-                                z = !isEndOfStream;
-                                continue;
-                            }
-                        }
-                        z = false;
-                        continue;
-                    } while (z);
-                }
-            }
-        } catch (ve4 e) {
-            this.W = false;
-            this.U.a(e);
-        }
+    public cd4(int r14, java.lang.Throwable r15, int r16, java.lang.String r17, int r18, defpackage.cx4 r19, int r20, defpackage.xc7 r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd4.<init>(int, java.lang.Throwable, int, java.lang.String, int, cx4, int, xc7, boolean):void");
     }
 
-    @Override
-    public final int G(gx4 gx4Var) {
-        int i;
-        if (lt7.h(gx4Var.t) == this.b) {
-            i = 4;
-        } else {
-            i = 0;
-        }
-        return hd9.b(i, 0, 0, 0);
+    public final cd4 a(xc7 xc7Var) {
+        String message = getMessage();
+        String str = ghe.a;
+        return new cd4(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, xc7Var, this.b, this.s);
     }
 
-    public final boolean K() {
-        if (this.O != null) {
-            return true;
-        }
-        gx4 gx4Var = this.S;
-        if (gx4Var == null) {
-            if (this.P != null && cpf.b(this.R.t) == 1) {
-                xf3 xf3Var = this.P;
-                xf3Var.g(false);
-                gx4 gx4Var2 = xf3Var.j;
-                if (gx4Var2 != null) {
-                    gx4Var = Q(gx4Var2);
-                    this.S = gx4Var;
-                }
-                return false;
-            }
-            gx4Var = Q(this.R);
-            this.S = gx4Var;
-        }
-        u9a d = this.U.d(gx4Var);
-        if (d != null) {
-            this.O = d;
-            return true;
-        }
-        return false;
+    public cd4(String str, Throwable th, int i, int i2, String str2, int i3, cx4 cx4Var, int i4, xc7 xc7Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        boolean z2 = false;
+        i4h.f(!z || i2 == 1);
+        i4h.f((th != null || i2 == 3) ? true : z2);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = cx4Var;
+        this.n = i4;
+        this.r = xc7Var;
+        this.s = z;
     }
 
-    public abstract boolean L();
-
-    public abstract void M(gx4 gx4Var);
-
-    public final boolean R(ze3 ze3Var) {
-        yi4 yi4Var = this.c;
-        yi4Var.k();
-        int A = A(yi4Var, ze3Var, 0);
-        if (A != -5) {
-            if (A != -4) {
-                return false;
-            }
-            ze3Var.c();
-            if (!ze3Var.isEndOfStream()) {
-                this.T.L(this.b, ze3Var.e);
-                return true;
-            }
-            return true;
-        }
-        qac.g("Format changes are not supported.");
-        return false;
-    }
-
-    public final boolean S() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd4.S():boolean");
-    }
-
-    public boolean T(ze3 ze3Var) {
-        if (!ze3Var.isEndOfStream()) {
-            long j = ze3Var.e - this.N;
-            ze3Var.e = j;
-            if (this.P != null && j < 0) {
-                ze3Var.clear();
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public boolean U(gx4 gx4Var) {
-        return false;
-    }
-
-    @Override
-    public final tz6 h() {
-        return this.T;
-    }
-
-    @Override
-    public final boolean l() {
-        return this.Q;
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final void q(boolean z, boolean z2) {
-        this.T.L(this.b, 0L);
-    }
-
-    @Override
-    public final void v() {
-        xf3 xf3Var = this.P;
-        if (xf3Var != null) {
-            xf3Var.i();
-        }
-    }
-
-    @Override
-    public final void w() {
-        this.W = true;
-    }
-
-    @Override
-    public final void x() {
-        this.W = false;
-    }
-
-    @Override
-    public final void y(gx4[] gx4VarArr, long j, long j2, qc7 qc7Var) {
-        this.N = j;
-    }
-
-    public void N(ze3 ze3Var) {
-    }
-
-    public void O(gx4 gx4Var) {
-    }
-
-    public gx4 P(gx4 gx4Var) {
-        return gx4Var;
-    }
-
-    public gx4 Q(gx4 gx4Var) {
-        return gx4Var;
+    public cd4(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
     }
 }

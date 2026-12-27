@@ -1,34 +1,27 @@
 package defpackage;
 
-import org.telegram.utils.twidget.z;
-public final class lnd implements Runnable {
-    public final byte a;
-    public final mnd b;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class lnd {
+    public final ig4[] a;
+    public final boolean b;
+    public final char c;
 
-    public lnd(mnd mndVar, byte b) {
-        this.a = b;
-        this.b = mndVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        mnd mndVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = mndVar.e;
-                if (zVar != null) {
-                    zVar.f(mndVar.w);
-                    return;
-                }
-                return;
-            default:
-                z zVar2 = mndVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(mndVar.w);
-                    return;
-                }
-                return;
+    public lnd(ig4[] ig4VarArr, boolean z, int i) {
+        this.a = ig4VarArr;
+        boolean z2 = false;
+        if (ig4VarArr != null && z) {
+            z2 = true;
         }
+        this.b = z2;
+        this.c = i;
     }
+
+    public static knd b() {
+        ?? obj = new Object();
+        obj.b = true;
+        obj.d = (char) 0;
+        return obj;
+    }
+
+    public abstract void c(sb5 sb5Var, TaskCompletionSource taskCompletionSource);
 }

@@ -1,26 +1,41 @@
 package defpackage;
 
-import android.view.View;
-public final class wba implements View.OnClickListener {
-    public final byte a;
-    public final bca b;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class wba extends yba {
+    public final TLRPC.User b;
 
-    public wba(bca bcaVar, byte b) {
-        this.a = b;
-        this.b = bcaVar;
+    public wba(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        bca bcaVar = this.b;
-        switch (b) {
-            case 0:
-                bcaVar.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
-            default:
-                bcaVar.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
+    public final String b() {
+        return zfe.r(this.b);
+    }
+
+    @Override
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id == mfe.h(mfe.w0).e()) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", user.id);
+            bundle.putBoolean("my_profile", true);
+            eVar.presentFragment(new ProfileActivity(bundle, null));
+            return;
         }
+        eVar.presentFragment(ProfileActivity.m3(user.id));
+    }
+
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        je0 je0Var = new je0((krd) null);
+        TLRPC.User user = this.b;
+        je0Var.q(user);
+        imageReceiver.T(user, je0Var, null);
     }
 }

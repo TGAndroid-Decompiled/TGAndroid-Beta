@@ -1,57 +1,43 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class s18 implements Runnable {
+import java.util.HashSet;
+public final class s18 implements qhe {
     public final byte a;
-    public final u18 b;
+    public final w18 b;
 
-    public s18(u18 u18Var, byte b) {
+    public s18(w18 w18Var, byte b) {
         this.a = b;
-        this.b = u18Var;
+        this.b = w18Var;
     }
 
     @Override
-    public final void run() {
-        int i;
+    public final void a(Object obj) {
         byte b = this.a;
-        u18 u18Var = this.b;
+        w18 w18Var = this.b;
         switch (b) {
             case 0:
-                u18Var.f = null;
-                Utilities.e.b(new t18(u18Var, new ArrayList(u18Var.b.entrySet()), (byte) 0));
+                w18Var.n0((HashSet) obj);
+                return;
+            case 1:
+                w18Var.t0((String) obj);
+                return;
+            case 2:
+                int parseInt = Integer.parseInt((String) obj);
+                HashSet hashSet = w18Var.s;
+                if (!hashSet.remove(Integer.valueOf(parseInt))) {
+                    hashSet.add(Integer.valueOf(parseInt));
+                }
+                w18Var.l0();
+                return;
+            case 3:
+                w18Var.o0((String) obj);
+                return;
+            case 4:
+                w18Var.p0((String) obj);
                 return;
             default:
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                try {
-                    File a = u18Var.a();
-                    if (a.exists()) {
-                        SerializedData serializedData = new SerializedData(a);
-                        if (serializedData.readInt32(false) == 1) {
-                            i = serializedData.readInt32(false);
-                        } else {
-                            i = 0;
-                        }
-                        for (int i2 = 0; i2 < i; i2++) {
-                            String readString = serializedData.readString(false);
-                            ?? obj = new Object();
-                            obj.a = serializedData.readString(false);
-                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                            obj.b = TLdeserialize;
-                            if (readString != null && TLdeserialize != null) {
-                                linkedHashMap.put(readString, obj);
-                            }
-                        }
-                        serializedData.cleanup();
-                    }
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                }
-                cn.g3(new t18(u18Var, linkedHashMap, (byte) 1));
+                w18Var.f = true;
+                w18Var.L = ((Integer) obj).intValue();
                 return;
         }
     }

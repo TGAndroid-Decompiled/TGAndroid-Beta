@@ -1,14 +1,28 @@
 package defpackage;
-public interface rzc {
-    void W();
 
-    void c(jzc jzcVar);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rzc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public boolean enabled;
 
-    void e0();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    }
 
-    void g(int i, int i2);
+    @Override
+    public final String getName() {
+        return "channels.toggleJoinToSend";
+    }
 
-    void i(long j, boolean z);
-
-    void k(float f);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-456419968);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
+    }
 }

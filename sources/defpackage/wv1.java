@@ -1,48 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class wv1 implements Runnable {
-    public final byte a;
-    public final qh7 b;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class wv1 extends ViewOutlineProvider {
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public wv1(epa epaVar, qh7 qh7Var) {
-        this.a = (byte) 2;
-        this.b = qh7Var;
+    public wv1(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
     @Override
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        qh7 qh7Var = this.b;
-        switch (b) {
-            case 0:
-                qh7Var.q = false;
-                return;
-            case 1:
-                jmc.f(qh7Var);
-                return;
-            case 2:
-                if (qh7Var != null && (message = qh7Var.k) != null) {
-                    message.reqId = 0;
-                    return;
-                }
-                return;
-            case 3:
-                i70 i70Var = (i70) d7c.Y4.remove(qh7Var);
-                if (i70Var != null) {
-                    i70Var.i = null;
-                    return;
-                }
-                return;
-            default:
-                v28.f(qh7Var.K1).k(118, qh7Var);
-                return;
-        }
-    }
-
-    public wv1(qh7 qh7Var, byte b) {
-        this.a = b;
-        this.b = qh7Var;
+    public final void getOutline(View view, Outline outline) {
+        float f = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
+        outline.setAlpha(0.28f);
     }
 }

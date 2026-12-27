@@ -1,23 +1,27 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class uja extends g51 {
-    public int c;
+import android.os.Build;
+public final class uja implements ba5, aa5 {
+    public final vja a;
+
+    public uja(vja vjaVar) {
+        this.a = vjaVar;
+    }
 
     @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(d7c.qj);
-            yg0 yg0Var = this.a;
-            if (yg0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                yg0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
+    public final int c() {
+        return ord.u0(ord.X5, this.a.K0);
+    }
+
+    @Override
+    public final void r(int i) {
+        vja vjaVar = this.a;
+        kx3 kx3Var = vjaVar.f2;
+        if (Build.VERSION.SDK_INT >= 31 && kx3Var != null) {
+            if (e1g.a(i, 4)) {
+                kx3Var.h(vjaVar.Y0.e());
             }
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+            kx3Var.e(vjaVar.h2, vjaVar.b.getWidth(), vjaVar.b.getHeight());
         }
     }
 }

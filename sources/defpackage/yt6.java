@@ -1,29 +1,31 @@
 package defpackage;
-public final class yt6 implements Runnable {
-    public final byte a;
-    public final fu6 b;
-    public final int c;
 
-    public yt6(fu6 fu6Var, int i, byte b) {
+import android.content.DialogInterface;
+public final class yt6 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final cu6 b;
+
+    public yt6(cu6 cu6Var, byte b) {
         this.a = b;
-        this.b = fu6Var;
-        this.c = i;
+        this.b = cu6Var;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        int i = this.c;
-        fu6 fu6Var = this.b;
+        cu6 cu6Var = this.b;
         switch (b) {
             case 0:
-                cn.g3(new yt6(fu6Var, i, (byte) 1));
+                cu6Var.y0.finishFragment();
                 return;
             case 1:
-                fu6Var.z(i);
+                cu6Var.y0.finishFragment();
+                return;
+            case 2:
+                cu6Var.y0.finishFragment();
                 return;
             default:
-                fu6Var.f.f[i].E(1.0f);
+                cu6Var.y0.finishFragment();
                 return;
         }
     }

@@ -21,10 +21,10 @@ public final class z extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        wx1 wx1Var = this.a.n4;
-        if (wx1Var != null) {
-            wx1Var.o6();
-            UndoView undoView = wx1Var.R3;
+        rx1 rx1Var = this.a.n4;
+        if (rx1Var != null) {
+            rx1Var.o6();
+            UndoView undoView = rx1Var.R3;
             if (undoView != null && undoView.getVisibility() == 0) {
                 canvas.save();
                 View view = (View) undoView.getParent();
@@ -55,13 +55,13 @@ public final class z extends FrameLayout {
                 photoViewer.U.e(false);
             }
             if (photoViewer.L0()) {
-                photoViewer.A(true);
+                photoViewer.y(true);
                 return false;
-            } else if (n13.e().E) {
-                n13.e().c();
+            } else if (h13.e().E) {
+                h13.e().c();
                 return false;
             } else {
-                PhotoViewer.r0().C(true, false);
+                PhotoViewer.s0().B(true, false);
                 return true;
             }
         }
@@ -139,7 +139,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.R0;
             if (checkBox != null) {
-                checkBox.post(new uo8(this, (byte) 13));
+                checkBox.post(new vp8(this, (byte) 11));
             }
         }
         if (photoViewer.W5) {
@@ -153,12 +153,12 @@ public final class z extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         PhotoViewer photoViewer = this.a;
-        if (!photoViewer.s && cn.y) {
-            int i3 = cn.q.y;
+        if (!photoViewer.s && an.y) {
+            int i3 = an.q.y;
             if (size2 > i3) {
                 size2 = i3;
             }
-            size2 += cn.m;
+            size2 += an.m;
         }
         setMeasuredDimension(size, size2);
         int i4 = size2 - photoViewer.w2.bottom;

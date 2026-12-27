@@ -1,18 +1,19 @@
 package defpackage;
-public final class zc9 extends ad9 implements ea6, o15 {
-    public final void c() {
-        ((zc9) getReflected()).c();
+public final class zc9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public zc9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final ba6 computeReflected() {
-        ip9.a.getClass();
-        return this;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        c();
-        throw null;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc9.run():void");
     }
 }

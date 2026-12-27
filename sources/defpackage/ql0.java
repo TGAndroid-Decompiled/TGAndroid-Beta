@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.app.KeyguardManager;
-import android.content.Intent;
+import android.hardware.biometrics.BiometricPrompt;
 public abstract class ql0 {
-    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
-        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
     }
 }

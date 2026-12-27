@@ -1,12 +1,15 @@
 package defpackage;
+public final class me7 extends dr {
+    public final ue7 h;
 
-import org.telegram.tgnet.TLRPC;
-public final class me7 {
-    public final TLRPC.Document a;
-    public final Object b;
+    public me7(ue7 ue7Var, le7 le7Var) {
+        super(le7Var);
+        this.h = ue7Var;
+    }
 
-    public me7(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    @Override
+    public final void o() {
+        super.o();
+        this.h.D0 = null;
     }
 }

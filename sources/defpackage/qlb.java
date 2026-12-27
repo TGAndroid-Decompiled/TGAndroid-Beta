@@ -1,51 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-public final class qlb extends yg0 implements r28 {
-    public final int K;
-    public int L;
-    public String M;
+import j$.util.Objects;
+import java.util.HashMap;
+public final class qlb {
+    public final String a;
+    public final x06 b;
+    public final x06 c;
+    public final x06 d;
 
-    public qlb(Context context, int i) {
-        super(context);
-        this.M = "tg_placeholders_android";
-        this.K = i;
+    public qlb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = x06.b(hashMap);
+        this.c = x06.b(hashMap2);
+        this.d = x06.b(hashMap3);
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v28.A0) {
-            if (this.M.equals((String) objArr[0])) {
-                v();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof qlb) {
+                qlb qlbVar = (qlb) obj;
+                if (Objects.equals(this.a, qlbVar.a) && this.b.equals(qlbVar.b) && this.c.equals(qlbVar.c) && this.d.equals(qlbVar.d)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v();
-        v28.f(this.K).b(this, v28.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v28.f(this.K).n(this, v28.A0);
-    }
-
-    public void setStickerNum(int i) {
-        if (this.L != i) {
-            this.L = i;
-            v();
-        }
-    }
-
-    public void setStickerPackName(String str) {
-        this.M = str;
-    }
-
-    public final void v() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qlb.v():void");
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

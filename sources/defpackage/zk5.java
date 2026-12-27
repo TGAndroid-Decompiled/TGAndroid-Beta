@@ -1,138 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class zk5 extends f6f {
-    public final ul5 a;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+public final class zk5 extends fp9 {
+    public final pl5 a;
 
-    public zk5(ul5 ul5Var) {
-        this.a = ul5Var;
+    public zk5(pl5 pl5Var) {
+        this.a = pl5Var;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return true;
+    public final void a(RecyclerView recyclerView, int i) {
+        yn9 yn9Var;
+        pl5 pl5Var = this.a;
+        yk5 yk5Var = pl5Var.I1;
+        if (i == 0) {
+            int M = an.M(74.0f);
+            yk5Var.getChildAt(0);
+            if ((pl5Var.r2 - M) + pl5Var.u0 < a.getCurrentActionBarHeight() && yk5Var.canScrollVertically(1) && (yn9Var = (yn9) yk5Var.N(0)) != null) {
+                View view = yn9Var.a;
+                if (view.getTop() > 0) {
+                    yk5Var.C0(0, view.getTop(), null);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        os5 os5Var = pl5Var.e2;
+        if (os5Var != null) {
+            os5Var.a();
+        }
+        os5 os5Var2 = pl5Var.f2;
+        if (os5Var2 != null) {
+            os5Var2.a();
+        }
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        ul5 ul5Var = this.a;
-        pl5 pl5Var = ul5Var.H1;
-        int i8 = pl5Var.x;
-        if (i8 >= 0) {
-            if (i == ul5Var.V4) {
-                if (i2 != i8) {
-                    if (i2 != i8) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i8) {
-                return false;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        wg2 wg2Var;
+        pl5 pl5Var = this.a;
+        if (pl5Var.I1.getChildCount() > 0 && (wg2Var = pl5Var.S2) != null) {
+            if (!wg2Var.u && !wg2Var.t && pl5Var.Q1.M0() > pl5Var.H1.J - 5) {
+                pl5Var.S2.l(false);
             }
+            pl5Var.B1();
+            pl5Var.b.invalidate();
         }
-        int i9 = pl5Var.y;
-        if (i9 >= 0) {
-            if (i == ul5Var.i5) {
-                if (i2 != i9) {
-                    if (i2 != i9) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i9) {
-                return false;
-            }
-        }
-        int i10 = pl5Var.H;
-        if (i10 >= 0) {
-            if (i == ul5Var.j5) {
-                if (i2 != i10) {
-                    if (i2 != i10) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i10) {
-                return false;
-            }
-        }
-        int i11 = pl5Var.O;
-        if (i11 >= 0) {
-            if (i == ul5Var.U4) {
-                if (i2 != i11) {
-                    if (i2 != i11) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i11) {
-                return false;
-            }
-        }
-        int i12 = pl5Var.N;
-        if (i12 >= 0) {
-            if (i == ul5Var.h5) {
-                if (i2 != i12) {
-                    if (i2 != i12) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (i2 == i12) {
-                return false;
-            }
-        }
-        int i13 = pl5Var.M;
-        if (i13 < 0 || i13 != i2 || i != ul5Var.g5) {
-            int i14 = ul5Var.B2 - 1;
-            int i15 = pl5Var.J - 1;
-            if (i == i14) {
-                if (i2 != i15) {
-                    return false;
-                }
-            } else if (i2 != i15) {
-                if (i2 >= pl5Var.K && i2 < pl5Var.L && i >= (i7 = ul5Var.e5) && i < ul5Var.f5) {
-                    return ((eh2) ul5Var.x2.get(i - i7)).equals((eh2) ul5Var.i2.get(i2 - pl5Var.K));
-                }
-                if (i2 >= pl5Var.d && i2 < pl5Var.e && i >= (i6 = ul5Var.W4) && i < ul5Var.X4) {
-                    TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) ul5Var.w2.get(i - i6);
-                    if (qh7.F1(groupCallParticipant.peer) == qh7.F1(((TLRPC.GroupCallParticipant) ul5Var.S2.g.get(i2 - pl5Var.d)).peer)) {
-                        if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
-                            return false;
-                        }
-                    } else {
-                        return false;
-                    }
-                } else if (i2 >= pl5Var.f && i2 < pl5Var.h && i >= (i5 = ul5Var.Y4) && i < ul5Var.Z4) {
-                    return ((Long) ul5Var.y2.get(i - i5)).equals((Long) ul5Var.S2.j.get(i2 - pl5Var.f));
-                } else {
-                    if (i2 >= pl5Var.n && i2 < pl5Var.r && i >= (i4 = ul5Var.a5) && i < ul5Var.b5) {
-                        return ((Long) ul5Var.z2.get(i - i4)).equals((Long) ul5Var.S2.m.get(i2 - pl5Var.n));
-                    }
-                    if (i2 >= pl5Var.s && i2 < pl5Var.w && i >= (i3 = ul5Var.c5) && i < ul5Var.d5) {
-                        return ((Long) ul5Var.A2.get(i - i3)).equals((Long) ul5Var.S2.l.get(i2 - pl5Var.s));
-                    }
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final int c() {
-        return this.a.H1.J;
-    }
-
-    @Override
-    public final int d() {
-        return this.a.B2;
     }
 }

@@ -1,39 +1,65 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
-public final class sq1 implements cxc {
+public final class sq1 implements Runnable {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final Long d;
-    public final Object e;
+    public final y66 b;
 
-    public sq1(Object obj, long j, long j2, Long l, byte b) {
+    public sq1(y66 y66Var, byte b) {
         this.a = b;
-        this.e = obj;
-        this.b = j;
-        this.c = j2;
-        this.d = l;
+        this.b = y66Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.e;
+        y66 y66Var = this.b;
         switch (b) {
             case 0:
-                ((wx1) obj2).aa(this.b, this.c, this.d, (Boolean) obj);
+                y66Var.s();
+                return;
+            case 1:
+                y66Var.s();
+                return;
+            case 2:
+                y66Var.I0 = false;
+                Runnable runnable = y66Var.p;
+                if (runnable != null) {
+                    y66Var.p = null;
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                y66Var.s();
+                return;
+            case 4:
+                r66 r66Var = y66Var.m;
+                if (r66Var != null) {
+                    an.x1(r66Var.getContentView());
+                    return;
+                }
+                return;
+            case 5:
+                r66 r66Var2 = y66Var.m;
+                if (r66Var2 != null) {
+                    an.x1(r66Var2.getContentView());
+                    return;
+                }
+                return;
+            case 6:
+                r66 r66Var3 = y66Var.m;
+                if (r66Var3 != null) {
+                    an.x1(r66Var3.getContentView());
+                    return;
+                }
+                return;
+            case 7:
+                y66Var.s();
+                return;
+            case 8:
+                y66Var.s();
                 return;
             default:
-                Boolean bool = (Boolean) obj;
-                i = ((e) ((mt1) obj2).b).currentAccount;
-                boolean z = false;
-                zfb v = zfb.v(i, false);
-                if (this.d.longValue() > 0 && bool.booleanValue()) {
-                    z = true;
-                }
-                v.h0(this.b, this.c, z, true);
+                y66Var.v();
                 return;
         }
     }

@@ -1,107 +1,238 @@
 package defpackage;
-public final class zw1 extends j31 {
-    public final byte d;
-    public final dg2 e;
-    public final gx1 f;
 
-    public zw1(gx1 gx1Var, dg2 dg2Var, byte b) {
-        this.d = b;
-        this.f = gx1Var;
-        this.e = dg2Var;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class zw1 implements f13 {
+    public final TLRPC.TL_messageMediaPoll a;
+    public final TLRPC.PollAnswer b;
+    public final wf2 c;
+    public final bx1 d;
+
+    public zw1(bx1 bx1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, wf2 wf2Var) {
+        this.d = bx1Var;
+        this.a = tL_messageMediaPoll;
+        this.b = pollAnswer;
+        this.c = wf2Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.d;
-        gx1 gx1Var = this.f;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    cn.h3(new zr1(gx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            case 1:
-                if (!z) {
-                    cn.h3(new zr1(gx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            case 2:
-                if (!z) {
-                    cn.h3(new zr1(gx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            case 3:
-                if (!z) {
-                    cn.h3(new zr1(gx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            case 4:
-                if (!z) {
-                    cn.h3(new zr1(gx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    cn.h3(new zr1(gx1Var.a, (byte) 9), 250L);
-                    return;
-                }
-                return;
+    public final vh7 D() {
+        return this.c.getMessageObject();
+    }
+
+    @Override
+    public final boolean E() {
+        return false;
+    }
+
+    @Override
+    public final boolean G() {
+        return false;
+    }
+
+    @Override
+    public final boolean H(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String J(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean L() {
+        return false;
+    }
+
+    @Override
+    public final y66 N(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final void R() {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        wpa sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        wf2 wf2Var = this.c;
+        sendMessagesHelper.v0(wf2Var.getMessageObject(), arrayList, null);
+        wf2Var.X(true);
+    }
+
+    @Override
+    public final void U(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        rx1 rx1Var = this.d.a;
+        if (inputStickerSet != null && rx1Var.getParentActivity() != null) {
+            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+            tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+            tL_inputStickerSetID.id = inputStickerSet.id;
+            bob bobVar = new bob(rx1Var.getParentActivity(), rx1Var, tL_inputStickerSetID, null, rx1Var.e0, rx1Var.Na);
+            boolean g8 = rx1Var.g8();
+            bobVar.j0 = g8;
+            bobVar.h = g8;
+            bobVar.b2 = z;
+            rx1Var.showDialog(bobVar);
         }
     }
 
     @Override
-    public final void d() {
-        byte b = this.d;
-        dg2 dg2Var = this.e;
-        gx1 gx1Var = this.f;
-        switch (b) {
-            case 0:
-                wx1 wx1Var = gx1Var.a;
-                wx1Var.Fc = dg2Var.getMessageObject().i1();
-                wx1Var.Gc = 2;
-                wx1Var.Hc = null;
-                dg2Var.invalidate();
-                return;
-            case 1:
-                wx1 wx1Var2 = gx1Var.a;
-                wx1Var2.Fc = dg2Var.getMessageObject().i1();
-                wx1Var2.Gc = 2;
-                wx1Var2.Hc = null;
-                dg2Var.invalidate();
-                return;
-            case 2:
-                wx1 wx1Var3 = gx1Var.a;
-                wx1Var3.Fc = dg2Var.getMessageObject().i1();
-                wx1Var3.Gc = 2;
-                wx1Var3.Hc = null;
-                dg2Var.invalidate();
-                return;
-            case 3:
-                wx1 wx1Var4 = gx1Var.a;
-                wx1Var4.Fc = dg2Var.getMessageObject().i1();
-                wx1Var4.Gc = 2;
-                wx1Var4.Hc = null;
-                dg2Var.invalidate();
-                return;
-            case 4:
-                wx1 wx1Var5 = gx1Var.a;
-                wx1Var5.Fc = dg2Var.getMessageObject().i1();
-                wx1Var5.Gc = 2;
-                wx1Var5.Hc = null;
-                dg2Var.invalidate();
-                return;
-            default:
-                wx1 wx1Var6 = gx1Var.a;
-                wx1Var6.Fc = dg2Var.getMessageObject().i1();
-                wx1Var6.Gc = 2;
-                wx1Var6.Hc = null;
-                dg2Var.invalidate();
-                return;
+    public final boolean V(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean X(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean Z() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return this.d.a.q6;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        if (this.d.a.k4 == 1) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer h() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final boolean n(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final void v() {
+        wpa sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        wf2 wf2Var = this.c;
+        sendMessagesHelper.v0(wf2Var.getMessageObject(), null, null);
+        wf2Var.X(true);
+    }
+
+    @Override
+    public final boolean z() {
+        return true;
+    }
+
+    @Override
+    public final void T() {
+    }
+
+    @Override
+    public final void w() {
+    }
+
+    @Override
+    public final void B(String str) {
+    }
+
+    @Override
+    public final void F(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void I(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void O(ppa ppaVar) {
+    }
+
+    @Override
+    public final void W(String str) {
+    }
+
+    @Override
+    public final void p(String str) {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void u(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void x(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void y(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void q(CharSequence charSequence, String str, pw1 pw1Var) {
+    }
+
+    @Override
+    public final void A(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void o(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

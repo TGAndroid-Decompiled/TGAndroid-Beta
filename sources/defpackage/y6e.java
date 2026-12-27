@@ -1,17 +1,61 @@
 package defpackage;
-public final class y6e implements k68 {
-    public static final y6e a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
+import j$.util.Objects;
+public final class y6e {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final int d;
+
+    public y6e(int i, int i2, String str, String str2) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = i2;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final hs a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.c = this.b;
+        obj.d = this.c;
+        obj.b = this.d;
+        return obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof y6e)) {
+            return false;
+        }
+        y6e y6eVar = (y6e) obj;
+        if (this.a == y6eVar.a && Objects.equals(this.b, y6eVar.b) && Objects.equals(this.c, y6eVar.c) && this.d == y6eVar.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = this.a * 31;
+        int i3 = 0;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i4 = (i2 + i) * 31;
+        String str2 = this.c;
+        if (str2 != null) {
+            i3 = str2.hashCode();
+        }
+        return ((i4 + i3) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
     }
 }

@@ -1,29 +1,35 @@
 package defpackage;
-public final class um8 implements r28 {
-    public final int a;
-    public final cxc b;
-    public final r28[] c;
 
-    public um8(int i, cxc cxcVar, r28[] r28VarArr) {
-        this.a = i;
-        this.b = cxcVar;
-        this.c = r28VarArr;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class um8 implements Runnable {
+    public final byte a;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final int c;
+
+    public um8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = i;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = v28.y5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                cxc cxcVar = this.b;
-                if (cxcVar != null) {
-                    cxcVar.a(iArr);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
                 }
-                v28.e().n(this.c[0], i3);
-            }
+                return;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.content.Context;
 public interface kz3 {
-    void a(h8b h8bVar, float f, float f2);
+    jf0 a(Context context, String str, jz3 jz3Var);
 }

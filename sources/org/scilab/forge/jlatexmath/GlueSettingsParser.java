@@ -34,7 +34,7 @@ public class GlueSettingsParser {
         if (obj != null) {
             return;
         }
-        kf3.c("GlueSettings.xml", str, str2, jz6.n("has an unknown value '", str3, "'!"));
+        ef3.b("GlueSettings.xml", str, str2, qz6.n("has an unknown value '", str3, "'!"));
     }
 
     private Glue createGlue(Element element, String str) {
@@ -56,7 +56,7 @@ public class GlueSettingsParser {
                 }
                 fArr[i] = (float) d;
             } catch (NumberFormatException unused2) {
-                kf3.c("GlueSettings.xml", "GlueType", strArr[i], jz6.n("has an invalid real value '", str2, "'!"));
+                ef3.b("GlueSettings.xml", "GlueType", strArr[i], qz6.n("has an invalid real value '", str2, "'!"));
                 return null;
             }
         }
@@ -68,7 +68,7 @@ public class GlueSettingsParser {
         if (!attribute.equals("")) {
             return attribute;
         }
-        kf3.c("GlueSettings.xml", element.getTagName(), str, null);
+        ef3.b("GlueSettings.xml", element.getTagName(), str, null);
         return null;
     }
 

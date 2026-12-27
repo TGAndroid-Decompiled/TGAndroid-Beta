@@ -132,7 +132,7 @@ public class EglRenderer implements VideoSink {
         if (i <= 0) {
             return "NA";
         }
-        return jz6.q(new StringBuilder(), (j / i) / 1000, " us");
+        return qz6.q(new StringBuilder(), (j / i) / 1000, " us");
     }
 
     public static void b(EglRenderer eglRenderer, CountDownLatch countDownLatch, RenderListener renderListener) {
@@ -551,7 +551,7 @@ public class EglRenderer implements VideoSink {
                 }
                 this.pendingFrame = videoFrame;
                 videoFrame.retain();
-                this.eglThread.getHandler().post(new hg3(this, (byte) 29));
+                this.eglThread.getHandler().post(new bg3(this, (byte) 27));
             }
             if (z) {
                 synchronized (this.statisticsLock) {
@@ -597,7 +597,7 @@ public class EglRenderer implements VideoSink {
             }
             eglThread.getHandler().removeCallbacks(this.logStatisticsRunnable);
             this.eglThread.removeExceptionCallback(this.eglExceptionCallback);
-            this.eglThread.getHandler().postAtFrontOfQueue(new bk3(this, countDownLatch, (byte) 28));
+            this.eglThread.getHandler().postAtFrontOfQueue(new uj3(this, countDownLatch, (byte) 28));
             this.eglThread.release();
             this.eglThread = null;
             ThreadUtils.awaitUninterruptibly(countDownLatch);
@@ -618,7 +618,7 @@ public class EglRenderer implements VideoSink {
             EglThread eglThread = this.eglThread;
             if (eglThread != null) {
                 eglThread.getHandler().removeCallbacks(this.eglSurfaceCreationRunnable);
-                this.eglThread.getHandler().postAtFrontOfQueue(new bk3(this, runnable, (byte) 27));
+                this.eglThread.getHandler().postAtFrontOfQueue(new uj3(this, runnable, (byte) 27));
                 return;
             }
             runnable.run();
@@ -632,7 +632,7 @@ public class EglRenderer implements VideoSink {
                 return;
             }
             if (Thread.currentThread() != this.eglThread.getHandler().getLooper().getThread()) {
-                postToRenderThread(new v33(this, countDownLatch, frameListener, (byte) 15));
+                postToRenderThread(new p33(this, countDownLatch, frameListener, (byte) 15));
                 ThreadUtils.awaitUninterruptibly(countDownLatch);
                 return;
             }
@@ -647,7 +647,7 @@ public class EglRenderer implements VideoSink {
                 return;
             }
             if (Thread.currentThread() != this.eglThread.getHandler().getLooper().getThread()) {
-                postToRenderThread(new v33(this, countDownLatch, renderListener, (byte) 16));
+                postToRenderThread(new p33(this, countDownLatch, renderListener, (byte) 16));
                 ThreadUtils.awaitUninterruptibly(countDownLatch);
                 return;
             }

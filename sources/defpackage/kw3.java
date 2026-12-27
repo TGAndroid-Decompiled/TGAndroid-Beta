@@ -1,39 +1,278 @@
 package defpackage;
-public final class kw3 implements md9 {
-    public static final Object c = new Object();
-    public volatile md9 a;
-    public volatile Object b;
 
-    public static md9 a(md9 md9Var) {
-        if (md9Var instanceof kw3) {
-            return md9Var;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class kw3 extends gi0 {
+    @Override
+    public final void K() {
+        if (gi0.F1) {
+            ArrayList arrayList = this.d;
+            int i = 0;
+            if (((nh6) arrayList.get(0)).n) {
+                super.K();
+                return;
+            }
+            int size = arrayList.size();
+            long j = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                nh6 nh6Var = (nh6) obj;
+                if (nh6Var.n) {
+                    long j2 = nh6Var.a.e;
+                    if (j2 > j) {
+                        j = j2;
+                    }
+                }
+            }
+            if (arrayList.size() > 1) {
+                j = ((float) j) * ((jw3) this.l0).l[1];
+            }
+            if (j > 0) {
+                float f = (float) j;
+                if (f != this.p0) {
+                    this.p0 = f;
+                    Animator animator = this.h0;
+                    if (animator != null) {
+                        animator.cancel();
+                    }
+                    ValueAnimator e = gi0.e(this.n0, this.p0, new ug0(this, (byte) 4));
+                    this.h0 = e;
+                    e.start();
+                }
+            }
         }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = md9Var;
-        return obj;
     }
 
     @Override
-    public final Object mo24get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo24get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+    public final rn1 f(long j, int i, long j2) {
+        float[] fArr = ((jw3) this.l0).l;
+        float f = 1.0f;
+        if (fArr.length >= 2) {
+            char c = 0;
+            if (fArr[0] == 1.0f) {
+                c = 1;
+            }
+            f = fArr[c];
+        }
+        return new rn1(j, j2, this.T0, f, i, this.R, this.S);
+    }
+
+    @Override
+    public final nh6 h(nn1 nn1Var) {
+        return new nh6(nn1Var, false, this.a1);
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        boolean z;
+        int i;
+        ArrayList arrayList;
+        int i2;
+        int i3;
+        ArrayList arrayList2;
+        int i4;
+        float f;
+        int measuredHeight = getMeasuredHeight();
+        int i5 = gi0.u1;
+        int i6 = measuredHeight - i5;
+        int measuredHeight2 = (getMeasuredHeight() - this.F0) - i5;
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.l0 != null) {
+            int i7 = 0;
+            while (i7 < size) {
+                nh6 nh6Var = (nh6) arrayList3.get(i7);
+                boolean z2 = nh6Var.n;
+                float[] fArr = nh6Var.l;
+                Paint paint = nh6Var.b;
+                float f2 = 0.0f;
+                if (!z2 && nh6Var.o == 0.0f) {
+                    i = i6;
+                    arrayList = arrayList3;
+                    i2 = measuredHeight2;
+                } else {
+                    nh6Var.e.reset();
+                    int length = ((jw3) this.l0).b.length;
+                    long[] jArr = nh6Var.a.a;
+                    nh6Var.f.reset();
+                    int i8 = 0;
+                    int i9 = 0;
+                    while (true) {
+                        z = gi0.E1;
+                        if (i8 >= length) {
+                            break;
+                        }
+                        float f3 = f2;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i8];
+                        if (j < 0) {
+                            i3 = i6;
+                            arrayList2 = arrayList3;
+                            i4 = measuredHeight2;
+                        } else {
+                            jw3 jw3Var = (jw3) this.l0;
+                            i3 = i6;
+                            float f4 = this.G0 * jw3Var.b[i8];
+                            if (gi0.F1) {
+                                arrayList2 = arrayList3;
+                                f = this.n0;
+                                i4 = measuredHeight2;
+                            } else {
+                                arrayList2 = arrayList3;
+                                i4 = measuredHeight2;
+                                f = (float) jw3Var.e;
+                            }
+                            float f5 = (1.0f - ((((float) j) * jw3Var.l[i7]) / f)) * (i3 - i4);
+                            if (z) {
+                                int i10 = i9 + 1;
+                                if (i9 == 0) {
+                                    fArr[i9] = f4;
+                                    i9 += 2;
+                                    fArr[i10] = f5;
+                                } else {
+                                    fArr[i9] = f4;
+                                    fArr[i10] = f5;
+                                    int i11 = i9 + 3;
+                                    fArr[i9 + 2] = f4;
+                                    i9 += 4;
+                                    fArr[i11] = f5;
+                                }
+                            } else {
+                                Path path = nh6Var.e;
+                                if (i8 == 0) {
+                                    path.moveTo(f4, f5);
+                                } else {
+                                    path.lineTo(f4, f5);
+                                }
+                            }
+                        }
+                        i8++;
+                        f2 = f3;
+                        jArr = jArr2;
+                        i6 = i3;
+                        arrayList3 = arrayList2;
+                        measuredHeight2 = i4;
                     }
-                    this.b = obj;
-                    this.a = null;
+                    i = i6;
+                    arrayList = arrayList3;
+                    i2 = measuredHeight2;
+                    float f6 = f2;
+                    nh6Var.j = i9;
+                    if (nh6Var.n || nh6Var.o != f6) {
+                        paint.setAlpha((int) (nh6Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, nh6Var.j, paint);
+                        } else {
+                            canvas.drawPath(nh6Var.e, paint);
+                        }
+                    }
+                }
+                i7++;
+                i6 = i;
+                arrayList3 = arrayList;
+                measuredHeight2 = i2;
+            }
+        }
+    }
+
+    @Override
+    public final void o(Canvas canvas) {
+        int i = this.w0;
+        if (i >= 0 && this.y0) {
+            float f = this.J0;
+            un1 un1Var = this.k0;
+            float f2 = un1Var.l;
+            float f3 = un1Var.k;
+            float f4 = f / (f2 - f3);
+            float f5 = (((jw3) this.l0).b[i] * f4) - ((f3 * f4) - gi0.o1);
+            Paint paint = this.Q;
+            paint.setAlpha((int) (this.r * this.z0));
+            canvas.drawLine(f5, 0.0f, f5, this.L0.bottom, paint);
+            ArrayList arrayList = this.d;
+            this.q0 = arrayList.size();
+            int i2 = 0;
+            while (true) {
+                this.r0 = i2;
+                int i3 = this.r0;
+                if (i3 < this.q0) {
+                    nh6 nh6Var = (nh6) arrayList.get(i3);
+                    boolean z = nh6Var.n;
+                    Paint paint2 = nh6Var.d;
+                    if (z || nh6Var.o != 0.0f) {
+                        float f6 = ((float) nh6Var.a.a[this.w0]) * ((jw3) this.l0).l[this.r0];
+                        float f7 = this.x;
+                        float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - gi0.r1));
+                        paint2.setAlpha((int) (nh6Var.o * 255.0f * this.z0));
+                        Paint paint3 = this.W;
+                        paint3.setAlpha((int) (nh6Var.o * 255.0f * this.z0));
+                        canvas.drawPoint(f5, measuredHeight, paint2);
+                        canvas.drawPoint(f5, measuredHeight, paint3);
+                    }
+                    i2 = this.r0 + 1;
+                } else {
+                    return;
                 }
             }
-            return obj;
         }
-        return obj2;
+    }
+
+    @Override
+    public final void p(android.graphics.Canvas r22, defpackage.rn1 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kw3.p(android.graphics.Canvas, rn1):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        long j;
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty()) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        long j2 = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            if (((nh6) arrayList.get(i3)).n) {
+                j = ((float) ((nn1) ((jw3) this.l0).d.get(i3)).b.t(i, i2)) * ((jw3) this.l0).l[i3];
+            } else {
+                j = 0;
+            }
+            if (j > j2) {
+                j2 = j;
+            }
+        }
+        return j2;
+    }
+
+    @Override
+    public final long s(int i, int i2) {
+        long j;
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty()) {
+            return 0L;
+        }
+        int size = arrayList.size();
+        long j2 = Long.MAX_VALUE;
+        for (int i3 = 0; i3 < size; i3++) {
+            if (((nh6) arrayList.get(i3)).n) {
+                j = (int) (((float) ((nn1) ((jw3) this.l0).d.get(i3)).b.v(i, i2)) * ((jw3) this.l0).l[i3]);
+            } else {
+                j = 2147483647L;
+            }
+            if (j < j2) {
+                j2 = j;
+            }
+        }
+        return j2;
+    }
+
+    @Override
+    public final void t() {
+        this.T0 = true;
+        super.t();
     }
 }

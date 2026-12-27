@@ -1,65 +1,40 @@
 package defpackage;
-public final class wq1 implements Runnable {
-    public final byte a;
-    public final d76 b;
 
-    public wq1(d76 d76Var, byte b) {
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
+public final class wq1 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final boolean[] b;
+
+    public wq1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = d76Var;
+        this.b = zArr;
     }
 
     @Override
-    public final void run() {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        d76 d76Var = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                d76Var.s();
+                zArr[0] = true;
                 return;
             case 1:
-                d76Var.s();
+                String str = LaunchActivity.I1;
+                zArr[0] = true;
                 return;
             case 2:
-                d76Var.I0 = false;
-                Runnable runnable = d76Var.p;
-                if (runnable != null) {
-                    d76Var.p = null;
-                    runnable.run();
-                    return;
-                }
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                zArr[0] = true;
                 return;
             case 3:
-                d76Var.s();
-                return;
-            case 4:
-                w66 w66Var = d76Var.m;
-                if (w66Var != null) {
-                    cn.x1(w66Var.getContentView());
-                    return;
-                }
-                return;
-            case 5:
-                w66 w66Var2 = d76Var.m;
-                if (w66Var2 != null) {
-                    cn.x1(w66Var2.getContentView());
-                    return;
-                }
-                return;
-            case 6:
-                w66 w66Var3 = d76Var.m;
-                if (w66Var3 != null) {
-                    cn.x1(w66Var3.getContentView());
-                    return;
-                }
-                return;
-            case 7:
-                d76Var.s();
-                return;
-            case 8:
-                d76Var.s();
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                zArr[0] = true;
                 return;
             default:
-                d76Var.v();
+                zArr[0] = true;
                 return;
         }
     }

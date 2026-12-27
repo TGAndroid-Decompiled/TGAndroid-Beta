@@ -1,60 +1,17 @@
 package defpackage;
+public final class h4g implements t68 {
+    public static final h4g a = new Object();
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-public final class h4g extends y2g implements RunnableFuture {
-    public volatile eqc n;
-
-    public h4g(Callable callable) {
-        this.n = new eqc(this, callable);
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
     @Override
-    public final String a() {
-        eqc eqcVar = this.n;
-        if (eqcVar != null) {
-            return jz6.n("task=[", eqcVar.toString(), "]");
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return super.a();
-    }
-
-    @Override
-    public final void d() {
-        eqc eqcVar;
-        Object obj = this.a;
-        if ((obj instanceof q2g) && ((q2g) obj).a && (eqcVar = this.n) != null) {
-            rx rxVar = eqc.h;
-            rx rxVar2 = eqc.f;
-            Runnable runnable = (Runnable) eqcVar.get();
-            if (runnable instanceof Thread) {
-                m3g m3gVar = new m3g(eqcVar);
-                m3g.a(m3gVar, Thread.currentThread());
-                if (eqcVar.compareAndSet(runnable, m3gVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) eqcVar.getAndSet(rxVar2)) == rxVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) eqcVar.getAndSet(rxVar2)) == rxVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
-            }
-        }
-        this.n = null;
-    }
-
-    @Override
-    public final void run() {
-        eqc eqcVar = this.n;
-        if (eqcVar != null) {
-            eqcVar.run();
-        }
-        this.n = null;
+        throw new ClassCastException();
     }
 }

@@ -1,18 +1,35 @@
 package defpackage;
-public final class kmd {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
 
-    public final defpackage.l93 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmd.a():l93");
+import android.view.ViewGroup;
+public final class kmd extends ViewGroup.MarginLayoutParams {
+    public mmd a;
+    public mmd b;
+
+    public kmd() {
+        super(-2, -2);
+        mmd mmdVar = mmd.e;
+        this.a = mmdVar;
+        this.b = mmdVar;
+        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+        this.a = mmdVar;
+        this.b = mmdVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || kmd.class != obj.getClass()) {
+            return false;
+        }
+        kmd kmdVar = (kmd) obj;
+        if (this.b.equals(kmdVar.b) && this.a.equals(kmdVar.a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

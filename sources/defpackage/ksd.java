@@ -1,95 +1,67 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public abstract class ksd extends oqd implements IInterface {
-    public final byte b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.lang.ref.WeakReference;
+public final class ksd {
+    public int a;
+    public int b = -1;
+    public byte c;
+    public float d;
+    public WeakReference e;
+    public krd f;
+    public int g;
+    public PorterDuff.Mode h;
+    public PorterDuffColorFilter i;
+    public WeakReference j;
+    public boolean k;
+    public byte l;
+    public boolean m;
+    public nsd n;
+    public osd o;
 
-    public ksd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                return;
-            default:
-                return;
+    public final boolean a() {
+        WeakReference weakReference = this.e;
+        if (weakReference != null && weakReference.get() == null) {
+            return true;
         }
+        return false;
     }
 
-    public void T(Status status, cu7 cu7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract void U(nud nudVar);
-
-    public void V(Status status, eu7 eu7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i == 4) {
-                                Status status = (Status) ptd.a(parcel, Status.CREATOR);
-                                ptd.d(parcel);
-                                pod.b();
-                            }
-                        } else {
-                            Status status2 = (Status) ptd.a(parcel, Status.CREATOR);
-                            du7 du7Var = (du7) ptd.a(parcel, du7.CREATOR);
-                            ptd.d(parcel);
-                            pod.b();
-                        }
-                        return false;
-                    }
-                    ptd.d(parcel);
-                    V((Status) ptd.a(parcel, Status.CREATOR), (eu7) ptd.a(parcel, eu7.CREATOR));
-                    return true;
-                }
-                ptd.d(parcel);
-                T((Status) ptd.a(parcel, Status.CREATOR), (cu7) ptd.a(parcel, cu7.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 3:
-                        tx2 tx2Var = (tx2) ptd.a(parcel, tx2.CREATOR);
-                        lsd lsdVar = (lsd) ptd.a(parcel, lsd.CREATOR);
-                        ptd.d(parcel);
-                        break;
-                    case 4:
-                        Status status3 = (Status) ptd.a(parcel, Status.CREATOR);
-                        ptd.d(parcel);
-                        break;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        Status status4 = (Status) ptd.a(parcel, Status.CREATOR);
-                        ptd.d(parcel);
-                        break;
-                    case 7:
-                        Status status5 = (Status) ptd.a(parcel, Status.CREATOR);
-                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ptd.a(parcel, GoogleSignInAccount.CREATOR);
-                        ptd.d(parcel);
-                        break;
-                    case 8:
-                        ptd.d(parcel);
-                        U((nud) ptd.a(parcel, nud.CREATOR));
-                        break;
-                    case 9:
-                        fud fudVar = (fud) ptd.a(parcel, fud.CREATOR);
-                        ptd.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                return true;
+    public final int b() {
+        int i = this.a;
+        int i2 = this.b;
+        byte b = this.c;
+        float f = this.d;
+        krd krdVar = this.f;
+        if (krdVar == null) {
+            WeakReference weakReference = this.e;
+            if (weakReference != null) {
+                krdVar = (krd) weakReference.get();
+            } else {
+                krdVar = null;
+            }
         }
+        return qsd.P(i, i2, b, f, krdVar);
+    }
+
+    public final void c(int i, int i2, int i3, float f, krd krdVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
+        if (krdVar == null) {
+            this.e = null;
+            this.f = null;
+            return;
+        }
+        Class<?> cls = krdVar.getClass();
+        if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
+            this.e = new WeakReference(krdVar);
+            this.f = null;
+            return;
+        }
+        this.e = null;
+        this.f = krdVar;
     }
 }

@@ -3,10 +3,11 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public enum s00 implements Parcelable {
-    PLATFORM("platform"),
-    CROSS_PLATFORM("cross-platform");
+    NONE("none"),
+    INDIRECT("indirect"),
+    DIRECT("direct");
     
-    public static final Parcelable.Creator<s00> CREATOR = new msd((byte) 26);
+    public static final Parcelable.Creator<s00> CREATOR = new klf((byte) 10);
     public final String a;
 
     s00(String str) {
@@ -20,7 +21,7 @@ public enum s00 implements Parcelable {
                 return s00Var;
             }
         }
-        throw new Exception(jz6.n("Attachment ", str, " not supported"));
+        throw new Exception(qz6.n("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override

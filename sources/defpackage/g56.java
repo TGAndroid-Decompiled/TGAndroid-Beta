@@ -1,49 +1,23 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class g56 implements cxc {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import androidx.recyclerview.widget.RecyclerView;
+public final class g56 extends fp9 {
+    public final xh6 a;
+    public final s56 b;
 
-    public g56(cq7 cq7Var, ef efVar, wx1 wx1Var, vo1 vo1Var, long j, d10 d10Var) {
-        this.a = (byte) 1;
-        this.d = cq7Var;
-        this.b = efVar;
-        this.e = wx1Var;
-        this.f = vo1Var;
-        this.c = j;
-        this.g = d10Var;
+    public g56(s56 s56Var, xh6 xh6Var) {
+        this.b = s56Var;
+        this.a = xh6Var;
     }
 
     @Override
-    public final void a(java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g56.a(java.lang.Object):void");
-    }
-
-    public g56(ndb ndbVar, boolean[] zArr, ef efVar, e85 e85Var, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload) {
-        this.a = (byte) 2;
-        this.d = ndbVar;
-        this.e = zArr;
-        this.b = efVar;
-        this.f = e85Var;
-        this.c = j;
-        this.g = stargiftdepositpayload;
-    }
-
-    public g56(KeyEvent.Callback callback, Object obj, Object obj2, long j, TLObject tLObject, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.f = tLObject;
-        this.g = tLObject2;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        s56 s56Var = this.b;
+        s56Var.E0();
+        if (s56Var.K1 && !s56Var.J1) {
+            if (s56Var.L1 - this.a.M0() < 10) {
+                s56Var.A0();
+            }
+        }
     }
 }

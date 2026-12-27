@@ -1,50 +1,34 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class nzd extends dyd {
-    public static final nzd w = new nzd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public nzd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+public enum nzd extends u0e {
+    public nzd() {
+        super("AfterAttributeValue_quoted", 40);
     }
 
     @Override
-    public final Object get(int i) {
-        wxf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        fzd fzdVar = u0e.a0;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                pyd pydVar = u0e.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        eydVar.m(this);
+                        in1Var.q();
+                        eydVar.c = fzdVar;
+                        return;
+                    }
+                    eydVar.l(this);
+                    eydVar.c = pydVar;
+                    return;
+                }
+                eydVar.k();
+                eydVar.c = pydVar;
+                return;
+            }
+            eydVar.c = u0e.i0;
+            return;
+        }
+        eydVar.c = fzdVar;
     }
 }

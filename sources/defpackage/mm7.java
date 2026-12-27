@@ -1,138 +1,118 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class mm7 implements RequestDelegate {
-    public final byte a = 1;
-    public final cq7 b;
+import org.telegram.tgnet.tl.TL_bots;
+public final class mm7 implements qhe {
+    public final byte a = 2;
+    public final Object b;
     public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final long o;
-    public final int p;
-    public final boolean q;
-    public final int r;
-    public final boolean s;
-    public final boolean t;
+    public final Object d;
+    public final Object e;
+    public final TLObject f;
+    public final Object g;
 
-    public mm7(cq7 cq7Var, int i, int i2, long j, long j2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = cq7Var;
+    public mm7(int i, String str, boolean[] zArr, pe5 pe5Var, TLRPC.User user, String str2) {
         this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
+        this.b = str;
+        this.d = zArr;
+        this.e = pe5Var;
+        this.f = user;
+        this.g = str2;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
+    public final void a(Object obj) {
         switch (this.a) {
             case 0:
-                cq7 cq7Var = this.b;
-                long j = this.e;
-                long j2 = this.f;
-                int i2 = this.c;
-                int i3 = this.d;
-                int i4 = this.g;
-                int i5 = this.h;
-                int i6 = this.i;
-                int i7 = this.j;
-                int i8 = this.k;
-                int i9 = this.l;
-                int i10 = this.m;
-                int i11 = this.n;
-                long j3 = this.o;
-                int i12 = this.p;
-                boolean z = this.q;
-                int i13 = this.r;
-                boolean z2 = this.s;
-                boolean z3 = this.t;
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    if (!(messages_messages instanceof TLRPC.TL_messages_messagesNotModified)) {
-                        cq7Var.a4(messages_messages, messages_messages.messages.size(), j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
+                kq7 kq7Var = (kq7) this.b;
+                boolean[] zArr = (boolean[]) this.d;
+                TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) this.e;
+                TLRPC.User user = (TLRPC.User) this.f;
+                int i = this.c;
+                lm7 lm7Var = (lm7) this.g;
+                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
+                if (!zArr[0]) {
+                    botInfoArr[0] = botInfo;
+                    if (botInfo == null) {
+                        TLRPC.UserFull c2 = kq7Var.c2(user.id);
+                        if (c2 == null) {
+                            if (!zArr[0]) {
+                                kq7Var.k3(user, i, true, new mn7(zArr, botInfoArr, lm7Var, (byte) 0));
+                                return;
+                            }
+                            return;
+                        }
+                        botInfoArr[0] = c2.bot_info;
+                        lm7Var.run();
                         return;
                     }
-                    return;
-                } else if (tL_error != null && "SHORTCUT_INVALID".equals(tL_error.text)) {
-                    cq7Var.a4(new TLRPC.TL_messages_messages(), 0, j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
-                    return;
-                } else {
+                    lm7Var.run();
                     return;
                 }
-            default:
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
-                    if (!(messages_messages2 instanceof TLRPC.TL_messages_messagesNotModified)) {
-                        int i14 = this.d;
-                        if (i14 != 0 && !messages_messages2.messages.isEmpty()) {
-                            i = ((TLRPC.Message) y50.g(1, messages_messages2.messages)).id;
-                            int size = messages_messages2.messages.size() - 1;
-                            while (true) {
-                                if (size >= 0) {
-                                    TLRPC.Message message = messages_messages2.messages.get(size);
-                                    if (message.date > i14) {
-                                        i = message.id;
-                                    } else {
-                                        size--;
-                                    }
-                                }
-                            }
-                        } else {
-                            i = this.c;
-                        }
-                        this.b.a4(messages_messages2, messages_messages2.messages.size(), this.e, this.f, this.g, i, i14, false, this.h, this.i, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                return;
+            case 1:
+                kq7 kq7Var2 = (kq7) this.b;
+                kmc kmcVar = (kmc) this.d;
+                int[] iArr = (int[]) this.e;
+                int i2 = this.c;
+                TLRPC.Chat chat = (TLRPC.Chat) this.f;
+                m98 m98Var = (m98) this.g;
+                kmc kmcVar2 = (kmc) obj;
+                kq7Var2.getClass();
+                if (kmcVar2 != null) {
+                    kmcVar.missing_invitees.addAll(kmcVar2.missing_invitees);
+                }
+                int i3 = iArr[0] + 1;
+                iArr[0] = i3;
+                if (i3 >= i2) {
+                    if (!kmcVar.missing_invitees.isEmpty()) {
+                        an.h3(new h57(kq7Var2, chat, kmcVar, (byte) 2));
+                    }
+                    if (m98Var != null) {
+                        m98Var.run();
                         return;
                     }
                     return;
                 }
                 return;
+            default:
+                int i4 = this.c;
+                String str = (String) this.b;
+                boolean[] zArr2 = (boolean[]) this.d;
+                pe5 pe5Var = (pe5) this.e;
+                TLRPC.User user2 = (TLRPC.User) this.f;
+                String str2 = (String) this.g;
+                if (((Boolean) obj).booleanValue()) {
+                    uge.g().edit().putBoolean(uge.d(i4, str).concat("_accepted"), true).apply();
+                    return;
+                } else if (!zArr2[0] && pe5Var.m) {
+                    uge.h(i4, str, user2.id);
+                    tge.j(tge.k(), "WALLET_SEND_UNCERTAIN");
+                    return;
+                } else {
+                    uge.a(i4, str);
+                    w50.w(qo6.a0(null, null, 2131750425, str2), tge.k(), 2131624012, 36);
+                    return;
+                }
         }
     }
 
-    public mm7(cq7 cq7Var, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = cq7Var;
-        this.e = j;
-        this.f = j2;
+    public mm7(kq7 kq7Var, kmc kmcVar, int[] iArr, int i, TLRPC.Chat chat, m98 m98Var) {
+        this.b = kq7Var;
+        this.d = kmcVar;
+        this.e = iArr;
         this.c = i;
-        this.d = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
+        this.f = chat;
+        this.g = m98Var;
+    }
+
+    public mm7(kq7 kq7Var, boolean[] zArr, TL_bots.BotInfo[] botInfoArr, TLRPC.User user, int i, lm7 lm7Var) {
+        this.b = kq7Var;
+        this.d = zArr;
+        this.e = botInfoArr;
+        this.f = user;
+        this.c = i;
+        this.g = lm7Var;
     }
 }

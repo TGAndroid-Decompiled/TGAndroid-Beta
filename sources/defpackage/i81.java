@@ -1,23 +1,44 @@
 package defpackage;
+public final class i81 extends k81 {
+    public final int e;
+    public final int f;
 
-import java.io.OutputStream;
-public final class i81 extends OutputStream {
-    public final String toString() {
-        return "ByteStreams.nullOutputStream()";
+    public i81(byte[] bArr, int i, int i2) {
+        super(bArr);
+        k81.g(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
     @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        tjf.n(i, i2 + i, bArr.length);
+    public final byte c(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(ayb.i(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(w50.h(i, i2, "Index > length: ", ", "));
+        }
+        return this.b[this.e + i];
     }
 
     @Override
-    public final void write(byte[] bArr) {
-        bArr.getClass();
+    public final void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.e, bArr, 0, i);
     }
 
     @Override
-    public final void write(int i) {
+    public final int l() {
+        return this.e;
+    }
+
+    @Override
+    public final byte m(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override
+    public final int size() {
+        return this.f;
     }
 }

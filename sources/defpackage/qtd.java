@@ -1,12 +1,19 @@
 package defpackage;
-public final class qtd {
-    public final iud a;
-    public final int b;
-    public final yb5 c;
 
-    public qtd(iud iudVar, int i, yb5 yb5Var) {
-        this.a = iudVar;
-        this.b = i;
-        this.c = yb5Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qtd extends AnimatorListenerAdapter {
+    public final jud a;
+
+    public qtd(jud judVar) {
+        this.a = judVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        jud judVar = this.a;
+        if (judVar.b1 == null) {
+            judVar.O0[0].setVisibility(4);
+        }
     }
 }

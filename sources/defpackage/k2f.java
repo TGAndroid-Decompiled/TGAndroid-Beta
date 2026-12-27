@@ -1,96 +1,229 @@
 package defpackage;
-public final class k2f extends eae {
-    private static volatile ike zzbg;
-    private static final k2f zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
 
-    static {
-        k2f k2fVar = new k2f();
-        zzbiv = k2fVar;
-        eae.c(k2f.class, k2fVar);
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+public final class k2f extends View {
+    public float H;
+    public ObjectAnimator I;
+    public final View J;
+    public int[] K;
+    public final l40 L;
+    public final Paint M;
+    public float N;
+    public final krd a;
+    public final gra b;
+    public final Paint c;
+    public final Paint d;
+    public final TextPaint e;
+    public final Paint f;
+    public String h;
+    public int n;
+    public int r;
+    public final RectF s;
+    public boolean w;
+    public final Canvas x;
+    public final Bitmap y;
+
+    public k2f(Context context, boolean z, View view, krd krdVar) {
+        super(context);
+        this.K = new int[4];
+        this.L = new l40(this);
+        this.M = new Paint(1);
+        this.a = krdVar;
+        this.b = new gra(krdVar);
+        this.s = new RectF();
+        if (z) {
+            Bitmap createBitmap = Bitmap.createBitmap(an.M(18.0f), an.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.y = createBitmap;
+            this.x = new Canvas(createBitmap);
+        }
+        this.J = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setTextSize(an.M(14.0f));
+        textPaint.setTypeface(an.o());
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.f = new Paint(1);
     }
 
-    public static j2f j() {
-        return (j2f) ((cae) zzbiv.a(5));
+    private void setProgress(float f) {
+        if (this.H == f) {
+            return;
+        }
+        this.H = f;
+        invalidate();
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (z == this.w) {
+            return;
+        }
+        this.w = z;
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.L, f);
+            this.I = ofFloat;
+            ofFloat.setDuration(300L);
+            this.I.start();
+            return;
+        }
+        ObjectAnimator objectAnimator = this.I;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.H = f;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        int[] iArr = this.K;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.K = iArr;
+        }
+        iArr[i] = i2;
+        invalidate();
+    }
+
+    public TextPaint getTextPaint() {
+        return this.e;
     }
 
     @Override
-    public final Object a(int i) {
-        ike ikeVar;
-        switch (v2f.a[i - 1]) {
-            case 1:
-                return new k2f();
-            case 2:
-                return new cae(zzbiv);
-            case 3:
-                return new nle(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
-            case 4:
-                return zzbiv;
-            case 5:
-                ike ikeVar2 = zzbg;
-                if (ikeVar2 == null) {
-                    synchronized (k2f.class) {
-                        ike ikeVar3 = zzbg;
-                        ikeVar = ikeVar3;
-                        if (ikeVar3 == null) {
-                            ?? obj = new Object();
-                            zzbg = obj;
-                            ikeVar = obj;
-                        }
-                    }
-                    return ikeVar;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        Canvas canvas2 = canvas;
+        RectF rectF = this.s;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        View view = this.J;
+        gra graVar = this.b;
+        ord.H1(this, view, graVar);
+        canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, graVar.b(1.0f, 1));
+        if (this.N > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.M);
+        }
+        int i = ord.Tc;
+        krd krdVar = this.a;
+        int u0 = ord.u0(i, krdVar);
+        TextPaint textPaint = this.e;
+        textPaint.setColor(u0);
+        int E = g19.E(28.0f, getMeasuredWidth() - this.n, 2);
+        canvas2.drawText(this.h, an.M(28.0f) + E, an.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(E, an.M(7.0f));
+        Bitmap bitmap = this.y;
+        int i2 = 0;
+        Paint paint = this.f;
+        if (bitmap != null) {
+            float f4 = this.H;
+            int i3 = (f4 > 0.5f ? 1 : (f4 == 0.5f ? 0 : -1));
+            float f5 = f4 / 0.5f;
+            if (i3 <= 0) {
+                f = f5;
+                f2 = 1.0f;
+            } else {
+                f5 = 2.0f - f5;
+                f = 1.0f;
+                f2 = 1.0f;
+            }
+            float M = an.M(f2) * f5;
+            rectF.set(M, M, an.M(18.0f) - M, an.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint.setColor(ord.u0(i, krdVar));
+            Canvas canvas3 = this.x;
+            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+            if (f != f2) {
+                float min = Math.min(an.M(7.0f), (an.M(7.0f) * f) + M);
+                rectF.set(an.M(2.0f) + min, an.M(2.0f) + min, an.M(16.0f) - min, an.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.c);
+            }
+            if (this.H > 0.5f) {
+                Paint paint2 = this.d;
+                canvas3.drawLine(an.M(7.3f), an.M(13.0f), (int) (an.M(7.3f) - (an.M(2.5f) * f3)), (int) (an.M(13.0f) - (an.M(2.5f) * (f2 - f5))), paint2);
+                canvas3.drawLine(an.M(7.3f), an.M(13.0f), (int) ((an.M(6.0f) * f3) + an.M(7.3f)), (int) (an.M(13.0f) - (an.M(6.0f) * f3)), paint2);
+            }
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else {
+            rectF.set(0.0f, 0.0f, an.M(18.0f), an.M(18.0f));
+            int[] iArr = this.K;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint.setColor(this.K[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
                 }
-                return ikeVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                pod.b();
-                break;
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint.setColor(this.K[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint.setColor(this.K[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
+                } else {
+                    canvas2 = canvas;
+                    paint.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
+                }
+            }
+            canvas2 = canvas;
         }
-        return null;
+        canvas2.restore();
     }
 
-    public final int e() {
-        return this.zzya;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
-    public final boolean f() {
-        if ((this.zzbb & 1) == 1) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(an.M(56.0f) + this.r, 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(32.0f), 1073741824));
     }
 
-    public final String g() {
-        return this.zzbis;
-    }
-
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
-    }
-
-    public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
-    }
-
-    public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
+    public void setDimAmount(float f) {
+        this.N = f;
+        this.M.setColor(gr2.p(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

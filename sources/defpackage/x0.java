@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class x0 implements cxc {
+public final class x0 implements qhe {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,24 +13,24 @@ public final class x0 implements cxc {
     }
 
     private final void b(Object obj) {
-        dg2 dg2Var = (dg2) this.b;
-        wx1 wx1Var = ((gx1) this.c).a;
+        wf2 wf2Var = (wf2) this.b;
+        rx1 rx1Var = ((bx1) this.c).a;
         if (((Boolean) obj).booleanValue()) {
-            for (int i = 0; i < wx1Var.E0.getChildCount(); i++) {
-                View childAt = wx1Var.E0.getChildAt(i);
-                if (childAt instanceof dg2) {
-                    dg2 dg2Var2 = (dg2) childAt;
-                    if (dg2Var2.getMessageObject() != null && dg2Var2.getMessageObject().A4()) {
-                        dg2Var2.a4();
+            for (int i = 0; i < rx1Var.E0.getChildCount(); i++) {
+                View childAt = rx1Var.E0.getChildAt(i);
+                if (childAt instanceof wf2) {
+                    wf2 wf2Var2 = (wf2) childAt;
+                    if (wf2Var2.getMessageObject() != null && wf2Var2.getMessageObject().A4()) {
+                        wf2Var2.b4();
                     }
                 }
             }
             return;
         }
-        if (dg2Var.getMessageObject() != null) {
-            dg2Var.getMessageObject().u2 = Boolean.FALSE;
+        if (wf2Var.getMessageObject() != null) {
+            wf2Var.getMessageObject().u2 = Boolean.FALSE;
         }
-        dg2Var.a4();
+        wf2Var.b4();
     }
 
     @Override

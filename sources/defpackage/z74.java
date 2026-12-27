@@ -1,9 +1,7 @@
 package defpackage;
 
-import android.view.View;
-public final class z74 {
-    public float a;
-    public float b;
-    public long c;
-    public View d;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class z74 extends FrameLayout {
+    public TextView a;
 }

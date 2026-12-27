@@ -1,137 +1,116 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.data.DataHolder;
-public abstract class mwd extends oqd implements IInterface {
-    public mwd() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class mwd {
+    public long a;
+    public volatile long b;
+    public int c;
+    public volatile int f;
+    public volatile int g;
+    public final boolean h;
+    public final String i;
+    public final long j;
+    public cwd k;
+    public boolean l;
+    public long m;
+    private Path p;
+    public final owd q;
+    public final ArrayList d = new ArrayList();
+    public boolean n = false;
+    public final Paint o = new Paint(3);
+    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+
+    public mwd(owd owdVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
+        this.q = owdVar;
+        this.h = z;
+        this.i = str;
+        this.j = j2;
+        Utilities.i.b(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.kwd.run():void");
+            }
+        });
     }
 
-    public void T(j4f j4fVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                sle sleVar = (sle) j8e.a(parcel, sle.CREATOR);
-                throw bxb.n(parcel);
-            case 3:
-                b2f b2fVar = (b2f) j8e.a(parcel, b2f.CREATOR);
-                throw bxb.n(parcel);
-            case 4:
-                vme vmeVar = (vme) j8e.a(parcel, vme.CREATOR);
-                throw bxb.n(parcel);
-            case 5:
-                DataHolder dataHolder = (DataHolder) j8e.a(parcel, DataHolder.CREATOR);
-                throw bxb.n(parcel);
-            case 6:
-                khe kheVar = (khe) j8e.a(parcel, khe.CREATOR);
-                throw bxb.n(parcel);
-            case 7:
-                j8e.b(parcel);
-                T((j4f) j8e.a(parcel, j4f.CREATOR));
-                break;
-            case 8:
-                one oneVar = (one) j8e.a(parcel, one.CREATOR);
-                throw bxb.n(parcel);
-            case 9:
-                xne xneVar = (xne) j8e.a(parcel, xne.CREATOR);
-                throw bxb.n(parcel);
-            case 10:
-                mme mmeVar = (mme) j8e.a(parcel, mme.CREATOR);
-                throw bxb.n(parcel);
-            case 11:
-                Status status = (Status) j8e.a(parcel, Status.CREATOR);
-                j8e.b(parcel);
-                U();
-                break;
-            case 12:
-                b5f b5fVar = (b5f) j8e.a(parcel, b5f.CREATOR);
-                throw bxb.n(parcel);
-            case 13:
-                bme bmeVar = (bme) j8e.a(parcel, bme.CREATOR);
-                throw bxb.n(parcel);
-            case 14:
-                r0f r0fVar = (r0f) j8e.a(parcel, r0f.CREATOR);
-                throw bxb.n(parcel);
-            case 15:
-                k9e k9eVar = (k9e) j8e.a(parcel, k9e.CREATOR);
-                throw bxb.n(parcel);
-            case 16:
-                k9e k9eVar2 = (k9e) j8e.a(parcel, k9e.CREATOR);
-                throw bxb.n(parcel);
-            case 17:
-                sie sieVar = (sie) j8e.a(parcel, sie.CREATOR);
-                throw bxb.n(parcel);
-            case 18:
-                eje ejeVar = (eje) j8e.a(parcel, eje.CREATOR);
-                throw bxb.n(parcel);
-            case 19:
-                a7e a7eVar = (a7e) j8e.a(parcel, a7e.CREATOR);
-                throw bxb.n(parcel);
-            case 20:
-                k7e k7eVar = (k7e) j8e.a(parcel, k7e.CREATOR);
-                throw bxb.n(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                gie gieVar = (gie) j8e.a(parcel, gie.CREATOR);
-                throw bxb.n(parcel);
-            case 23:
-                vhe vheVar = (vhe) j8e.a(parcel, vhe.CREATOR);
-                throw bxb.n(parcel);
-            case 26:
-                aqe aqeVar = (aqe) j8e.a(parcel, aqe.CREATOR);
-                throw bxb.n(parcel);
-            case 27:
-                z2f z2fVar = (z2f) j8e.a(parcel, z2f.CREATOR);
-                throw bxb.n(parcel);
-            case 28:
-                rje rjeVar = (rje) j8e.a(parcel, rje.CREATOR);
-                throw bxb.n(parcel);
-            case 29:
-                ale aleVar = (ale) j8e.a(parcel, ale.CREATOR);
-                throw bxb.n(parcel);
-            case 30:
-                cke ckeVar = (cke) j8e.a(parcel, cke.CREATOR);
-                throw bxb.n(parcel);
-            case 34:
-                x3f x3fVar = (x3f) j8e.a(parcel, x3f.CREATOR);
-                throw bxb.n(parcel);
-            case 35:
-                ene eneVar = (ene) j8e.a(parcel, ene.CREATOR);
-                throw bxb.n(parcel);
-            case 36:
-                p1f p1fVar = (p1f) j8e.a(parcel, p1f.CREATOR);
-                throw bxb.n(parcel);
-            case 37:
-                gle gleVar = (gle) j8e.a(parcel, gle.CREATOR);
-                throw bxb.n(parcel);
-            case 38:
-                aae aaeVar = (aae) j8e.a(parcel, aae.CREATOR);
-                throw bxb.n(parcel);
-            case 39:
-                hoe hoeVar = (hoe) j8e.a(parcel, hoe.CREATOR);
-                throw bxb.n(parcel);
-            case 40:
-                k0g k0gVar = (k0g) j8e.a(parcel, k0g.CREATOR);
-                throw bxb.n(parcel);
+    public final void a() {
+        this.l = true;
+        cwd cwdVar = this.k;
+        if (cwdVar != null) {
+            cwdVar.g();
+            this.k = null;
         }
-        parcel2.writeNoException();
-        return true;
+        Utilities.i.a(new jwd(this, (byte) 1));
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Bitmap bitmap = ((lwd) obj).a;
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
+        this.d.clear();
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                this.e = null;
+                mk4.g(e, true);
+            }
+        }
+    }
+
+    public final void b() {
+        if (!this.n && this.e != null && this.d.size() < this.c) {
+            this.n = true;
+            this.m += this.b;
+            Utilities.i.a(new jwd(this, (byte) 0));
+            Utilities.i.b(new jwd(this, (byte) 0));
+        }
+    }
+
+    public final void c() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever == null) {
+            return;
+        }
+        Bitmap bitmap = null;
+        try {
+            bitmap = mediaMetadataRetriever.getFrameAtTime(this.m * 1000, 2);
+            if (bitmap != null) {
+                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
+                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
+                if (this.h) {
+                    Path path = this.p;
+                    if (path == null) {
+                        path = new Path();
+                        this.p = path;
+                    }
+                    path.rewind();
+                    this.p.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.p);
+                }
+                canvas.drawBitmap(bitmap, rect, rect2, this.o);
+                bitmap.recycle();
+                bitmap = createBitmap;
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+        an.h3(new rud(this, bitmap, (byte) 2));
     }
 }

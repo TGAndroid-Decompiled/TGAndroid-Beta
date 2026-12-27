@@ -1,12 +1,18 @@
 package defpackage;
-public final class p2g {
-    public final rwf a;
-    public final Long b;
-    public final r3g c;
 
-    public p2g(x3e x3eVar) {
-        this.a = (rwf) x3eVar.b;
-        this.b = (Long) x3eVar.c;
-        this.c = (r3g) x3eVar.d;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class p2g {
+    public static Object a(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            return t4.g(bundle);
+        }
+        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
+        if (Intent.class.isInstance(parcelable)) {
+            return parcelable;
+        }
+        return null;
     }
 }

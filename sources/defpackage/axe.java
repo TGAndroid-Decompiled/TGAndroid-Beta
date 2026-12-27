@@ -1,8 +1,31 @@
 package defpackage;
-public abstract class axe {
-    public static final int a = 0;
 
-    static {
-        o1f o1fVar = o1f.c;
+import android.content.Context;
+import android.view.View;
+public final class axe extends View {
+    public final byte a;
+    public final pxe b;
+
+    public axe(pxe pxeVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = pxeVar;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        pxe pxeVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                pxeVar.i0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - an.M(24.0f)), 1073741824), 0);
+                setMeasuredDimension(size, an.M(36.0f) + pxeVar.i0.getMeasuredHeight());
+                return;
+            default:
+                pxeVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), pxeVar.e.getMeasuredHeight());
+                return;
+        }
     }
 }

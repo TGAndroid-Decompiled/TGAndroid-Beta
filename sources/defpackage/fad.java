@@ -1,44 +1,43 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class fad implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final had b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fad extends TLMethod {
+    private int flags;
+    public String platform;
+    public long query_id;
+    public l2c theme_params;
 
-    public fad(had hadVar, byte b) {
-        this.a = b;
-        this.b = hadVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        had hadVar = this.b;
-        switch (b) {
-            case 0:
-                hadVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hadVar.k.invalidate();
-                if (hadVar.n > 1.0f && hadVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(cn.M(12.0f), 0);
-                    hadVar.r = ofInt;
-                    ofInt.addUpdateListener(new fad(hadVar, (byte) 2));
-                    hadVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    hadVar.r.start();
-                    return;
-                }
-                return;
-            case 1:
-                hadVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                hadVar.k.invalidate();
-                return;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (hadVar.i <= hadVar.o / 2) {
-                    intValue = -intValue;
-                }
-                hadVar.p = intValue;
-                hadVar.k.invalidate();
-                return;
+    public final String getName() {
+        return "messages.requestChatJoinWebView";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1163991431);
+        int i = this.flags;
+        if (this.theme_params != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.query_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.platform);
     }
 }

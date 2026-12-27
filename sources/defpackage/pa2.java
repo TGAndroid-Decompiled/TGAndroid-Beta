@@ -1,40 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class pa2 extends ay8 {
-    public final ra2 J;
+import android.view.View;
+public final class pa2 extends yh6 {
+    public final v52 r;
 
-    public pa2(ra2 ra2Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = ra2Var;
+    public pa2(v52 v52Var, Context context) {
+        super(context);
+        this.r = v52Var;
     }
 
     @Override
-    public final void h(g10 g10Var, ActionMode actionMode) {
-        if (g10Var.isFocused() && g10Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                wx1.L6(menu, ((wx1) ((ta2) this.J.e).d.n1).h, false, true, true, true);
-            }
-        }
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        ta2 ta2Var = (ta2) this.r.V;
+        return de9.f(8.0f, ta2Var.O.getPaddingTop() - ta2Var.d.W.c, k);
     }
 
     @Override
-    public final void j(boolean z) {
-        k93 k93Var = ta2.H1;
-        ((ta2) this.J.e).p0(this, z);
-    }
-
-    @Override
-    public final void k(ay8 ay8Var) {
-        k93 k93Var = ta2.H1;
-        ((ta2) this.J.e).q0(ay8Var);
-    }
-
-    @Override
-    public final void l(g10 g10Var) {
-        ((ta2) this.J.e).d.A0(g10Var, true);
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

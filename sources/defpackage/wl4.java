@@ -1,37 +1,52 @@
 package defpackage;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class wl4 implements ho2 {
-    public final File a;
-    public final jqa b;
-    public final g46 c;
-    public final sl4 d;
-    public final AtomicBoolean e;
-    public final ix7 f;
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+public final class wl4 implements Runnable {
+    public final byte a;
+    public final am4 b;
 
-    public wl4(File file, jqa jqaVar, g46 g46Var, sl4 sl4Var) {
-        jqaVar.getClass();
-        g46Var.getClass();
-        this.a = file;
-        this.b = jqaVar;
-        this.c = g46Var;
-        this.d = sl4Var;
-        this.e = new AtomicBoolean(false);
-        this.f = new ix7();
-    }
-
-    public final java.lang.Object a(defpackage.ad3 r8, defpackage.w13 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wl4.a(ad3, w13):java.lang.Object");
-    }
-
-    public final java.lang.Object b(defpackage.qd3 r10, defpackage.w13 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wl4.b(qd3, w13):java.lang.Object");
+    public wl4(am4 am4Var, byte b) {
+        this.a = b;
+        this.b = am4Var;
     }
 
     @Override
-    public final void close() {
-        this.e.set(true);
-        this.d.invoke();
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        int i2 = 1;
+        am4 am4Var = this.b;
+        switch (b) {
+            case 0:
+                am4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                am4Var.i = a.p();
+                if (a41.a) {
+                    mk4.b("start upload on slow network = " + am4Var.i);
+                }
+                if (!am4Var.i) {
+                    i2 = 8;
+                }
+                while (i < i2) {
+                    am4Var.d();
+                    i++;
+                }
+                am4Var.e();
+                return;
+            case 1:
+                SparseIntArray sparseIntArray = am4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(am4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
+                return;
+            case 2:
+                am4Var.q.clear();
+                return;
+            default:
+                am4Var.e();
+                return;
+        }
     }
 }

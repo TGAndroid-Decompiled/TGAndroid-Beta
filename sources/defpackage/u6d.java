@@ -1,82 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class u6d extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final d5d e;
-    public final RectF f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u6d extends TLMethod {
+    public int add_offset;
+    public long hash;
+    public int limit;
+    public int max_id;
+    public int min_id;
+    public int offset_date;
+    public int offset_id;
+    public TLRPC.InputPeer peer;
 
-    public u6d(Context context, d5d d5dVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = d5dVar;
-        d5dVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, eff.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, eff.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_Messages.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint b;
-        Paint b2;
-        Paint b3;
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        d5d d5dVar = this.e;
-        d5dVar.d(x, y);
-        Paint paint = d5dVar.l;
-        if (this.d) {
-            b = paint;
-        } else {
-            b = d5dVar.b();
-        }
-        int alpha = b.getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        if (this.d) {
-            b2 = paint;
-        } else {
-            b2 = d5dVar.b();
-        }
-        b2.setAlpha(255);
-        float M = cn.M(16.0f);
-        float M2 = cn.M(16.0f);
-        if (this.d) {
-            b3 = paint;
-        } else {
-            b3 = d5dVar.b();
-        }
-        canvas.drawRoundRect(rectF, M, M2, b3);
-        if (!this.d) {
-            paint = d5dVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (d5dVar.e) {
-            int alpha2 = ((Paint) d5dVar.d.a).getAlpha();
-            ((Paint) d5dVar.d.a).setAlpha(255);
-            canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), (Paint) d5dVar.d.a);
-            ((Paint) d5dVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
+    public final String getName() {
+        return "messages.getHistory";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1143203525);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(this.min_id);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

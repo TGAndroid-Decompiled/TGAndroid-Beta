@@ -1,34 +1,44 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class klc {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class klc extends TLObject {
+    public TLRPC.TL_textWithEntities diff_text;
+    private int flags;
+    public TLRPC.TL_textWithEntities result_text;
 
-    public klc(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    @Override
+    public final String getName() {
+        return "messages.composedMessageWithAI";
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && klc.class == obj.getClass()) {
-                klc klcVar = (klc) obj;
-                if (this.a == klcVar.a && this.c == klcVar.c && this.d == klcVar.d && Arrays.equals(this.b, klcVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.result_text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.diff_text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1864913414);
+        int i = this.flags;
+        if (this.diff_text != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.result_text.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.diff_text.serializeToStream(outputSerializedData);
+        }
     }
 }

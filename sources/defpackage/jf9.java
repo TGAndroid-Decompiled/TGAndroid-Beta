@@ -1,32 +1,13 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class jf9 {
-    public static final jf9[] f = new jf9[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+import java.util.LinkedHashMap;
+public abstract class jf9 {
+    public static final LinkedHashMap a;
 
-    public jf9(int i) {
-        this.a = i;
-        String string = cq7.w1(i).d4.getString("qrBackdrops", null);
-        if (!TextUtils.isEmpty(string)) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-                }
-                serializedData.cleanup();
-            } catch (Exception e) {
-                rk4.g(e, true);
-            }
-        }
+    static {
+        ge8[] ge8VarArr = {new ge8(mb4.UNKNOWN_ERR, new h1((byte) 26)), new ge8(mb4.ABORT_ERR, new h1((byte) 0)), new ge8(mb4.ATTESTATION_NOT_PRIVATE_ERR, new h1((byte) 16)), new ge8(mb4.CONSTRAINT_ERR, new h1((byte) 1)), new ge8(mb4.DATA_ERR, new h1((byte) 3)), new ge8(mb4.INVALID_STATE_ERR, new h1((byte) 10)), new ge8(mb4.ENCODING_ERR, new h1((byte) 4)), new ge8(mb4.NETWORK_ERR, new h1((byte) 12)), new ge8(mb4.NOT_ALLOWED_ERR, new h1((byte) 14)), new ge8(mb4.NOT_SUPPORTED_ERR, new h1((byte) 17)), new ge8(mb4.SECURITY_ERR, new h1((byte) 22)), new ge8(mb4.TIMEOUT_ERR, new h1((byte) 24))};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(ny6.b(12));
+        ny6.d(linkedHashMap, ge8VarArr);
+        a = linkedHashMap;
     }
 }

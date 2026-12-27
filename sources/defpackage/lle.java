@@ -1,14 +1,6 @@
 package defpackage;
+public interface lle {
+    boolean d();
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public abstract class lle {
-    public static List a(List list) {
-        if (list == null) {
-            return Collections.EMPTY_LIST;
-        }
-        return DesugarCollections.unmodifiableList(new ArrayList(list));
-    }
+    void m(boolean z, float[] fArr);
 }

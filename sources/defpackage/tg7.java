@@ -1,135 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class tg7 extends FrameLayout {
-    public final Matrix a;
-    public final float[] b;
-    private final Path c;
-    public final pc8 d;
-
-    public tg7(pc8 pc8Var, Context context) {
-        super(context);
-        this.d = pc8Var;
-        this.a = new Matrix();
-        this.b = new float[8];
-        this.c = new Path();
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public abstract class tg7 {
+    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
+        tL_message.voiceTranscription = message.voiceTranscription;
+        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
+        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
+        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
+        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
+        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
+        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
+        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
+        tL_message.voiceTranscriptionExpanded = message.voiceTranscriptionExpanded;
+        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
+        tL_message.originalLanguage = message.originalLanguage;
+        tL_message.videoSpeechLanguage = message.videoSpeechLanguage;
+        tL_message.translatedToLanguage = message.translatedToLanguage;
+        tL_message.translatedPoll = message.translatedPoll;
+        tL_message.translatedText = message.translatedText;
+        tL_message.translatedRichMessage = message.translatedRichMessage;
+        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
+        tL_message.errorNewPriceStars = message.errorNewPriceStars;
+        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
+        tL_message.summarizedOpen = message.summarizedOpen;
+        tL_message.summaryText = message.summaryText;
+        tL_message.translatedSummaryText = message.translatedSummaryText;
+        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        dg2 cell;
-        ImageReceiver photoImage;
-        pc8 pc8Var = this.d;
-        ug7 ug7Var = pc8Var.w0;
-        if (view == pc8Var.B0) {
-            cell = pc8Var.getCell();
-            int i = 0;
-            if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
-                return false;
-            }
-            Matrix matrix = this.a;
-            matrix.reset();
-            float max = Math.max(photoImage.Q0 / pc8Var.D0, photoImage.R0 / pc8Var.E0);
-            matrix.postScale((pc8Var.D0 / pc8Var.B0.getWidth()) * max, (pc8Var.E0 / pc8Var.B0.getHeight()) * max);
-            matrix.postTranslate((photoImage.q() + (cell.getX() + ug7Var.getX())) - ((pc8Var.D0 * max) / 2.0f), (photoImage.r() + (cell.getY() + ug7Var.getY())) - ((pc8Var.E0 * max) / 2.0f));
-            pc8Var.B0.setTransform(matrix);
-            canvas.save();
-            this.c.rewind();
-            cn.P.set(cell.getX() + ug7Var.getX() + photoImage.O0, cell.getY() + ug7Var.getY() + photoImage.P0, photoImage.v() + cell.getX() + ug7Var.getX(), photoImage.w() + cell.getY() + ug7Var.getY());
-            while (true) {
-                int[] iArr = photoImage.a1;
-                int length = iArr.length;
-                float[] fArr = this.b;
-                if (i < length) {
-                    int i2 = i << 1;
-                    float f = iArr[i];
-                    fArr[i2] = f;
-                    fArr[i2 + 1] = f;
-                    i++;
-                } else {
-                    this.c.addRoundRect(cn.P, fArr, Path.Direction.CW);
-                    canvas.clipPath(this.c);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            }
+    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new sg7(message).readParams(nativeByteBuffer, true);
         } else {
-            return super.drawChild(canvas, view, j);
+            ar4.i(ayb.i(readInt32, "can't read params version = "));
         }
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        pc8 pc8Var = this.d;
-        ug7 ug7Var = pc8Var.w0;
-        int measuredWidth = ug7Var.getMeasuredWidth();
-        for (int i5 = 0; i5 < ug7Var.getChildCount(); i5++) {
-            View childAt = ug7Var.getChildAt(i5);
-            int left = childAt.getLeft();
-            childAt.getRight();
-            if (childAt instanceof dg2) {
-                dg2 dg2Var = (dg2) childAt;
-                left = childAt.getLeft() + dg2Var.getBoundsLeft();
-                childAt.getLeft();
-                dg2Var.getBoundsRight();
-            } else if (childAt instanceof do1) {
-                do1 do1Var = (do1) childAt;
-                left = childAt.getLeft() + do1Var.getBoundsLeft();
-                childAt.getLeft();
-                do1Var.getBoundsRight();
-            }
-            measuredWidth = Math.min(left, measuredWidth);
+    public static NativeByteBuffer c(TLRPC.Message message) {
+        TLRPC.MessageAction messageAction = message.action;
+        if ((!(messageAction instanceof TLRPC.TL_messageActionGramTransfer) || !((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.voiceTranscriptionExpanded && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.videoSpeechLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
+            return null;
         }
-        ug7Var.layout(-measuredWidth, 0, ug7Var.getMeasuredWidth() - measuredWidth, ug7Var.getMeasuredHeight());
-        TextureView textureView = pc8Var.B0;
-        if (textureView != null) {
-            textureView.layout(0, 0, getMeasuredWidth(), ug7Var.getMeasuredHeight());
+        sg7 sg7Var = new sg7(message);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(sg7Var.getObjectSize());
+            sg7Var.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int left;
-        int boundsRight;
-        pc8 pc8Var = this.d;
-        ug7 ug7Var = pc8Var.w0;
-        ug7Var.measure(i, 0);
-        TextureView textureView = pc8Var.B0;
-        if (textureView != null) {
-            textureView.measure(View.MeasureSpec.makeMeasureSpec(ug7Var.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(ug7Var.getMeasuredHeight(), 1073741824));
-        }
-        int measuredWidth = ug7Var.getMeasuredWidth();
-        int i3 = 0;
-        for (int i4 = 0; i4 < ug7Var.getChildCount(); i4++) {
-            View childAt = ug7Var.getChildAt(i4);
-            int left2 = childAt.getLeft();
-            int right = childAt.getRight();
-            if (childAt instanceof dg2) {
-                dg2 dg2Var = (dg2) childAt;
-                left2 = childAt.getLeft() + dg2Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = dg2Var.getBoundsRight();
-            } else if (childAt instanceof do1) {
-                do1 do1Var = (do1) childAt;
-                left2 = childAt.getLeft() + do1Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = do1Var.getBoundsRight();
-            } else {
-                measuredWidth = Math.min(left2, measuredWidth);
-                i3 = Math.max(right, i3);
-            }
-            right = boundsRight + left;
-            measuredWidth = Math.min(left2, measuredWidth);
-            i3 = Math.max(right, i3);
-        }
-        setMeasuredDimension(i3 - measuredWidth, ug7Var.getMeasuredHeight());
     }
 }

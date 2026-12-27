@@ -1,14 +1,38 @@
 package defpackage;
-public interface w1d {
-    public static final h5g F = new h5g((byte) 29);
 
-    void b(a2d a2dVar);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class w1d extends TLMethod {
+    public long hash;
+    public TLRPC.InputPeer peer;
 
-    void h0();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        qjc qjcVar;
+        if (i != 273664114) {
+            if (i != 1509940017) {
+                qjcVar = null;
+            } else {
+                qjcVar = new qjc();
+            }
+        } else {
+            qjcVar = new qjc();
+        }
+        return (qjc) TLObject.TLdeserialize("ephemeral.WelcomeMessages", qjcVar, inputSerializedData, i, z);
+    }
 
-    void k0(y1d y1dVar);
+    @Override
+    public final String getName() {
+        return "ephemeral.getWelcomeMessages";
+    }
 
-    void l0();
-
-    void onFirstFrameRendered();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-610614899);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.hash);
+    }
 }

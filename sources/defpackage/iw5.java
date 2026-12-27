@@ -1,4 +1,5 @@
 package defpackage;
-public interface iw5 {
-    void c(int i);
+
+import android.os.IInterface;
+public interface iw5 extends IInterface {
 }

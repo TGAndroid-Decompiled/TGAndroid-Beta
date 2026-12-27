@@ -1,30 +1,64 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class i3f extends c4 {
-    public static final Parcelable.Creator<i3f> CREATOR = new xpe((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.WallpapersListActivity;
+public final class i3f extends no9 {
+    public final Context c;
+    public final WallpapersListActivity d;
 
-    public i3f(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+    public i3f(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.d = wallpapersListActivity;
+        this.c = context;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.b);
-        nlf.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        nlf.l(parcel, 4, this.a);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        nlf.s(parcel, r);
+    public final boolean D(pp9 pp9Var) {
+        if (pp9Var.f == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.a;
+    }
+
+    @Override
+    public final int d(int i) {
+        int i2;
+        WallpapersListActivity wallpapersListActivity = this.d;
+        i2 = wallpapersListActivity.uploadImageRow;
+        if (i != i2 && i != wallpapersListActivity.h && i != wallpapersListActivity.b && i != wallpapersListActivity.e) {
+            if (i != wallpapersListActivity.f && i != wallpapersListActivity.n) {
+                return 2;
+            }
+            return 3;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.pp9 r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i3f.t(pp9, int):void");
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        View hodVar;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 3) {
+                hodVar = new q52(this, context, (byte) 1);
+                hodVar.setTag(-33024);
+            } else {
+                hodVar = new xod(context);
+            }
+        } else {
+            hodVar = new hod(context);
+        }
+        return new pp9(hodVar);
     }
 }

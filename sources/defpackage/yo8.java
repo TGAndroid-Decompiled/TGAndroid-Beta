@@ -1,64 +1,49 @@
 package defpackage;
+public final class yo8 extends rp {
+    public final byte b;
+    public final bp8 c;
 
-import android.view.KeyEvent;
-import android.view.View;
-public final class yo8 implements we, cl, kn9, m8 {
-    public final byte a;
-    public final gp8 b;
-
-    public yo8(gp8 gp8Var, byte b) {
-        this.a = b;
-        this.b = gp8Var;
-    }
-
-    @Override
-    public final void B(int i, int i2, boolean z) {
-        byte b = this.a;
-        gp8 gp8Var = this.b;
+    public yo8(bp8 bp8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
         switch (b) {
             case 1:
-                gp8Var.q0(i, z);
+                this.c = bp8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
                 return;
             default:
-                gp8Var.q0(i, z);
+                this.c = bp8Var;
                 return;
         }
     }
 
     @Override
-    public final boolean d(int i, View view) {
-        gp8 gp8Var = this.b;
-        if (gp8Var.c0) {
-            gp8Var.m0(view, gp8Var.N.e.get(i));
-            return true;
-        } else if (view instanceof yn8) {
-            zo9 zo9Var = gp8Var.Z;
-            boolean z = !((yn8) view).d();
-            gp8Var.b0 = z;
-            zo9Var.d(i, view, z);
-            return false;
-        } else {
-            return false;
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        bp8 bp8Var = this.c;
+        switch (b) {
+            case 0:
+                bp8Var.r = f;
+                ((bp8) obj).invalidate();
+                return;
+            default:
+                bp8Var.n = f;
+                ((bp8) obj).invalidate();
+                return;
         }
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        gp8 gp8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (gp8Var = this.b).q0) != null && o8Var.isShowing()) {
-            gp8Var.q0.d(true);
-        }
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        gp8 gp8Var = this.b;
-        fp8 fp8Var = gp8Var.x0;
-        if (fp8Var != null) {
-            fp8Var.c();
-        } else {
-            gp8Var.j0();
+    public final Object get(Object obj) {
+        byte b = this.b;
+        bp8 bp8Var = this.c;
+        switch (b) {
+            case 0:
+                bp8 bp8Var2 = (bp8) obj;
+                return Float.valueOf(bp8Var.r);
+            default:
+                bp8 bp8Var3 = (bp8) obj;
+                return Float.valueOf(bp8Var.n);
         }
     }
 }

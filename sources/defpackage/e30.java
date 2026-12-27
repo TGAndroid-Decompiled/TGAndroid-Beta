@@ -1,11 +1,33 @@
 package defpackage;
-public final class e30 extends Exception {
-    public final int a;
-    public final boolean b;
 
-    public e30(int i, boolean z) {
-        super(bxb.i(i, "AudioOutput write failed: "));
-        this.b = z;
-        this.a = i;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+public final class e30 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public boolean d;
+    public int e;
+    public int f;
+    public boolean g;
+
+    public final void a(TextureView textureView) {
+        TextureView textureView2 = (TextureView) this.a;
+        if (textureView2 != textureView) {
+            if (textureView2 != null) {
+                ViewParent parent = textureView2.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).removeView((TextureView) this.a);
+                }
+                this.a = null;
+            }
+            this.d = false;
+            this.a = textureView;
+            eq3 eq3Var = (eq3) this.b;
+            if (eq3Var != null) {
+                eq3Var.a(textureView);
+            }
+        }
     }
 }

@@ -1,53 +1,44 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class zlc {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class zlc extends ylc {
+    public int count;
+    private int flags;
+    public long hash;
+    public boolean premium;
+    public ArrayList<TLRPC.StickerSetCovered> sets;
+    public ArrayList<Long> unread;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+    @Override
+    public final String getName() {
+        return "messages.featuredStickers";
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        String str2 = (String) this.b.get(str);
-        if (str2 == null) {
-            return str;
-        }
-        return str2;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.premium = TLObject.hasFlag(readInt32, 1);
+        this.hash = inputSerializedData.readInt64(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.sets = Vector.deserialize(inputSerializedData, new fjc((byte) 7), z);
+        this.unread = Vector.deserializeLong(inputSerializedData, z);
     }
 
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
-        }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1103615738);
+        int flag = TLObject.setFlag(this.flags, 1, this.premium);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.sets);
+        Vector.serializeLong(outputSerializedData, this.unread);
     }
 }

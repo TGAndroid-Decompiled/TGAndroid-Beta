@@ -1,44 +1,50 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class qo1 implements ValueAnimator.AnimatorUpdateListener {
+public final class qo1 implements Runnable {
     public final byte a;
-    public final wx1 b;
+    public final rx1 b;
+    public final int c;
 
-    public qo1(wx1 wx1Var, byte b) {
+    public qo1(rx1 rx1Var, int i, byte b) {
         this.a = b;
-        this.b = wx1Var;
+        this.b = rx1Var;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        wx1 wx1Var = this.b;
+        int i = this.c;
+        rx1 rx1Var = this.b;
         switch (b) {
             case 0:
-                wx1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wx1Var.id();
+                rx1Var.l9(i);
                 return;
             case 1:
-                wx1Var.mb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wx1Var.T7();
+                rx1Var.m9(i);
                 return;
             case 2:
-                wx1Var.mb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wx1Var.T7();
+                rx1Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 3:
-                wx1Var.B3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wx1Var.id();
+                this.b.l(this.c, 0, false, 0, true, 0);
+                return;
+            case 4:
+                rx1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 5:
+                rx1Var.N8(i);
+                return;
+            case 6:
+                rx1Var.M8(i);
+                return;
+            case 7:
+                rx1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 8:
+                rx1Var.R9(i);
                 return;
             default:
-                wx1Var.i9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jw1 jw1Var = wx1Var.q1;
-                if (jw1Var != null) {
-                    jw1Var.invalidate();
-                    wx1Var.E0.invalidate();
-                    return;
-                }
+                rx1Var.getConnectionsManager().cancelRequest(i, true);
                 return;
         }
     }

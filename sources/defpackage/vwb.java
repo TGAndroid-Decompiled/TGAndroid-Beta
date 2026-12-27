@@ -1,7 +1,10 @@
 package defpackage;
-public final class vwb extends xlf {
-    public static final vwb b = new xlf();
-    public static final vwb c = new xlf();
-    public static final vwb d = new xlf();
-    public static final vwb e = new xlf();
+
+import java.util.regex.Pattern;
+public abstract class vwb {
+    public static final int a = 0;
+
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
+    }
 }

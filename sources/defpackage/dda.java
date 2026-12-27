@@ -1,13 +1,83 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-public final class dda extends FrameLayout {
-    public zwa a;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
+public final class dda implements ServiceConnection {
+    public hx5 a;
+    public final eda b;
+
+    public dda(eda edaVar) {
+        this.b = edaVar;
+    }
+
+    public final boolean a() {
+        if (this.a != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(Intent intent, Bundle bundle) {
+        boolean z;
+        hx5 hx5Var = this.a;
+        if (hx5Var != null) {
+            fx5 fx5Var = (fx5) hx5Var;
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+            int i = bp2.a;
+            if (intent == null) {
+                obtain.writeInt(0);
+            } else {
+                obtain.writeInt(1);
+                intent.writeToParcel(obtain, 0);
+            }
+            obtain.writeInt(1);
+            bundle.writeToParcel(obtain, 0);
+            Parcel a = fx5Var.a(obtain, 1);
+            if (a.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a.recycle();
+            if (z) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        hx5 fx5Var;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceConnected");
+        }
+        int i = gx5.a;
+        if (iBinder == null) {
+            fx5Var = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
+            if (queryLocalInterface instanceof hx5) {
+                fx5Var = (hx5) queryLocalInterface;
+            } else {
+                fx5Var = new fx5(iBinder);
+            }
+        }
+        this.a = fx5Var;
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.a = null;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceDisconnected");
+        }
     }
 }

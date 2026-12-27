@@ -1,64 +1,35 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public final class rkb implements kc3 {
-    public final kc3 a;
-    public long b;
-    public Uri c;
-    public Map d;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+public final class rkb {
+    public boolean a;
+    public String b;
+    public long c;
+    public on1 d;
+    public on1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    public rkb(kc3 kc3Var) {
-        kc3Var.getClass();
-        this.a = kc3Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    public rkb(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override
-    public final void addTransferListener(kmc kmcVar) {
-        kmcVar.getClass();
-        this.a.addTransferListener(kmcVar);
-    }
-
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(qc3 qc3Var) {
-        kc3 kc3Var = this.a;
-        this.c = qc3Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return kc3Var.open(qc3Var);
-        } finally {
-            Uri uri = kc3Var.getUri();
-            if (uri != null) {
-                this.c = uri;
-            }
-            this.d = kc3Var.getResponseHeaders();
+    public final void a(int i, int i2, int i3, ihe iheVar) {
+        if (!this.k) {
+            this.k = true;
+            ?? tLMethod = new TLMethod();
+            tLMethod.token = this.f;
+            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tLMethod, new x3b(this, iheVar, (byte) 8), null, null, 0, i3, 1, true), i2);
         }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
-        }
-        return read;
     }
 }

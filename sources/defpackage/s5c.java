@@ -1,45 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class s5c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final t5c b;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class s5c extends TLObject {
+    public static final int a = 0;
+    public ArrayList<TL_keyboard.KeyboardButton> buttons;
 
-    public s5c(t5c t5cVar, byte b) {
-        this.a = b;
-        this.b = t5cVar;
+    @Override
+    public final String getName() {
+        return "keyboardButtonRow";
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t5c t5cVar = this.b;
-        switch (b) {
-            case 0:
-                t5cVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.invalidate();
-                return;
-            case 1:
-                t5cVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.invalidate();
-                return;
-            case 2:
-                t5cVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.invalidate();
-                return;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.s = floatValue;
-                t5cVar.x = (int) ((t5cVar.h * floatValue) + 0.0f);
-                t5cVar.invalidate();
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5cVar.w = floatValue2;
-                int i = t5cVar.r;
-                t5cVar.y = i + ((int) Math.ceil((t5cVar.n - i) * floatValue2));
-                t5cVar.invalidate();
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.buttons = Vector.deserialize(inputSerializedData, new b1c((byte) 3), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2002815875);
+        Vector.serialize(outputSerializedData, this.buttons);
     }
 }

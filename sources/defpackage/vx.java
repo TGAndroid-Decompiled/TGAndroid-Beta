@@ -1,35 +1,32 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.view.Surface;
+import android.view.TextureView;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.tl.TL_iv;
-public final class vx extends VideoPlayerHolderBase {
-    public final wx a;
+public final class vx {
+    public long a;
+    public Bitmap b;
 
-    public vx(wx wxVar) {
-        this.a = wxVar;
-    }
-
-    @Override
-    public final boolean needRepeat() {
-        return true;
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        super.onRenderedFirstFrame();
-        if (!this.firstFrameRendered) {
-            this.firstFrameRendered = true;
-            wx wxVar = this.a;
-            wxVar.n.setAlpha(1.0f);
-            TL_iv.pageBlockVideo pageblockvideo = wxVar.P;
-            if (pageblockvideo != null) {
-                ev5 ev5Var = wxVar.a;
-                jv6 jv6Var = ev5Var.H;
-                long j = pageblockvideo.video_id;
-                xx a = xx.a(ev5Var.x, wxVar);
-                wxVar.c(a);
-                jv6Var.k(j, a);
+    public static vx a(VideoPlayerHolderBase videoPlayerHolderBase, ux uxVar) {
+        ?? obj = new Object();
+        obj.a = videoPlayerHolderBase.getCurrentPosition();
+        if (videoPlayerHolderBase.firstFrameRendered) {
+            TextureView textureView = uxVar.n;
+            TextureView textureView2 = uxVar.n;
+            if (textureView != null && textureView.getSurfaceTexture() != null) {
+                if (Build.VERSION.SDK_INT >= 24) {
+                    Surface surface = new Surface(textureView2.getSurfaceTexture());
+                    Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                    an.z0(surface, createBitmap);
+                    surface.release();
+                    obj.b = createBitmap;
+                    return obj;
+                }
+                obj.b = textureView2.getBitmap();
             }
         }
+        return obj;
     }
 }

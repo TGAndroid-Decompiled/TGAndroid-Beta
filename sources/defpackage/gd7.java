@@ -1,37 +1,29 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-public final class gd7 implements NativeLifecycleLock.NativePointerCallable {
+import android.util.Pair;
+public final class gd7 implements Runnable {
     public final byte a;
-    public final MediaStream b;
-    public final VideoTrack c;
+    public final hd7 b;
+    public final Pair c;
 
-    public gd7(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
+    public gd7(hd7 hd7Var, Pair pair, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = videoTrack;
+        this.b = hd7Var;
+        this.c = pair;
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$9;
-        Boolean lambda$addPreservedTrack$5;
-        Boolean lambda$addTrack$3;
+    public final void run() {
         byte b = this.a;
-        VideoTrack videoTrack = this.c;
-        MediaStream mediaStream = this.b;
+        Pair pair = this.c;
+        hd7 hd7Var = this.b;
         switch (b) {
             case 0:
-                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
-                return lambda$removeTrack$9;
-            case 1:
-                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
-                return lambda$addPreservedTrack$5;
+                hd7Var.b.i.J(((Integer) pair.first).intValue(), (xc7) pair.second);
+                return;
             default:
-                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
-                return lambda$addTrack$3;
+                hd7Var.b.i.z(((Integer) pair.first).intValue(), (xc7) pair.second);
+                return;
         }
     }
 }

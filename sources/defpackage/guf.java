@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class guf {
-    public static int a(int i, int i2) {
-        if (i2 >= 0) {
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
-            }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
+public final class guf implements t68 {
+    public static final guf a = new Object();
+
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        rs7.h("cannot store more than MAX_VALUE elements");
-        return 0;
+        throw new ClassCastException();
     }
 }

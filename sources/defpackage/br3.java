@@ -4,37 +4,53 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class br3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final cr3 b;
+    public final pp9 b;
+    public final vl3 c;
+    public final yn3 d;
 
-    public br3(cr3 cr3Var, byte b) {
+    public br3(yn3 yn3Var, pp9 pp9Var, vl3 vl3Var, byte b) {
         this.a = b;
-        this.b = cr3Var;
+        this.d = yn3Var;
+        this.b = pp9Var;
+        this.c = vl3Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        cr3 cr3Var = this.b;
+        pp9 pp9Var = this.b;
+        yn3 yn3Var = this.d;
+        vl3 vl3Var = this.c;
         switch (b) {
             case 0:
-                Runnable runnable = cr3Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (animator == cr3Var.e) {
-                    cr3Var.e = null;
-                    return;
-                }
+                animator.removeAllListeners();
+                vl3Var.setClipProgress(0.0f);
+                vl3Var.setElevation(0.0f);
+                yn3Var.d(pp9Var);
+                yn3Var.x.remove(pp9Var);
+                yn3Var.A();
                 return;
             default:
-                Runnable runnable2 = cr3Var.b;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                if (animator == cr3Var.e) {
-                    cr3Var.e = null;
-                    return;
-                }
+                animator.removeAllListeners();
+                vl3Var.setClipProgress(0.0f);
+                vl3Var.setElevation(0.0f);
+                yn3Var.d(pp9Var);
+                yn3Var.x.remove(pp9Var);
+                yn3Var.A();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        yn3 yn3Var = this.d;
+        switch (b) {
+            case 0:
+                yn3Var.y();
+                return;
+            default:
+                yn3Var.y();
                 return;
         }
     }

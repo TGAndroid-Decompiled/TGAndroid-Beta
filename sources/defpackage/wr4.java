@@ -1,31 +1,29 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class wr4 implements OnSuccessListener, OnFailureListener {
-    public final jq3 a;
+import android.content.Context;
+import java.io.File;
+public final class wr4 implements u05 {
+    public final byte a;
+    public final Context b;
 
-    public wr4(jq3 jq3Var) {
-        this.a = jq3Var;
+    public wr4(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        rk4.g(exc, true);
-        this.a.a(Collections.EMPTY_LIST);
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        ArrayList arrayList = new ArrayList();
-        for (iyc iycVar : (List) obj) {
-            if (iycVar.c == 1) {
-                arrayList.add(iycVar);
-            }
+    public final Object invoke() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                File a = mpg.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                xr4.b(a);
+                return a;
+            default:
+                File a2 = mpg.a(context, "firebaseSessions/sessionDataStore.data");
+                xr4.b(a2);
+                return a2;
         }
-        this.a.a(arrayList);
     }
 }

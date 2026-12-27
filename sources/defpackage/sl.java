@@ -1,34 +1,30 @@
 package defpackage;
-public abstract class sl {
-    public static final Class a;
-    public static final boolean b;
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+import android.net.Uri;
+public final class sl implements Runnable {
+    public final byte a;
+    public final ul b;
+
+    public sl(ul ulVar, byte b) {
+        this.a = b;
+        this.b = ulVar;
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ul ulVar = this.b;
+        switch (b) {
+            case 0:
+                ulVar.a.unregisterReceiver(ulVar.d);
+                return;
+            case 1:
+                ulVar.a();
+                return;
+            default:
+                Uri uri = ul.g;
+                ulVar.b();
+                return;
         }
-        return false;
     }
 }

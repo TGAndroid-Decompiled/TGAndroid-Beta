@@ -1,41 +1,39 @@
 package defpackage;
-public final class oc0 extends mf4 {
-    public final Integer a;
 
-    public oc0(Integer num) {
-        this.a = num;
+import java.util.ArrayList;
+public final class oc0 {
+    public final String a;
+    public final ArrayList b;
+
+    public oc0(String str, ArrayList arrayList) {
+        if (str != null) {
+            this.a = str;
+            this.b = arrayList;
+            return;
+        }
+        yaf.i("Null userAgent");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof mf4)) {
-            return false;
-        }
-        Integer num = this.a;
-        oc0 oc0Var = (oc0) ((mf4) obj);
-        if (num == null) {
-            if (oc0Var.a == null) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof oc0) {
+                oc0 oc0Var = (oc0) obj;
+                if (this.a.equals(oc0Var.a) && this.b.equals(oc0Var.b)) {
+                    return true;
+                }
+                return false;
             }
             return false;
         }
-        return num.equals(oc0Var.a);
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        Integer num = this.a;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
-        }
-        return 1000003 ^ hashCode;
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

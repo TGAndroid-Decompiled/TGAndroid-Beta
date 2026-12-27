@@ -1,27 +1,24 @@
 package defpackage;
 
-import android.app.Application;
-import android.content.Context;
-import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 public final class cs4 {
-    public final fr4 a;
-    public final ysa b;
+    public static final cs4 a = new Object();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public cs4(fr4 fr4Var, ysa ysaVar, i23 i23Var, wsa wsaVar) {
-        fr4Var.getClass();
-        ysaVar.getClass();
-        i23Var.getClass();
-        wsaVar.getClass();
-        this.a = fr4Var;
-        this.b = ysaVar;
-        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
-        fr4Var.a();
-        Context applicationContext = fr4Var.a.getApplicationContext();
-        if (applicationContext instanceof Application) {
-            ((Application) applicationContext).registerActivityLifecycleCallbacks(wsaVar);
-            the.b(q2f.a(i23Var), new bs4(this, wsaVar, null, (byte) 0));
-            return;
+    public static as4 a(wsa wsaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(wsaVar);
+        if (obj != null) {
+            return (as4) obj;
         }
-        Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+        ar4.f(wsaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        return null;
+    }
+
+    public final java.lang.Object b(defpackage.p13 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs4.b(p13):java.lang.Object");
     }
 }

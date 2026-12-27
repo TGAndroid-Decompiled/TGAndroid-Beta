@@ -1,134 +1,182 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 public final class rt6 implements Runnable {
     public final byte a;
-    public final fu6 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public rt6(fu6 fu6Var, byte b) {
+    public rt6(byte b, Object obj, Object obj2, TLObject tLObject) {
         this.a = b;
-        this.b = fu6Var;
+        this.b = obj;
+        this.d = tLObject;
+        this.c = obj2;
+    }
+
+    private final void a() {
+        ((kq7) this.b).getNotificationCenter().k(e38.O2, (nrd) this.c, (mrd) this.d);
+    }
+
+    private final void b() {
+        boolean z;
+        kq7 kq7Var = (kq7) this.b;
+        TLObject tLObject = (TLObject) this.d;
+        ArrayList arrayList = (ArrayList) this.c;
+        fv6 fv6Var = kq7Var.b5;
+        if (tLObject instanceof Vector) {
+            ArrayList<T> arrayList2 = ((Vector) tLObject).objects;
+            z = false;
+            for (int i = 0; i < Math.min(arrayList.size(), arrayList2.size()); i++) {
+                long longValue = ((Long) arrayList.get(i)).longValue();
+                if (arrayList2.get(i) instanceof TL_account.RequirementToContact) {
+                    TL_account.RequirementToContact requirementToContact = (TL_account.RequirementToContact) arrayList2.get(i);
+                    if (!zfe.d((TL_account.RequirementToContact) fv6Var.f(longValue), requirementToContact)) {
+                        if (requirementToContact != null && !(requirementToContact instanceof TL_account.requirementToContactEmpty)) {
+                            fv6Var.k(longValue, requirementToContact);
+                        } else {
+                            fv6Var.l(longValue);
+                        }
+                        z = true;
+                    }
+                    TLRPC.UserFull c2 = kq7Var.c2(longValue);
+                    if (c2 != null) {
+                        if (zfe.a(c2, requirementToContact)) {
+                            kq7Var.getMessagesStorage().q2(c2, true);
+                        }
+                    } else {
+                        at7 messagesStorage = kq7Var.getMessagesStorage();
+                        messagesStorage.a.b(new zo6(messagesStorage, longValue, requirementToContact, (byte) 10));
+                    }
+                    z = true;
+                }
+            }
+        } else {
+            z = false;
+        }
+        if (z) {
+            kq7Var.getNotificationCenter().k(e38.o3, new Object[0]);
+        }
+    }
+
+    private final void c() {
+        df[] dfVarArr = (df[]) this.b;
+        boolean[] zArr = (boolean[]) this.c;
+        e eVar = (e) this.d;
+        df dfVar = dfVarArr[0];
+        if (dfVar == null) {
+            return;
+        }
+        dfVar.setOnCancelListener(new wq1(zArr, (byte) 4));
+        eVar.showDialog(dfVarArr[0]);
+    }
+
+    private final void d() {
+        boolean z;
+        kq7 kq7Var = (kq7) this.b;
+        LongSparseIntArray longSparseIntArray = (LongSparseIntArray) this.c;
+        LongSparseIntArray longSparseIntArray2 = (LongSparseIntArray) this.d;
+        fv6 fv6Var = kq7Var.W;
+        ArrayList arrayList = kq7Var.y;
+        if (longSparseIntArray != null) {
+            z = false;
+            for (int i = 0; i < longSparseIntArray.size(); i++) {
+                long keyAt = longSparseIntArray.keyAt(i);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) fv6Var.f(keyAt);
+                if (dialog == null) {
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= arrayList.size()) {
+                            break;
+                        } else if (((TLRPC.Dialog) arrayList.get(i2)).id == keyAt) {
+                            fv6Var.k(keyAt, (TLRPC.Dialog) arrayList.get(i2));
+                            dialog = (TLRPC.Dialog) arrayList.get(i2);
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                }
+                if (dialog == null) {
+                    boolean z2 = a41.a;
+                    kq7Var.g0.put(keyAt, longSparseIntArray.valueAt(i));
+                } else {
+                    int i3 = dialog.unread_count;
+                    int valueAt = longSparseIntArray.valueAt(i);
+                    dialog.unread_count = valueAt;
+                    boolean z3 = a41.a;
+                    if (i3 != 0) {
+                        if (valueAt == 0) {
+                            kq7Var.t2(keyAt, 0L, null);
+                            if (!z) {
+                                z = kq7Var.m0();
+                            }
+                        }
+                    } else if (!dialog.unread_mark && valueAt != 0) {
+                        kq7Var.t2(keyAt, 0L, null);
+                        if (!z) {
+                            z = kq7Var.m0();
+                        }
+                    }
+                }
+            }
+        } else {
+            z = false;
+        }
+        if (longSparseIntArray2 != null) {
+            for (int i4 = 0; i4 < longSparseIntArray2.size(); i4++) {
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) fv6Var.f(longSparseIntArray2.keyAt(i4));
+                if (dialog2 != null) {
+                    dialog2.unread_mentions_count = longSparseIntArray2.valueAt(i4);
+                    if (kq7Var.s0.contains(Long.valueOf(dialog2.id))) {
+                        kq7Var.getNotificationCenter().k(e38.g1, Long.valueOf(dialog2.id), 0L, Integer.valueOf(dialog2.unread_mentions_count));
+                    }
+                    if (!z) {
+                        int i5 = 0;
+                        while (true) {
+                            qp7[] qp7VarArr = kq7Var.Q;
+                            if (i5 >= qp7VarArr.length) {
+                                break;
+                            }
+                            qp7 qp7Var = qp7VarArr[i5];
+                            if (qp7Var != null && (qp7Var.g & 32) != 0) {
+                                z = true;
+                                break;
+                            }
+                            i5++;
+                        }
+                        if (!z) {
+                            z = kq7Var.m0();
+                        }
+                    }
+                }
+            }
+        }
+        if (z) {
+            kq7Var.o5(null);
+            kq7Var.getNotificationCenter().k(e38.r, new Object[0]);
+        }
+        kq7Var.getNotificationCenter().k(2, 256);
+        if (longSparseIntArray != null) {
+            kq7Var.getNotificationsController().J(longSparseIntArray);
+        }
     }
 
     @Override
     public final void run() {
-        cp2[] cp2VarArr;
-        View view;
-        byte b = this.a;
-        int i = 0;
-        fu6 fu6Var = this.b;
-        switch (b) {
-            case 0:
-                yi9 yi9Var = fu6Var.K;
-                byte b2 = fu6Var.l0;
-                po2 po2Var = fu6Var.f;
-                bv6 bv6Var = fu6Var.y0;
-                if (bv6Var.I1()) {
-                    cn.x1(fu6Var);
-                } else if (b2 != 3 && (cp2VarArr = po2Var.f) != null) {
-                    for (int length = cp2VarArr.length - 1; length >= 0; length--) {
-                        if (length == 0 || po2Var.f[length].length() != 0) {
-                            po2Var.f[length].requestFocus();
-                            cp2 cp2Var = po2Var.f[length];
-                            cp2Var.setSelection(cp2Var.length());
-                            bv6Var.d2(po2Var.f[length]);
-                        }
-                    }
-                }
-                vi9 vi9Var = fu6Var.a;
-                if (vi9Var != null) {
-                    vi9Var.start();
-                }
-                if (b2 == 15) {
-                    yi9Var.getAnimatedDrawable().J(0, false, false);
-                    yi9Var.getAnimatedDrawable().start();
-                    return;
-                }
-                return;
-            case 1:
-                cn.g3(new rt6(fu6Var, (byte) 6));
-                return;
-            case 2:
-                ls6 ls6Var = fu6Var.x;
-                fu6Var.w0 = false;
-                while (true) {
-                    cp2[] cp2VarArr2 = fu6Var.f.f;
-                    if (i < cp2VarArr2.length) {
-                        cp2VarArr2[i].B(0.0f);
-                        i++;
-                    } else {
-                        if (fu6Var.l0 == 15) {
-                            view = fu6Var.J;
-                        } else {
-                            view = fu6Var.H;
-                        }
-                        if (ls6Var.getCurrentView() != view) {
-                            ls6Var.showNext();
-                            return;
-                        }
-                        return;
-                    }
-                }
-            case 3:
-                cn.g3(new rt6(fu6Var, (byte) 4));
-                return;
-            case 4:
-                yi9 yi9Var2 = fu6Var.s;
-                yi9Var2.setAutoRepeat(true);
-                vi9 vi9Var2 = fu6Var.U;
-                vi9Var2.J(0, false, false);
-                vi9Var2.G(1);
-                yi9Var2.setAnimation(vi9Var2);
-                yi9Var2.d();
-                return;
-            case 5:
-                try {
-                    fu6Var.y0.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(fu6Var.getContext());
-                String M0 = uo6.M0(2131742144, null);
-                ef efVar = alertDialog$Builder.a;
-                efVar.V = M0;
-                efVar.X = uo6.a0(null, null, 2131752477, bxb.k(new StringBuilder("+"), fu6Var.d, an8.g()));
-                alertDialog$Builder.j(uo6.M0(2131747396, null), null);
-                efVar.setOnDismissListener(new bu6(fu6Var, (byte) 2));
-                alertDialog$Builder.o();
-                return;
-            case 6:
-                vi9 vi9Var3 = fu6Var.V;
-                vi9Var3.v0 = new rt6(fu6Var, (byte) 8);
-                yi9 yi9Var3 = fu6Var.s;
-                yi9Var3.setAutoRepeat(false);
-                vi9Var3.J(0, false, false);
-                yi9Var3.setAnimation(vi9Var3);
-                yi9Var3.d();
-                return;
-            case 7:
-                fu6Var.postDelayed(new rt6(fu6Var, (byte) 9), 150L);
-                return;
-            case 8:
-                cn.g3(new rt6(fu6Var, (byte) 10));
-                return;
-            case 9:
-                po2 po2Var2 = fu6Var.f;
-                po2Var2.e = false;
-                po2Var2.f[0].requestFocus();
-                while (true) {
-                    cp2[] cp2VarArr3 = po2Var2.f;
-                    if (i < cp2VarArr3.length) {
-                        cp2VarArr3[i].B(0.0f);
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
-            default:
-                yi9 yi9Var4 = fu6Var.s;
-                yi9Var4.setAutoRepeat(false);
-                yi9Var4.setAnimation(fu6Var.a);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rt6.run():void");
+    }
+
+    public rt6(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

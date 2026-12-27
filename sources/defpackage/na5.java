@@ -1,181 +1,213 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
-public final class na5 extends fbf {
-    public final RenderNode a = yx1.s();
-    public final RuntimeShader b = id.d();
-    public int c = -1;
-    public int d = -1;
-    public int e;
-    public RenderEffect[] f;
-    public float[] g;
-    public float[] h;
-    public final oa5 i;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class na5 implements qf7 {
+    public final wi0 a;
+    public final wn0 b;
+    public final krd c;
+    public final int d;
+    public FrameLayout e;
+    public View f;
+    public w4b h;
+    public boolean n;
 
-    public na5(oa5 oa5Var) {
-        this.i = oa5Var;
+    public na5(wi0 wi0Var, wn0 wn0Var, krd krdVar, int i) {
+        this.a = wi0Var;
+        this.b = wn0Var;
+        this.c = krdVar;
+        this.d = i;
     }
 
     @Override
-    public final void a(Rect rect, RectF rectF) {
-        int i;
-        float f;
-        float f2;
-        int i2;
-        int height;
-        ja5 ja5Var;
-        int i3;
-        float f3;
-        float f4;
-        int i4;
-        int i5;
-        int i6;
-        int a;
-        int a2;
-        int g;
-        int g2;
-        oa5 oa5Var = this.i;
-        ja5 ja5Var2 = oa5Var.h;
-        if (ja5Var2 != null && ja5Var2.i() && ja5Var2.e() > 0) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        if (i != 0) {
-            int e = ja5Var2.e();
-            float f5 = i * e;
-            f = oa5.k(rectF.left, ja5Var2.g(), e) - f5;
-            f2 = oa5.k(rectF.top, ja5Var2.a(), e) - f5;
-            i2 = e;
-        } else {
-            f = rectF.left;
-            f2 = rectF.top;
-            i2 = 1;
-        }
-        int i7 = i;
-        float f6 = f2;
-        float f7 = f - rectF.left;
-        float f8 = f6 - rectF.top;
-        float f9 = i2;
-        int ceil = ((int) Math.ceil((rectF.right - f) / f9)) + i7;
-        int ceil2 = ((int) Math.ceil((rectF.bottom - f6) / f9)) + i7;
-        if (!oa5Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i2) {
-            ja5Var = ja5Var2;
-            f4 = f6;
-            i3 = ceil;
-            f3 = f9;
-            i4 = ceil2;
-        } else {
-            int i8 = oa5Var.y;
-            if (i8 != 1 && i8 != 4) {
-                height = rect.width();
-            } else {
-                height = rect.height();
-            }
-            float f10 = height;
-            RuntimeShader runtimeShader = this.b;
-            pa5 pa5Var = oa5Var.H;
-            pa5Var.getClass();
-            ja5Var = ja5Var2;
-            i3 = ceil;
-            f3 = f9;
-            f4 = f6;
-            i4 = ceil2;
-            runtimeShader.setInputShader("alphaMask", oa5Var.l(pa5Var, f10, 0.0f, -1, i2));
-            RuntimeShader runtimeShader2 = this.b;
-            pa5 pa5Var2 = oa5Var.I;
-            pa5Var2.getClass();
-            runtimeShader2.setInputShader("overlay", oa5Var.l(pa5Var2, f10, 0.0f, oa5Var.L, i2));
-            this.b.setFloatUniform("background_color_premultiplied", Color.red(oa5Var.L) / 255.0f, Color.green(oa5Var.L) / 255.0f, Color.blue(oa5Var.L) / 255.0f, 1.0f);
-            this.c = rect.width();
-            this.d = rect.height();
-            this.e = i2;
-            int i9 = i2 * i2;
-            RenderEffect[] renderEffectArr = this.f;
-            if (renderEffectArr != null && renderEffectArr.length == i9) {
-                Arrays.fill(renderEffectArr, (Object) null);
-            } else {
-                this.f = new RenderEffect[i9];
-                this.g = new float[i9];
-                this.h = new float[i9];
-            }
-        }
-        if (i7 != 0 && (g2 = (g = ja5Var.g()) % i2) != 0) {
-            if ((((g ^ i2) >> 31) | 1) > 0) {
-                i5 = g2;
-            } else {
-                i5 = g2 + i2;
-            }
-        } else {
-            i5 = 0;
-        }
-        if (i7 != 0 && (a2 = (a = ja5Var.a()) % i2) != 0) {
-            if ((((a ^ i2) >> 31) | 1) > 0) {
-                i6 = a2;
-            } else {
-                i6 = a2 + i2;
-            }
-        } else {
-            i6 = 0;
-        }
-        int i10 = (i6 * i2) + i5;
-        float f11 = f7 / f3;
-        float f12 = f8 / f3;
-        RenderEffect renderEffect = this.f[i10];
-        if (renderEffect == null || this.g[i10] != f11 || this.h[i10] != f12) {
-            this.b.setFloatUniform("shader_offset", f11, f12);
-            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
-            this.f[i10] = renderEffect;
-            this.g[i10] = f11;
-            this.h[i10] = f12;
-        }
-        this.a.setPosition(0, 0, i3, i4);
-        this.a.setPivotX(0.0f);
-        this.a.setPivotY(0.0f);
-        this.a.setScaleX(f3);
-        this.a.setScaleY(f3);
-        this.a.setTranslationX(f7);
-        this.a.setTranslationY(f8);
-        RecordingCanvas beginRecording = this.a.beginRecording();
-        if (i7 != 0) {
-            oa5Var.h.d(f, f4, i2, beginRecording, rectF);
-        } else {
-            beginRecording.save();
-            beginRecording.translate(-rectF.left, -rectF.top);
-            oa5Var.f.h(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
-            beginRecording.restore();
-        }
-        this.a.endRecording();
-        this.a.setRenderEffect(renderEffect);
-        oa5Var.w = false;
+    public final boolean a() {
+        return false;
     }
 
     @Override
-    public final void b() {
-        this.a.discardDisplayList();
-        this.c = -1;
+    public final void b(w4b w4bVar, t7 t7Var) {
+        boolean z;
+        int i = 0;
+        if (w4bVar != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.n = z;
+        FrameLayout frameLayout = this.e;
+        if (z) {
+            i = 4;
+        }
+        frameLayout.setVisibility(i);
     }
 
     @Override
-    public final void c(Canvas canvas) {
-        canvas.drawRenderNode(this.a);
+    public final boolean c(t7 t7Var, RectF rectF) {
+        int i = this.d;
+        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
+        return true;
     }
 
     @Override
     public final boolean d() {
-        return this.a.hasDisplayList();
+        return false;
+    }
+
+    public final boolean e(FrameLayout frameLayout, View view, w4b w4bVar, y66 y66Var) {
+        FrameLayout frameLayout2;
+        if (w4bVar == null || w4bVar.L || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(y66Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+            return false;
+        }
+        if (this.n && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
+            frameLayout2.setVisibility(0);
+        }
+        this.e = frameLayout;
+        this.f = view;
+        this.h = w4bVar;
+        y66Var.p = new sz0(w4bVar, (byte) 2);
+        w4bVar.h(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) y66Var.H);
+        return true;
     }
 
     @Override
-    public final void e(float f) {
-        this.a.setAlpha(f);
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final boolean g(t7 t7Var) {
+        return false;
+    }
+
+    @Override
+    public final int getButtonsGlassBackgroundColor() {
+        return this.b.l();
+    }
+
+    @Override
+    public final wn0 getButtonsGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override
+    public final wn0 getMenuGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final View getMenuHostView() {
+        return this.e;
+    }
+
+    @Override
+    public final int getMenuLiftedClipTop() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuLiftedView() {
+        return null;
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override
+    public final krd getMenuResourcesProvider() {
+        return this.c;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return an.M(8.0f);
+    }
+
+    @Override
+    public final int getMenuShiftX() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuShiftY() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuView() {
+        return this.f;
+    }
+
+    @Override
+    public final w4b getOpenMenuOverlay() {
+        if (this.n) {
+            return this.h;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final float j(RectF rectF) {
+        qz6.a(this, rectF);
+        return 0.0f;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l(t7 t7Var) {
+        return true;
+    }
+
+    @Override
+    public final eo0 m(w4b w4bVar) {
+        eo0 c = this.a.e.c(w4bVar, null, false);
+        c.q(this.b);
+        g19.s(c, an.M(23.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final void setMenuGlassFrostedProgress(float f) {
+        cb5 cb5Var = this.a.f;
+        if (cb5Var != null) {
+            cb5Var.l(f);
+        }
     }
 }

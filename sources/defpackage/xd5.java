@@ -1,75 +1,36 @@
 package defpackage;
 
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
-public final class xd5 implements Runnable {
-    public final byte a;
-    public final vwc b;
+public final class xd5 implements lhe {
+    public final c a;
+    public final xq1 b;
+    public final wpa c;
+    public final vh7 d;
+    public final TL_wallet.walletTransaction e;
+    public final String f;
+    public final b g;
+    public final long h;
+    public final TLRPC.User i;
+    public final pe5 j;
 
-    public xd5(c cVar, vwc vwcVar) {
-        this.a = (byte) 0;
-        this.b = vwcVar;
+    public xd5(c cVar, xq1 xq1Var, wpa wpaVar, vh7 vh7Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, pe5 pe5Var) {
+        this.a = cVar;
+        this.b = xq1Var;
+        this.c = wpaVar;
+        this.d = vh7Var;
+        this.e = wallettransaction;
+        this.f = str;
+        this.g = bVar;
+        this.h = j;
+        this.i = user;
+        this.j = pe5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vwc vwcVar = this.b;
-        switch (b) {
-            case 0:
-                c.o("getSecretPhrase: password request closed without a result");
-                vwcVar.a(null, "WALLET_SEND_CANCELLED");
-                return;
-            case 1:
-                vwcVar.a(null, "CANCELLED");
-                return;
-            case 2:
-                vwcVar.a(null, "EMPTY");
-                return;
-            case 3:
-                vwcVar.a(Boolean.FALSE, null);
-                return;
-            case 4:
-                vwcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 5:
-                vwcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 6:
-                rk4.b("StarsController.buy onCanceled");
-                cn.g3(new xd5(vwcVar, (byte) 3));
-                return;
-            case 7:
-                vwcVar.a(null, Boolean.FALSE);
-                return;
-            case 8:
-                vwcVar.a(null, "Wallet engine is closed");
-                return;
-            case 9:
-                vwcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 10:
-                vwcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 11:
-                vwcVar.a(null, "Recovery phrase is required");
-                return;
-            case 12:
-                vwcVar.a(null, "Transaction hash is required");
-                return;
-            case 13:
-                vwcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 14:
-                vwcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            default:
-                vwcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-        }
-    }
-
-    public xd5(vwc vwcVar, byte b) {
-        this.a = b;
-        this.b = vwcVar;
+    public final void a(java.lang.Object r27, java.lang.Object r28, java.lang.Object r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd5.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

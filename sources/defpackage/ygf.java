@@ -1,18 +1,19 @@
 package defpackage;
-public final class ygf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
 
-    public ygf(mgf mgfVar) {
-        this.a = mgfVar.a;
-        this.b = mgfVar.b;
-        this.c = mgfVar.c;
-        this.d = mgfVar.d;
-        this.e = mgfVar.e;
-        this.f = mgfVar.f;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ygf extends c4 {
+    public static final Parcelable.Creator<ygf> CREATOR = new klf((byte) 13);
+    public final String a;
+
+    public ygf(String str) {
+        this.a = str;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 2, this.a);
+        g6h.s(parcel, r);
     }
 }

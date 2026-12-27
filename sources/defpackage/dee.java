@@ -1,17 +1,20 @@
 package defpackage;
-public final class dee implements k68 {
-    public static final dee a = new Object();
+
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
+public final class dee extends ki0 {
+    public ByteBuffer d;
 
     static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+        Logger.getLogger(dee.class.getName());
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    }
+
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

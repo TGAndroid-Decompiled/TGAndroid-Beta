@@ -1,11 +1,19 @@
 package defpackage;
-public final class hmd {
-    public static final zea c = new zea((byte) 25);
-    public final imd a;
-    public final int b;
 
-    public hmd(imd imdVar, int i) {
-        this.a = imdVar;
-        this.b = i;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public interface hmd extends aqd {
+    int b();
+
+    void d(Canvas canvas, View view);
+
+    void h(View view);
+
+    void i(int i);
+
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

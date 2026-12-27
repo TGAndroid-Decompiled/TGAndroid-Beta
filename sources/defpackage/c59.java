@@ -1,115 +1,126 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class c59 {
-    public final String a;
-    public final JSONObject b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class c59 extends TextView {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final FrameLayout d;
 
-    public c59(String str) {
-        ArrayList arrayList;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString("type");
-        this.d = optString2;
-        if (!TextUtils.isEmpty(optString)) {
-            if (!TextUtils.isEmpty(optString2)) {
-                this.e = jSONObject.optString("title");
-                jSONObject.optString("name");
-                jSONObject.optString("description");
-                jSONObject.optString("packageDisplayName");
-                jSONObject.optString("iconUrl");
-                this.f = jSONObject.optString("skuDetailsToken");
-                this.g = jSONObject.optString("serializedDocid");
-                JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
-                if (optJSONArray != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < optJSONArray.length(); i++) {
-                        arrayList2.add(new b59(optJSONArray.getJSONObject(i)));
-                    }
-                    this.h = arrayList2;
-                } else {
-                    if (!optString2.equals("subs") && !optString2.equals("play_pass_subs")) {
-                        arrayList = null;
+    public c59(sqe sqeVar, Context context) {
+        super(context);
+        this.d = sqeVar;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new Paint[sqeVar.e.length];
+        zu7 zu7Var = sqeVar.V;
+        zu7Var.setBounds(0, 0, 80, 80);
+        zu7 zu7Var2 = sqeVar.W;
+        zu7Var2.setBounds(0, 0, 80, 80);
+        dr drVar = sqeVar.T;
+        drVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        dr drVar2 = sqeVar.U;
+        drVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        zu7Var.x = 255;
+        zu7Var2.x = 255;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        ((Canvas) drVar.b).drawColor(0, mode);
+        ((Canvas) drVar2.b).drawColor(0, mode);
+        zu7Var.draw((Canvas) drVar.b);
+        zu7Var2.draw((Canvas) drVar2.b);
+        paint.setColor(-1);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        byte b = this.a;
+        Object obj = this.c;
+        FrameLayout frameLayout = this.d;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Paint paint = (Paint) obj2;
+                sqe sqeVar = (sqe) frameLayout;
+                c59 c59Var = sqeVar.c;
+                sqeVar.T.j(-getX(), -getY(), sqeVar.getWidth() - getX(), sqeVar.getHeight() - getY());
+                sqeVar.U.j(-getX(), -getY(), sqeVar.getWidth() - getX(), sqeVar.getHeight() - getY());
+                RectF rectF = an.P;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                Paint[] paintArr = (Paint[]) obj;
+                paintArr[sqeVar.w].setAlpha(255);
+                float M = an.M(8.0f) + ((int) ((1.0f - sqeVar.H) * (an.M(26.0f) - an.M(8.0f))));
+                canvas.drawRoundRect(rectF, M, M, paintArr[sqeVar.w]);
+                float f = sqeVar.s;
+                if (f > 0.0f && (i = sqeVar.w + 1) < paintArr.length) {
+                    paintArr[i].setAlpha((int) (f * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paintArr[sqeVar.w + 1]);
+                }
+                float f2 = sqeVar.H;
+                if (f2 < 1.0f) {
+                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                }
+                super.onDraw(canvas);
+                if (sqeVar.S) {
+                    canvas.drawText(qo6.M0(2131742685, null), getWidth() / 2, (int) ((getHeight() / 2) - ((c59Var.getPaint().ascent() + c59Var.getPaint().descent()) / 2.0f)), c59Var.getPaint());
+                    return;
+                }
+                return;
+            default:
+                RectF rectF2 = (RectF) obj2;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                use useVar = (use) frameLayout;
+                upe upeVar = (upe) obj;
+                upeVar.d(((View) useVar.getParent()).getX() + useVar.getX() + ((View) getParent()).getX() + getX(), ((View) useVar.getParent()).getY() + useVar.getY() + ((View) getParent()).getY() + getY());
+                canvas.drawRoundRect(rectF2, an.M(16.0f), an.M(16.0f), upeVar.b());
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                sqe sqeVar = (sqe) this.d;
+                dr drVar = sqeVar.T;
+                super.onSizeChanged(i, i2, i3, i4);
+                int i5 = 0;
+                while (true) {
+                    Paint[] paintArr = (Paint[]) this.c;
+                    if (i5 < paintArr.length) {
+                        if (i5 == 0) {
+                            paintArr[i5] = (Paint) drVar.a;
+                        } else if (i5 == 1) {
+                            paintArr[i5] = (Paint) sqeVar.U.a;
+                        } else {
+                            paintArr[i5] = (Paint) drVar.a;
+                        }
+                        i5++;
                     } else {
-                        arrayList = new ArrayList();
+                        return;
                     }
-                    this.h = arrayList;
                 }
-                JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-                JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-                ArrayList arrayList3 = new ArrayList();
-                if (optJSONArray2 != null) {
-                    for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                        arrayList3.add(new z49(optJSONArray2.getJSONObject(i2)));
-                    }
-                    this.i = arrayList3;
-                    return;
-                } else if (optJSONObject != null) {
-                    arrayList3.add(new z49(optJSONObject));
-                    this.i = arrayList3;
-                    return;
-                } else {
-                    this.i = null;
-                    return;
-                }
-            }
-            to6.k("Product type cannot be empty.");
-            throw null;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
         }
-        to6.k("Product id cannot be empty.");
-        throw null;
     }
 
-    public final z49 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return (z49) arrayList.get(0);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof c59)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((c59) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        jz6.w(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
+    public c59(use useVar, Activity activity, upe upeVar) {
+        super(activity);
+        this.d = useVar;
+        this.c = upeVar;
+        this.b = new RectF();
+        upeVar.a(this);
     }
 }

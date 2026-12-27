@@ -1,28 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class mx9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final ld7 h;
-    public final ArrayList i;
-    public final ArrayList j;
+import android.view.View;
+public final class mx9 implements View.OnClickListener {
+    public final byte a;
+    public final d01 b;
+    public final Runnable c;
 
-    public mx9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, ld7 ld7Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = ld7Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    public mx9(d01 d01Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = d01Var;
+        this.c = runnable;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        d01 d01Var = this.b;
+        switch (b) {
+            case 0:
+                d01Var.dismiss();
+                runnable.run();
+                return;
+            case 1:
+                d01Var.dismiss();
+                runnable.run();
+                return;
+            default:
+                d01Var.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,78 +1,42 @@
 package defpackage;
 
-import java.util.List;
-public final class za6 implements Runnable {
+import android.content.DialogInterface;
+public final class za6 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final wb6 b;
+    public final int b;
+    public final c6b c;
+    public final Object d;
 
-    public za6(wb6 wb6Var, byte b) {
+    public za6(c6b c6bVar, Object obj, int i, byte b) {
         this.a = b;
-        this.b = wb6Var;
+        this.c = c6bVar;
+        this.d = obj;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        int d;
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        wb6 wb6Var = this.b;
+        int i = this.b;
+        Object obj = this.d;
+        c6b c6bVar = this.c;
         switch (b) {
             case 0:
-                m6c m6cVar = wb6Var.E0;
-                if (m6cVar != null) {
-                    wb6Var.E0 = null;
-                    wb6Var.removeView(m6cVar);
-                    return;
+                rb6 rb6Var = (rb6) c6bVar;
+                if (rb6Var.F1 == ((fb6) obj)) {
+                    rb6Var.F1 = null;
                 }
-                return;
-            case 1:
-                if (wb6Var.i0 != null) {
-                    wb6Var.k0.postRunnable(new za6(wb6Var, (byte) 4), 200L);
-                    return;
-                }
-                return;
-            case 2:
-                ad8 ad8Var = wb6Var.P0;
-                if (ad8Var != null) {
-                    ad8Var.invalidate();
-                    return;
-                }
-                return;
-            case 3:
-                ad8 ad8Var2 = wb6Var.P0;
-                if (ad8Var2 != null) {
-                    ad8Var2.invalidate();
-                    return;
-                }
-                return;
-            case 4:
-                wb6Var.f0();
+                rb6Var.l0(false);
+                rb6Var.z0(i);
                 return;
             default:
-                boolean z = vm8.e(wb6Var.u1).k;
-                int i = 0;
-                while (true) {
-                    List list = s31.c;
-                    if (i < list.size()) {
-                        s31 s31Var = (s31) list.get(i);
-                        if (z) {
-                            d = s31Var.l();
-                        } else {
-                            d = s31Var.d();
-                        }
-                        String m = s31Var.m();
-                        tf5 tf5Var = new tf5(wb6Var, s31Var, d, (byte) 4);
-                        ub6 ub6Var = new ub6(wb6Var, wb6Var.getContext());
-                        ub6Var.setIcon(d);
-                        ub6Var.setText(m);
-                        ub6Var.setSelected(false);
-                        ub6Var.setOnClickListener(new w75(tf5Var, (byte) 21));
-                        ub6Var.setOnLongClickListener(new av(wb6Var, (byte) 6));
-                        wb6Var.x1.a(ub6Var, eff.o(-1, 48));
-                        i++;
-                    } else {
-                        return;
-                    }
+                sd8 sd8Var = (sd8) c6bVar;
+                sd8Var.U1 = null;
+                if (((boolean[]) obj)[0]) {
+                    sd8Var.s0(false);
                 }
+                sd8Var.L0(i);
+                return;
         }
     }
 }

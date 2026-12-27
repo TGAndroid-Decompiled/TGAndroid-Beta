@@ -1,13 +1,16 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class ck5 extends FrameLayout {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ck5 extends AnimatorListenerAdapter {
+    public final pl5 a;
+
+    public ck5(pl5 pl5Var) {
+        this.a = pl5Var;
+    }
+
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.95f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void onAnimationEnd(Animator animator) {
+        this.a.P2 = null;
     }
 }

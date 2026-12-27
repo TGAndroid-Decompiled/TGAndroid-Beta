@@ -1,134 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import java.io.File;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public abstract class bs1 {
-    public static boolean a(qh7 qh7Var) {
-        if (qh7Var != null && qh7.E0(qh7Var.k) == 1271266957) {
-            return true;
+public final class bs1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final vg0 c;
+    public final qx1 d;
+    public final i5b e;
+    public final boolean f;
+    public final fx1 h;
+    public final rx1 n;
+
+    public bs1(rx1 rx1Var, boolean z, boolean z2, vg0 vg0Var, qx1 qx1Var, i5b i5bVar, boolean z3, fx1 fx1Var) {
+        this.n = rx1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = vg0Var;
+        this.d = qx1Var;
+        this.e = i5bVar;
+        this.f = z3;
+        this.h = fx1Var;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        rx1 rx1Var = this.n;
+        rx1Var.a3[1] = null;
+        rx1Var.U2[1].setTranslationY(0.0f);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        Object[] objArr = this.n.a3;
+        if (animator.equals(objArr[1])) {
+            vg0 vg0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && vg0Var == null) {
+                objArr[1] = null;
+                return;
+            }
+            objArr[1] = new AnimatorSet();
+            objArr[1].setInterpolator(d93.h);
+            objArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
+            }
+            if (vg0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(vg0Var, View.TRANSLATION_Y, 0.0f));
+            }
+            objArr[1].addListener(new k01(this, (byte) 9));
+            objArr[1].playTogether(arrayList);
+            objArr[1].start();
         }
-        return false;
-    }
-
-    public static qw2 b() {
-        return new sw2();
-    }
-
-    public static tw2 c() {
-        ?? sw2Var = new sw2();
-        sw2Var.e = -1.7976931348623157E308d;
-        sw2Var.f = Double.MAX_VALUE;
-        return sw2Var;
-    }
-
-    public static ww2 d() {
-        return new sw2();
-    }
-
-    public static float e(float f, float f2, float f3) {
-        return (cn.O(f) * f2) + f3;
-    }
-
-    public static float f(float f, float f2, float f3, float f4) {
-        return f4 - ((f * f2) * f3);
-    }
-
-    public static float g(float f, float f2, float f3, float f4, float f5) {
-        return (((f * f2) + f3) * f4) + f5;
-    }
-
-    public static int h(float f, int i, int i2) {
-        return (i - cn.M(f)) + i2;
-    }
-
-    public static int i(int i, int i2, int i3, int i4) {
-        return ((i - i2) * i3) + i4;
-    }
-
-    public static int j(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicHeight() / i) + i2;
-    }
-
-    public static i8b k(float f, float f2, float f3) {
-        i8b i8bVar = new i8b(f);
-        i8bVar.b(f2);
-        i8bVar.a(f3);
-        return i8bVar;
-    }
-
-    public static SharedPreferences l(StringBuilder sb, int i, Context context, int i2) {
-        sb.append(i);
-        return context.getSharedPreferences(sb.toString(), i2);
-    }
-
-    public static Integer m(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
-        arrayList.add(uo6.M0(i, null));
-        arrayList2.add(Integer.valueOf(i2));
-        return Integer.valueOf(i3);
-    }
-
-    public static Object n(int i, List list) {
-        return list.get(list.size() - i);
-    }
-
-    public static String o(int i, String str) {
-        return i + str;
-    }
-
-    public static void p(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(str, Integer.valueOf(i));
-        hashMap.put(str2, Integer.valueOf(i2));
-    }
-
-    public static void q(qqa qqaVar) {
-        ss9.a().getClass();
-        ss9.b(qqaVar);
-    }
-
-    public static void r(Paint paint, Paint.Style style, float f) {
-        paint.setStyle(style);
-        paint.setStrokeWidth(cn.O(f));
-    }
-
-    public static void s(String str, String str2, String str3) {
-        b2e.g(str3, str + str2);
-    }
-
-    public static boolean t(String str) {
-        return new File(str).exists();
-    }
-
-    public static boolean u(TLRPC.TL_game tL_game) {
-        if (tL_game != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static float v(float f, float f2, float f3, float f4) {
-        return Math.max(f4, f3 - (f / f2));
-    }
-
-    public static int w(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicWidth() / i) + i2;
-    }
-
-    public static float x(float f, float f2, float f3, float f4) {
-        return ((f - f2) / f3) + f4;
-    }
-
-    public static int y(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicHeight() / i);
-    }
-
-    public static int z(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicWidth() / i);
     }
 }

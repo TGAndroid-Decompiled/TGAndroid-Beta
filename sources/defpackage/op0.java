@@ -1,46 +1,26 @@
 package defpackage;
 
-import java.util.Calendar;
-public final class op0 implements p58 {
-    public final byte a;
-    public final long b;
-    public final Calendar c;
-    public final int d;
+import android.view.View;
+public final class op0 implements ve, s78, ba5 {
+    public final d01 a;
 
-    public op0(long j, Calendar calendar, int i, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = calendar;
-        this.d = i;
+    public op0(d01 d01Var) {
+        this.a = d01Var;
     }
 
     @Override
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.d;
-        Calendar calendar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                if (i == 0) {
-                    return uo6.M0(2131748170, "MessageScheduleToday");
-                }
-                long j2 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j2);
-                if (calendar.get(1) == i2) {
-                    return uo6.D0().v0().format(j2);
-                }
-                return uo6.D0().x0().format(j2);
-            default:
-                if (i == 0) {
-                    return uo6.M0(2131748170, null);
-                }
-                long j3 = (i * 86400000) + j;
-                calendar.setTimeInMillis(j3);
-                if (calendar.get(1) == i2) {
-                    return uo6.D0().z0().format(j3) + " " + uo6.D0().v0().format(j3);
-                }
-                return uo6.D0().x0().format(j3);
-        }
+    public final w9f D1(View view, w9f w9fVar) {
+        return this.a.V(w9fVar);
+    }
+
+    @Override
+    public final int c() {
+        return ord.u0(ord.b5, this.a.K0);
+    }
+
+    @Override
+    public final void o(df dfVar, int i) {
+        this.a.dismiss();
+        b85.c1(false, null);
     }
 }

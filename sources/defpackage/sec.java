@@ -1,58 +1,33 @@
 package defpackage;
-public enum sec extends hgc {
-    public sec() {
-        super("BeforeAttributeName", 33);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sec extends x9c {
+    private int flags;
+    public TLRPC.DialogPeer peer;
+    public boolean pinned;
+
+    @Override
+    public final String getName() {
+        return "updateSavedDialogPinned";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        tec tecVar = hgc.b0;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        cec cecVar = hgc.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        rdcVar.k();
-                                        rdcVar.c = cecVar;
-                                        return;
-                                    default:
-                                        rdcVar.i.A();
-                                        mn1Var.q();
-                                        rdcVar.c = tecVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            rdcVar.l(this);
-                            rdcVar.c = cecVar;
-                            return;
-                        }
-                    } else {
-                        rdcVar.c = hgc.i0;
-                        return;
-                    }
-                }
-                rdcVar.m(this);
-                rdcVar.i.A();
-                rdcVar.i.u(d);
-                rdcVar.c = tecVar;
-                return;
-            }
-            return;
-        }
-        rdcVar.m(this);
-        rdcVar.i.A();
-        mn1Var.q();
-        rdcVar.c = tecVar;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.pinned = TLObject.hasFlag(readInt32, 1);
+        this.peer = TLRPC.DialogPeer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1364222348);
+        int flag = TLObject.setFlag(this.flags, 1, this.pinned);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

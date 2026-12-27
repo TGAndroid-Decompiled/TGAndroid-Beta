@@ -1,354 +1,82 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Locale;
-public final class dy5 extends hmf {
-    public static final bf5 b = new bf5((byte) 7);
-    public static final bf5 c = new bf5((byte) 8);
-    public final by5 a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class dy5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public dy5(by5 by5Var) {
-        this.a = by5Var;
-    }
-
-    public static kq d(yd8 yd8Var, int i, int i2) {
-        int v;
-        String str;
-        byte[] copyOfRange;
-        int A = yd8Var.A();
-        Charset s = s(A);
-        int i3 = i - 1;
-        byte[] bArr = new byte[i3];
-        yd8Var.k(0, i3, bArr);
-        if (i2 == 2) {
-            str = "image/" + ife.c(new String(bArr, 0, 3, StandardCharsets.ISO_8859_1));
-            if ("image/jpg".equals(str)) {
-                str = "image/jpeg";
-            }
-            v = 2;
-        } else {
-            v = v(0, bArr);
-            String c2 = ife.c(new String(bArr, 0, v, StandardCharsets.ISO_8859_1));
-            if (c2.indexOf(47) == -1) {
-                str = "image/".concat(c2);
-            } else {
-                str = c2;
-            }
-        }
-        int i4 = bArr[v + 1] & 255;
-        int i5 = v + 2;
-        int u = u(i5, A, bArr);
-        String str2 = new String(bArr, i5, u - i5, s);
-        int r = r(A) + u;
-        if (i3 <= r) {
-            copyOfRange = swc.b;
-        } else {
-            copyOfRange = Arrays.copyOfRange(bArr, r, i3);
-        }
-        return new kq(i4, str, str2, copyOfRange);
-    }
-
-    public static wm1 e(yd8 yd8Var, int i, int i2, boolean z, int i3, by5 by5Var) {
-        long j;
-        int i4 = yd8Var.b;
-        int v = v(i4, yd8Var.a);
-        String str = new String(yd8Var.a, i4, v - i4, StandardCharsets.ISO_8859_1);
-        yd8Var.N(v + 1);
-        int m = yd8Var.m();
-        int m2 = yd8Var.m();
-        if (m > m2) {
-            return null;
-        }
-        long C = yd8Var.C();
-        if (C == 4294967295L) {
-            C = -1;
-        }
-        long C2 = yd8Var.C();
-        if (C2 == 4294967295L) {
-            j = -1;
-        } else {
-            j = C2;
-        }
-        ArrayList arrayList = new ArrayList();
-        int i5 = i4 + i;
-        while (yd8Var.b < i5) {
-            ey5 h = h(i2, yd8Var, z, i3, by5Var);
-            if (h != null) {
-                arrayList.add(h);
-            }
-        }
-        return new wm1(str, m, m2, C, j, (ey5[]) arrayList.toArray(new ey5[0]));
-    }
-
-    public static ym1 f(yd8 yd8Var, int i, int i2, boolean z, int i3, by5 by5Var) {
-        boolean z2;
-        boolean z3;
-        int i4 = yd8Var.b;
-        int v = v(i4, yd8Var.a);
-        String str = new String(yd8Var.a, i4, v - i4, StandardCharsets.ISO_8859_1);
-        yd8Var.N(v + 1);
-        int A = yd8Var.A();
-        if ((A & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if ((A & 1) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        int A2 = yd8Var.A();
-        String[] strArr = new String[A2];
-        for (int i5 = 0; i5 < A2; i5++) {
-            int i6 = yd8Var.b;
-            int v2 = v(i6, yd8Var.a);
-            strArr[i5] = new String(yd8Var.a, i6, v2 - i6, StandardCharsets.ISO_8859_1);
-            yd8Var.N(v2 + 1);
-        }
-        ArrayList arrayList = new ArrayList();
-        int i7 = i4 + i;
-        while (yd8Var.b < i7) {
-            ey5 h = h(i2, yd8Var, z, i3, by5Var);
-            if (h != null) {
-                arrayList.add(h);
-            }
-        }
-        return new ym1(str, z2, z3, strArr, (ey5[]) arrayList.toArray(new ey5[0]));
-    }
-
-    public static ur2 g(int i, yd8 yd8Var) {
-        if (i < 4) {
-            return null;
-        }
-        int A = yd8Var.A();
-        Charset s = s(A);
-        byte[] bArr = new byte[3];
-        yd8Var.k(0, 3, bArr);
-        String str = new String(bArr, 0, 3);
-        int i2 = i - 4;
-        byte[] bArr2 = new byte[i2];
-        yd8Var.k(0, i2, bArr2);
-        int u = u(0, A, bArr2);
-        String str2 = new String(bArr2, 0, u, s);
-        int r = r(A) + u;
-        return new ur2(str, str2, l(bArr2, r, u(r, A, bArr2), s));
-    }
-
-    public static defpackage.ey5 h(int r19, defpackage.yd8 r20, boolean r21, int r22, defpackage.by5 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dy5.h(int, yd8, boolean, int, by5):ey5");
-    }
-
-    public static k45 i(int i, yd8 yd8Var) {
-        byte[] copyOfRange;
-        int A = yd8Var.A();
-        Charset s = s(A);
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        yd8Var.k(0, i2, bArr);
-        int v = v(0, bArr);
-        String n = lt7.n(new String(bArr, 0, v, StandardCharsets.ISO_8859_1));
-        int i3 = v + 1;
-        int u = u(i3, A, bArr);
-        String l = l(bArr, i3, u, s);
-        int r = r(A) + u;
-        int u2 = u(r, A, bArr);
-        String l2 = l(bArr, r, u2, s);
-        int r2 = r(A) + u2;
-        if (i2 <= r2) {
-            copyOfRange = swc.b;
-        } else {
-            copyOfRange = Arrays.copyOfRange(bArr, r2, i2);
-        }
-        return new k45(n, copyOfRange, l, l2);
-    }
-
-    public static ut7 j(int i, yd8 yd8Var) {
-        int H = yd8Var.H();
-        int D = yd8Var.D();
-        int D2 = yd8Var.D();
-        int A = yd8Var.A();
-        int A2 = yd8Var.A();
-        bh1 bh1Var = new bh1();
-        bh1Var.k(yd8Var);
-        int i2 = ((i - 10) << 3) / (A + A2);
-        int[] iArr = new int[i2];
-        int[] iArr2 = new int[i2];
-        for (int i3 = 0; i3 < i2; i3++) {
-            int f = bh1Var.f(A);
-            int f2 = bh1Var.f(A2);
-            iArr[i3] = f;
-            iArr2[i3] = f2;
-        }
-        return new ut7(H, D, D2, iArr, iArr2);
-    }
-
-    public static e39 k(int i, yd8 yd8Var) {
-        byte[] copyOfRange;
-        byte[] bArr = new byte[i];
-        yd8Var.k(0, i, bArr);
-        int v = v(0, bArr);
-        String str = new String(bArr, 0, v, StandardCharsets.ISO_8859_1);
-        int i2 = v + 1;
-        if (i <= i2) {
-            copyOfRange = swc.b;
-        } else {
-            copyOfRange = Arrays.copyOfRange(bArr, i2, i);
-        }
-        return new e39(str, copyOfRange);
-    }
-
-    public static String l(byte[] bArr, int i, int i2, Charset charset) {
-        if (i2 > i && i2 <= bArr.length) {
-            return new String(bArr, i, i2 - i, charset);
-        }
-        return "";
-    }
-
-    public static n4c m(int i, yd8 yd8Var, String str) {
-        if (i < 1) {
-            return null;
-        }
-        int A = yd8Var.A();
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        yd8Var.k(0, i2, bArr);
-        return new n4c(str, null, n(A, 0, bArr));
-    }
-
-    public static zp9 n(int i, int i2, byte[] bArr) {
-        if (i2 >= bArr.length) {
-            return x06.u("");
-        }
-        v06 p = x06.p();
-        int u = u(i2, i, bArr);
-        while (i2 < u) {
-            p.c(new String(bArr, i2, u - i2, s(i)));
-            i2 = r(i) + u;
-            u = u(i2, i, bArr);
-        }
-        zp9 g = p.g();
-        if (g.isEmpty()) {
-            return x06.u("");
-        }
-        return g;
-    }
-
-    public static n4c o(int i, yd8 yd8Var) {
-        if (i < 1) {
-            return null;
-        }
-        int A = yd8Var.A();
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        yd8Var.k(0, i2, bArr);
-        int u = u(0, A, bArr);
-        return new n4c("TXXX", new String(bArr, 0, u, s(A)), n(A, r(A) + u, bArr));
-    }
-
-    public static suc p(int i, yd8 yd8Var, String str) {
-        byte[] bArr = new byte[i];
-        yd8Var.k(0, i, bArr);
-        return new suc(str, null, new String(bArr, 0, v(0, bArr), StandardCharsets.ISO_8859_1));
-    }
-
-    public static suc q(int i, yd8 yd8Var) {
-        if (i < 1) {
-            return null;
-        }
-        int A = yd8Var.A();
-        int i2 = i - 1;
-        byte[] bArr = new byte[i2];
-        yd8Var.k(0, i2, bArr);
-        int u = u(0, A, bArr);
-        String str = new String(bArr, 0, u, s(A));
-        int r = r(A) + u;
-        return new suc("WXXX", str, l(bArr, r, v(r, bArr), StandardCharsets.ISO_8859_1));
-    }
-
-    public static int r(int i) {
-        if (i != 0 && i != 3) {
-            return 2;
-        }
-        return 1;
-    }
-
-    public static Charset s(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    return StandardCharsets.ISO_8859_1;
+    @Override
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float C = sw2.C(getBounds().width(), f, 2.0f, 0.0f);
+                float C2 = sw2.C(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + C;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + C2, f2 + floor, f3 + floor + C2, paint);
+                        i3++;
+                        i = i4;
+                    }
                 }
-                return StandardCharsets.UTF_8;
+                return;
             }
-            return StandardCharsets.UTF_16BE;
-        }
-        return StandardCharsets.UTF_16;
-    }
-
-    public static String t(int i, int i2, int i3, int i4, int i5) {
-        if (i == 2) {
-            return String.format(Locale.US, "%c%c%c", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
-        }
-        return String.format(Locale.US, "%c%c%c%c", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
-    }
-
-    public static int u(int i, int i2, byte[] bArr) {
-        int v = v(i, bArr);
-        if (i2 != 0 && i2 != 3) {
-            while (v < bArr.length - 1) {
-                if ((v - i) % 2 == 0 && bArr[v + 1] == 0) {
-                    return v;
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float C3 = sw2.C(getBounds().width(), f4, 2.0f, 0.0f);
+            float C4 = sw2.C(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + C3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + C4, f5 + floor2, f6 + floor2 + C4, paint);
+                    i7 += 2;
                 }
-                v = v(v + 1, bArr);
-            }
-            return bArr.length;
-        }
-        return v;
-    }
-
-    public static int v(int i, byte[] bArr) {
-        while (i < bArr.length) {
-            if (bArr[i] == 0) {
-                return i;
-            }
-            i++;
-        }
-        return bArr.length;
-    }
-
-    public static int w(int i, yd8 yd8Var) {
-        byte[] bArr = yd8Var.a;
-        int i2 = yd8Var.b;
-        int i3 = i2;
-        while (true) {
-            int i4 = i3 + 1;
-            if (i4 < i2 + i) {
-                if ((bArr[i3] & 255) == 255 && bArr[i4] == 0) {
-                    System.arraycopy(bArr, i3 + 2, bArr, i4, (i - (i3 - i2)) - 2);
-                    i--;
-                }
-                i3 = i4;
-            } else {
-                return i;
+                i6++;
+                i5 = i7;
             }
         }
-    }
-
-    public static boolean x(defpackage.yd8 r18, int r19, int r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dy5.x(yd8, int, int, boolean):boolean");
     }
 
     @Override
-    public final ct7 b(et7 et7Var, ByteBuffer byteBuffer) {
-        return c(byteBuffer.limit(), byteBuffer.array());
+    public final int getIntrinsicHeight() {
+        return an.M(32.0f);
     }
 
-    public final defpackage.ct7 c(int r13, byte[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dy5.c(int, byte[]):ct7");
+    @Override
+    public final int getIntrinsicWidth() {
+        return an.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

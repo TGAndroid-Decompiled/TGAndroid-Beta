@@ -1,35 +1,17 @@
 package defpackage;
+public final class c8g implements t68 {
+    public static final c8g a = new Object();
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class c8g {
-    public final Context a;
-    public int b;
-    public byte c = 0;
-
-    public c8g(Context context) {
-        this.a = context;
+    static {
+        ayb.w(kuf.h(euf.class, kuf.j(kuf.h(euf.class, kuf.j(kuf.h(euf.class, new zrf(1)), 2)), 3)));
     }
 
-    public final synchronized int a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c8g.a():int");
-    }
-
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = cqd.a(this.a).c(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return this.b;
+        throw new ClassCastException();
     }
 }

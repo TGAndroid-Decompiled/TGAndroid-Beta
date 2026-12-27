@@ -1,97 +1,35 @@
 package defpackage;
 
-import java.math.RoundingMode;
-import java.util.Arrays;
-public final class uxe {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+public final class uxe extends FrameLayout {
+    private final Path a;
 
-    public uxe(String str, char[] cArr, byte[] bArr, boolean z) {
-        int numberOfLeadingZeros;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            if (length > 0) {
-                switch (yye.a[roundingMode.ordinal()]) {
-                    case 1:
-                        if (((length - 1) & length) != 0) {
-                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                        }
-                    case 2:
-                    case 3:
-                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
-                        break;
-                    case 4:
-                    case 5:
-                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
-                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
-                        break;
-                    default:
-                        throw new AssertionError();
-                }
-                this.d = numberOfLeadingZeros;
-                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                int i = 1 << (3 - numberOfTrailingZeros);
-                this.e = i;
-                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
-                this.c = length - 1;
-                this.g = bArr;
-                boolean[] zArr = new boolean[i];
-                for (int i2 = 0; i2 < this.f; i2++) {
-                    int i3 = this.d;
-                    RoundingMode roundingMode2 = RoundingMode.CEILING;
-                    zArr[vuf.a(i2 << 3, i3)] = true;
-                }
-                this.h = z;
-                return;
-            }
-            throw new IllegalArgumentException("x (0) must be > 0");
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(bxb.i(cArr.length, "Illegal alphabet length "), e);
-        }
+    public uxe(Context context) {
+        super(context);
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof uxe) {
-            uxe uxeVar = (uxe) obj;
-            if (this.h == uxeVar.h && Arrays.equals(this.b, uxeVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
     }
 
-    public final int hashCode() {
-        int i;
-        int hashCode = Arrays.hashCode(this.b);
-        if (true != this.h) {
-            i = 1237;
-        } else {
-            i = 1231;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    public uxe(java.lang.String r10, char[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uxe.<init>(java.lang.String, char[]):void");
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

@@ -1,185 +1,153 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.widget.TextView;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_sendVerifyEmailCode;
-import org.telegram.tlgen.TLMethod_account_verifyEmail;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class qt6 extends p5b {
-    public GoogleSignInAccount H;
-    public final bv6 I;
-    public final da8 a;
-    public final EditTextBoldCursor b;
-    public final TextView c;
-    public final tj6 d;
-    public final TextView e;
-    public final cv6 f;
-    public final yi9 h;
-    public Bundle n;
-    public boolean r;
-    public String s;
-    public String w;
-    public String x;
-    public String y;
+public final class qt6 implements RequestDelegate {
+    public final byte a = 0;
+    public final Serializable b;
+    public final boolean c;
+    public final Serializable d;
+    public final a38 e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public qt6(defpackage.bv6 r27, android.content.Context r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt6.<init>(bv6, android.content.Context):void");
+    public qt6(cu6 cu6Var, TL_account.inputSimStatus inputsimstatus, TL_account.inputSimInfo inputsiminfo, String str, boolean z, String str2, orc orcVar) {
+        this.e = cu6Var;
+        this.f = inputsimstatus;
+        this.g = inputsiminfo;
+        this.b = str;
+        this.c = z;
+        this.d = str2;
+        this.h = orcVar;
     }
 
     @Override
-    public final boolean b() {
-        return !this.I.n0;
-    }
-
-    @Override
-    public String getHeaderName() {
-        return uo6.M0(2131754434, "AddEmailTitle");
-    }
-
-    @Override
-    public final void h(String str) {
-        String obj;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        String str;
         int i;
         int i2;
-        if (this.r) {
-            return;
-        }
-        GoogleSignInAccount googleSignInAccount = this.H;
-        if (googleSignInAccount != null) {
-            obj = googleSignInAccount.c;
-        } else {
-            obj = this.b.getText().toString();
-        }
-        Bundle bundle = new Bundle();
-        bundle.putString("phone", this.s);
-        bundle.putString("ephone", this.w);
-        bundle.putString("phoneFormated", this.x);
-        bundle.putString("phoneHash", this.y);
-        bundle.putString("email", obj);
-        bundle.putBoolean("setup", true);
-        GoogleSignInAccount googleSignInAccount2 = this.H;
-        bv6 bv6Var = this.I;
-        if (googleSignInAccount2 != null) {
-            TLMethod_account_verifyEmail tLMethod_account_verifyEmail = new TLMethod_account_verifyEmail();
-            if (bv6Var.J == 3) {
-                tLMethod_account_verifyEmail.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
-            } else {
-                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup = new TLRPC.TL_emailVerifyPurposeLoginSetup();
-                tL_emailVerifyPurposeLoginSetup.phone_number = this.x;
-                tL_emailVerifyPurposeLoginSetup.phone_code_hash = this.y;
-                tLMethod_account_verifyEmail.purpose = tL_emailVerifyPurposeLoginSetup;
-            }
-            TLRPC.TL_emailVerificationGoogle tL_emailVerificationGoogle = new TLRPC.TL_emailVerificationGoogle();
-            tL_emailVerificationGoogle.token = this.H.b;
-            tLMethod_account_verifyEmail.verification = tL_emailVerificationGoogle;
-            this.H = null;
-            i2 = ((e) bv6Var).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_verifyEmail, new vi5(this, bundle, tLMethod_account_verifyEmail, (byte) 8), 10);
-        } else if (TextUtils.isEmpty(obj)) {
-            n();
-        } else {
-            this.r = true;
-            bv6Var.R1(0, true);
-            TLMethod_account_sendVerifyEmailCode tLMethod_account_sendVerifyEmailCode = new TLMethod_account_sendVerifyEmailCode();
-            if (bv6Var.J == 3) {
-                tLMethod_account_sendVerifyEmailCode.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
-            } else {
-                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup2 = new TLRPC.TL_emailVerifyPurposeLoginSetup();
-                tL_emailVerifyPurposeLoginSetup2.phone_number = this.x;
-                tL_emailVerifyPurposeLoginSetup2.phone_code_hash = this.y;
-                tLMethod_account_sendVerifyEmailCode.purpose = tL_emailVerifyPurposeLoginSetup2;
-            }
-            tLMethod_account_sendVerifyEmailCode.email = obj;
-            i = ((e) bv6Var).currentAccount;
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_sendVerifyEmailCode, new vi5(this, bundle, tLMethod_account_sendVerifyEmailCode, (byte) 9), 10);
+        int i3;
+        int i4;
+        boolean z;
+        boolean[] zArr;
+        Object obj;
+        switch (this.a) {
+            case 0:
+                cu6 cu6Var = (cu6) this.e;
+                TL_account.inputSimStatus inputsimstatus = (TL_account.inputSimStatus) this.f;
+                TL_account.inputSimInfo inputsiminfo = (TL_account.inputSimInfo) this.g;
+                String str2 = (String) this.b;
+                boolean z2 = this.c;
+                String str3 = (String) this.d;
+                orc orcVar = (orc) this.h;
+                xu6 xu6Var = cu6Var.y0;
+                if (tLObject instanceof TLRPC.Updates) {
+                    i3 = ((e) xu6Var).currentAccount;
+                    c4b n = c4b.n(i3);
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    if (inputsimstatus != null && (inputsimstatus.flags & 2) != 0) {
+                        i4 = inputsimstatus.matched_subscription_id;
+                    } else if (inputsiminfo != null && (inputsiminfo.flags & 1) != 0) {
+                        i4 = inputsiminfo.subscription_id;
+                    } else {
+                        i4 = -1;
+                    }
+                    str = str2;
+                    Utilities.d.b(new ixa(n, i4, updates, str2, (byte) 5));
+                } else {
+                    str = str2;
+                    if (tL_error != null) {
+                        i = ((e) xu6Var).currentAccount;
+                        Utilities.d.b(new kta((byte) 8, c4b.n(i), tL_error, str));
+                    }
+                }
+                if (z2 && tL_error != null && "SIM_BIND_STORE_FAILED".equals(tL_error.text)) {
+                    i2 = ((e) xu6Var).currentAccount;
+                    c4b.n(i2).u(null);
+                    an.i3(new j75(cu6Var, str3, inputsiminfo, inputsimstatus, str, (byte) 20), 2000L);
+                    return;
+                }
+                an.h3(new rt6(cu6Var, tL_error, orcVar, (byte) 2));
+                return;
+            case 1:
+                an.h3(new q37((ue7) this.e, (String) this.b, this.c, tLObject, (TLRPC.User) this.f, (String) this.d, (at7) this.g, (String) this.h, (byte) 4));
+                return;
+            default:
+                wpa wpaVar = (wpa) this.e;
+                ArrayList arrayList = (ArrayList) this.f;
+                TLMethod tLMethod = (TLMethod) this.g;
+                ArrayList arrayList2 = (ArrayList) this.b;
+                ArrayList arrayList3 = (ArrayList) this.d;
+                ipa ipaVar = (ipa) this.h;
+                boolean z3 = this.c;
+                if (tL_error != null && jl4.r(tL_error.text)) {
+                    int c = jl4.c(tL_error.text);
+                    if (arrayList != null) {
+                        ArrayList arrayList4 = new ArrayList(arrayList);
+                        if (c >= 0) {
+                            for (int i5 = 0; i5 < arrayList4.size(); i5++) {
+                                if (c == i5) {
+                                    obj = arrayList4.get(i5);
+                                } else {
+                                    obj = null;
+                                }
+                                arrayList4.set(i5, obj);
+                            }
+                        }
+                        wpaVar.getFileRefController().u(new Object[]{tLMethod, arrayList2, arrayList3, arrayList4, ipaVar, Boolean.valueOf(z3)}, arrayList4);
+                        return;
+                    } else if (ipaVar != null) {
+                        if (c >= 0 && (zArr = ipaVar.s) != null && c < zArr.length) {
+                            z = zArr[c];
+                        } else {
+                            z = ipaVar.r;
+                        }
+                        if (!z) {
+                            if (c < 0) {
+                                ipaVar.r = true;
+                            } else {
+                                boolean[] zArr2 = ipaVar.s;
+                                if (zArr2 == null) {
+                                    zArr2 = new boolean[ipaVar.x.size()];
+                                    ipaVar.s = zArr2;
+                                }
+                                zArr2[c] = true;
+                            }
+                            an.h3(new fe5(wpaVar, tLMethod, c, ipaVar, arrayList2, z3, (byte) 3));
+                            return;
+                        }
+                    }
+                }
+                an.h3(new hoa(wpaVar, tL_error, tLObject, z3, arrayList2, arrayList3, tLMethod));
+                return;
         }
     }
 
-    @Override
-    public final void j() {
-        cn.h3(new pt6(this, (byte) 0), bv6.G0);
+    public qt6(ue7 ue7Var, String str, boolean z, TLRPC.User user, String str2, at7 at7Var, String str3) {
+        this.e = ue7Var;
+        this.b = str;
+        this.c = z;
+        this.f = user;
+        this.d = str2;
+        this.g = at7Var;
+        this.h = str3;
     }
 
-    @Override
-    public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("emailsetup_params");
-        this.n = bundle2;
-        if (bundle2 != null) {
-            m(bundle2, true);
-        }
-        String string = bundle.getString("emailsetup_email");
-        if (string != null) {
-            this.b.setText(string);
-        }
-    }
-
-    @Override
-    public final void l(Bundle bundle) {
-        String obj = this.b.getText().toString();
-        if (obj != null && obj.length() != 0) {
-            bundle.putString("emailsetup_email", obj);
-        }
-        Bundle bundle2 = this.n;
-        if (bundle2 != null) {
-            bundle.putBundle("emailsetup_params", bundle2);
-        }
-    }
-
-    @Override
-    public final void m(Bundle bundle, boolean z) {
-        int i;
-        if (bundle == null) {
-            return;
-        }
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        editTextBoldCursor.setText("");
-        this.n = bundle;
-        this.s = bundle.getString("phone");
-        this.w = this.n.getString("ephone");
-        this.x = this.n.getString("phoneFormated");
-        this.y = this.n.getString("phoneHash");
-        if (bundle.getBoolean("googleSignInAllowed") && b.b.hasServices()) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        this.f.setVisibility(i);
-        this.e.setVisibility(i);
-        this.I.d2(editTextBoldCursor);
-        editTextBoldCursor.requestFocus();
-    }
-
-    public final void n() {
-        da8 da8Var = this.a;
-        if (this.I.getParentActivity() == null) {
-            return;
-        }
-        try {
-            da8Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        this.b.requestFocus();
-        bv6.U1(da8Var, true);
-        postDelayed(new pt6(this, (byte) 1), 300L);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = d7c.A6;
-        this.c.setTextColor(d7c.v0(null, i, false));
-        int v0 = d7c.v0(null, d7c.x6, false);
-        tj6 tj6Var = this.d;
-        tj6Var.setTextColor(v0);
-        tj6Var.setLinkTextColor(d7c.v0(null, d7c.Rc, false));
-        this.b.setTextColor(d7c.v0(null, i, false));
-        this.e.setTextColor(d7c.v0(null, d7c.k6, false));
-        this.f.updateColors();
-        this.a.invalidate();
+    public qt6(wpa wpaVar, ArrayList arrayList, TLMethod tLMethod, ArrayList arrayList2, ArrayList arrayList3, ipa ipaVar, boolean z) {
+        this.e = wpaVar;
+        this.f = arrayList;
+        this.g = tLMethod;
+        this.b = arrayList2;
+        this.d = arrayList3;
+        this.h = ipaVar;
+        this.c = z;
     }
 }

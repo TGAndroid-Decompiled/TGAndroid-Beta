@@ -1,4 +1,3 @@
 package defpackage;
-public interface bj0 {
-    void a(tx2 tx2Var);
+public abstract class bj0 extends r3 {
 }

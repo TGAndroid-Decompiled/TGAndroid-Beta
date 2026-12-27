@@ -1,45 +1,54 @@
 package defpackage;
 
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.Map;
-public final class nkf {
-    public static fkf a(Object obj, Object obj2) {
-        fkf fkfVar = (fkf) obj;
-        fkf fkfVar2 = (fkf) obj2;
-        if (!fkfVar2.isEmpty()) {
-            if (!fkfVar.a) {
-                if (fkfVar.isEmpty()) {
-                    fkfVar = new fkf();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(fkfVar);
-                    linkedHashMap.a = true;
-                    fkfVar = linkedHashMap;
-                }
-            }
-            fkfVar.c();
-            if (!fkfVar2.isEmpty()) {
-                fkfVar.putAll(fkfVar2);
-            }
-        }
-        return fkfVar;
+public final class nkf extends tjf {
+    public final transient hjf r;
+    public final transient Object[] s;
+    public final transient int w;
+
+    public nkf(hjf hjfVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = hjfVar;
+        this.s = objArr;
+        this.w = i;
     }
 
-    public static void b(Object obj, Object obj2) {
-        fkf fkfVar = (fkf) obj;
-        if (obj2 == null) {
-            if (!fkfVar.isEmpty()) {
-                Iterator it = fkfVar.entrySet().iterator();
-                if (!it.hasNext()) {
-                    return;
-                }
-                Map.Entry entry = (Map.Entry) it.next();
-                entry.getKey();
-                entry.getValue();
-                throw new NoSuchMethodError();
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
             }
-            return;
         }
-        qac.n();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        tif tifVar = this.n;
+        if (tifVar == null) {
+            tifVar = new jkf(this);
+            this.n = tifVar;
+        }
+        return tifVar.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        tif tifVar = this.n;
+        if (tifVar == null) {
+            tifVar = new jkf(this);
+            this.n = tifVar;
+        }
+        return tifVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

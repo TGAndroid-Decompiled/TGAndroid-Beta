@@ -1,17 +1,15 @@
 package defpackage;
-public final class q6f implements k68 {
-    public static final q6f a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+import android.webkit.JavascriptInterface;
+public final class q6f {
+    public final r6f a;
+
+    public q6f(r6f r6fVar) {
+        this.a = r6fVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        an.h3(new f4f(this, str, (byte) 9));
     }
 }

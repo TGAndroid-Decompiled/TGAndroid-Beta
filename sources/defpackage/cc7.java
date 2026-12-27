@@ -1,26 +1,52 @@
 package defpackage;
-public final class cc7 implements kc7 {
-    public final byte a;
-    public final kc7 b;
 
-    public cc7(kc7 kc7Var, byte b) {
+import java.util.List;
+public final class cc7 implements oc7, pc7 {
+    public final byte a;
+    public final uc7 b;
+    public final int c;
+
+    public cc7(uc7 uc7Var, int i, byte b) {
         this.a = b;
-        this.b = kc7Var;
+        this.b = uc7Var;
+        this.c = i;
     }
 
     @Override
-    public final Object j(ta7 ta7Var, s97 s97Var, int i) {
+    public final void a(kx8 kx8Var, z97 z97Var, List list) {
         byte b = this.a;
-        kc7 kc7Var = this.b;
+        int i = this.c;
+        uc7 uc7Var = this.b;
+        switch (b) {
+            case 1:
+                kx8Var.Z(uc7Var.f(z97Var, kx8Var, i), list);
+                return;
+            case 2:
+                if (list.size() == 1) {
+                    kx8Var.A0(uc7Var.f(z97Var, kx8Var, i), (l67) list.get(0));
+                    return;
+                } else {
+                    kx8Var.r0(list, uc7Var.f(z97Var, kx8Var, i), uc7Var.f(z97Var, kx8Var, i + 1));
+                    return;
+                }
+            default:
+                kx8Var.Z(uc7Var.f(z97Var, kx8Var, i), list);
+                return;
+        }
+    }
+
+    @Override
+    public final void g(kx8 kx8Var, z97 z97Var) {
+        byte b = this.a;
+        int i = this.c;
+        uc7 uc7Var = this.b;
         switch (b) {
             case 0:
-                if (ta7Var == null) {
-                    nc7.e(null, s97Var, i, kc7Var, new ri(s97Var, i, (byte) 14));
-                    throw null;
-                }
-                throw new ClassCastException();
+                kx8Var.W(uc7Var.f(z97Var, kx8Var, i));
+                return;
             default:
-                return nc7.e(ta7Var, s97Var, i, kc7Var, new xg(ta7Var, s97Var, i, (byte) 9));
+                kx8Var.O(uc7Var.f(z97Var, kx8Var, i));
+                return;
         }
     }
 }

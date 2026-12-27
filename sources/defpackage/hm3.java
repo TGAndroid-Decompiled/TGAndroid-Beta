@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
-public abstract class hm3 {
-    public static final SparseArray a = new SparseArray(6);
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class hm3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public FrameLayout c;
+    public oo9 d;
+    public tda e;
+    public int f;
+    public final im3 h;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (charSequence instanceof SpannableStringBuilder) {
-            spannableStringBuilder = (SpannableStringBuilder) charSequence;
-        } else {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+    public hm3(im3 im3Var, Context context) {
+        super(context);
+        this.h = im3Var;
+    }
+
+    @Override
+    public final void setTranslationX(float f) {
+        hm3 hm3Var;
+        super.setTranslationX(f);
+        im3 im3Var = this.h;
+        hm3[] hm3VarArr = im3Var.f;
+        if (im3Var.n && (hm3Var = hm3VarArr[0]) == this) {
+            im3Var.e.j(Math.abs(hm3Var.getTranslationX()) / hm3VarArr[0].getMeasuredWidth(), hm3VarArr[1].f);
         }
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
-        }
-        SparseArray sparseArray = a;
-        nr2 nr2Var = (nr2) sparseArray.get(i);
-        if (nr2Var == null) {
-            nr2Var = new nr2(i, 0);
-            nr2Var.a(d7c.Rl);
-            sparseArray.put(i, nr2Var);
-        }
-        spannableStringBuilder.setSpan(nr2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
     }
 }

@@ -1,119 +1,23 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class zqe extends duc {
-    public final byte b;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+public final class zqe implements Continuation, b7e, sqh {
+    public static final zqe a = new Object();
 
-    public zqe(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    @Override
+    public final Object apply(Object obj) {
+        return ((o0h) obj).a();
     }
 
     @Override
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+    public final Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new eo2(intent);
         }
-    }
-
-    @Override
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (bre.h) {
-                    return bre.m(j, obj);
-                }
-                return bre.n(j, obj);
-            default:
-                if (bre.h) {
-                    return bre.m(j, obj);
-                }
-                return bre.n(j, obj);
-        }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (bre.h) {
-                    bre.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    bre.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (bre.h) {
-                    bre.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    bre.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (bre.h) {
-                    if (bre.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (bre.n(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (bre.h) {
-                    if (bre.m(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (bre.n(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
+        return null;
     }
 }

@@ -1,84 +1,45 @@
 package defpackage;
-public final class xj0 implements zk6 {
-    public final zk6 a;
-    public byte b = 0;
-    public int c = -1;
-    public int d = -1;
 
-    public xj0(zk6 zk6Var) {
-        this.a = zk6Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class xj0 extends c4 {
+    public static final Parcelable.Creator<xj0> CREATOR = new bdf((byte) 20);
+    public final boolean a;
+    public final String b;
+
+    public xj0(String str, boolean z) {
+        if (z) {
+            g4h.h(str);
+        }
+        this.a = z;
+        this.b = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof xj0)) {
+            return false;
+        }
+        xj0 xj0Var = (xj0) obj;
+        if (this.a == xj0Var.a && a3h.a(this.b, xj0Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
     @Override
-    public final void C0(int i, int i2) {
-        int i3;
-        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
-            this.d += i2;
-            this.c = i;
-            return;
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 2;
-    }
-
-    @Override
-    public final void M(int i, int i2) {
-        int i3;
-        if (this.b == 1 && i >= (i3 = this.c)) {
-            int i4 = this.d;
-            if (i <= i3 + i4) {
-                this.d = i4 + i2;
-                this.c = Math.min(i, i3);
-                return;
-            }
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 1;
-    }
-
-    @Override
-    public final void V0(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
-            this.c = Math.min(i, i3);
-            this.d = Math.max(i4, i5) - this.c;
-            return;
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 3;
-    }
-
-    public final void a() {
-        byte b = this.b;
-        if (b == 0) {
-            return;
-        }
-        zk6 zk6Var = this.a;
-        if (b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    zk6Var.V0(this.c, this.d);
-                }
-            } else {
-                zk6Var.C0(this.c, this.d);
-            }
-        } else {
-            zk6Var.M(this.c, this.d);
-        }
-        this.b = (byte) 0;
-    }
-
-    @Override
-    public final void x(int i, int i2) {
-        a();
-        this.a.x(i, i2);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        g6h.l(parcel, 2, this.b);
+        g6h.s(parcel, r);
     }
 }

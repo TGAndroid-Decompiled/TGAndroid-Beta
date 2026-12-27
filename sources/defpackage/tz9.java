@@ -1,156 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
 import org.telegram.tgnet.tl.TL_iv;
-public final class tz9 extends lv9 implements w6c, e5c {
-    public fy9 H;
-    public boolean I;
-    public final int[] J;
-    public final z6c n;
-    public final Paint r;
-    public final HorizontalScrollView s;
-    public final ImageView w;
-    public Bitmap x;
-    public int y;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class tz9 {
+    public final ix9 a;
+    public final int b;
+    public final int c;
+    public final i0a d;
+    public final TL_iv.RichText e;
+    public final uz9 f;
 
-    public tz9(Context context, z6c z6cVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.y = 0;
-        this.J = new int[4];
-        this.n = z6cVar;
-        setWillNotDraw(false);
-        f(cn.M(16.0f), cn.M(6.0f), cn.M(16.0f), cn.M(6.0f));
-        ImageView imageView = new ImageView(context);
-        this.w = imageView;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
-        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
-        this.s = horizontalScrollView;
-        horizontalScrollView.setHorizontalScrollBarEnabled(false);
-        horizontalScrollView.setClipToPadding(false);
-        horizontalScrollView.setPadding(0, 0, 0, 0);
-        horizontalScrollView.setFillViewport(true);
-        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        addView(horizontalScrollView, eff.e(-1, -2, 16));
-        updateColors();
-    }
-
-    private String getSource() {
-        mn0 mn0Var = this.a;
-        if (mn0Var != null) {
-            TL_iv.PageBlock pageBlock = mn0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockMath) {
-                return ((TL_iv.pageBlockMath) pageBlock).source;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.fg));
-        hashSet.add(Integer.valueOf(d7c.A6));
-    }
-
-    @Override
-    public final void g(ArrayList arrayList) {
-        int[] iArr = this.J;
-        j(iArr);
-        arrayList.add(elf.a(iArr[0], iArr[1], iArr[2], iArr[3]));
-    }
-
-    public mn0 getRow() {
-        return this.a;
-    }
-
-    public final void h(mn0 mn0Var, fy9 fy9Var) {
-        rc6 a;
-        this.a = mn0Var;
-        this.H = fy9Var;
-        c(mn0Var);
-        this.x = null;
-        this.s.scrollTo(0, 0);
-        String source = getSource();
-        if (!TextUtils.isEmpty(source) && (a = rc6.a(source, cn.M(xwa.S0 + 4), false)) != null) {
-            this.x = a.a;
-        }
-        this.w.setImageBitmap(this.x);
-        invalidate();
-    }
-
-    public final void j(int[] iArr) {
-        int max;
-        int paddingTop = getPaddingTop();
-        int height = getHeight() - getPaddingBottom();
-        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
-            iArr[0] = getPaddingLeft();
-            iArr[1] = paddingTop;
-            iArr[2] = getWidth() - getPaddingRight();
-            iArr[3] = height;
-            return;
-        }
-        Bitmap bitmap = this.x;
-        if (bitmap != null) {
-            max = bitmap.getWidth();
+    public tz9(uz9 uz9Var, ix9 ix9Var, int i, int i2, i0a i0aVar) {
+        TL_iv.textButton textbutton;
+        this.f = uz9Var;
+        this.a = ix9Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i0aVar;
+        if (i0aVar != null && (textbutton = i0aVar.a) != null) {
+            this.e = textbutton.text;
         } else {
-            max = Math.max(1, getWidth() / 2);
+            this.e = r3a.f(new SpannableStringBuilder(ix9Var.getText().subSequence(i, i2)));
         }
-        int width = (getWidth() - max) / 2;
-        iArr[0] = width - cn.M(4.0f);
-        iArr[1] = paddingTop;
-        iArr[2] = cn.M(4.0f) + width + max;
-        iArr[3] = height;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        fy9 fy9Var;
-        f5c textSelectionHelper;
-        if (this.y != d7c.u0(d7c.A6, this.n)) {
-            updateColors();
-        }
-        if (this.x != null && (fy9Var = this.H) != null && (textSelectionHelper = fy9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int U = RecyclerView.U(this);
-            if (U >= 0 && U >= textSelectionHelper.p0 && U <= textSelectionHelper.s0) {
-                int[] iArr = this.J;
-                j(iArr);
-                canvas.drawRoundRect(iArr[0], iArr[1], iArr[2], iArr[3], cn.M(4.0f), cn.M(4.0f), this.r);
+    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
+        ix9 ix9Var;
+        Editable text;
+        int i;
+        TL_iv.textButton textbutton;
+        if (i0a.c(inlineButtonType) && (text = (ix9Var = this.a).getText()) != null && (i = this.b) >= 0) {
+            int length = text.length();
+            int i2 = this.c;
+            if (i2 <= length && i < i2) {
+                uz9 uz9Var = this.f;
+                iy9 iy9Var = uz9Var.U3;
+                if (iy9Var != null) {
+                    iy9Var.d();
+                }
+                iz9 iz9Var = uz9Var.y3;
+                if (iz9Var != null) {
+                    iz9Var.e(false);
+                }
+                ix9Var.setLocked(false);
+                for (i0a i0aVar : (i0a[]) text.getSpans(i, i2, i0a.class)) {
+                    text.removeSpan(i0aVar);
+                }
+                r3a.n(text, i, i2);
+                r3a.m(text, i, i2);
+                i0a i0aVar2 = this.d;
+                if (i0aVar2 == null || (textbutton = i0aVar2.a) == null) {
+                    textbutton = new TL_iv.textButton();
+                }
+                textbutton.text = this.e;
+                textbutton.type = inlineButtonType;
+                if (textbutton.style == null) {
+                    textbutton.style = new TL_keyboard.RichButtonStyle();
+                }
+                i0a i0aVar3 = new i0a(textbutton);
+                i0aVar3.a(uz9Var.q3, uz9Var.r3, ix9Var);
+                text.setSpan(i0aVar3, i, i2, 33);
+                i0aVar3.d(text);
+                ix9Var.setSelection(Math.min(i2, ix9Var.length()));
+                uz9Var.T3 = true;
+                try {
+                    m04 m04Var = ix9Var.X1;
+                    if (m04Var != null) {
+                        m04Var.h();
+                    }
+                    ix9Var.z2 = true;
+                    ix9Var.invalidate();
+                    ix9Var.requestLayout();
+                    ix9Var.f();
+                    uz9Var.T3 = false;
+                    iy9 iy9Var2 = uz9Var.U3;
+                    if (iy9Var2 != null) {
+                        iy9Var2.h();
+                    }
+                    uz9Var.s3.onContentChanged();
+                } catch (Throwable th) {
+                    uz9Var.T3 = false;
+                    throw th;
+                }
             }
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = d7c.fg;
-        z6c z6cVar = this.n;
-        this.r.setColor(d7c.u0(i, z6cVar));
-        int u0 = d7c.u0(d7c.A6, z6cVar);
-        if (!this.I || u0 != this.y) {
-            this.I = true;
-            this.y = u0;
-            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
     }
 }

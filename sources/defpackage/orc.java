@@ -1,41 +1,54 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class orc {
-    public static final jpf a;
-    public static final tv6 b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class orc extends TLMethod {
+    private int flags;
+    public String phone_code;
+    public String phone_code_hash;
+    public TL_account.inputSimInfo sim;
+    public TL_account.inputSimStatus status;
 
-    static {
-        bpf.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new jpf();
-        } else if (i >= 28) {
-            a = new rrc();
-        } else if (i >= 26) {
-            a = new rrc();
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "account.confirmSimBind";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1515530308);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.sim != null) {
+            z = true;
         } else {
-            if (i >= 24) {
-                if (qrc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new jpf();
-                }
-            }
-            a = new jpf();
+            z = false;
         }
-        b = new tv6(16);
-        Trace.endSection();
-    }
-
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.xw4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.js r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.orc.a(android.content.Context, xw4, android.content.res.Resources, int, java.lang.String, int, int, js):android.graphics.Typeface");
-    }
-
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.status != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.phone_code_hash);
+        outputSerializedData.writeString(this.phone_code);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.sim.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.status.serializeToStream(outputSerializedData);
+        }
     }
 }

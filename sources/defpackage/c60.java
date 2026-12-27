@@ -1,33 +1,37 @@
 package defpackage;
 public final class c60 implements Runnable {
     public final byte a;
-    public final la7 b;
-    public final Exception c;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
 
-    public c60(la7 la7Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = la7Var;
-        this.c = exc;
+    public c60(int i, long j, long j2, String str) {
+        this.a = (byte) 2;
+        this.b = i;
+        this.e = str;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        la7 la7Var = this.b;
-        switch (b) {
-            case 0:
-                String str = swc.a;
-                lf3 lf3Var = ((sd4) ((h60) la7Var.c)).a.s;
-                pl U = lf3Var.U();
-                lf3Var.V(U, 1029, new hf3(U, exc, (byte) 9));
-                return;
-            default:
-                String str2 = swc.a;
-                lf3 lf3Var2 = ((sd4) ((h60) la7Var.c)).a.s;
-                pl U2 = lf3Var2.U();
-                lf3Var2.V(U2, 1014, new kf3(U2, exc, (byte) 1));
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c60.run():void");
+    }
+
+    public c60(ii0 ii0Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.e = ii0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+    }
+
+    public c60(Object obj, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
     }
 }

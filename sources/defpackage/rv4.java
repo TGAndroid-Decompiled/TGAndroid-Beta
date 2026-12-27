@@ -1,20 +1,24 @@
 package defpackage;
-public final class rv4 extends w13 {
-    public sv4 a;
-    public Object b;
-    public Object c;
-    public final sv4 d;
-    public int e;
+public final class rv4 implements dv4 {
+    public final byte a;
+    public final zp9 b;
 
-    public rv4(sv4 sv4Var, v13 v13Var) {
-        super(v13Var);
-        this.d = sv4Var;
+    public rv4(zp9 zp9Var, byte b) {
+        this.a = b;
+        this.b = zp9Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final Object c(Object obj, p13 p13Var) {
+        byte b = this.a;
+        zp9 zp9Var = this.b;
+        switch (b) {
+            case 0:
+                zp9Var.a = obj;
+                throw new i1(this);
+            default:
+                zp9Var.a = obj;
+                throw new i1(this);
+        }
     }
 }

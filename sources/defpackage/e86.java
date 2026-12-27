@@ -1,24 +1,27 @@
 package defpackage;
+public final class e86 extends td1 {
+    public final n86 r;
 
-import java.util.concurrent.CancellationException;
-public interface e86 extends g23 {
-    ll2 attachChild(ol2 ol2Var);
+    public e86(p13 p13Var, n86 n86Var) {
+        super(1, p13Var);
+        this.r = n86Var;
+    }
 
-    void cancel(CancellationException cancellationException);
+    @Override
+    public final Throwable p(n86 n86Var) {
+        Throwable c;
+        Object v = this.r.v();
+        if ((v instanceof g86) && (c = ((g86) v).c()) != null) {
+            return c;
+        }
+        if (v instanceof ju2) {
+            return ((ju2) v).a;
+        }
+        return n86Var.getCancellationException();
+    }
 
-    CancellationException getCancellationException();
-
-    tpa getChildren();
-
-    yv3 invokeOnCompletion(a15 a15Var);
-
-    yv3 invokeOnCompletion(boolean z, boolean z2, a15 a15Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(v13 v13Var);
-
-    boolean start();
+    @Override
+    public final String y() {
+        return "AwaitContinuation";
+    }
 }

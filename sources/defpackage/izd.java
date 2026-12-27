@@ -1,175 +1,67 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class izd extends c4 {
-    public static final Parcelable.Creator<izd> CREATOR = new jwd((byte) 21);
-    public static final byte[] b = "WebAuthn PRF\u0000".getBytes(StandardCharsets.UTF_8);
-    public final byte[][] a;
-
-    public izd(byte[][] bArr) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        if (bArr != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        rjf.b(z);
-        if (1 != ((bArr.length & 1) ^ 1)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        rjf.b(z2);
-        for (int i = 0; i < bArr.length; i += 2) {
-            if (i != 0 && bArr[i] == null) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            rjf.b(z3);
-            int i2 = i + 1;
-            if (bArr[i2] != null) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            rjf.b(z4);
-            int length = bArr[i2].length;
-            if (length != 32 && length != 64) {
-                z5 = false;
-            } else {
-                z5 = true;
-            }
-            rjf.b(z5);
-        }
-        this.a = bArr;
-    }
-
-    public static izd b(JSONObject jSONObject, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (jSONObject.has("eval")) {
-                arrayList.add(null);
-                if (z) {
-                    arrayList.add(f(jSONObject.getJSONObject("eval")));
-                } else {
-                    arrayList.add(i(jSONObject.getJSONObject("eval")));
-                }
-            }
-            if (jSONObject.has("evalByCredential")) {
-                JSONObject jSONObject2 = jSONObject.getJSONObject("evalByCredential");
-                Iterator<String> keys = jSONObject2.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    arrayList.add(zfe.a(next));
-                    if (z) {
-                        arrayList.add(f(jSONObject2.getJSONObject(next)));
-                    } else {
-                        arrayList.add(i(jSONObject2.getJSONObject(next)));
-                    }
-                }
-            }
-            return new izd((byte[][]) arrayList.toArray(new byte[0]));
-        } catch (IllegalArgumentException unused) {
-            throw new JSONException("invalid base64url value");
-        }
-    }
-
-    public static JSONObject d(byte[] bArr) {
-        JSONObject jSONObject = new JSONObject();
-        if (bArr.length == 32) {
-            jSONObject.put("first", Base64.encodeToString(bArr, 11));
-            return jSONObject;
-        }
-        jSONObject.put("first", Base64.encodeToString(bArr, 0, 32, 11));
-        jSONObject.put("second", Base64.encodeToString(bArr, 32, 32, 11));
-        return jSONObject;
-    }
-
-    public static byte[] e(byte[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.izd.e(byte[]):byte[]");
-    }
-
-    public static byte[] f(JSONObject jSONObject) {
-        byte[] a = zfe.a(jSONObject.getString("first"));
-        if (a.length == 32) {
-            if (!jSONObject.has("second")) {
-                return a;
-            }
-            byte[] a2 = zfe.a(jSONObject.getString("second"));
-            if (a2.length == 32) {
-                return xuf.a(a, a2);
-            }
-            throw new JSONException("hashed PRF value with wrong length");
-        }
-        throw new JSONException("hashed PRF value with wrong length");
-    }
-
-    public static byte[] i(JSONObject jSONObject) {
-        byte[] e = e(zfe.a(jSONObject.getString("first")));
-        if (!jSONObject.has("second")) {
-            return e;
-        }
-        return xuf.a(e, e(zfe.a(jSONObject.getString("second"))));
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof izd)) {
-            return false;
-        }
-        return Arrays.deepEquals(this.a, ((izd) obj).a);
-    }
-
-    public final int hashCode() {
-        byte[][] bArr;
-        int i = 0;
-        for (byte[] bArr2 : this.a) {
-            if (bArr2 != null) {
-                i ^= Arrays.hashCode(new Object[]{bArr2});
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        byte[][] bArr = this.a;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            JSONObject jSONObject2 = null;
-            for (int i = 0; i < bArr.length; i += 2) {
-                if (bArr[i] == null) {
-                    jSONObject.put("eval", d(bArr[i + 1]));
-                } else {
-                    if (jSONObject2 == null) {
-                        jSONObject2 = new JSONObject();
-                        jSONObject.put("evalByCredential", jSONObject2);
-                    }
-                    jSONObject2.put(zfe.b(bArr[i]), d(bArr[i + 1]));
-                }
-            }
-            String obj = jSONObject.toString();
-            return "PrfExtension{" + obj + "}";
-        } catch (JSONException e) {
-            return jz6.n("PrfExtension{Exception:", e.getMessage(), "}");
-        }
+public enum izd extends u0e {
+    public izd() {
+        super("BeforeAttributeValue", 36);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.d(parcel, 1, this.a);
-        nlf.s(parcel, r);
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        mzd mzdVar = u0e.g0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"') {
+                    if (d != '`') {
+                        pyd pydVar = u0e.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                if (d != '&') {
+                                    if (d != '\'') {
+                                        switch (d) {
+                                            case '<':
+                                            case '=':
+                                                break;
+                                            case '>':
+                                                eydVar.m(this);
+                                                eydVar.k();
+                                                eydVar.c = pydVar;
+                                                return;
+                                            default:
+                                                in1Var.q();
+                                                eydVar.c = mzdVar;
+                                                return;
+                                        }
+                                    } else {
+                                        eydVar.c = u0e.f0;
+                                        return;
+                                    }
+                                } else {
+                                    in1Var.q();
+                                    eydVar.c = mzdVar;
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            eydVar.l(this);
+                            eydVar.k();
+                            eydVar.c = pydVar;
+                            return;
+                        }
+                    }
+                    eydVar.m(this);
+                    eydVar.i.v(d);
+                    eydVar.c = mzdVar;
+                    return;
+                }
+                eydVar.c = u0e.e0;
+                return;
+            }
+            return;
+        }
+        eydVar.m(this);
+        eydVar.i.v((char) 65533);
+        eydVar.c = mzdVar;
     }
 }

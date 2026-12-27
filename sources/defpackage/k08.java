@@ -1,53 +1,18 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_feed;
-public final class k08 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public TL_feed.FeedPosition I;
-    public TL_feed.FeedPosition J;
-    public yz7 K;
-    public j08 h;
-    public c97 i;
-    public d08 j;
-    public FrameLayout k;
-    public m08 l;
-    public LinearLayout m;
-    public ImageView n;
-    public TextView o;
-    public Boolean p;
-    public ViewGroup q;
-    public nt4 r;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public boolean z;
-    public final ArrayList a = new ArrayList();
-    public final HashSet b = new HashSet();
-    public final IdentityHashMap c = new IdentityHashMap();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final HashSet f = new HashSet();
-    public final HashSet g = new HashSet();
-    public int s = Utilities.b.nextInt(3);
-    public final HashMap L = new HashMap();
+import android.content.Context;
+public final class k08 implements rhe {
+    public final y08 a;
+    public final boolean b;
+
+    public k08(y08 y08Var, boolean z) {
+        this.a = y08Var;
+        this.b = z;
+    }
+
+    @Override
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.p1((Context) obj, z);
+    }
 }

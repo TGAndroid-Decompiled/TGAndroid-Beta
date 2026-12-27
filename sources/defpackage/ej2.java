@@ -1,19 +1,62 @@
 package defpackage;
-public final class ej2 implements vwc {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
 
-    public ej2(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+import android.os.SystemClock;
+public final class ej2 implements a07 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
+
+    @Override
+    public final void a(jw8 jw8Var) {
+        if (this.c) {
+            b(o());
+        }
+        this.e = jw8Var;
+    }
+
+    public final void b(long j) {
+        this.a = j;
+        if (this.c) {
+            ((y0c) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+        }
+    }
+
+    public final void c() {
+        if (!this.c) {
+            ((y0c) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
     }
 
     @Override
-    public final void a(java.lang.Object r12, java.lang.Object r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ej2.a(java.lang.Object, java.lang.Object):void");
+    public final jw8 k() {
+        return (jw8) this.e;
+    }
+
+    @Override
+    public final long o() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((y0c) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            jw8 jw8Var = (jw8) this.e;
+            if (jw8Var.a == 1.0f) {
+                j = ghe.X(elapsedRealtime);
+            } else {
+                j = elapsedRealtime * jw8Var.c;
+            }
+            return j + j2;
+        }
+        return j2;
+    }
+
+    @Override
+    public final boolean q() {
+        return false;
     }
 }

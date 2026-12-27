@@ -1,94 +1,204 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
-import android.text.InputFilter;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ActionMode;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class e10 extends sib {
-    public final k10 q0;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class e10 extends o04 {
+    public final byte i2;
+    public final Object j2;
 
-    public e10(k10 k10Var, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.q0 = k10Var;
+    public e10(Context context, krd krdVar, Drawable drawable) {
+        super(context, krdVar);
+        this.i2 = (byte) 0;
+        this.j2 = drawable;
     }
 
     @Override
-    public final boolean d(float f) {
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.i2) {
+            case 0:
+                super.dispatchDraw(canvas);
+                Drawable drawable = (Drawable) this.j2;
+                drawable.setBounds(0, an.M(8.0f), an.M(20.0f), an.M(28.0f));
+                drawable.draw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        k10 k10Var = this.q0;
-        Context context = k10Var.getContext();
-        Activity X = cn.X(context);
-        e R = LaunchActivity.R();
-        if (X != null) {
-            X.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k10Var.K0, context);
-        String M0 = uo6.M0(2131750223, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        efVar.X = uo6.a0(null, null, 2131750222, Integer.valueOf(k10Var.f2.d.gifts_per_round));
-        g10 g10Var = new g10(context, k10Var.K0, y50.e(context, 2131232791));
-        g10Var.setTextSize(1, 18.0f);
-        f8c.X(g10Var, d7c.d5, k10Var.K0);
-        f8c.l(g10Var, 34, d7c.Gi, k10Var.K0);
-        g10Var.setHintText(uo6.M0(2131750221, null));
-        g10Var.setFocusable(true);
-        g10Var.setInputType(2);
-        g10Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        f8c.F(g10Var, d7c.e6, d7c.f6, d7c.j7, k10Var.K0);
-        g10Var.setImeOptions(268435462);
-        g10Var.setBackgroundDrawable(null);
-        g10Var.o1 = cn.M(24.0f);
-        g10Var.setPadding(cn.M(24.0f), cn.M(6.0f), 0, cn.M(6.0f));
-        g10Var.addTextChangedListener(new h10(k10Var, viewArr, (byte) 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(g10Var, eff.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        efVar.a = cn.M(300.0f);
-        alertDialog$Builder.j(uo6.M0(2131750225, null), new n(k10Var, g10Var, (byte) 15));
-        alertDialog$Builder.g(uo6.M0(2131752532, null), new a00((byte) 1));
-        ef[] efVarArr = {efVar};
-        if (R != null) {
-            cn.Y2(X, R.getClassGuid());
-        }
-        efVarArr[0].setOnDismissListener(new yg(g10Var, R, X, (byte) 2));
-        efVarArr[0].setOnShowListener(new di(g10Var, (byte) 1));
-        efVarArr[0].show();
-        View d = efVarArr[0].d(-1);
-        viewArr[0] = d;
-        d.setAlpha(0.6f);
-        efVarArr[0].n0 = false;
-        g10Var.setSelection(g10Var.getText().length());
-        return true;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - cn.M(48.0f)) {
-            return false;
+    public final int e() {
+        switch (this.i2) {
+            case 1:
+            case 2:
+                return 3;
+            default:
+                return super.e();
         }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
     }
 
     @Override
-    public final void e(int i) {
-        this.q0.W0(i);
+    public final void invalidate() {
+        switch (this.i2) {
+            case 3:
+                if (!tu5.b) {
+                    super.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
     @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.q0.W0(i);
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        switch (this.i2) {
+            case 1:
+                InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+                editorInfo.imeOptions &= -1073741825;
+                return onCreateInputConnection;
+            case 2:
+                InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
+                if (((vy8) this.j2).s) {
+                    editorInfo.imeOptions &= -1073741825;
+                }
+                return onCreateInputConnection2;
+            default:
+                return super.onCreateInputConnection(editorInfo);
+        }
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.i2;
+        Object obj = this.j2;
+        switch (b) {
+            case 2:
+                super.onFocusChanged(z, i, rect);
+                ((vy8) obj).j(z);
+                return;
+            case 3:
+                if (z) {
+                    ((hia) obj).J.o();
+                    an.i3(new dja(this, (byte) 0), 200L);
+                }
+                super.onFocusChanged(z, i, rect);
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.i2) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                postOnAnimation(new jr1(this, (byte) 1));
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        switch (this.i2) {
+            case 2:
+                if (i == 16908322 && (primaryClip = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip()) != null && primaryClip.getItemCount() == 1 && an.t(primaryClip.getItemAt(0).getText(), "\n") > 0) {
+                    CharSequence text = primaryClip.getItemAt(0).getText();
+                    ArrayList arrayList = new ArrayList();
+                    StringBuilder sb = new StringBuilder();
+                    for (int i2 = 0; i2 < text.length(); i2++) {
+                        char charAt = text.charAt(i2);
+                        if (charAt == '\n') {
+                            arrayList.add(sb.toString());
+                            sb.setLength(0);
+                        } else {
+                            sb.append(charAt);
+                        }
+                    }
+                    if (!TextUtils.isEmpty(sb)) {
+                        arrayList.add(sb);
+                    }
+                    if (((vy8) this.j2).m(arrayList)) {
+                        return true;
+                    }
+                }
+                return super.onTextContextMenuItem(i);
+            default:
+                return super.onTextContextMenuItem(i);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        byte b = this.i2;
+        Object obj = this.j2;
+        switch (b) {
+            case 2:
+                if (!isEnabled()) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    ((vy8) obj).l(this);
+                }
+                return super.onTouchEvent(motionEvent);
+            case 3:
+                if (motionEvent.getAction() == 1 && ((hia) obj).J.s()) {
+                    an.i3(new dja(this, (byte) 1), 200L);
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
+        switch (this.i2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback, i);
+                ((vy8) this.j2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback, i);
+        }
+    }
+
+    public e10(FrameLayout frameLayout, Context context, krd krdVar, byte b) {
+        super(context, krdVar);
+        this.i2 = b;
+        this.j2 = frameLayout;
+    }
+
+    @Override
+    public final ActionMode startActionMode(ActionMode.Callback callback) {
+        switch (this.i2) {
+            case 2:
+                ActionMode startActionMode = super.startActionMode(callback);
+                ((vy8) this.j2).h(this, startActionMode);
+                return startActionMode;
+            default:
+                return super.startActionMode(callback);
+        }
     }
 }

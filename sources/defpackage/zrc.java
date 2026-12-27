@@ -1,48 +1,28 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class zrc extends csc {
-    public static boolean h = true;
-    public final int e;
-    public final v5c f;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public final class zrc extends TLMethod {
+    public TL_account.TL_inputBusinessChatLink link;
+    public String slug;
 
-    public zrc(String str, int i, v5c v5cVar) {
-        super(str, (v5c) null);
-        this.e = i;
-        this.f = v5cVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = d7c.Sc;
-                } else {
-                    i2 = d7c.Qc;
-                }
-                textPaint.setColor(d7c.v0(null, i2, false));
-            } else {
-                if (z) {
-                    i = d7c.Rc;
-                } else {
-                    i = d7c.Pc;
-                }
-                textPaint.setColor(d7c.v0(null, i, false));
-            }
-        }
-        v5c v5cVar = this.f;
-        if (v5cVar != null) {
-            v5cVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    public final String getName() {
+        return "account.editBusinessChatLink";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1942744913);
+        outputSerializedData.writeString(this.slug);
+        this.link.serializeToStream(outputSerializedData);
     }
 }

@@ -1,57 +1,61 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class lrf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String n = jz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
-                    j = y50.j("<", n, " threw ", e.getClass().getName(), ">");
+import android.os.Parcel;
+public final class lrf {
+    public byte a;
+    public Object b;
+
+    public lrf(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
+    }
+
+    public final String a(ajh ajhVar) {
+        String str;
+        juf jufVar = (juf) this.b;
+        byte b = this.a;
+        try {
+            if (jufVar.E != null) {
+                amf amfVar = jufVar.E;
+                String packageName = jufVar.C.getPackageName();
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b != 4) {
+                            if (b != 5) {
+                                if (b != 6) {
+                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
+                                } else {
+                                    str = "START_CONNECTION";
+                                }
+                            } else {
+                                str = "IS_FEATURE_SUPPORTED";
+                            }
+                        } else {
+                            str = "CONSUME_ASYNC";
+                        }
+                    } else {
+                        str = "ACKNOWLEDGE_PURCHASE";
+                    }
+                } else {
+                    str = "LAUNCH_BILLING_FLOW";
                 }
+                ttf ttfVar = new ttf(ajhVar);
+                elf elfVar = (elf) amfVar;
+                Parcel X = elfVar.X();
+                X.writeString(packageName);
+                X.writeString(str);
+                int i = clf.a;
+                X.writeStrongBinder(ttfVar);
+                elfVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
             }
-            objArr[i2] = j;
-            i2++;
+            throw null;
+        } catch (Exception e) {
+            jufVar.E(95, 28, pvf.p);
+            vsf.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            ajhVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
     }
 }

@@ -1,88 +1,45 @@
 package defpackage;
+public final class tj7 extends ye2 {
+    public Runnable W;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tj7 implements RequestDelegate {
-    public final byte a;
-    public final bk7 b;
-
-    public tj7(bk7 bk7Var, byte b) {
-        this.a = b;
-        this.b = bk7Var;
+    @Override
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            an.r(runnable);
+            this.W = null;
+        }
+        sj7 sj7Var = new sj7(this, (byte) 0);
+        this.W = sj7Var;
+        an.h3(sj7Var);
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final bk7 bk7Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        bk7 bk7Var2 = bk7Var;
-                        switch (b2) {
-                            case 0:
-                                bk7Var2.n0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                bk7Var2.l0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                bk7Var2.m0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        bk7 bk7Var2 = bk7Var;
-                        switch (b2) {
-                            case 0:
-                                bk7Var2.n0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                bk7Var2.l0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                bk7Var2.m0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        bk7 bk7Var2 = bk7Var;
-                        switch (b2) {
-                            case 0:
-                                bk7Var2.n0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                bk7Var2.l0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                bk7Var2.m0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final void W() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            an.r(runnable);
+            this.W = null;
         }
+        if (a41.a) {
+            mk4.b("chatItemAnimator disable notifications");
+        }
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            an.r(runnable);
+        }
+        sj7 sj7Var = new sj7(this, (byte) 1);
+        this.W = sj7Var;
+        an.h3(sj7Var);
+    }
+
+    @Override
+    public final void F() {
     }
 }

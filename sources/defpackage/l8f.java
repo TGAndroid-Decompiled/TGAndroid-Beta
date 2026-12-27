@@ -1,12 +1,20 @@
 package defpackage;
-public abstract class l8f {
-    public static void a(we4 we4Var, zp9 zp9Var, String str, String str2) {
-        we4Var.a.d(zp9Var);
-        if (str != null) {
-            we4Var.g = str;
-        }
-        if (str2 != null) {
-            we4Var.n = str2;
-        }
+public final class l8f {
+    public final l7f a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
+
+    public l8f(l7f l7fVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = l7fVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

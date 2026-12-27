@@ -1,115 +1,202 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-import org.telegram.tlgen.TLMethod_communities_togglePeerLinkRequestApproval;
-public final class ut2 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final boolean c;
-    public final Object d;
+import java.util.AbstractMap;
+import java.util.Iterator;
+public abstract class ut2 implements Iterator {
+    public final byte a = 0;
+    public int b;
+    public int c;
+    public int d;
+    public final AbstractMap e;
 
-    public ut2(r28 r28Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = r28Var;
-        this.c = z;
-        this.b = j;
+    public ut2(wt2 wt2Var, byte b) {
+        int i;
+        this.e = wt2Var;
+        this.b = wt2Var.f;
+        if (wt2Var.isEmpty()) {
+            i = -1;
+        } else {
+            i = 0;
+        }
+        this.c = i;
+        this.d = -1;
+    }
+
+    public abstract Object a(int i);
+
+    public abstract Object b(int i);
+
+    @Override
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+            case 1:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+        }
     }
 
     @Override
-    public final void run() {
+    public final Object next() {
         byte b = this.a;
-        boolean z = this.c;
-        long j = this.b;
-        Object obj = this.d;
+        int i = -1;
+        AbstractMap abstractMap = this.e;
+        Object obj = null;
         switch (b) {
             case 0:
-                wt2 wt2Var = (wt2) obj;
-                wt2Var.i = null;
-                wt2Var.g.l(j);
-                for (int size = wt2Var.j.size() - 1; size >= 0; size--) {
-                    if (im3.n(((TL_communities.CommunityPeerRequest) wt2Var.j.get(size)).peer) == j) {
-                        wt2Var.j.remove(size);
+                wt2 wt2Var = (wt2) abstractMap;
+                if (wt2Var.f == this.b) {
+                    if (hasNext()) {
+                        int i2 = this.c;
+                        this.d = i2;
+                        obj = a(i2);
+                        int i3 = this.c + 1;
+                        if (i3 < wt2Var.h) {
+                            i = i3;
+                        }
+                        this.c = i;
+                    } else {
+                        ye5.p();
                     }
+                } else {
+                    vh.b();
                 }
-                wt2Var.a();
-                vt2 vt2Var = wt2Var.h;
-                if (vt2Var != null) {
-                    vt2Var.y();
+                return obj;
+            case 1:
+                wt2 wt2Var2 = (wt2) abstractMap;
+                if (wt2Var2.f == this.b) {
+                    if (hasNext()) {
+                        int i4 = this.c;
+                        this.d = i4;
+                        obj = b(i4);
+                        int i5 = this.c + 1;
+                        if (i5 < wt2Var2.h) {
+                            i = i5;
+                        }
+                        this.c = i;
+                    } else {
+                        ye5.p();
+                    }
+                } else {
+                    vh.b();
                 }
-                cq7 w1 = cq7.w1(wt2Var.d);
-                long j2 = wt2Var.e;
-                tt2 tt2Var = new tt2(wt2Var, (byte) 2);
-                TLMethod_communities_togglePeerLinkRequestApproval tLMethod_communities_togglePeerLinkRequestApproval = new TLMethod_communities_togglePeerLinkRequestApproval();
-                tLMethod_communities_togglePeerLinkRequestApproval.community = w1.j1(j2);
-                tLMethod_communities_togglePeerLinkRequestApproval.peer = w1.n1(j);
-                tLMethod_communities_togglePeerLinkRequestApproval.reject = !z;
-                w1.getConnectionsManager().sendRequestTyped(tLMethod_communities_togglePeerLinkRequestApproval, new oc((byte) 0), new e55(w1, j2, tt2Var, (byte) 3));
+                return obj;
+            default:
+                wt2 wt2Var3 = (wt2) abstractMap;
+                if (wt2Var3.f == this.b) {
+                    if (hasNext()) {
+                        int i6 = this.c;
+                        this.d = i6;
+                        obj = b(i6);
+                        int i7 = this.c + 1;
+                        if (i7 < wt2Var3.h) {
+                            i = i7;
+                        }
+                        this.c = i;
+                    } else {
+                        ye5.p();
+                    }
+                } else {
+                    vh.b();
+                }
+                return obj;
+        }
+    }
+
+    @Override
+    public final void remove() {
+        byte b = this.a;
+        boolean z = false;
+        AbstractMap abstractMap = this.e;
+        switch (b) {
+            case 0:
+                wt2 wt2Var = (wt2) abstractMap;
+                if (wt2Var.f == this.b) {
+                    if (this.d >= 0) {
+                        z = true;
+                    }
+                    i4h.p("no calls to next() since the last call to remove()", z);
+                    this.b += 32;
+                    int i = this.d;
+                    Object obj = wt2.w;
+                    wt2Var.remove(wt2Var.g(i));
+                    this.c--;
+                    this.d = -1;
+                    return;
+                }
+                vh.b();
                 return;
             case 1:
-                ((rw7) ((jo4) obj).b).d.i(j, z);
-                return;
-            case 2:
-                HashSet hashSet = ((t48) obj).y;
-                if (z) {
-                    hashSet.add(Long.valueOf(j));
-                    return;
-                } else {
-                    hashSet.remove(Long.valueOf(j));
-                    return;
-                }
-            case 3:
-                ((s4b) ((nl2) obj).c).d.i(j, z);
-                return;
-            case 4:
-                vib vibVar = (vib) obj;
-                vibVar.y1 = j;
-                vibVar.x1 = j;
-                if (z) {
-                    sm6 sm6Var = vibVar.z1;
-                    sm6Var.c = j;
-                    vibVar.A1.set(sm6Var);
-                }
-                vibVar.D0();
-                vibVar.C1.a(true, true);
-                uib uibVar = vibVar.w1;
-                if (uibVar != null) {
-                    uibVar.setMyPrivacy(vibVar.x1);
+                wt2 wt2Var2 = (wt2) abstractMap;
+                int i2 = wt2Var2.f;
+                int i3 = this.b;
+                if (i2 == i3) {
+                    int i4 = this.d;
+                    if (i4 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i3 + 32;
+                        Object[] objArr = wt2Var2.d;
+                        objArr.getClass();
+                        wt2Var2.remove(objArr[i4]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    dld.b("no calls to next() since the last call to remove()");
                     return;
                 }
-                return;
-            case 5:
-                ssb ssbVar = (ssb) obj;
-                ysb ysbVar = ssbVar.d0;
-                if (z) {
-                    int i = ysb.W1;
-                    cq7.w1(ysbVar.a).g3(Long.valueOf(j), new d64(ssbVar, j, (byte) 2), 200);
-                    return;
-                }
-                int i2 = ysb.W1;
-                cq7.w1(ysbVar.a).j3(0, j, true);
+                vh.b();
                 return;
             default:
-                gic gicVar = (gic) obj;
-                gicVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                gicVar.a.l(j);
-                gicVar.b.l(j);
-                gicVar.d.delete(j);
-                gicVar.b(j);
-                TLRPC.Chat O0 = gicVar.getMessagesController().O0(Long.valueOf(j));
-                if (O0 != null && (O0.forum || O0.monoforum)) {
-                    gicVar.o(0, j, z);
+                wt2 wt2Var3 = (wt2) abstractMap;
+                int i5 = wt2Var3.f;
+                int i6 = this.b;
+                if (i5 == i6) {
+                    int i7 = this.d;
+                    if (i7 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i6 + 32;
+                        Object[] objArr2 = wt2Var3.d;
+                        objArr2.getClass();
+                        wt2Var3.remove(objArr2[i7]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    dld.b("no calls to next() since the last call to remove()");
+                    return;
                 }
-                gicVar.z(j, true);
+                vh.b();
                 return;
         }
     }
 
-    public ut2(Object obj, long j, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = z;
+    public ut2(wt2 wt2Var, char c) {
+        this.e = wt2Var;
+        this.b = wt2Var.f;
+        this.c = wt2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
+    }
+
+    public ut2(wt2 wt2Var) {
+        this.e = wt2Var;
+        this.b = wt2Var.f;
+        this.c = wt2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 }

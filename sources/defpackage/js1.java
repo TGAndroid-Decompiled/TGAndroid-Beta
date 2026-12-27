@@ -1,46 +1,79 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class js1 implements t90 {
-    public final wx1 a;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class js1 implements noe {
+    public final AtomicBoolean a;
+    public final LinearLayout b;
+    public final int c;
+    public final HorizontalScrollView d;
+    public final SparseIntArray e;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final int[] g;
 
-    public js1(wx1 wx1Var) {
-        this.a = wx1Var;
+    public js1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
+        this.c = i;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
     @Override
-    public final void dismiss() {
-        o8 o8Var = this.a.o9;
-        if (o8Var != null) {
-            o8Var.dismiss();
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        SparseIntArray sparseIntArray;
+        float f2;
+        if (!this.a.get()) {
+            float f3 = -1.0f;
+            float f4 = -1.0f;
+            int i3 = 0;
+            while (true) {
+                LinearLayout linearLayout = this.b;
+                int childCount = linearLayout.getChildCount();
+                horizontalScrollView = this.d;
+                if (i3 >= childCount) {
+                    break;
+                }
+                fl9 fl9Var = (fl9) linearLayout.getChildAt(i3);
+                if (i3 == i) {
+                    f2 = 1.0f - f;
+                } else if (i3 == (i + 1) % this.c) {
+                    f2 = f;
+                } else {
+                    f2 = 0.0f;
+                }
+                fl9Var.setOutlineProgress(f2);
+                if (i3 == i) {
+                    f3 = fl9Var.getX() - ((horizontalScrollView.getWidth() - fl9Var.getWidth()) / 2.0f);
+                }
+                if (i3 == i + 1) {
+                    f4 = fl9Var.getX() - ((horizontalScrollView.getWidth() - fl9Var.getWidth()) / 2.0f);
+                }
+                i3++;
+            }
+            if (f3 != -1.0f && f4 != -1.0f) {
+                horizontalScrollView.setScrollX((int) kl4.z(f4, f3, f, f3));
+            }
+            int i4 = this.e.get(i, 0);
+            this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);
         }
     }
 
     @Override
-    public final void f(int i, int i2) {
-        int i3;
-        wx1 wx1Var = this.a;
-        wx1Var.getMessagesController().b5(i, wx1Var.p6);
-        if (wx1Var.y8 != null || wx1Var.x8 != null) {
-            wx1Var.o6();
-            UndoView undoView = wx1Var.R3;
-            if (undoView == null) {
-                return;
-            }
-            long j = wx1Var.p6;
-            TLRPC.User user = wx1Var.f;
-            TLRPC.UserFull userFull = wx1Var.y8;
-            if (userFull != null) {
-                i3 = userFull.ttl_period;
-            } else {
-                i3 = wx1Var.x8.ttl_period;
-            }
-            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
         }
-    }
-
-    @Override
-    public final void l() {
     }
 }

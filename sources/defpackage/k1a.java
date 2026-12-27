@@ -2,211 +2,264 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
 import android.view.MotionEvent;
-public abstract class k1a extends o0a {
-    public final r1a c0;
-    public final r1a d0;
-    public final r1a[] e0;
-    public final boolean f0;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class k1a extends i1a {
+    public final j1a[] c0;
+    public final int d0;
+    public int e0;
+    public j1a f0;
+    public j1a g0;
+    public final ln2 h0;
 
-    public k1a(s1a s1aVar, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
-        super(s1aVar, rect, i);
-        boolean z;
-        r1a r1aVar;
-        if (alignment == Layout.Alignment.ALIGN_CENTER) {
-            z = true;
-        } else {
-            z = false;
+    public k1a(m2a m2aVar, Rect rect, int i, TL_iv.pageBlockButtonRow pageblockbuttonrow) {
+        super(m2aVar, rect, i);
+        this.e0 = -1;
+        this.h0 = new ln2(new zl8(this, (byte) 15));
+        this.c0 = new j1a[pageblockbuttonrow.buttons.size()];
+        int size = pageblockbuttonrow.buttons.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            j1a[] j1aVarArr = this.c0;
+            TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i2);
+            j1aVarArr[i2] = new j1a(m2aVar, i, m2aVar.l(pageButton.text, m2a.Q(16, 13)), pageButton, pageButton.type, pageButton.style, erc.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new ay9(this, (byte) 3));
         }
-        this.f0 = z;
-        r1a r1aVar2 = new r1a(s1aVar, spannableStringBuilder, this.c, alignment);
-        this.c0 = r1aVar2;
-        if (!TextUtils.isEmpty(spannableStringBuilder2)) {
-            r1aVar = new r1a(s1aVar, spannableStringBuilder2, this.c, alignment);
+        if (pageblockbuttonrow.align_left) {
+            this.d0 = 1;
+        } else if (pageblockbuttonrow.align_center) {
+            this.d0 = 3;
+        } else if (pageblockbuttonrow.align_right) {
+            this.d0 = 2;
         } else {
-            r1aVar = null;
+            this.d0 = 4;
         }
-        this.d0 = r1aVar;
-        this.e0 = r1aVar == null ? new r1a[]{r1aVar2} : new r1a[]{r1aVar2, r1aVar};
+        l0(k0());
     }
 
     @Override
     public final int J() {
-        int i;
-        Rect rect = this.b;
-        int j0 = j0() + this.c0.b.getHeight() + rect.top;
-        r1a r1aVar = this.d0;
-        if (r1aVar != null) {
-            i = r1aVar.b.getHeight();
+        int c;
+        j1a[] j1aVarArr = this.c0;
+        if (j1aVarArr.length == 0) {
+            c = an.M(this.a.M + 18);
         } else {
-            i = 0;
-        }
-        return j0 + i + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        r1a r1aVar = this.d0;
-        if (r1aVar == null) {
-            r1aVar = this.c0;
+            c = j1aVarArr[0].c();
         }
         Rect rect = this.b;
-        return r1aVar.q() + rect.left + rect.right;
+        return an.M(4.333f) + rect.top + c + rect.bottom;
     }
 
     @Override
     public final int L() {
-        int i;
         Rect rect = this.b;
-        int i2 = rect.left;
-        int r = this.c0.r();
-        r1a r1aVar = this.d0;
-        if (r1aVar != null) {
-            i = r1aVar.r();
-        } else {
-            i = 0;
-        }
-        return Math.max(r, i) + i2 + rect.right;
+        return k0() + rect.left + rect.right;
     }
 
     @Override
-    public final p5c[] M() {
-        return this.e0;
-    }
-
-    @Override
-    public final void U() {
-        this.c0.k(this.b0);
-        r1a r1aVar = this.d0;
-        if (r1aVar != null) {
-            r1aVar.k(this.b0);
-        }
-    }
-
-    @Override
-    public final void W() {
-        this.c0.h(this.b0);
-        r1a r1aVar = this.d0;
-        if (r1aVar != null) {
-            r1aVar.h(this.b0);
-        }
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        canvas.save();
-        r1a r1aVar = this.c0;
-        canvas.translate(k0(r1aVar), 0.0f);
-        r1aVar.d(canvas, r1aVar.W);
-        canvas.restore();
-        r1a r1aVar2 = this.d0;
-        if (r1aVar2 != null) {
-            canvas.save();
-            canvas.translate(k0(r1aVar2), j0() + r1aVar.b.getHeight());
-            r1aVar2.d(canvas, r1aVar2.W);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        int i;
-        r1a r1aVar = this.c0;
-        int height = r1aVar.b.getHeight();
-        float y = motionEvent.getY();
-        int i2 = 0;
-        if (y >= 0.0f && y < height) {
-            i = k0(r1aVar);
-        } else {
-            r1aVar = this.d0;
-            if (r1aVar == null || y < j0() + height) {
-                return false;
-            }
-            int k0 = k0(r1aVar);
-            i2 = j0() + height;
-            i = k0;
-        }
-        motionEvent.offsetLocation(-i, -i2);
-        boolean t = r1aVar.t(motionEvent);
-        motionEvent.offsetLocation(i, i2);
-        return t;
-    }
-
-    @Override
-    public final Layout a() {
-        return this.c0.b;
-    }
-
-    @Override
-    public final void a0(int i, int i2, int i3) {
-        r1a r1aVar = this.c0;
-        r1aVar.c = (k0(r1aVar) + i) - r1aVar.f;
-        r1aVar.d = i2;
-        r1aVar.e = i3;
-        r1a r1aVar2 = this.d0;
-        if (r1aVar2 != null) {
-            r1aVar2.c = (k0(r1aVar2) + i) - r1aVar2.f;
-            r1aVar2.d = j0() + r1aVar.b.getHeight() + i2;
-            r1aVar2.e = i3;
-        }
-    }
-
-    public final int j0() {
-        if (this.d0 != null) {
-            return cn.M(2.0f);
-        }
-        return 0;
-    }
-
-    public final int k0(r1a r1aVar) {
-        int M;
-        int r;
-        Rect rect = this.b;
-        boolean z = this.f0;
-        s1a s1aVar = this.a;
-        if (z) {
-            M = (((s1aVar.C + s1aVar.T) - s1aVar.S) - r1aVar.r()) / 2;
-            r = rect.left;
-        } else if (!s1aVar.H()) {
-            return 0;
-        } else {
-            M = (((s1aVar.C + s1aVar.T) - cn.M(14.0f)) - rect.right) - rect.left;
-            r = r1aVar.r();
-        }
-        return M - r;
-    }
-
-    @Override
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        o0a.m(spannableStringBuilder, null, this.e0);
-    }
-
-    @Override
-    public final boolean v(CharacterStyle characterStyle, int i, g0a g0aVar) {
-        r1a r1aVar = this.c0;
-        boolean o = r1aVar.o(characterStyle, g0aVar);
-        Rect rect = this.b;
-        if (o) {
-            g0aVar.e = (k0(r1aVar) + rect.left) - r1aVar.f;
-            g0aVar.f = i + rect.top;
-            return true;
-        }
-        r1a r1aVar2 = this.d0;
-        if (r1aVar2 != null && r1aVar2.o(characterStyle, g0aVar)) {
-            g0aVar.e = (k0(r1aVar2) + rect.left) - r1aVar2.f;
-            int i2 = i + rect.top;
-            g0aVar.f = j0() + r1aVar.b.getHeight() + i2;
+    public final boolean Q() {
+        if (this.g0 != null) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final boolean w() {
-        return this.f0;
+    public final void U() {
+        j1a[] j1aVarArr;
+        for (j1a j1aVar : this.c0) {
+            j1aVar.a.k(this.b0);
+        }
+    }
+
+    @Override
+    public final void W() {
+        j1a[] j1aVarArr;
+        for (j1a j1aVar : this.c0) {
+            j1aVar.a.h(this.b0);
+        }
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.b0;
+        if (view == null) {
+            return false;
+        }
+        return this.h0.a(view, motionEvent);
+    }
+
+    public final j1a j0(float f, float f2) {
+        int c;
+        int i;
+        n0();
+        j1a[] j1aVarArr = this.c0;
+        if (j1aVarArr.length == 0) {
+            c = an.M(this.a.M + 18);
+        } else {
+            c = j1aVarArr[0].c();
+        }
+        float J = (J() - c) / 2.0f;
+        if (f2 >= J && f2 <= J + c) {
+            for (j1a j1aVar : j1aVarArr) {
+                if (f >= j1aVar.d && f <= i + j1aVar.e) {
+                    return j1aVar;
+                }
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final int k0() {
+        j1a[] j1aVarArr = this.c0;
+        int length = j1aVarArr.length;
+        if (length == 0) {
+            return 0;
+        }
+        int M = (length - 1) * an.M(7.0f);
+        for (j1a j1aVar : j1aVarArr) {
+            M += j1aVar.h();
+        }
+        return Math.min(this.c, M);
+    }
+
+    public final void l0(int i) {
+        int i2;
+        boolean z;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        this.e0 = i;
+        j1a[] j1aVarArr = this.c0;
+        int length = j1aVarArr.length;
+        if (length != 0) {
+            int M = an.M(7.0f);
+            int i7 = (length - 1) * M;
+            int max = Math.max(0, i - i7);
+            int i8 = 0;
+            for (j1a j1aVar : j1aVarArr) {
+                int h = j1aVar.h();
+                j1aVar.e = h;
+                i8 += h;
+            }
+            int i9 = this.d0;
+            if (i8 > max) {
+                int i10 = 0;
+                for (j1a j1aVar2 : j1aVarArr) {
+                    i10 += j1aVar2.e - j1aVar2.e();
+                }
+                if (i10 <= 0) {
+                    for (j1a j1aVar3 : j1aVarArr) {
+                        j1aVar3.e = j1aVar3.e();
+                    }
+                } else {
+                    int min = Math.min(i8 - max, i10);
+                    int i11 = 0;
+                    int i12 = 0;
+                    while (i11 < j1aVarArr.length) {
+                        j1a j1aVar4 = j1aVarArr[i11];
+                        int e = j1aVar4.e - j1aVar4.e();
+                        if (i11 == j1aVarArr.length - 1) {
+                            i6 = min - i12;
+                            i5 = i11;
+                        } else {
+                            i5 = i11;
+                            i6 = (int) ((min * e) / i10);
+                        }
+                        int min2 = Math.min(i6, e);
+                        j1aVar4.e -= min2;
+                        i12 += min2;
+                        i11 = i5 + 1;
+                    }
+                }
+            } else if (i9 == 4) {
+                boolean[] zArr = new boolean[j1aVarArr.length];
+                int length2 = j1aVarArr.length;
+                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
+                    int i13 = max / length2;
+                    z = false;
+                    for (int i14 = 0; i14 < j1aVarArr.length; i14++) {
+                        if (!zArr[i14] && (i3 = j1aVarArr[i14].e) > i13) {
+                            zArr[i14] = true;
+                            max -= i3;
+                            length2--;
+                            z = true;
+                        }
+                    }
+                }
+                if (length2 > 0) {
+                    int i15 = max / length2;
+                    int i16 = max - (length2 * i15);
+                    for (int i17 = 0; i17 < j1aVarArr.length; i17++) {
+                        if (!zArr[i17]) {
+                            j1a j1aVar5 = j1aVarArr[i17];
+                            int i18 = i16 - 1;
+                            if (i16 > 0) {
+                                i2 = 1;
+                            } else {
+                                i2 = 0;
+                            }
+                            j1aVar5.e = i2 + i15;
+                            i16 = i18;
+                        }
+                    }
+                }
+            }
+            for (j1a j1aVar6 : j1aVarArr) {
+                i7 += j1aVar6.e;
+            }
+            int F = g19.F(i9);
+            if (F != 1) {
+                if (F != 2) {
+                    i4 = 0;
+                } else {
+                    i4 = (i - i7) / 2;
+                }
+            } else {
+                i4 = i - i7;
+            }
+            for (j1a j1aVar7 : j1aVarArr) {
+                j1aVar7.d = i4;
+                i4 += j1aVar7.e + M;
+            }
+        }
+    }
+
+    public final void m0(j1a j1aVar) {
+        j1a j1aVar2 = this.f0;
+        if (j1aVar2 != j1aVar) {
+            if (j1aVar2 != null) {
+                j1aVar2.m(false);
+            }
+            this.f0 = j1aVar;
+            if (j1aVar != null) {
+                j1aVar.m(true);
+            }
+        }
+    }
+
+    public final void n0() {
+        m2a m2aVar = this.a;
+        int i = m2aVar.C;
+        int i2 = m2aVar.S;
+        Rect rect = this.b;
+        int max = Math.max(0, ((((i + i2) + m2aVar.T) - (i2 << 1)) - rect.left) - rect.right);
+        if (this.e0 != max) {
+            l0(max);
+        }
+    }
+
+    @Override
+    public final void r(Canvas canvas) {
+        j1a[] j1aVarArr;
+        n0();
+        for (j1a j1aVar : this.c0) {
+            canvas.save();
+            canvas.translate(j1aVar.d, Math.round((J() - j1aVar.c()) / 2.0f));
+            j1aVar.a(canvas);
+            canvas.restore();
+        }
     }
 }

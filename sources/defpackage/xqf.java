@@ -1,28 +1,50 @@
 package defpackage;
+public final class xqf extends crf {
+    public final transient int c;
+    public final transient int d;
+    public final crf e;
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class xqf {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
-        }
-        return null;
+    public xqf(crf crfVar, int i, int i2) {
+        this.e = crfVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int g() {
+        return this.e.h() + this.c + this.d;
     }
 
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final Object get(int i) {
+        bdh.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int h() {
+        return this.e.h() + this.c;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.e.m();
+    }
+
+    @Override
+    public final crf subList(int i, int i2) {
+        bdh.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

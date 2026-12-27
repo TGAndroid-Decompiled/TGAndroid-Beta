@@ -1,121 +1,94 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
+import android.content.Context;
 import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
-public final class isb extends na {
-    public byte c;
-    public BitmapDrawable d;
-    public CharSequence e;
-    public CharSequence f;
-    public TLRPC.User g;
-    public TLRPC.Chat h;
-    public byte i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public int o;
-    public int p;
-    public byte q;
+public final class isb extends kce {
+    public static final int b = 0;
 
-    public isb(int i, boolean z) {
-        super(i, z);
-        this.p = -1;
+    static {
+        kce.h(new kce());
     }
 
-    public static isb b(String str, CharSequence charSequence, int i) {
-        isb isbVar = new isb(9, false);
-        isbVar.e = str;
-        isbVar.f = charSequence;
-        isbVar.q = i;
-        return isbVar;
-    }
-
-    public static isb c() {
-        return new isb(0, false);
-    }
-
-    public static isb d() {
-        isb isbVar = new isb(-1, false);
-        isbVar.o = -1;
-        return isbVar;
-    }
-
-    public static isb e() {
-        return new isb(1, false);
-    }
-
-    public static isb f() {
-        return new isb(2, false);
-    }
-
-    public static isb g(CharSequence charSequence) {
-        isb isbVar = new isb(6, false);
-        isbVar.e = charSequence;
-        return isbVar;
-    }
-
-    public static isb h(int i, int i2, boolean z) {
-        isb isbVar = new isb(3, false);
-        isbVar.i = i;
-        isbVar.k = z;
-        isbVar.j = i2;
-        return isbVar;
-    }
-
-    public static isb i(TLRPC.User user, boolean z, boolean z2) {
-        isb isbVar = new isb(3, true);
-        isbVar.g = user;
-        isbVar.k = z;
-        isbVar.l = z2;
-        return isbVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && isb.class == obj.getClass()) {
-                isb isbVar = (isb) obj;
-                int i = this.a;
-                if (i == isbVar.a) {
-                    if (i != -1 || (this.o == isbVar.o && this.p == isbVar.p)) {
-                        if (i != 3 || (this.g == isbVar.g && this.h == isbVar.h && this.i == isbVar.i && this.j == isbVar.j && this.k == isbVar.k && this.m == isbVar.m && this.n == isbVar.n)) {
-                            if (i != 0 || this.c == isbVar.c) {
-                                if (i != 2 || TextUtils.equals(this.e, isbVar.e)) {
-                                    if (this.a != 8 || TextUtils.equals(this.e, isbVar.e)) {
-                                        int i2 = this.a;
-                                        if ((i2 != 4 && i2 != 11) || (TextUtils.equals(this.e, isbVar.e) && TextUtils.equals(this.f, isbVar.f))) {
-                                            if (this.a != 6 || (TextUtils.equals(this.e, isbVar.e) && this.c == isbVar.c)) {
-                                                if (this.a != 7 || (this.c == isbVar.c && TextUtils.equals(this.e, isbVar.e) && this.k == isbVar.k)) {
-                                                    if (this.a != 9 || (this.q == isbVar.q && this.d == isbVar.d && TextUtils.equals(this.e, isbVar.e) && TextUtils.equals(this.f, isbVar.f))) {
-                                                        if (this.a != 10 || this.q == isbVar.q) {
-                                                            return true;
-                                                        }
-                                                        return false;
-                                                    }
-                                                    return false;
-                                                }
-                                                return false;
-                                            }
-                                            return false;
-                                        }
-                                        return false;
-                                    }
-                                    return false;
-                                }
-                                return false;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        TLRPC.WebPage webPage;
+        boolean z2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        String str;
+        jsb jsbVar = (jsb) view;
+        Object obj = lceVar.H;
+        if (obj instanceof TLRPC.WebPage) {
+            webPage = (TLRPC.WebPage) obj;
+        } else {
+            webPage = null;
         }
-        return true;
+        View.OnClickListener onClickListener = lceVar.E;
+        ip ipVar = jsbVar.e;
+        ImageView imageView = jsbVar.b;
+        ImageView imageView2 = jsbVar.c;
+        if (webPage != null && !(webPage instanceof TLRPC.TL_webPagePending)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        float f5 = 0.0f;
+        float f6 = 1.0f;
+        if (z2) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        imageView.setAlpha(f);
+        if (z2) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.4f;
+        }
+        imageView.setScaleX(f2);
+        if (z2) {
+            f3 = 1.0f;
+        } else {
+            f3 = 0.4f;
+        }
+        imageView.setScaleY(f3);
+        if (!z2) {
+            f5 = 1.0f;
+        }
+        imageView2.setAlpha(f5);
+        if (z2) {
+            f4 = 0.4f;
+        } else {
+            f4 = 1.0f;
+        }
+        imageView2.setScaleX(f4);
+        if (z2) {
+            f6 = 0.4f;
+        }
+        imageView2.setScaleY(f6);
+        ip ipVar2 = jsbVar.d;
+        if (z2) {
+            if (TextUtils.isEmpty(webPage.site_name)) {
+                str = webPage.title;
+            } else {
+                str = webPage.site_name;
+            }
+            ipVar2.c(str, false, true);
+            ipVar.c(webPage.description, false, true);
+        } else {
+            ipVar2.c(jsbVar.h, false, true);
+            ipVar.c(jsbVar.n, false, true);
+        }
+        jsbVar.f.setOnClickListener(onClickListener);
+    }
+
+    @Override
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new jsb(context);
     }
 }

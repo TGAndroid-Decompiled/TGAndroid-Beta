@@ -1,8 +1,10 @@
 package defpackage;
 
-import android.media.MediaRouter2;
-public abstract class e0c {
-    public static boolean a(MediaRouter2 mediaRouter2) {
-        return mediaRouter2.showSystemOutputSwitcher();
+import android.graphics.RectF;
+public final class e0c {
+    public final RectF a;
+
+    public e0c(RectF rectF) {
+        this.a = rectF;
     }
 }

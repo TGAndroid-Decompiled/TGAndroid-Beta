@@ -1,16 +1,8 @@
 package defpackage;
-
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
 public interface l95 {
-    s95 B(int i, int i2, int i3);
+    void C();
 
-    EGLSurface D(EGLContext eGLContext, EGLDisplay eGLDisplay);
+    void M(o95 o95Var);
 
-    void N(EGLDisplay eGLDisplay);
-
-    EGLContext n(EGLDisplay eGLDisplay, int i, int[] iArr);
-
-    EGLSurface s(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
+    void N0();
 }

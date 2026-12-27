@@ -1,53 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class a02 extends m22 {
-    public final Rect J;
-    public final ChatActivityEnterView K;
+public final class a02 extends bne {
+    public long n0;
+    public final ChatActivityEnterView o0;
 
-    public a02(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.K = chatActivityEnterView;
-        this.J = new Rect();
+    public a02(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.o0 = chatActivityEnterView;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable;
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.K;
-        if (chatActivityEnterView.l0()) {
-            if (chatActivityEnterView.s1 == null) {
-                Drawable mutate = getResources().getDrawable(2131231510).mutate();
-                chatActivityEnterView.s1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.o0;
+        boolean o3 = chatActivityEnterView.o3();
+        this.a0 = o3;
+        if (o3) {
+            this.b0 = chatActivityEnterView.G2;
+            if (getVideoLength() > 1000) {
+                setMinProgressDiff(1000.0f / ((float) getVideoLength()));
             }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = cn.M(12.0f);
-            chatActivityEnterView.s1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.s1.draw(canvas);
-        } else if (chatActivityEnterView.e1) {
-            int measuredWidth2 = getMeasuredWidth();
-            int measuredHeight2 = getMeasuredHeight();
-            Rect rect = this.J;
-            rect.set(0, 0, measuredWidth2, measuredHeight2);
-            rect.inset(cn.M(7.5f), cn.M(7.5f));
-            if (getCurrentState() == k22.b) {
-                drawable = chatActivityEnterView.F4;
-            } else {
-                drawable = chatActivityEnterView.E4;
-            }
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
+        }
+        if (!this.a0) {
+            this.n0 = 0L;
+            super.onDraw(canvas);
+            return;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (this.n0 == 0 || getAlpha() <= 0.0f) {
+            this.n0 = uptimeMillis;
+        }
+        float interpolation = d93.g.getInterpolation(Utilities.i(((float) (uptimeMillis - this.n0)) / 180.0f, 1.0f, 0.0f));
+        if (interpolation < 1.0f) {
+            canvas2 = canvas;
+            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
         } else {
-            super.draw(canvas);
+            canvas2 = canvas;
+            i = -1;
+        }
+        super.onDraw(canvas2);
+        chatActivityEnterView.B0(canvas2, this);
+        if (i >= 0) {
+            canvas2.restoreToCount(i);
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (i != 0) {
+            this.n0 = 0L;
         }
     }
 }

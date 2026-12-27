@@ -1,54 +1,28 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class l5c extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+public final class l5c extends TLObject {
+    public TL_stories.MediaAreaCoordinates coordinates;
+    public String nft_address;
 
-    private l5c() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
+    @Override
+    public final String getName() {
+        return "inputWalletCardSticker";
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        ArrayList arrayList = d;
-        if (arrayList != null && arrayList.size() > 0) {
-            rectF = (RectF) d.remove(0);
-        } else {
-            rectF = new RectF();
-        }
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.coordinates = TL_stories.MediaAreaCoordinates.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.nft_address = inputSerializedData.readString(z);
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
-        }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
-    }
-
-    public l5c(int i) {
-        this();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1474250151);
+        this.coordinates.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.nft_address);
     }
 }

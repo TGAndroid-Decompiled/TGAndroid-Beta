@@ -1,50 +1,36 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class l7d implements RequestDelegate {
-    public final byte a;
-    public final VoIPService b;
+public final class l7d extends TLMethod {
+    public TLRPC.InputPeer peer;
 
-    public l7d(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1753266509 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.chats = new ArrayList<>();
+            tLObject2.users = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (omc) TLObject.TLdeserialize("messages.peerSettings", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                return;
-            case 1:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                return;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                return;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                return;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                return;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                return;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                return;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
-                return;
-            default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
-                return;
-        }
+    public final String getName() {
+        return "messages.getPeerSettings";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-270948702);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

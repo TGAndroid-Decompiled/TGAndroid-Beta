@@ -1,355 +1,224 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.view.ActionProvider;
-import android.view.CollapsibleActionView;
-import android.view.ContextMenu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-import java.lang.reflect.Method;
-public final class jf7 extends zq implements MenuItem {
-    public final wyb c;
-    public Method d;
+import android.os.SystemClock;
+import android.view.animation.DecelerateInterpolator;
+public class jf7 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public boolean c;
+    public long d;
+    public float e;
+    public float f;
+    public int g;
+    public boolean h;
+    public final DecelerateInterpolator i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public boolean n;
+    public int o;
 
-    public jf7(Context context, wyb wybVar) {
-        super(context);
-        if (wybVar != null) {
-            this.c = wybVar;
+    public jf7() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.h = true;
+        this.i = new DecelerateInterpolator();
+        this.o = 255;
+        paint.setStrokeWidth(an.M(2.0f));
+        paint2.setStrokeWidth(an.p * 1.66f);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStyle(Paint.Style.STROKE);
+        this.m = 1.0f;
+    }
+
+    public final void a(boolean z, float f) {
+        this.d = 0L;
+        float f2 = this.f;
+        if (f2 == 1.0f) {
+            this.c = true;
+        } else if (f2 == 0.0f) {
+            this.c = false;
+        }
+        this.d = 0L;
+        if (z) {
+            if (f2 < f) {
+                this.g = (int) (f2 * 200.0f);
+            } else {
+                this.g = (int) ((1.0f - f2) * 200.0f);
+            }
+            this.d = SystemClock.elapsedRealtime();
+            this.e = f;
         } else {
-            to6.k("Wrapped Object can not be null.");
-            throw null;
+            this.f = f;
+            this.e = f;
         }
+        invalidateSelf();
     }
 
     @Override
-    public final boolean collapseActionView() {
-        return this.c.collapseActionView();
-    }
-
-    @Override
-    public final boolean expandActionView() {
-        return this.c.expandActionView();
-    }
-
-    @Override
-    public final ActionProvider getActionProvider() {
-        gf7 b = this.c.b();
-        if (b instanceof gf7) {
-            return b.a;
+    public final void draw(Canvas canvas) {
+        int i;
+        float abs;
+        float M;
+        float abs2;
+        float abs3;
+        int i2;
+        float f;
+        float f2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.d;
+        long j2 = elapsedRealtime - j;
+        float f3 = this.f;
+        float f4 = this.e;
+        if (f3 != f4) {
+            if (j != 0) {
+                int i3 = (int) (this.g + j2);
+                this.g = i3;
+                if (i3 >= 200) {
+                    this.f = f4;
+                } else {
+                    int i4 = (f3 > f4 ? 1 : (f3 == f4 ? 0 : -1));
+                    DecelerateInterpolator decelerateInterpolator = this.i;
+                    float f5 = i3 / 200.0f;
+                    if (i4 < 0) {
+                        this.f = decelerateInterpolator.getInterpolation(f5) * this.e;
+                    } else {
+                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f5);
+                    }
+                }
+            }
+            invalidateSelf();
         }
-        return null;
-    }
-
-    @Override
-    public final View getActionView() {
-        View actionView = this.c.getActionView();
-        if (actionView instanceof hf7) {
-            return (View) ((hf7) actionView).a;
+        float f6 = this.m;
+        if (f6 < 1.0f) {
+            float f7 = (((float) j2) / 200.0f) + f6;
+            this.m = f7;
+            if (f7 > 1.0f) {
+                this.m = 1.0f;
+            }
+            invalidateSelf();
         }
-        return actionView;
-    }
-
-    @Override
-    public final int getAlphabeticModifiers() {
-        return this.c.getAlphabeticModifiers();
-    }
-
-    @Override
-    public final char getAlphabeticShortcut() {
-        return this.c.getAlphabeticShortcut();
-    }
-
-    @Override
-    public final CharSequence getContentDescription() {
-        return this.c.getContentDescription();
-    }
-
-    @Override
-    public final int getGroupId() {
-        return this.c.getGroupId();
-    }
-
-    @Override
-    public final Drawable getIcon() {
-        return this.c.getIcon();
-    }
-
-    @Override
-    public final ColorStateList getIconTintList() {
-        return this.c.getIconTintList();
-    }
-
-    @Override
-    public final PorterDuff.Mode getIconTintMode() {
-        return this.c.getIconTintMode();
-    }
-
-    @Override
-    public final Intent getIntent() {
-        return this.c.getIntent();
-    }
-
-    @Override
-    public final int getItemId() {
-        return this.c.getItemId();
-    }
-
-    @Override
-    public final ContextMenu.ContextMenuInfo getMenuInfo() {
-        return this.c.getMenuInfo();
-    }
-
-    @Override
-    public final int getNumericModifiers() {
-        return this.c.getNumericModifiers();
-    }
-
-    @Override
-    public final char getNumericShortcut() {
-        return this.c.getNumericShortcut();
-    }
-
-    @Override
-    public final int getOrder() {
-        return this.c.getOrder();
-    }
-
-    @Override
-    public final SubMenu getSubMenu() {
-        return this.c.getSubMenu();
-    }
-
-    @Override
-    public final CharSequence getTitle() {
-        return this.c.getTitle();
-    }
-
-    @Override
-    public final CharSequence getTitleCondensed() {
-        return this.c.getTitleCondensed();
-    }
-
-    @Override
-    public final CharSequence getTooltipText() {
-        return this.c.getTooltipText();
-    }
-
-    @Override
-    public final boolean hasSubMenu() {
-        return this.c.hasSubMenu();
-    }
-
-    @Override
-    public final boolean isActionViewExpanded() {
-        return this.c.isActionViewExpanded();
-    }
-
-    @Override
-    public final boolean isCheckable() {
-        return this.c.isCheckable();
-    }
-
-    @Override
-    public final boolean isChecked() {
-        return this.c.isChecked();
-    }
-
-    @Override
-    public final boolean isEnabled() {
-        return this.c.isEnabled();
-    }
-
-    @Override
-    public final boolean isVisible() {
-        return this.c.isVisible();
-    }
-
-    @Override
-    public final MenuItem setActionProvider(ActionProvider actionProvider) {
-        gf7 gf7Var = new gf7(this, actionProvider);
-        if (actionProvider == null) {
-            gf7Var = null;
+        this.d = elapsedRealtime;
+        canvas.save();
+        canvas.translate(((an.M(24.0f) / 2) - an.M(9.0f)) - (an.M(1.0f) * this.f), an.M(24.0f) / 2);
+        int i5 = this.j;
+        if (i5 == 0) {
+            i5 = ord.v0(null, ord.p8, false);
         }
-        this.c.a(gf7Var);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setActionView(int i) {
-        wyb wybVar = this.c;
-        wybVar.setActionView(i);
-        View actionView = wybVar.getActionView();
-        if (actionView instanceof CollapsibleActionView) {
-            wybVar.setActionView(new hf7(actionView));
+        int i6 = this.k;
+        if (i6 == 0) {
+            i6 = ord.v0(null, ord.m8, false);
         }
-        return this;
-    }
-
-    @Override
-    public final MenuItem setAlphabeticShortcut(char c) {
-        this.c.setAlphabeticShortcut(c);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setCheckable(boolean z) {
-        this.c.setCheckable(z);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setChecked(boolean z) {
-        this.c.setChecked(z);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setContentDescription(CharSequence charSequence) {
-        this.c.setContentDescription(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setEnabled(boolean z) {
-        this.c.setEnabled(z);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIcon(Drawable drawable) {
-        this.c.setIcon(drawable);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIconTintList(ColorStateList colorStateList) {
-        this.c.setIconTintList(colorStateList);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
-        this.c.setIconTintMode(mode);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIntent(Intent intent) {
-        this.c.setIntent(intent);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setNumericShortcut(char c) {
-        this.c.setNumericShortcut(c);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
-        if7 if7Var;
-        if (onActionExpandListener != null) {
-            if7Var = new if7(this, onActionExpandListener);
+        boolean z = this.h;
+        float f8 = this.f;
+        boolean z2 = this.c;
+        Paint paint = this.a;
+        if (z) {
+            if (z2) {
+                i2 = -180;
+            } else {
+                i2 = 180;
+            }
+            canvas.rotate(f8 * i2, an.M(9.0f), 0.0f);
+            paint.setColor(i5);
+            paint.setAlpha(this.o);
+            if (this.l) {
+                f = kl4.z(1.0f, this.f, paint.getStrokeWidth() / 2.0f, an.M(0.5f) * this.f);
+            } else {
+                f = 0.0f;
+            }
+            float M2 = (an.M(18.0f) - (an.M(3.0f) * this.f)) - 0.0f;
+            if (this.l) {
+                f2 = (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f);
+            } else {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(f, 0.0f, M2 - f2, 0.0f, paint);
+            abs = ((1.0f - Math.abs(this.f)) * an.M(5.0f)) - (Math.abs(this.f) * an.M(0.5f));
+            M = an.M(18.0f) - (Math.abs(this.f) * an.M(2.5f));
+            abs2 = (Math.abs(this.f) * an.M(2.0f)) + an.M(5.0f);
+            abs3 = Math.abs(this.f) * an.M(7.5f);
+            if (this.l) {
+                abs3 = kl4.z(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
+                float M3 = (an.M(0.5f) * this.f) + abs;
+                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (an.M(0.5f) * this.f);
+                abs2 -= an.M(0.25f) * this.f;
+                abs = (an.M(0.25f) * this.f) + M3;
+            }
         } else {
-            if7Var = null;
+            if (z2) {
+                i = -225;
+            } else {
+                i = 135;
+            }
+            canvas.rotate(f8 * i, an.M(9.0f), 0.0f);
+            if (this.n) {
+                paint.setColor(i5);
+                paint.setAlpha(this.o);
+                canvas.drawLine((an.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * an.O(2.0f)), 0.0f, ((an.M(17.0f) * this.f) + ((1.0f - this.f) * an.O(16.0f))) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * an.O(5.0f)) - (Math.abs(this.f) * an.O(0.5f));
+                M = (Math.abs(this.f) * an.O(9.0f)) + ((1.0f - Math.abs(this.f)) * an.O(16.0f));
+                abs2 = (Math.abs(this.f) * an.O(3.0f)) + an.O(5.0f);
+                abs3 = (Math.abs(this.f) * an.O(7.0f)) + an.O(2.0f);
+            } else {
+                int v0 = ord.v0(null, ord.s8, false);
+                an.U0(this.f, 1.0f, i6, ord.v0(null, ord.q8, false));
+                paint.setColor(an.U0(this.f, 1.0f, i5, v0));
+                paint.setAlpha(this.o);
+                canvas.drawLine(this.f * an.M(1.0f), 0.0f, (an.M(18.0f) - (an.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * an.M(5.0f)) - (Math.abs(this.f) * an.M(0.5f));
+                M = an.M(18.0f) - (Math.abs(this.f) * an.M(9.0f));
+                abs2 = (Math.abs(this.f) * an.M(3.0f)) + an.M(5.0f);
+                abs3 = Math.abs(this.f) * an.M(9.0f);
+            }
         }
-        this.c.setOnActionExpandListener(if7Var);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        tyb tybVar;
-        if (onMenuItemClickListener != null) {
-            tybVar = new tyb(this, onMenuItemClickListener);
+        float f9 = abs3;
+        float f10 = abs2;
+        float f11 = abs;
+        float f12 = M;
+        if (this.n) {
+            canvas.drawLine(f9, -f10, f12, -f11, paint);
+            canvas.drawLine(f9, f10, f12, f11, paint);
         } else {
-            tybVar = null;
+            canvas.drawLine(f9, -f10, f12 - 0.0f, -f11, paint);
+            canvas.drawLine(f9, f10, f12, f11, paint);
         }
-        this.c.setOnMenuItemClickListener(tybVar);
-        return this;
+        canvas.restore();
     }
 
     @Override
-    public final MenuItem setShortcut(char c, char c2) {
-        this.c.setShortcut(c, c2);
-        return this;
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
     }
 
     @Override
-    public final void setShowAsAction(int i) {
-        this.c.setShowAsAction(i);
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
     }
 
     @Override
-    public final MenuItem setShowAsActionFlags(int i) {
-        this.c.setShowAsActionFlags(i);
-        return this;
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final MenuItem setTitle(CharSequence charSequence) {
-        this.c.setTitle(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitleCondensed(CharSequence charSequence) {
-        this.c.setTitleCondensed(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTooltipText(CharSequence charSequence) {
-        this.c.setTooltipText(charSequence);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setVisible(boolean z) {
-        return this.c.setVisible(z);
-    }
-
-    @Override
-    public final MenuItem setAlphabeticShortcut(char c, int i) {
-        this.c.setAlphabeticShortcut(c, i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setIcon(int i) {
-        this.c.setIcon(i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setNumericShortcut(char c, int i) {
-        this.c.setNumericShortcut(c, i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
-        this.c.setShortcut(c, c2, i, i2);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setTitle(int i) {
-        this.c.setTitle(i);
-        return this;
-    }
-
-    @Override
-    public final MenuItem setActionView(View view) {
-        if (view instanceof CollapsibleActionView) {
-            view = new hf7(view);
+    public final void setAlpha(int i) {
+        if (this.o != i) {
+            this.o = i;
+            this.a.setAlpha(i);
+            this.b.setAlpha(i);
+            invalidateSelf();
         }
-        this.c.setActionView(view);
-        return this;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

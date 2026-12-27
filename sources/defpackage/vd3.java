@@ -1,54 +1,62 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class vd3 extends na {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final CharSequence f;
-    public final String g;
-    public final int h;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class vd3 extends View implements hrd {
+    Path a;
+    public Paint b;
+    public boolean c;
 
-    public vd3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
-        super(2, false);
-        this.h = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = charSequence;
-        this.g = str;
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        requestLayout();
     }
 
-    public static vd3 b(CharSequence charSequence, String str) {
-        return new vd3(-1, 0, 0, 0, charSequence, str);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.drawPath(this.a, this.b);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vd3)) {
-            return false;
-        }
-        vd3 vd3Var = (vd3) obj;
-        CharSequence charSequence = vd3Var.f;
-        int i = vd3Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        CharSequence charSequence2 = this.f;
-        if (i2 != 1 && i2 != 4 && i2 != 3 && i2 != 5) {
-            if (i2 != 2) {
-                return true;
-            }
-            if (vd3Var.h != this.h || !TextUtils.equals(charSequence2, charSequence) || vd3Var.d != this.d || vd3Var.e != this.e || vd3Var.c != this.c) {
-                return false;
-            }
-            return true;
-        }
-        return TextUtils.equals(charSequence2, charSequence);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(13.0f), 1073741824));
+        setTop(this.c);
     }
 
-    public vd3(int i, String str) {
-        super(i, false);
-        this.f = str;
+    public void setTop(boolean z) {
+        this.a.rewind();
+        this.c = z;
+        if (z) {
+            float M = an.M(14.0f);
+            RectF rectF = an.P;
+            rectF.set(0.0f, an.M(4.0f), getMeasuredWidth(), an.M(4.0f) + (getMeasuredHeight() << 1));
+            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+            return;
+        }
+        float M2 = an.M(8.0f);
+        RectF rectF2 = an.P;
+        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - an.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - an.M(4.0f));
+        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.setColor(ord.v0(null, ord.X5, false));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

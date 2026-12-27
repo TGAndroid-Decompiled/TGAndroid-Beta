@@ -1,26 +1,11 @@
 package defpackage;
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
-public final class yy7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final u03 a;
-
-    public yy7(u03 u03Var) {
-        this.a = u03Var;
-    }
-
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        boolean z;
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        int i = 5;
-        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
-            z = false;
-        } else {
-            z = true;
+import androidx.core.widget.NestedScrollView;
+public abstract class yy7 {
+    public static void a(NestedScrollView nestedScrollView, float f) {
+        try {
+            nestedScrollView.setFrameContentVelocity(f);
+        } catch (LinkageError unused) {
         }
-        if (z) {
-            i = 10;
-        }
-        this.a.i(i);
     }
 }

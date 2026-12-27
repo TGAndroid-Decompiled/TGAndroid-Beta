@@ -1,20 +1,20 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class ac6 implements y15, Serializable {
-    public final byte a;
+import java.util.Arrays;
+public final class ac6 {
+    public static final ac6 a = new Object();
 
-    public ac6(int i) {
-        this.a = i;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if ((obj instanceof ac6) && a3h.a(null, null) && a3h.a(null, null)) {
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        ip9.a.getClass();
-        return jp9.a(this);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, null});
     }
 }

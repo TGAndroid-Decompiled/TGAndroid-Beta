@@ -1,38 +1,36 @@
 package defpackage;
-
-import java.util.Map;
 public final class gc4 {
-    public final String a;
-    public final long b;
-    public final Map c;
+    public final double a;
+    public final fc4 b = new fc4(9.0d);
+    public final fc4 c = new fc4(3.0d);
+    public final fc4 d = new fc4(9.0d);
 
-    public gc4(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
+    public gc4(double d) {
+        this.a = d;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof gc4) {
-                gc4 gc4Var = (gc4) obj;
-                if (!this.a.equals(gc4Var.a) || this.b != gc4Var.b || !n46.a(this.c, gc4Var.c)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    public final double a() {
+        fc4 fc4Var = this.c;
+        if (fc4Var.c >= 0.001d) {
+            return Math.min(fc4Var.a(), this.b.a());
         }
-        return true;
+        return this.a;
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
+    public final double b() {
+        fc4 fc4Var = this.d;
+        if (fc4Var.c >= 0.001d) {
+            return fc4Var.a();
+        }
+        return 100.0d;
     }
 
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
+        }
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

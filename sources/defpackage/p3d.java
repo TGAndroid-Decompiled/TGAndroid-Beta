@@ -1,8 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class p3d {
-    public n3d b;
-    public final ArrayList a = new ArrayList();
-    public final o3d c = new Object();
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class p3d extends TLMethod {
+    public String import_head;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (1578088377 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (imc) TLObject.TLdeserialize("messages.historyImportParsed", tLObject, inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.checkHistoryImport";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1140726259);
+        outputSerializedData.writeString(this.import_head);
+    }
 }

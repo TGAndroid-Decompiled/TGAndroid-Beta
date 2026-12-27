@@ -1,65 +1,91 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class f13 implements View.OnClickListener {
-    public final ArrayList a;
-    public final boolean b;
-    public final j13 c;
+public interface f13 {
+    void A(Object obj, Object obj2, boolean z, int i, int i2);
 
-    public f13(j13 j13Var, ArrayList arrayList, boolean z) {
-        this.c = j13Var;
-        this.a = arrayList;
-        this.b = z;
-    }
+    void B(String str);
 
-    @Override
-    public final void onClick(View view) {
-        n13 n13Var = this.c.a;
-        if (n13Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() != 0 && ((Integer) arrayList.get(intValue)).intValue() != 6) {
-                if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                    l13 l13Var = n13Var.l;
-                    if (l13Var != null) {
-                        l13Var.T(n13Var.a0, n13Var.i);
-                    }
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                    i57.e0(n13Var.r).d(2, n13Var.b0, n13Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                    TLRPC.Document document = n13Var.W;
-                    Object obj = n13Var.b0;
-                    String str = n13Var.Y;
-                    l13 l13Var2 = n13Var.l;
-                    if (l13Var2 == null) {
-                        return;
-                    }
-                    el.J(n13Var.w, l13Var2.a(), new ov((Object) l13Var2, (Object) document, obj, str, (byte) 8));
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                    i57.e0(n13Var.r).d(0, n13Var.b0, n13Var.W, (int) (System.currentTimeMillis() / 1000), true);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                    n13Var.l.O(n13Var.X);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                    n13Var.l.r(n13Var.W);
-                } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                    n13Var.l.H(n13Var.W);
-                }
-            } else {
-                l13 l13Var3 = n13Var.l;
-                if (l13Var3 != null) {
-                    TLRPC.Document document2 = n13Var.W;
-                    String str2 = n13Var.Y;
-                    boolean z = true;
-                    Object obj2 = n13Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
-                    }
-                    l13Var3.p(document2, str2, obj2, z, 0, 0);
-                }
-            }
-            n13Var.d();
-        }
-    }
+    vh7 D();
+
+    boolean E();
+
+    void F(TLRPC.Document document);
+
+    boolean G();
+
+    boolean H(TLRPC.Document document);
+
+    void I(TLRPC.Document document);
+
+    String J(boolean z);
+
+    void K(TLRPC.Document document);
+
+    boolean L();
+
+    y66 N(ViewGroup viewGroup);
+
+    void O(ppa ppaVar);
+
+    void P(Object obj, Object obj2);
+
+    boolean Q();
+
+    void R();
+
+    void T();
+
+    void U(TLRPC.InputStickerSet inputStickerSet, boolean z);
+
+    boolean V(TLRPC.Document document);
+
+    void W(String str);
+
+    Boolean X(TLRPC.Document document);
+
+    boolean Z();
+
+    long a();
+
+    boolean b();
+
+    boolean d();
+
+    TLRPC.TL_messageMediaPoll e();
+
+    boolean f(TLRPC.Document document);
+
+    boolean g();
+
+    TLRPC.PollAnswer h();
+
+    boolean k();
+
+    boolean m();
+
+    boolean n(int i);
+
+    void o(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
+
+    void p(String str);
+
+    void q(CharSequence charSequence, String str, pw1 pw1Var);
+
+    void r(TLRPC.Document document);
+
+    boolean s();
+
+    void u(TLRPC.Document document);
+
+    void v();
+
+    void w();
+
+    void x(TLRPC.Document document);
+
+    void y(TLRPC.StickerSet stickerSet, String str);
+
+    boolean z();
 }

@@ -1,132 +1,48 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import org.telegram.messenger.NotificationRepeat;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.LaunchActivity;
-public final class az0 implements Runnable {
-    public final byte a;
-    public final int b;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.a;
+public final class az0 implements ValueAnimator.AnimatorUpdateListener {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final nz0 f;
 
-    public az0(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public az0(nz0 nz0Var, boolean z, float f, float f2, float f3, float f4) {
+        this.f = nz0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
     @Override
-    public final void run() {
-        File R0;
-        mnd mndVar;
-        byte b = this.a;
-        boolean z = true;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                i57.e0(i).I0(false, true, null);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onUpdate$13(i);
-                return;
-            case 2:
-                ConnectionsManager.lambda$onSessionCreated$14(i);
-                return;
-            case 3:
-                ConnectionsManager.lambda$onLogout$16(i);
-                return;
-            case 4:
-                try {
-                    qs7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
-                    return;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-            case 5:
-                String str = LaunchActivity.I1;
-                a.I = true;
-                a.K = 0L;
-                if (VoIPService.getSharedInstance() == null) {
-                    cq7.w1(i).f4 = false;
-                    return;
-                }
-                return;
-            case 6:
-                v28.f(i).k(29, new Object[0]);
-                return;
-            case 7:
-                int i2 = NotificationRepeat.a;
-                t48.o0.b(new h48(t48.n(i), (byte) 1));
-                return;
-            case 8:
-                OpusDred.lambda$prefetch$5(i);
-                return;
-            case 9:
-                OpusDred.lambda$prefetch$6(i);
-                return;
-            case 10:
-                OpusDred.download(i);
-                return;
-            case 11:
-                OpusDred.lambda$prefetch$3(i);
-                return;
-            case 12:
-                PushListenerController.lambda$processRemoteMessage$3(i);
-                return;
-            case 13:
-                PushListenerController.lambda$processRemoteMessage$4(i);
-                return;
-            case 14:
-                long j = i - 864000;
-                try {
-                    R0 = cn.R0();
-                } catch (Throwable th) {
-                    rk4.g(th, true);
-                }
-                if (R0 != null) {
-                    Utilities.clearDir(R0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = cq7.g1().edit();
-                    edit.putInt("lastLogsCheckTime", xwa.G);
-                    edit.apply();
-                    return;
-                }
-                return;
-            case 15:
-                i57.e0(i).E(5);
-                return;
-            case 16:
-                boolean z2 = xwa.a;
-                if (i != 1) {
-                    z = false;
-                }
-                xwa.B0 = z;
-                cq7.g1().edit().putBoolean("compactMode", xwa.B0).apply();
-                d7c.j(false, false);
-                v28.e().k(286, new Object[0]);
-                return;
-            case 17:
-                String o = bs1.o(i, "/");
-                gnd.y(o, gnd.b.keySet());
-                gnd.y(o, gnd.c.keySet());
-                gnd.y(o, gnd.d.keySet());
-                return;
-            default:
-                gnd.y(i + "/", gnd.b.keySet());
-                for (dnd dndVar : gnd.a.values()) {
-                    if (dndVar.b == i && dndVar.x.isEmpty() && (mndVar = dndVar.v) != null) {
-                        mndVar.n();
-                        mndVar.f = null;
-                        mndVar.h = 0;
-                        mndVar.j = 0;
-                        mndVar.k = false;
-                    }
-                }
-                return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        nz0 nz0Var = this.f;
+        fz0 fz0Var = nz0Var.H;
+        kz0 kz0Var = nz0Var.b0;
+        ez0 ez0Var = nz0Var.x;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        nz0Var.l0 = floatValue;
+        if (!this.a) {
+            floatValue = 1.0f - floatValue;
         }
+        nz0Var.k0 = floatValue;
+        kz0Var.setAlpha(1.0f - floatValue);
+        kz0Var.setTranslationY((-a.getCurrentActionBarHeight()) * nz0Var.k0);
+        float f = this.b;
+        float f2 = nz0Var.l0;
+        float f3 = this.c;
+        ez0Var.setTranslationY(an.V1(f, f3, f2));
+        ez0Var.setTranslationX(an.V1(this.d, 0.0f, nz0Var.l0));
+        nz0Var.q0.setTranslationX(an.V1(this.e, 0.0f, nz0Var.l0));
+        nz0Var.r0.setAlpha(nz0Var.k0);
+        nz0Var.f.invalidate();
+        fz0Var.setViewPortHeightOffset(ez0Var.getTranslationY() - f3);
+        fz0Var.l(false, false);
+        nz0Var.H();
     }
 }

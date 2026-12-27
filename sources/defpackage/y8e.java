@@ -1,46 +1,24 @@
 package defpackage;
-public final class y8e extends f9e {
-    public final transient int r;
-    public final transient int s;
-    public final f9e w;
 
-    public y8e(f9e f9eVar, int i, int i2) {
-        super((byte) 4);
-        this.w = f9eVar;
-        this.r = i;
-        this.s = i2;
+import org.telegram.tgnet.tl.TL_stories;
+public final class y8e implements zb6, yb6 {
+    public final l9e a;
+    public final TL_stories.StoryItem b;
+    public final j9e c;
+
+    public y8e(l9e l9eVar, TL_stories.StoryItem storyItem, j9e j9eVar) {
+        this.a = l9eVar;
+        this.b = storyItem;
+        this.c = j9eVar;
     }
 
     @Override
-    public final Object get(int i) {
-        nsf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final void a(String str) {
+        an.h3(new nbb(this.a, this.b, str, this.c, (byte) 19));
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final f9e subList(int i, int i2) {
-        nsf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void n(Exception exc) {
+        an.h3(new yob(this.a, this.b, this.c, (byte) 21));
     }
 }

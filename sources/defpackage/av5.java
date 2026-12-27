@@ -1,20 +1,9 @@
 package defpackage;
-public abstract class av5 extends ppb {
-    @Override
-    public final void invalidate() {
-        if (zu5.c) {
-            zu5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (zu5.c) {
-            zu5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
-    }
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface av5 {
+    void a(tyb tybVar, RectF rectF);
+
+    void e(Canvas canvas, RectF rectF);
 }

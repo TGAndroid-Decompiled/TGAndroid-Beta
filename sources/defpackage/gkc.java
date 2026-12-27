@@ -1,33 +1,26 @@
 package defpackage;
-public final class gkc implements Runnable {
-    public final byte a;
-    public final ykc b;
 
-    public gkc(ykc ykcVar, byte b) {
-        this.a = b;
-        this.b = ykcVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class gkc extends fkc {
+    public l2c countries_langs;
+    public int hash;
+
+    @Override
+    public final String getName() {
+        return "help.passportConfig";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ykc ykcVar = this.b;
-        switch (b) {
-            case 0:
-                if (ykcVar.i()) {
-                    ykcVar.j();
-                    return;
-                }
-                return;
-            default:
-                okc okcVar = ykcVar.N;
-                okcVar.I1(true);
-                mkc mkcVar = ykcVar.y;
-                mkcVar.I1(true);
-                ykcVar.Q.a(true, true);
-                cn.Z3(mkcVar);
-                cn.Z3(okcVar);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt32(z);
+        this.countries_langs = l2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1600596305);
+        outputSerializedData.writeInt32(this.hash);
+        this.countries_langs.serializeToStream(outputSerializedData);
     }
 }

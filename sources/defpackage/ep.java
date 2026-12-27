@@ -1,74 +1,73 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class ep implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+public final class ep {
+    public final wn a;
+    public final StaticLayout b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final hp i;
 
-    public ep(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+    public ep(hp hpVar, StaticLayout staticLayout, float f, int i) {
+        float f2;
+        float f3;
+        float f4;
+        this.i = hpVar;
+        this.b = staticLayout;
+        this.d = i;
+        this.c = f;
+        if (staticLayout != null && staticLayout.getLineCount() > 0) {
+            f2 = staticLayout.getLineLeft(0);
+        } else {
+            f2 = 0.0f;
+        }
+        this.e = f2;
+        if (staticLayout != null && staticLayout.getLineCount() > 0) {
+            f3 = staticLayout.getLineWidth(0);
+        } else {
+            f3 = 0.0f;
+        }
+        this.f = f3;
+        if (staticLayout != null && staticLayout.getLineCount() > 0) {
+            f4 = staticLayout.getLineBaseline(0);
+        } else {
+            f4 = 0.0f;
+        }
+        this.g = f4;
+        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
+        if (hpVar.getCallback() instanceof View) {
+            this.a = ao.update(hpVar.p, (View) hpVar.getCallback(), this.a, staticLayout);
+        }
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                jp jpVar = (jp) obj;
-                jpVar.getClass();
-                jpVar.u(mr2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                jpVar.invalidateSelf();
-                return;
-            case 1:
-                int U0 = cn.U0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                yi9 yi9Var = ((io5) obj).f;
-                yi9Var.setColorFilter(new PorterDuffColorFilter(U0, PorterDuff.Mode.SRC_IN));
-                d7c.G1(yi9Var.getDrawable(), U0 & 620756991, true);
-                return;
-            case 2:
-                wb6 wb6Var = (wb6) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wb6Var.p1.a = mr2.f(floatValue, i2, i);
-                wb6Var.G0.invalidate();
-                return;
-            case 3:
-                xc8 xc8Var = (xc8) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xc8Var.g1.a = mr2.f(floatValue2, i2, i);
-                xc8Var.x0.invalidate();
-                return;
-            case 4:
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
-                int i3 = ScrollSlidingTextTabStrip.t0;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                scrollSlidingTextTabStrip.d0 = i2 * floatValue3;
-                scrollSlidingTextTabStrip.e0 = i * floatValue3;
-                scrollSlidingTextTabStrip.a.invalidate();
-                scrollSlidingTextTabStrip.invalidate();
-                return;
-            default:
-                float animatedFraction = valueAnimator.getAnimatedFraction();
-                jnb jnbVar = (jnb) ((js8) obj).b;
-                jnbVar.l1.setAlpha(animatedFraction);
-                jnbVar.p1.setAlpha(animatedFraction);
-                if (i2 != 0) {
-                    int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    jnbVar.M0(i + i4);
-                    jnbVar.l1.setTranslationY(i4);
-                    return;
-                }
-                return;
+    public final void a(Canvas canvas, float f) {
+        int i;
+        hp hpVar = this.i;
+        int i2 = hpVar.C;
+        TextPaint textPaint = hpVar.a;
+        int max = Math.max(0, Math.min(255, (int) (i2 * f)));
+        if (max != 0) {
+            textPaint.setAlpha(255);
+            if (hpVar.V) {
+                textPaint.setShadowLayer(hpVar.W, 0.0f, hpVar.X, hpVar.Y);
+            }
+            if (max < 255) {
+                i = canvas.saveLayerAlpha(null, max, 31);
+            } else {
+                i = -1;
+            }
+            this.b.draw(canvas);
+            ao.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, hpVar.b0);
+            if (i != -1) {
+                canvas.restoreToCount(i);
+            }
         }
     }
 }

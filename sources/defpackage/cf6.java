@@ -1,92 +1,57 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class cf6 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final LaunchActivity f;
-    public final rp a = new rp((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class cf6 extends c4 {
+    public static final Parcelable.Creator<cf6> CREATOR = new klf((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final y73 d;
 
-    public cf6(LaunchActivity launchActivity) {
-        this.f = launchActivity;
+    public cf6() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cf6.<init>():void");
     }
 
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (!cn.S1() && (actionBarLayout = this.f.s0) != null && actionBarLayout.m1) {
-            actionBarLayout.m1 = false;
-            actionBarLayout.d(true);
+        if (!(obj instanceof cf6)) {
+            return false;
         }
+        cf6 cf6Var = (cf6) obj;
+        if (this.a == cf6Var.a && pg1.d(this.b, cf6Var.b) && this.c == cf6Var.c && pg1.d(this.d, cf6Var.d)) {
+            return true;
+        }
+        return false;
     }
 
-    public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        boolean S1 = cn.S1();
-        LaunchActivity launchActivity = this.f;
-        if (S1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.e0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.s0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.m1) {
-                    actionBarLayout.F();
-                    return;
-                }
-                actionBarLayout.m1 = false;
-                actionBarLayout.d(false);
-                return;
-            }
-            launchActivity.onBackPressed();
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
     }
 
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (!this.c || !this.d) {
-            float progress = backEvent.getProgress();
-            boolean z = this.e;
-            LaunchActivity launchActivity = this.f;
-            boolean z2 = false;
-            if (!z && progress > 0.015f) {
-                this.e = true;
-                if (!cn.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                    this.a.d();
-                    this.b = true;
-                }
-            }
-            float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-            if (!cn.S1() && (actionBarLayout = launchActivity.s0) != null && actionBarLayout.m1) {
-                float interpolation = k93.l.getInterpolation(max) * cn.M(56.0f);
-                if (max > 0.0f) {
-                    z2 = true;
-                }
-                actionBarLayout.o1 = z2;
-                actionBarLayout.s.setTranslationX(interpolation);
-                actionBarLayout.setInnerTranslationX(interpolation);
-            }
-        }
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
     }
 
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        g6h.l(parcel, 3, this.b);
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        g6h.k(parcel, 5, this.d, i);
+        g6h.s(parcel, r);
+    }
+
+    public cf6(boolean z, String str, boolean z2, y73 y73Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = y73Var;
     }
 }

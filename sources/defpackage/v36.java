@@ -1,60 +1,49 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-public abstract class v36 extends FrameLayout {
-    public static final int e = 0;
-    public q36 a;
-    public u36 b;
-    public t36 c;
-    public boolean d;
+import java.util.Iterator;
+public final class v36 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
 
-    public final void a(boolean z) {
-        ju1 ju1Var;
-        if (this.d != z) {
-            this.d = z;
-            t36 t36Var = this.c;
-            if (t36Var != null && (ju1Var = ((wx1) ((bw6) t36Var).a).e0) != null) {
-                ju1Var.setRoundVideoUiFrameClockActive(z);
-            }
+    public v36(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
         }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    public abstract View getButtonsLayout();
-
-    public abstract s36 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(q36 q36Var) {
-        this.a = q36Var;
+    @Override
+    public final boolean hasNext() {
+        return this.c;
     }
 
-    public abstract void setInternalPadding(int i);
+    @Override
+    public final Object next() {
+        return Integer.valueOf(nextInt());
+    }
 
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(t36 t36Var) {
-        this.c = t36Var;
-        if (t36Var != null) {
-            boolean z = this.d;
-            ju1 ju1Var = ((wx1) ((bw6) t36Var).a).e0;
-            if (ju1Var != null) {
-                ju1Var.setRoundVideoUiFrameClockActive(z);
+    public final int nextInt() {
+        int i = this.d;
+        if (i == this.b) {
+            if (this.c) {
+                this.c = false;
+                return i;
             }
+            ye5.p();
+            return 0;
         }
+        this.d = this.a + i;
+        return i;
     }
 
-    public final void setTrimCallback(u36 u36Var) {
-        this.b = u36Var;
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

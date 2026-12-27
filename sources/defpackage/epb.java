@@ -1,17 +1,22 @@
 package defpackage;
-public final class epb implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public epb(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import java.util.List;
+public final class epb implements rhe {
+    public final fpb a;
+    public final boolean b;
+    public final int c;
+    public final List d;
+
+    public epb(fpb fpbVar, boolean z, int i, List list) {
+        this.a = fpbVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.epb.run():void");
+    public final Object a(Object obj) {
+        Integer num = (Integer) obj;
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

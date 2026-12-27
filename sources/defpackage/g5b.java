@@ -1,49 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class g5b extends View {
-    public final byte a;
-    public final j5b b;
+import java.util.ArrayList;
+public abstract class g5b extends yo9 {
+    public boolean m;
+    public boolean n;
 
-    public g5b(j5b j5bVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = j5bVar;
+    public g5b() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 0:
-                super.invalidate();
-                this.b.L();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public boolean a(pp9 pp9Var, ai9 ai9Var, ai9 ai9Var2) {
+        int i;
+        int i2;
+        if (ai9Var != null && ((i = ai9Var.b) != (i2 = ai9Var2.b) || ai9Var.c != ai9Var2.c || this.n)) {
+            return r(pp9Var, ai9Var, i, ai9Var.c, i2, ai9Var2.c);
         }
+        p(pp9Var);
+        return true;
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g5b.onDraw(android.graphics.Canvas):void");
-    }
+    public abstract void p(pp9 pp9Var);
 
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                h5b h5bVar = this.b.Q;
-                if (h5bVar != null) {
-                    h5bVar.b();
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+    public abstract boolean q(pp9 pp9Var, pp9 pp9Var2, ai9 ai9Var, int i, int i2, int i3, int i4);
+
+    public abstract boolean r(pp9 pp9Var, ai9 ai9Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(pp9 pp9Var, ai9 ai9Var);
+
+    public boolean t(pp9 pp9Var) {
+        if (this.m && !pp9Var.h()) {
+            return false;
         }
+        return true;
+    }
+
+    public final void u(pp9 pp9Var) {
+        w(pp9Var);
+        d(pp9Var);
+    }
+
+    public final void v(pp9 pp9Var) {
+        x(pp9Var);
+        d(pp9Var);
+    }
+
+    public abstract void y();
+
+    public void w(pp9 pp9Var) {
+    }
+
+    public void x(pp9 pp9Var) {
     }
 }

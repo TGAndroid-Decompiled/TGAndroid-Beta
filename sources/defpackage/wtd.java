@@ -1,43 +1,26 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class wtd extends rp9 {
-    public final Context a;
-    public final zb5 b;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class wtd extends bxa {
+    public final ytd T2;
 
-    public wtd(defpackage.zb5 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wtd.<init>(zb5, android.content.Context):void");
+    public wtd(ytd ytdVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.T2 = ytdVar;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
+    public final void H0(fv6 fv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
             return;
         }
-        int i2 = ac5.a;
-        zb5 zb5Var = this.b;
-        Context context = this.a;
-        int c = zb5Var.c(context, i2);
-        int i3 = uc5.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
-        }
-        Intent a = zb5Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
+        int m = fv6Var.m();
+        jud judVar = this.T2.a;
+        if (m == 1) {
+            judVar.q0.m(((TLRPC.Dialog) fv6Var.n(0)).id, Integer.valueOf(i), 61);
         } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
+            judVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(fv6Var.m()), null, null);
         }
-        zb5Var.g(context, c, activity);
     }
 }

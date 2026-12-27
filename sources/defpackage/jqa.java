@@ -1,10 +1,17 @@
 package defpackage;
+public final class jqa implements dv4 {
+    public final s59 a;
 
-import java.io.FileInputStream;
-public interface jqa {
-    Object c();
+    public jqa(s59 s59Var) {
+        this.a = s59Var;
+    }
 
-    void e(Object obj, lsc lscVar);
-
-    Object l(FileInputStream fileInputStream);
+    @Override
+    public final Object c(Object obj, p13 p13Var) {
+        Object a = this.a.e.a(p13Var, obj);
+        if (a == l23.a) {
+            return a;
+        }
+        return rde.a;
+    }
 }

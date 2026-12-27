@@ -1,169 +1,90 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import org.telegram.messenger.voip.VoIPGroupNotification;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tlgen.TLMethod_feed_setInterestCategories;
-import org.telegram.ui.ActionBar.e;
 public final class no7 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+    public final byte a = 2;
+    public final Object b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final Object h;
 
-    public no7(int i, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
+    public no7(kq7 kq7Var, long j, int i, int i2, long j2, boolean z, bq1 bq1Var) {
+        this.b = kq7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = bq1Var;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        int i = 0;
-        int i2 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
+        Object obj = this.h;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                cq7 cq7Var = (cq7) obj2;
-                String str = (String) obj;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    if (e41.a) {
-                        rk4.b("account " + cq7Var.currentAccount + " registered for push, push type: " + i2);
-                    }
-                    cq7Var.getUserConfig().d = true;
-                    xwa.f = str;
-                    xwa.e = i2;
-                    cq7Var.getUserConfig().u(false);
+                kq7 kq7Var = (kq7) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                long j = this.c;
+                if (j != 0) {
+                    kq7Var.getMessagesStorage().v1(j);
                 }
-                cn.g3(new ml7(cq7Var, (byte) 2));
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i = tL_messages_affectedHistory.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        kq7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
+                    }
+                    kq7Var.d4(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    at7 messagesStorage = kq7Var.getMessagesStorage();
+                    messagesStorage.a.b(new bs7(messagesStorage, j2, (byte) 4));
+                    return;
+                }
                 return;
             case 1:
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                cxc cxcVar = (cxc) obj;
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    while (i < vector.objects.size()) {
-                        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) vector.objects.get(i);
-                        arrayList.add(tL_premiumGiftCodeOption);
-                        String str2 = tL_premiumGiftCodeOption.store_product;
-                        if (str2 != null) {
-                            x53 x53Var = new x53();
-                            x53Var.c = "inapp";
-                            x53Var.b = str2;
-                            arrayList2.add(x53Var.a());
-                        }
-                        i++;
-                    }
-                    boolean isEmpty = arrayList2.isEmpty();
-                    int i3 = this.b;
-                    if (!isEmpty && mq0.j()) {
-                        yk0.h().o(arrayList2, new cp(arrayList, chat, i3, cxcVar));
-                        return;
-                    } else {
-                        cn.g3(new eq0(chat, i3, arrayList, cxcVar, (byte) 1));
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                cn.g3(new g27((e) ((ec1) obj2), tLObject, this.b, (Object) ((TLRPC.User) obj), (byte) 9));
-                return;
-            case 3:
-                cn.g3(new pk7(tLObject, this.b, (HashSet) obj2, tL_error, (e) obj, (byte) 6));
-                return;
-            case 4:
-                lea leaVar = (lea) obj2;
-                leaVar.getClass();
-                cn.g3(new g27((tn9) leaVar, this.b, tLObject, (String) obj, (byte) 21));
-                return;
-            case 5:
-                cn.g3(new ni4((int[]) obj2, i2));
-                ((RequestDelegate) obj).run(tLObject, tL_error);
-                return;
-            case 6:
-                wj4 wj4Var = (wj4) obj2;
-                vj4 vj4Var = (vj4) obj;
-                wj4Var.A0 = false;
-                if (tLObject instanceof Vector) {
-                    Vector vector2 = (Vector) tLObject;
-                    if (!vector2.objects.isEmpty()) {
-                        if (wj4Var.r0 == null) {
-                            wj4Var.r0 = new HashMap();
-                        }
-                        while (i < vector2.objects.size()) {
-                            TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector2.objects.get(i);
-                            wj4Var.r0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
-                            i++;
-                        }
-                    }
-                    wj4Var.q(i2);
-                    return;
-                } else if (tL_error != null) {
-                    if (!tL_error.text.equals("FILE_TOKEN_INVALID") && !tL_error.text.equals("REQUEST_TOKEN_INVALID")) {
-                        wj4Var.h(0, false);
-                        return;
-                    }
-                    wj4Var.v0 = false;
-                    wj4Var.c(vj4Var, false, false);
-                    wj4Var.q(i2);
-                    return;
-                } else {
+                kq7 kq7Var2 = (kq7) obj2;
+                bq1 bq1Var = (bq1) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    kq7Var2.d4(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
+                    kq7Var2.getMessagesStorage().a.b(new zo7(kq7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, bq1Var));
                     return;
                 }
-            case 7:
-                cn.g3(new g27((e) obj2, tLObject, this.b, (Object) ((cxc) obj), (byte) 24));
-                return;
-            case 8:
-                cn.g3(new g27((tn9) ((lr5) obj2), this.b, tLObject, (String) obj, (byte) 28));
-                return;
-            case 9:
-                i57 i57Var = (i57) obj2;
-                cxc cxcVar2 = (cxc) obj;
-                boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
-                int i4 = this.b;
-                if (z) {
-                    ArrayList arrayList3 = new ArrayList();
-                    arrayList3.add((TLRPC.TL_messages_stickerSet) tLObject);
-                    i57Var.C1(i4, arrayList3, false, (int) (System.currentTimeMillis() / 1000), i57.t(arrayList3), new hq0(cxcVar2, (byte) 7));
-                    return;
-                }
-                i57Var.C1(i4, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new hq0(cxcVar2, (byte) 8));
-                return;
-            case 10:
-                cn.g3(new bh6((cq7) obj2, tLObject, this.b, (ep7) obj, (byte) 11));
-                return;
-            case 11:
-                cn.g3(new bh6(tLObject, this.b, (TLMethod_feed_setInterestCategories) obj2, (k18) obj, (byte) 13));
-                return;
-            case 12:
-                cn.g3(new bh6((ot9) obj2, this.b, tLObject, (String) obj, (byte) 25));
-                return;
-            case 13:
-                cn.g3(new qwa((swa) obj2, this.b, tLObject, (String) obj, (byte) 0));
-                return;
-            case 14:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$37(i2, (String) obj, tLObject, tL_error);
+                an.h3(new c57(bq1Var, (byte) 10));
                 return;
             default:
-                ((VoIPService) obj2).lambda$editCallMember$87(i2, (Runnable) obj, tLObject, tL_error);
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
                 return;
         }
     }
 
-    public no7(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public no7(kq7 kq7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
+        this.b = kq7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = inputPeer;
+    }
+
+    public no7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

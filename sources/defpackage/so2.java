@@ -1,25 +1,36 @@
 package defpackage;
-public final class so2 {
-    public final String a;
-    public final String b;
 
-    public so2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class so2 extends MetricAffectingSpan {
+    public static final Typeface[] c;
+    public final int a;
+    public final int b;
+
+    static {
+        Typeface typeface = Typeface.MONOSPACE;
+        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof so2) {
-            so2 so2Var = (so2) obj;
-            if (this.a.equals(so2Var.a) && this.b.equals(so2Var.b)) {
-                return true;
-            }
-            return false;
+    public so2(int i) {
+        int i2;
+        this.b = i;
+        if ((i & 256) != 0) {
+            i2 = 1;
+        } else {
+            i2 = 0;
         }
-        return false;
+        this.a = i2 | ((i & 512) != 0 ? 2 : 0);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        updateMeasureState(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTypeface(c[this.a]);
     }
 }

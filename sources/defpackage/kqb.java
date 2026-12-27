@@ -1,7 +1,10 @@
 package defpackage;
-public final class kqb {
-    public float[] a;
-    public long b;
-    public long c;
-    public long d;
+
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class kqb extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+    }
 }

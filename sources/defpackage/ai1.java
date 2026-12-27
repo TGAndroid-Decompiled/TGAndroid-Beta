@@ -1,8 +1,14 @@
 package defpackage;
+public final class ai1 implements sn9, aa5 {
+    public final ui1 a;
 
-import java.util.concurrent.CancellationException;
-public interface ai1 extends bma {
-    public static final zh1 p = zh1.a;
+    @Override
+    public final void f() {
+        this.a.p1();
+    }
 
-    void cancel(CancellationException cancellationException);
+    @Override
+    public final void r(int i) {
+        this.a.Z0(i);
+    }
 }

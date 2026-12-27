@@ -1,54 +1,58 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class an1 {
-    public final byte a;
-    public char[] b;
-    public int c;
+public class an1 extends fn1 {
+    public final byte a = 1;
+    public final Object b;
 
-    public final void a(int i, int i2) {
-        int i3 = i2 + i;
-        char[] cArr = this.b;
-        if (cArr.length <= i3) {
-            int i4 = i << 1;
-            if (i3 < i4) {
-                i3 = i4;
-            }
-            this.b = Arrays.copyOf(cArr, i3);
+    public an1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
+    }
+
+    @Override
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return !((fn1) obj).b(c);
         }
     }
 
-    public final void b() {
-        zm1 zm1Var = zm1.c;
-        char[] cArr = this.b;
-        zm1Var.getClass();
-        cArr.getClass();
-        synchronized (zm1Var) {
-            int i = zm1Var.b;
-            if (cArr.length + i < su.a) {
-                zm1Var.b = i + cArr.length;
-                zm1Var.a.addLast(cArr);
-            }
+    @Override
+    public final fn1 c() {
+        switch (this.a) {
+            case 1:
+                return (fn1) this.b;
+            default:
+                return super.c();
         }
-    }
-
-    public final void c(String str) {
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return;
-        }
-        a(this.c, length);
-        str.getChars(0, str.length(), this.b, this.c);
-        this.c += length;
     }
 
     public final String toString() {
-        switch (this.a) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                return new String(this.b, 0, this.c);
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(fn1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
             default:
-                return new String(this.b, 0, this.c);
+                return ((fn1) obj) + ".negate()";
         }
+    }
+
+    public an1(fn1 fn1Var) {
+        this.b = fn1Var;
     }
 }

@@ -1,34 +1,31 @@
 package defpackage;
-public final class dc0 extends r43 {
-    public final String a;
-    public final String b;
+public final class dc0 {
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public byte e;
 
-    public dc0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ec0 a() {
+        String str;
+        String str2;
+        if (this.e == 3 && (str = this.b) != null && (str2 = this.c) != null) {
+            return new ec0(this.a, str, str2, this.d);
         }
-        if (obj instanceof r43) {
-            dc0 dc0Var = (dc0) ((r43) obj);
-            if (this.a.equals(dc0Var.a) && this.b.equals(dc0Var.b)) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if ((this.e & 1) == 0) {
+            sb.append(" platform");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
-        sb.append(this.a);
-        sb.append(", variantId=");
-        return y50.k(sb, this.b, "}");
+        if (this.b == null) {
+            sb.append(" version");
+        }
+        if (this.c == null) {
+            sb.append(" buildVersion");
+        }
+        if ((this.e & 2) == 0) {
+            sb.append(" jailbroken");
+        }
+        dld.b(sw2.o("Missing required properties:", sb));
+        return null;
     }
 }

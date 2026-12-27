@@ -1,72 +1,109 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_channels_restrictSponsoredMessages;
-public final class sl1 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stats;
+public final class sl1 implements RequestDelegate {
     public final byte a;
-    public final nm1 b;
+    public final jm1 b;
 
-    public sl1(nm1 nm1Var, byte b) {
+    public sl1(jm1 jm1Var, byte b) {
         this.a = b;
-        this.b = nm1Var;
+        this.b = jm1Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        boolean z2 = false;
-        nm1 nm1Var = this.b;
+        final jm1 jm1Var = this.b;
         switch (b) {
             case 0:
-                k31.u(nm1Var.getContext(), uo6.M0(2131748038, null));
-                return;
-            case 1:
-                k31.u(nm1Var.getContext(), uo6.M0(2131748004, null));
-                return;
-            case 2:
-                ptc ptcVar = nm1Var.a1;
-                if (ptcVar != null) {
-                    boolean z3 = nm1Var.i0;
-                    if (nm1Var.U0 != -1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    jtc jtcVar = ptcVar.j3;
-                    if (z == nm1Var.d1.a()) {
-                        z2 = true;
-                    }
-                    jtcVar.O(z2);
-                    if (z3 && nm1Var.U0 != -1) {
-                        nm1Var.a();
-                        return;
-                    }
+                if (tL_error != null) {
+                    an.h3(new ul1(tL_error, (byte) 0));
+                    return;
+                } else if (tLObject instanceof TLRPC.Updates) {
+                    an.h3(new ol1(jm1Var, (byte) 3));
+                    kq7.w1(jm1Var.r0).f4((TLRPC.Updates) tLObject, false);
+                    return;
+                } else {
                     return;
                 }
-                return;
-            case 3:
-                nm1Var.n1 = nm1Var.m1;
-                return;
-            case 4:
-                nm1Var.M0.setLoading(false);
-                return;
-            case 5:
-                nm1Var.b1.setVisibility(8);
-                return;
-            case 6:
-                nm1Var.b1.setVisibility(8);
+            case 1:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        jm1 jm1Var2 = jm1Var;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
+                                    jm1Var2.o1 = elb.o0(tL_payments_starsRevenueStats.top_hours_graph, qo6.M0(2131748036, null), 0, false);
+                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
+                                    if (statsGraph != null) {
+                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
+                                    }
+                                    jm1Var2.p1 = elb.o0(statsGraph, qo6.M0(2131748035, null), 2, false);
+                                    rkb rkbVar = jm1Var2.o1;
+                                    if (rkbVar != null) {
+                                        rkbVar.n = true;
+                                    }
+                                    jm1Var2.j1 = tL_payments_starsRevenueStats.usd_rate;
+                                    jm1Var2.M(true, tL_payments_starsRevenueStats.status);
+                                    jm1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(d93.h).withEndAction(new ol1(jm1Var2, (byte) 5)).start();
+                                    jm1Var2.F();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    jm1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                int i = nm1Var.r0;
-                cn.r(nm1Var.v1);
-                if (nm1Var.m1 != nm1Var.n1) {
-                    TLMethod_channels_restrictSponsoredMessages tLMethod_channels_restrictSponsoredMessages = new TLMethod_channels_restrictSponsoredMessages();
-                    tLMethod_channels_restrictSponsoredMessages.channel = cq7.w1(i).j1(-nm1Var.s0);
-                    tLMethod_channels_restrictSponsoredMessages.restricted = nm1Var.m1;
-                    ConnectionsManager.getInstance(i).sendRequest(tLMethod_channels_restrictSponsoredMessages, new wl1(nm1Var, (byte) 0));
-                    return;
-                }
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        jm1 jm1Var2 = jm1Var;
+                        switch (b2) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
+                                    jm1Var2.o1 = elb.o0(tL_payments_starsRevenueStats.top_hours_graph, qo6.M0(2131748036, null), 0, false);
+                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
+                                    if (statsGraph != null) {
+                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
+                                    }
+                                    jm1Var2.p1 = elb.o0(statsGraph, qo6.M0(2131748035, null), 2, false);
+                                    rkb rkbVar = jm1Var2.o1;
+                                    if (rkbVar != null) {
+                                        rkbVar.n = true;
+                                    }
+                                    jm1Var2.j1 = tL_payments_starsRevenueStats.usd_rate;
+                                    jm1Var2.M(true, tL_payments_starsRevenueStats.status);
+                                    jm1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(d93.h).withEndAction(new ol1(jm1Var2, (byte) 5)).start();
+                                    jm1Var2.F();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
+                                    jm1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

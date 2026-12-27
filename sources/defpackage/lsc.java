@@ -1,37 +1,23 @@
 package defpackage;
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-public final class lsc extends OutputStream {
-    public final FileOutputStream a;
-
-    public lsc(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lsc extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.GlobalPrivacySettings.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void flush() {
-        this.a.flush();
+    public final String getName() {
+        return "account.getGlobalPrivacySettings";
     }
 
     @Override
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override
-    public final void close() {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-349483786);
     }
 }

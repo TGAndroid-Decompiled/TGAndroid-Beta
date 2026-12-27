@@ -1,59 +1,63 @@
 package defpackage;
-
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class ko0 implements lo0, fl6, sa7, ly2, NativeLifecycleLock.NativePointerCallable {
+public final class ko0 implements io0 {
     public final byte a;
-    public final int b;
-    public final int c;
+    public final krd b;
 
-    public ko0(int i, int i2, byte b) {
+    public ko0(krd krdVar, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
+        this.b = krdVar;
     }
 
     @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 4:
-                ((pw8) obj).J(this.b, this.c);
-                return;
-            default:
-                ((pw8) obj).s0(this.b, this.c);
-                return;
-        }
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$startAecDump$10;
-        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
-        return lambda$startAecDump$10;
-    }
-
-    @Override
-    public final void e(r97 r97Var, int i) {
-        r97Var.c(i, this.b, this.c);
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        switch (this.a) {
+    public final int f(krd krdVar, boolean z) {
+        float f;
+        float f2;
+        int i;
+        float f3;
+        int i2;
+        byte b = this.a;
+        krd krdVar2 = this.b;
+        switch (b) {
+            case 0:
+                if (!r1g.d(mfe.w0, krdVar2)) {
+                    return gr2.p(ord.u0(ord.De, krdVar), 255);
+                }
+                if (il6.e(262144)) {
+                    f = 0.85f;
+                } else {
+                    f = 0.76f;
+                }
+                return ord.q1(f, ord.u0(ord.De, krdVar));
             case 1:
-                ((cw8) obj).N(this.b, this.c);
-                return;
+                if (!r1g.d(mfe.w0, krdVar2)) {
+                    if (z) {
+                        i = ord.m8;
+                    } else {
+                        i = ord.Ne;
+                    }
+                    return gr2.p(ord.u0(i, krdVar), 255);
+                }
+                if (il6.e(262144)) {
+                    f2 = 0.85f;
+                } else {
+                    f2 = 0.76f;
+                }
+                return ord.q1(f2, ord.u0(ord.Ne, krdVar));
             default:
-                ((cw8) obj).N(this.b, this.c);
-                return;
+                if (!r1g.d(mfe.w0, krdVar2)) {
+                    if (z) {
+                        i2 = ord.m8;
+                    } else {
+                        i2 = ord.Ne;
+                    }
+                    return ord.E(gr2.p(ord.u0(i2, krdVar), 255), krdVar);
+                }
+                if (il6.e(262144)) {
+                    f3 = 0.85f;
+                } else {
+                    f3 = 0.76f;
+                }
+                return ord.E(ord.q1(f3, ord.u0(ord.Ne, krdVar)), krdVar);
         }
-    }
-
-    @Override
-    public final int n(z6c z6cVar, boolean z) {
-        if (z) {
-            return this.b;
-        }
-        return this.c;
     }
 }

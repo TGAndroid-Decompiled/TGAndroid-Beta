@@ -1,65 +1,38 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_payments_getSuggestedStarRefBots;
-public final class dw0 {
-    public final int a;
-    public final long b;
-    public int c;
-    public boolean d;
-    public long f;
-    public boolean h;
-    public boolean i;
-    public String j;
-    public final ArrayList e = new ArrayList();
-    public int g = 1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Date;
+import org.telegram.ui.Components.RadioButton;
+public final class dw0 extends FrameLayout {
+    public final String a;
+    public final RadioButton b;
+    public final boolean c;
 
-    public dw0(int i, long j) {
-        this.h = false;
-        this.i = false;
-        this.j = null;
-        this.a = i;
-        this.b = j;
-        if (System.currentTimeMillis() - this.f > 900000) {
-            this.c = 0;
-            this.d = false;
-            this.i = false;
-            this.f = 0L;
-            this.j = null;
-            this.h = false;
-            a();
-        }
+    public dw0(ew0 ew0Var, boolean z, Context context) {
+        super(context);
+        this.a = ew0Var.a;
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(an.M(20.0f));
+        qsd.O(radioButton, ord.x5, ord.y5, null);
+        addView(radioButton, tzg.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        TextView b = c9h.b(context, 16.0f, ord.A6, true, null);
+        b.setText(ew0Var.c);
+        addView(b, tzg.t(-1, -2, 7, 62, 9, 8, 0));
+        TextView b2 = c9h.b(context, 14.0f, ord.s6, false, null);
+        b2.setText(qo6.a0(null, null, 2131752936, qo6.a0(null, null, 2131742129, qo6.T(ew0Var.d / 1000), qo6.D0().o0().format(new Date(ew0Var.d / 1000)))));
+        addView(b2, tzg.t(-1, -2, 7, 62, 32, 8, 0));
+        this.c = z;
+        setWillNotDraw(!z);
     }
 
-    public final void a() {
-        boolean z;
-        if (!this.h && !this.i && !this.d) {
-            this.f = System.currentTimeMillis();
-            boolean z2 = true;
-            this.h = true;
-            TLMethod_payments_getSuggestedStarRefBots tLMethod_payments_getSuggestedStarRefBots = new TLMethod_payments_getSuggestedStarRefBots();
-            int i = this.a;
-            tLMethod_payments_getSuggestedStarRefBots.peer = cq7.w1(i).n1(this.b);
-            tLMethod_payments_getSuggestedStarRefBots.limit = 20;
-            int i2 = this.g;
-            if (i2 == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tLMethod_payments_getSuggestedStarRefBots.order_by_date = z;
-            if (i2 != 2) {
-                z2 = false;
-            }
-            tLMethod_payments_getSuggestedStarRefBots.order_by_revenue = z2;
-            if (!TextUtils.isEmpty(this.j)) {
-                tLMethod_payments_getSuggestedStarRefBots.offset = this.j;
-            } else {
-                tLMethod_payments_getSuggestedStarRefBots.offset = "";
-            }
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getSuggestedStarRefBots, new ug(this, (byte) 7));
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(an.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ord.h0);
         }
     }
 }

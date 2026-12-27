@@ -1,31 +1,43 @@
 package defpackage;
 
-import java.util.Collections;
+import java.util.concurrent.atomic.AtomicInteger;
 public final class tk0 implements Runnable {
     public final byte a;
-    public final yk0 b;
+    public final AtomicInteger b;
+    public final AtomicInteger c;
+    public final h57 d;
 
-    public tk0(yk0 yk0Var, byte b) {
+    public tk0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, h57 h57Var, byte b) {
         this.a = b;
-        this.b = yk0Var;
+        this.b = atomicInteger;
+        this.c = atomicInteger2;
+        this.d = h57Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        yk0 yk0Var = this.b;
+        h57 h57Var = this.d;
+        AtomicInteger atomicInteger = this.c;
+        AtomicInteger atomicInteger2 = this.b;
         switch (b) {
             case 0:
-                yk0Var.getClass();
-                try {
-                    yk0Var.o(Collections.singletonList(yk0.k), new uk0(yk0Var, (byte) 0));
-                    return;
-                } catch (Exception e) {
-                    rk4.g(e, true);
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && h57Var != null) {
+                    h57Var.run();
                     return;
                 }
+                return;
+            case 1:
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && h57Var != null) {
+                    h57Var.run();
+                    return;
+                }
+                return;
             default:
-                yk0Var.q();
+                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && h57Var != null) {
+                    h57Var.run();
+                    return;
+                }
                 return;
         }
     }

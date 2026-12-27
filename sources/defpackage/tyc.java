@@ -1,37 +1,28 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class tyc implements Runnable {
-    public final byte a = 0;
-    public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public int id;
 
-    public tyc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
-                return;
-            default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
-                return;
-        }
+    public final String getName() {
+        return "channels.getMessageAuthor";
     }
 
-    public tyc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-320691994);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

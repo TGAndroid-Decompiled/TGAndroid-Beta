@@ -1,75 +1,45 @@
 package defpackage;
-public abstract class dqd extends yv2 {
-    public final nj0 k;
 
-    public dqd(nj0 nj0Var) {
-        this.k = nj0Var;
-    }
+import android.animation.ValueAnimator;
+public final class dqd implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final eqd b;
 
-    public void A(lbc lbcVar) {
-        n(new mv6(lbcVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
+    public dqd(eqd eqdVar, byte b) {
+        this.a = b;
+        this.b = eqdVar;
     }
 
     @Override
-    public boolean a(d67 d67Var) {
-        return this.k.a(d67Var);
-    }
-
-    @Override
-    public lbc h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final d67 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(kmc kmcVar) {
-        this.j = swc.r(null);
-        B();
-    }
-
-    @Override
-    public void t(d67 d67Var) {
-        this.k.t(d67Var);
-    }
-
-    @Override
-    public final qc7 u(Integer num, qc7 qc7Var) {
-        Void r1 = (Void) num;
-        return z(qc7Var);
-    }
-
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, nj0 nj0Var, lbc lbcVar) {
-        Void r1 = (Void) num;
-        A(lbcVar);
-    }
-
-    public qc7 z(qc7 qc7Var) {
-        return qc7Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        eqd eqdVar = this.b;
+        switch (b) {
+            case 0:
+                eqdVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.invalidate();
+                return;
+            case 1:
+                eqdVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.invalidate();
+                return;
+            case 2:
+                eqdVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.invalidate();
+                return;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.s = floatValue;
+                eqdVar.x = (int) ((eqdVar.h * floatValue) + 0.0f);
+                eqdVar.invalidate();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                eqdVar.w = floatValue2;
+                int i = eqdVar.r;
+                eqdVar.y = i + ((int) Math.ceil((eqdVar.n - i) * floatValue2));
+                eqdVar.invalidate();
+                return;
+        }
     }
 }

@@ -1,16 +1,38 @@
 package defpackage;
-public final class tke extends d73 {
-    public final rt7 b;
 
-    public tke(rt7 rt7Var) {
-        super((byte) 4);
-        this.b = rt7Var;
-    }
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.util.List;
+public interface tke {
+    void d();
 
-    @Override
-    public final Object a(Object obj) {
-        v5g b = d6g.b();
-        rt7 rt7Var = this.b;
-        return new aef(rt7Var, (gxb) obj, b, new t7b(rt7Var.b()));
-    }
+    void e();
+
+    boolean f(int i);
+
+    void flush();
+
+    int g(int i);
+
+    void h(List list);
+
+    void i(int i);
+
+    Surface j(int i);
+
+    void k(long j);
+
+    void l(int i, int i2, cx4 cx4Var, List list, long j);
+
+    void m(ceh cehVar);
+
+    boolean n(int i, Bitmap bitmap, by2 by2Var);
+
+    boolean o();
+
+    void p(yzb yzbVar);
+
+    void q(int i);
+
+    void release();
 }

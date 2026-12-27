@@ -1,55 +1,35 @@
 package defpackage;
+public final class ym3 implements ts7 {
+    public final byte a;
+    public final zp3 b;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class ym3 extends oa {
-    public final boolean d;
-    public final to3 e;
-
-    public ym3(to3 to3Var, boolean z) {
-        this.e = to3Var;
-        this.d = z;
+    public ym3(zp3 zp3Var, byte b) {
+        this.a = b;
+        this.b = zp3Var;
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList;
-        boolean z = this.d;
-        to3 to3Var = this.e;
-        if (z) {
-            arrayList = to3Var.H;
-        } else {
-            arrayList = to3Var.y;
+    public final void a(int i) {
+        byte b = this.a;
+        boolean z = true;
+        zp3 zp3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    z = false;
+                }
+                zp3Var.Z1 = z;
+                kq7.h1().edit().putBoolean("askAboutContacts", zp3Var.Z1).apply();
+                zp3Var.J2(false);
+                return;
+            default:
+                if (i == 0) {
+                    z = false;
+                }
+                zp3Var.Z1 = z;
+                kq7.h1().edit().putBoolean("askAboutContacts", zp3Var.Z1).commit();
+                zp3Var.J2(false);
+                return;
         }
-        return arrayList.size();
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        bn3 bn3Var = (bn3) vo9Var.a;
-        bn3Var.b = i;
-        boolean z = this.d;
-        to3 to3Var = this.e;
-        if (z) {
-            bn3Var.setDialogId(((zm3) to3Var.H.get(i)).c);
-        } else {
-            bn3Var.setDialogId(((zm3) to3Var.y.get(i)).c);
-        }
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        bn3 bn3Var = new bn3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        bn3Var.R = z;
-        if (z) {
-            bn3Var.d(1.0f, 1.0f, 0.0f, false);
-        }
-        return new vo9(bn3Var);
     }
 }

@@ -1,98 +1,223 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.os.SystemClock;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public interface y12 {
-    boolean A0();
+import android.view.animation.LinearInterpolator;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class y12 extends View {
+    public qj9 H;
+    public final float[] I;
+    public boolean J;
+    public ValueAnimator K;
+    public long L;
+    public final Paint M;
+    public long N;
+    public final ChatActivityEnterView O;
+    public float a;
+    public boolean b;
+    public boolean c;
+    public final qj9 d;
+    public boolean e;
+    public boolean f;
+    public long h;
+    public boolean n;
+    public long r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    void A1();
+    public y12(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.O = chatActivityEnterView;
+        this.h = -1L;
+        this.I = new float[3];
+        this.L = -1L;
+        this.M = new Paint(1);
+        qj9 qj9Var = new qj9(2131623975, an.M(28.0f), an.M(28.0f), false, null);
+        this.d = qj9Var;
+        qj9Var.q0 = true;
+        h();
+    }
 
-    void C();
+    public static float a(long j) {
+        return (((float) Math.cos((((float) (j % 1300)) / 1300.0f) * 3.141592653589793d * 2.0d)) * 0.5f) + 0.5f;
+    }
 
-    void C0(CharSequence charSequence, boolean z, boolean z2);
+    public final void b() {
+        this.c = true;
+        this.N = SystemClock.uptimeMillis();
+        qj9 qj9Var = this.d;
+        qj9Var.P(true, 0.0f);
+        if (this.b) {
+            qj9Var.start();
+        }
+    }
 
-    void D0();
+    public final void c() {
+        f();
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 900.0f);
+        this.K = ofFloat;
+        ofFloat.setDuration(900L);
+        this.K.setInterpolator(new LinearInterpolator());
+        this.K.addUpdateListener(new vu1(this, (byte) 1));
+        this.K.start();
+    }
 
-    boolean E0();
+    public final void d() {
+        ChatActivityEnterView chatActivityEnterView = this.O;
+        chatActivityEnterView.o4.setColor(chatActivityEnterView.M0(ord.Uf));
+        this.a = 1.0f;
+        System.currentTimeMillis();
+        this.L = -1L;
+        this.h = -1L;
+        this.c = false;
+        this.d.stop();
+        this.n = false;
+        this.y = 0.0f;
+        this.x = 0.0f;
+        this.w = 0.0f;
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        invalidate();
+    }
 
-    void G0();
+    public final void e(boolean z) {
+        if (this.J == z) {
+            return;
+        }
+        this.J = z;
+        if (z) {
+            i();
+        }
+        invalidate();
+    }
 
-    void I0();
+    public final void f() {
+        float f;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (!this.c && !this.e) {
+            if (this.f) {
+                f = this.a;
+            } else {
+                long j = this.L;
+                if (j < 0) {
+                    j = uptimeMillis;
+                }
+                f = a(uptimeMillis - j);
+            }
+        } else {
+            f = 1.0f;
+        }
+        this.s = an.V1(0.85f, 1.0f, f) * an.M(5.0f);
+        this.n = true;
+        if (this.J) {
+            uptimeMillis -= 240;
+        }
+        this.r = uptimeMillis;
+        this.y = 0.0f;
+        this.x = 0.0f;
+        this.w = 0.0f;
+        this.c = false;
+        this.d.stop();
+        i().P(true, 0.0f);
+        invalidate();
+    }
 
-    void J0();
+    public final float g() {
+        float i = (1.0f - Utilities.i(this.x / 0.8f, 1.0f, 0.0f)) * this.w;
+        return ayb.B(i, 2.0f, 3.0f, 12.0f * i * i);
+    }
 
-    lx1 K();
+    public final void h() {
+        int i = ord.Uf;
+        float f = ChatActivityEnterView.s9;
+        ChatActivityEnterView chatActivityEnterView = this.O;
+        int M0 = chatActivityEnterView.M0(i);
+        int M02 = chatActivityEnterView.M0(ord.De);
+        int M03 = chatActivityEnterView.M0(ord.Pf);
+        chatActivityEnterView.o4.setColor(M0);
+        qj9 qj9Var = this.d;
+        qj9Var.d0 = true;
+        qj9Var.M(M03, "Cup Red");
+        qj9Var.M(M03, "Box Red");
+        qj9Var.M(M03, "Cup Grey");
+        qj9Var.M(M03, "Box Grey");
+        qj9Var.M(M03, "Box_Grey 2");
+        qj9Var.M(M03, "Line 1");
+        qj9Var.M(M03, "Line 2");
+        qj9Var.M(M03, "Line 3");
+        qj9Var.M(M02, "Line 1 Dup");
+        qj9Var.M(M02, "Line 2 Dup");
+        qj9Var.M(M02, "Line 3 Dup");
+        qj9Var.j();
+        ColorMatrix colorMatrix = new ColorMatrix();
+        colorMatrix.setSaturation(0.0f);
+        qj9Var.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+    }
 
-    void M();
+    public final qj9 i() {
+        if (this.H == null) {
+            qj9 qj9Var = new qj9(2131623977, an.M(28.0f), an.M(28.0f), false, null);
+            this.H = qj9Var;
+            qj9Var.F(true);
+            this.H.q0 = false;
+            int i = ord.Pf;
+            float f = ChatActivityEnterView.s9;
+            int M0 = this.O.M0(i);
+            qj9 qj9Var2 = this.H;
+            qj9Var2.d0 = true;
+            qj9Var2.M(M0, "Cup Grey");
+            this.H.M(M0, "Box_Grey 2");
+            this.H.M(M0, "Box Grey");
+            this.H.j();
+            this.H.N(this);
+            this.H.P(true, 0.0f);
+        }
+        return this.H;
+    }
 
-    void M0(View view, CharSequence charSequence, boolean z);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b = true;
+        boolean z = this.c;
+        qj9 qj9Var = this.d;
+        if (z) {
+            qj9Var.start();
+        }
+        qj9Var.N(this);
+    }
 
-    void V0(CharSequence charSequence);
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b = false;
+        qj9 qj9Var = this.d;
+        qj9Var.stop();
+        qj9Var.N(null);
+    }
 
-    boolean X0();
+    @Override
+    public final void onDraw(android.graphics.Canvas r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y12.onDraw(android.graphics.Canvas):void");
+    }
 
-    boolean Z();
-
-    void Z0();
-
-    void a();
-
-    void c();
-
-    boolean d();
-
-    int e();
-
-    void e0();
-
-    TLRPC.Peer g();
-
-    void g0();
-
-    void h();
-
-    void h1();
-
-    void i(float f);
-
-    void j0();
-
-    void k1();
-
-    void l(boolean z);
-
-    void l1(int i);
-
-    void m();
-
-    void m1();
-
-    void n();
-
-    void p(CharSequence charSequence, boolean z, int i, int i2, long j);
-
-    TLRPC.TL_channels_sendAsPeers r();
-
-    void t(float f, int i);
-
-    void u0(int i);
-
-    void u1(boolean z);
-
-    int v0();
-
-    void v1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    void w();
-
-    void x(boolean z);
-
-    TL_stories.StoryItem x0();
-
-    boolean y0(long j);
-
-    void y1();
-
-    void z1();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+    }
 }

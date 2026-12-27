@@ -1,73 +1,93 @@
 package defpackage;
 
 import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class gp3 extends UndoView {
-    public final eq3 n0;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class gp3 extends kfa {
+    public final cd5 d1;
+    public final cd5 e1;
+    public final zp3 f1;
 
-    public gp3(eq3 eq3Var, Activity activity) {
-        super(activity);
-        this.n0 = eq3Var;
+    public gp3(zp3 zp3Var, Activity activity, zp3 zp3Var2, int i, int i2, int i3, long j, hk3 hk3Var) {
+        super(activity, zp3Var2, i, i2, i3, j, hk3Var);
+        this.f1 = zp3Var;
+        this.d1 = new cd5(2);
+        this.e1 = new cd5(8);
+    }
+
+    public final void T() {
+        ea5 ea5Var;
+        ea5Var = ((e) this.f1).glassEngine;
+        ea5Var.g++;
     }
 
     @Override
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            dq3[] dq3VarArr = this.n0.i0;
-            if (i < dq3VarArr.length) {
-                if (dq3VarArr[i].y.k()) {
-                    return false;
-                }
-                i++;
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        int i;
+        int i2;
+        super.dispatchDraw(canvas);
+        zp3 zp3Var = this.f1;
+        if (zp3Var.e0 != null || zp3Var.d3 != 0) {
+            int M = an.M(54.0f);
+            aVar = ((e) zp3Var).actionBar;
+            int M2 = (an.M(zp3Var.a) + aVar.getMeasuredHeight()) - an.M(2.0f);
+            if (zp3Var.d3 != 0) {
+                i = M;
             } else {
-                return true;
+                i = 0;
             }
+            int i3 = M2 - i;
+            cq3 cq3Var = zp3Var.O1;
+            if (cq3Var != null) {
+                i2 = (int) cq3Var.c(an.M(7.0f));
+            } else {
+                i2 = 0;
+            }
+            int i4 = i3 + i2;
+            int q1 = ord.q1(0.7f, zp3Var.getThemedColor(ord.X5));
+            cd5 cd5Var = this.d1;
+            cd5Var.b(q1);
+            cd5Var.c(i4, 0);
+            cd5Var.setBounds(0, 0, getMeasuredWidth(), i4 + M);
+            cd5Var.draw(canvas);
+        }
+        if (zp3Var.p4 > an.M(32.0f)) {
+            int q12 = ord.q1(0.9f, zp3Var.getThemedColor(ord.X5));
+            cd5 cd5Var2 = this.e1;
+            cd5Var2.b(q12);
+            cd5Var2.setBounds(0, getMeasuredHeight() - zp3Var.p4, getMeasuredWidth(), getMeasuredHeight());
+            cd5Var2.draw(canvas);
         }
     }
 
     @Override
-    public final void g(int i, long j) {
-        if (i != 1 && i != 27) {
-            return;
-        }
-        eq3 eq3Var = this.n0;
-        eq3Var.c5(true, true);
-        if (eq3Var.W1 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < eq3Var.W1.size()) {
-                    if (((TLRPC.Dialog) eq3Var.W1.get(i2)).id == j) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    i2 = -1;
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                eq3Var.i0[0].d.f();
-                cn.g3(new gs7(this, i2, (TLRPC.Dialog) eq3Var.W1.remove(i2), (byte) 18));
-            } else {
-                eq3Var.c5(false, true);
-            }
-        }
-        eq3Var.P2();
+    public final void setAlpha(float f) {
+        ea5 ea5Var;
+        super.setAlpha(f);
+        ea5Var = ((e) this.f1).glassEngine;
+        ea5Var.g();
     }
 
     @Override
     public final void setTranslationY(float f) {
         super.setTranslationY(f);
-        eq3 eq3Var = this.n0;
-        UndoView[] undoViewArr = eq3Var.C0;
-        if (this == undoViewArr[0]) {
-            UndoView undoView = undoViewArr[1];
-            if (undoView == null || undoView.getVisibility() != 0) {
-                eq3Var.z1 = Math.max(0.0f, (cn.M(8.0f) + getMeasuredHeight()) - f);
-                eq3Var.C5();
-            }
+        cea ceaVar = this.f1.d0;
+        if (ceaVar != null) {
+            ceaVar.setTranslationY(f);
         }
+    }
+
+    @Override
+    public final void x(int i) {
+        boolean z;
+        wp0 wp0Var = this.c0;
+        if (wp0Var != null && wp0Var.h(i) == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f1.I5(z);
     }
 }

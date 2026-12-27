@@ -1,43 +1,21 @@
 package defpackage;
-public final class cq9 extends j16 {
-    public final transient b16 d;
-    public final transient dq9 e;
+public abstract class cq9 {
+    public static final dq9 a;
 
-    public cq9(b16 b16Var, dq9 dq9Var) {
-        this.d = b16Var;
-        this.e = dq9Var;
-    }
-
-    @Override
-    public final x06 c() {
-        return this.e;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (dq9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
         }
-        return false;
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
     }
 
-    @Override
-    public final int g(int i, Object[] objArr) {
-        return this.e.g(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final wtc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.d.size();
+    public static sm2 a(Class cls) {
+        a.getClass();
+        return new sm2(cls);
     }
 }

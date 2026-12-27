@@ -1,39 +1,35 @@
 package defpackage;
+public final class mb7 implements Runnable {
+    public final byte a;
+    public final sb7 b;
+    public final kx8 c;
 
-import android.os.Build;
-import android.text.TextUtils;
-public final class mb7 {
-    public pb7 a;
+    public mb7(sb7 sb7Var, kx8 kx8Var, byte b) {
+        this.a = b;
+        this.b = sb7Var;
+        this.c = kx8Var;
+    }
 
-    public mb7(String str, int i, int i2) {
-        if (str != null) {
-            if (!TextUtils.isEmpty(str)) {
-                if (Build.VERSION.SDK_INT >= 28) {
-                    this.a = new pb7(str, i, i2);
-                    return;
+    @Override
+    public final void run() {
+        awd awdVar;
+        byte b = this.a;
+        kx8 kx8Var = this.c;
+        sb7 sb7Var = this.b;
+        switch (b) {
+            case 0:
+                sb7Var.p.I(sb7Var.f0(kx8Var));
+                s90 s90Var = sb7Var.l;
+                if (kx8Var.q().a(17)) {
+                    awdVar = kx8Var.y0();
                 } else {
-                    this.a = new pb7(str, i, i2);
-                    return;
+                    awdVar = awd.a;
                 }
-            }
-            to6.k("packageName should be nonempty");
-            throw null;
+                s90Var.w(awdVar);
+                return;
+            default:
+                sb7Var.p.I(sb7Var.f0(kx8Var));
+                return;
         }
-        pod.j("package shouldn't be null");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mb7)) {
-            return false;
-        }
-        return this.a.equals(((mb7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

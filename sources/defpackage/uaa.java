@@ -1,6 +1,12 @@
 package defpackage;
+public interface uaa {
+    int a();
 
-import java.util.LinkedHashMap;
-public final class uaa extends g3d {
-    public final LinkedHashMap b = new LinkedHashMap();
+    void b();
+
+    boolean j();
+
+    int n(long j);
+
+    int u(ti4 ti4Var, te3 te3Var, int i);
 }

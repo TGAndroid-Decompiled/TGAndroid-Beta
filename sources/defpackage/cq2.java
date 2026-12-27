@@ -1,10 +1,21 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class cq2 extends CharacterStyle {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.65f));
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public abstract class cq2 {
+    public static List a(Object obj) {
+        List singletonList = Collections.singletonList(obj);
+        singletonList.getClass();
+        return singletonList;
+    }
+
+    public static List b(Object... objArr) {
+        if (objArr.length > 0) {
+            List asList = Arrays.asList(objArr);
+            asList.getClass();
+            return asList;
+        }
+        return s94.a;
     }
 }

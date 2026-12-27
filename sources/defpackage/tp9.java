@@ -1,175 +1,134 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.List;
-public final class tp9 extends u87 implements qp9 {
-    public final String f;
-    public String g;
-    public String h;
-    public boolean i;
-    public int k;
-    public pp9 l;
-    public final vp9 n;
-    public int j = -1;
-    public int m = -1;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class tp9 implements ep9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final sp9 k;
+    public int b = -1;
+    public final int j = an.M(80.0f);
+    public final ak7 l = new ak7(this, (byte) 15);
 
-    public tp9(vp9 vp9Var, String str) {
-        this.n = vp9Var;
-        this.f = str;
+    public tp9(sp9 sp9Var) {
+        this.k = sp9Var;
     }
 
     @Override
-    public final int a() {
-        return this.m;
-    }
-
-    @Override
-    public final void b(pp9 pp9Var) {
-        sp9 sp9Var = new sp9(this);
-        this.l = pp9Var;
-        int i = pp9Var.e;
-        pp9Var.e = i + 1;
-        int i2 = pp9Var.d;
-        pp9Var.d = i2 + 1;
-        Bundle bundle = new Bundle();
-        bundle.putString("memberRouteId", this.f);
-        pp9Var.b(11, i2, i, null, bundle);
-        pp9Var.n.put(i2, sp9Var);
-        this.m = i;
-        if (this.i) {
-            pp9Var.a(i);
-            int i3 = this.j;
-            if (i3 >= 0) {
-                pp9Var.c(this.m, i3);
-                this.j = -1;
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        int i;
+        int i2;
+        View H = recyclerView.H(motionEvent.getX(), motionEvent.getY());
+        if (H != null) {
+            i = RecyclerView.U(H);
+        } else {
+            i = -1;
+        }
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        sp9 sp9Var = this.k;
+        ak7 ak7Var = this.l;
+        if (action != 1) {
+            if (action == 2) {
+                if (this.j > -1) {
+                    if (y >= 0.0f && y <= this.d) {
+                        this.h = false;
+                        if (!this.g) {
+                            this.g = true;
+                            an.r(ak7Var);
+                            an.h3(ak7Var);
+                        }
+                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                    } else if (y >= this.e && y <= this.f) {
+                        this.g = false;
+                        if (!this.h) {
+                            this.h = true;
+                            an.r(ak7Var);
+                            an.h3(ak7Var);
+                        }
+                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
+                    } else if (this.g || this.h) {
+                        an.r(ak7Var);
+                        this.g = false;
+                        this.h = false;
+                    }
+                }
+                if (i != -1 && this.b != i) {
+                    this.b = i;
+                    sp9Var.v(H, !sp9Var.B(i));
+                    return;
+                }
+                return;
             }
-            int i4 = this.k;
-            if (i4 != 0) {
-                pp9Var.d(this.m, i4);
-                this.k = 0;
-            }
-        }
-    }
-
-    @Override
-    public final void c() {
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            int i = this.m;
-            int i2 = pp9Var.d;
-            pp9Var.d = i2 + 1;
-            pp9Var.b(4, i2, i, null, null);
-            this.l = null;
-            this.m = 0;
-        }
-    }
-
-    @Override
-    public final void d() {
-        vp9 vp9Var = this.n;
-        vp9Var.w.remove(this);
-        c();
-        vp9Var.r();
-    }
-
-    @Override
-    public final void e() {
-        this.i = true;
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            pp9Var.a(this.m);
-        }
-    }
-
-    @Override
-    public final void f(int i) {
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            pp9Var.c(this.m, i);
             return;
         }
-        this.j = i;
-        this.k = 0;
+        this.c = false;
+        this.g = false;
+        this.h = false;
+        an.r(ak7Var);
+        sp9Var.e(false);
     }
 
     @Override
-    public final void g() {
-        h(0);
-    }
-
-    @Override
-    public final void h(int i) {
-        this.i = false;
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            int i2 = this.m;
-            Bundle i3 = hd9.i(i, "unselectReason");
-            int i4 = pp9Var.d;
-            pp9Var.d = i4 + 1;
-            pp9Var.b(6, i4, i2, null, i3);
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            pp9Var.d(this.m, i);
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
+            z = false;
         } else {
-            this.k += i;
+            z = true;
         }
-    }
-
-    @Override
-    public final String j() {
-        return this.g;
-    }
-
-    @Override
-    public final String k() {
-        return this.h;
-    }
-
-    @Override
-    public final void m(String str) {
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            int i = this.m;
-            pp9Var.getClass();
-            Bundle bundle = new Bundle();
-            bundle.putString("memberRouteId", str);
-            int i2 = pp9Var.d;
-            pp9Var.d = i2 + 1;
-            pp9Var.b(12, i2, i, null, bundle);
+        if (this.c && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        if (z2) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z2 && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            an.r(this.l);
+            this.k.e(false);
+        }
+        return z2;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        an.r(this.l);
+        this.g = false;
+        this.h = false;
+        sp9 sp9Var = this.k;
+        if (!sp9Var.m(i)) {
+            this.c = false;
+            return;
+        }
+        sp9Var.e(true);
+        sp9Var.v(view, z);
+        this.c = true;
+        this.b = i;
     }
 
     @Override
-    public final void n(String str) {
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            int i = this.m;
-            pp9Var.getClass();
-            Bundle bundle = new Bundle();
-            bundle.putString("memberRouteId", str);
-            int i2 = pp9Var.d;
-            pp9Var.d = i2 + 1;
-            pp9Var.b(13, i2, i, null, bundle);
-        }
-    }
-
-    @Override
-    public final void o(List list) {
-        pp9 pp9Var = this.l;
-        if (pp9Var != null) {
-            int i = this.m;
-            pp9Var.getClass();
-            Bundle bundle = new Bundle();
-            bundle.putStringArrayList("memberRouteIds", new ArrayList<>(list));
-            int i2 = pp9Var.d;
-            pp9Var.d = i2 + 1;
-            pp9Var.b(14, i2, i, null, bundle);
-        }
+    public final void c(boolean z) {
     }
 }

@@ -1,45 +1,17 @@
 package defpackage;
+public final class drf implements t68 {
+    public static final drf a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class drf extends vb5 {
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        if (queryLocalInterface instanceof wpe) {
-            return (wpe) queryLocalInterface;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return new wpe(iBinder);
-    }
-
-    @Override
-    public final ng4[] f() {
-        return w8e.c;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.recaptchabase.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -43,7 +43,7 @@ public final class o1 implements Runnable {
     @Override
     public final void run() {
         String obj;
-        uj6 uj6Var;
+        qj6 qj6Var;
         boolean z;
         float f;
         int i;
@@ -63,10 +63,10 @@ public final class o1 implements Runnable {
         float f6;
         boolean z4;
         boolean z5;
-        wu3[] wu3VarArr;
+        su3[] su3VarArr;
         boolean z6;
         boolean z7;
-        xu3[] xu3VarArr;
+        tu3[] tu3VarArr;
         int i3;
         int i4;
         int i5;
@@ -74,7 +74,7 @@ public final class o1 implements Runnable {
         Layout layout;
         float lineRight;
         int i7;
-        yu3[] yu3VarArr;
+        uu3[] uu3VarArr;
         boolean z8;
         int i8;
         boolean z9 = true;
@@ -82,11 +82,11 @@ public final class o1 implements Runnable {
         switch (this.a) {
             case 0:
                 s1 s1Var = (s1) this.b;
-                uj6 uj6Var2 = s1Var.x;
-                if (uj6Var2 != null) {
-                    CharacterStyle characterStyle = uj6Var2.i;
-                    if (characterStyle instanceof csc) {
-                        obj = ((csc) characterStyle).getURL();
+                qj6 qj6Var2 = s1Var.x;
+                if (qj6Var2 != null) {
+                    CharacterStyle characterStyle = qj6Var2.i;
+                    if (characterStyle instanceof pce) {
+                        obj = ((pce) characterStyle).getURL();
                     } else if (characterStyle instanceof URLSpan) {
                         obj = ((URLSpan) characterStyle).getURL();
                     } else {
@@ -101,11 +101,11 @@ public final class o1 implements Runnable {
                     final float f7 = s1Var.y;
                     if (s1Var.getContext() != null) {
                         final ClickableSpan clickableSpan = (ClickableSpan) s1Var.x.i;
-                        uj6Var = null;
-                        h01 h = hd9.h(1, null, s1Var.getContext(), false);
+                        qj6Var = null;
+                        d01 h = de9.h(1, null, s1Var.getContext(), false);
                         h.R = str;
                         h.S = false;
-                        CharSequence[] charSequenceArr = {uo6.M0(2131747382, null), uo6.M0(2131751690, null)};
+                        CharSequence[] charSequenceArr = {qo6.M0(2131747382, null), qo6.M0(2131751690, null)};
                         DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() {
                             @Override
                             public final void onClick(DialogInterface dialogInterface, int i10) {
@@ -115,14 +115,14 @@ public final class o1 implements Runnable {
                                     s1Var2.d(clickableSpan, staticLayout, f7);
                                 } else if (i10 == 1) {
                                     String str2 = str;
-                                    cn.g(str2);
-                                    if (cn.G3()) {
+                                    an.g(str2);
+                                    if (an.H3()) {
                                         if (str2.startsWith("@")) {
-                                            yw2.v(null, 2131743114, b61.b0(eVar), 2131623994, 36);
+                                            sw2.v(null, 2131743114, x51.b0(eVar), 2131623994, 36);
                                         } else if (!str2.startsWith("#") && !str2.startsWith("$")) {
-                                            yw2.v(null, 2131748560, b61.b0(eVar), 2131623994, 36);
+                                            sw2.v(null, 2131748560, x51.b0(eVar), 2131623994, 36);
                                         } else {
-                                            yw2.v(null, 2131749004, b61.b0(eVar), 2131623994, 36);
+                                            sw2.v(null, 2131749004, x51.b0(eVar), 2131623994, 36);
                                         }
                                     }
                                 }
@@ -133,9 +133,9 @@ public final class o1 implements Runnable {
                         h.J0 = new n1(this, (byte) 0);
                         h.show();
                     } else {
-                        uj6Var = null;
+                        qj6Var = null;
                     }
-                    s1Var.x = uj6Var;
+                    s1Var.x = qj6Var;
                     return;
                 }
                 return;
@@ -156,70 +156,70 @@ public final class o1 implements Runnable {
                 }
                 return;
             case 3:
-                o00 o00Var = (o00) this.b;
-                if (o00Var.R == this && !(z = o00Var.Q)) {
-                    o00Var.R = null;
-                    if (!o00Var.W.a) {
-                        o00Var.S = true;
+                m00 m00Var = (m00) this.b;
+                if (m00Var.R == this && !(z = m00Var.Q)) {
+                    m00Var.R = null;
+                    if (!m00Var.W.a) {
+                        m00Var.S = true;
                         return;
                     } else if (!z) {
-                        o00Var.d.setVisibility(0);
-                        y42 y42Var = (y42) o00Var;
-                        y42Var.s1.setTranslationX(0.0f);
-                        y42Var.d.setTranslationY(y42Var.d.getMeasuredHeight());
+                        m00Var.d.setVisibility(0);
+                        t42 t42Var = (t42) m00Var;
+                        t42Var.s1.setTranslationX(0.0f);
+                        t42Var.d.setTranslationY(t42Var.d.getMeasuredHeight());
                         AnimatorSet animatorSet = new AnimatorSet();
-                        y42Var.V3 = animatorSet;
-                        e42 e42Var = y42Var.T3;
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(y42Var, e42Var, 0.0f, 400.0f));
-                        y42Var.V3.setDuration(400L);
-                        y42Var.V3.setStartDelay(20L);
+                        t42Var.V3 = animatorSet;
+                        z32 z32Var = t42Var.T3;
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(t42Var, z32Var, 0.0f, 400.0f));
+                        t42Var.V3.setDuration(400L);
+                        t42Var.V3.setStartDelay(20L);
                         Float valueOf = Float.valueOf(0.0f);
-                        e42Var.getClass();
-                        e42Var.a(y42Var, valueOf);
-                        y42Var.V3.start();
-                        h8b h8bVar = y42Var.U3;
-                        if (h8bVar != null) {
-                            h8bVar.d();
+                        z32Var.getClass();
+                        z32Var.a(t42Var, valueOf);
+                        t42Var.V3.start();
+                        z8b z8bVar = t42Var.U3;
+                        if (z8bVar != null) {
+                            z8bVar.d();
                         }
-                        h8b h8bVar2 = new h8b((Object) y42Var.d, (pt4) h8b.p, 0.0f);
-                        y42Var.U3 = h8bVar2;
-                        i8b i8bVar = h8bVar2.m;
-                        if (y42Var.L0) {
+                        z8b z8bVar2 = new z8b((Object) t42Var.d, (kt4) z8b.p, 0.0f);
+                        t42Var.U3 = z8bVar2;
+                        a9b a9bVar = z8bVar2.m;
+                        if (t42Var.L0) {
                             f = 0.86f;
                         } else {
                             f = 0.75f;
                         }
-                        i8bVar.a(f);
-                        y42Var.U3.m.b(350.0f);
-                        y42Var.U3.h();
-                        y42Var.H = (byte) 1;
+                        a9bVar.a(f);
+                        t42Var.U3.m.b(350.0f);
+                        t42Var.U3.h();
+                        t42Var.H = (byte) 1;
                         AnimatorSet animatorSet2 = new AnimatorSet();
-                        y42Var.y = animatorSet2;
-                        ba baVar = y42Var.f;
-                        sp spVar = up.d;
-                        if (y42Var.h) {
-                            i = y42Var.n;
+                        t42Var.y = animatorSet2;
+                        ba baVar = t42Var.f;
+                        qp qpVar = sp.d;
+                        if (t42Var.h) {
+                            i = t42Var.n;
                         } else {
                             i = 0;
                         }
-                        animatorSet2.playTogether(ObjectAnimator.ofInt(baVar, spVar, i));
-                        y42Var.y.setDuration(400L);
-                        y42Var.y.setStartDelay(20L);
-                        y42Var.y.setInterpolator(y42Var.I);
-                        rp rpVar = new rp((int[]) null);
-                        y42Var.W3 = new hr1(y42Var, rpVar, y42Var.x, (byte) 11);
-                        y42Var.U3.a(new cz0(y42Var, (byte) 4));
-                        y42Var.y.addListener(new i00(y42Var, (byte) 2));
-                        rpVar.d();
-                        v28.e().k(101, 512);
-                        y42Var.y.start();
+                        animatorSet2.playTogether(ObjectAnimator.ofInt(baVar, qpVar, i));
+                        t42Var.y.setDuration(400L);
+                        t42Var.y.setStartDelay(20L);
+                        t42Var.y.setInterpolator(t42Var.I);
+                        pp ppVar = new pp((int[]) null);
+                        t42Var.W3 = new dr1(t42Var, ppVar, t42Var.x, (byte) 11);
+                        t42Var.U3.a(new yy0(t42Var, (byte) 4));
+                        t42Var.y.addListener(new g00(t42Var, (byte) 2));
+                        ppVar.d();
+                        e38.e().k(101, 512);
+                        t42Var.y.start();
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        y42Var.G();
-                        y42Var.b.invalidate();
-                        ofFloat.addUpdateListener(new c32(y42Var, (byte) 1));
+                        t42Var.F();
+                        t42Var.b.invalidate();
+                        ofFloat.addUpdateListener(new x22(t42Var, (byte) 1));
                         ofFloat.setStartDelay(25L);
                         ofFloat.setDuration(200L);
-                        ofFloat.setInterpolator(k93.f);
+                        ofFloat.setInterpolator(d93.f);
                         ofFloat.start();
                         return;
                     } else {
@@ -228,26 +228,26 @@ public final class o1 implements Runnable {
                 }
                 return;
             case 4:
-                g40 g40Var = (g40) this.b;
-                a50 a50Var = g40Var.H;
+                e40 e40Var = (e40) this.b;
+                y40 y40Var = e40Var.H;
                 if (MediaController.x().y0 != null) {
-                    int i10 = a50Var.B2 + 1;
-                    a50Var.B2 = i10;
+                    int i10 = y40Var.B2 + 1;
+                    y40Var.B2 = i10;
                     if (i10 == 1) {
-                        g40Var.w = true;
-                        a50Var.z2 = 1;
+                        e40Var.w = true;
+                        y40Var.z2 = 1;
                         if (MediaController.x().G()) {
-                            a50Var.O0();
-                        } else if (a50Var.z2 == 1) {
-                            cn.r(a50Var.G2);
-                            a50Var.D2 = 0L;
+                            y40Var.O0();
+                        } else if (y40Var.z2 == 1) {
+                            an.r(y40Var.G2);
+                            y40Var.D2 = 0L;
                         }
                         MediaController.x().k0(true, 4.0f);
-                        cn.h3(this, 2000L);
+                        an.i3(this, 2000L);
                         return;
                     } else if (i10 == 2) {
                         MediaController.x().k0(true, 7.0f);
-                        cn.h3(this, 2000L);
+                        an.i3(this, 2000L);
                         return;
                     } else {
                         MediaController.x().k0(true, 13.0f);
@@ -256,20 +256,20 @@ public final class o1 implements Runnable {
                 }
                 return;
             case 5:
-                a50 a50Var2 = (a50) this.b;
-                a1d a1dVar = MediaController.x().m0;
-                if (a1dVar == null) {
+                y40 y40Var2 = (y40) this.b;
+                rle rleVar = MediaController.x().m0;
+                if (rleVar == null) {
                     U = 0;
                 } else {
-                    U = a1dVar.U();
+                    U = rleVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
-                    float f8 = a50Var2.A2;
+                    float f8 = y40Var2.A2;
                     long currentTimeMillis = System.currentTimeMillis();
-                    long j3 = currentTimeMillis - a50Var2.C2;
-                    a50Var2.C2 = currentTimeMillis;
-                    long j4 = currentTimeMillis - a50Var2.D2;
-                    int i11 = a50Var2.B2;
+                    long j3 = currentTimeMillis - y40Var2.C2;
+                    y40Var2.C2 = currentTimeMillis;
+                    long j4 = currentTimeMillis - y40Var2.D2;
+                    int i11 = y40Var2.B2;
                     if (i11 == 1) {
                         j = 3;
                     } else if (i11 == 2) {
@@ -281,172 +281,172 @@ public final class o1 implements Runnable {
                     if (f9 < 0.0f) {
                         f9 = 0.0f;
                     }
-                    a50Var2.A2 = f9;
-                    qh7 qh7Var = MediaController.x().y0;
-                    if (qh7Var != null && qh7Var.U3()) {
+                    y40Var2.A2 = f9;
+                    vh7 vh7Var = MediaController.x().y0;
+                    if (vh7Var != null && vh7Var.U3()) {
                         if (!MediaController.x().G()) {
-                            MediaController.x().y0.b0 = a50Var2.A2;
+                            MediaController.x().y0.b0 = y40Var2.A2;
                         }
-                        a50Var2.S0(qh7Var, false);
+                        y40Var2.S0(vh7Var, false);
                     }
-                    if (a50Var2.z2 == 1 && a50Var2.B2 > 0 && MediaController.x().G()) {
-                        if (j4 > 200 || a50Var2.A2 == 0.0f) {
-                            a50Var2.D2 = currentTimeMillis;
+                    if (y40Var2.z2 == 1 && y40Var2.B2 > 0 && MediaController.x().G()) {
+                        if (j4 > 200 || y40Var2.A2 == 0.0f) {
+                            y40Var2.D2 = currentTimeMillis;
                             MediaController.x().f0(MediaController.x().y0, f9);
                         }
-                        if (a50Var2.B2 > 0 && a50Var2.A2 > 0.0f) {
-                            cn.h3(a50Var2.G2, 16L);
+                        if (y40Var2.B2 > 0 && y40Var2.A2 > 0.0f) {
+                            an.i3(y40Var2.G2, 16L);
                             return;
                         }
                         return;
                     }
                     return;
                 }
-                a50Var2.C2 = System.currentTimeMillis();
+                y40Var2.C2 = System.currentTimeMillis();
                 return;
             case 6:
                 ?? eVar = new e(null);
-                eVar.S = new jv6();
+                eVar.S = new fv6();
                 eVar.T = new ArrayList();
                 eVar.y = (byte) 1;
                 eVar.K = false;
-                q90 q90Var = (q90) this.b;
-                eVar.W = q90Var.g0();
+                o90 o90Var = (o90) this.b;
+                eVar.W = o90Var.h0();
                 eVar.n = new l0(this, (byte) 27);
-                q90Var.presentFragment((e) eVar);
+                o90Var.presentFragment((e) eVar);
                 return;
             case 7:
-                al6 al6Var = (al6) this.b;
-                py3 py3Var = al6Var.c;
-                ja0 ja0Var = al6Var.a;
-                if (al6Var.H) {
-                    if (al6Var.x) {
-                        al6Var.x = false;
+                wk6 wk6Var = (wk6) this.b;
+                ly3 ly3Var = wk6Var.c;
+                ha0 ha0Var = wk6Var.a;
+                if (wk6Var.H) {
+                    if (wk6Var.x) {
+                        wk6Var.x = false;
                         long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-                        ja0Var.d = currentAnimationTimeMillis;
-                        ja0Var.f = -1L;
-                        ja0Var.e = currentAnimationTimeMillis;
-                        ja0Var.g = 0.5f;
+                        ha0Var.d = currentAnimationTimeMillis;
+                        ha0Var.f = -1L;
+                        ha0Var.e = currentAnimationTimeMillis;
+                        ha0Var.g = 0.5f;
                     }
-                    if ((ja0Var.f > 0 && AnimationUtils.currentAnimationTimeMillis() > ja0Var.f + ja0Var.h) || !al6Var.e()) {
-                        al6Var.H = false;
+                    if ((ha0Var.f > 0 && AnimationUtils.currentAnimationTimeMillis() > ha0Var.f + ha0Var.h) || !wk6Var.e()) {
+                        wk6Var.H = false;
                         return;
                     }
-                    if (al6Var.y) {
-                        al6Var.y = false;
+                    if (wk6Var.y) {
+                        wk6Var.y = false;
                         long uptimeMillis = SystemClock.uptimeMillis();
                         MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                        py3Var.onTouchEvent(obtain);
+                        ly3Var.onTouchEvent(obtain);
                         obtain.recycle();
                     }
-                    if (ja0Var.e != 0) {
+                    if (ha0Var.e != 0) {
                         long currentAnimationTimeMillis2 = AnimationUtils.currentAnimationTimeMillis();
-                        float a = ja0Var.a(currentAnimationTimeMillis2);
-                        ja0Var.e = currentAnimationTimeMillis2;
-                        al6Var.J.scrollListBy((int) (((float) (currentAnimationTimeMillis2 - ja0Var.e)) * ((a * 4.0f) + ((-4.0f) * a * a)) * ja0Var.c));
-                        WeakHashMap weakHashMap = b3d.a;
-                        py3Var.postOnAnimation(this);
+                        float a = ha0Var.a(currentAnimationTimeMillis2);
+                        ha0Var.e = currentAnimationTimeMillis2;
+                        wk6Var.J.scrollListBy((int) (((float) (currentAnimationTimeMillis2 - ha0Var.e)) * ((a * 4.0f) + ((-4.0f) * a * a)) * ha0Var.c));
+                        WeakHashMap weakHashMap = sne.a;
+                        ly3Var.postOnAnimation(this);
                         return;
                     }
-                    hr4.g("Cannot compute scroll delta before calling start()");
+                    ar4.i("Cannot compute scroll delta before calling start()");
                     return;
                 }
                 return;
             case 8:
-                di0 di0Var = (di0) this.b;
-                bi0 bi0Var = di0Var.b;
-                if (bi0Var == null) {
-                    bi0Var = new bi0(di0Var, (byte) 0);
-                    di0Var.b = bi0Var;
+                ai0 ai0Var = (ai0) this.b;
+                yh0 yh0Var = ai0Var.b;
+                if (yh0Var == null) {
+                    yh0Var = new yh0(ai0Var, (byte) 0);
+                    ai0Var.b = yh0Var;
                 }
-                int i12 = di0Var.c + 1;
-                di0Var.c = i12;
-                bi0Var.b = i12;
-                di0Var.postDelayed(bi0Var, ViewConfiguration.getLongPressTimeout() - ViewConfiguration.getTapTimeout());
+                int i12 = ai0Var.c + 1;
+                ai0Var.c = i12;
+                yh0Var.b = i12;
+                ai0Var.postDelayed(yh0Var, ViewConfiguration.getLongPressTimeout() - ViewConfiguration.getTapTimeout());
                 return;
             case 9:
-                for (Thread thread : en0.w.keySet()) {
+                for (Thread thread : bn0.w.keySet()) {
                     if (!thread.isAlive()) {
-                        en0.w.remove(thread);
+                        bn0.w.remove(thread);
                     }
                 }
-                if (!en0.w.isEmpty()) {
-                    cn.h3(((en0) this.b).p, 5000L);
+                if (!bn0.w.isEmpty()) {
+                    an.i3(((bn0) this.b).p, 5000L);
                     return;
                 } else {
-                    en0.x = false;
+                    bn0.x = false;
                     return;
                 }
             case 10:
-                h01 h01Var = (h01) this.b;
-                if (h01Var.J == this && !(z2 = h01Var.L)) {
-                    h01Var.J = null;
-                    k93 k93Var = h01Var.m0;
+                d01 d01Var = (d01) this.b;
+                if (d01Var.J == this && !(z2 = d01Var.L)) {
+                    d01Var.J = null;
+                    d93 d93Var = d01Var.m0;
                     if (!z2) {
-                        h01Var.b.setVisibility(0);
-                        h01Var.f0();
-                        if (h01Var.M) {
-                            h01Var.c.setLayerType(2, null);
+                        d01Var.b.setVisibility(0);
+                        d01Var.g0();
+                        if (d01Var.M) {
+                            d01Var.c.setLayerType(2, null);
                         }
-                        boolean z10 = h01Var.W0;
-                        ViewGroup viewGroup = h01Var.b;
+                        boolean z10 = d01Var.W0;
+                        ViewGroup viewGroup = d01Var.b;
                         if (z10) {
-                            viewGroup.setTranslationX(cn.M(48.0f));
-                            h01Var.b.setAlpha(0.0f);
-                            h01Var.b.setTranslationY(0.0f);
+                            viewGroup.setTranslationX(an.M(48.0f));
+                            d01Var.b.setAlpha(0.0f);
+                            d01Var.b.setTranslationY(0.0f);
                         } else {
-                            viewGroup.setTranslationY(Math.max(0, Math.min(cn.n, h01Var.J())) + cn.M(10.0f) + h01Var.L() + h01Var.e);
+                            viewGroup.setTranslationY(Math.max(0, Math.min(an.n, d01Var.I())) + an.M(10.0f) + d01Var.K() + d01Var.e);
                         }
-                        h01Var.b0();
-                        h01Var.C0 = (byte) 1;
-                        ValueAnimator valueAnimator2 = h01Var.D0;
+                        d01Var.b0();
+                        d01Var.C0 = (byte) 1;
+                        ValueAnimator valueAnimator2 = d01Var.D0;
                         if (valueAnimator2 != null) {
                             valueAnimator2.cancel();
                         }
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(h01Var.E0, 1.0f);
-                        h01Var.D0 = ofFloat2;
-                        ofFloat2.addUpdateListener(new vz0(h01Var, (byte) 0));
-                        h01Var.B0 = new AnimatorSet();
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(d01Var.E0, 1.0f);
+                        d01Var.D0 = ofFloat2;
+                        ofFloat2.addUpdateListener(new rz0(d01Var, (byte) 0));
+                        d01Var.B0 = new AnimatorSet();
                         ArrayList arrayList = new ArrayList();
-                        arrayList.add(ObjectAnimator.ofFloat(h01Var.b, View.TRANSLATION_X, 0.0f));
-                        arrayList.add(ObjectAnimator.ofFloat(h01Var.b, View.ALPHA, 1.0f));
-                        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(h01Var.b, View.TRANSLATION_Y, 0.0f);
-                        ofFloat3.addUpdateListener(new vz0(h01Var, (byte) 1));
+                        arrayList.add(ObjectAnimator.ofFloat(d01Var.b, View.TRANSLATION_X, 0.0f));
+                        arrayList.add(ObjectAnimator.ofFloat(d01Var.b, View.ALPHA, 1.0f));
+                        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(d01Var.b, View.TRANSLATION_Y, 0.0f);
+                        ofFloat3.addUpdateListener(new rz0(d01Var, (byte) 1));
                         arrayList.add(ofFloat3);
-                        ud udVar = h01Var.b0;
-                        sp spVar2 = up.d;
-                        if (h01Var.q0) {
-                            i2 = h01Var.r0;
+                        ud udVar = d01Var.b0;
+                        qp qpVar2 = sp.d;
+                        if (d01Var.q0) {
+                            i2 = d01Var.r0;
                         } else {
                             i2 = 0;
                         }
-                        arrayList.add(ObjectAnimator.ofInt(udVar, spVar2, i2));
-                        arrayList.add(h01Var.D0);
-                        h01Var.z(arrayList, true);
-                        h01Var.B0.playTogether(arrayList);
-                        boolean z11 = h01Var.W0;
-                        AnimatorSet animatorSet3 = h01Var.B0;
+                        arrayList.add(ObjectAnimator.ofInt(udVar, qpVar2, i2));
+                        arrayList.add(d01Var.D0);
+                        d01Var.y(arrayList, true);
+                        d01Var.B0.playTogether(arrayList);
+                        boolean z11 = d01Var.W0;
+                        AnimatorSet animatorSet3 = d01Var.B0;
                         if (z11) {
                             animatorSet3.setDuration(250L);
-                            h01Var.B0.setInterpolator(k93.f);
+                            d01Var.B0.setInterpolator(d93.f);
                         } else {
-                            animatorSet3.setDuration(h01Var.l0);
-                            h01Var.B0.setInterpolator(k93Var);
+                            animatorSet3.setDuration(d01Var.l0);
+                            d01Var.B0.setInterpolator(d93Var);
                         }
-                        AnimatorSet animatorSet4 = h01Var.B0;
-                        if (h01Var.y) {
+                        AnimatorSet animatorSet4 = d01Var.B0;
+                        if (d01Var.y) {
                             j2 = 0;
                         } else {
                             j2 = 20;
                         }
                         animatorSet4.setStartDelay(j2);
-                        h01Var.B0.setInterpolator(k93Var);
-                        h01Var.N0.d();
-                        h01Var.B0.addListener(new a01(h01Var, (byte) 0));
-                        if (h01Var.M0) {
-                            v28.e().k(101, 512);
+                        d01Var.B0.setInterpolator(d93Var);
+                        d01Var.N0.d();
+                        d01Var.B0.addListener(new wz0(d01Var, (byte) 0));
+                        if (d01Var.M0) {
+                            e38.e().k(101, 512);
                         }
-                        h01Var.B0.start();
+                        d01Var.B0.start();
                         return;
                     }
                     return;
@@ -455,44 +455,44 @@ public final class o1 implements Runnable {
             case 11:
                 BubbleActivity bubbleActivity = (BubbleActivity) this.b;
                 if (bubbleActivity.c0 == this) {
-                    if (cn.r2(true)) {
-                        if (e41.a) {
-                            rk4.b("lock app");
+                    if (an.r2(true)) {
+                        if (a41.a) {
+                            mk4.b("lock app");
                         }
                         bubbleActivity.A();
-                    } else if (e41.a) {
-                        rk4.b("didn't pass lock check");
+                    } else if (a41.a) {
+                        mk4.b("didn't pass lock check");
                     }
                     bubbleActivity.c0 = null;
                     return;
                 }
                 return;
             case 12:
-                nd1 nd1Var = (nd1) this.b;
-                CameraView cameraView = nd1Var.d;
-                if (cameraView != null && !nd1Var.S && cameraView.getCameraSession() != null) {
-                    nd1Var.f.post(new pu0(this, (byte) 20));
+                jd1 jd1Var = (jd1) this.b;
+                CameraView cameraView = jd1Var.d;
+                if (cameraView != null && !jd1Var.S && cameraView.getCameraSession() != null) {
+                    jd1Var.f.post(new lu0(this, (byte) 20));
                     return;
                 }
                 return;
             case 13:
-                be1 be1Var = (be1) this.b;
-                be1Var.b(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                be1Var.f.performHapticFeedback(0);
-                Runnable runnable = be1Var.j;
+                xd1 xd1Var = (xd1) this.b;
+                xd1Var.b(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                xd1Var.f.performHapticFeedback(0);
+                Runnable runnable = xd1Var.j;
                 if (runnable != null) {
                     runnable.run();
                     return;
                 }
                 return;
             case 14:
-                if1 if1Var = (if1) this.b;
-                nf1 nf1Var = if1Var.f;
-                if (nf1Var != null && if1Var.e != null) {
-                    float[] fArr2 = if1Var.h;
-                    float[] fArr3 = if1Var.g;
-                    float width = nf1Var.getWidth();
-                    float height = nf1Var.getHeight();
+                ef1 ef1Var = (ef1) this.b;
+                jf1 jf1Var = ef1Var.f;
+                if (jf1Var != null && ef1Var.e != null) {
+                    float[] fArr2 = ef1Var.h;
+                    float[] fArr3 = ef1Var.g;
+                    float width = jf1Var.getWidth();
+                    float height = jf1Var.getHeight();
                     float f10 = -3.4028235E38f;
                     float f11 = Float.MAX_VALUE;
                     for (int i13 = 0; i13 < 4; i13++) {
@@ -506,15 +506,15 @@ public final class o1 implements Runnable {
                         } else {
                             f5 = height;
                         }
-                        if1Var.d(nf1Var, f4, f5);
+                        ef1Var.d(jf1Var, f4, f5);
                         f11 = Math.min(f11, fArr3[1]);
                         f10 = Math.max(f10, fArr3[1]);
                     }
                     float f12 = width / 2.0f;
                     float f13 = height / 2.0f;
-                    float d = if1Var.d(nf1Var, f12, f13);
+                    float d = ef1Var.d(jf1Var, f12, f13);
                     float f14 = fArr3[1];
-                    float d2 = if1Var.d(nf1Var, width, f13) - d;
+                    float d2 = ef1Var.d(jf1Var, width, f13) - d;
                     float f15 = fArr3[1] - f14;
                     if (width <= 0.0f) {
                         fArr = fArr2;
@@ -525,100 +525,100 @@ public final class o1 implements Runnable {
                         fArr = fArr2;
                         hypot = ((float) Math.hypot(d2, f15)) / f12;
                     }
-                    if1.g(nf1Var, fArr);
-                    df1 df1Var = if1Var.e;
+                    ef1.g(jf1Var, fArr);
+                    ze1 ze1Var = ef1Var.e;
                     float degrees = (float) Math.toDegrees(Math.atan2(f15, d2));
-                    TextPaint paint = nf1Var.getEditText().getPaint();
-                    int currentTextColor = nf1Var.getEditText().getCurrentTextColor();
+                    TextPaint paint = jf1Var.getEditText().getPaint();
+                    int currentTextColor = jf1Var.getEditText().getCurrentTextColor();
                     float f16 = fArr[0];
                     float f17 = fArr[1];
                     float f18 = fArr[2];
-                    if (nf1Var.getEditText().getLayout() != null) {
-                        alignment = nf1Var.getEditText().getLayout().getAlignment();
+                    if (jf1Var.getEditText().getLayout() != null) {
+                        alignment = jf1Var.getEditText().getLayout().getAlignment();
                     } else {
                         alignment = null;
                     }
-                    df1Var.d(d, f14, f11, f3, degrees, hypot, paint, currentTextColor, f16, f17, f18, alignment);
-                    ViewParent parent = nf1Var.getParent();
-                    df1 df1Var2 = if1Var.e;
+                    ze1Var.d(d, f14, f11, f3, degrees, hypot, paint, currentTextColor, f16, f17, f18, alignment);
+                    ViewParent parent = jf1Var.getParent();
+                    ze1 ze1Var2 = ef1Var.e;
                     if (parent == null) {
-                        df1Var2.e(null, null);
+                        ze1Var2.e(null, null);
                     } else {
-                        df1Var2.e(nf1Var.x(-1), nf1Var.x(1));
+                        ze1Var2.e(jf1Var.x(-1), jf1Var.x(1));
                     }
-                    if1Var.e.postOnAnimation(this);
+                    ef1Var.e.postOnAnimation(this);
                     return;
                 }
                 return;
             case 15:
-                nf1 nf1Var2 = (nf1) this.b;
-                if (nf1Var2.isAttachedToWindow()) {
-                    nf1Var2.z();
-                    nf1Var2.postOnAnimation(this);
+                jf1 jf1Var2 = (jf1) this.b;
+                if (jf1Var2.isAttachedToWindow()) {
+                    jf1Var2.z();
+                    jf1Var2.postOnAnimation(this);
                     return;
                 }
                 return;
             case 16:
-                y42 y42Var2 = (y42) this.b;
-                if (y42Var2.F4 == this) {
-                    y42Var2.F4 = null;
-                    y42Var2.P0();
+                t42 t42Var2 = (t42) this.b;
+                if (t42Var2.F4 == this) {
+                    t42Var2.F4 = null;
+                    t42Var2.P0();
                     return;
                 }
                 return;
             case 17:
-                d72 d72Var = (d72) this.b;
-                if (d72Var.W) {
-                    d72Var.R.clear();
-                    d72Var.T.clear();
-                    d72Var.U.clear();
-                    d72Var.f();
+                y62 y62Var = (y62) this.b;
+                if (y62Var.W) {
+                    y62Var.R.clear();
+                    y62Var.T.clear();
+                    y62Var.U.clear();
+                    y62Var.f();
                     return;
                 }
                 return;
             case 18:
-                s92 s92Var = (s92) this.b;
-                t92 t92Var = s92Var.T;
-                if (t92Var.b0 != null && !t92Var.c0) {
-                    int computeVerticalScrollOffset = t92Var.N.computeVerticalScrollOffset();
-                    if (t92Var.N.computeVerticalScrollExtent() + computeVerticalScrollOffset >= (s92Var.e() - s92Var.r) + s92Var.n) {
+                n92 n92Var = (n92) this.b;
+                o92 o92Var = n92Var.T;
+                if (o92Var.b0 != null && !o92Var.c0) {
+                    int computeVerticalScrollOffset = o92Var.N.computeVerticalScrollOffset();
+                    if (o92Var.N.computeVerticalScrollExtent() + computeVerticalScrollOffset >= (n92Var.e() - n92Var.r) + n92Var.n) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    float max = Math.max(0.0f, (t92Var.T - Math.max(0, computeVerticalScrollOffset - t92Var.getListTopPadding())) - cn.M(52.0f));
-                    float max2 = Math.max(0.0f, ((t92Var.N.getMeasuredHeight() - (t92Var.T - computeVerticalScrollOffset)) - t92Var.getListTopPadding()) - cn.M(84.0f));
-                    float M = cn.M(32.0f);
-                    if (max < M && computeVerticalScrollOffset > t92Var.getListTopPadding()) {
-                        f6 = (-(1.0f - (max / M))) * cn.M(6.0f);
+                    float max = Math.max(0.0f, (o92Var.T - Math.max(0, computeVerticalScrollOffset - o92Var.getListTopPadding())) - an.M(52.0f));
+                    float max2 = Math.max(0.0f, ((o92Var.N.getMeasuredHeight() - (o92Var.T - computeVerticalScrollOffset)) - o92Var.getListTopPadding()) - an.M(84.0f));
+                    float M = an.M(32.0f);
+                    if (max < M && computeVerticalScrollOffset > o92Var.getListTopPadding()) {
+                        f6 = (-(1.0f - (max / M))) * an.M(6.0f);
                     } else if (max2 < M) {
-                        f6 = cn.M(6.0f) * (1.0f - (max2 / M));
+                        f6 = an.M(6.0f) * (1.0f - (max2 / M));
                     } else {
                         f6 = 0.0f;
                     }
                     int i14 = (int) f6;
-                    if (Math.abs(i14) > 0 && t92Var.N.canScrollVertically(i14) && (f6 <= 0.0f || !z3)) {
-                        t92Var.T += f6;
-                        t92Var.N.scrollBy(0, i14);
-                        s92Var.invalidate();
+                    if (Math.abs(i14) > 0 && o92Var.N.canScrollVertically(i14) && (f6 <= 0.0f || !z3)) {
+                        o92Var.T += f6;
+                        o92Var.N.scrollBy(0, i14);
+                        n92Var.invalidate();
                     }
-                    s92Var.P = true;
-                    s92Var.postDelayed(this, 15L);
+                    n92Var.P = true;
+                    n92Var.postDelayed(this, 15L);
                     return;
                 }
                 return;
             case 19:
-                ta2 ta2Var = (ta2) this.b;
-                o1 o1Var = ta2Var.j1;
-                y42 y42Var3 = ta2Var.d;
-                ay8 ay8Var = ta2Var.v1;
-                if (ay8Var != null) {
-                    EditTextBoldCursor editField = ay8Var.getEditField();
-                    if (!ta2Var.W && editField != null && ta2Var.V && !ta2Var.t1 && !cn.D && !cn.E && y42Var3.m()) {
+                oa2 oa2Var = (oa2) this.b;
+                o1 o1Var = oa2Var.j1;
+                t42 t42Var3 = oa2Var.d;
+                vy8 vy8Var = oa2Var.v1;
+                if (vy8Var != null) {
+                    EditTextBoldCursor editField = vy8Var.getEditField();
+                    if (!oa2Var.W && editField != null && oa2Var.V && !oa2Var.t1 && !an.D && !an.E && t42Var3.m()) {
                         editField.requestFocus();
-                        y42Var3.v(editField);
-                        cn.r(o1Var);
-                        cn.h3(o1Var, 100L);
+                        t42Var3.v(editField);
+                        an.r(o1Var);
+                        an.i3(o1Var, 100L);
                         return;
                     }
                     return;
@@ -626,7 +626,7 @@ public final class o1 implements Runnable {
                 return;
             case 20:
                 try {
-                    gv2.n((gv2) this.b);
+                    av2.n((av2) this.b);
                     return;
                 } catch (IllegalStateException e) {
                     if (TextUtils.equals(e.getMessage(), "Can not perform this action after onSaveInstanceState")) {
@@ -645,123 +645,123 @@ public final class o1 implements Runnable {
                 contactsActivity.j0 = false;
                 return;
             case 22:
-                fm3 fm3Var = (fm3) this.b;
-                fm3Var.r0.onDismiss(fm3Var.z0);
+                am3 am3Var = (am3) this.b;
+                am3Var.r0.onDismiss(am3Var.z0);
                 return;
             case 23:
-                cn.r(this);
-                st3 st3Var = (st3) this.b;
-                if (st3Var.r == 1 && st3Var.s != null) {
-                    Editable text = st3Var.f.a.I0.getText();
+                an.r(this);
+                nt3 nt3Var = (nt3) this.b;
+                if (nt3Var.r == 1 && nt3Var.s != null) {
+                    Editable text = nt3Var.f.a.I0.getText();
                     if (text != null && text.toString().trim().length() > 0) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
                     long uptimeMillis2 = SystemClock.uptimeMillis();
-                    if (st3Var.s.getRightMode() == 2) {
+                    if (nt3Var.s.getRightMode() == 2) {
                         z5 = true;
                     } else {
                         z5 = false;
                     }
-                    long j5 = st3Var.v0;
+                    long j5 = nt3Var.v0;
                     if (uptimeMillis2 - j5 >= 300) {
                         if (!z5) {
-                            if (z4 && uptimeMillis2 - st3Var.Y > 1200 && uptimeMillis2 - st3Var.u0 > 1200) {
-                                st3Var.s.setRightMode(2);
-                                st3Var.v0 = uptimeMillis2;
+                            if (z4 && uptimeMillis2 - nt3Var.Y > 1200 && uptimeMillis2 - nt3Var.u0 > 1200) {
+                                nt3Var.s.setRightMode(2);
+                                nt3Var.v0 = uptimeMillis2;
                             }
-                        } else if (!z4 || st3Var.Y > j5) {
-                            st3Var.s.setRightMode(0);
-                            st3Var.v0 = uptimeMillis2;
+                        } else if (!z4 || nt3Var.Y > j5) {
+                            nt3Var.s.setRightMode(0);
+                            nt3Var.v0 = uptimeMillis2;
                         }
                     }
-                    cn.h3(this, 50L);
+                    an.i3(this, 50L);
                     return;
                 }
                 return;
             case 24:
-                vt3 vt3Var = (vt3) this.b;
-                vt3Var.m1 = false;
-                if (vt3Var.isAttachedToWindow() && vt3Var.getVisibility() == 0) {
-                    vt3Var.invalidate();
-                    vt3Var.m1 = true;
-                    vt3Var.postOnAnimation(this);
+                qt3 qt3Var = (qt3) this.b;
+                qt3Var.m1 = false;
+                if (qt3Var.isAttachedToWindow() && qt3Var.getVisibility() == 0) {
+                    qt3Var.invalidate();
+                    qt3Var.m1 = true;
+                    qt3Var.postOnAnimation(this);
                     return;
                 }
                 return;
             case 25:
-                av3 av3Var = (av3) this.b;
-                TextView textView = av3Var.a;
+                wu3 wu3Var = (wu3) this.b;
+                TextView textView = wu3Var.a;
                 Editable editableText = textView.getEditableText();
                 if (editableText == null) {
-                    av3Var.g = false;
+                    wu3Var.g = false;
                     return;
                 }
                 long uptimeMillis3 = SystemClock.uptimeMillis();
-                yu3[] yu3VarArr2 = (yu3[]) editableText.getSpans(0, editableText.length(), yu3.class);
-                int length = yu3VarArr2.length;
+                uu3[] uu3VarArr2 = (uu3[]) editableText.getSpans(0, editableText.length(), uu3.class);
+                int length = uu3VarArr2.length;
                 int i15 = 0;
                 boolean z12 = false;
                 while (true) {
                     int i16 = 33;
                     if (i15 < length) {
-                        yu3 yu3Var = yu3VarArr2[i15];
-                        int spanStart = editableText.getSpanStart(yu3Var);
-                        int spanEnd = editableText.getSpanEnd(yu3Var);
+                        uu3 uu3Var = uu3VarArr2[i15];
+                        int spanStart = editableText.getSpanStart(uu3Var);
+                        int spanEnd = editableText.getSpanEnd(uu3Var);
                         if (spanStart >= 0 && spanEnd > spanStart) {
                             z8 = z9;
                             i8 = length;
-                            yu3VarArr = yu3VarArr2;
-                            if (uptimeMillis3 < (Math.max(0, yu3Var.c - 1) * 22) + yu3Var.a + 320) {
-                                editableText.setSpan(yu3Var, spanStart, spanEnd, 33);
+                            uu3VarArr = uu3VarArr2;
+                            if (uptimeMillis3 < (Math.max(0, uu3Var.c - 1) * 22) + uu3Var.a + 320) {
+                                editableText.setSpan(uu3Var, spanStart, spanEnd, 33);
                                 z12 = z8;
                                 i15++;
                                 length = i8;
-                                yu3VarArr2 = yu3VarArr;
+                                uu3VarArr2 = uu3VarArr;
                                 z9 = z8;
                             }
                         } else {
-                            yu3VarArr = yu3VarArr2;
+                            uu3VarArr = uu3VarArr2;
                             z8 = z9;
                             i8 = length;
                         }
-                        editableText.removeSpan(yu3Var);
+                        editableText.removeSpan(uu3Var);
                         i15++;
                         length = i8;
-                        yu3VarArr2 = yu3VarArr;
+                        uu3VarArr2 = uu3VarArr;
                         z9 = z8;
                     } else {
                         boolean z13 = z9;
                         float f19 = 0.5f;
-                        xu3[] xu3VarArr2 = (xu3[]) editableText.getSpans(0, editableText.length(), xu3.class);
-                        int length2 = xu3VarArr2.length;
+                        tu3[] tu3VarArr2 = (tu3[]) editableText.getSpans(0, editableText.length(), tu3.class);
+                        int length2 = tu3VarArr2.length;
                         int i17 = 0;
                         while (i17 < length2) {
-                            xu3 xu3Var = xu3VarArr2[i17];
-                            int spanStart2 = editableText.getSpanStart(xu3Var);
-                            int spanEnd2 = editableText.getSpanEnd(xu3Var);
+                            tu3 tu3Var = tu3VarArr2[i17];
+                            int spanStart2 = editableText.getSpanStart(tu3Var);
+                            int spanEnd2 = editableText.getSpanEnd(tu3Var);
                             if (spanStart2 >= 0 && spanEnd2 > spanStart2) {
                                 i5 = i9;
-                                if (jz6.y((float) (uptimeMillis3 - xu3Var.a), 750.0f, 1.0f, 0.0f) >= 1.0f) {
-                                    editableText.removeSpan(xu3Var);
-                                    xu3VarArr = xu3VarArr2;
+                                if (qz6.y((float) (uptimeMillis3 - tu3Var.a), 750.0f, 1.0f, 0.0f) >= 1.0f) {
+                                    editableText.removeSpan(tu3Var);
+                                    tu3VarArr = tu3VarArr2;
                                     i3 = length2;
                                     i4 = i17;
                                 } else {
-                                    long j6 = xu3Var.b;
+                                    long j6 = tu3Var.b;
                                     if (j6 <= 0) {
-                                        j6 = xu3Var.a;
+                                        j6 = tu3Var.a;
                                     }
                                     if (uptimeMillis3 >= j6 - 16) {
-                                        if (!xu3Var.e) {
-                                            xu3Var.e = z13;
-                                            lt3 lt3Var = av3Var.h;
-                                            if (lt3Var != null) {
-                                                st3 st3Var2 = lt3Var.b;
-                                                float[] fArr4 = st3Var2.H0;
-                                                io ioVar = st3Var2.c0;
-                                                if (ioVar != null && ioVar.c >= 0.2f && st3Var2.u(fArr4) && (layout = st3Var2.f.a.I0.getLayout()) != null && spanEnd2 <= layout.getText().length()) {
+                                        if (!tu3Var.e) {
+                                            tu3Var.e = z13;
+                                            gt3 gt3Var = wu3Var.h;
+                                            if (gt3Var != null) {
+                                                nt3 nt3Var2 = gt3Var.b;
+                                                float[] fArr4 = nt3Var2.H0;
+                                                go goVar = nt3Var2.c0;
+                                                if (goVar != null && goVar.c >= 0.2f && nt3Var2.u(fArr4) && (layout = nt3Var2.f.a.I0.getLayout()) != null && spanEnd2 <= layout.getText().length()) {
                                                     int lineForOffset = layout.getLineForOffset(spanStart2);
                                                     float primaryHorizontal = layout.getPrimaryHorizontal(spanStart2);
                                                     if (layout.getLineForOffset(spanEnd2) == lineForOffset) {
@@ -769,15 +769,15 @@ public final class o1 implements Runnable {
                                                     } else {
                                                         lineRight = layout.getLineRight(lineForOffset);
                                                     }
-                                                    xu3VarArr = xu3VarArr2;
-                                                    wt3 wt3Var = st3Var2.x;
+                                                    tu3VarArr = tu3VarArr2;
+                                                    rt3 rt3Var = nt3Var2.x;
                                                     float f20 = primaryHorizontal + fArr4[i5];
                                                     i3 = length2;
                                                     float lineTop = layout.getLineTop(lineForOffset) + fArr4[1];
                                                     float max3 = Math.max(primaryHorizontal, lineRight) + fArr4[i5];
                                                     float lineBottom = layout.getLineBottom(lineForOffset) + fArr4[1];
-                                                    int i18 = ((int) (st3Var2.U * 2.5f)) + 2;
-                                                    Random random = wt3Var.t;
+                                                    int i18 = ((int) (nt3Var2.U * 2.5f)) + 2;
+                                                    Random random = rt3Var.t;
                                                     if (random.nextFloat() < f19) {
                                                         i7 = 1;
                                                     } else {
@@ -786,73 +786,73 @@ public final class o1 implements Runnable {
                                                     int i19 = i18 + i7;
                                                     int i20 = i5;
                                                     while (i20 < i19) {
-                                                        wt3 wt3Var2 = wt3Var;
+                                                        rt3 rt3Var2 = rt3Var;
                                                         float max4 = (Math.max(1.0f, max3 - f20) * random.nextFloat()) + f20;
-                                                        float z14 = pl4.z(lineBottom, lineTop, k09.f(random, 0.85f, 0.15f), lineTop);
-                                                        float M2 = cn.M((random.nextFloat() * 7.0f) + 3.0f);
+                                                        float z14 = kl4.z(lineBottom, lineTop, g19.f(random, 0.85f, 0.15f), lineTop);
+                                                        float M2 = an.M((random.nextFloat() * 7.0f) + 3.0f);
                                                         float f21 = lineTop;
                                                         double nextFloat = ((random.nextFloat() - f19) * 2.2f) - 1.5707963267948966d;
-                                                        wt3Var2.j(max4, z14, ((float) Math.cos(nextFloat)) * M2, ((float) Math.sin(nextFloat)) * M2, k09.f(random, 0.55f, 0.45f), k09.f(random, f19, 0.55f));
+                                                        rt3Var2.j(max4, z14, ((float) Math.cos(nextFloat)) * M2, ((float) Math.sin(nextFloat)) * M2, g19.f(random, 0.55f, 0.45f), g19.f(random, f19, 0.55f));
                                                         i20++;
                                                         lineTop = f21;
-                                                        wt3Var = wt3Var2;
+                                                        rt3Var = rt3Var2;
                                                         i17 = i17;
                                                         f19 = 0.5f;
                                                     }
                                                 } else {
-                                                    xu3VarArr = xu3VarArr2;
+                                                    tu3VarArr = tu3VarArr2;
                                                     i3 = length2;
                                                 }
                                                 i4 = i17;
                                                 i6 = 33;
-                                                editableText.setSpan(xu3Var, spanStart2, spanEnd2, i6);
+                                                editableText.setSpan(tu3Var, spanStart2, spanEnd2, i6);
                                             }
                                         }
-                                        xu3VarArr = xu3VarArr2;
+                                        tu3VarArr = tu3VarArr2;
                                         i3 = length2;
                                         i4 = i17;
                                         i6 = i16;
-                                        editableText.setSpan(xu3Var, spanStart2, spanEnd2, i6);
+                                        editableText.setSpan(tu3Var, spanStart2, spanEnd2, i6);
                                     } else {
-                                        xu3VarArr = xu3VarArr2;
+                                        tu3VarArr = tu3VarArr2;
                                         i3 = length2;
                                         i4 = i17;
                                     }
                                     z12 = true;
                                 }
                             } else {
-                                xu3VarArr = xu3VarArr2;
+                                tu3VarArr = tu3VarArr2;
                                 i3 = length2;
                                 i4 = i17;
                                 i5 = i9;
-                                editableText.removeSpan(xu3Var);
+                                editableText.removeSpan(tu3Var);
                             }
                             i17 = i4 + 1;
                             i9 = i5;
-                            xu3VarArr2 = xu3VarArr;
+                            tu3VarArr2 = tu3VarArr;
                             length2 = i3;
                             i16 = 33;
                             f19 = 0.5f;
                             z13 = true;
                         }
-                        for (wu3 wu3Var : (wu3[]) editableText.getSpans(i9, editableText.length(), wu3.class)) {
-                            if (wu3Var.a != 0) {
-                                int spanStart3 = editableText.getSpanStart(wu3Var);
-                                int spanEnd3 = editableText.getSpanEnd(wu3Var);
+                        for (su3 su3Var : (su3[]) editableText.getSpans(i9, editableText.length(), su3.class)) {
+                            if (su3Var.a != 0) {
+                                int spanStart3 = editableText.getSpanStart(su3Var);
+                                int spanEnd3 = editableText.getSpanEnd(su3Var);
                                 if (spanStart3 >= 0 && spanEnd3 > spanStart3) {
-                                    long j7 = wu3Var.a;
+                                    long j7 = su3Var.a;
                                     if (j7 == 0 || uptimeMillis3 < j7 + 300) {
-                                        editableText.setSpan(wu3Var, spanStart3, spanEnd3, 33);
+                                        editableText.setSpan(su3Var, spanStart3, spanEnd3, 33);
                                         z12 = true;
                                     }
                                 }
-                                editableText.removeSpan(wu3Var);
+                                editableText.removeSpan(su3Var);
                             }
                         }
-                        zu3 zu3Var = av3Var.j;
-                        if (zu3Var != null && av3Var.m > 0.0f && editableText.getSpanStart(zu3Var) >= 0) {
+                        vu3 vu3Var = wu3Var.j;
+                        if (vu3Var != null && wu3Var.m > 0.0f && editableText.getSpanStart(vu3Var) >= 0) {
                             z6 = false;
-                            editableText.setSpan(av3Var.j, 0, editableText.length(), 18);
+                            editableText.setSpan(wu3Var.j, 0, editableText.length(), 18);
                             z7 = true;
                         } else {
                             z6 = false;
@@ -862,48 +862,48 @@ public final class o1 implements Runnable {
                             textView.postOnAnimation(this);
                             return;
                         } else {
-                            av3Var.g = z6;
+                            wu3Var.g = z6;
                             return;
                         }
                     }
                 }
                 break;
             case 26:
-                if (!((pv3) this.b).a.isEmpty()) {
+                if (!((lv3) this.b).a.isEmpty()) {
                     long elapsedRealtime = SystemClock.elapsedRealtime();
                     int i21 = 0;
-                    while (i21 < ((pv3) this.b).a.size()) {
-                        ov3 ov3Var = (ov3) ((pv3) this.b).a.get(i21);
-                        if (ov3Var.getLastTaskTime() < elapsedRealtime - 30000) {
-                            ov3Var.recycle();
-                            ((pv3) this.b).a.remove(i21);
-                            ((pv3) this.b).e--;
+                    while (i21 < ((lv3) this.b).a.size()) {
+                        kv3 kv3Var = (kv3) ((lv3) this.b).a.get(i21);
+                        if (kv3Var.getLastTaskTime() < elapsedRealtime - 30000) {
+                            kv3Var.recycle();
+                            ((lv3) this.b).a.remove(i21);
+                            ((lv3) this.b).e--;
                             i21--;
                         }
                         i21++;
                     }
                 }
-                if (((pv3) this.b).a.isEmpty() && ((pv3) this.b).c.isEmpty()) {
-                    ((pv3) this.b).h = false;
+                if (((lv3) this.b).a.isEmpty() && ((lv3) this.b).c.isEmpty()) {
+                    ((lv3) this.b).h = false;
                     return;
                 }
                 Utilities.e.c(this, 30000L);
-                ((pv3) this.b).h = true;
+                ((lv3) this.b).h = true;
                 return;
             case 27:
-                gx3 gx3Var = (gx3) this.b;
-                gx3Var.M.clear();
-                gx3Var.getNotificationCenter().k(314, new Object[0]);
+                cx3 cx3Var = (cx3) this.b;
+                cx3Var.M.clear();
+                cx3Var.getNotificationCenter().k(314, new Object[0]);
                 return;
             case 28:
-                zo zoVar = (zo) this.b;
-                zoVar.a(true);
-                zoVar.invalidateSelf();
+                xo xoVar = (xo) this.b;
+                xoVar.a(true);
+                xoVar.invalidateSelf();
                 return;
             default:
-                py3 py3Var2 = (py3) this.b;
-                py3Var2.x = null;
-                py3Var2.drawableStateChanged();
+                ly3 ly3Var2 = (ly3) this.b;
+                ly3Var2.x = null;
+                ly3Var2.drawableStateChanged();
                 return;
         }
     }

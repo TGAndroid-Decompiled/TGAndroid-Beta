@@ -1,22 +1,62 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class dr8 extends d6 {
-    public final z6c a;
+public final class dr8 implements Runnable {
+    public final byte a;
     public final PhotoViewer b;
+    public final Bitmap c;
 
-    public dr8(PhotoViewer photoViewer, z6c z6cVar) {
+    public dr8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+        this.a = b;
         this.b = photoViewer;
-        this.a = z6cVar;
+        this.c = bitmap;
     }
 
     @Override
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr8.a():boolean");
-    }
-
-    @Override
-    public final void b(int r37) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dr8.b(int):void");
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                an.h3(new dr8(photoViewer, bitmap, (byte) 5));
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                an.h3(new dr8(photoViewer, bitmap, (byte) 4));
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                an.h3(new dr8(photoViewer, bitmap, (byte) 6));
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.i9;
+                photoViewer.f(bitmap);
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.i9;
+                photoViewer.E4.e0(bitmap);
+                photoViewer.v5.setUndoCutState(true);
+                photoViewer.l2(true, true);
+                return;
+        }
     }
 }

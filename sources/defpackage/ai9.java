@@ -1,29 +1,53 @@
 package defpackage;
+public class ai9 {
+    public static final ai9 d = new ai9(0, 0, (byte) 0);
+    public final byte a;
+    public int b;
+    public int c;
 
-import android.view.animation.Interpolator;
-public final class ai9 implements Interpolator {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final Interpolator d;
-
-    public ai9(boolean z, float f, float f2, Interpolator interpolator) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = interpolator;
+    public ai9(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final float getInterpolation(float f) {
-        boolean z = this.a;
-        float f2 = this.b;
-        float f3 = this.c;
-        Interpolator interpolator = this.d;
-        float f4 = (f - f2) / (f3 - f2);
-        if (z) {
-            return 1.0f - interpolator.getInterpolation(1.0f - igf.a(f4, 0.0f, 1.0f));
+    public final int a() {
+        int i = this.c;
+        if (i != 2) {
+            if (i != 5) {
+                if (i != 29) {
+                    if (i != 42) {
+                        if (i != 22) {
+                            if (i != 23) {
+                                return 0;
+                            }
+                            return 15;
+                        }
+                        return 1073741824;
+                    }
+                    return 16;
+                }
+                return 12;
+            }
+            return 11;
         }
-        return interpolator.getInterpolation(igf.a(f4, 0.0f, 1.0f));
+        return 10;
+    }
+
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(ai9.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return ayb.j(sb, this.c, "]");
+            default:
+                return super.toString();
+        }
     }
 }

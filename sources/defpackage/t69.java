@@ -1,27 +1,51 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class t69 extends r79 {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        in inVar;
-        super.dispatchDraw(canvas);
-        rn rnVar = this.e;
-        if (rnVar != null && (inVar = rnVar.k) != null) {
-            inVar.v0(false);
-        }
+import android.graphics.RectF;
+import j$.util.function.Consumer$CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.function.Consumer;
+import org.telegram.ui.ProfileActivity;
+public final class t69 implements Consumer {
+    public final byte a;
+    public final Object b;
+
+    public t69(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (getImageReceiver().D()) {
-            accessibilityNodeInfo.setText(uo6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, uo6.M0(2131747382, null)));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, uo6.M0(2131754813, null)));
-            return;
+    public final void accept(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.o7;
+                HashSet hashSet = profileActivity.w5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().m4.g(profileActivity.i1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.y4(true);
+                return;
+            default:
+                an.h3(new jbb((bpb) obj2, (List) obj, (byte) 25));
+                return;
         }
-        accessibilityNodeInfo.setVisibleToUser(false);
+    }
+
+    public final Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

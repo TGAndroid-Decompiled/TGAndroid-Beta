@@ -1,87 +1,36 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class yic extends oa {
-    public final gjc d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class yic extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<Long> creator_chat_ids;
+    public ArrayList<Long> joined_chat_ids;
+    public ArrayList<TLRPC.User> users;
 
-    public yic(gjc gjcVar) {
-        this.d = gjcVar;
+    @Override
+    public final String getName() {
+        return "communities.participantJoinedChats";
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        int i = vo9Var.f;
-        if (i != 0 && i != 3) {
-            return false;
-        }
-        return true;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.creator_chat_ids = Vector.deserializeLong(inputSerializedData, z);
+        this.joined_chat_ids = Vector.deserializeLong(inputSerializedData, z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
     @Override
-    public final int b() {
-        return this.d.b.size() + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == b() - 1) {
-            return 2;
-        }
-        return ((zic) this.d.b.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        this.d.c = b();
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.vo9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yic.t(vo9, int):void");
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        int i2;
-        int i3;
-        int i4;
-        gjc gjcVar = this.d;
-        if (i != 0 && i != 3) {
-            if (i == 2) {
-                xic xicVar = new xic(this, gjcVar.getParentActivity());
-                gjcVar.I0 = xicVar;
-                return new vo9(xicVar);
-            }
-            nt4 nt4Var = new nt4(viewGroup.getContext(), null);
-            nt4Var.setViewType(24);
-            nt4Var.setIsSingleCell(true);
-            nt4Var.x = true;
-            return new vo9(nt4Var);
-        }
-        djc djcVar = new djc(gjcVar, viewGroup.getContext(), false);
-        if (i == 3) {
-            i2 = ((e) gjcVar).currentAccount;
-            boolean x = lvc.x(cq7.w1(i2).b2(Long.valueOf(-gjcVar.a)));
-            djcVar.setForumIcon(nx4.d(kx4.k[0], ""));
-            if (!x) {
-                i3 = 2131753021;
-            } else {
-                i3 = 2131753023;
-            }
-            djcVar.setTitleOverride(uo6.M0(i3, null));
-            if (!x) {
-                i4 = 2131753022;
-            } else {
-                i4 = 2131753024;
-            }
-            djcVar.setCustomMessage(uo6.M0(i4, null));
-        }
-        z = ((e) gjcVar).inPreviewMode;
-        djcVar.n0 = z;
-        djcVar.setArchivedPullAnimation(gjcVar.x);
-        return new vo9(djcVar);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1921494742);
+        Vector.serializeLong(outputSerializedData, this.creator_chat_ids);
+        Vector.serializeLong(outputSerializedData, this.joined_chat_ids);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

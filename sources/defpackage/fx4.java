@@ -1,96 +1,94 @@
 package defpackage;
 
-import java.util.List;
-public final class fx4 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public float E;
-    public int F;
-    public boolean G;
-    public float H;
-    public byte[] I;
-    public int J;
-    public rq2 K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
-    public String a;
-    public String b;
-    public x06 c;
-    public String d;
-    public int e;
-    public int f;
-    public float g;
-    public int h;
-    public int i;
-    public int j;
-    public String k;
-    public ct7 l;
-    public String m;
-    public boolean n;
-    public long o;
-    public String p;
-    public int q;
-    public String r;
-    public String s;
-    public int t;
-    public int u;
-    public List v;
-    public by3 w;
-    public long x;
-    public boolean y;
-    public int z;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class fx4 extends URLSpan {
+    public static final int e = 0;
+    public final String a;
+    public final TLRPC.TL_messageEntityFormattedDate b;
+    public final gqd c;
+    public final boolean d;
 
-    public fx4() {
-        zv4 zv4Var = x06.b;
-        this.c = zp9.e;
-        this.g = -1.0f;
-        this.i = -1;
-        this.j = -1;
-        this.t = -1;
-        this.u = -1;
-        this.x = Long.MAX_VALUE;
-        this.z = -1;
-        this.A = -1;
-        this.B = -1;
-        this.C = -1;
-        this.D = -1;
-        this.E = -1.0f;
-        this.H = 1.0f;
-        this.J = -1;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.O = -1;
-        this.P = -1;
-        this.S = -1;
-        this.T = 1;
-        this.U = -1;
-        this.V = -1;
-        this.W = 0;
-        this.h = 0;
-        this.n = false;
+    public fx4(fx4 fx4Var, boolean z) {
+        super(fx4Var.a);
+        this.a = fx4Var.a;
+        this.b = fx4Var.b;
+        this.c = fx4Var.c;
+        this.d = z;
     }
 
-    public final void a(float f) {
-        boolean z;
-        if (f != -1.0f && f <= 0.0f) {
-            z = false;
-        } else {
-            z = true;
+    public static CharSequence a(CharSequence charSequence, boolean z) {
+        String str;
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            fx4[] fx4VarArr = (fx4[]) spanned.getSpans(0, spanned.length(), fx4.class);
+            int length = fx4VarArr.length;
+            ?? r4 = 0;
+            int i = 0;
+            while (i < length) {
+                fx4 fx4Var = fx4VarArr[i];
+                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = fx4Var.b;
+                if (tL_messageEntityFormattedDate.flags != 0 && (fx4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
+                    if (r4 == 0) {
+                        charSequence = new SpannableStringBuilder(spanned);
+                        r4 = charSequence;
+                    }
+                    int spanStart = r4.getSpanStart(fx4Var);
+                    int spanEnd = r4.getSpanEnd(fx4Var);
+                    if (spanStart >= 0 && spanEnd >= spanStart) {
+                        if (z) {
+                            str = qo6.A(fx4Var.b, System.currentTimeMillis(), Locale.getDefault(), false);
+                        } else {
+                            str = fx4Var.a;
+                        }
+                        r4.removeSpan(fx4Var);
+                        r4.replace(spanStart, spanEnd, str);
+                        r4.setSpan(new fx4(fx4Var, z), spanStart, str.length() + spanStart, 33);
+                    }
+                }
+                i++;
+                r4 = r4;
+            }
         }
-        tjf.f(z);
-        this.E = f;
+        return charSequence;
+    }
+
+    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
+        return a(spannableStringBuilder, false);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        gqd gqdVar = this.c;
+        if (gqdVar != null) {
+            gqdVar.a(textPaint);
+        }
+        if (i == color) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textPaint.setUnderlineText(z);
+    }
+
+    public fx4(String str, gqd gqdVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+        super(str);
+        this.a = str;
+        this.b = tL_messageEntityFormattedDate;
+        this.c = gqdVar;
+        this.d = false;
+    }
+
+    @Override
+    public final void onClick(View view) {
     }
 }

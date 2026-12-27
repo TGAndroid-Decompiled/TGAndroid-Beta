@@ -1,27 +1,26 @@
 package defpackage;
-public final class scc implements Runnable {
-    public final byte a;
-    public final adc b;
 
-    public scc(adc adcVar, byte b) {
-        this.a = b;
-        this.b = adcVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class scc extends x9c {
+    public int id;
+    public long random_id;
+
+    @Override
+    public final String getName() {
+        return "updateMessageID";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        adc adcVar = this.b;
-        switch (b) {
-            case 0:
-                adcVar.b(false);
-                return;
-            case 1:
-                adcVar.c();
-                return;
-            default:
-                adcVar.b(false);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt32(z);
+        this.random_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1318109142);
+        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

@@ -1,132 +1,170 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class wbb extends lo9 {
+import android.content.SharedPreferences;
+import android.os.Debug;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.utils.twidget.WidgetEngineService;
+import org.telegram.utils.twidget.z;
+public final class wbb implements Runnable {
     public final byte a;
-    public final Object b;
-
-    public wbb(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        en9 en9Var;
-        ufd ufdVar;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                if (i == 0) {
-                    ((y9c) obj).w0 = false;
+    public final void run() {
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    pxe pxeVar = new pxe();
+                    k0f k0fVar = pxeVar.r0;
+                    if (k0fVar != null) {
+                        k0fVar.b(false);
+                    }
+                    if (!pxeVar.o0) {
+                        pxeVar.Q0 = true;
+                    } else {
+                        pxeVar.Q0 = false;
+                        pxeVar.n0 = 1;
+                        zt1 zt1Var = pxeVar.A0;
+                        if (zt1Var != null) {
+                            zt1Var.setPosition(1);
+                        }
+                    }
+                    T.presentFragment(pxeVar);
                     return;
                 }
+                return;
+            case 1:
+                oz0.APP_ERROR.a();
+                return;
+            case 2:
+                e T2 = LaunchActivity.T();
+                if (T2 != null) {
+                    T2.presentFragment(new wib());
+                    return;
+                }
+                return;
+            case 3:
+                e38.f(mfe.w0).m(222, new Object[0]);
+                return;
+            case 4:
+                kq7.g1().edit().putInt("storydualhint", kq7.g1().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 5:
+                j0c.x = null;
+                return;
+            case 6:
+                SharedPreferences.Editor edit = kq7.g1().edit();
+                xqd.f = Boolean.TRUE;
+                edit.putBoolean("nothanos", true).apply();
                 return;
             case 7:
-                if (i == 1) {
-                    cn.x1(((lcc) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
+                SharedPreferences.Editor edit2 = kq7.g1().edit();
+                xqd.f = Boolean.TRUE;
+                edit2.putBoolean("nothanos", true).apply();
                 return;
             case 8:
-                if (i == 1) {
-                    cn.x1(((qgc) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
+                ord.N = false;
+                ord.B(false);
                 return;
             case 9:
+                v6e.X = null;
+                HashMap hashMap = v6e.W;
+                ArrayList arrayList = new ArrayList(hashMap.values());
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    v6e.B((vh7) obj);
+                }
+                hashMap.clear();
+                return;
             case 10:
-            case 15:
-            case 17:
-            case 18:
-            default:
+                if (VoIPService.getSharedState() != null) {
+                    VoIPService.getSharedState().acceptIncomingCall();
+                    return;
+                }
                 return;
             case 11:
-                if (i == 1) {
-                    cn.x1(((svc) obj).T1.getEditText());
-                    return;
-                }
+                sre.b();
                 return;
             case 12:
-                ewc ewcVar = (ewc) obj;
-                if (i == 1) {
-                    ewcVar.V1 = false;
-                    return;
-                } else if (i == 0) {
-                    if (ewcVar.V1) {
-                        ewcVar.V1 = false;
-                        return;
-                    }
-                    un9 un9Var = ewcVar.m1;
-                    vo9 N = un9Var.N(0);
-                    vo9 N2 = un9Var.N(1);
-                    if (N != null && N2 != null && !ewcVar.L) {
-                        int top = N.a.getTop() - un9Var.getPaddingTop();
-                        int top2 = (N2.a.getTop() + ((int) un9Var.getY())) - cn.m;
-                        if (top < 0 && top2 > 0) {
-                            if (top2 <= (-top)) {
-                                top = top2;
-                            }
-                            if (un9Var.canScrollVertically(top)) {
-                                ewcVar.V1 = true;
-                                un9Var.C0(0, top, k93.h);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                } else {
-                    return;
-                }
+                tre.d();
+                return;
             case 13:
-                jwc jwcVar = (jwc) obj;
-                bda bdaVar = jwcVar.m1;
-                if (i == 0 && jwcVar.z1) {
-                    if (cn.M(13.0f) + jwcVar.w1 + jwcVar.u0 < (cn.m << 1) && bdaVar.canScrollVertically(1) && (en9Var = (en9) bdaVar.N(0)) != null) {
-                        View view = en9Var.a;
-                        if (view.getTop() > 0) {
-                            bdaVar.C0(0, view.getTop(), null);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
+                VoIPPreNotificationService.d();
                 return;
             case 14:
-                if (i == 1) {
-                    cn.x1(((UsersSelectActivity) obj).c);
-                    return;
-                }
+                VoIPService.lambda$startConferenceGroupCall$38();
+                return;
+            case 15:
+                VoIPService.lambda$startOutgoingCall$6();
                 return;
             case 16:
-                if (i == 1 && (ufdVar = ((ycd) obj).r0) != null) {
-                    ufdVar.a();
+                VoIPService.lambda$startGroupCall$27();
+                return;
+            case 17:
+                VoIPService.lambda$onDestroy$94();
+                return;
+            case 18:
+                VoIPService.lambda$acceptIncomingCall$97();
+                return;
+            case 19:
+                VoIPService.lambda$configureDeviceForCall$107();
+                return;
+            case 20:
+                PhotoViewer.s0().B(false, false);
+                return;
+            case 21:
+                return;
+            case 22:
+                break;
+            case 23:
+                v7f.i();
+                return;
+            default:
+                if (z.a()) {
+                    v7f.f.clear();
+                    for (r7f r7fVar : v7f.a.values()) {
+                        b8f b8fVar = r7fVar.v;
+                        if (b8fVar != null && b8fVar.e != null) {
+                            b8fVar.n();
+                        }
+                    }
                     return;
                 }
                 return;
-            case 19:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    cn.x1(wallpapersListActivity.getParentActivity().getCurrentFocus());
+        }
+        while (true) {
+            try {
+                synchronized (tpf.a) {
+                    while (tpf.b == 0) {
+                        tpf.a.wait();
+                    }
                 }
-                if (i != 0) {
-                    z = true;
+                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
+                if (nativeHeapAllocatedSize > 419430400) {
+                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
+                    WidgetEngineService.exitNow(1);
                 }
-                wallpapersListActivity.j0 = z;
+                Thread.sleep(500L);
+            } catch (InterruptedException unused) {
                 return;
+            }
         }
     }
 
-    @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wbb.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public wbb(byte b) {
+        this.a = b;
+    }
+
+    private final void a() {
     }
 }

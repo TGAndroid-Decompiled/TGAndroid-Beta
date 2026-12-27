@@ -1,16 +1,24 @@
 package defpackage;
-public interface llc {
-    void a(long j, int i, int i2, int i3, klc klcVar);
 
-    void b(yd8 yd8Var, int i, int i2);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class llc extends TLObject {
+    public r7c result;
 
-    int c(cc3 cc3Var, int i, boolean z);
+    @Override
+    public final String getName() {
+        return "messages.composedRichMessageWithAI";
+    }
 
-    void d(long j);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.result = r7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
 
-    void e(int i, yd8 yd8Var);
-
-    int f(cc3 cc3Var, int i, boolean z);
-
-    void g(gx4 gx4Var);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1279604680);
+        this.result.serializeToStream(outputSerializedData);
+    }
 }

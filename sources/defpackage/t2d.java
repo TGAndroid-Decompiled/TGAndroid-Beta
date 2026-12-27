@@ -1,73 +1,40 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class t2d {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(2131296700);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
-        }
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class t2d extends TLMethod {
+    public int hash;
+    public String lang_code;
 
-    public static ipd b(View view, ipd ipdVar, Rect rect) {
-        WindowInsets g = ipdVar.g();
-        if (g != null) {
-            return ipd.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return ipdVar;
-    }
-
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, a78 a78Var) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
-        if (a78Var != null) {
-            onApplyWindowInsetsListener = new s2d(view, a78Var);
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -2016381538) {
+            if (i != -1815339214) {
+                tLObject = null;
+            } else {
+                tLObject = new TLObject();
+            }
         } else {
-            onApplyWindowInsetsListener = null;
+            ?? tLObject2 = new TLObject();
+            tLObject2.countries = new ArrayList<>();
+            tLObject = tLObject2;
         }
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(2131296689, onApplyWindowInsetsListener);
-        }
-        if (view.getTag(2131296688) != null) {
-            return;
-        }
-        if (onApplyWindowInsetsListener != null) {
-            view.setOnApplyWindowInsetsListener(onApplyWindowInsetsListener);
-        } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(2131296700));
-        }
+        return (bkc) TLObject.TLdeserialize("help.CountriesList", tLObject, inputSerializedData, i, z);
     }
 
-    public static void j(View view) {
-        view.stopNestedScroll();
+    @Override
+    public final String getName() {
+        return "help.getCountriesList";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1935116200);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

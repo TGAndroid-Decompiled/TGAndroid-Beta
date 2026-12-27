@@ -1,51 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
-public final class dsa extends c4 {
-    public static final Parcelable.Creator<dsa> CREATOR = new yge((byte) 4);
-    public final i67 a;
-    public String b;
-    public final JSONObject c;
+import java.io.FileInputStream;
+import java.io.IOException;
+public final class dsa implements bra {
+    public final nsa a;
 
-    public dsa(i67 i67Var, JSONObject jSONObject) {
-        this.a = i67Var;
-        this.c = jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dsa)) {
-            return false;
-        }
-        dsa dsaVar = (dsa) obj;
-        if (!y96.a(this.c, dsaVar.c)) {
-            return false;
-        }
-        return lif.a(this.a, dsaVar.a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    public dsa(nsa nsaVar) {
+        nsaVar.getClass();
+        this.a = nsaVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.c;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
+    public final Object c() {
+        return new csa(this.a.a(null), null, null);
+    }
+
+    @Override
+    public final void f(Object obj, yce yceVar) {
+        byte[] bytes = j96.d.b(csa.Companion.serializer(), (csa) obj).getBytes(kn1.a);
+        bytes.getClass();
+        yceVar.a.write(bytes);
+    }
+
+    @Override
+    public final Object g(FileInputStream fileInputStream) {
+        try {
+            j96 j96Var = j96.d;
+            String str = new String(t2g.b(fileInputStream), kn1.a);
+            wph wphVar = j96Var.b;
+            return (csa) j96Var.a(csa.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new IOException("Cannot parse session data", e);
         }
-        this.b = jSONObject;
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 2, this.a, i);
-        nlf.l(parcel, 3, this.b);
-        nlf.s(parcel, r);
     }
 }

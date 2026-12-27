@@ -1,21 +1,41 @@
 package defpackage;
 
+import android.text.style.URLSpan;
 import android.view.View;
-public final class iy extends r52 {
-    public boolean g0;
+import java.util.HashSet;
+import org.telegram.ui.o;
+public final class iy extends URLSpan {
+    public final byte a;
+    public final jy b;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        this.g0 = true;
-        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
-        this.g0 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - cn.M(56.0f)) - cn.m, 1073741824));
+    public iy(jy jyVar, String str, byte b) {
+        super(str);
+        this.a = b;
+        this.b = jyVar;
     }
 
     @Override
-    public final void requestLayout() {
-        if (!this.g0) {
-            super.requestLayout();
+    public final void onClick(View view) {
+        sv svVar;
+        byte b = this.a;
+        jy jyVar = this.b;
+        switch (b) {
+            case 0:
+                o oVar = jyVar.c;
+                String url = getURL();
+                qj6 qj6Var = oVar.b;
+                yx yxVar = oVar.d;
+                HashSet hashSet = o.g1;
+                if (qj6Var == null) {
+                    svVar = null;
+                } else {
+                    svVar = new sv(oVar, yxVar, qj6Var);
+                }
+                oVar.O(url, null, svVar);
+                return;
+            default:
+                jyVar.c.O(getURL(), null, null);
+                return;
         }
     }
 }

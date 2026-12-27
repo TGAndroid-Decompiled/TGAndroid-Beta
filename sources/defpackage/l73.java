@@ -1,42 +1,39 @@
 package defpackage;
+public final class l73 implements Runnable {
+    public final byte a;
+    public final o73 b;
+    public final Throwable c;
 
-import android.os.Bundle;
-import android.os.ResultReceiver;
-public final class l73 {
-    public static t53 a(String str, String str2) {
-        if (n46.a(str, "CREATE_CANCELED")) {
-            return new r53(str2);
-        }
-        if (n46.a(str, "CREATE_INTERRUPTED")) {
-            return new v53(str2);
-        }
-        return new s53(str2, (byte) 2);
+    public l73(o73 o73Var, Throwable th, byte b) {
+        this.a = b;
+        this.b = o73Var;
+        this.c = th;
     }
 
-    public static u45 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new z18(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new v45(str2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Throwable th = this.c;
+        o73 o73Var = this.b;
+        switch (b) {
+            case 0:
+                a73 a73Var = o73Var.f;
+                if (a73Var != null) {
+                    a73Var.v(new k63(new h1((byte) 26), th.getMessage()));
+                    return;
+                } else {
+                    i46.f("callback");
+                    throw null;
                 }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new r45(str2);
-            }
+            default:
+                a73 a73Var2 = o73Var.f;
+                if (a73Var2 != null) {
+                    a73Var2.v(new m53(th.getMessage(), (byte) 2));
+                    return;
+                } else {
+                    i46.f("callback");
+                    throw null;
+                }
         }
-        return new t45(str2, (byte) 2);
-    }
-
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(Integer.MAX_VALUE, bundle);
     }
 }

@@ -1,93 +1,60 @@
 package defpackage;
 
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public final class g5e {
-    public static final pr6 i = new pr6("SessionTransController", null);
-    public final og1 a;
-    public xra f;
-    public vc1 g;
-    public dsa h;
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
-    public byte e = 0;
-    public final rp9 c = new rp9(Looper.getMainLooper(), (byte) 3);
-    public final s4e d = new s4e(this, (byte) 0);
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class g5e extends kce {
+    public static final int b = 0;
 
-    public g5e(og1 og1Var) {
-        this.a = og1Var;
+    static {
+        kce.h(new kce());
     }
 
-    public final lq9 a() {
-        xra xraVar = this.f;
-        pr6 pr6Var = i;
-        if (xraVar == null) {
-            pr6Var.b("skip transferring as SessionManager is null", new Object[0]);
-            return null;
-        }
-        pg1 c = xraVar.c();
-        if (c == null) {
-            pr6Var.b("skip transferring as CastSession is null", new Object[0]);
-            return null;
-        }
-        rjf.e("Must be called from the main thread.");
-        return c.j;
-    }
-
-    public final void b(int i2) {
-        boolean z;
-        vc1 vc1Var = this.g;
-        if (vc1Var != null) {
-            vc1Var.d = true;
-            xc1 xc1Var = vc1Var.b;
-            if (xc1Var != null && xc1Var.b.cancel(true)) {
-                vc1Var.a = null;
-                vc1Var.b = null;
-                vc1Var.c = null;
-            }
-        }
-        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
-        Iterator it = new HashSet(this.b).iterator();
-        while (it.hasNext()) {
-            def defVar = (def) it.next();
-            byte b = this.e;
-            switch (defVar.a) {
-                case 0:
-                    jjf.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
-                    jjf jjfVar = (jjf) defVar.b;
-                    jjfVar.c();
-                    bvf b2 = jjfVar.c.b(jjfVar.g);
-                    puf m = quf.m(b2.d());
-                    m.c();
-                    quf.v((quf) m.b, b);
-                    m.c();
-                    quf.w((quf) m.b, i2);
-                    b2.e((quf) m.a());
-                    jjfVar.a.a((dvf) b2.a(), 232);
-                    jjfVar.i = false;
-                    break;
-                default:
-                    ou8 ou8Var = new ou8(11);
-                    ou8Var.b = Integer.valueOf(i2);
-                    pq2 pq2Var = (pq2) defVar.b;
-                    if (((byd) pq2Var.c).c == 2) {
-                        z = true;
+    @Override
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        boolean z2;
+        int i;
+        h5e h5eVar = (h5e) view;
+        boolean z3 = false;
+        if (lceVar.s) {
+            h5eVar.f();
+        } else {
+            Object obj = lceVar.H;
+            if (obj == null) {
+                if (lceVar.d == -2) {
+                    h5eVar.c();
+                } else {
+                    if ((lceVar.z & 1) != 0) {
+                        z2 = true;
                     } else {
-                        z = false;
+                        z2 = false;
                     }
-                    ou8Var.c = Boolean.valueOf(z);
-                    pq2.L(pq2Var, new a9g(ou8Var));
-                    break;
+                    h5eVar.d(z2, lceVar.r, lceVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z4 = lceVar.J;
+                long j = lceVar.y;
+                if (!z4) {
+                    h5eVar.g(j, (TLRPC.TL_forumTopic) obj, lceVar.e);
+                } else {
+                    h5eVar.b(j, (TLRPC.TL_forumTopic) obj, lceVar.e);
+                }
             }
         }
-        c();
+        if (e1g.a(lceVar.z, 8)) {
+            i = an.M(10.0f);
+        } else {
+            i = 0;
+        }
+        h5eVar.P = i;
+        if (ceeVar != null && ceeVar.n3 && h5eVar.s) {
+            z3 = true;
+        }
+        h5eVar.setReorder(z3);
     }
 
-    public final void c() {
-        this.c.removeCallbacks(this.d);
-        this.e = (byte) 0;
-        this.h = null;
+    @Override
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new h5e(i, krdVar, context);
     }
 }

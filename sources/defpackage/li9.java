@@ -1,232 +1,435 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Editable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.MetricAffectingSpan;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.text.InputFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class li9 implements LeadingMarginSpan {
-    public final float[] H;
-    private final Path I;
-    public final Paint J;
-    public final float[] K;
-    private final Path L;
-    public int M;
-    public ok4 N;
-    public SpannableString O;
-    public final boolean a;
-    public boolean b = true;
-    public int c;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class li9 extends e implements a38 {
+    public static df f;
+    public cee a;
+    public final ArrayList b;
+    public u4b c;
     public int d;
     public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final ki9 s;
-    public um w;
-    public final Drawable x;
-    public final Paint y;
 
-    public li9(boolean z, boolean z2, ki9 ki9Var) {
-        Paint paint = new Paint(1);
-        this.y = paint;
-        this.H = new float[8];
-        this.I = new Path();
-        Paint paint2 = new Paint(1);
-        this.J = paint2;
-        this.K = new float[8];
-        this.L = new Path();
-        this.M = -1;
-        this.a = z;
-        this.s = ki9Var;
-        this.e = z2;
-        this.x = y50.e(a.b, 2131231980);
-        paint2.setColor(this.M);
-        paint.setColor(mr2.p(this.M, 30));
+    public li9() {
+        super(null);
+        this.b = new ArrayList();
+        this.e = true;
     }
 
-    public static void c(SpannableStringBuilder spannableStringBuilder) {
-        int i;
+    public static int h0(li9 li9Var) {
+        return li9Var.currentAccount;
+    }
+
+    public static int i0(li9 li9Var) {
+        return li9Var.currentAccount;
+    }
+
+    public static krd j0(li9 li9Var) {
+        return li9Var.resourceProvider;
+    }
+
+    public static void p0(Activity activity, int i, String str, oi9 oi9Var, krd krdVar, qhe qheVar) {
+        View view;
+        boolean z;
+        AlertDialog$Builder alertDialog$Builder;
         int i2;
+        String str2;
         int i3;
-        TreeSet treeSet = new TreeSet();
-        HashMap hashMap = new HashMap();
-        ki9[] ki9VarArr = (ki9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ki9.class);
-        int i4 = 0;
-        while (true) {
-            int i5 = 1;
-            if (i4 >= ki9VarArr.length) {
+        ?? r10;
+        e R = LaunchActivity.R();
+        Activity X = an.X(activity);
+        if (X != null) {
+            view = X.getCurrentFocus();
+        } else {
+            view = null;
+        }
+        if (R != null && (R.getFragmentView() instanceof b6b) && ((b6b) R.getFragmentView()).J() > an.M(20.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        df[] dfVarArr = new df[1];
+        if (z) {
+            alertDialog$Builder = new AlertDialog$Builder(0, krdVar, activity);
+        } else {
+            alertDialog$Builder = new AlertDialog$Builder(0, krdVar, activity);
+        }
+        AlertDialog$Builder alertDialog$Builder2 = alertDialog$Builder;
+        if (oi9Var == null && str == null) {
+            i2 = 2131752602;
+        } else {
+            i2 = 2131752616;
+        }
+        String M0 = qo6.M0(i2, null);
+        df dfVar = alertDialog$Builder2.a;
+        dfVar.V = M0;
+        final k72 k72Var = new k72(activity, krdVar);
+        q57.e0(i).P(an.H0(), true);
+        k72Var.setTextSize(1, 18.0f);
+        if (oi9Var == null) {
+            if (str == null) {
+                str2 = "";
+            } else {
+                str2 = str;
+            }
+        } else {
+            str2 = oi9Var.b;
+        }
+        k72Var.setText(str2);
+        int i4 = ord.d5;
+        qsd.X(k72Var, i4, krdVar);
+        qsd.l(k72Var, 34, ord.Gi, krdVar);
+        k72Var.setHintText(qo6.M0(2131752604, null));
+        k72Var.setSingleLine(true);
+        k72Var.setFocusable(true);
+        qsd.F(k72Var, ord.e6, ord.f6, ord.j7, krdVar);
+        k72Var.setImeOptions(6);
+        k72Var.setBackgroundDrawable(null);
+        k72Var.setPadding(0, 0, an.M(42.0f), 0);
+        k72Var.setFilters(new InputFilter[]{new mp6((byte) 1)});
+        LinearLayout m = kl4.m(activity, 1);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        TextView textView = new TextView(activity);
+        qsd.X(textView, i4, krdVar);
+        textView.setTextSize(1, 16.0f);
+        if (oi9Var == null && str == null) {
+            i3 = 2131752603;
+        } else {
+            i3 = 2131752617;
+        }
+        textView.setText(qo6.M0(i3, null));
+        frameLayout.addView(textView, tzg.e(-1, -2, 83));
+        TextView textView2 = new TextView(activity);
+        qsd.X(textView2, ord.k7, krdVar);
+        sw2.q(16.0f, 1, 2131752605, textView2, null);
+        textView2.setAlpha(0.0f);
+        frameLayout.addView(textView2, tzg.e(-1, -2, 83));
+        bx0 bx0Var = new bx0(r1, new ValueAnimator[1], textView2, textView, (byte) 17);
+        Runnable[] runnableArr = {new d99(bx0Var, (byte) 11)};
+        k72Var.addTextChangedListener(new f10(textView2, runnableArr, false, (byte) 10));
+        m.addView(frameLayout, tzg.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        m.addView(k72Var, tzg.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder2.n(m);
+        dfVar.a = an.M(292.0f);
+        k72Var.setOnEditorActionListener(new ii9(k72Var, i, oi9Var, textView2, bx0Var, qheVar, dfVarArr, view));
+        alertDialog$Builder2.j(qo6.M0(2131751277, null), new rc6(k72Var, bx0Var, i, oi9Var, textView2, qheVar));
+        alertDialog$Builder2.g(qo6.M0(2131752532, null), new lf8((byte) 25));
+        if (z) {
+            f = dfVar;
+            r10 = 0;
+            dfVarArr[0] = dfVar;
+            dfVar.setOnDismissListener(new c71(view, (byte) 2));
+            f.setOnShowListener(new DialogInterface.OnShowListener() {
+                @Override
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b = r2;
+                    k72 k72Var2 = k72Var;
+                    switch (b) {
+                        case 0:
+                            k72Var2.requestFocus();
+                            an.J3(k72Var2);
+                            return;
+                        default:
+                            k72Var2.requestFocus();
+                            an.J3(k72Var2);
+                            return;
+                    }
+                }
+            });
+            f.r(250L);
+        } else {
+            r10 = 0;
+            dfVar.S = new gi7(k72Var, (byte) 26);
+            dfVarArr[0] = dfVar;
+            dfVar.setOnDismissListener(new ar8(k72Var, (byte) 4));
+            dfVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() {
+                @Override
+                public final void onShow(DialogInterface dialogInterface) {
+                    byte b = r2;
+                    k72 k72Var2 = k72Var;
+                    switch (b) {
+                        case 0:
+                            k72Var2.requestFocus();
+                            an.J3(k72Var2);
+                            return;
+                        default:
+                            k72Var2.requestFocus();
+                            an.J3(k72Var2);
+                            return;
+                    }
+                }
+            });
+            dfVarArr[0].show();
+        }
+        dfVarArr[r10].n0 = r10;
+        k72Var.setSelection(k72Var.getText().length());
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonDrawable(new yf0(false));
+        this.simpleActionBar.setTitle(qo6.M0(2131752626, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new q49(this, (byte) 7));
+        t4b B = this.simpleActionBar.B();
+        u4b a = B.a(1, 2131232131);
+        this.c = a;
+        a.setContentDescription(qo6.M0(2131751258, null));
+        B.a(2, 2131232123).setContentDescription(qo6.M0(2131751521, null));
+        gf4 gf4Var = new gf4(context, null, (byte) 2);
+        cee ceeVar = new cee(this, new jhe(this) {
+            public final li9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj, Object obj2) {
+                byte b = r2;
+                li9 li9Var = this.b;
+                switch (b) {
+                    case 0:
+                        li9Var.n0((ArrayList) obj, (wde) obj2);
+                        return;
+                    default:
+                        li9Var.r0(((Integer) obj).intValue(), (ArrayList) obj2);
+                        return;
+                }
+            }
+        }, new gi9(this), new gi9(this));
+        this.a = ceeVar;
+        ceeVar.z1();
+        this.a.setSectionsDrawBackground(true);
+        cee ceeVar2 = this.a;
+        ceeVar2.j3.r = false;
+        ceeVar2.N1(new jhe(this) {
+            public final li9 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj, Object obj2) {
+                byte b = r2;
+                li9 li9Var = this.b;
+                switch (b) {
+                    case 0:
+                        li9Var.n0((ArrayList) obj, (wde) obj2);
+                        return;
+                    default:
+                        li9Var.r0(((Integer) obj).intValue(), (ArrayList) obj2);
+                        return;
+                }
+            }
+        }, false);
+        gf4Var.addView(this.a, tzg.c(-1.0f, -1));
+        this.fragmentView = gf4Var;
+        return gf4Var;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        cee ceeVar;
+        wde wdeVar;
+        if (i == e38.H1 && (ceeVar = this.a) != null && (wdeVar = ceeVar.j3) != null) {
+            wdeVar.O(true);
+        }
+    }
+
+    @Override
+    public final oo9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void m0() {
+        this.b.clear();
+        an.e0(this.a, new wo0((byte) 22));
+        this.simpleActionBar.L();
+        this.a.I1(false);
+    }
+
+    public final void n0(ArrayList arrayList, wde wdeVar) {
+        String M0 = qo6.M0(2131752626, null);
+        String M02 = qo6.M0(2131752613, null);
+        lce lceVar = new lce(2);
+        lceVar.m = M0;
+        lceVar.p = M02;
+        lceVar.n = "RestrictedEmoji";
+        lceVar.o = "📝";
+        arrayList.add(lceVar);
+        wdeVar.V();
+        pi9 f2 = pi9.f(this.currentAccount);
+        ArrayList arrayList2 = f2.b;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            if (i2 == 0 && !"hello".equalsIgnoreCase(((oi9) arrayList2.get(i4)).b)) {
+                i2 = 0;
+            } else {
+                i2 = 1;
+            }
+            if (i3 == 0 && !"away".equalsIgnoreCase(((oi9) arrayList2.get(i4)).b)) {
+                i3 = 0;
+            } else {
+                i3 = 1;
+            }
+            if (i2 != 0 && i3 != 0) {
                 break;
             }
-            ki9 ki9Var = ki9VarArr[i4];
-            int spanStart = spannableStringBuilder.getSpanStart(ki9Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(ki9Var);
-            treeSet.add(Integer.valueOf(spanStart));
-            Integer valueOf = Integer.valueOf(spanStart);
-            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
-                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
-            } else {
-                i2 = 0;
-            }
-            if (ki9Var.a.e) {
-                i5 = 16;
-            }
-            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
-            treeSet.add(Integer.valueOf(spanEnd));
-            Integer valueOf2 = Integer.valueOf(spanEnd);
-            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
-                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
-            } else {
-                i3 = 0;
-            }
-            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
-            spannableStringBuilder.removeSpan(ki9Var);
-            spannableStringBuilder.removeSpan(ki9Var.a);
-            i4++;
         }
-        Iterator it = treeSet.iterator();
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (it.hasNext()) {
-            Integer num = (Integer) it.next();
-            int intValue = num.intValue();
-            int intValue2 = ((Integer) hashMap.get(num)).intValue();
-            if (i6 != intValue) {
-                int i8 = intValue - 1;
-                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
-                    i = intValue - 1;
-                } else {
-                    i = intValue;
-                }
-                if (i7 > 0) {
-                    e(spannableStringBuilder, i6, i, z);
-                }
-                i6 = intValue + 1;
-                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
-                    i6 = intValue;
-                }
-            }
-            if ((intValue2 & 2) != 0) {
-                i7--;
-            }
-            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
-                i7++;
-                if ((intValue2 & 16) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
+        if (arrayList2.size() + (i2 ^ 1) + (i3 ^ 1) < kq7.w1(f2.a).r4.r2.f()) {
+            lce c = lce.c(1, 2131232437, qo6.M0(2131752625, null));
+            c.r = true;
+            arrayList.add(c);
         }
-        if (i6 < spannableStringBuilder.length() && i7 > 0) {
-            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
+        this.d = wdeVar.M();
+        ArrayList arrayList3 = pi9.f(this.currentAccount).b;
+        int size = arrayList3.size();
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            oi9 oi9Var = (oi9) obj;
+            lce lceVar2 = new lce(16);
+            lceVar2.H = oi9Var;
+            lceVar2.N(this.b.contains(Integer.valueOf(oi9Var.a)));
+            arrayList.add(lceVar2);
+        }
+        wdeVar.L();
+        wdeVar.U();
+        arrayList.add(lce.E(qo6.M0(2131752624, null)));
+    }
+
+    public final void o0(lce lceVar, View view) {
+        if (lceVar.d == 1) {
+            p0(getParentActivity(), this.currentAccount, null, null, getResourceProvider(), new gi7(this, (byte) 25));
+        } else if (lceVar.a == 16 && (lceVar.H instanceof oi9)) {
+            if (!this.b.isEmpty()) {
+                q0(lceVar, view);
+                return;
+            }
+            oi9 oi9Var = (oi9) lceVar.H;
+            if (!oi9Var.g) {
+                Bundle i = de9.i(5, "chatMode");
+                i.putLong("user_id", getUserConfig().e());
+                i.putString("quick_reply", oi9Var.b);
+                rx1 rx1Var = new rx1(i);
+                rx1Var.Zb(oi9Var.a);
+                presentFragment(rx1Var);
+            }
         }
     }
 
-    public static void d(Spannable spannable, int i, int i2, boolean z) {
-        li9[] li9VarArr = (li9[]) spannable.getSpans(i, i2, li9.class);
-        if (li9VarArr != null && li9VarArr.length > 0) {
-            return;
-        }
-        int j = Utilities.j(i, spannable.length(), 0);
-        int j2 = Utilities.j(i2, spannable.length(), 0);
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        li9 li9Var = new li9(false, z, metricAffectingSpan);
-        metricAffectingSpan.a = li9Var;
-        li9Var.c = j;
-        li9Var.d = j2;
-        spannable.setSpan(metricAffectingSpan, j, j2, 33);
-        spannable.setSpan(li9Var, j, j2, 33);
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, e38.H1);
+        pi9.f(this.currentAccount).h();
+        return super.onFragmentCreate();
     }
 
-    public static int e(Editable editable, int i, int i2, boolean z) {
-        if (editable == 0) {
-            return -1;
-        }
-        int j = Utilities.j(i, editable.length(), 0);
-        int j2 = Utilities.j(i2, editable.length(), 0);
-        if (j > 0 && editable.charAt(j - 1) != '\n') {
-            editable.insert(j, "\n");
-            j++;
-            j2++;
-        }
-        int i3 = j2 + 1;
-        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
-            editable.insert(j2, "\n");
-        }
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        li9 li9Var = new li9(true, z, metricAffectingSpan);
-        metricAffectingSpan.a = li9Var;
-        li9Var.c = j;
-        li9Var.d = j2;
-        editable.setSpan(li9Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
-        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
-        return i3;
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, e38.H1);
+        super.onFragmentDestroy();
     }
 
-    public static java.util.ArrayList f(defpackage.v04 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.li9.f(v04, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
-    }
-
-    public static ArrayList g(Layout layout, ArrayList arrayList) {
-        li9[] li9VarArr;
-        if (layout == null) {
-            if (arrayList != null) {
-                arrayList.clear();
-                return arrayList;
-            }
+    public final void q0(lce lceVar, View view) {
+        boolean z;
+        oi9 oi9Var = (oi9) lceVar.H;
+        ki9 ki9Var = (ki9) view;
+        Integer valueOf = Integer.valueOf(oi9Var.a);
+        ArrayList arrayList = this.b;
+        boolean contains = arrayList.contains(valueOf);
+        int i = oi9Var.a;
+        if (contains) {
+            arrayList.remove(Integer.valueOf(i));
         } else {
-            CharSequence text = layout.getText();
-            if (text != null && (text instanceof Spanned)) {
-                Spanned spanned = (Spanned) text;
-                if (arrayList != null) {
-                    arrayList.clear();
+            arrayList.add(Integer.valueOf(i));
+        }
+        this.a.I1(!arrayList.isEmpty());
+        boolean contains2 = arrayList.contains(Integer.valueOf(oi9Var.a));
+        lceVar.e = contains2;
+        ki9Var.d.a(contains2, true);
+        if (this.simpleActionBar.M() == arrayList.isEmpty()) {
+            boolean isEmpty = arrayList.isEmpty();
+            n4b n4bVar = this.simpleActionBar;
+            if (isEmpty) {
+                n4bVar.L();
+            } else {
+                n4bVar.h0();
+            }
+        }
+        this.simpleActionBar.Z(Math.max(1, arrayList.size()), true);
+        boolean z2 = false;
+        if (arrayList.size() == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            oi9 c = pi9.f(this.currentAccount).c(((Integer) arrayList.get(0)).intValue());
+            if (c != null && !pi9.g(c.b)) {
+                z2 = true;
+            }
+            z = z2;
+        }
+        if (this.e != z) {
+            this.e = z;
+            this.c.Y(z, true);
+        }
+    }
+
+    public final void r0(int i, ArrayList arrayList) {
+        if (i == this.d) {
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (((lce) arrayList.get(i2)).H instanceof oi9) {
+                    ((oi9) ((lce) arrayList.get(i2)).H).c = i2;
                 }
-                for (li9 li9Var : (li9[]) spanned.getSpans(0, spanned.length(), li9.class)) {
-                    boolean z = li9Var.n;
-                    hi9 hi9Var = new hi9(null, layout, spanned, li9Var);
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
+            }
+            pi9 f2 = pi9.f(this.currentAccount);
+            ArrayList arrayList2 = f2.b;
+            ArrayList arrayList3 = new ArrayList();
+            for (int i3 = 0; i3 < arrayList2.size(); i3 = qz6.f(((oi9) arrayList2.get(i3)).a, i3, 1, arrayList3)) {
+            }
+            Collections.sort(arrayList2, new sv7((byte) 18));
+            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                if (((oi9) arrayList2.get(i4)).a != ((Integer) arrayList3.get(i4)).intValue()) {
+                    ?? tLMethod = new TLMethod();
+                    tLMethod.order = new ArrayList<>();
+                    for (int i5 = 0; i5 < arrayList2.size(); i5 = qz6.f(((oi9) arrayList2.get(i5)).a, i5, 1, tLMethod.order)) {
                     }
-                    arrayList.add(hi9Var);
+                    ConnectionsManager.getInstance(f2.a).sendRequest(tLMethod, new cj2((byte) 5));
+                    f2.l();
+                    return;
                 }
-                return arrayList;
-            } else if (arrayList != null) {
-                arrayList.clear();
             }
         }
-        return arrayList;
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
-        float f;
-        if (this.b) {
-            f = 8.0f;
-        } else {
-            f = 10.0f;
-        }
-        return cn.M(f);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

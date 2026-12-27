@@ -1,64 +1,82 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class qp8 {
-    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
-        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
-        boolean z2 = false;
-        TLRPC.PhotoSize y = mk4.y(arrayList, 100, false, null, false);
-        TLRPC.PhotoSize y2 = mk4.y(arrayList, 1000, false, null, false);
-        user.flags |= 32;
-        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-        user.photo = tL_userProfilePhoto;
-        tL_userProfilePhoto.personal = z;
-        tL_userProfilePhoto.photo_id = photo.id;
-        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
-        if (arrayList2 != null && arrayList2.size() > 0) {
-            z2 = true;
-        }
-        tL_userProfilePhoto.has_video = z2;
-        if (y != null) {
-            user.photo.photo_small = y.location;
-        }
-        if (y2 != null) {
-            user.photo.photo_big = y2.location;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+public final class qp8 extends View {
+    public boolean H;
+    public long I;
+    public float J;
+    public float K;
+    public float L;
+    public s28 M;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public go s;
+    public boolean w;
+    public sp8 x;
+    public utb y;
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float e = this.s.e(this.r);
+        if (e > 0.0f && this.c != null && this.f != null) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+            canvas.save();
+            canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+            this.c.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + an.M(60.0f));
+            this.f.draw(canvas);
+            canvas.restore();
+            canvas.restore();
         }
     }
 
-    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
-        TLRPC.PhotoSize y = mk4.y(photo.sizes, 100, false, null, false);
-        TLRPC.PhotoSize y2 = mk4.y(photo.sizes, 1000, false, null, false);
-        TLRPC.PhotoSize y3 = mk4.y(photo2.sizes, 100, false, null, false);
-        TLRPC.PhotoSize y4 = mk4.y(photo2.sizes, 1000, false, null, false);
-        if (y3 != null && y != null) {
-            mk4.I(i);
-            File M = mk4.M(y3, null, true, true);
-            mk4.I(i);
-            mk4.M(y, null, true, true).renameTo(M);
-            StringBuilder sb = new StringBuilder();
-            sb.append(y.location.volume_id);
-            sb.append("_");
-            String j = bxb.j(sb, y.location.local_id, "@50_50");
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(y3.location.volume_id);
-            sb2.append("_");
-            sz5.z().P(j, bxb.j(sb2, y3.location.local_id, "@50_50"), tz5.i(y, photo));
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        float f2 = 0.0f;
+        textPaint.setShadowLayer(an.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(an.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(an.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(an.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(qo6.M0(2131751049, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            if (staticLayout.getLineCount() > 0) {
+                f = this.c.getLineWidth(0);
+            } else {
+                f = 0.0f;
+            }
+            this.d = f;
+            if (this.c.getLineCount() > 0) {
+                f2 = this.c.getLineLeft(0);
+            }
+            this.e = f2;
         }
-        if (y4 != null && y2 != null) {
-            mk4.I(i);
-            File M2 = mk4.M(y4, null, true, true);
-            mk4.I(i);
-            mk4.M(y2, null, true, true).renameTo(M2);
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append(y2.location.volume_id);
-            sb3.append("_");
-            String j2 = bxb.j(sb3, y2.location.local_id, "@150_150");
-            StringBuilder sb4 = new StringBuilder();
-            sb4.append(y4.location.volume_id);
-            sb4.append("_");
-            sz5.z().P(j2, bxb.j(sb4, y4.location.local_id, "@150_150"), tz5.i(y2, photo));
-        }
+    }
+
+    public void setAllowTouch(boolean z) {
+        this.w = z;
+    }
+
+    public void setFilterView(sp8 sp8Var) {
+        this.x = sp8Var;
     }
 }

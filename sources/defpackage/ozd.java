@@ -1,15 +1,26 @@
 package defpackage;
-public final class ozd {
-    public static final ozd a;
-    public static final ozd[] b;
-
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new ozd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+public enum ozd extends u0e {
+    public ozd() {
+        super("SelfClosingStartTag", 41);
     }
 
-    public static ozd[] values() {
-        return (ozd[]) b.clone();
+    @Override
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        pyd pydVar = u0e.a;
+        if (d != '>') {
+            if (d != 65535) {
+                eydVar.m(this);
+                in1Var.q();
+                eydVar.c = u0e.a0;
+                return;
+            }
+            eydVar.l(this);
+            eydVar.c = pydVar;
+            return;
+        }
+        eydVar.i.l = true;
+        eydVar.k();
+        eydVar.c = pydVar;
     }
 }

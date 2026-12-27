@@ -1,196 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class hd9 {
-    public static String A(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return "null";
-                    }
-                    return "ERROR";
-                }
-                return "CANCELLED";
-            }
-            return "AUDIO_REMOVED";
-        }
-        return "TRIMMED";
+import j$.util.Objects;
+public final class hd9 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+
+    public hd9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    public static String B(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
-        }
-    }
-
-    public static void a(RecyclerView recyclerView) {
-        recyclerView.I0();
-        go9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof bi6) {
-            ((bi6) layoutManager).g1(0, 0);
-        } else {
-            recyclerView.B0(0);
-        }
-    }
-
-    public static int b(int i, int i2, int i3, int i4) {
-        return i | i2 | i3 | 128 | i4;
-    }
-
-    public static boolean c(int i, boolean z) {
-        int i2 = i & 7;
-        if (i2 != 4) {
-            if (!z || i2 != 3) {
-                return false;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return true;
-    }
-
-    public static float d(float f, float f2, float f3, float f4) {
-        return f4 - ((f - f2) * f3);
-    }
-
-    public static int e(float f, float f2, int i) {
-        return Math.max(i, Math.round(f / f2));
-    }
-
-    public static int f(float f, int i, int i2) {
-        return i2 - (i - cn.M(f));
-    }
-
-    public static int g(int i, int i2, int i3, int i4) {
-        return ((i * i2) / i3) + i4;
-    }
-
-    public static h01 h(int i, z6c z6cVar, Context context, boolean z) {
-        h01 h01Var = new h01(i, z6cVar, context, z);
-        h01Var.E();
-        return h01Var;
-    }
-
-    public static Bundle i(int i, String str) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(str, i);
-        return bundle;
-    }
-
-    public static LinearLayout j(Context context, int i) {
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static TextView k(Context context, int i, float f) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(i, f);
-        return textView;
-    }
-
-    public static TextView l(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
-        linearLayout.addView(textView, layoutParams);
-        return new TextView(context);
-    }
-
-    public static void m(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.translate(f4, f3 - (f / f2));
-    }
-
-    public static void n(int i, String str, ArrayList arrayList) {
-        arrayList.add(new rs9(i, str));
-    }
-
-    public static void o(TextPaint textPaint, float f) {
-        textPaint.setTextSize(f);
-        textPaint.setTypeface(cn.o());
-    }
-
-    public static void p(TextView textView, int i, String str, int i2) {
-        textView.setGravity(i);
-        textView.setText(uo6.M0(i2, str));
-    }
-
-    public static void q(String str, String str2, int i, Object[] objArr, TextView textView) {
-        textView.setText(cn.W2(uo6.a0(str, str2, i, objArr)));
-    }
-
-    public static void r(String str, StringBuilder sb) {
-        sb.append(str);
-        rk4.b(sb.toString());
-    }
-
-    public static boolean s(String str, String str2, String str3) {
-        return str3.contains(str + str2);
-    }
-
-    public static boolean t(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
-        if (tL_inputMediaUploadedDocument != null) {
+        if (!(obj instanceof hd9)) {
+            return false;
+        }
+        hd9 hd9Var = (hd9) obj;
+        if (Objects.equals(this.a, hd9Var.a) && Objects.equals(this.b, hd9Var.b) && Objects.equals(this.c, hd9Var.c) && Objects.equals(this.d, hd9Var.d) && Objects.equals(this.e, hd9Var.e)) {
             return true;
         }
         return false;
     }
 
-    public static float u(float f, float f2, float f3, float f4) {
-        return (f3 - (f / f2)) * f4;
-    }
-
-    public static int v(float f, int i, int i2) {
-        return cn.M(f) + i + i2;
-    }
-
-    public static int w(int i, int i2, int i3, int i4) {
-        return Math.max(i4, Math.min(Math.max(i, i2), i3));
-    }
-
-    public static int x(float f, int i, int i2) {
-        return (cn.M(f) * i) + i2;
-    }
-
-    public static int y(int i, int i2, int i3, int i4) {
-        return Math.max(i4, Math.min(Math.min(i, i2), i3));
-    }
-
-    public static String z(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    return "null";
-                }
-                return "SCREEN";
-            }
-            return "TORCH";
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
-        return "NONE";
+        int i6 = (527 + i) * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.c;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.d;
+        if (str4 != null) {
+            i4 = str4.hashCode();
+        } else {
+            i4 = 0;
+        }
+        int i9 = (i8 + i4) * 31;
+        String str5 = this.e;
+        if (str5 != null) {
+            i5 = str5.hashCode();
+        }
+        return i9 + i5;
     }
 }

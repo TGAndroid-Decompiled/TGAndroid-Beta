@@ -1,59 +1,12 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-public final class jz5 extends AsyncTask {
-    public final String a;
-    public final File b;
-    public final String c;
-    public int d;
-    public RandomAccessFile e = null;
-    public boolean f = true;
-    public long g;
-    public final int h;
-    public final sz5 i;
+import android.graphics.drawable.BitmapDrawable;
+public final class jz5 {
+    public final BitmapDrawable a;
+    public final String b;
 
-    public jz5(sz5 sz5Var, String str, File file, String str2, int i) {
-        this.i = sz5Var;
-        this.a = str;
-        this.b = file;
-        this.c = str2;
-        this.h = i;
-    }
-
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.g;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
-            }
-        }
-        this.g = elapsedRealtime;
-        Utilities.d.b(new iz5(this, j, j2, (byte) 0));
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jz5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        cn.g3(new hk4(this.i, this, 2, (byte) 4));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        int i;
-        if (((Boolean) obj).booleanValue()) {
-            i = 2;
-        } else {
-            i = 1;
-        }
-        cn.g3(new hk4(this.i, this, i, (byte) 4));
+    public jz5(String str, BitmapDrawable bitmapDrawable) {
+        this.b = str;
+        this.a = bitmapDrawable;
     }
 }

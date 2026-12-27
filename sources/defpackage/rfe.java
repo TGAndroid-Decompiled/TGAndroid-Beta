@@ -1,35 +1,57 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class rfe extends c4 {
-    public static final Parcelable.Creator<rfe> CREATOR = new q7e((byte) 28);
-    public final LocationRequest a;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class rfe extends kce {
+    public static final int b = 0;
 
-    public rfe(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rfe.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof rfe) {
-            return lif.a(this.a, ((rfe) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    static {
+        kce.h(new kce());
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.k(parcel, 1, this.a, i);
-        nlf.s(parcel, r);
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        float f;
+        sfe sfeVar = (sfe) view;
+        int i = lceVar.k;
+        CharSequence charSequence = lceVar.m;
+        CharSequence charSequence2 = lceVar.n;
+        boolean z2 = lceVar.r;
+        boolean z3 = lceVar.s;
+        int i2 = lceVar.A;
+        TextView textView = sfeVar.e;
+        sfeVar.h = z2;
+        sfeVar.n = z3;
+        sfeVar.b.setImageResource(i);
+        ImageView imageView = sfeVar.f;
+        int i3 = 8;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
+        }
+        sfeVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        if (!TextUtils.isEmpty(charSequence2)) {
+            i3 = 0;
+        }
+        textView.setVisibility(i3);
+        if (TextUtils.isEmpty(charSequence2)) {
+            f = 15.0f;
+        } else {
+            f = 10.0f;
+        }
+        int M = an.M(f);
+        sfeVar.c.setPadding(0, M, 0, M);
+        sfeVar.updateColors();
+    }
+
+    @Override
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new sfe(context, krdVar);
     }
 }

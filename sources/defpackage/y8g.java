@@ -1,6 +1,17 @@
 package defpackage;
+public final class y8g implements t68 {
+    public static final y8g a = new Object();
 
-import java.io.Serializable;
-public final class y8g extends r8g implements Serializable, p4e {
-    public transient cu2 c;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

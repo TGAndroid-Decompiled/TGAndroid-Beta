@@ -7,7 +7,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 public final class ad extends EditTextBoldCursor {
     public final byte Q1;
 
-    public ad(ida idaVar, Context context) {
+    public ad(aea aeaVar, Context context) {
         super(context);
         this.Q1 = (byte) 6;
     }
@@ -27,11 +27,11 @@ public final class ad extends EditTextBoldCursor {
         switch (this.Q1) {
             case 1:
                 super.onDetachedFromWindow();
-                cn.x1(this);
+                an.x1(this);
                 return;
             case 2:
                 super.onDetachedFromWindow();
-                cn.x1(this);
+                an.x1(this);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -43,7 +43,7 @@ public final class ad extends EditTextBoldCursor {
     public final void onMeasure(int i, int i2) {
         switch (this.Q1) {
             case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(64.0f), 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(64.0f), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -57,7 +57,7 @@ public final class ad extends EditTextBoldCursor {
             case 0:
                 if (motionEvent.getAction() == 1 && !hasFocus()) {
                     requestFocus();
-                    cn.I3(this);
+                    an.J3(this);
                 }
                 return super.onTouchEvent(motionEvent);
             case 1:
@@ -78,13 +78,13 @@ public final class ad extends EditTextBoldCursor {
                 motionEvent.getAction();
                 return super.onTouchEvent(motionEvent);
             case 7:
-                if (motionEvent.getAction() == 0 && !cn.I3(this)) {
+                if (motionEvent.getAction() == 0 && !an.J3(this)) {
                     clearFocus();
                     requestFocus();
                 }
                 return super.onTouchEvent(motionEvent);
             case 8:
-                if (motionEvent.getAction() == 0 && !cn.I3(this)) {
+                if (motionEvent.getAction() == 0 && !an.J3(this)) {
                     clearFocus();
                     requestFocus();
                 }

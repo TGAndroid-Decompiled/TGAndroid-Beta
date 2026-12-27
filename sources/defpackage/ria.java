@@ -1,50 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class ria implements Runnable {
-    public final byte a;
-    public final tia b;
-    public final Integer c;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+public final class ria {
+    public int a;
+    public ArrayList b;
+    public float c = 1.0f;
+    public final OvershootInterpolator d = new OvershootInterpolator(3.0f);
+    public final sia e;
 
-    public ria(tia tiaVar, Integer num, byte b) {
-        this.a = b;
-        this.b = tiaVar;
-        this.c = num;
+    public ria(sia siaVar) {
+        this.e = siaVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        tia tiaVar = this.b;
-        switch (b) {
-            case 0:
-                tiaVar.d(this.c);
-                return;
-            default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        tiaVar.T.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    mha mhaVar = (mha) tiaVar;
-                    xia xiaVar = mhaVar.W.e;
-                    List list = xia.e2;
-                    xiaVar.j();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = mhaVar.U;
-                    long j = ((gia) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    xiaVar.n(view, Long.valueOf(j), ((gia) mhaVar.U).e.document, mhaVar.V, num);
-                    if (mhaVar.V == null) {
-                        i57.e0(xiaVar.c0).G1(tL_emojiStatus);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a(Canvas canvas, Drawable drawable, zia ziaVar, float f) {
+        if (drawable != null) {
+            drawable.setAlpha((int) (f * 255.0f));
+            drawable.draw(canvas);
+            drawable.setColorFilter(this.e.n3.o1);
+        } else if ((ziaVar.r || ziaVar.S) && ziaVar.f != null) {
+            canvas.save();
+            ImageReceiver imageReceiver = ziaVar.f;
+            canvas.clipRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), ziaVar.f.w());
+            ziaVar.f.setAlpha(f);
+            ziaVar.f.g(canvas);
+            canvas.restore();
         }
     }
 }

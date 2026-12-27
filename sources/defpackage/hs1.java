@@ -1,46 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class hs1 implements View.OnAttachStateChangeListener {
-    public final byte a;
-    public final pn b;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class hs1 extends i54 {
+    public final is1 P1;
 
-    public hs1(pn pnVar, byte b) {
-        this.a = b;
-        this.b = pnVar;
+    public hs1(is1 is1Var, e eVar, Activity activity, krd krdVar, ArrayList arrayList) {
+        super(eVar, activity, krdVar, arrayList);
+        this.P1 = is1Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        pn pnVar = this.b;
-        switch (b) {
-            case 0:
-                pnVar.a();
-                return;
-            case 1:
-                pnVar.a();
-                return;
-            default:
-                pnVar.a();
-                return;
-        }
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        pn pnVar = this.b;
-        switch (b) {
-            case 0:
-                pnVar.b();
-                return;
-            case 1:
-                pnVar.b();
-                return;
-            default:
-                pnVar.b();
-                return;
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.P1.p.F6(false, true, 0.0f);
     }
 }

@@ -1,45 +1,28 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
 import java.util.ArrayList;
-public final class l6c {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
+public final class l6c extends TLObject {
+    public static final int a = 0;
+    public ArrayList<TL_iv.pageTableCell> cells = new ArrayList<>();
 
-    public l6c(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    @Override
+    public final String getName() {
+        return "pageTableRow";
     }
 
-    public l6c(ArrayList arrayList, hr1 hr1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = hr1Var;
-        this.e = null;
-        this.f = null;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.cells = Vector.deserialize(inputSerializedData, new b1c((byte) 5), z);
     }
 
-    public l6c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-524237339);
+        Vector.serialize(outputSerializedData, this.cells);
     }
 }

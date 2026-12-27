@@ -1,15 +1,13 @@
 package defpackage;
-public final class rk3 implements vwc {
-    public final byte a;
-    public final zk3 b;
+public final class rk3 extends lh3 {
+    public final tk3 F;
 
-    public rk3(zk3 zk3Var, byte b) {
-        this.a = b;
-        this.b = zk3Var;
+    public rk3(tk3 tk3Var) {
+        this.F = tk3Var;
     }
 
     @Override
-    public final void a(java.lang.Object r13, java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk3.a(java.lang.Object, java.lang.Object):void");
+    public final void P(pp9 pp9Var) {
+        this.F.b.invalidate();
     }
 }

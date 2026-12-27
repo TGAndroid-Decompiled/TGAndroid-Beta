@@ -1,52 +1,48 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class sb3 {
-    public final SharedPreferences a;
-    public final fr4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class sb3 extends a2 {
+    public final byte f;
 
-    public sb3(defpackage.fr4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sb3.<init>(fr4):void");
+    public sb3(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        String str;
-        String str2;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(e());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                dyg.f(0, allocate);
+                dyg.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                d(writableByteChannel);
+                return;
+            default:
+                super.getBox(writableByteChannel);
+                return;
         }
-        if (z) {
-            str = "ENABLED";
-        } else {
-            str = "DISABLED";
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        switch (this.f) {
+            case 1:
+                long b = b();
+                long j = 8 + b;
+                if (b + 16 >= 4294967296L) {
+                    i = 16;
+                } else {
+                    i = 8;
+                }
+                return j + i;
+            default:
+                return super.getSize();
         }
-        if (this.g == null) {
-            str2 = "global Firebase setting";
-        } else if (this.f) {
-            str2 = "firebase_crashlytics_collection_enabled manifest flag";
-        } else {
-            str2 = "API";
-        }
-        String j = y50.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
-        }
-        return z;
     }
 }

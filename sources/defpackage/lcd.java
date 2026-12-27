@@ -1,31 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class lcd extends kdd {
-    public final ycd q0;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lcd extends TLMethod {
+    private int flags;
+    public TLRPC.Reaction reaction;
+    public String title;
 
-    public lcd(ycd ycdVar, Context context) {
-        super(context);
-        this.q0 = ycdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        ycd ycdVar = this.q0;
-        if (ycdVar.r > 0 && getMeasuredHeight() > ycdVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ycdVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+    public final String getName() {
+        return "messages.updateSavedReactionTag";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1613331948);
+        int i = this.flags;
+        if (this.title != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        ycd ycdVar = this.q0;
-        ycdVar.n1(ycdVar.I0);
-        ycdVar.o1(fArr);
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.reaction.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
     }
 }

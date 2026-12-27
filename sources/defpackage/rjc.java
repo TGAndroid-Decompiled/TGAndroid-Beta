@@ -1,39 +1,24 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rjc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final zjc b;
-
-    public rjc(zjc zjcVar, byte b) {
-        this.a = b;
-        this.b = zjcVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class rjc extends qjc {
+    @Override
+    public final String getName() {
+        return "ephemeral.welcomeMessages";
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zjc zjcVar = this.b;
-        switch (b) {
-            case 0:
-                if (zjcVar.e0 == animator) {
-                    zjcVar.e0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (zjcVar.n0 == animator) {
-                    zjcVar.n0 = null;
-                }
-                zjcVar.b(1.0f);
-                return;
-            default:
-                if (zjcVar.N == animator) {
-                    zjcVar.N = null;
-                    return;
-                }
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.messages = Vector.deserialize(inputSerializedData, new gc7((byte) 29), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(273664114);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.messages);
     }
 }

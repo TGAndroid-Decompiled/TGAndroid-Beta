@@ -1,43 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class qo7 implements Runnable {
-    public final byte a = 0;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final boolean f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final int H;
+    public final int I;
+    public final int J;
+    public final kq7 a;
+    public final long b;
+    public final int c;
+    public final ArrayList d;
+    public final boolean e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final boolean w;
+    public final int x;
+    public final int y;
 
-    public qo7(cq7 cq7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, fq1 fq1Var) {
-        this.h = cq7Var;
-        this.c = j;
-        this.b = i;
-        this.e = i2;
-        this.d = j2;
-        this.n = tL_messages_affectedHistory;
-        this.f = z;
-        this.r = fq1Var;
+    public qo7(kq7 kq7Var, long j, int i, ArrayList arrayList, boolean z, int i2, int i3, int i4, int i5, int i6, boolean z2, int i7, int i8, int i9, int i10, int i11) {
+        this.a = kq7Var;
+        this.b = j;
+        this.c = i;
+        this.d = arrayList;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = z2;
+        this.x = i7;
+        this.y = i8;
+        this.H = i9;
+        this.I = i10;
+        this.J = i11;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo7.run():void");
-    }
-
-    public qo7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
-        this.h = tLObject;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = z;
-        this.n = context;
-        this.r = str;
+        this.a.getNotificationCenter().k(e38.C, Long.valueOf(this.b), Integer.valueOf(this.c), this.d, Boolean.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), Integer.valueOf(this.r), Integer.valueOf(this.s), Boolean.valueOf(this.w), Integer.valueOf(this.x), Integer.valueOf(this.y), Integer.valueOf(this.H), Integer.valueOf(this.I), Integer.valueOf(this.J));
     }
 }

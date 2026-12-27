@@ -2,8 +2,39 @@ package defpackage;
 
 import android.os.IBinder;
 import android.os.Parcel;
+import android.support.v4.media.session.PlaybackStateCompat;
 public final class ow5 implements qw5 {
     public IBinder a;
+
+    @Override
+    public final void C(mw5 mw5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(mw5Var);
+            this.a.transact(4, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final void F(mw5 mw5Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            obtain.writeStrongInterface(mw5Var);
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
+    }
 
     @Override
     public final IBinder asBinder() {
@@ -11,38 +42,16 @@ public final class ow5 implements qw5 {
     }
 
     @Override
-    public final void g(int i) {
+    public final PlaybackStateCompat h() {
         Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
         try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(9, obtain, null, 1);
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
+            this.a.transact(28, obtain, obtain2, 0);
+            obtain2.readException();
+            return (PlaybackStateCompat) bxg.a(obtain2, PlaybackStateCompat.CREATOR);
         } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(12, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void j(sv8 sv8Var) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(1);
-            sv8Var.writeToParcel(obtain, 0);
-            this.a.transact(3, obtain, null, 1);
-        } finally {
+            obtain2.recycle();
             obtain.recycle();
         }
     }

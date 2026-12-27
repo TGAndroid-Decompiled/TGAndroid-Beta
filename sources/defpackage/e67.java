@@ -1,23 +1,8 @@
 package defpackage;
-
-import java.util.HashSet;
-public abstract class e67 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
-
-    public static synchronized void a(String str) {
-        synchronized (e67.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
-    }
-
-    public static synchronized String b() {
-        String str;
-        synchronized (e67.class) {
-            str = b;
-        }
-        return str;
-    }
+public final class e67 {
+    public long a = -9223372036854775807L;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public float d = -3.4028235E38f;
+    public float e = -3.4028235E38f;
 }

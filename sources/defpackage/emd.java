@@ -1,74 +1,25 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class emd {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final yd8 a = new yd8();
-    public final StringBuilder b = new StringBuilder();
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class emd extends ArrayList {
+    public final Class a;
+    public final Class b;
 
-    public static String a(yd8 yd8Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = yd8Var.b;
-        int i2 = yd8Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) yd8Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        yd8Var.O(i - yd8Var.b);
-        return sb.toString();
+    public emd(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    public static String b(yd8 yd8Var, StringBuilder sb) {
-        c(yd8Var);
-        if (yd8Var.a() == 0) {
-            return null;
+    public final sh8 c() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
         }
-        String a = a(yd8Var, sb);
-        if (!a.isEmpty()) {
-            return a;
-        }
-        return String.valueOf((char) yd8Var.A());
-    }
-
-    public static void c(yd8 yd8Var) {
-        while (true) {
-            for (boolean z = true; yd8Var.a() > 0 && z; z = false) {
-                int i = yd8Var.b;
-                byte[] bArr = yd8Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
-                    int i2 = yd8Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            yd8Var.O(i2 - yd8Var.b);
-                        }
-                    }
-                } else {
-                    yd8Var.O(1);
-                }
-            }
-            return;
-        }
+        return new sh8(objArr, objArr2);
     }
 }

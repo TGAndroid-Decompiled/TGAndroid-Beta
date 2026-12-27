@@ -1,99 +1,95 @@
 package defpackage;
 
-import android.view.View;
-public final class uv extends j31 {
-    public final byte d = 0;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class uv extends Drawable {
+    public final byte a;
+    public final Bitmap b;
+    public final Paint c;
 
-    public uv(gx1 gx1Var, qh7 qh7Var, dg2 dg2Var) {
-        this.g = gx1Var;
-        this.e = qh7Var;
-        this.f = dg2Var;
+    public uv(Bitmap bitmap, Paint paint, byte b) {
+        this.a = b;
+        this.b = bitmap;
+        this.c = paint;
     }
 
     @Override
-    public final void b() {
-        switch (this.d) {
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Paint paint = this.c;
+        Bitmap bitmap = this.b;
+        switch (b) {
             case 0:
-                ev5 ev5Var = (ev5) this.e;
-                ev5Var.c.m(ev5Var.w, true);
-                View view = ev5Var.s;
-                if (view != null) {
-                    view.invalidate();
-                }
-                c(false);
-                return;
-            default:
-                super.b();
-                return;
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 1:
-                if (!z) {
-                    cn.h3(new zr1(((gx1) this.g).a, (byte) 9), 250L);
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
                     return;
                 }
                 return;
             default:
-                super.c(z);
+                if (bitmap != null) {
+                    canvas.save();
+                    canvas.translate(getBounds().left, getBounds().top);
+                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    canvas.restore();
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void d() {
-        View view;
-        byte b = this.d;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.g;
-        switch (b) {
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
             case 0:
-                uj6 uj6Var = (uj6) obj3;
-                ev5 ev5Var = (ev5) obj2;
-                ev5Var.getClass();
-                qj6 qj6Var = ev5Var.c;
-                ay ayVar = (ay) obj;
-                if (ayVar != null) {
-                    view = ayVar.b;
-                } else {
-                    view = null;
-                }
-                ev5Var.s = view;
-                t4c t4cVar = (t4c) uj6Var.i;
-                qj6Var.m(ev5Var.w, true);
-                if (ayVar != null) {
-                    ev5Var.w = qj6.j(ayVar.d, uj6Var.i, 0.0f);
-                    int v0 = d7c.v0(null, d7c.we, false);
-                    ev5Var.w.h(d7c.q1(0.8f, v0), d7c.q1(1.3f, v0), d7c.q1(1.0f, v0), d7c.q1(4.0f, v0));
-                    ev5Var.w.x.setStrokeWidth(cn.O(1.25f));
-                    qj6Var.b(ev5Var.w, ayVar);
-                }
-                View view2 = ev5Var.s;
-                if (view2 != null) {
-                    view2.invalidate();
-                }
-                super.d();
-                return;
+                return an.M(24.0f);
             default:
-                wx1 wx1Var = ((gx1) obj3).a;
-                wx1Var.Fc = ((qh7) obj2).i1();
-                wx1Var.Gc = 0;
-                wx1Var.Hc = null;
-                ((dg2) obj).invalidate();
-                return;
+                return an.M(24.0f);
         }
     }
 
-    public uv(ev5 ev5Var, ay ayVar, uj6 uj6Var) {
-        this.e = ev5Var;
-        this.f = ayVar;
-        this.g = uj6Var;
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return an.M(24.0f);
+            default:
+                return an.M(24.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
     }
 }

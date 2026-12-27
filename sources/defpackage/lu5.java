@@ -1,9 +1,19 @@
 package defpackage;
-public final class lu5 extends hn0 {
-    public String g;
 
-    @Override
-    public final void a(hde hdeVar) {
-        hdeVar.h(this);
+import java.util.Map;
+public abstract class lu5 {
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
+
+    public lu5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
+    }
+
+    public Map a() {
+        return this.c;
     }
 }

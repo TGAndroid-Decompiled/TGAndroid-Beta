@@ -1,62 +1,61 @@
 package defpackage;
+public final class zi4 extends x1 {
+    public final yi4 a;
+    public String b;
+    public final StringBuilder c;
 
-import java.util.ArrayList;
-public final class zi4 {
-    public final ui4 a;
-    public final long c;
-    public long d;
-    public long e;
-    public long f;
-    public long g;
-    public boolean h;
-    public float j;
-    public float k;
-    public float m;
-    public float n;
-    public float o;
-    public long p;
-    public final aj4 q;
-    public final long b = aj4.g.nextLong();
-    public final ArrayList i = new ArrayList();
-    public float l = Float.MAX_VALUE;
-
-    public zi4(aj4 aj4Var, ui4 ui4Var, long j) {
-        this.q = aj4Var;
-        this.a = ui4Var;
-        this.p = j;
-        this.f = j;
-        this.c = j;
-        b(ui4Var, j);
+    public zi4(char c, int i, int i2) {
+        ?? ew6Var = new ew6();
+        this.a = ew6Var;
+        this.c = new StringBuilder();
+        ew6Var.g = c;
+        ew6Var.h = i;
+        ew6Var.i = i2;
     }
 
-    public final void a(long j) {
-        long j2 = this.f;
-        if (j2 >= 0 && !this.h) {
-            this.d = (j - j2) + this.d;
-            this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
-            this.f = j;
+    @Override
+    public final void a(CharSequence charSequence) {
+        if (this.b == null) {
+            this.b = charSequence.toString();
+            return;
         }
+        StringBuilder sb = this.c;
+        sb.append(charSequence);
+        sb.append('\n');
     }
 
-    public final void b(ui4 ui4Var, long j) {
-        float f = ui4Var.g;
-        float f2 = ui4Var.f;
-        float f3 = this.m;
-        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
-            if (j - this.p >= 300) {
-                this.i.add(new float[]{this.l, f3});
+    @Override
+    public final void d() {
+        String a = qb4.a(this.b.trim());
+        yi4 yi4Var = this.a;
+        yi4Var.j = a;
+        yi4Var.k = this.c.toString();
+    }
+
+    @Override
+    public final en0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final zo2 h(cw3 cw3Var) {
+        int i = cw3Var.e;
+        int i2 = cw3Var.b;
+        String str = cw3Var.a;
+        int i3 = cw3Var.g;
+        yi4 yi4Var = this.a;
+        if (i3 < 4) {
+            char c = yi4Var.g;
+            int i4 = yi4Var.h;
+            int b = j3h.b(c, str, i, str.length()) - i;
+            if (b >= i4 && j3h.c(i + b, str.length(), str) == str.length()) {
+                return new zo2(-1, -1, true);
             }
-            this.l = Float.MAX_VALUE;
-            this.m = 0.0f;
-            this.p = j;
         }
-        float f4 = this.l;
-        this.n = f2;
-        this.l = Math.min(f4, f2);
-        float f5 = this.m;
-        this.o = f;
-        this.m = Math.max(f5, f);
-        this.j = ui4Var.h;
-        this.k = ui4Var.i;
+        int length = str.length();
+        for (int i5 = yi4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
+            i2++;
+        }
+        return zo2.a(i2);
     }
 }

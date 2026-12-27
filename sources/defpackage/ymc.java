@@ -1,10 +1,14 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ymc extends FrameLayout {
+import org.telegram.tgnet.OutputSerializedData;
+public final class ymc extends wmc {
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final String getName() {
+        return "messages.recentStickersNotModified";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(186120336);
     }
 }

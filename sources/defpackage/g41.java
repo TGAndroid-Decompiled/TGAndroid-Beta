@@ -1,44 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-public final class g41 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
+import android.graphics.Rect;
+import android.view.GestureDetector;
+import android.widget.FrameLayout;
+public final class g41 extends FrameLayout {
+    public final q51 H;
+    public final u41 a;
+    public final Rect b;
+    public final GestureDetector c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public final FrameLayout y;
 
-    public g41(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public g41(q51 q51Var, u41 u41Var, FrameLayout frameLayout) {
+        super(u41Var.getContext());
+        this.H = q51Var;
+        this.y = frameLayout;
+        this.b = new Rect();
+        this.a = u41Var;
+        GestureDetector gestureDetector = new GestureDetector(u41Var.getContext(), new f51(this, u41Var));
+        this.c = gestureDetector;
+        gestureDetector.setIsLongpressEnabled(false);
+        addView(u41Var);
     }
 
     @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        int i8;
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
-                    i8 = (int) layout.getSpacingAdd();
-                } else {
-                    i8 = 0;
-                }
-                i5 -= i8;
-            }
-            int i9 = this.b;
-            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
-        }
-    }
-
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    public final boolean onTouchEvent(android.view.MotionEvent r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g41.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

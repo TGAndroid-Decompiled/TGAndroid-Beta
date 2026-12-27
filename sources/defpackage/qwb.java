@@ -1,10 +1,4 @@
 package defpackage;
-public final class qwb {
-    public final String a;
-    public final String b;
-
-    public qwb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+public final class qwb implements xe4 {
+    public final byte a;
 }

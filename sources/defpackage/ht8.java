@@ -1,54 +1,82 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class ht8 extends un9 {
-    public final Drawable i3;
-    public final Paint j3;
-    public final RectF k3;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class ht8 extends ku8 {
+    public final Rect Q;
+    public final PhotoViewer R;
 
-    public ht8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.j3 = paint;
-        this.k3 = new RectF();
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        setTranslationY(-cn.M(10.0f));
-        gt8 gt8Var = new gt8(this);
-        setItemAnimator(gt8Var);
-        gt8Var.C = false;
-        gt8Var.m = false;
-        setPadding(cn.M(12.0f), cn.M(12.0f), cn.M(12.0f), cn.M(6.0f));
-        paint.setColor(2130706432);
-        this.i3 = context.getResources().getDrawable(2131232560).mutate();
+    public ht8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
+        super(context);
+        this.R = photoViewer;
+        this.a = mfe.w0;
+        this.w = new ArrayList();
+        this.P = new vp8(this, (byte) 14);
+        this.b = photoViewer2;
+        this.r = c8Var;
+        d24 d24Var = new d24(this, context, context, (byte) 1);
+        this.f = d24Var;
+        d24Var.getSettings().setJavaScriptEnabled(true);
+        d24Var.getSettings().setDomStorageEnabled(true);
+        d24Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        d24Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(d24Var, true);
+        d24Var.setWebViewClient(new pw(this, (byte) 2));
+        addView(d24Var, tzg.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, tzg.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        qsd.X(textView, ord.s6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, tzg.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = ord.h6;
+        qsd.X(textView2, i, null);
+        textView2.setPadding(an.M(12.0f), an.M(8.0f), an.M(12.0f), an.M(8.0f));
+        int i2 = grd.a;
+        textView2.setBackground(grd.d(0, grd.b(ord.v0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, tzg.t(-2, -2, 1, 0, 8, 0, 0));
+        wb wbVar = new wb((byte) 28, context, this);
+        this.h = wbVar;
+        wbVar.setBackgroundColor(-16777216);
+        wbVar.setVisibility(4);
+        addView(wbVar, tzg.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, tzg.e(-2, -2, 17));
+        this.Q = new Rect();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            int measuredWidth = getMeasuredWidth() - cn.M(87.0f);
-            Drawable drawable = this.i3;
-            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, cn.M(6.0f));
-            drawable.draw(canvas);
-            int i = Integer.MIN_VALUE;
-            int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
-                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
-            }
-            if (i2 != Integer.MAX_VALUE && i != Integer.MIN_VALUE) {
-                RectF rectF = this.k3;
-                rectF.set(i2 - cn.M(6.0f), cn.M(6.0f), cn.M(6.0f) + i, cn.M(103.0f));
-                canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.j3);
-            }
+    public final void j(Canvas canvas, int i, int i2) {
+        Bitmap m = this.R.E4.m();
+        if (m != null) {
+            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
+            int width = (int) (m.getWidth() * min);
+            int height = (int) (m.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.Q;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
         }
     }
 }

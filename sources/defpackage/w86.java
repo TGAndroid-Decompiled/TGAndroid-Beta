@@ -1,19 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-public final class w86 extends un9 {
-    public final a96 i3;
-
-    public w86(a96 a96Var, Context context) {
-        super(context, null);
-        this.i3 = a96Var;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class w86 extends FrameLayout {
+    public View a;
+    public TextView b;
 
     @Override
-    public final void requestLayout() {
-        if (this.i3.s1) {
-            return;
-        }
-        super.requestLayout();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

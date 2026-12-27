@@ -1,17 +1,15 @@
 package defpackage;
-public final class ade implements k68 {
-    public static final ade a = new Object();
+public final class ade implements Runnable {
+    public final byte a;
+    public final ede b;
 
-    static {
-        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)), 5)));
+    public ade(ede edeVar, byte b) {
+        this.a = b;
+        this.b = edeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ade.run():void");
     }
 }

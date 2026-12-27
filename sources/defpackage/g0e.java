@@ -1,28 +1,39 @@
 package defpackage;
-public final class g0e extends ryd {
-    public static final g0e n = new g0e(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
-
-    public g0e(Object obj, Object[] objArr, int i) {
-        super((byte) 0);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
-
-    public static defpackage.g0e c(int r19, java.lang.Object[] r20, defpackage.lr r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g0e.c(int, java.lang.Object[], lr):g0e");
+public enum g0e extends u0e {
+    public g0e() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g0e.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void c(eyd eydVar, in1 in1Var) {
+        char d = in1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    pyd pydVar = u0e.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            eydVar.m(this);
+                            eydVar.c = u0e.G0;
+                            return;
+                        }
+                        eydVar.l(this);
+                        eydVar.j();
+                        eydVar.c = pydVar;
+                        return;
+                    }
+                    eydVar.j();
+                    eydVar.c = pydVar;
+                    return;
+                }
+                eydVar.m(this);
+                eydVar.c = u0e.E0;
+                return;
+            }
+            eydVar.m(this);
+            eydVar.c = u0e.D0;
+            return;
+        }
+        eydVar.c = u0e.A0;
     }
 }

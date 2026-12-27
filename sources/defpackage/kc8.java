@@ -1,35 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kc8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final bl9 b;
-
-    public kc8(bl9 bl9Var, byte b) {
-        this.a = b;
-        this.b = bl9Var;
+import android.view.ViewGroup;
+public final class kc8 extends no9 {
+    @Override
+    public final boolean D(pp9 pp9Var) {
+        return true;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        bl9 bl9Var = this.b;
-        switch (b) {
-            case 0:
-                cn.F2(bl9Var);
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                bl9Var.P0.e();
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                bl9Var.U = null;
-                bl9Var.r0 = 0.0f;
-                bl9Var.p0 = null;
-                bl9Var.invalidate();
-                return;
+    public final int b() {
+        return jc8.a().size();
+    }
+
+    @Override
+    public final void t(pp9 pp9Var, int i) {
+        zb8 zb8Var = (zb8) pp9Var.a;
+        jc8 jc8Var = (jc8) jc8.a().get(i);
+        zb8Var.getClass();
+        zb8Var.setTypeface(jc8Var.b());
+        String str = jc8Var.c;
+        if (str == null) {
+            str = qo6.N0(jc8Var.b);
         }
+        zb8Var.setText(str);
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        zb8 zb8Var = new zb8(viewGroup.getContext());
+        zb8Var.setLayoutParams(new bp9(-1, -2));
+        return new pp9(zb8Var);
     }
 }

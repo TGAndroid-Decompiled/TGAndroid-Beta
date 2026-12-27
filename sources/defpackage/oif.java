@@ -1,56 +1,133 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class oif extends eif {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class oif extends AbstractSet {
+    public final byte a;
+    public final wt2 b;
+
+    public oif(wt2 wt2Var, byte b) {
+        this.a = b;
+        this.b = wt2Var;
+    }
 
     @Override
-    public final void a(sef sefVar, sef sefVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) nrf.l(sefVar2, j);
-        int size = list.size();
-        List list2 = (List) nrf.l(sefVar, j);
-        if (list2.isEmpty()) {
-            if (list2 instanceof jif) {
-                list2 = new uhf(size);
-            } else if ((list2 instanceof dnf) && (list2 instanceof pgf)) {
-                list2 = ((pgf) list2).zza(size);
-            } else {
-                list2 = new ArrayList(size);
-            }
-            nrf.d(j, sefVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                nrf.d(j, sefVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof yqf) {
-                yqf yqfVar = (yqf) list2;
-                List uhfVar = new uhf(yqfVar.a.size() + size);
-                uhfVar.addAll(yqfVar);
-                nrf.d(j, sefVar, uhfVar);
-                arrayList = uhfVar;
-            } else if ((list2 instanceof dnf) && (list2 instanceof pgf)) {
-                pgf pgfVar = (pgf) list2;
-                if (!pgfVar.zza()) {
-                    list2 = pgfVar.zza(list2.size() + size);
-                    nrf.d(j, sefVar, list2);
+    public final void clear() {
+        byte b = this.a;
+        wt2 wt2Var = this.b;
+        switch (b) {
+            case 0:
+                wt2Var.clear();
+                return;
+            default:
+                wt2Var.clear();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        wt2 wt2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = wt2Var.m();
+                if (m != null) {
+                    return m.entrySet().contains(obj);
                 }
-            }
-            list2 = arrayList;
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int s = wt2Var.s(entry.getKey());
+                    if (s != -1) {
+                        Object[] objArr = wt2Var.e;
+                        objArr.getClass();
+                        if (eeh.a(objArr[s], entry.getValue())) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return wt2Var.containsKey(obj);
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        wt2 wt2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = wt2Var.m();
+                if (m != null) {
+                    return m.entrySet().iterator();
+                }
+                return new yhf(wt2Var, (byte) 1);
+            default:
+                Map m2 = wt2Var.m();
+                if (m2 != null) {
+                    return m2.keySet().iterator();
+                }
+                return new yhf(wt2Var, (byte) 0);
         }
-        if (size2 > 0) {
-            list = list2;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        wt2 wt2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = wt2Var.m();
+                if (m != null) {
+                    return m.entrySet().remove(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    if (!wt2Var.p()) {
+                        int q = wt2Var.q();
+                        Object key = entry.getKey();
+                        Object value = entry.getValue();
+                        Object obj2 = wt2Var.b;
+                        obj2.getClass();
+                        int[] iArr = wt2Var.c;
+                        iArr.getClass();
+                        Object[] objArr = wt2Var.d;
+                        objArr.getClass();
+                        Object[] objArr2 = wt2Var.e;
+                        objArr2.getClass();
+                        int a = rch.a(key, value, q, obj2, iArr, objArr, objArr2);
+                        if (a != -1) {
+                            wt2Var.o(a, q);
+                            wt2Var.h--;
+                            wt2Var.f += 32;
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                Map m2 = wt2Var.m();
+                if (m2 != null) {
+                    return m2.keySet().remove(obj);
+                }
+                if (wt2Var.v(obj) != wt2.x) {
+                    return true;
+                }
+                return false;
         }
-        nrf.d(j, sefVar, list);
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.a;
+        wt2 wt2Var = this.b;
+        switch (b) {
+            case 0:
+                return wt2Var.size();
+            default:
+                return wt2Var.size();
+        }
     }
 }

@@ -1,28 +1,24 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
+import java.util.List;
 public final class g93 {
-    public byte[] a;
-    public byte[] b;
-    public byte c;
-    public int[] d;
-    public int[] e;
-    public int f;
-    public int g;
-    public int h;
-    public final MediaCodec.CryptoInfo i;
-    public final f93 j;
+    public static final a81 c = new a81(new j61((byte) 2), ry7.b);
+    public static final g93 d;
+    public static final String e;
+    public static final String f;
+    public final tq9 a;
+    public final long b;
 
-    public g93() {
-        f93 f93Var;
-        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
-        this.i = cryptoInfo;
-        if (Build.VERSION.SDK_INT >= 24) {
-            f93Var = new f93(cryptoInfo);
-        } else {
-            f93Var = null;
-        }
-        this.j = f93Var;
+    static {
+        vv4 vv4Var = t06.b;
+        d = new g93(0L, tq9.e);
+        String str = ghe.a;
+        e = "0";
+        f = "1";
+    }
+
+    public g93(long j, List list) {
+        this.a = t06.x(c, list);
+        this.b = j;
     }
 }

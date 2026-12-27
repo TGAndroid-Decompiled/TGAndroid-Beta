@@ -1,45 +1,27 @@
 package defpackage;
 
-import android.location.Location;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-public final class hc5 implements OnCompleteListener {
-    public final byte a;
-    public final my2 b;
+import com.google.android.gms.location.LocationRequest;
+public final class hc5 implements sv5 {
+    public LocationRequest a;
 
-    public hc5(my2 my2Var, byte b) {
-        this.a = b;
-        this.b = my2Var;
+    public final void a() {
+        this.a.c = 1000L;
     }
 
-    @Override
-    public final void onComplete(Task task) {
-        byte b = this.a;
-        my2 my2Var = this.b;
-        switch (b) {
-            case 0:
-                if (task.getException() == null) {
-                    my2Var.accept((Location) task.getResult());
-                    return;
-                }
-                return;
-            default:
-                try {
-                    task.getResult(cq.class);
-                    my2Var.accept(0);
-                    return;
-                } catch (cq e) {
-                    int statusCode = e.getStatusCode();
-                    if (statusCode != 6) {
-                        if (statusCode == 8502) {
-                            my2Var.accept(2);
-                            return;
-                        }
-                        return;
-                    }
-                    my2Var.accept(1);
-                    return;
-                }
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

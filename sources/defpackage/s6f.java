@@ -1,123 +1,74 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
-public abstract class s6f {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final duc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+import java.util.regex.Pattern;
+public final class s6f {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final te8 a = new te8();
+    public final StringBuilder b = new StringBuilder();
 
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s6f.<clinit>():void");
-    }
-
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
-    }
-
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = mje.a;
-        try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
-        }
-        if (field == null) {
-            try {
-                field2 = Buffer.class.getDeclaredField("address");
-            } catch (Throwable unused2) {
-                field2 = null;
+    public static String a(te8 te8Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = te8Var.b;
+        int i2 = te8Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) te8Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
             }
-            if (field2 == null || field2.getType() != Long.TYPE) {
-                return null;
+        }
+        te8Var.O(i - te8Var.b);
+        return sb.toString();
+    }
+
+    public static String b(te8 te8Var, StringBuilder sb) {
+        c(te8Var);
+        if (te8Var.a() == 0) {
+            return null;
+        }
+        String a = a(te8Var, sb);
+        if (!a.isEmpty()) {
+            return a;
+        }
+        return String.valueOf((char) te8Var.A());
+    }
+
+    public static void c(te8 te8Var) {
+        while (true) {
+            for (boolean z = true; te8Var.a() > 0 && z; z = false) {
+                int i = te8Var.b;
+                byte[] bArr = te8Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
+                    int i2 = te8Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            te8Var.O(i2 - te8Var.b);
+                        }
+                    }
+                } else {
+                    te8Var.O(1);
+                }
             }
-            return field2;
+            return;
         }
-        return field;
-    }
-
-    public static void c(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = unsafe.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        unsafe.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static boolean j(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean k(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean l(Class cls) {
-        int i = mje.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
     }
 }

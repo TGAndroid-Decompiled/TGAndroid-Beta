@@ -1,33 +1,82 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.Arrays;
 public abstract class i46 {
-    public static final Charset a;
-    public static final byte[] b;
+    public static final int[] a = new int[0];
+    public static final long[] b = new long[0];
+    public static final Object[] c = new Object[0];
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new ip2(bArr, 0, 0, false).e(0);
-        } catch (w46 e) {
-            throw new IllegalArgumentException(e);
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == null) {
+            if (obj2 == null) {
+                return true;
+            }
+            return false;
         }
+        return obj.equals(obj2);
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    public static final int b(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else if (i6 > i2) {
+                i3 = i5 - 1;
+            } else {
+                return i5;
+            }
         }
-        pod.j(str);
+        return ~i4;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public static final int c(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            int i5 = (jArr[i4] > j ? 1 : (jArr[i4] == j ? 0 : -1));
+            if (i5 < 0) {
+                i3 = i4 + 1;
+            } else if (i5 > 0) {
+                i2 = i4 - 1;
+            } else {
+                return i4;
+            }
+        }
+        return ~i3;
+    }
+
+    public static int d(int i, int i2) {
+        if (i < i2) {
+            return -1;
+        }
+        if (i == i2) {
+            return 0;
+        }
+        return 1;
+    }
+
+    public static void e(RuntimeException runtimeException, String str) {
+        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
+        int length = stackTrace.length;
+        int i = -1;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (str.equals(stackTrace[i2].getClassName())) {
+                i = i2;
+            }
+        }
+        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
+    }
+
+    public static void f(String str) {
+        RuntimeException runtimeException = new RuntimeException(qz6.n("lateinit property ", str, " has not been initialized"));
+        e(runtimeException, i46.class.getName());
+        throw runtimeException;
     }
 }

@@ -1,42 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 import org.telegram.ui.o;
-public final class fv implements Runnable {
-    public final byte a = 1;
-    public final TLObject b;
-    public final int c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+public final class fv implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final o b;
 
-    public fv(j31 j31Var, ef[] efVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = j31Var;
-        this.f = efVarArr;
-        this.b = tLObject;
-        this.c = i;
-        this.h = uri;
-        this.n = context;
-        this.d = z;
+    public fv(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv.run():void");
-    }
-
-    public fv(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, qh7 qh7Var, boolean z, String str) {
-        this.e = oVar;
-        this.b = tLObject;
-        this.c = i;
-        this.f = webPage;
-        this.h = qh7Var;
-        this.d = z;
-        this.n = str;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oVar.d1 = floatValue;
+                oVar.u0.setTranslationY(((1.0f - floatValue) * an.M(51.0f)) + oVar.t0);
+                return;
+        }
     }
 }

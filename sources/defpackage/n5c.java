@@ -1,8 +1,5 @@
 package defpackage;
 
-import android.text.Layout;
-public interface n5c extends m5c {
-    Layout getStaticTextLayout();
-
-    CharSequence getText();
+import org.telegram.tgnet.TLObject;
+public abstract class n5c extends TLObject {
 }

@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class i7f extends t5f implements dnf, RandomAccess {
+public interface i7f {
+    void a(byte[] bArr);
 }

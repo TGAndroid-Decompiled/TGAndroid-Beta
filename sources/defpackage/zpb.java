@@ -1,48 +1,26 @@
 package defpackage;
-public final class zpb implements Runnable {
-    public final byte a;
-    public final rqb b;
-    public final z63 c;
 
-    public zpb(rqb rqbVar, z63 z63Var, byte b) {
-        this.a = b;
-        this.b = rqbVar;
-        this.c = z63Var;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class zpb extends ImageReceiver {
+    public final Runnable[] Q1;
+    public final ey0 R1;
+
+    public zpb(Runnable[] runnableArr, ey0 ey0Var) {
+        super(null);
+        this.Q1 = runnableArr;
+        this.R1 = ey0Var;
     }
 
     @Override
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        z63 z63Var = this.c;
-        rqb rqbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!rqbVar.i) {
-                    rqbVar.f = z63Var;
-                    rqbVar.a();
-                    Runnable runnable2 = rqbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (z63Var != null) {
-                    rqb.M = rqbVar.b;
-                    rqb.N = z63Var;
-                }
-                if (!rqbVar.i) {
-                    rqbVar.f = z63Var;
-                    if (z63Var != null && (runnable = rqbVar.e) != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean g0 = super.g0(drawable, str, i, z, i2);
+        Runnable runnable = this.Q1[0];
+        if (runnable != null) {
+            an.r(runnable);
+            ((lpb) this.R1.d).run();
         }
+        an.h3(new tcb(this, (byte) 21));
+        return g0;
     }
 }

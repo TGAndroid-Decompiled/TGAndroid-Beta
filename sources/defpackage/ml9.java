@@ -1,53 +1,30 @@
 package defpackage;
+public final class ml9 extends na {
+    public final jm9 c;
 
-import java.util.Comparator;
-public final class ml9 implements Comparator {
-    public long a;
+    public ml9(int i, jm9 jm9Var) {
+        super(i, false);
+        this.c = jm9Var;
+    }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        nl9 nl9Var = (nl9) obj;
-        nl9 nl9Var2 = (nl9) obj2;
-        if (this.a >= 0) {
-            boolean z = nl9Var.l;
-            if (z != nl9Var2.l) {
-                if (z) {
-                    return -1;
-                }
-                return 1;
-            }
-            boolean z2 = nl9Var.P;
-            if (z2 != nl9Var2.P) {
-                if (z2) {
-                    return -1;
-                }
-                return 1;
-            } else if (z2 && (i3 = nl9Var.j) != (i4 = nl9Var2.j)) {
-                return i3 - i4;
-            } else {
-                i = nl9Var.a.lastDrawnPosition;
-                i2 = nl9Var2.a.lastDrawnPosition;
-            }
-        } else {
-            boolean z3 = nl9Var.l;
-            if (z3 != nl9Var2.l) {
-                if (z3) {
-                    return -1;
-                }
-                return 1;
-            }
-            int i5 = nl9Var.i;
-            int i6 = nl9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = nl9Var.a.lastDrawnPosition;
-            i2 = nl9Var2.a.lastDrawnPosition;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return i - i2;
+        if (obj != null && ml9.class == obj.getClass()) {
+            ml9 ml9Var = (ml9) obj;
+            int i = this.a;
+            int i2 = ml9Var.a;
+            if (i == i2 && (i == 0 || i == 3)) {
+                jm9 jm9Var = this.c;
+                if (jm9Var != null && jm9Var.equals(ml9Var.c)) {
+                    return true;
+                }
+                return false;
+            } else if (i == i2) {
+                return true;
+            }
+        }
+        return false;
     }
 }

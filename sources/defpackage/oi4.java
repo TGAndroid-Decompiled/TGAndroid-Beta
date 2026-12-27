@@ -1,19 +1,45 @@
 package defpackage;
+public final class oi4 {
+    public final Long a;
+    public final int b;
+    public final String c;
 
-import android.os.SystemClock;
-public final class oi4 implements ex4 {
-    @Override
-    public final void a() {
-        si4.b = SystemClock.elapsedRealtime();
+    public oi4(Long l, int i, String str) {
+        this.a = l;
+        this.b = i;
+        this.c = str;
     }
 
-    @Override
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = si4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            si4.c = elapsedRealtime;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof oi4) && obj.toString().equals(toString())) {
+            return true;
         }
-        si4.b = 0L;
+        return false;
+    }
+
+    public final int hashCode() {
+        return toString().hashCode();
+    }
+
+    public final String toString() {
+        String l;
+        StringBuilder sb = new StringBuilder();
+        String str = "-";
+        Long l2 = this.a;
+        if (l2 == null) {
+            l = "-";
+        } else {
+            l = l2.toString();
+        }
+        sb.append(l);
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str2 = this.c;
+        if (str2 != null) {
+            str = str2;
+        }
+        sb.append(str);
+        return sb.toString();
     }
 }

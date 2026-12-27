@@ -1,50 +1,28 @@
 package defpackage;
 
-import java.util.List;
-public interface le4 {
-    boolean a(int i, long j);
+import android.content.Context;
+import android.view.View;
+public final class le4 extends kce {
+    static {
+        kce.h(new kce());
+    }
 
-    void b(long j, long j2, long j3, List list, sz6[] sz6VarArr);
+    public static lce i(String str, CharSequence charSequence, int i) {
+        lce M = lce.M(le4.class);
+        M.b = false;
+        M.A = i;
+        M.m = str;
+        M.n = charSequence;
+        return M;
+    }
 
-    hlc c();
+    @Override
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        ((me4) view).a(lceVar.A, lceVar.m, lceVar.n);
+    }
 
-    int d();
-
-    int e(gx4 gx4Var);
-
-    void enable();
-
-    void f();
-
-    boolean g(long j, fm2 fm2Var, List list);
-
-    void h(boolean z);
-
-    gx4 i(int i);
-
-    int j(int i);
-
-    int k(long j, List list);
-
-    void l();
-
-    int length();
-
-    int m();
-
-    gx4 n();
-
-    int o();
-
-    boolean p(int i, long j);
-
-    void q(float f);
-
-    Object r();
-
-    void s();
-
-    void t();
-
-    int u(int i);
+    @Override
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        return new me4(0, krdVar, context);
+    }
 }

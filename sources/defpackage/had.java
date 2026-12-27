@@ -1,108 +1,60 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class had {
-    public final pn a;
-    public ValueAnimator b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public final r8d k;
-    public final int l;
-    public int m = 0;
-    public float n = 0.0f;
-    public int o;
-    public int p;
-    public boolean q;
-    public ValueAnimator r;
+public final class had extends TLMethod {
+    public TLRPC.InputUser bot;
+    public boolean compact;
+    private int flags;
+    public boolean fullscreen;
+    public TLRPC.InputPeer peer;
+    public String platform;
+    public String start_param;
+    public l2c theme_params;
 
-    public had(TLRPC.User user, r8d r8dVar, int i) {
-        this.k = r8dVar;
-        this.l = i;
-        boolean e = ml6.e(512);
-        long o = lvc.o(user);
-        if (e && o != 0) {
-            pn pnVar = new pn(i, 13, r8dVar, false);
-            this.a = pnVar;
-            pnVar.j(o, false);
-            pnVar.k(-16777216);
-            pnVar.w = this.m;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.b = ofFloat;
-            ofFloat.addUpdateListener(new snb(this, r8dVar, (byte) 6));
-            this.e = cn.M(12.0f) + this.c;
-            this.f = cn.M(12.0f) + this.d;
-            SecureRandom secureRandom = Utilities.b;
-            this.c = cn.M(12.0f) + secureRandom.nextInt(cn.M(16.0f));
-            this.d = cn.M(12.0f) + secureRandom.nextInt(cn.M(16.0f));
-            this.b.setInterpolator(new LinearInterpolator());
-            this.b.addListener(new gad(this));
-            this.b.setDuration(2000L);
-        }
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_webViewResultUrl.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public final void a(Canvas canvas) {
-        pn pnVar = this.a;
-        if (pnVar == null) {
-            return;
-        }
-        canvas.save();
-        float f = this.n;
-        canvas.scale(f, f, this.o / 2.0f, cn.M(300.0f));
-        canvas.translate(this.i - this.p, this.j);
-        int i = this.g;
-        int i2 = this.h;
-        int i3 = this.l;
-        pnVar.setBounds(i, i2, i + i3, i3 + i2);
-        pnVar.w = this.m;
-        pnVar.draw(canvas);
-        canvas.restore();
+    @Override
+    public final String getName() {
+        return "messages.requestMainWebView";
     }
 
-    public final void b(int i, int i2) {
-        int i3;
-        in inVar;
-        pn pnVar = this.a;
-        if (pnVar != null) {
-            this.i = i;
-            this.j = i2;
-            this.k.invalidate();
-            if (!this.q) {
-                Drawable drawable = pnVar.f[0];
-                if ((drawable instanceof rn) && ((inVar = ((rn) drawable).k) == null || !inVar.B())) {
-                    return;
-                }
-                this.q = true;
-                if (this.i > this.o / 2) {
-                    i3 = cn.M(12.0f);
-                } else {
-                    i3 = -cn.M(12.0f);
-                }
-                this.p = i3;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.setInterpolator(new k93(0.34d, 1.36d, 0.64d, 1.0d));
-                ofFloat.addUpdateListener(new fad(this, (byte) 0));
-                ofFloat.setDuration(350L);
-                ofFloat.setStartDelay(180L);
-                ofFloat.start();
-                ValueAnimator ofInt = ValueAnimator.ofInt(0, 255, 255);
-                ofInt.setInterpolator(k93.f);
-                ofInt.addUpdateListener(new fad(this, (byte) 1));
-                ofInt.setStartDelay(180L);
-                ofInt.setDuration(350L);
-                ofInt.start();
-            }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-908059013);
+        int flag = TLObject.setFlag(this.flags, 128, this.compact);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 256, this.fullscreen);
+        this.flags = flag2;
+        boolean z2 = false;
+        if (this.start_param != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        int flag3 = TLObject.setFlag(flag2, 2, z);
+        this.flags = flag3;
+        if (this.theme_params != null) {
+            z2 = true;
+        }
+        int flag4 = TLObject.setFlag(flag3, 1, z2);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        this.peer.serializeToStream(outputSerializedData);
+        this.bot.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.start_param);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.theme_params.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.platform);
     }
 }

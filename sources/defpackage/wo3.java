@@ -1,217 +1,190 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class wo3 extends c3a {
-    public boolean W;
-    public dq3 a0;
-    public final xp3 b0;
-    public final Context c0;
-    public final eq3 d0;
+public final class wo3 implements zo5 {
+    public final df a;
+    public final zp3 b;
 
-    public wo3(eq3 eq3Var, Context context, xp3 xp3Var, Context context2) {
-        super(context);
-        this.d0 = eq3Var;
-        this.b0 = xp3Var;
-        this.c0 = context2;
-        this.e = 0.0f;
-        this.n = new rp((int[]) null);
-        this.Q = true;
+    public wo3(zp3 zp3Var, df dfVar) {
+        this.b = zp3Var;
+        this.a = dfVar;
     }
 
     @Override
-    public final void d(boolean z) {
-        dq3 dq3Var = this.a0;
-        dq3Var.c.G = true;
-        dq3Var.d.N(this.a0.a, c());
-        dq3 dq3Var2 = this.a0;
-        dq3Var2.d.K = false;
-        dq3Var2.K.K = false;
-        eq3 eq3Var = this.d0;
-        eq3Var.c5(false, true);
-        this.a0.a.setClipChildren(true);
-        this.a0.a.invalidate();
-        this.a0.d.f();
-        this.a0.K.f();
-        this.a0.a.K1(null, 0.0f, z);
-        eq3Var.H = false;
-        this.b0.requestLayout();
-        if (!c()) {
-            eq3Var.U = true;
-            if (eq3Var.R != 0.0f) {
-                eq3Var.V = true;
-            }
-            View view = eq3Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
-            }
-        }
-        lp3 lp3Var = eq3Var.G0;
-        if (lp3Var != null) {
-            lp3Var.S();
-        }
-        eq3Var.A5(false, true);
-        eq3Var.g3();
-        eq3Var.y5();
-    }
+    public final void a(ap5 ap5Var, final long j) {
+        final e[] eVarArr = {ap5Var, null};
+        qhe qheVar = new qhe(this) {
+            public final wo3 b;
 
-    @Override
-    public final void e(boolean z) {
-        int i;
-        float f;
-        ia5 ia5Var;
-        int i2;
-        eq3 eq3Var = this.d0;
-        eq3Var.H = true;
-        eq3Var.I = z;
-        this.b0.requestLayout();
-        dq3 dq3Var = eq3Var.i0[0];
-        this.a0 = dq3Var;
-        if (dq3Var.J == null) {
-            dq3Var.J = new un9(this.c0, null);
-            ia5Var = ((e) eq3Var).glassEngine;
-            ia5Var.b(this.a0.J);
-            this.a0.J.setLayoutManager(new vo3(this, this.a0));
-            dq3 dq3Var2 = this.a0;
-            int i3 = this.a0.s;
-            int i4 = eq3Var.b3;
-            boolean z2 = eq3Var.q2;
-            ArrayList arrayList = eq3Var.N2;
-            i2 = ((e) eq3Var).currentAccount;
-            dq3Var2.K = new pq3(eq3Var, this.c0, i3, i4, z2, arrayList, i2, eq3Var.K);
-            dq3 dq3Var3 = this.a0;
-            pq3 pq3Var = dq3Var3.K;
-            pq3Var.W = true;
-            dq3Var3.J.setAdapter(pq3Var);
-            dq3 dq3Var4 = this.a0;
-            dq3Var4.addView(dq3Var4.J);
-        }
-        if (!z) {
-            eq3Var.U = false;
-            if (eq3Var.F3() && this.a0.s == 0) {
-                i = 1;
-            } else {
-                i = 0;
+            {
+                this.b = this;
             }
-            vo9 O = this.a0.a.O(i, false);
-            if (O != null && O.a.getTop() >= this.a0.a.getPaddingTop()) {
-                f = 0.0f;
-            } else {
-                f = -eq3Var.x3();
-            }
-            eq3Var.e5(f);
-        }
-        this.a0.a.I0();
-        dq3 dq3Var5 = this.a0;
-        pq3 pq3Var2 = dq3Var5.K;
-        pq3Var2.h = dq3Var5.s;
-        pq3Var2.f();
-        dq3 dq3Var6 = this.a0;
-        dq3Var6.d.N(dq3Var6.a, false);
-        dq3 dq3Var7 = this.a0;
-        dq3Var7.d.K = true;
-        dq3Var7.K.K = true;
-        dq3Var7.c.H = false;
-        eq3Var.c5(true, true);
-        eq3Var.I3(this.W);
-        this.a0.d.f();
-        this.a0.K.f();
-        float f2 = eq3Var.R;
-        if (z) {
-            f2 = -f2;
-        }
-        dq3 dq3Var8 = this.a0;
-        dq3Var8.a.K1(dq3Var8.J, f2, false);
-        this.a0.a.setClipChildren(false);
-        this.a0.a.I0();
-        eq3Var.g3();
-        eq3Var.y5();
-    }
 
-    @Override
-    public final boolean getOccupyStatusbar() {
-        a aVar;
-        a aVar2;
-        eq3 eq3Var = this.d0;
-        aVar = ((e) eq3Var).actionBar;
-        if (aVar != null) {
-            aVar2 = ((e) eq3Var).actionBar;
-            if (aVar2.getOccupyStatusBar()) {
-                return true;
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                wo3 wo3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        zp3 zp3Var = wo3Var.b;
+                        Boolean bool = zp3Var.K.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", zp3Var.K.has_username.booleanValue());
+                            fl1 fl1Var = new fl1(bundle);
+                            fl1Var.x0 = new hc2(runnable, (byte) 18);
+                            zp3Var.presentFragment(fl1Var);
+                            eVarArr2[1] = fl1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        zp3 zp3Var2 = wo3Var.b;
+                        zp3Var2.u5(zp3Var2.getMessagesController().O0(Long.valueOf(j2)), runnable, new uj3(wo3Var, eVarArr2, (byte) 6));
+                        return;
+                }
             }
-            return false;
-        }
-        return false;
-    }
+        };
+        qhe qheVar2 = new qhe(this) {
+            public final wo3 b;
 
-    @Override
-    public final void setOpenProgress(float f) {
-        boolean z;
-        a aVar;
-        a aVar2;
-        aq3 aq3Var;
-        a aVar3;
-        a aVar4;
-        a aVar5;
-        a aVar6;
-        float f2 = 0.0f;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.W != z) {
-            this.W = z;
-        }
-        eq3 eq3Var = this.d0;
-        View view = eq3Var.fragmentView;
-        if (view != null) {
-            view.invalidate();
-        }
-        aVar = ((e) eq3Var).actionBar;
-        if (aVar.getTitleTextView() != null) {
-            aVar4 = ((e) eq3Var).actionBar;
-            aVar4.getTitleTextView().setAlpha(1.0f - f);
-            aVar5 = ((e) eq3Var).actionBar;
-            if (aVar5.getTitleTextView().getAlpha() > 0.0f) {
-                aVar6 = ((e) eq3Var).actionBar;
-                aVar6.getTitleTextView().setVisibility(0);
+            {
+                this.b = this;
             }
-        }
-        aVar2 = ((e) eq3Var).actionBar;
-        if (aVar2.getBackButton() != null) {
-            aVar3 = ((e) eq3Var).actionBar;
-            ImageView backButton = aVar3.getBackButton();
-            if (f != 1.0f) {
-                f2 = 1.0f;
+
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                wo3 wo3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        zp3 zp3Var = wo3Var.b;
+                        Boolean bool = zp3Var.K.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", zp3Var.K.has_username.booleanValue());
+                            fl1 fl1Var = new fl1(bundle);
+                            fl1Var.x0 = new hc2(runnable, (byte) 18);
+                            zp3Var.presentFragment(fl1Var);
+                            eVarArr2[1] = fl1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        zp3 zp3Var2 = wo3Var.b;
+                        zp3Var2.u5(zp3Var2.getMessagesController().O0(Long.valueOf(j2)), runnable, new uj3(wo3Var, eVarArr2, (byte) 6));
+                        return;
+                }
             }
-            backButton.setAlpha(f2);
-        }
-        if (eq3Var.b3 != 0 || eq3Var.d3 != 0) {
-            Paint paint = eq3Var.k1;
-            int i = d7c.X5;
-            paint.setColor(mr2.f(f, eq3Var.getThemedColor(i), eq3Var.getThemedColor(i)));
-        }
-        dq3 dq3Var = this.a0;
-        if (dq3Var != null) {
-            dq3Var.a.setOpenRightFragmentProgress(f);
-        }
-        eq3Var.f3();
-        eq3Var.k3();
-        eq3Var.X2();
-        eq3Var.h3();
-        dq3 dq3Var2 = eq3Var.i0[0];
-        if (dq3Var2 != null && (aq3Var = dq3Var2.a) != null) {
-            aq3Var.requestLayout();
-        }
-        View view2 = eq3Var.fragmentView;
-        if (view2 != null) {
-            view2.invalidate();
-        }
+        };
+        df dfVar = this.a;
+        Utilities.u(0, qheVar, qheVar2, new z8e(this, dfVar, j, (byte) 2), new qhe(this) {
+            public final wo3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                wo3 wo3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        zp3 zp3Var = wo3Var.b;
+                        if (zp3Var.K.bot_admin_rights != null) {
+                            TLRPC.User b2 = zp3Var.getMessagesController().b2(Long.valueOf(zp3Var.L));
+                            kq7 messagesController = zp3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = zp3Var.K;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.k5(j, b2, tL_chatAdminRights, null, false, zp3Var, z2, true, null, runnable, new pf(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        zp3 zp3Var2 = wo3Var.b;
+                        if (zp3Var2.K.user_admin_rights != null) {
+                            kq7 messagesController2 = zp3Var2.getMessagesController();
+                            long j2 = j;
+                            zp3Var2.getMessagesController().k5(j2, mfe.h(zp3Var2.getAccountInstance().a).f(), uh2.x0(messagesController2.O0(Long.valueOf(j2)).admin_rights, zp3Var2.K.user_admin_rights), null, false, zp3Var2, false, true, null, runnable2, new pf(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new qhe(this) {
+            public final wo3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                wo3 wo3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        zp3 zp3Var = wo3Var.b;
+                        if (zp3Var.K.bot_admin_rights != null) {
+                            TLRPC.User b2 = zp3Var.getMessagesController().b2(Long.valueOf(zp3Var.L));
+                            kq7 messagesController = zp3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = zp3Var.K;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.k5(j, b2, tL_chatAdminRights, null, false, zp3Var, z2, true, null, runnable, new pf(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        zp3 zp3Var2 = wo3Var.b;
+                        if (zp3Var2.K.user_admin_rights != null) {
+                            kq7 messagesController2 = zp3Var2.getMessagesController();
+                            long j2 = j;
+                            zp3Var2.getMessagesController().k5(j2, mfe.h(zp3Var2.getAccountInstance().a).f(), uh2.x0(messagesController2.O0(Long.valueOf(j2)).admin_rights, zp3Var2.K.user_admin_rights), null, false, zp3Var2, false, true, null, runnable2, new pf(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new b9e(this, dfVar, j, eVarArr, (byte) 3));
     }
 }

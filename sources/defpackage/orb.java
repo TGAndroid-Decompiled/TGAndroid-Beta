@@ -1,37 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_getWebPagePreview;
-public final class orb implements Runnable {
-    public final byte a;
-    public final srb b;
-
-    public orb(srb srbVar, byte b) {
-        this.a = b;
-        this.b = srbVar;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class orb {
+    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new nrb(storyItem).readParams(nativeByteBuffer, true);
+        } else {
+            ar4.i(ayb.i(readInt32, "(story) can't read params version = "));
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        srb srbVar = this.b;
-        switch (b) {
-            case 0:
-                TLMethod_messages_getWebPagePreview tLMethod_messages_getWebPagePreview = new TLMethod_messages_getWebPagePreview();
-                tLMethod_messages_getWebPagePreview.message = srbVar.S1.d.getText().toString();
-                srbVar.c2 = ConnectionsManager.getInstance(srbVar.a).sendRequest(tLMethod_messages_getWebPagePreview, new aja(srbVar, (byte) 12));
-                return;
-            case 1:
-                srbVar.Y0();
-                return;
-            default:
-                t04 t04Var = srbVar.S1;
-                if (srbVar.isShowing()) {
-                    t04Var.d.requestFocus();
-                    cn.I3(t04Var.d);
-                    return;
-                }
-                return;
+    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
+        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
+            return null;
+        }
+        nrb nrbVar = new nrb(storyItem);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(nrbVar.getObjectSize());
+            nrbVar.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

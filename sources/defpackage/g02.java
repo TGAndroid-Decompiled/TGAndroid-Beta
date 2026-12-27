@@ -1,41 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class g02 implements j2d, cl {
-    public final byte a;
-    public final ChatActivityEnterView b;
+import android.view.ViewTreeObserver;
+public final class g02 implements ViewTreeObserver.OnDrawListener {
+    public final y4b a;
+    public final fqa b;
 
-    public g02(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public g02(y4b y4bVar, fqa fqaVar) {
+        this.a = y4bVar;
+        this.b = fqaVar;
     }
 
     @Override
-    public final void B(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 1:
-                this.b.L1(z, i, 0, 0L, true);
-                return;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                boolean L1 = chatActivityEnterView.L1(z, i, i2, 0L, true);
-                qj7 qj7Var = chatActivityEnterView.P0;
-                if (qj7Var != null) {
-                    qj7Var.f(!L1);
-                    chatActivityEnterView.P0 = null;
-                    return;
-                }
-                return;
-            default:
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                boolean L12 = chatActivityEnterView2.L1(z, i, i2, 0L, true);
-                qj7 qj7Var2 = chatActivityEnterView2.P0;
-                if (qj7Var2 != null) {
-                    qj7Var2.f(!L12);
-                    chatActivityEnterView2.P0 = null;
-                    return;
-                }
-                return;
-        }
+    public final void onDraw() {
+        y4b y4bVar = this.a;
+        y4bVar.post(new dr1(this, y4bVar, this.b, (byte) 7));
     }
 }

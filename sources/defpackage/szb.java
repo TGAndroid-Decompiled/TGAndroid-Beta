@@ -1,46 +1,37 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class szb extends g2 {
-    public static final sp4 f;
-    public static final sp4 h;
-    public long[] e;
-
-    static {
-        hg4 hg4Var = new hg4(szb.class, "SyncSampleBox.java");
-        hg4Var.e(hg4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = hg4Var.e(hg4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = hg4Var.e(hg4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
-    }
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+public class szb extends am3 {
+    public AlertDialog E0;
+    public DialogInterface.OnCancelListener F0;
+    public AlertDialog G0;
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = rie.a(ldf.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = ldf.g(byteBuffer);
+    public final Dialog P() {
+        AlertDialog alertDialog = this.E0;
+        if (alertDialog == null) {
+            this.v0 = false;
+            AlertDialog alertDialog2 = this.G0;
+            if (alertDialog2 == null) {
+                Context n = n();
+                g4h.h(n);
+                AlertDialog create = new AlertDialog.Builder(n).create();
+                this.G0 = create;
+                return create;
+            }
+            return alertDialog2;
         }
+        return alertDialog;
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.F0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
-    }
-
-    public final String toString() {
-        qqa b = hg4.b(f, this, this);
-        ss9.a().getClass();
-        ss9.b(b);
-        return bxb.j(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

@@ -1,32 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_help_dismissSuggestion;
-public final class ke3 implements RequestDelegate {
-    public final byte a;
-    public final ne3 b;
+import android.content.Context;
+public final class ke3 implements g95 {
+    public final le3 a;
+    public final lq2 b;
 
-    public ke3(ne3 ne3Var, byte b) {
-        this.a = b;
-        this.b = ne3Var;
+    public ke3(le3 le3Var, lq2 lq2Var) {
+        this.a = le3Var;
+        this.b = lq2Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ne3 ne3Var = this.b;
-        switch (b) {
-            case 0:
-                TLMethod_help_dismissSuggestion tLMethod_help_dismissSuggestion = new TLMethod_help_dismissSuggestion();
-                tLMethod_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tLMethod_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                ne3Var.getConnectionsManager().sendRequest(tLMethod_help_dismissSuggestion, new ke3(ne3Var, (byte) 1));
-                return;
-            default:
-                ne3Var.getMessagesController().e3(true);
-                return;
-        }
+    public final boolean d(int i, int i2) {
+        return false;
+    }
+
+    @Override
+    public final n95 f(Context context, boolean z) {
+        return new me3(context, this.a, this.b);
+    }
+
+    @Override
+    public final long g(long j) {
+        return j;
     }
 }

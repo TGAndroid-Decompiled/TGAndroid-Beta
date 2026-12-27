@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.util.AndroidRuntimeException;
-public final class kyb extends AndroidRuntimeException {
+public interface kyb extends oe3 {
+    void b(long j);
 }

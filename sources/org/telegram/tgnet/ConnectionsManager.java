@@ -8,7 +8,6 @@ import android.content.pm.PackageInfo;
 import android.graphics.Typeface;
 import android.os.AsyncTask;
 import android.os.Build;
-import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Base64;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -37,17 +36,11 @@ import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.TimeZone;
-import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 import javax.net.ssl.SSLException;
@@ -57,12 +50,7 @@ import org.telegram.messenger.KeepAliveJob;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_upload_getCdnFile;
-import org.telegram.tlgen.TLMethod_upload_getFile;
-import org.telegram.tlgen.TLMethod_upload_getWebFile;
-public class ConnectionsManager extends li0 {
-    private static final int CORE_POOL_SIZE;
-    public static final int CPU_COUNT;
+public class ConnectionsManager extends ii0 {
     public static final int ConnectionStateConnected = 3;
     public static final int ConnectionStateConnecting = 1;
     public static final int ConnectionStateConnectingToProxy = 4;
@@ -74,15 +62,11 @@ public class ConnectionsManager extends li0 {
     public static final int ConnectionTypePush = 8;
     public static final int ConnectionTypeUpload = 4;
     public static final int DEFAULT_DATACENTER_ID = Integer.MAX_VALUE;
-    public static final Executor DNS_THREAD_POOL_EXECUTOR;
     public static final int DownloadConnectionsCount = 8;
     public static final int FileTypeAudio = 50331648;
     public static final int FileTypeFile = 67108864;
     public static final int FileTypePhoto = 16777216;
     public static final int FileTypeVideo = 33554432;
-    private static final ConnectionsManager[] Instance;
-    private static final int KEEP_ALIVE_SECONDS = 30;
-    private static final int MAXIMUM_POOL_SIZE;
     public static final int RequestFlagCanCompress = 4;
     public static final int RequestFlagDoNotWaitFloodWait = 1024;
     public static final int RequestFlagDownloadByteBudget = 262144;
@@ -101,13 +85,7 @@ public class ConnectionsManager extends li0 {
     public static final byte USE_IPV6_ONLY = 1;
     public static final int UploadConnectionsCountPremium = 8;
     private static AsyncTask currentTask;
-    private static HashMap<String, ResolvedDomain> dnsCache;
-    private static int lastClassGuid;
     private static long lastDnsRequestTime;
-    public static long lastPremiumFloodWaitShown;
-    private static HashMap<String, ResolveHostByNameTask> resolvingHostnameTasks = new HashMap<>();
-    private static final BlockingQueue<Runnable> sPoolWorkQueue;
-    private static final ThreadFactory sThreadFactory;
     private boolean appPaused;
     private int appResumeCount;
     private int connectionState;
@@ -116,6 +94,10 @@ public class ConnectionsManager extends li0 {
     private long lastPauseTime;
     private AtomicInteger lastRequestToken;
     private final ConcurrentHashMap<Integer, RequestCallbacks> requestCallbacks;
+    public static final int CPU_COUNT = Runtime.getRuntime().availableProcessors();
+    private static int lastClassGuid = 1;
+    private static final ConnectionsManager[] Instance = new ConnectionsManager[4];
+    public static long lastPremiumFloodWaitShown = 0;
 
     public static class GoogleDnsLoadTask extends AsyncTask<Void, Void, NativeByteBuffer> {
         private int currentAccount;
@@ -138,20 +120,20 @@ public class ConnectionsManager extends li0 {
         }
 
         public void lambda$onPostExecute$1(NativeByteBuffer nativeByteBuffer) {
-            rk4.b("3. currentTask = null, result = " + nativeByteBuffer);
+            mk4.b("3. currentTask = null, result = " + nativeByteBuffer);
             ConnectionsManager.currentTask = null;
             if (nativeByteBuffer != null) {
                 int i = this.currentAccount;
-                ConnectionsManager.native_applyDnsConfig(i, nativeByteBuffer.address, yuc.h(k5.a(i).a).d(), this.responseDate);
+                ConnectionsManager.native_applyDnsConfig(i, nativeByteBuffer.address, mfe.h(k5.a(i).a).d(), this.responseDate);
                 return;
             }
-            if (e41.a) {
-                rk4.b("failed to get google result");
-                rk4.b("start mozilla task");
+            if (a41.a) {
+                mk4.b("failed to get google result");
+                mk4.b("start mozilla task");
             }
             MozillaDnsLoadTask mozillaDnsLoadTask = new MozillaDnsLoadTask(this.currentAccount);
             mozillaDnsLoadTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-            rk4.b("4. currentTask = mozilla");
+            mk4.b("4. currentTask = mozilla");
             ConnectionsManager.currentTask = mozillaDnsLoadTask;
         }
 
@@ -166,7 +148,7 @@ public class ConnectionsManager extends li0 {
                 if (ConnectionsManager.native_isTestBackend(this.currentAccount) != 0) {
                     str = "tapv3.stel.com";
                 } else {
-                    str = cq7.w1(k5.a(this.currentAccount).a).w3;
+                    str = kq7.w1(k5.a(this.currentAccount).a).w3;
                 }
                 int nextInt = Utilities.b.nextInt(116) + 13;
                 StringBuilder sb = new StringBuilder(nextInt);
@@ -196,7 +178,7 @@ public class ConnectionsManager extends li0 {
                 while (!isCancelled() && (read = inputStream.read(bArr)) > 0) {
                     byteArrayOutputStream.write(bArr, 0, read);
                 }
-                JSONArray jSONArray = new JSONObject(new String(byteArrayOutputStream.toByteArray())).getJSONArray("Answer");
+                JSONArray jSONArray = d6h.c(new String(byteArrayOutputStream.toByteArray())).getJSONArray("Answer");
                 int length = jSONArray.length();
                 ArrayList arrayList = new ArrayList(length);
                 for (int i2 = 0; i2 < length; i2++) {
@@ -217,7 +199,7 @@ public class ConnectionsManager extends li0 {
                     try {
                         inputStream.close();
                     } catch (Throwable th3) {
-                        rk4.g(th3, true);
+                        mk4.g(th3, true);
                     }
                 }
                 try {
@@ -231,7 +213,7 @@ public class ConnectionsManager extends li0 {
                     if (!(th instanceof SocketTimeoutException) && !(th instanceof SSLException)) {
                         z = true;
                     }
-                    rk4.g(th, z);
+                    mk4.g(th, z);
                     if (byteArrayOutputStream != null) {
                         try {
                             byteArrayOutputStream.close();
@@ -244,7 +226,7 @@ public class ConnectionsManager extends li0 {
                         try {
                             inputStream.close();
                         } catch (Throwable th5) {
-                            rk4.g(th5, true);
+                            mk4.g(th5, true);
                         }
                     }
                     if (byteArrayOutputStream != null) {
@@ -288,13 +270,13 @@ public class ConnectionsManager extends li0 {
         }
 
         public void lambda$onPostExecute$1(NativeByteBuffer nativeByteBuffer) {
-            rk4.b("5. currentTask = null");
+            mk4.b("5. currentTask = null");
             ConnectionsManager.currentTask = null;
             if (nativeByteBuffer != null) {
                 int i = this.currentAccount;
-                ConnectionsManager.native_applyDnsConfig(i, nativeByteBuffer.address, yuc.h(k5.a(i).a).d(), this.responseDate);
-            } else if (e41.a) {
-                rk4.b("failed to get mozilla txt result");
+                ConnectionsManager.native_applyDnsConfig(i, nativeByteBuffer.address, mfe.h(k5.a(i).a).d(), this.responseDate);
+            } else if (a41.a) {
+                mk4.b("failed to get mozilla txt result");
             }
         }
 
@@ -308,7 +290,7 @@ public class ConnectionsManager extends li0 {
                 if (ConnectionsManager.native_isTestBackend(this.currentAccount) != 0) {
                     str = "tapv3.stel.com";
                 } else {
-                    str = cq7.w1(k5.a(this.currentAccount).a).w3;
+                    str = kq7.w1(k5.a(this.currentAccount).a).w3;
                 }
                 int nextInt = Utilities.b.nextInt(116) + 13;
                 StringBuilder sb = new StringBuilder(nextInt);
@@ -330,7 +312,7 @@ public class ConnectionsManager extends li0 {
                         while (!isCancelled() && (read = inputStream.read(bArr)) > 0) {
                             byteArrayOutputStream.write(bArr, 0, read);
                         }
-                        JSONArray jSONArray = new JSONObject(new String(byteArrayOutputStream.toByteArray())).getJSONArray("Answer");
+                        JSONArray jSONArray = d6h.c(new String(byteArrayOutputStream.toByteArray())).getJSONArray("Answer");
                         int length = jSONArray.length();
                         ArrayList arrayList = new ArrayList(length);
                         for (int i2 = 0; i2 < length; i2++) {
@@ -351,7 +333,7 @@ public class ConnectionsManager extends li0 {
                             try {
                                 inputStream.close();
                             } catch (Throwable th) {
-                                rk4.g(th, true);
+                                mk4.g(th, true);
                             }
                         }
                         try {
@@ -362,7 +344,7 @@ public class ConnectionsManager extends li0 {
                     } catch (Throwable th2) {
                         th = th2;
                         try {
-                            rk4.g(th, false);
+                            mk4.g(th, false);
                             if (byteArrayOutputStream != null) {
                                 try {
                                     byteArrayOutputStream.close();
@@ -375,7 +357,7 @@ public class ConnectionsManager extends li0 {
                                 try {
                                     inputStream.close();
                                 } catch (Throwable th3) {
-                                    rk4.g(th3, true);
+                                    mk4.g(th3, true);
                                 }
                             }
                             if (byteArrayOutputStream != null) {
@@ -408,11 +390,11 @@ public class ConnectionsManager extends li0 {
         public RequestDelegateInternal onComplete;
         public QuickAckDelegate onQuickAck;
         public WriteToSocketDelegate onWriteToSocket;
-        public final TLObject request;
+        public final TLMethod<?> request;
         public final long startRequestTime;
 
-        public RequestCallbacks(TLObject tLObject, long j, RequestDelegateInternal requestDelegateInternal, QuickAckDelegate quickAckDelegate, WriteToSocketDelegate writeToSocketDelegate) {
-            this.request = tLObject;
+        public RequestCallbacks(TLMethod<?> tLMethod, long j, RequestDelegateInternal requestDelegateInternal, QuickAckDelegate quickAckDelegate, WriteToSocketDelegate writeToSocketDelegate) {
+            this.request = tLMethod;
             this.startRequestTime = j;
             this.onComplete = requestDelegateInternal;
             this.onQuickAck = quickAckDelegate;
@@ -441,183 +423,6 @@ public class ConnectionsManager extends li0 {
         }
     }
 
-    public static class ResolveHostByNameTask extends AsyncTask<Void, Void, ResolvedDomain> {
-        private ArrayList<Long> addresses = new ArrayList<>();
-        private String currentHostName;
-
-        public ResolveHostByNameTask(String str) {
-            this.currentHostName = str;
-        }
-
-        public void addAddress(long j) {
-            if (this.addresses.contains(Long.valueOf(j))) {
-                return;
-            }
-            this.addresses.add(Long.valueOf(j));
-        }
-
-        @Override
-        public ResolvedDomain doInBackground(Void... voidArr) {
-            InputStream inputStream;
-            ByteArrayOutputStream byteArrayOutputStream;
-            JSONArray jSONArray;
-            int length;
-            try {
-                URLConnection openConnection = new URL("https://www.google.com/resolve?name=" + this.currentHostName + "&type=A").openConnection();
-                openConnection.addRequestProperty("User-Agent", "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A5297c Safari/602.1");
-                openConnection.addRequestProperty("Host", "dns.google.com");
-                openConnection.setConnectTimeout(1000);
-                openConnection.setReadTimeout(2000);
-                openConnection.connect();
-                inputStream = openConnection.getInputStream();
-                try {
-                    byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
-                        byte[] bArr = new byte[32768];
-                        while (true) {
-                            int read = inputStream.read(bArr);
-                            if (read <= 0) {
-                                break;
-                            }
-                            byteArrayOutputStream.write(bArr, 0, read);
-                        }
-                        JSONObject jSONObject = new JSONObject(new String(byteArrayOutputStream.toByteArray()));
-                        if (jSONObject.has("Answer") && (length = (jSONArray = jSONObject.getJSONArray("Answer")).length()) > 0) {
-                            ArrayList arrayList = new ArrayList(length);
-                            for (int i = 0; i < length; i++) {
-                                arrayList.add(jSONArray.getJSONObject(i).getString("data"));
-                            }
-                            ResolvedDomain resolvedDomain = new ResolvedDomain(arrayList, SystemClock.elapsedRealtime());
-                            try {
-                                inputStream.close();
-                            } catch (Throwable th) {
-                                rk4.g(th, false);
-                            }
-                            try {
-                                byteArrayOutputStream.close();
-                            } catch (Exception unused) {
-                            }
-                            return resolvedDomain;
-                        }
-                        try {
-                            inputStream.close();
-                        } catch (Throwable th2) {
-                            rk4.g(th2, false);
-                        }
-                        try {
-                            byteArrayOutputStream.close();
-                        } catch (Exception unused2) {
-                            return null;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        try {
-                            rk4.g(th, false);
-                            if (byteArrayOutputStream != null) {
-                                try {
-                                    byteArrayOutputStream.close();
-                                } catch (Exception unused3) {
-                                }
-                            }
-                            try {
-                                InetAddress byName = InetAddress.getByName(this.currentHostName);
-                                ArrayList arrayList2 = new ArrayList(1);
-                                arrayList2.add(byName.getHostAddress());
-                                return new ResolvedDomain(arrayList2, SystemClock.elapsedRealtime());
-                            } catch (Exception e) {
-                                rk4.g(e, false);
-                                return null;
-                            }
-                        } finally {
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th4) {
-                                    rk4.g(th4, false);
-                                }
-                            }
-                            if (byteArrayOutputStream != null) {
-                                try {
-                                    byteArrayOutputStream.close();
-                                } catch (Exception unused4) {
-                                }
-                            }
-                        }
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                    byteArrayOutputStream = null;
-                }
-            } catch (Throwable th6) {
-                th = th6;
-                inputStream = null;
-                byteArrayOutputStream = null;
-            }
-        }
-
-        @Override
-        public void onPostExecute(ResolvedDomain resolvedDomain) {
-            int i = 0;
-            if (resolvedDomain != null) {
-                ConnectionsManager.dnsCache.put(this.currentHostName, resolvedDomain);
-                int size = this.addresses.size();
-                while (i < size) {
-                    ConnectionsManager.native_onHostNameResolved(this.currentHostName, this.addresses.get(i).longValue(), resolvedDomain.getAddress());
-                    i++;
-                }
-            } else {
-                int size2 = this.addresses.size();
-                while (i < size2) {
-                    ConnectionsManager.native_onHostNameResolved(this.currentHostName, this.addresses.get(i).longValue(), "");
-                    i++;
-                }
-            }
-            ConnectionsManager.resolvingHostnameTasks.remove(this.currentHostName);
-        }
-    }
-
-    public static class ResolvedDomain {
-        public ArrayList<String> addresses;
-        long ttl;
-
-        public ResolvedDomain(ArrayList<String> arrayList, long j) {
-            this.addresses = arrayList;
-            this.ttl = j;
-        }
-
-        public String getAddress() {
-            ArrayList<String> arrayList = this.addresses;
-            return arrayList.get(Utilities.b.nextInt(arrayList.size()));
-        }
-    }
-
-    static {
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        CPU_COUNT = availableProcessors;
-        int max = Math.max(2, Math.min(availableProcessors - 1, 4));
-        CORE_POOL_SIZE = max;
-        int i = (availableProcessors << 1) + 1;
-        MAXIMUM_POOL_SIZE = i;
-        LinkedBlockingQueue linkedBlockingQueue = new LinkedBlockingQueue(128);
-        sPoolWorkQueue = linkedBlockingQueue;
-        ThreadFactory threadFactory = new ThreadFactory() {
-            private final AtomicInteger mCount = new AtomicInteger(1);
-
-            @Override
-            public Thread newThread(Runnable runnable) {
-                return new Thread(runnable, "DnsAsyncTask #" + this.mCount.getAndIncrement());
-            }
-        };
-        sThreadFactory = threadFactory;
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(max, i, 30L, TimeUnit.SECONDS, linkedBlockingQueue, threadFactory);
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        DNS_THREAD_POOL_EXECUTOR = threadPoolExecutor;
-        dnsCache = new HashMap<>();
-        lastClassGuid = 1;
-        Instance = new ConnectionsManager[4];
-        lastPremiumFloodWaitShown = 0L;
-    }
-
     public ConnectionsManager(int i) {
         super(i);
         String str;
@@ -639,18 +444,18 @@ public class ConnectionsManager extends li0 {
         this.connectionState = native_getConnectionState(this.currentAccount);
         File h = org.telegram.messenger.a.h();
         if (i != 0) {
-            File file = new File(h, bxb.i(i, "account"));
+            File file = new File(h, ayb.i(i, "account"));
             file.mkdirs();
             h = file;
         }
         String file2 = h.toString();
         boolean isPushConnectionEnabled = isPushConnectionEnabled();
         try {
-            str4 = uo6.Q0().toLowerCase();
-            str5 = uo6.I0().toLowerCase();
+            str4 = qo6.Q0().toLowerCase();
+            str5 = qo6.I0().toLowerCase();
             str3 = Build.MANUFACTURER + Build.MODEL;
             PackageInfo packageInfo = org.telegram.messenger.a.b.getPackageManager().getPackageInfo(org.telegram.messenger.a.b.getPackageName(), 0);
-            boolean z = e41.a;
+            boolean z = a41.a;
             str2 = (packageInfo.versionName + " (" + packageInfo.versionCode + ")").concat(" beta");
             str = "SDK " + Build.VERSION.SDK_INT;
         } catch (Exception unused) {
@@ -666,7 +471,7 @@ public class ConnectionsManager extends li0 {
         str = str.trim().length() == 0 ? "SDK Unknown" : str;
         getUserConfig().r();
         String regId = getRegId();
-        Typeface typeface = cn.a;
+        Typeface typeface = an.a;
         try {
             byte[] encoded = ((X509Certificate) CertificateFactory.getInstance("X509").generateCertificate(new ByteArrayInputStream(org.telegram.messenger.a.b.getPackageManager().getPackageInfo(org.telegram.messenger.a.b.getPackageName(), 64).signatures[0].toByteArray()))).getEncoded();
             Pattern pattern = Utilities.a;
@@ -678,57 +483,57 @@ public class ConnectionsManager extends li0 {
         if (this.currentAccount == 0) {
             l = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0);
         } else {
-            l = bs1.l(new StringBuilder("mainconfig"), this.currentAccount, org.telegram.messenger.a.b, 0);
+            l = xr1.l(new StringBuilder("mainconfig"), this.currentAccount, org.telegram.messenger.a.b, 0);
         }
         this.forceTryIpV6 = l.getBoolean("forceTryIpV6", false);
         boolean z2 = getUserConfig().f() != null ? getUserConfig().f().premium : false;
-        int d = xwa.d();
+        int d = pxa.d();
         String str11 = str5;
         String str12 = str9;
-        byte b2 = e41.d;
-        boolean z3 = rk4.j;
-        if (e41.a) {
+        byte b2 = a41.d;
+        boolean z3 = mk4.j;
+        if (a41.a) {
             try {
-                R0 = cn.R0();
+                R0 = an.R0();
             } catch (Throwable th) {
                 th = th;
                 i2 = d;
             }
             if (R0 != null) {
-                rk4 j = rk4.j();
+                mk4 j = mk4.j();
                 StringBuilder sb = new StringBuilder();
                 i2 = d;
                 try {
                     str7 = str10;
                     b = b2;
                     try {
-                        sb.append(rk4.j().c.format(System.currentTimeMillis()));
+                        sb.append(mk4.j().c.format(System.currentTimeMillis()));
                         sb.append("_net.txt");
                         j.f = new File(R0, sb.toString());
-                        str8 = rk4.j().f.getAbsolutePath();
+                        str8 = mk4.j().f.getAbsolutePath();
                     } catch (Throwable th2) {
                         th = th2;
                         th.printStackTrace();
-                        init(i2, 239, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
+                        init(i2, 240, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
                     }
                 } catch (Throwable th3) {
                     th = th3;
                     str7 = str10;
                     b = b2;
                     th.printStackTrace();
-                    init(i2, 239, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
+                    init(i2, 240, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
                 }
-                init(i2, 239, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
+                init(i2, 240, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
             }
         }
         i2 = d;
         str7 = str10;
         b = b2;
-        init(i2, 239, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
+        init(i2, 240, b, str7, str, str2, str11, str12, file2, str8, regId, str6, dSTSavings, getUserConfig().e(), z2, isPushConnectionEnabled);
     }
 
-    public void checkWebProxyInternal(ce9 ce9Var, int i, RequestTimeDelegate requestTimeDelegate) {
-        native_checkProxy(this.currentAccount, "127.0.0.1", i, "", "", ce9Var.f, requestTimeDelegate);
+    public void checkWebProxyInternal(ye9 ye9Var, int i, RequestTimeDelegate requestTimeDelegate) {
+        native_checkProxy(this.currentAccount, "127.0.0.1", i, "", "", ye9Var.f, requestTimeDelegate);
     }
 
     public static int generateClassGuid() {
@@ -737,14 +542,10 @@ public class ConnectionsManager extends li0 {
         return i;
     }
 
-    public static void getHostByName(String str, long j) {
-        cn.g3(new jv(str, j, (byte) 12));
-    }
-
     public static int getInitFlags() {
-        if (ba4.l(org.telegram.messenger.a.b).i()) {
-            if (e41.a) {
-                rk4.b("detected emu");
+        if (x94.l(org.telegram.messenger.a.b).i()) {
+            if (a41.a) {
+                mk4.b("detected emu");
                 return 1024;
             }
             return 1024;
@@ -771,94 +572,54 @@ public class ConnectionsManager extends li0 {
 
     private String getRegId() {
         String str;
-        String str2 = xwa.f;
-        if (!TextUtils.isEmpty(str2) && xwa.e == 13) {
-            str2 = y50.i("huawei://", str2);
+        String str2 = pxa.f;
+        if (!TextUtils.isEmpty(str2) && pxa.e == 13) {
+            str2 = w50.i("huawei://", str2);
         }
-        if (TextUtils.isEmpty(str2) && !TextUtils.isEmpty(xwa.g)) {
-            str2 = xwa.g;
+        if (TextUtils.isEmpty(str2) && !TextUtils.isEmpty(pxa.g)) {
+            str2 = pxa.g;
         }
         if (TextUtils.isEmpty(str2)) {
-            if (xwa.e == 2) {
+            if (pxa.e == 2) {
                 str = "FIREBASE";
             } else {
                 str = "HUAWEI";
             }
-            StringBuilder p = k09.p("__", str, "_GENERATING_SINCE_");
+            StringBuilder p = g19.p("__", str, "_GENERATING_SINCE_");
             p.append(getCurrentTime());
             p.append("__");
             String sb = p.toString();
-            xwa.g = sb;
+            pxa.g = sb;
             return sb;
         }
         return str2;
     }
 
-    private static boolean isMtprotoEngineEnabled(int i) {
-        ht htVar = new ht(i);
-        gx2 gx2Var = htVar.a;
-        Context context = org.telegram.messenger.a.b;
-        String str = "mainconfig";
-        if (i != 0) {
-            str = bxb.i(i, "mainconfig");
-        }
-        SharedPreferences sharedPreferences = context.getSharedPreferences(str, 0);
-        for (vw2 vw2Var : gx2Var.a.values()) {
-            vw2Var.d(sharedPreferences);
-        }
-        return htVar.A.f;
+    public static void lambda$cancelRequest$8(Runnable runnable) {
+        Utilities.d.b(runnable);
     }
 
-    public void lambda$cancelRequest$10(Runnable runnable, int i, boolean z) {
+    public void lambda$cancelRequest$9(Runnable runnable, int i, boolean z) {
         if (runnable != null) {
-            listenCancel(i, new dy2(runnable, (byte) 0));
+            listenCancel(i, new tx2(runnable, (byte) 0));
         }
         native_cancelRequest(this.currentAccount, i, z);
     }
 
-    public static void lambda$cancelRequest$9(Runnable runnable) {
-        Utilities.d.b(runnable);
-    }
-
-    public void lambda$cancelRequestsForGuid$11(int i) {
+    public void lambda$cancelRequestsForGuid$10(int i) {
         native_cancelRequestsForGuid(this.currentAccount, i);
     }
 
-    public void lambda$discardConnection$0(int i, int i2) {
-        native_discardConnection(this.currentAccount, i, i2);
-    }
-
-    public void lambda$failNotRunningRequest$1(int i) {
+    public void lambda$failNotRunningRequest$0(int i) {
         native_failNotRunningRequest(this.currentAccount, i);
     }
 
-    public static void lambda$getHostByName$20(String str, long j) {
-        ResolvedDomain resolvedDomain = dnsCache.get(str);
-        if (resolvedDomain != null && SystemClock.elapsedRealtime() - resolvedDomain.ttl < 300000) {
-            native_onHostNameResolved(str, j, resolvedDomain.getAddress());
-            return;
-        }
-        ResolveHostByNameTask resolveHostByNameTask = resolvingHostnameTasks.get(str);
-        if (resolveHostByNameTask == null) {
-            resolveHostByNameTask = new ResolveHostByNameTask(str);
-            try {
-                resolveHostByNameTask.executeOnExecutor(DNS_THREAD_POOL_EXECUTOR, null, null, null);
-                resolvingHostnameTasks.put(str, resolveHostByNameTask);
-            } catch (Throwable th) {
-                rk4.g(th, true);
-                native_onHostNameResolved(str, j, "");
-                return;
-            }
-        }
-        resolveHostByNameTask.addAddress(j);
-    }
-
-    public static void lambda$onCaptchaCheck$28(final int i, final int i2, final int i3, final String str, String str2) {
-        final ie1 ie1Var = new ie1(i, i2, i3);
-        Activity v0 = cn.v0();
+    public static void lambda$onCaptchaCheck$25(final int i, final int i2, final int i3, final String str, String str2) {
+        final ee1 ee1Var = new ee1(i, i2, i3);
+        Activity v0 = an.v0();
         if (v0 == null) {
-            rk4.d("CaptchaController: no activity found");
-            ie1Var.a("RECAPTCHA_FAILED_NO_ACTIVITY");
+            mk4.d("CaptchaController: no activity found");
+            ee1Var.a("RECAPTCHA_FAILED_NO_ACTIVITY");
             return;
         }
         Recaptcha.getTasksClient(v0.getApplication(), str2).addOnSuccessListener(new OnSuccessListener() {
@@ -912,20 +673,20 @@ public class ConnectionsManager extends li0 {
                 final int i4 = i;
                 final int i5 = i2;
                 final int i6 = i3;
-                final ie1 ie1Var2 = ie1Var;
+                final ee1 ee1Var2 = ee1Var;
                 executeTask.addOnSuccessListener(new OnSuccessListener() {
                     @Override
                     public final void onSuccess(Object obj2) {
                         String concat;
                         String str4 = (String) obj2;
-                        if (e41.a) {
+                        if (a41.a) {
                             int i7 = 0;
                             if (str4 == null) {
                                 concat = "null";
                             } else {
                                 concat = str4.substring(0, Math.min(24, str4.length())).concat("...");
                             }
-                            StringBuilder p = yw2.p("CaptchaController: got token for account=", i4, ", request=", i5, ", generation=");
+                            StringBuilder p = sw2.p("CaptchaController: got token for account=", i4, ", request=", i5, ", generation=");
                             p.append(i6);
                             p.append(", token=");
                             p.append(concat);
@@ -933,196 +694,192 @@ public class ConnectionsManager extends li0 {
                             if (str4 != null) {
                                 i7 = str4.length();
                             }
-                            y50.q(i7, p);
+                            w50.q(i7, p);
                         }
-                        ie1 ie1Var3 = ie1Var2;
+                        ee1 ee1Var3 = ee1Var2;
                         if (str4 == null) {
-                            ie1Var3.a("RECAPTCHA_FAILED_TOKEN_NULL");
+                            ee1Var3.a("RECAPTCHA_FAILED_TOKEN_NULL");
                         } else {
-                            ie1Var3.a(str4);
+                            ee1Var3.a(str4);
                         }
                     }
-                }).addOnFailureListener(new ge1(ie1Var2, (byte) 1));
+                }).addOnFailureListener(new ce1(ee1Var2, (byte) 1));
             }
-        }).addOnFailureListener(new ge1(ie1Var, (byte) 0));
+        }).addOnFailureListener(new ce1(ee1Var, (byte) 0));
     }
 
-    public static void lambda$onConnectionStateChanged$15(int i, int i2) {
+    public static void lambda$onConnectionStateChanged$14(int i, int i2) {
         getInstance(i).connectionState = i2;
-        ob5 ob5Var = si4.a;
+        ir9 ir9Var = ni4.a;
         if (i2 != 3 && i2 != 5) {
-            si4.a(si4.k.e(i, 0, 0, true));
+            ni4.a(ni4.k.b(i, 0, 0, true));
         }
-        v28.f(k5.a(i).a).k(v28.V1, new Object[0]);
+        e38.f(k5.a(i).a).k(e38.V1, new Object[0]);
     }
 
-    public static void lambda$onIntegrityCheckClassic$25(int i, long j, int i2, String str, IntegrityTokenResponse integrityTokenResponse) {
+    public static void lambda$onIntegrityCheckClassic$22(int i, long j, int i2, String str, IntegrityTokenResponse integrityTokenResponse) {
         String str2 = integrityTokenResponse.token();
         if (str2 == null) {
-            StringBuilder l = bxb.l(i, "account", ": integrity check gave null token in ");
+            StringBuilder l = ayb.l(i, "account", ": integrity check gave null token in ");
             l.append(System.currentTimeMillis() - j);
             l.append("ms");
-            rk4.d(l.toString());
+            mk4.d(l.toString());
             native_receivedIntegrityCheckClassic(i, i2, str, "PLAYINTEGRITY_FAILED_EXCEPTION_NULL");
             return;
         }
-        rk4.b("account" + i + ": integrity check successfully gave token: " + str2 + " in " + (System.currentTimeMillis() - j) + "ms");
+        mk4.b("account" + i + ": integrity check successfully gave token: " + str2 + " in " + (System.currentTimeMillis() - j) + "ms");
         try {
             native_receivedIntegrityCheckClassic(i, i2, str, str2);
         } catch (Exception e) {
-            rk4.e("receivedIntegrityCheckClassic failed", e);
+            mk4.e("receivedIntegrityCheckClassic failed", e);
         }
     }
 
-    public static void lambda$onIntegrityCheckClassic$26(int i, long j, int i2, String str, Exception exc) {
-        StringBuilder l = bxb.l(i, "account", ": integrity check failed to give a token in ");
+    public static void lambda$onIntegrityCheckClassic$23(int i, long j, int i2, String str, Exception exc) {
+        StringBuilder l = ayb.l(i, "account", ": integrity check failed to give a token in ");
         l.append(System.currentTimeMillis() - j);
         l.append("ms");
-        rk4.e(l.toString(), exc);
-        native_receivedIntegrityCheckClassic(i, i2, str, "PLAYINTEGRITY_FAILED_EXCEPTION_" + bv6.E1(exc));
+        mk4.e(l.toString(), exc);
+        native_receivedIntegrityCheckClassic(i, i2, str, "PLAYINTEGRITY_FAILED_EXCEPTION_" + xu6.E1(exc));
     }
 
-    public static void lambda$onIntegrityCheckClassic$27(int i, String str, String str2, int i2) {
+    public static void lambda$onIntegrityCheckClassic$24(int i, String str, String str2, int i2) {
         long currentTimeMillis = System.currentTimeMillis();
         StringBuilder sb = new StringBuilder("account");
         sb.append(i);
         sb.append(": server requests integrity classic check with project = ");
         sb.append(str);
         sb.append(" nonce = ");
-        hd9.r(str2, sb);
+        de9.r(str2, sb);
         try {
-            IntegrityManagerFactory.create(org.telegram.messenger.a.b).requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str2).setCloudProjectNumber(Long.parseLong(str)).build()).addOnSuccessListener(new by2(i, currentTimeMillis, str2, i2)).addOnFailureListener(new by2(i, currentTimeMillis, str2, i2));
+            IntegrityManagerFactory.create(org.telegram.messenger.a.b).requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str2).setCloudProjectNumber(Long.parseLong(str)).build()).addOnSuccessListener(new wx2(i, currentTimeMillis, str2, i2)).addOnFailureListener(new wx2(i, currentTimeMillis, str2, i2));
         } catch (Exception unused) {
-            rk4.b("account" + i + ": integrity check failes to parse project id");
+            mk4.b("account" + i + ": integrity check failes to parse project id");
             native_receivedIntegrityCheckClassic(i, i2, str2, "PLAYINTEGRITY_FAILED_EXCEPTION_NOPROJECT");
         }
     }
 
-    public static void lambda$onLogout$16(int i) {
+    public static void lambda$onLogout$15(int i) {
         int i2 = k5.a(i).a;
-        if (yuc.h(i2).e() != 0) {
-            yuc.h(i2).b();
-            cq7.w1(i2).P3(0);
+        if (mfe.h(i2).e() != 0) {
+            mfe.h(i2).b();
+            kq7.w1(i2).Q3(0);
         }
     }
 
-    public static void lambda$onPremiumFloodWait$23(boolean z, int i, int i2) {
+    public static void lambda$onPremiumFloodWait$20(boolean z, int i, int i2) {
         boolean z2;
-        wj4 wj4Var = null;
-        fm4 fm4Var = null;
+        rj4 rj4Var = null;
+        am4 am4Var = null;
         if (z) {
-            Iterator it = mk4.I(i).h.values().iterator();
+            Iterator it = hk4.I(i).h.values().iterator();
             while (true) {
                 if (!it.hasNext()) {
                     break;
                 }
-                fm4 fm4Var2 = (fm4) it.next();
-                if (fm4Var2 != null && fm4Var2.q.contains(Integer.valueOf(i2))) {
-                    fm4Var = fm4Var2;
+                am4 am4Var2 = (am4) it.next();
+                if (am4Var2 != null && am4Var2.q.contains(Integer.valueOf(i2))) {
+                    am4Var = am4Var2;
                     break;
                 }
             }
-            if (fm4Var != null) {
-                z2 = !fm4Var.T;
-                fm4Var.T = true;
+            if (am4Var != null) {
+                z2 = !am4Var.T;
+                am4Var.T = true;
             }
             z2 = false;
         } else {
-            Iterator it2 = mk4.I(i).w.values().iterator();
+            Iterator it2 = hk4.I(i).w.values().iterator();
             while (true) {
                 if (!it2.hasNext()) {
                     break;
                 }
-                wj4 wj4Var2 = (wj4) it2.next();
-                if (wj4Var2 != null && wj4Var2.G0.contains(Integer.valueOf(i2))) {
-                    wj4Var = wj4Var2;
+                rj4 rj4Var2 = (rj4) it2.next();
+                if (rj4Var2 != null && rj4Var2.G0.contains(Integer.valueOf(i2))) {
+                    rj4Var = rj4Var2;
                     break;
                 }
             }
-            if (wj4Var != null) {
-                z2 = !wj4Var.l;
-                wj4Var.l = true;
+            if (rj4Var != null) {
+                z2 = !rj4Var.l;
+                rj4Var.l = true;
             }
             z2 = false;
         }
         if (z2) {
-            v28.f(i).k(v28.z3, new Object[0]);
+            e38.f(i).k(e38.z3, new Object[0]);
         }
     }
 
-    public static void lambda$onPremiumFloodWait$24(int i, boolean z, int i2) {
-        if (yuc.w0 != i) {
+    public static void lambda$onPremiumFloodWait$21(int i, boolean z, int i2) {
+        if (mfe.w0 != i) {
             return;
         }
-        cn.g3(new yx2(z, i, i2));
+        an.h3(new sx2(z, i, i2));
     }
 
-    public static void lambda$onProxyError$19() {
-        v28.e().k(v28.O0, 3);
-    }
-
-    public static void lambda$onRequestNewServerIpAndPort$17(int i, boolean z, int i2) {
-        rk4.b("13. currentTask == " + currentTask);
+    public static void lambda$onRequestNewServerIpAndPort$16(int i, boolean z, int i2) {
+        mk4.b("13. currentTask == " + currentTask);
         if (currentTask == null && ((i != 0 || Math.abs(lastDnsRequestTime - System.currentTimeMillis()) >= 10000) && z)) {
             lastDnsRequestTime = System.currentTimeMillis();
             if (i == 2) {
-                if (e41.a) {
-                    rk4.b("start mozilla txt task");
+                if (a41.a) {
+                    mk4.b("start mozilla txt task");
                 }
                 MozillaDnsLoadTask mozillaDnsLoadTask = new MozillaDnsLoadTask(i2);
                 mozillaDnsLoadTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                rk4.b("9. currentTask = mozilla");
+                mk4.b("9. currentTask = mozilla");
                 currentTask = mozillaDnsLoadTask;
                 return;
             }
-            if (e41.a) {
-                rk4.b("start google txt task");
+            if (a41.a) {
+                mk4.b("start google txt task");
             }
             GoogleDnsLoadTask googleDnsLoadTask = new GoogleDnsLoadTask(i2);
             googleDnsLoadTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-            rk4.b("11. currentTask = dnstxt");
+            mk4.b("11. currentTask = dnstxt");
             currentTask = googleDnsLoadTask;
-        } else if (e41.a) {
-            rk4.b("don't start task, current task = " + currentTask + " next task = " + i + " time diff = " + Math.abs(lastDnsRequestTime - System.currentTimeMillis()) + " network = " + org.telegram.messenger.a.r());
+        } else if (a41.a) {
+            mk4.b("don't start task, current task = " + currentTask + " next task = " + i + " time diff = " + Math.abs(lastDnsRequestTime - System.currentTimeMillis()) + " network = " + org.telegram.messenger.a.r());
         }
     }
 
-    public static void lambda$onRequestNewServerIpAndPort$18(int i, int i2) {
-        Utilities.d.b(new yx2(i, org.telegram.messenger.a.r(), i2, (byte) 2));
+    public static void lambda$onRequestNewServerIpAndPort$17(int i, int i2) {
+        Utilities.d.b(new sx2(i, org.telegram.messenger.a.r(), i2, (byte) 1));
     }
 
-    public static void lambda$onSessionCreated$14(int i) {
-        cq7.w1(k5.a(i).a).Z0();
+    public static void lambda$onSessionCreated$13(int i) {
+        kq7.w1(k5.a(i).a).Z0();
     }
 
-    public static void lambda$onUnparsedMessageReceived$12(int i, TLRPC.Updates updates) {
-        cq7.w1(k5.a(i).a).e4(updates, false);
+    public static void lambda$onUnparsedMessageReceived$11(int i, TLRPC.Updates updates) {
+        kq7.w1(k5.a(i).a).f4(updates, false);
     }
 
-    public static void lambda$onUpdate$13(int i) {
-        cq7.w1(k5.a(i).a).N5();
+    public static void lambda$onUpdate$12(int i) {
+        kq7.w1(k5.a(i).a).O5();
     }
 
-    public static void lambda$onUpdateConfig$21(int i, TLRPC.TL_config tL_config) {
-        cn.g3(new hj2(cq7.w1(k5.a(i).a), tL_config, (byte) 8));
+    public static void lambda$onUpdateConfig$18(int i, TLRPC.TL_config tL_config) {
+        an.h3(new aj2(kq7.w1(k5.a(i).a), tL_config, (byte) 8));
     }
 
-    public void lambda$sendRequestInternal$7(RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error, RequestDelegateTimestamp requestDelegateTimestamp, long j) {
+    public void lambda$sendRequestInternal$6(RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error, RequestDelegateTimestamp requestDelegateTimestamp, long j) {
         if (requestDelegate != null) {
             requestDelegate.run(tLObject, tL_error);
         } else if (requestDelegateTimestamp != null) {
             requestDelegateTimestamp.run(tLObject, tL_error, j);
         } else if (tLObject instanceof TLRPC.Updates) {
             CountDownLatch countDownLatch = KeepAliveJob.a;
-            Utilities.e.b(new vs3((byte) 17));
-            cq7.w1(k5.a(this.currentAccount).a).e4((TLRPC.Updates) tLObject, false);
+            Utilities.e.b(new xt3((byte) 16));
+            kq7.w1(k5.a(this.currentAccount).a).f4((TLRPC.Updates) tLObject, false);
         }
         if (tLObject != null) {
             tLObject.freeResources();
         }
     }
 
-    public void lambda$sendRequestInternal$8(TLMethod tLMethod, int i, long j, RequestDelegate requestDelegate, RequestDelegateTimestamp requestDelegateTimestamp, QuickAckDelegate quickAckDelegate, WriteToSocketDelegate writeToSocketDelegate, int i2, int i3, boolean z, int i4, long j2, int i5, String str, int i6, long j3, long j4, int i7) {
+    public void lambda$sendRequestInternal$7(TLMethod tLMethod, int i, long j, RequestDelegate requestDelegate, RequestDelegateTimestamp requestDelegateTimestamp, QuickAckDelegate quickAckDelegate, WriteToSocketDelegate writeToSocketDelegate, int i2, int i3, boolean z, int i4, long j2, int i5, String str, int i6, long j3, long j4, int i7) {
         int i8;
         TLObject tLObject;
         String str2;
@@ -1136,16 +893,16 @@ public class ConnectionsManager extends li0 {
                 try {
                     tLObject = tLMethod.deserializeResponseT(wrap, wrap.readInt32(true), true);
                 } catch (Exception e) {
-                    boolean z2 = e41.a;
-                    rk4.i(e, true);
+                    boolean z2 = a41.a;
+                    mk4.i(e, true);
                     return;
                 }
             } else if (str != null) {
                 TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
                 tL_error2.code = i5;
                 tL_error2.text = str;
-                if (e41.a && i5 != -2000) {
-                    rk4.d(tLMethod + " got error " + tL_error2.code + " " + tL_error2.text);
+                if (a41.a && i5 != -2000) {
+                    mk4.d(tLMethod + " got error " + tL_error2.code + " " + tL_error2.text);
                 }
                 i8 = 0;
                 tLObject = null;
@@ -1154,14 +911,14 @@ public class ConnectionsManager extends li0 {
                 i8 = 0;
                 tLObject = null;
             }
-            if ((i & 2) != 0 && a1d.t0.isEmpty()) {
-                wf3.d(org.telegram.messenger.a.b).f(i8, Math.max(0L, (System.currentTimeMillis() - j) - native_getCurrentPingTime(this.currentAccount)));
+            if ((i & 2) != 0 && rle.t0.isEmpty()) {
+                qf3.d(org.telegram.messenger.a.b).f(i8, Math.max(0L, (System.currentTimeMillis() - j) - native_getCurrentPingTime(this.currentAccount)));
             }
-            boolean z3 = e41.a;
+            boolean z3 = a41.a;
             if (tLObject != null) {
                 tLObject.networkType = i6;
             }
-            if (e41.a) {
+            if (a41.a) {
                 StringBuilder sb = new StringBuilder("java received ");
                 sb.append(tLObject);
                 if (tL_error != null) {
@@ -1172,51 +929,51 @@ public class ConnectionsManager extends li0 {
                 sb.append(str2);
                 sb.append(" messageId = 0x");
                 sb.append(Long.toHexString(j4));
-                rk4.b(sb.toString());
+                mk4.b(sb.toString());
             }
             if (tL_error != null) {
                 if ("SIM_BIND_REQUIRED".equals(tL_error.text)) {
-                    Utilities.d.b(new f3b(k3b.n(this.currentAccount), (byte) 8));
+                    Utilities.d.b(new y3b(c4b.n(this.currentAccount), (byte) 8));
                 } else if ("SIM_BIND_LIMITED".equals(tL_error.text)) {
-                    Utilities.d.b(new f3b(k3b.n(this.currentAccount), (byte) 10));
+                    Utilities.d.b(new y3b(c4b.n(this.currentAccount), (byte) 10));
                 }
             }
-            Utilities.d.b(new mp1(this, requestDelegate, tLObject, tL_error, requestDelegateTimestamp, j3, (byte) 1));
+            Utilities.d.b(new ip1(this, requestDelegate, tLObject, tL_error, requestDelegateTimestamp, j3, (byte) 1));
         } catch (Exception e2) {
-            rk4.g(e2, true);
+            mk4.g(e2, true);
         }
     }
 
-    public static void lambda$sendRequestTyped$3(Executor executor, vwc vwcVar, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void lambda$sendRequestTyped$2(Executor executor, jhe jheVar, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (executor != null) {
-            executor.execute(new cy2(vwcVar, tLObject, tL_error, (byte) 0));
+            executor.execute(new rx2(jheVar, tLObject, tL_error, (byte) 0));
         } else {
-            vwcVar.a(tLObject, tL_error);
+            jheVar.a(tLObject, tL_error);
         }
     }
 
-    public void lambda$sendRequestTypedAndProcessUpdates$5(Executor executor, vwc vwcVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+    public void lambda$sendRequestTypedAndProcessUpdates$4(Executor executor, jhe jheVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
         if (updates != null) {
-            getMessagesController().e4(updates, false);
+            getMessagesController().f4(updates, false);
         }
         if (executor != null) {
-            executor.execute(new hr1(vwcVar, updates, tL_error));
+            executor.execute(new dr1(jheVar, updates, tL_error));
         } else {
-            vwcVar.a(updates, tL_error);
+            jheVar.a(updates, tL_error);
         }
     }
 
-    public void lambda$setIsUpdating$22(boolean z) {
+    public void lambda$setIsUpdating$19(boolean z) {
         if (this.isUpdating != z) {
             this.isUpdating = z;
             if (this.connectionState == 3) {
-                v28.f(k5.a(this.currentAccount).a).k(v28.V1, new Object[0]);
+                e38.f(k5.a(this.currentAccount).a).k(e38.V1, new Object[0]);
             }
         }
     }
 
-    private void listen(int i, TLObject tLObject, long j, RequestDelegateInternal requestDelegateInternal, QuickAckDelegate quickAckDelegate, WriteToSocketDelegate writeToSocketDelegate) {
-        this.requestCallbacks.put(Integer.valueOf(i), new RequestCallbacks(tLObject, j, requestDelegateInternal, quickAckDelegate, writeToSocketDelegate));
+    private void listen(int i, TLMethod<?> tLMethod, long j, RequestDelegateInternal requestDelegateInternal, QuickAckDelegate quickAckDelegate, WriteToSocketDelegate writeToSocketDelegate) {
+        this.requestCallbacks.put(Integer.valueOf(i), new RequestCallbacks(tLMethod, j, requestDelegateInternal, quickAckDelegate, writeToSocketDelegate));
     }
 
     private void listenCancel(int i, Runnable runnable) {
@@ -1225,8 +982,6 @@ public class ConnectionsManager extends li0 {
             requestCallbacks.onCancelled = runnable;
         }
     }
-
-    public static native byte[] nativeTestGenerateClientHello(String str);
 
     public static native void native_applyDatacenterAddress(int i, int i2, String str, int i3);
 
@@ -1241,8 +996,6 @@ public class ConnectionsManager extends li0 {
     public static native long native_checkProxy(int i, String str, int i2, String str2, String str3, String str4, RequestTimeDelegate requestTimeDelegate);
 
     public static native void native_cleanUp(int i, boolean z);
-
-    public static native void native_discardConnection(int i, int i2, int i3);
 
     public static native void native_failNotRunningRequest(int i, int i2);
 
@@ -1268,8 +1021,6 @@ public class ConnectionsManager extends li0 {
 
     public static native void native_moveDatacenter(int i, int i2);
 
-    public static native void native_onHostNameResolved(String str, long j, String str2);
-
     public static native void native_pauseNetwork(int i);
 
     public static native void native_receivedCaptchaResult(int i, int i2, int i3, String str);
@@ -1294,8 +1045,6 @@ public class ConnectionsManager extends li0 {
 
     public static native void native_setRegId(int i, String str);
 
-    public static native void native_setRustEngine(int i, boolean z);
-
     public static native void native_setSimBindFrozen(int i, boolean z);
 
     public static native void native_setSystemLangCode(int i, String str);
@@ -1310,47 +1059,43 @@ public class ConnectionsManager extends li0 {
 
     public static void onBytesReceived(int i, int i2, int i3) {
         try {
-            qkb.c(i3).f(i2, 6, i);
+            ilb.c(i3).f(i2, 6, i);
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 
     public static void onBytesSent(int i, int i2, int i3) {
         try {
-            qkb.c(k5.a(i3).a).h(i2, 6, i);
+            ilb.c(k5.a(i3).a).h(i2, 6, i);
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 
     public static void onCaptchaCheck(int i, int i2, int i3, String str, String str2) {
-        cn.g3(new ey2(i, i2, i3, str, str2, (byte) 0));
+        an.h3(new yx2(i, i2, i3, str, str2, (byte) 0));
     }
 
     public static void onConnectionStateChanged(int i, int i2) {
-        cn.g3(new wx2(i2, i, (byte) 0));
+        an.h3(new vx2(i2, i, (byte) 1));
     }
 
     public static void onIntegrityCheckClassic(int i, int i2, String str, String str2) {
-        cn.g3(new ys1(i, i2, str, str2));
+        an.h3(new us1(i, i2, str, str2));
     }
 
     public static void onInternalPushReceived(int i) {
         CountDownLatch countDownLatch = KeepAliveJob.a;
-        Utilities.e.b(new vs3((byte) 18));
+        Utilities.e.b(new xt3((byte) 17));
     }
 
     public static void onLogout(int i) {
-        cn.g3(new az0(i, (byte) 3));
+        an.h3(new wy0(i, (byte) 3));
     }
 
     public static void onPremiumFloodWait(int i, int i2, boolean z) {
-        cn.g3(new yx2(i, z, i2, (byte) 0));
-    }
-
-    public static void onProxyError() {
-        cn.g3(new wd((byte) 25));
+        an.h3(new sx2(i, z, i2, (byte) 0));
     }
 
     public static void onRequestClear(int i, int i2, boolean z) {
@@ -1384,7 +1129,7 @@ public class ConnectionsManager extends li0 {
     }
 
     public static void onRequestNewServerIpAndPort(int i, int i2) {
-        Utilities.e.b(new wx2(i, i2, (byte) 1));
+        Utilities.e.b(new vx2(i, i2, (byte) 0));
     }
 
     public static void onRequestQuickAck(int i, int i2) {
@@ -1397,13 +1142,13 @@ public class ConnectionsManager extends li0 {
     }
 
     public static void onRequestServerError(int i, int i2, int i3, String str, long j) {
-        if (!e41.a || getInstance(i).requestCallbacks.get(Integer.valueOf(i2)) == null) {
+        if (!a41.a || getInstance(i).requestCallbacks.get(Integer.valueOf(i2)) == null) {
             return;
         }
         TLRPC.TL_error tL_error = new TLRPC.TL_error();
         tL_error.code = i3;
         tL_error.text = str;
-        boolean z = rk4.j;
+        boolean z = mk4.j;
     }
 
     public static void onRequestWriteToSocket(int i, int i2) {
@@ -1416,7 +1161,7 @@ public class ConnectionsManager extends li0 {
     }
 
     public static void onSessionCreated(int i) {
-        Utilities.d.b(new az0(i, (byte) 2));
+        Utilities.d.b(new wy0(i, (byte) 2));
     }
 
     public static void onUnparsedMessageReceived(long j, int i, long j2) {
@@ -1426,25 +1171,25 @@ public class ConnectionsManager extends li0 {
             wrap.reused = true;
             int readInt32 = wrap.readInt32(true);
             TLRPC.Updates TLdeserialize = TLRPC.Updates.TLdeserialize(wrap, readInt32, true);
-            boolean z = rk4.j;
-            boolean z2 = e41.a;
+            boolean z = mk4.j;
+            boolean z2 = a41.a;
             if (TLdeserialize != null) {
-                if (e41.a) {
-                    rk4.b("java received " + TLdeserialize);
+                if (a41.a) {
+                    mk4.b("java received " + TLdeserialize);
                 }
                 CountDownLatch countDownLatch = KeepAliveJob.a;
-                Utilities.e.b(new vs3((byte) 17));
-                Utilities.d.b(new jg(i, TLdeserialize, (byte) 1));
-            } else if (e41.a) {
-                rk4.b(String.format("java received unknown constructor 0x%x", Integer.valueOf(readInt32)));
+                Utilities.e.b(new xt3((byte) 16));
+                Utilities.d.b(new ig(i, TLdeserialize, (byte) 1));
+            } else if (a41.a) {
+                mk4.b(String.format("java received unknown constructor 0x%x", Integer.valueOf(readInt32)));
             }
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 
     public static void onUpdate(int i) {
-        Utilities.d.b(new az0(i, (byte) 1));
+        Utilities.d.b(new wy0(i, (byte) 1));
     }
 
     public static void onUpdateConfig(long j, int i) {
@@ -1453,24 +1198,24 @@ public class ConnectionsManager extends li0 {
             wrap.reused = true;
             TLRPC.TL_config TLdeserialize = TLRPC.TL_config.TLdeserialize(wrap, wrap.readInt32(true), true);
             if (TLdeserialize != null) {
-                Utilities.d.b(new cf(i, TLdeserialize, (byte) 29));
+                Utilities.d.b(new bf(i, TLdeserialize, (byte) 29));
             }
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 
-    public void lambda$sendRequest$6(final TLMethod<?> tLMethod, final RequestDelegate requestDelegate, final RequestDelegateTimestamp requestDelegateTimestamp, final QuickAckDelegate quickAckDelegate, final WriteToSocketDelegate writeToSocketDelegate, final int i, final int i2, final int i3, final boolean z, int i4) {
+    public void lambda$sendRequest$5(final TLMethod<?> tLMethod, final RequestDelegate requestDelegate, final RequestDelegateTimestamp requestDelegateTimestamp, final QuickAckDelegate quickAckDelegate, final WriteToSocketDelegate writeToSocketDelegate, final int i, final int i2, final int i3, final boolean z, int i4) {
         int i5;
         long j;
         int i6;
-        if (e41.a) {
+        if (a41.a) {
             StringBuilder sb = new StringBuilder("send request ");
             sb.append(tLMethod);
             sb.append(" with token = ");
             i5 = i4;
             sb.append(i5);
-            rk4.b(sb.toString());
+            mk4.b(sb.toString());
         } else {
             i5 = i4;
         }
@@ -1488,23 +1233,23 @@ public class ConnectionsManager extends li0 {
             listen(i4, tLMethod, j2, new RequestDelegateInternal() {
                 @Override
                 public final void run(long j3, int i8, String str, int i9, long j4, long j5, int i10) {
-                    ConnectionsManager.this.lambda$sendRequestInternal$8(tLMethod, i3, j2, requestDelegate, requestDelegateTimestamp, quickAckDelegate, writeToSocketDelegate, i, i2, z, i7, j3, i8, str, i9, j4, j5, i10);
+                    ConnectionsManager.this.lambda$sendRequestInternal$7(tLMethod, i3, j2, requestDelegate, requestDelegateTimestamp, quickAckDelegate, writeToSocketDelegate, i, i2, z, i7, j3, i8, str, i9, j4, j5, i10);
                 }
             }, quickAckDelegate, writeToSocketDelegate);
             if ((i & 262144) != 0 && (i3 & 65535) == 2) {
-                if (tLMethod instanceof TLMethod_upload_getFile) {
-                    i6 = ((TLMethod_upload_getFile) tLMethod).limit;
-                } else if (tLMethod instanceof TLMethod_upload_getWebFile) {
-                    i6 = ((TLMethod_upload_getWebFile) tLMethod).limit;
-                } else if (tLMethod instanceof TLMethod_upload_getCdnFile) {
-                    i6 = ((TLMethod_upload_getCdnFile) tLMethod).limit;
+                if (tLMethod instanceof mjd) {
+                    i6 = ((mjd) tLMethod).limit;
+                } else if (tLMethod instanceof njd) {
+                    i6 = ((njd) tLMethod).limit;
+                } else if (tLMethod instanceof kjd) {
+                    i6 = ((kjd) tLMethod).limit;
                 }
                 native_sendRequest(this.currentAccount, nativeByteBuffer.address, i, i2, i3, z, i4, i6);
             }
             i6 = 0;
             native_sendRequest(this.currentAccount, nativeByteBuffer.address, i, i2, i3, z, i4, i6);
         } catch (Exception e) {
-            rk4.g(e, true);
+            mk4.g(e, true);
         }
     }
 
@@ -1515,7 +1260,7 @@ public class ConnectionsManager extends li0 {
         }
     }
 
-    public static void setProxySettings(boolean z, ce9 ce9Var) {
+    public static void setProxySettings(boolean z, ye9 ye9Var) {
         String str;
         String str2;
         String str3;
@@ -1523,14 +1268,14 @@ public class ConnectionsManager extends li0 {
         String str4;
         int i2;
         String str5 = "";
-        if (z && ce9Var != null && ce9Var.g()) {
-            String str6 = ce9Var.b;
-            int i3 = ce9Var.c;
-            String str7 = ce9Var.d;
-            String str8 = ce9Var.e;
-            String str9 = ce9Var.f;
-            if (ce9Var.a == 3) {
-                i = kld.o(str6, str9);
+        if (z && ye9Var != null && ye9Var.g()) {
+            String str6 = ye9Var.b;
+            int i3 = ye9Var.c;
+            String str7 = ye9Var.d;
+            String str8 = ye9Var.e;
+            String str9 = ye9Var.f;
+            if (ye9Var.a == 3) {
+                i = x5f.o(str6, str9);
                 if (i == 0) {
                     i = 9;
                 }
@@ -1539,11 +1284,11 @@ public class ConnectionsManager extends li0 {
                 str5 = "127.0.0.1";
                 str = str2;
             } else {
-                synchronized (kld.y) {
-                    kld kldVar = kld.z;
-                    if (kldVar != null) {
-                        kldVar.q();
-                        kld.z = null;
+                synchronized (x5f.y) {
+                    x5f x5fVar = x5f.z;
+                    if (x5fVar != null) {
+                        x5fVar.q();
+                        x5f.z = null;
                     }
                 }
                 str5 = str6;
@@ -1553,7 +1298,7 @@ public class ConnectionsManager extends li0 {
                 str3 = str9;
             }
         } else {
-            kld.p();
+            x5f.p();
             str = "";
             str2 = str;
             str3 = str2;
@@ -1561,7 +1306,7 @@ public class ConnectionsManager extends li0 {
         }
         int i4 = 0;
         while (i4 < 4) {
-            if (z && ce9Var != null && ce9Var.g()) {
+            if (z && ye9Var != null && ye9Var.g()) {
                 str4 = str5;
                 i2 = i4;
                 native_setProxySettings(i2, str4, i, str, str2, str3);
@@ -1571,8 +1316,8 @@ public class ConnectionsManager extends li0 {
                 native_setProxySettings(i2, "", 1080, "", "", "");
             }
             int i5 = k5.a(i2).a;
-            if (yuc.h(i5).o()) {
-                Utilities.d.b(new on7(cq7.w1(i5), (byte) 10));
+            if (mfe.h(i5).o()) {
+                Utilities.d.b(new xn7(kq7.w1(i5), (byte) 10));
             }
             i4 = i2 + 1;
             str5 = str4;
@@ -1582,7 +1327,7 @@ public class ConnectionsManager extends li0 {
     public static void setRegId(String str, int i, String str2) {
         String str3;
         if (!TextUtils.isEmpty(str) && i == 13) {
-            str = y50.i("huawei://", str);
+            str = w50.i("huawei://", str);
         }
         if (!TextUtils.isEmpty(str) || TextUtils.isEmpty(str2)) {
             str2 = str;
@@ -1593,11 +1338,11 @@ public class ConnectionsManager extends li0 {
             } else {
                 str3 = "HUAWEI";
             }
-            StringBuilder p = k09.p("__", str3, "_GENERATING_SINCE_");
+            StringBuilder p = g19.p("__", str3, "_GENERATING_SINCE_");
             p.append(getInstance(0).getCurrentTime());
             p.append("__");
             str2 = p.toString();
-            xwa.g = str2;
+            pxa.g = str2;
         }
         for (int i2 = 0; i2 < 4; i2++) {
             native_setRegId(i2, str2);
@@ -1627,46 +1372,46 @@ public class ConnectionsManager extends li0 {
     }
 
     public void cancelRequest(int i, boolean z, Runnable runnable) {
-        Utilities.d.b(new kv1(this, runnable, i, z, (byte) 2));
+        Utilities.d.b(new fv1(this, runnable, i, z, (byte) 2));
     }
 
     public void cancelRequestsForGuid(int i) {
-        Utilities.d.b(new xx2(this, i, (byte) 1));
+        Utilities.d.b(new qx2(this, i, (byte) 1));
     }
 
     public void checkConnection() {
         byte ipStrategy = getIpStrategy();
-        if (e41.a) {
-            rk4.b("selected ip strategy " + ((int) ipStrategy));
+        if (a41.a) {
+            mk4.b("selected ip strategy " + ((int) ipStrategy));
         }
         native_setIpStrategy(this.currentAccount, ipStrategy);
         native_setNetworkAvailable(this.currentAccount, org.telegram.messenger.a.r(), org.telegram.messenger.a.f(), org.telegram.messenger.a.p());
     }
 
-    public long checkProxy(ce9 ce9Var, RequestTimeDelegate requestTimeDelegate) {
-        if (ce9Var != null && ce9Var.g()) {
-            if (ce9Var.a == 3) {
-                fld fldVar = fld.f;
-                if (fldVar == null) {
-                    synchronized (fld.class) {
-                        fldVar = fld.f;
-                        if (fldVar == null) {
-                            fldVar = new fld((byte) 0);
-                            fld.f = fldVar;
+    public long checkProxy(ye9 ye9Var, RequestTimeDelegate requestTimeDelegate) {
+        if (ye9Var != null && ye9Var.g()) {
+            if (ye9Var.a == 3) {
+                t5f t5fVar = t5f.f;
+                if (t5fVar == null) {
+                    synchronized (t5f.class) {
+                        t5fVar = t5f.f;
+                        if (t5fVar == null) {
+                            t5fVar = new t5f((byte) 0);
+                            t5f.f = t5fVar;
                         }
                     }
                 }
-                fld fldVar2 = fldVar;
-                uq2 uq2Var = new uq2(this, (byte) 1);
-                if (ce9Var.a == 3 && ce9Var.g() && requestTimeDelegate != null) {
-                    cn.g3(new u7d(fldVar2, uq2Var, ce9Var, requestTimeDelegate, (byte) 11));
+                t5f t5fVar2 = t5fVar;
+                oq2 oq2Var = new oq2(this, (byte) 1);
+                if (ye9Var.a == 3 && ye9Var.g() && requestTimeDelegate != null) {
+                    an.h3(new ose(t5fVar2, oq2Var, ye9Var, requestTimeDelegate, (byte) 10));
                     return 0L;
                 } else if (requestTimeDelegate != null) {
                     requestTimeDelegate.run(-1L);
                     return 0L;
                 }
             } else {
-                return native_checkProxy(this.currentAccount, ce9Var.b, ce9Var.c, ce9Var.d, ce9Var.e, ce9Var.f, requestTimeDelegate);
+                return native_checkProxy(this.currentAccount, ye9Var.b, ye9Var.c, ye9Var.d, ye9Var.e, ye9Var.f, requestTimeDelegate);
             }
         }
         return 0L;
@@ -1676,12 +1421,8 @@ public class ConnectionsManager extends li0 {
         native_cleanUp(this.currentAccount, z);
     }
 
-    public void discardConnection(int i, int i2) {
-        Utilities.d.b(new cv(this, i, i2, (byte) 5));
-    }
-
     public void failNotRunningRequest(int i) {
-        Utilities.d.b(new xx2(this, i, (byte) 0));
+        Utilities.d.b(new qx2(this, i, (byte) 0));
     }
 
     public int getConnectionState() {
@@ -1709,29 +1450,29 @@ public class ConnectionsManager extends li0 {
     }
 
     public byte getIpStrategy() {
-        if (e41.a) {
+        if (a41.a) {
             try {
                 Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
                 while (networkInterfaces.hasMoreElements()) {
                     NetworkInterface nextElement = networkInterfaces.nextElement();
                     if (nextElement.isUp() && !nextElement.isLoopback() && !nextElement.getInterfaceAddresses().isEmpty()) {
-                        if (e41.a) {
-                            rk4.b("valid interface: " + nextElement);
+                        if (a41.a) {
+                            mk4.b("valid interface: " + nextElement);
                         }
                         List<InterfaceAddress> interfaceAddresses = nextElement.getInterfaceAddresses();
                         for (int i = 0; i < interfaceAddresses.size(); i++) {
                             InetAddress address = interfaceAddresses.get(i).getAddress();
-                            if (e41.a) {
-                                rk4.b("address: " + address.getHostAddress());
+                            if (a41.a) {
+                                mk4.b("address: " + address.getHostAddress());
                             }
-                            if (!address.isLinkLocalAddress() && !address.isLoopbackAddress() && !address.isMulticastAddress() && e41.a) {
-                                rk4.b("address is good");
+                            if (!address.isLinkLocalAddress() && !address.isLoopbackAddress() && !address.isMulticastAddress() && a41.a) {
+                                mk4.b("address is good");
                             }
                         }
                     }
                 }
             } catch (Throwable th) {
-                rk4.g(th, true);
+                mk4.g(th, true);
             }
         }
         try {
@@ -1770,7 +1511,7 @@ public class ConnectionsManager extends li0 {
                 return (byte) 1;
             }
         } catch (Throwable th2) {
-            rk4.g(th2, true);
+            mk4.g(th2, true);
         }
         return (byte) 0;
     }
@@ -1790,10 +1531,10 @@ public class ConnectionsManager extends li0 {
         String str13;
         Context context;
         SharedPreferences sharedPreferences = org.telegram.messenger.a.b.getSharedPreferences("mainconfig", 0);
-        ce9 c = ce9.c(sharedPreferences);
+        ye9 c = ye9.c(sharedPreferences);
         if (sharedPreferences.getBoolean("proxy_enabled", false) && c.g()) {
             if (c.a == 3) {
-                int o = kld.o(c.b, c.f);
+                int o = x5f.o(c.b, c.f);
                 int i5 = this.currentAccount;
                 if (o == 0) {
                     o = 9;
@@ -1837,18 +1578,16 @@ public class ConnectionsManager extends li0 {
         } else {
             str13 = str12;
         }
-        int i6 = this.currentAccount;
-        native_setRustEngine(i6, isMtprotoEngineEnabled(i6));
-        native_init(this.currentAccount, i, i2, i3, str, str2, str3, str4, str5, str6, str7, str8, str9, str11, str13, i4, j, z, z2, org.telegram.messenger.a.r(), org.telegram.messenger.a.f(), xwa.u());
+        native_init(this.currentAccount, i, i2, i3, str, str2, str3, str4, str5, str6, str7, str8, str9, str11, str13, i4, j, z, z2, org.telegram.messenger.a.r(), org.telegram.messenger.a.f(), pxa.u());
         checkConnection();
     }
 
     public boolean isPushConnectionEnabled() {
-        SharedPreferences h1 = cq7.h1();
+        SharedPreferences h1 = kq7.h1();
         if (h1.contains("pushConnection")) {
             return h1.getBoolean("pushConnection", true);
         }
-        return cq7.w1(yuc.w0).d4.getBoolean("backgroundConnection", false);
+        return kq7.w1(mfe.w0).d4.getBoolean("backgroundConnection", false);
     }
 
     public boolean isTestBackend() {
@@ -1867,7 +1606,7 @@ public class ConnectionsManager extends li0 {
         Utilities.d.b(new Runnable() {
             @Override
             public final void run() {
-                ConnectionsManager.this.lambda$sendRequest$6(tLMethod, requestDelegate, requestDelegateTimestamp, quickAckDelegate, writeToSocketDelegate, i, i2, i3, z, andIncrement);
+                ConnectionsManager.this.lambda$sendRequest$5(tLMethod, requestDelegate, requestDelegateTimestamp, quickAckDelegate, writeToSocketDelegate, i, i2, i3, z, andIncrement);
             }
         });
         return andIncrement;
@@ -1875,23 +1614,23 @@ public class ConnectionsManager extends li0 {
 
     public int sendRequestSync(TLMethod<?> tLMethod, RequestDelegate requestDelegate, QuickAckDelegate quickAckDelegate, WriteToSocketDelegate writeToSocketDelegate, int i, int i2, int i3, boolean z) {
         int andIncrement = this.lastRequestToken.getAndIncrement();
-        lambda$sendRequest$6(tLMethod, requestDelegate, null, quickAckDelegate, writeToSocketDelegate, i, i2, i3, z, andIncrement);
+        lambda$sendRequest$5(tLMethod, requestDelegate, null, quickAckDelegate, writeToSocketDelegate, i, i2, i3, z, andIncrement);
         return andIncrement;
     }
 
-    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, Executor executor, vwc vwcVar, int i, int i2) {
-        return sendRequest(tLMethod, new ln(executor, vwcVar, (byte) 25), null, null, null, i2, i, 1, true);
+    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, Executor executor, jhe jheVar, int i, int i2) {
+        return sendRequest(tLMethod, new jn(executor, jheVar, (byte) 25), null, null, null, i2, i, 1, true);
     }
 
-    public int sendRequestTypedAndProcessUpdates(TLMethod<TLRPC.Updates> tLMethod, Executor executor, vwc vwcVar) {
-        return sendRequestTypedAndProcessUpdates(tLMethod, executor, vwcVar, Integer.MAX_VALUE, 0);
+    public int sendRequestTypedAndProcessUpdates(TLMethod<TLRPC.Updates> tLMethod, Executor executor, jhe jheVar) {
+        return sendRequestTypedAndProcessUpdates(tLMethod, executor, jheVar, Integer.MAX_VALUE, 0);
     }
 
     public void setAppPaused(boolean z, boolean z2) {
         if (!z2) {
             this.appPaused = z;
-            if (e41.a) {
-                rk4.b("app paused = " + z);
+            if (a41.a) {
+                mk4.b("app paused = " + z);
             }
             int i = this.appResumeCount;
             if (z) {
@@ -1899,8 +1638,8 @@ public class ConnectionsManager extends li0 {
             } else {
                 this.appResumeCount = i + 1;
             }
-            if (e41.a) {
-                y50.q(this.appResumeCount, new StringBuilder("app resume count "));
+            if (a41.a) {
+                w50.q(this.appResumeCount, new StringBuilder("app resume count "));
             }
             if (this.appResumeCount < 0) {
                 this.appResumeCount = 0;
@@ -1913,13 +1652,13 @@ public class ConnectionsManager extends li0 {
             native_pauseNetwork(this.currentAccount);
         } else if (this.appPaused) {
         } else {
-            if (e41.a) {
-                rk4.b("reset app pause time");
+            if (a41.a) {
+                mk4.b("reset app pause time");
             }
             if (this.lastPauseTime != 0 && System.currentTimeMillis() - this.lastPauseTime > 5000) {
-                h03 contactsController = getContactsController();
+                b03 contactsController = getContactsController();
                 contactsController.getClass();
-                Utilities.e.b(new mz2(contactsController, (byte) 3));
+                Utilities.e.b(new gz2(contactsController, (byte) 3));
             }
             this.lastPauseTime = 0L;
             native_resumeNetwork(this.currentAccount, false);
@@ -1938,7 +1677,7 @@ public class ConnectionsManager extends li0 {
     }
 
     public void setIsUpdating(boolean z) {
-        cn.g3(new xuc((byte) 14, this, z));
+        an.h3(new lfe((byte) 14, this, z));
     }
 
     public void setPushConnectionEnabled(boolean z) {
@@ -1950,7 +1689,7 @@ public class ConnectionsManager extends li0 {
     }
 
     public void switchBackend(boolean z) {
-        cq7.g1().edit().remove("language_showed2").commit();
+        kq7.g1().edit().remove("language_showed2").commit();
         native_switchBackend(this.currentAccount, z);
     }
 
@@ -1958,24 +1697,24 @@ public class ConnectionsManager extends li0 {
         native_updateDcSettings(this.currentAccount);
     }
 
-    public int sendRequestTypedAndProcessUpdates(TLMethod<TLRPC.Updates> tLMethod, Executor executor, vwc vwcVar, int i, int i2) {
-        return sendRequestTyped(tLMethod, null, new o(this, executor, vwcVar, (byte) 7), i, i2);
+    public int sendRequestTypedAndProcessUpdates(TLMethod<TLRPC.Updates> tLMethod, Executor executor, jhe jheVar, int i, int i2) {
+        return sendRequestTyped(tLMethod, null, new o(this, executor, jheVar, (byte) 7), i, i2);
     }
 
     public void cancelRequest(int i, boolean z) {
         cancelRequest(i, z, null);
     }
 
-    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, Executor executor, vwc vwcVar) {
-        return sendRequestTyped(tLMethod, executor, vwcVar, Integer.MAX_VALUE, 0);
+    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, Executor executor, jhe jheVar) {
+        return sendRequestTyped(tLMethod, executor, jheVar, Integer.MAX_VALUE, 0);
     }
 
-    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, Executor executor, vwc vwcVar, int i) {
-        return sendRequestTyped(tLMethod, executor, vwcVar, Integer.MAX_VALUE, i);
+    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, Executor executor, jhe jheVar, int i) {
+        return sendRequestTyped(tLMethod, executor, jheVar, Integer.MAX_VALUE, i);
     }
 
-    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, vwc vwcVar) {
-        return sendRequestTyped(tLMethod, null, vwcVar);
+    public <T extends TLObject> int sendRequestTyped(TLMethod<T> tLMethod, jhe jheVar) {
+        return sendRequestTyped(tLMethod, null, jheVar);
     }
 
     public int sendRequest(TLMethod<?> tLMethod, RequestDelegate requestDelegate, int i) {

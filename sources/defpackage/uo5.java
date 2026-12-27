@@ -1,9 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public interface uo5 {
-    void e(TLRPC.User user);
+public final class uo5 extends TLRPC.TL_contact {
+    public final String a;
 
-    void f(int i, ArrayList arrayList);
+    public uo5(String str) {
+        this.a = str;
+    }
 }

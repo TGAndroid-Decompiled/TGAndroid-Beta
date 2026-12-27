@@ -1,10 +1,17 @@
 package defpackage;
-public final class ca0 implements k68 {
+public final class ca0 implements t68 {
     public static final ca0 a = new Object();
-    public static final hj4 b = new hj4("messagingClientEvent", y50.o(y50.n(fd9.class, new yz(1))));
+
+    static {
+        cj4.c("clientMetrics");
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((l68) obj2).a(b, ((ws7) obj).a);
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

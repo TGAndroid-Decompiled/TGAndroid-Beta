@@ -1,44 +1,32 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class lff {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+public final class lff extends c4 {
+    public static final Parcelable.Creator<lff> CREATOR = new bdf((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if (length <= Integer.MAX_VALUE) {
-                    return;
-                }
-                throw kgf.a();
-            }
-            throw kgf.b();
-        } catch (kgf e) {
-            throw new IllegalArgumentException(e);
-        }
+    public lff(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static sef b(Object obj, Object obj2) {
-        sef sefVar = (sef) ((v4f) obj);
-        oef oefVar = (oef) sefVar.d(5);
-        oefVar.a(sefVar);
-        v4f v4fVar = (v4f) obj2;
-        if (oefVar.a.getClass().isInstance(v4fVar)) {
-            oefVar.a((sef) v4fVar);
-            return oefVar.e();
-        }
-        to6.k("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.k(parcel, 2, this.b, i);
+        g6h.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        g6h.k(parcel, 4, this.d, i);
+        g6h.s(parcel, r);
     }
 }

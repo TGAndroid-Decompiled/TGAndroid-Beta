@@ -1,17 +1,30 @@
 package defpackage;
-public final class hre implements k68 {
-    public static final hre a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)), 6)));
+import android.app.Activity;
+import android.content.Intent;
+public final class hre implements ve {
+    public final byte a;
+    public final Activity b;
+    public final Intent c;
+
+    public hre(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
+                return;
+            default:
+                activity.startActivity(intent);
+                return;
         }
-        throw new ClassCastException();
     }
 }

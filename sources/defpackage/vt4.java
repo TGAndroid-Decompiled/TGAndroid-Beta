@@ -1,39 +1,45 @@
 package defpackage;
 
-import android.view.View;
-public final class vt4 {
-    public final fv4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
+import android.app.Activity;
+import android.content.Context;
+import android.widget.Toast;
+import org.telegram.ui.ProfileActivity;
+public final class vt4 implements Runnable {
+    public final byte a;
+    public final au4 b;
 
-    public vt4(fv4 fv4Var) {
-        this.a = fv4Var;
+    public vt4(au4 au4Var, byte b) {
+        this.a = b;
+        this.b = au4Var;
     }
 
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            fv4 fv4Var = this.a;
-            if (!z && !this.c && !this.d && this.e) {
-                View view = fv4Var.a;
-                su4 su4Var = fv4Var.l;
-                view.removeOnLayoutChangeListener(su4Var);
-                fv4Var.a.addOnLayoutChangeListener(su4Var);
-                fv4Var.c();
-                this.g = System.currentTimeMillis();
+    @Override
+    public final void run() {
+        int i;
+        byte b = this.a;
+        au4 au4Var = this.b;
+        switch (b) {
+            case 0:
+                pxa.L();
+                Context context = au4Var.getContext();
+                if (pxa.F0) {
+                    i = 2131751541;
+                } else {
+                    i = 2131751542;
+                }
+                Toast.makeText(context, qo6.M0(i, null), 0).show();
                 return;
-            }
-            dv4 dv4Var = fv4Var.b;
-            if (!dv4Var.e()) {
+            case 1:
+                ProfileActivity.J3((Activity) au4Var.getContext(), false);
                 return;
-            }
-            dv4Var.G = true;
-            dv4Var.x.start();
-            dv4Var.D.setEmpty();
+            default:
+                au4Var.n = true;
+                try {
+                    au4Var.performHapticFeedback(0);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
         }
     }
 }

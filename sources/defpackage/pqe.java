@@ -1,17 +1,19 @@
 package defpackage;
-public final class pqe implements k68 {
-    public static final pqe a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
+import org.webrtc.RendererCommon;
+public final class pqe implements RendererCommon.RendererEvents {
+    public final yqe a;
+
+    public pqe(yqe yqeVar) {
+        this.a = yqeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void onFirstFrameRendered() {
+        an.h3(new g8e(this, (byte) 26));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

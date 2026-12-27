@@ -1,45 +1,60 @@
 package defpackage;
 
-import android.text.TextUtils;
 import j$.util.Objects;
-public class pb7 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final class pb7 implements y97 {
+    public final tb7 a;
 
-    public pb7(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    public pb7(tb7 tb7Var) {
+        this.a = tb7Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof pb7)) {
-            return false;
+        if (obj != null && obj.getClass() == pb7.class) {
+            return Objects.equals(this.a, ((pb7) obj).a);
         }
-        pb7 pb7Var = (pb7) obj;
-        int i = pb7Var.c;
-        String str = pb7Var.a;
-        int i2 = pb7Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
+        return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return Objects.hash(this.a);
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void b(int i) {
+    }
+
+    @Override
+    public final void a(int i, vra vraVar) {
+    }
+
+    @Override
+    public final void d(int i, rf6 rf6Var) {
+    }
+
+    @Override
+    public final void f(int i, vw8 vw8Var) {
+    }
+
+    @Override
+    public final void h(int i, usa usaVar) {
+    }
+
+    @Override
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void i(int i, gx8 gx8Var, vw8 vw8Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void j(int i, rsa rsaVar, boolean z, boolean z2, int i2) {
     }
 }

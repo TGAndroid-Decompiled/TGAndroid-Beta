@@ -1,35 +1,47 @@
 package defpackage;
 
-import j$.util.function.BiConsumer$CC;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.File;
+import java.util.Collections;
 import java.util.List;
-import java.util.function.BiConsumer;
-public final class j33 implements BiConsumer {
-    public final byte a;
-    public final j11 b;
+public final class j33 {
+    public final mb3 a;
+    public final ta7 b;
 
-    public j33(j11 j11Var, byte b) {
-        this.a = b;
-        this.b = j11Var;
+    public j33(mb3 mb3Var, tl4 tl4Var) {
+        this.a = mb3Var;
+        this.b = new ta7(tl4Var);
     }
 
-    @Override
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        j11 j11Var = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                ((n33) j11Var).V1.addAll((List) obj2);
-                return;
-            default:
-                String str2 = (String) obj;
-                ((fka) j11Var).e2.addAll((List) obj2);
-                return;
+    public final String a(String str) {
+        String substring;
+        ta7 ta7Var = this.b;
+        synchronized (ta7Var) {
+            if (Objects.equals((String) ta7Var.c, str)) {
+                return (String) ta7Var.d;
+            }
+            i33 i33Var = ta7.n;
+            File file = new File((File) ((tl4) ta7Var.b).d, str);
+            file.mkdirs();
+            List e = tl4.e(file.listFiles(i33Var));
+            if (e.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
+            } else {
+                substring = ((File) Collections.min(e, ta7.r)).getName().substring(4);
+            }
+            return substring;
         }
     }
 
-    public final BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$CC.$default$andThen(this, biConsumer);
+    public final void b(String str) {
+        ta7 ta7Var = this.b;
+        synchronized (ta7Var) {
+            if (!Objects.equals((String) ta7Var.c, str)) {
+                ta7.h0((tl4) ta7Var.b, str, (String) ta7Var.d);
+                ta7Var.c = str;
+            }
+        }
     }
 }

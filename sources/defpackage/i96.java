@@ -1,69 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
-public final class i96 extends h01 {
-    public static final int s1 = 0;
-    public int k1;
-    public final String l1;
-    public final e m1;
-    public final TLRPC.ChatInvite n1;
-    public final TLRPC.Chat o1;
-    public final TextView p1;
-    public final RadialProgressView q1;
-    public b61 r1;
+import j$.util.Objects;
+import java.util.List;
+public final class i96 implements mf4 {
+    public of4 b;
+    public byte c;
+    public int d;
+    public int e;
+    public cv7 g;
+    public pg3 h;
+    public gl2 i;
+    public nv7 j;
+    public final te8 a = new te8(2);
+    public long f = -1;
 
-    public i96(android.content.Context r29, org.telegram.tgnet.TLObject r30, java.lang.String r31, org.telegram.ui.ActionBar.e r32, defpackage.z6c r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i96.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, z6c):void");
-    }
-
-    public static void A0(Context context, e eVar, b61 b61Var, boolean z) {
-        String M0;
-        if (context == null) {
-            if (eVar != null) {
-                eVar.getContext();
-                return;
-            }
-            return;
-        }
-        if (b61Var == null) {
-            b61Var = b61.b0(eVar);
-        }
-        r51 r51Var = new r51(context, eVar.getResourceProvider());
-        r51Var.a.f(2131624304, 28, 28, null);
-        r51Var.b.setText(uo6.M0(2131745723, null));
-        if (z) {
-            M0 = uo6.M0(2131745733, null);
-        } else {
-            M0 = uo6.M0(2131745729, null);
-        }
-        r51Var.c.setText(M0);
-        b61Var.b(r51Var, 2750).j();
-    }
-
-    public static CharSequence z0(TextView textView, TLRPC.ChatInvite chatInvite, int i) {
-        String str = chatInvite.participants.get(i).first_name;
-        if (str == null) {
-            str = "";
-        }
-        return TextUtils.ellipsize(str.trim(), textView.getPaint(), cn.M(120.0f), TextUtils.TruncateAt.END);
+    @Override
+    public final int b(defpackage.nf4 r26, defpackage.q41 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i96.b(nf4, q41):int");
     }
 
     @Override
-    public final void l0() {
-        int u0;
-        super.l0();
-        try {
-            if (this.I0 == this.k1 && (u0 = d7c.u0(d7c.X5, this.K0)) != this.I0) {
-                F(u0);
-                this.k1 = this.I0;
+    public final boolean c(nf4 nf4Var) {
+        String v;
+        te8 te8Var = this.a;
+        te8Var.K(2);
+        ((pg3) nf4Var).e(te8Var.a, 0, 2, false);
+        if (te8Var.H() == 65496) {
+            while (true) {
+                pg3 pg3Var = (pg3) nf4Var;
+                te8Var.K(2);
+                pg3Var.e(te8Var.a, 0, 2, false);
+                int H = te8Var.H();
+                this.d = H;
+                if (H == 65498) {
+                    break;
+                }
+                te8Var.K(2);
+                pg3Var.e(te8Var.a, 0, 2, false);
+                int H2 = te8Var.H() - 2;
+                if (H2 < 0) {
+                    break;
+                } else if (this.d != 65505) {
+                    pg3Var.a(H2, false);
+                } else {
+                    te8Var.K(H2);
+                    pg3Var.e(te8Var.a, 0, H2, false);
+                    if (Objects.equals(te8Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = te8Var.v()) != null) {
+                        for (int i = 0; i < 4; i++) {
+                            if (v.contains(ypf.a[i] + "=\"1\"")) {
+                                return true;
+                            }
+                        }
+                        continue;
+                    }
+                }
             }
-        } catch (Exception e) {
-            rk4.g(e, true);
         }
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.c = (byte) 0;
+            this.j = null;
+        } else if (this.c == 5) {
+            nv7 nv7Var = this.j;
+            nv7Var.getClass();
+            nv7Var.d(j, j2);
+        }
+    }
+
+    @Override
+    public final List e() {
+        vv4 vv4Var = t06.b;
+        return tq9.e;
+    }
+
+    @Override
+    public final void f(of4 of4Var) {
+        this.b = of4Var;
+    }
+
+    public final void g() {
+        of4 of4Var = this.b;
+        of4Var.getClass();
+        of4Var.S();
+        this.b.F0(new if0(-9223372036854775807L));
+        this.c = (byte) 6;
+    }
+
+    @Override
+    public final void release() {
+        nv7 nv7Var = this.j;
+        if (nv7Var != null) {
+            nv7Var.getClass();
+        }
+    }
+
+    @Override
+    public final mf4 a() {
+        return this;
     }
 }

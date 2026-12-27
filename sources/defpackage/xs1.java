@@ -1,42 +1,64 @@
 package defpackage;
-public final class xs1 implements Runnable {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final bl9 e;
-    public final float f;
-    public final float h;
-    public final pl9 n;
-    public final qh7 r;
-    public final wx1 s;
+public final class xs1 extends f31 {
+    public final byte d;
+    public final int e;
+    public final wf2 f;
+    public final rx1 g;
 
-    public xs1(wx1 wx1Var, boolean z, boolean z2, int i, boolean z3, bl9 bl9Var, float f, float f2, pl9 pl9Var, qh7 qh7Var) {
-        this.s = wx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = bl9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = pl9Var;
-        this.r = qh7Var;
+    public xs1(rx1 rx1Var, int i, wf2 wf2Var, byte b) {
+        this.d = b;
+        this.g = rx1Var;
+        this.e = i;
+        this.f = wf2Var;
     }
 
     @Override
-    public final void run() {
-        if (!this.a) {
-            wx1 wx1Var = this.s;
-            if (wx1Var.rd != null) {
-                wx1Var.rd = null;
-                if (this.b) {
-                    wx1Var.F6(new ws1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-                } else {
-                    wx1Var.F6(new bl1(this, this.r, (byte) 21));
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    an.i3(new bf(this, this.e, (byte) 16), 240L);
+                    return;
                 }
-                wx1Var.S5(true);
-            }
+                return;
+            case 1:
+                if (!z) {
+                    an.i3(new bf(this, this.e, (byte) 19), 240L);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    an.i3(new bf(this, this.e, (byte) 20), 240L);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void d() {
+        byte b = this.d;
+        wf2 wf2Var = this.f;
+        int i = this.e;
+        rx1 rx1Var = this.g;
+        switch (b) {
+            case 0:
+                rx1Var.Gc = i;
+                rx1Var.Hc = 6;
+                wf2Var.invalidate();
+                return;
+            case 1:
+                rx1Var.Gc = i;
+                rx1Var.Hc = 5;
+                rx1Var.Jc = null;
+                wf2Var.invalidate();
+                return;
+            default:
+                rx1Var.Gc = i;
+                rx1Var.Hc = 7;
+                wf2Var.invalidate();
+                return;
         }
     }
 }

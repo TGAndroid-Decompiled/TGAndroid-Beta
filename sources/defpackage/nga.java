@@ -1,10 +1,10 @@
 package defpackage;
-public interface nga extends iga {
-    long a();
+public final class nga {
+    public final byte[] a;
+    public final byte[] b;
 
-    long b();
-
-    long d(long j);
-
-    int g();
+    public nga(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
+    }
 }

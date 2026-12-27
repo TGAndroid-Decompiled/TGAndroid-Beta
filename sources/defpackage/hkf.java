@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class hkf {
+
+import android.os.IInterface;
+public interface hkf extends IInterface {
 }

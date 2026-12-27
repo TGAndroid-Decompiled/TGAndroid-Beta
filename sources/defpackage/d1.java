@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Looper;
-public final class d1 implements ex4 {
+public final class d1 implements ax4 {
     public final Thread c;
     public final wd d;
     public volatile boolean e;
@@ -15,14 +15,14 @@ public final class d1 implements ex4 {
     public d1(wd wdVar) {
         boolean z;
         this.d = wdVar;
-        vt vtVar = vt.f;
-        if (vtVar.a > 0) {
+        tt ttVar = tt.f;
+        if (ttVar.a > 0) {
             z = true;
         } else {
             z = false;
         }
         this.e = z;
-        vtVar.d.add(this);
+        ttVar.d.add(this);
         Thread thread = new Thread(new b1(this, (byte) 0), "ANRDetector");
         this.c = thread;
         thread.start();

@@ -1,31 +1,58 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class r02 extends qj7 {
-    public final byte H0;
-    public final Object I0;
+public final class r02 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final Object b;
 
-    public r02(Object obj, Context context, z6c z6cVar, byte b) {
-        super(context, z6cVar);
-        this.H0 = b;
-        this.I0 = obj;
+    public r02(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void m(long j) {
-        byte b = this.H0;
-        Object obj = this.I0;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                return;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.K1();
+                } else if (keyEvent == null || i != 0 || keyEvent.isShiftPressed()) {
+                    return false;
+                } else {
+                    if (chatActivityEnterView.t3) {
+                        if (keyEvent.isCtrlPressed()) {
+                            return false;
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                        return false;
+                    }
+                    if (keyEvent.getAction() != 0 || chatActivityEnterView.R2 != null) {
+                        return false;
+                    }
+                    chatActivityEnterView.K1();
+                }
+                return true;
+            case 1:
+                if (i != 6) {
+                    return false;
+                }
+                ((bg3) obj).run();
+                return true;
+            case 2:
+                if (i != 6) {
+                    return false;
+                }
+                ((Runnable) obj).run();
+                return true;
             default:
-                y42 y42Var = (y42) obj;
-                a42 a42Var = y42Var.U1;
-                y42Var.Z1 = j;
-                a42Var.setEffect(j);
-                return;
+                ((SearchView) obj).p();
+                return true;
         }
     }
 }

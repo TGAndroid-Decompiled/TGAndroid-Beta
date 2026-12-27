@@ -1,35 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class g52 extends xrc {
-    static {
-        xrc.h(new xrc());
-    }
+import org.telegram.tgnet.RequestDelegate;
+public final class g52 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public static yrc i(CharSequence charSequence, String str) {
-        yrc M = yrc.M(g52.class);
-        M.m = str;
-        M.n = charSequence;
-        return M;
-    }
-
-    @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        h52 h52Var = (h52) view;
-        CharSequence charSequence = yrcVar.m;
-        CharSequence charSequence2 = yrcVar.n;
-        h52Var.b.setText(charSequence);
-        h52Var.c.setText(charSequence2);
+    public g52(int i, kt2 kt2Var) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = kt2Var;
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new h52(context, z6cVar);
+    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g52.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 
-    @Override
-    public final boolean f() {
-        return false;
+    public g52(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

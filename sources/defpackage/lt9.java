@@ -1,58 +1,45 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class lt9 extends xrc {
-    public static final int b = 0;
+public final class lt9 {
+    public static final Throwable a;
+    public static final lt9 b;
 
     static {
-        xrc.h(new xrc());
+        try {
+            b = new Object();
+        } catch (Throwable th) {
+            a = th;
+        }
     }
 
-    @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        mt9 mt9Var = (mt9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) yrcVar.H;
-        int i = yrcVar.A;
-        String str = (String) yrcVar.m;
-        boolean z2 = yrcVar.e;
-        z6c z6cVar = mt9Var.S;
-        yi9 yi9Var = mt9Var.c;
-        kt9 kt9Var = mt9Var.g0;
-        if (kt9Var == null || mt9Var.f0 != stargiftattributepattern.document.id) {
-            mt9Var.f0 = stargiftattributepattern.document.id;
-            if (kt9Var != null) {
-                kt9Var.o(yi9Var);
+    public static lt9 a() {
+        String stringBuffer;
+        lt9 lt9Var = b;
+        if (lt9Var == null) {
+            Throwable th = a;
+            if (th == null) {
+                stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+            } else {
+                StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
+                stringBuffer2.append(th);
+                stringBuffer = stringBuffer2.toString();
             }
-            ?? rnVar = new rn(3, mt9Var.e0, stargiftattributepattern.document);
-            mt9Var.g0 = rnVar;
-            f8c.x(mt9Var, rnVar, d7c.y8, z6cVar, PorterDuff.Mode.SRC_IN);
+            ?? runtimeException = new RuntimeException(stringBuffer);
+            runtimeException.a = th;
+            throw runtimeException;
         }
-        if (yi9Var.isAttachedToWindow()) {
-            mt9Var.g0.b(yi9Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = cn.y1(spannableStringBuilder, str, z6cVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new vrc(cn.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        mt9Var.k(spannableStringBuilder, 0, mt9Var.g0);
-        mt9Var.setChecked(z2);
+        return lt9Var;
     }
 
-    @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new mt9(i, z6cVar, context);
+    public static void b(t5f t5fVar) {
+        Object obj = t5fVar.c;
+        if (obj instanceof y1) {
+            if (!((y1) obj).isParsed()) {
+                ((y1) obj).parseDetails();
+                return;
+            }
+            return;
+        }
+        String name = y1.class.getName();
+        throw new RuntimeException("Only methods in subclasses of " + name + " can  be annotated with ParseDetail");
     }
 }

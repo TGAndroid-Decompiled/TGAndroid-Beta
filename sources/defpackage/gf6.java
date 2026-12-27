@@ -1,99 +1,70 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
+import java.util.logging.Logger;
 public final class gf6 {
-    public final byte a = 0;
-    public boolean b;
-    public boolean c;
-    public final Object d;
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public gf6(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
-    }
-
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                return;
-            default:
-                b(false);
-                this.c = true;
-                return;
-        }
-    }
-
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        int i2 = 8;
-        Object obj = this.d;
-        int i3 = 1;
-        boolean z2 = true;
+    public gf6(Class cls, byte b) {
         switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.I1;
-                        int i4 = launchActivity.H1;
-                        if (!z) {
-                            i3 = -1;
-                        }
-                        int i5 = i4 + i3;
-                        launchActivity.H1 = i5;
-                        ff6 ff6Var = launchActivity.y0;
-                        if (ff6Var != null) {
-                            if (i5 <= 0) {
-                                i2 = 0;
-                            }
-                            ff6Var.setVisibility(i2);
-                        }
-                        launchActivity.getWindow();
-                        return;
-                    }
-                    return;
-                }
+            case 3:
+                this.b = new Object();
+                this.a = cls.getName();
                 return;
             default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    pxc pxcVar = (pxc) obj;
-                    if (z) {
-                        i = pxcVar.b + 1;
-                        pxcVar.b = i;
-                    } else {
-                        i = pxcVar.b - 1;
-                        pxcVar.b = i;
-                    }
-                    if (i <= 0) {
-                        z2 = false;
-                    }
-                    if (pxcVar.a != z2) {
-                        pxcVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((bfd) pxcVar.c).b).get();
-                        if (window != null) {
-                            View decorView = window.getDecorView();
-                            if (!z2) {
-                                i2 = 0;
-                            }
-                            decorView.setVisibility(i2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
+                this.b = new Object();
+                this.a = cls.getName();
                 return;
         }
     }
 
-    public gf6(pxc pxcVar) {
-        this.d = pxcVar;
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((y39) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((pc1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public gf6(String str, kc5 kc5Var, w05 w05Var, k23 k23Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public gf6(int[] iArr, y39 y39Var) {
+        this.b = iArr;
+        this.a = y39Var;
     }
 }

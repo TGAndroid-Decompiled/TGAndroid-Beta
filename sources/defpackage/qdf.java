@@ -1,33 +1,10 @@
 package defpackage;
-public final class qdf extends jte {
-    private static final qdf zzb;
-    private int zzd;
-    private int zze;
+public abstract class qdf {
+    public final pdf a;
 
-    static {
-        ?? jteVar = new jte();
-        zzb = jteVar;
-        jte.k(qdf.class, jteVar);
+    public qdf(pdf pdfVar) {
+        this.a = pdfVar;
     }
 
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
-                }
-                return new jte();
-            }
-            return new a2f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", fie.g});
-        }
-        return (byte) 1;
-    }
+    public abstract void a();
 }

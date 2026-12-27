@@ -1,126 +1,103 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import org.telegram.ui.ActionBar.e;
-public final class z32 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public final e c;
-    public final y42 d;
+import android.view.View;
+public final class z32 extends rp {
+    public final byte b;
+    public final t42 c;
 
-    public z32(y42 y42Var, e eVar) {
-        this.d = y42Var;
-        this.c = eVar;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        boolean z2;
-        int i;
-        boolean z3;
-        y42 y42Var = this.d;
-        z6c z6cVar = y42Var.a;
-        kp kpVar = y42Var.D0;
-        y32 y32Var = y42Var.b2;
-        int i2 = y42Var.Q2;
-        kp kpVar2 = y42Var.E0;
-        if (this.b != TextUtils.isEmpty(editable)) {
-            m42 m42Var = y42Var.K1;
-            if (m42Var != null) {
-                m42Var.O(m42Var.getSelectedItemsCount());
-            }
-            this.b = !this.b;
-        }
-        boolean z4 = false;
-        if (this.a) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
-            }
-            s24.l(editable, y32Var.getEditText().getPaint().getFontMetricsInt(), false);
-            this.a = false;
-        }
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        y42Var.P0 = codePointCount;
-        ep0 ep0Var = y42Var.y0;
-        if (codePointCount > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ep0Var.a(z, true);
-        int i3 = y42Var.O0;
-        if (i3 > 0 && (i = i3 - y42Var.P0) <= 100) {
-            if (i < -9999) {
-                i = -9999;
-            }
-            long j = i;
-            String E = uo6.E(j, ',');
-            if (kpVar2.getVisibility() == 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            kpVar2.c(E, z3, true);
-            if (kpVar2.getVisibility() != 0) {
-                kpVar2.setVisibility(0);
-                kpVar2.setAlpha(0.0f);
-                kpVar2.setScaleX(0.5f);
-                kpVar2.setScaleY(0.5f);
-            }
-            kpVar2.animate().setListener(null).cancel();
-            kpVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-            if (i < 0) {
-                f8c.U(kpVar2, d7c.j7, z6cVar);
-                z2 = false;
-            } else {
-                f8c.U(kpVar2, d7c.s6, z6cVar);
-                z2 = true;
-            }
-            kpVar.c(uo6.E(j, ','), false, true);
-            kpVar.setAlpha(1.0f);
-        } else {
-            kpVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new p01(this, (byte) 17));
-            kpVar.setAlpha(0.0f);
-            z2 = true;
-        }
-        if (y42Var.g2 != z2) {
-            y42Var.g2 = z2;
-            y42Var.U1.invalidate();
-        }
-        if (!y42Var.l3 && !cq7.w1(i2).S3() && !yuc.h(i2).p() && y42Var.P0 > cq7.w1(i2).r4.v1.f() && y42Var.P0 < cq7.w1(i2).r4.w1.f()) {
-            y42Var.l3 = true;
-            y42Var.b1(this.c);
-        }
-        if (y42Var.k1) {
-            if (y32Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(y32Var.getText().toString().trim())) {
-                z4 = true;
-            }
-            y42Var.Z0(z4);
-        }
-        y42Var.O(true);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i3 - i2 >= 1) {
-            this.a = true;
-        }
-        y42 y42Var = this.d;
-        if (y42Var.J4 == null) {
-            y42Var.T();
-        }
-        if (y42Var.J4.getAdapter() != null) {
-            y42Var.J4.setReversed(true);
-            y42Var.J4.getAdapter().U(charSequence, y42Var.b2.getEditText().getSelectionStart(), null, false, false);
-            y42Var.l1();
+    public z32(t42 t42Var, byte b) {
+        super("translation", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = t42Var;
+                super("openProgress", (byte) 0);
+                return;
+            default:
+                this.c = t42Var;
+                return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void c(Object obj, float f) {
+        float f2;
+        byte b = this.b;
+        t42 t42Var = this.c;
+        switch (b) {
+            case 0:
+                h42 h42Var = (h42) obj;
+                t42Var.l1 = f;
+                h42 h42Var2 = t42Var.L1;
+                if (h42Var2 != null) {
+                    if (!(h42Var2 instanceof o92) && !(t42Var.K1 instanceof o92)) {
+                        h42Var2.setAlpha(f);
+                        t42Var.K1.setAlpha(1.0f - f);
+                        t42Var.L1.D(f);
+                        t42Var.K1.D(1.0f - Math.min(1.0f, f / 0.7f));
+                        n00 n00Var = t42Var.i3;
+                        if (n00Var.m) {
+                            n00Var.n = f;
+                            n00Var.o = f;
+                        }
+                    } else {
+                        int max = Math.max(h42Var2.getWidth(), t42Var.K1.getWidth());
+                        boolean z = t42Var.L1 instanceof o92;
+                        h42 h42Var3 = t42Var.K1;
+                        if (z) {
+                            h42Var3.setTranslationX((-max) * f);
+                            t42Var.L1.setTranslationX((1.0f - f) * max);
+                        } else {
+                            h42Var3.setTranslationX(max * f);
+                            t42Var.L1.setTranslationX((1.0f - f) * (-max));
+                        }
+                    }
+                    t42Var.d.invalidate();
+                    return;
+                }
+                return;
+            default:
+                t42 t42Var2 = (t42) obj;
+                o32 o32Var = t42Var.F2;
+                int childCount = o32Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    float f3 = (3 - i) * 32.0f;
+                    View childAt = o32Var.getChildAt(i);
+                    if (f > f3) {
+                        float f4 = f - f3;
+                        if (f4 <= 200.0f) {
+                            float f5 = f4 / 200.0f;
+                            f2 = d93.g.getInterpolation(f5) * 1.1f;
+                            childAt.setAlpha(d93.j.getInterpolation(f5));
+                        } else {
+                            childAt.setAlpha(1.0f);
+                            float f6 = f4 - 200.0f;
+                            if (f6 <= 100.0f) {
+                                f2 = 1.1f - (d93.i.getInterpolation(f6 / 100.0f) * 0.1f);
+                            } else {
+                                f2 = 1.0f;
+                            }
+                        }
+                    } else {
+                        f2 = 0.0f;
+                    }
+                    if (childAt instanceof k42) {
+                        ((k42) childAt).a.setAttachScale(f2);
+                    }
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                h42 h42Var = (h42) obj;
+                return Float.valueOf(this.c.l1);
+            default:
+                t42 t42Var = (t42) obj;
+                return Float.valueOf(0.0f);
+        }
     }
 }

@@ -1,17 +1,23 @@
 package defpackage;
-public final class n2f implements k68 {
-    public static final n2f a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class n2f extends BitmapDrawable {
+    public final List a;
+
+    public n2f(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
         }
-        throw new ClassCastException();
+        if (list != null && !list.isEmpty()) {
+            return new n2f(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

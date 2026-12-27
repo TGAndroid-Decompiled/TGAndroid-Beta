@@ -1,8 +1,60 @@
 package defpackage;
-public final class wj5 implements nm5 {
-    public final ul5 a;
 
-    public wj5(ul5 ul5Var) {
-        this.a = ul5Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Build;
+import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
+public final class wj5 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final pl5 e;
+
+    public wj5(pl5 pl5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.e = pl5Var;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        pl5 pl5Var = this.e;
+        xj5 xj5Var = pl5Var.x1;
+        float y = xj5Var.getY() + xj5Var.getMeasuredHeight();
+        bg4 bg4Var = pl5Var.p5;
+        RectF rectF = this.a;
+        rectF.set(0.0f, y - bg4Var.f, getMeasuredWidth(), getMeasuredHeight());
+        RectF rectF2 = this.b;
+        rectF2.set(0.0f, xj5Var.getY() + xj5Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        float y2 = xj5Var.getY() + xj5Var.getMeasuredHeight();
+        RectF rectF3 = this.c;
+        rectF3.set(0.0f, (xj5Var.getY() + xj5Var.getMeasuredHeight()) - bg4Var.f, getMeasuredWidth(), y2);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.d;
+        if (i >= 29 && pl5Var.F4 != null && canvas.isHardwareAccelerated()) {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF, paint);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(-getX(), -getY());
+            float f = pl5Var.G4;
+            canvas.scale(f, f);
+            canvas.drawRenderNode(pl5Var.F4);
+            canvas.restore();
+            paint.setColor(234881023);
+            canvas.drawRect(rectF2, paint);
+        } else {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF3, paint);
+            paint.setColor(gr2.l(234881023, -14933463));
+            canvas.drawRect(rectF2, paint);
+        }
+        super.dispatchDraw(canvas);
     }
 }

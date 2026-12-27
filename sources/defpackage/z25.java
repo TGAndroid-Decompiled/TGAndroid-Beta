@@ -1,59 +1,47 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class z25 implements Runnable {
-    public final byte a;
-    public final a35 b;
-    public final c35 c;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+public final class z25 extends View {
+    public int a;
+    public final c35 b;
 
-    public z25(a35 a35Var, c35 c35Var, byte b) {
-        this.a = b;
-        this.b = a35Var;
-        this.c = c35Var;
+    public z25(c35 c35Var, Context context) {
+        super(context);
+        this.b = c35Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        c35 c35Var = this.c;
-        a35 a35Var = this.b;
-        switch (b) {
-            case 0:
-                ew ewVar = a35Var.c.d;
-                ewVar.getClass();
-                int U = RecyclerView.U(c35Var);
-                if (U != -1) {
-                    in9 in9Var = ewVar.X0;
-                    if (in9Var != null) {
-                        in9Var.d(U, c35Var);
-                        return;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        c35 c35Var = this.b;
+        p52 p52Var = c35Var.e;
+        ArrayList arrayList = c35Var.f0;
+        int size = View.MeasureSpec.getSize(i);
+        int i5 = this.a;
+        if (i5 == -1) {
+            if (c35Var.i0 == c35.p0) {
+                i3 = arrayList.size();
+            } else {
+                List list = c35Var.j0;
+                if (list != null) {
+                    int size2 = list.size() + (c35Var.g0 ? 1 : 0);
+                    if (c35Var.h0) {
+                        i4 = arrayList.size();
+                    } else {
+                        i4 = 0;
                     }
-                    jn9 jn9Var = ewVar.Y0;
-                    if (jn9Var != null) {
-                        jn9Var.f(0.0f, 0.0f, U, c35Var);
-                        return;
-                    }
-                    return;
+                    i3 = i4 + size2;
+                } else {
+                    i3 = 0;
                 }
-                return;
-            default:
-                ew ewVar2 = a35Var.c.d;
-                ewVar2.getClass();
-                int U2 = RecyclerView.U(c35Var);
-                if (U2 != -1) {
-                    kn9 kn9Var = ewVar2.Z0;
-                    if (kn9Var != null) {
-                        kn9Var.d(U2, c35Var);
-                        return;
-                    }
-                    ln9 ln9Var = ewVar2.a1;
-                    if (ln9Var != null) {
-                        ln9Var.mo10f(0.0f, 0.0f, U2, c35Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            setMeasuredDimension(size, Math.max(0, (an.q.y - an.M(62.0f)) - (((int) (((int) (size / p52Var.J)) * c35Var.S)) * ((int) Math.ceil(i3 / p52Var.J)))));
+            return;
         }
+        setMeasuredDimension(size, i5);
     }
 }

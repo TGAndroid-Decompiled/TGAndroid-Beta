@@ -1,41 +1,53 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class rf implements DialogInterface.OnDismissListener {
+import android.app.Activity;
+import android.content.Context;
+public final class rf implements Runnable {
     public final byte a;
-    public final Runnable b;
+    public final df b;
+    public final Context c;
 
-    public rf(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public rf(df dfVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = dfVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.b;
+        df dfVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+                if (dfVar != null) {
+                    dfVar.dismiss();
                 }
+                g31.u(context, qo6.M0(2131752838, null));
                 return;
             case 1:
-                runnable.run();
-                return;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                runnable.run();
+                if (dfVar != null) {
+                    dfVar.dismiss();
+                }
+                g31.u(context, qo6.M0(2131752838, null));
                 return;
             default:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+                if (!((Activity) context).isFinishing()) {
+                    try {
+                        dfVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        return;
+                    }
                 }
                 return;
         }
+    }
+
+    public rf(df dfVar, Context context, byte b) {
+        this.a = b;
+        this.b = dfVar;
+        this.c = context;
     }
 }

@@ -1,67 +1,44 @@
 package defpackage;
-public final class kaf extends jte {
-    private static final kaf zzb;
-    private int zzd;
-    private int zze;
-    private int zzg;
-    private int zzi;
-    private String zzf = "";
-    private String zzh = "";
+public final class kaf {
+    public static final kaf a;
+    public static final kaf b;
+    public static final kaf c;
+    public static final kaf d;
+    public static final kaf e;
+    public static final kaf f;
+    public static final kaf h;
+    public static final kaf n;
+    public static final kaf r;
+    public static final kaf[] s;
 
     static {
-        kaf kafVar = new kaf();
-        zzb = kafVar;
-        jte.k(kaf.class, kafVar);
+        ?? r0 = new Enum("INT", 0);
+        a = r0;
+        ?? r1 = new Enum("LONG", 1);
+        b = r1;
+        ?? r3 = new Enum("FLOAT", 2);
+        c = r3;
+        ?? r5 = new Enum("DOUBLE", 3);
+        d = r5;
+        ?? r7 = new Enum("BOOLEAN", 4);
+        e = r7;
+        ?? r9 = new Enum("STRING", 5);
+        f = r9;
+        k81 k81Var = k81.c;
+        ?? r11 = new Enum("BYTE_STRING", 6);
+        h = r11;
+        ?? r13 = new Enum("ENUM", 7);
+        n = r13;
+        ?? r15 = new Enum("MESSAGE", 8);
+        r = r15;
+        s = new kaf[]{r0, r1, r3, r5, r7, r9, r11, r13, r15};
     }
 
-    public static void n(kaf kafVar, String str) {
-        kafVar.zzd |= 8;
-        kafVar.zzh = str;
+    public static kaf valueOf(String str) {
+        return (kaf) Enum.valueOf(kaf.class, str);
     }
 
-    public static void o(kaf kafVar, String str) {
-        str.getClass();
-        kafVar.zzd |= 2;
-        kafVar.zzf = str;
-    }
-
-    public static void p(kaf kafVar, int i) {
-        kafVar.zzd |= 16;
-        kafVar.zzi = i;
-    }
-
-    public static void q(kaf kafVar, int i) {
-        kafVar.zzg = u9e.c(i);
-        kafVar.zzd |= 4;
-    }
-
-    public static void r(kaf kafVar, int i) {
-        kafVar.zzd |= 1;
-        kafVar.zze = i;
-    }
-
-    public static r9f s() {
-        return (r9f) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
-                }
-                return new kaf();
-            }
-            return new a2f(zzb, "\u0004\u0005\u0000\u0001\u0001\u0007\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", fie.d, "zzh", "zzi"});
-        }
-        return (byte) 1;
+    public static kaf[] values() {
+        return (kaf[]) s.clone();
     }
 }

@@ -1,39 +1,72 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_help_acceptTermsOfService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class q3c extends FrameLayout {
-    public tj6 a;
-    public p3c b;
-    public TLRPC.TL_help_termsOfService c;
-    public ScrollView d;
-    public int e;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class q3c extends TLObject {
+    public boolean emojify;
+    private int flags;
+    public boolean proofread;
+    public String to_lang;
+    public TL_aicompose.InputAiComposeTone tone;
 
-    public final void a() {
-        p3c p3cVar = this.b;
-        int i = this.e;
-        te6 te6Var = (te6) p3cVar;
-        te6Var.getClass();
-        yuc.h(i).d0 = null;
-        yuc.h(i).u(false);
-        LaunchActivity launchActivity = te6Var.a;
-        ArrayList arrayList = launchActivity.h0;
-        if (!arrayList.isEmpty()) {
-            ((e) y50.g(1, arrayList)).onResume();
+    public static q3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-1474231824 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        launchActivity.E0.animate().alpha(0.0f).setDuration(150L).setInterpolator(cn.G).withEndAction(new q46(te6Var, (byte) 8)).start();
-        TLMethod_help_acceptTermsOfService tLMethod_help_acceptTermsOfService = new TLMethod_help_acceptTermsOfService();
-        tLMethod_help_acceptTermsOfService.id = this.c.id;
-        ConnectionsManager.getInstance(this.e).sendRequest(tLMethod_help_acceptTermsOfService, new jj2((byte) 0));
+        return (q3c) TLObject.TLdeserialize("inputAiComposeStyle", tLObject, inputSerializedData, i, z);
     }
 
-    public void setDelegate(p3c p3cVar) {
-        this.b = p3cVar;
+    @Override
+    public final String getName() {
+        return "inputAiComposeStyle";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.emojify = TLObject.hasFlag(readInt32, 4);
+        this.proofread = TLObject.hasFlag(this.flags, 8);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.tone = TL_aicompose.InputAiComposeTone.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.to_lang = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-1474231824);
+        int flag = TLObject.setFlag(this.flags, 4, this.emojify);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.proofread);
+        this.flags = flag2;
+        boolean z2 = false;
+        if (this.tone != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 1, z);
+        this.flags = flag3;
+        if (this.to_lang != null) {
+            z2 = true;
+        }
+        int flag4 = TLObject.setFlag(flag3, 2, z2);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.tone.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.to_lang);
+        }
     }
 }

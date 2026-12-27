@@ -1,20 +1,41 @@
 package defpackage;
-public final class cmf implements k68 {
-    public static final cmf a = new Object();
-    public static final hj4 b = new hj4("inferenceCommonLogEvent", y50.o(u9e.h(o9e.class, new j7e(1))));
-    public static final hj4 c = new hj4("imageInfo", y50.o(u9e.h(o9e.class, new j7e(2))));
-    public static final hj4 d = new hj4("subjectSegmenterOptions", y50.o(u9e.h(o9e.class, new j7e(3))));
-    public static final hj4 e = new hj4("subjectInfos", y50.o(u9e.h(o9e.class, new j7e(4))));
-    public static final hj4 f = new hj4("qualityScores", y50.o(u9e.h(o9e.class, new j7e(5))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class cmf extends c4 {
+    public static final Parcelable.Creator<cmf> CREATOR = new klf((byte) 6);
+    public final nlf a;
+    public final nlf b;
+
+    public cmf(nlf nlfVar, nlf nlfVar2) {
+        this.a = nlfVar;
+        this.b = nlfVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof cmf)) {
+            return false;
+        }
+        cmf cmfVar = (cmf) obj;
+        if (pg1.d(this.a, cmfVar.a) && pg1.d(this.b, cmfVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        m2g m2gVar = (m2g) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, m2gVar.a);
-        l68Var.a(c, m2gVar.b);
-        l68Var.a(d, m2gVar.c);
-        l68Var.a(e, m2gVar.d);
-        l68Var.a(f, m2gVar.e);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 2, this.a, i);
+        g6h.k(parcel, 3, this.b, i);
+        g6h.s(parcel, r);
     }
 }

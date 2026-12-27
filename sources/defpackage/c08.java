@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class c08 extends ap4 {
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class c08 implements RequestDelegate {
+    public final byte a;
+    public final y08 b;
+
+    public c08(y08 y08Var, byte b) {
+        this.a = b;
+        this.b = y08Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        vo4 vo4Var;
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (cn.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getTabsCount(); i5++) {
-            if (i5 >= 0 && i5 < getTabsCount()) {
-                vo4Var = (vo4) this.h.get(i5);
-            } else {
-                vo4Var = null;
-            }
-            i4 = hd9.v(24.0f, vo4Var.a(false), i4);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        y08 y08Var = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new vq7(y08Var, tLObject, (byte) 22));
+                return;
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    y08Var.getMessagesController().f4((TLRPC.Updates) tLObject, false);
+                    return;
+                } else {
+                    y08Var.getClass();
+                    return;
+                }
         }
-        if (getTabsCount() > 0) {
-            i3 = Math.round((i4 * 0.25f) / getTabsCount());
-        }
-        setExtraTabWidth(i3);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

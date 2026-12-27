@@ -1,65 +1,54 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class ta3 implements Comparable, Serializable {
-    public final Comparable a;
+import android.util.SparseIntArray;
+public final class ta3 extends ua3 {
+    public final byte g;
 
-    public ta3(Comparable comparable) {
-        this.a = comparable;
+    public ta3() {
+        this.g = (byte) 0;
+        this.b.put(ord.X5, -14537933);
+        this.b.put(ord.b5, -14537933);
+        this.b.put(ord.U6, -13616313);
+        this.b.put(ord.Y6, -14142917);
+        this.b.put(ord.Z6, -8090220);
+        this.b.put(ord.Li, -14142917);
+        this.b.put(ord.A8, -13616313);
+        this.b.put(ord.B8, -14733761);
+        this.b.put(ord.z8, -1);
+        this.b.put(ord.y8, -1);
+        this.b.put(ord.oj, -231982259);
+        this.b.put(ord.p6, -11683585);
+        this.b.put(ord.o6, -10637330);
+        this.b.put(ord.Q6, -12692893);
+        this.b.put(ord.c7, -15033089);
     }
 
     @Override
-    public int compareTo(ta3 ta3Var) {
-        if (ta3Var == ra3.d) {
-            return 1;
+    public final void k() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
+        switch (b) {
+            case 1:
+                sparseIntArray.put(ord.X6, 352321535);
+                return;
+            case 2:
+                sparseIntArray.append(ord.b5, -14671840);
+                return;
+            case 3:
+                int i = ord.U6;
+                int i2 = ord.b5;
+                sparseIntArray.put(i, h(i2));
+                sparseIntArray.put(ord.X6, -15264235);
+                sparseIntArray.put(ord.Ie, ord.q1(0.45f, -1));
+                sparseIntArray.put(ord.c5, 352321535);
+                sparseIntArray.put(ord.tf, h(i2));
+                return;
+            default:
+                return;
         }
-        if (ta3Var == ra3.c) {
-            return -1;
-        }
-        Comparable comparable = ta3Var.a;
-        int i = gj9.c;
-        int compareTo = this.a.compareTo(comparable);
-        if (compareTo != 0) {
-            return compareTo;
-        }
-        return Boolean.compare(this instanceof sa3, ta3Var instanceof sa3);
     }
 
-    public void b(StringBuilder sb) {
-        sb.append('(');
-        sb.append(this.a);
-    }
-
-    public void c(StringBuilder sb) {
-        sb.append(this.a);
-        sb.append(']');
-    }
-
-    public Comparable d() {
-        return this.a;
-    }
-
-    public boolean e(Comparable comparable) {
-        int i = gj9.c;
-        if (this.a.compareTo(comparable) < 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ta3) {
-            try {
-                if (compareTo((ta3) obj) == 0) {
-                    return true;
-                }
-            } catch (ClassCastException unused) {
-            }
-        }
-        return false;
-    }
-
-    public int hashCode() {
-        return ~this.a.hashCode();
+    public ta3(byte b) {
+        this.g = b;
     }
 }

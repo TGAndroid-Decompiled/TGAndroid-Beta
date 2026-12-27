@@ -1,8 +1,3 @@
 package defpackage;
-
-import java.util.Comparator;
-public abstract class tce implements Comparator {
-    public tce a() {
-        return new sde(this);
-    }
+public final class tce extends hc3 {
 }

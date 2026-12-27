@@ -1,116 +1,88 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class gh3 extends maf implements Map {
-    public final Map b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class gh3 extends AnimatorListenerAdapter {
+    public final byte a = 1;
+    public final pp9 b;
+    public final View c;
+    public final ViewPropertyAnimator d;
+    public final lh3 e;
 
-    public gh3(Map map) {
-        this.b = map;
+    public gh3(lh3 lh3Var, pp9 pp9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = lh3Var;
+        this.b = pp9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
     @Override
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        if (obj != null && this.b.containsKey(obj)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean containsValue(Object obj) {
-        nmc nmcVar = new nmc(entrySet().iterator());
-        if (obj == null) {
-            while (nmcVar.hasNext()) {
-                if (nmcVar.next() == null) {
-                    return true;
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (this.e.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                    return;
                 }
-            }
-            return false;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        while (nmcVar.hasNext()) {
-            if (obj.equals(nmcVar.next())) {
-                return true;
-            }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pp9 pp9Var = this.b;
+        lh3 lh3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                View view = this.c;
+                view.setAlpha(1.0f);
+                if (lh3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                lh3Var.Q();
+                lh3Var.d(pp9Var);
+                lh3Var.A.remove(pp9Var);
+                lh3Var.G();
+                return;
+            default:
+                viewPropertyAnimator.setListener(null);
+                lh3Var.M();
+                lh3Var.u(pp9Var);
+                lh3Var.y.remove(pp9Var);
+                lh3Var.G();
+                return;
         }
-        return false;
     }
 
     @Override
-    public final Object d() {
-        return this.b;
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
     }
 
-    @Override
-    public final Set entrySet() {
-        return amf.b(this.b.entrySet(), new t20((byte) 1));
+    public gh3(lh3 lh3Var, pp9 pp9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = lh3Var;
+        this.b = pp9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != null && cgf.b(this, obj)) {
-            return true;
-        }
-        return false;
+    private final void a(Animator animator) {
     }
 
-    @Override
-    public final Object get(Object obj) {
-        if (obj == null) {
-            return null;
-        }
-        return (List) this.b.get(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return amf.c(entrySet());
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        Map map = this.b;
-        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Set keySet() {
-        return amf.b(this.b.keySet(), new t20((byte) 2));
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        return this.b.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        this.b.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        return this.b.remove(obj);
-    }
-
-    @Override
-    public final int size() {
-        Map map = this.b;
-        return map.size() - (map.containsKey(null) ? 1 : 0);
-    }
-
-    @Override
-    public final Collection values() {
-        return this.b.values();
+    private final void b(Animator animator) {
     }
 }

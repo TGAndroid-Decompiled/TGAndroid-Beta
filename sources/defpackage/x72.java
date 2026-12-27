@@ -1,31 +1,51 @@
 package defpackage;
-public final class x72 implements Runnable {
-    public final byte a;
-    public final f82 b;
-    public final ew5 c;
 
-    public x72(f82 f82Var, ew5 ew5Var, byte b) {
-        this.a = b;
-        this.b = f82Var;
-        this.c = ew5Var;
+import android.content.Context;
+import android.widget.TextView;
+public final class x72 extends zp6 {
+    public final byte H = 0;
+    public final a38 I;
+
+    public x72(xp6 xp6Var, Context context, krd krdVar, boolean z) {
+        super(krdVar, context, false, z);
+        this.I = xp6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ew5 ew5Var = this.c;
-        f82 f82Var = this.b;
+    public final void f() {
+        byte b = this.H;
+        a38 a38Var = this.I;
         switch (b) {
             case 0:
-                try {
-                    ((pq2) ew5Var).x();
-                } catch (Exception unused) {
+                a82 a82Var = (a82) a38Var;
+                x72 x72Var = a82Var.l0;
+                u4b u4bVar = a82Var.Q;
+                if (u4bVar != null) {
+                    u4bVar.setShowSearchProgress(x72Var.w);
                 }
-                cn.g3(new x72(f82Var, ew5Var, (byte) 1));
+                TextView textView = a82Var.P;
+                if (textView != null) {
+                    textView.setText(qo6.a0(null, null, 2131747734, x72Var.h));
+                }
+                super.f();
                 return;
             default:
-                f82Var.i0(ew5Var);
+                xp6 xp6Var = (xp6) a38Var;
+                u4b u4bVar2 = xp6Var.r;
+                if (u4bVar2 != null) {
+                    u4bVar2.setShowSearchProgress(xp6Var.W.w);
+                }
+                TextView textView2 = xp6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(qo6.a0(null, null, 2131747734, xp6Var.W.h));
+                }
+                super.f();
                 return;
         }
+    }
+
+    public x72(a82 a82Var, Context context, krd krdVar, boolean z) {
+        super(krdVar, context, z, false);
+        this.I = a82Var;
     }
 }

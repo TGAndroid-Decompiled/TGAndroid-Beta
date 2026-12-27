@@ -1,27 +1,14 @@
 package defpackage;
 public final class e6a {
     public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+    public final int b;
+    public final int c;
+    public final byte d;
 
-    public e6a(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+    public e6a(int i, int i2, int i3, int i4) {
         this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-    }
-
-    public final boolean a() {
-        if (this.a == 3 && !this.f) {
-            return true;
-        }
-        return false;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

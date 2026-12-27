@@ -1,659 +1,184 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
 import android.os.SystemClock;
-import android.view.Display;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.OverScroller;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class e8a extends FrameLayout {
-    public float H;
-    public int I;
-    public boolean J;
-    public boolean K;
-    public int L;
-    public float M;
-    public final Paint N;
-    public boolean O;
-    public float P;
-    public float Q;
-    public boolean R;
-    public final f8a S;
-    public final Paint a;
-    public final Paint b;
-    public BlurMaskFilter c;
-    public final RectF d;
-    public final Rect e;
-    public final Point f;
-    public final int h;
-    public VelocityTracker n;
-    public final OverScroller r;
-    public final d8a s;
-    public final int w;
-    public final int x;
-    public float y;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class e8a extends ym6 {
+    public static final ArrayList c0 = new ArrayList();
+    public static final ArrayList d0 = new ArrayList();
+    public l9a R;
+    public boolean S;
+    public z7a T;
+    public long U;
+    public long V;
+    public long W;
+    public k9a X;
+    public d8a Y;
+    public volatile int Z;
+    public volatile int a0;
+    public an6 b0;
 
-    public e8a(f8a f8aVar, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.S = f8aVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = new RectF();
-        this.e = new Rect();
-        this.f = new Point();
-        this.s = new d8a(this, (byte) 1);
-        this.N = new Paint(1);
-        setWillNotDraw(false);
-        paint.setColor(-14933463);
-        this.h = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
-        this.r = new OverScroller(launchActivity);
-        this.w = ViewConfiguration.get(launchActivity).getScaledMinimumFlingVelocity();
-        this.x = ViewConfiguration.get(launchActivity).getScaledMaximumFlingVelocity();
-    }
-
-    public final void a(float f, long j, m7a m7aVar) {
-        float max = Math.max(-f(), f);
-        b();
-        f8a f8aVar = this.S;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f8aVar.l0 + f8aVar.m0, max);
-        f8aVar.n0 = ofFloat;
-        ofFloat.setDuration(j);
-        f8aVar.n0.setInterpolator(k93.h);
-        f8aVar.n0.addUpdateListener(new j69(this, (byte) 21));
-        f8aVar.n0.addListener(new qy(this, m7aVar, (byte) 10));
-        f8aVar.n0.start();
-    }
-
-    public final void b() {
-        f8a f8aVar = this.S;
-        h8b h8bVar = f8aVar.o0;
-        if (h8bVar != null) {
-            f8aVar.o0 = null;
-            h8bVar.d();
-        }
-        OverScroller overScroller = this.r;
-        if (!overScroller.isFinished()) {
-            overScroller.abortAnimation();
-            removeCallbacks(this.s);
-        }
-        ValueAnimator valueAnimator = f8aVar.n0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            f8aVar.n0 = null;
-        }
-    }
-
-    public final int c(MotionEvent motionEvent) {
-        f8a f8aVar = this.S;
-        if (f8aVar.W && motionEvent.getPointerCount() >= 2) {
-            return 3;
-        }
-        float rawY = motionEvent.getRawY() - this.H;
-        if (Math.abs(rawY) > this.h && Math.abs(rawY) > Math.abs(motionEvent.getX() - this.y)) {
-            if (f8aVar.W) {
-                return 2;
+    public static void I(k9a k9aVar, Runnable runnable) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = c0;
+            if (i >= arrayList3.size()) {
+                break;
             }
-            return 1;
-        }
-        return 0;
-    }
-
-    public final void d(Canvas canvas) {
-        f8a f8aVar = this.S;
-        float f = f8aVar.X;
-        if (f < 1.0f) {
-            float g = g();
-            float min = Math.min(1.0f, g / Math.max(1, f8aVar.U.b)) * f8aVar.j0;
-            RectF rectF = this.d;
-            rectF.set(0.0f, g, getWidth(), getHeight() + f8aVar.j0);
-            canvas.drawRoundRect(rectF, min, min, this.a);
-            if ((f8aVar.C0 != 0 || f8aVar.D0 != 0) && Build.VERSION.SDK_INT >= 28) {
-                float f2 = f8aVar.m0 * 0.5f;
-                Rect rect = this.e;
-                rectF.set(rect.left, rect.top + f2, rect.right, rect.bottom + f2);
-                BlurMaskFilter blurMaskFilter = this.c;
-                Paint paint = this.b;
-                if (blurMaskFilter == null) {
-                    BlurMaskFilter blurMaskFilter2 = new BlurMaskFilter(cn.M(36.0f), BlurMaskFilter.Blur.NORMAL);
-                    this.c = blurMaskFilter2;
-                    paint.setMaskFilter(blurMaskFilter2);
-                }
-                paint.setShader(new LinearGradient(0.0f, rectF.top, 0.0f, rectF.bottom, f8aVar.C0 | (-16777216), f8aVar.D0 | (-16777216), Shader.TileMode.CLAMP));
-                paint.setAlpha((int) ((1.0f - f) * (Color.alpha(f8aVar.C0) / 255.0f) * 176.0f));
-                canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), paint);
+            e8a e8aVar = (e8a) arrayList3.get(i);
+            if (e8aVar.X == k9aVar) {
+                e8aVar.Y = new d8a(e8aVar, k9aVar);
             }
-        }
-        if (f > 0.0f) {
-            canvas.drawColor(mr2.p(-16777216, (int) (f * 255.0f)));
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        c8a c8aVar;
-        f8a f8aVar = this.S;
-        e8a e8aVar = f8aVar.f;
-        if (Build.VERSION.SDK_INT >= 31 && (c8aVar = f8aVar.s) != null && e8aVar != null) {
-            c8aVar.a(e8aVar.getWidth(), e8aVar.getHeight());
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e() {
-        float f;
-        boolean z = false;
-        this.I = 0;
-        f8a f8aVar = this.S;
-        TextureView textureView = f8aVar.n;
-        int height = textureView.getHeight();
-        if (f8aVar.g() && height > 0 && f8aVar.f0 > f8aVar.e0) {
-            float scaleX = textureView.getScaleX();
-            float f2 = height;
-            float f3 = f2 * scaleX;
-            if (Math.abs(f3 - f8aVar.f0) < Math.abs(f3 - f8aVar.e0)) {
-                z = true;
+            l9a l9aVar = e8aVar.R;
+            if (l9aVar != null) {
+                arrayList.add(l9aVar);
+                arrayList2.add(e8aVar.Y);
             }
-            if (z) {
-                f = f8aVar.f0;
-            } else {
-                f = f8aVar.e0;
-            }
-            float f4 = f / f2;
-            float width = textureView.getWidth() / 2.0f;
-            float f5 = f2 / 2.0f;
-            float f6 = 1.0f - scaleX;
-            textureView.setTranslationX(((textureView.getPivotX() - width) * f6) + textureView.getTranslationX());
-            textureView.setTranslationY(((textureView.getPivotY() - f5) * f6) + textureView.getTranslationY());
-            textureView.setPivotX(width);
-            textureView.setPivotY(f5);
-            ValueAnimator valueAnimator = f8aVar.b0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                f8aVar.b0 = null;
-            }
-            f8aVar.Z = z;
-            textureView.animate().scaleX(f4).scaleY(f4).translationX(0.0f).translationY(0.0f).setDuration(220L).setInterpolator(k93.f).withEndAction(new mj8((byte) 7, this, z)).start();
-            f8aVar.j();
-            return;
+            i++;
         }
-        textureView.animate().scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).setDuration(220L).setInterpolator(k93.f).start();
-        f8aVar.j();
-    }
-
-    public final float f() {
-        return Math.max(1, this.S.h0);
-    }
-
-    public final int g() {
-        f8a f8aVar = this.S;
-        return Math.max(0, Math.round(Math.min(0.0f, f8aVar.l0) + f8aVar.h0));
-    }
-
-    public final boolean h(float f) {
-        if (!this.S.W && f < g()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void i() {
-        float f;
-        this.I = 0;
-        f8a f8aVar = this.S;
-        float f2 = 0.0f;
-        f8aVar.m0 = 0.0f;
-        f8aVar.I.setTranslationY(0.0f);
-        FrameLayout frameLayout = f8aVar.h;
-        frameLayout.animate().cancel();
-        frameLayout.setTranslationY(0.0f);
-        TextureView textureView = f8aVar.n;
-        textureView.animate().cancel();
-        textureView.setScaleX(1.0f);
-        textureView.setScaleY(1.0f);
-        textureView.setTranslationX(0.0f);
-        textureView.setTranslationY(0.0f);
-        this.O = false;
-        if (f8aVar.b0 == null) {
-            float f3 = f8aVar.a0;
-            boolean z = f8aVar.Z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            if (f3 != f) {
-                if (z) {
-                    f2 = 1.0f;
-                }
-                f8aVar.a0 = f2;
-                requestLayout();
-            }
-        }
-    }
-
-    public final void j(float f) {
-        float max = Math.max(-f(), f);
-        f8a f8aVar = this.S;
-        float f2 = f8aVar.l0;
-        if (f2 != max) {
-            float max2 = Math.max(0.0f, Math.min(1.0f, (-f2) / f()));
-            f8aVar.l0 = max;
-            setTranslationY(Math.max(0.0f, max));
-            f8aVar.u();
-            if (max2 != Math.max(0.0f, Math.min(1.0f, (-f8aVar.l0) / f()))) {
-                requestLayout();
-                invalidate();
-                f8aVar.t();
-            }
-        }
-    }
-
-    public final void k(float f) {
-        float f2 = -f();
-        float min = Math.min(0.0f, f - f2);
-        j(Math.max(f2, f));
-        f8a f8aVar = this.S;
-        if (f8aVar.m0 != min) {
-            f8aVar.m0 = min;
-            if (!f8aVar.W) {
-                float f3 = min * 0.5f;
-                f8aVar.I.setTranslationY(f3);
-                f8aVar.h.setTranslationY(f3);
-                invalidate();
-            }
-        }
-    }
-
-    public final void l(float f, float f2, float f3) {
-        b();
-        f8a f8aVar = this.S;
-        h8b h8bVar = new h8b(new rt4(f8aVar.l0 + f8aVar.m0));
-        h8bVar.m = bs1.k(f, f3, 1.0f);
-        h8bVar.a = f2;
-        h8bVar.f(1.0f);
-        h8bVar.b(new a40(this, (byte) 14));
-        h8bVar.a(new o52(this, f, (byte) 1));
-        f8aVar.o0 = h8bVar;
-        h8bVar.h();
-    }
-
-    public final void m(int i, MotionEvent motionEvent) {
-        f8a f8aVar = this.S;
-        FrameLayout frameLayout = f8aVar.h;
-        TextureView textureView = f8aVar.n;
-        this.I = i;
-        if (i == 1) {
-            b();
-            this.H = motionEvent.getRawY() - (f8aVar.l0 + f8aVar.m0);
-            VelocityTracker velocityTracker = this.n;
-            if (velocityTracker == null) {
-                velocityTracker = VelocityTracker.obtain();
-                this.n = velocityTracker;
-            }
-            velocityTracker.clear();
-        } else if (i == 2) {
-            this.H = motionEvent.getRawY();
-        } else if (i == 3) {
-            this.M = Math.max(1.0f, (float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0)));
-            this.P = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
-            this.Q = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
-            textureView.animate().cancel();
-            textureView.setPivotX((this.P - frameLayout.getLeft()) - textureView.getLeft());
-            textureView.setPivotY((this.Q - frameLayout.getTop()) - textureView.getTop());
-            frameLayout.setTranslationY(0.0f);
-            cn.r(f8aVar.t0);
-        }
-    }
-
-    @Override
-    public final void onDescendantInvalidated(View view, View view2) {
-        c8a c8aVar;
-        super.onDescendantInvalidated(view, view2);
-        f8a f8aVar = this.S;
-        if (view2 == f8aVar.n) {
-            if (f8aVar.I0 >= 0) {
-                float min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - f8aVar.I0)) / 600.0f);
-                float cos = ((float) (Math.cos((min + 1.0f) * 3.141592653589793d) / 2.0d)) + 0.5f;
-                f8aVar.C0 = mr2.f(cos, f8aVar.E0, f8aVar.G0);
-                f8aVar.D0 = mr2.f(cos, f8aVar.F0, f8aVar.H0);
-                if (min >= 1.0f) {
-                    f8aVar.I0 = -1L;
-                }
-                invalidate();
-            }
-            e8a e8aVar = f8aVar.f;
-            if (Build.VERSION.SDK_INT >= 31 && (c8aVar = f8aVar.s) != null && e8aVar != null) {
-                c8aVar.a(e8aVar.getWidth(), e8aVar.getHeight());
-            }
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        d(canvas);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        int c;
-        f8a f8aVar = this.S;
-        if (!f8aVar.M0 && !f8aVar.N.L && f8aVar.Y == null) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked != 0) {
-                if ((actionMasked == 2 || actionMasked == 5) && this.I == 0 && (c = c(motionEvent)) != 0) {
-                    m(c, motionEvent);
-                    return true;
-                }
-            } else {
-                this.y = motionEvent.getX();
-                this.H = motionEvent.getRawY();
-                this.I = 0;
-                this.J = h(motionEvent.getY());
-                if (!this.r.isFinished()) {
-                    b();
-                    m(1, motionEvent);
-                    return true;
-                } else if (this.J) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        f8a f8aVar = this.S;
-        LinearLayout linearLayout = f8aVar.J;
-        v3b v3bVar = f8aVar.I;
-        TextureView textureView = f8aVar.n;
-        UndoView undoView = f8aVar.M;
-        x26 x26Var = f8aVar.U;
-        FrameLayout frameLayout = f8aVar.h;
-        Rect rect = this.e;
-        frameLayout.layout(rect.left, rect.top, rect.right, rect.bottom);
-        if (this.O) {
-            this.O = false;
-            textureView.setScaleX(1.0f);
-            textureView.setScaleY(1.0f);
-        }
-        View view = f8aVar.y;
-        view.layout(0, 0, i5, view.getMeasuredHeight());
-        View view2 = f8aVar.H;
-        view2.layout(0, i6 - view2.getMeasuredHeight(), i5, i6);
-        int i7 = x26Var.a;
-        v3bVar.layout(i7, this.L, v3bVar.getMeasuredWidth() + i7, v3bVar.getMeasuredHeight() + this.L);
-        int M = (i6 - x26Var.d) - cn.M(8.0f);
-        int measuredHeight = M - linearLayout.getMeasuredHeight();
-        linearLayout.layout(i7, measuredHeight, linearLayout.getMeasuredWidth() + i7, M);
-        int M2 = measuredHeight - cn.M(8.0f);
-        undoView.layout(cn.M(8.0f) + i7, M2 - undoView.getMeasuredHeight(), undoView.getMeasuredWidth() + cn.M(8.0f) + i7, M2);
-        f8aVar.N.layout(0, 0, i5, i6);
-        frameLayout.invalidateOutline();
-        if (this.R) {
-            this.R = false;
-            if (f8aVar.W) {
-                setAlpha(0.0f);
-                animate().alpha(1.0f).setDuration(180L).withEndAction(new m7a(f8aVar, (byte) 8)).start();
+        ArrayList arrayList4 = new ArrayList(d0);
+        int size = arrayList4.size() + arrayList.size();
+        if (size == 0) {
+            if (runnable != null) {
+                runnable.run();
                 return;
             }
-            j(getHeight() - f8aVar.h0);
-            a(0.0f, 350L, null);
+            return;
+        }
+        a8a a8aVar = new a8a(new int[]{size}, runnable, (byte) 0);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((l9a) arrayList.get(i2)).l((k9a) arrayList2.get(i2), a8aVar);
+        }
+        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+            l9a l9aVar2 = (l9a) arrayList4.get(i3);
+            l9aVar2.getClass();
+            if (!l9aVar2.b.post(new d9a(l9aVar2, a8aVar, (byte) 1))) {
+                a8aVar.run();
+            }
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int M;
-        int min;
-        int max;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        f8a f8aVar = this.S;
-        FrameLayout frameLayout = f8aVar.h;
-        e4b e4bVar = f8aVar.N;
-        v3b v3bVar = f8aVar.I;
-        Display defaultDisplay = f8aVar.a.getWindowManager().getDefaultDisplay();
-        Point point = this.f;
-        defaultDisplay.getRealSize(point);
-        if (point.x > point.y) {
-            z = true;
+    public final void J() {
+        long min;
+        if (this.w) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.U;
+        if (j == 0) {
+            min = 4000;
         } else {
-            z = false;
+            min = Math.min(j << 1, 60000L);
         }
-        if (f8aVar.V != z || !this.K) {
-            boolean z2 = this.K;
-            f8aVar.V = z;
-            this.K = true;
-            b();
-            i();
-            f8aVar.l0 = 0.0f;
-            setTranslationY(0.0f);
-            setAlpha(1.0f);
-            e4bVar.a(false);
-            if (z2 && !cn.S1() && f8aVar.V == f8aVar.h() && !f8aVar.W) {
-                f8aVar.m(true, false);
+        this.U = min;
+        this.V = min + elapsedRealtime;
+        this.W = elapsedRealtime;
+        n();
+    }
+
+    public final void K() {
+        if (!this.w) {
+            this.S = true;
+            if (this.T == null && !this.I) {
+                long elapsedRealtime = this.V - SystemClock.elapsedRealtime();
+                if (elapsedRealtime > 0) {
+                    mk4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
+                    z7a z7aVar = new z7a(this, (byte) 0);
+                    this.T = z7aVar;
+                    an.i3(z7aVar, elapsedRealtime);
+                    return;
+                }
+                J();
             }
-            if (!f8aVar.g()) {
-                f8aVar.d0 = false;
-                cn.r(f8aVar.c0);
-                f8aVar.l(false, false);
+        }
+    }
+
+    public final void L(k9a k9aVar) {
+        d8a d8aVar;
+        if (this.X != k9aVar) {
+            this.X = k9aVar;
+            if (k9aVar != null) {
+                d8aVar = new d8a(this, k9aVar);
+            } else {
+                d8aVar = null;
             }
-            f8aVar.k(true, false);
-            f8aVar.r();
-            f8aVar.t();
-            invalidate();
-        }
-        x26 x26Var = f8aVar.U;
-        int i3 = x26Var.a;
-        int i4 = x26Var.d;
-        int i5 = x26Var.b;
-        int i6 = (size - i3) - x26Var.c;
-        float f = f8aVar.X;
-        v3bVar.measure(View.MeasureSpec.makeMeasureSpec(i6, 1073741824), 0);
-        f8aVar.J.measure(View.MeasureSpec.makeMeasureSpec(i6, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(92.0f), 1073741824));
-        f8aVar.M.measure(k09.g(16.0f, i6, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
-        e4bVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-        f8aVar.y.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(64.0f) + v3bVar.getMeasuredHeight() + i5, 1073741824));
-        f8aVar.H.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(164.0f) + i4, 1073741824));
-        View backButton = v3bVar.getBackButton();
-        if (backButton != null && backButton.getHeight() > 0) {
-            int left = backButton.getLeft();
-            int height = backButton.getHeight() / 2;
-            int top = left - backButton.getTop();
-            f8aVar.k0 = v3bVar.getMeasuredHeight() - backButton.getBottom();
-            if (f8aVar.i0 != top || f8aVar.j0 != height + left) {
-                f8aVar.i0 = top;
-                f8aVar.j0 = height + left;
-                invalidate();
+            this.Y = d8aVar;
+            l9a l9aVar = this.R;
+            if (l9aVar != null) {
+                l9aVar.l(d8aVar, null);
             }
-        } else if (f8aVar.j0 == 0) {
-            f8aVar.j0 = cn.M(29.0f);
-            post(new d8a(this, (byte) 0));
         }
-        float M2 = i6 - (cn.M(7.0f) << 1);
-        float f2 = f8aVar.w0;
-        float f3 = 1.7777778f;
-        if (f2 <= 0.0f) {
-            f2 = 1.7777778f;
-        }
-        f8aVar.h0 = Math.max(i5, size2 - ((cn.M(8.0f) + (cn.M(92.0f) + (cn.M(16.0f) + (((cn.M(7.0f) + (v3bVar.getMeasuredHeight() + f8aVar.i0)) - f8aVar.k0) + Math.min(Math.round(M2 / f2), (int) (size2 * 0.45f)))))) + i4));
-        f8aVar.g0 = Math.max(g() + f8aVar.i0, i5);
-        this.L = Math.round(cn.Y1(f, max, i5));
-        int M3 = cn.M(7.0f) + x26Var.a;
-        int M4 = (cn.M(7.0f) + (v3bVar.getMeasuredHeight() + f8aVar.g0)) - f8aVar.k0;
-        int round = Math.round(cn.Y1(f, M3, 0));
-        int round2 = Math.round(cn.Y1(f, M4, 0));
-        int round3 = Math.round(cn.Y1(f, M3 + M, size));
-        int round4 = Math.round(cn.Y1(f, M4 + min, size2));
-        Rect rect = this.e;
-        rect.set(round, round2, round3, round4);
-        float f4 = f8aVar.w0;
-        if (f4 > 0.0f) {
-            f3 = f4;
-        }
-        float min2 = Math.min(rect.width() / f3, rect.height());
-        float max2 = Math.max(rect.width() / f3, rect.height());
-        f8aVar.e0 = min2;
-        f8aVar.f0 = max2;
-        float V1 = cn.V1(min2, max2, f8aVar.a0);
-        int round5 = Math.round(V1);
-        int round6 = Math.round(V1 * f3);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) f8aVar.n.getLayoutParams();
-        if (layoutParams.width != round6 || layoutParams.height != round5) {
-            layoutParams.width = round6;
-            layoutParams.height = round5;
-            frameLayout.forceLayout();
-        }
-        frameLayout.measure(View.MeasureSpec.makeMeasureSpec(rect.width(), 1073741824), View.MeasureSpec.makeMeasureSpec(rect.height(), 1073741824));
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        float f;
-        int i;
-        float f2;
-        int c;
-        f8a f8aVar = this.S;
-        FrameLayout frameLayout = f8aVar.h;
-        TextureView textureView = f8aVar.n;
-        if (!f8aVar.M0) {
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked != 0) {
-                if (actionMasked != 1) {
-                    if (actionMasked != 2) {
-                        if (actionMasked != 3) {
-                            if (actionMasked != 5) {
-                                if (actionMasked == 6 && this.I == 3) {
-                                    e();
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                    if (this.I == 0 && !this.J && (c = c(motionEvent)) != 0) {
-                        m(c, motionEvent);
-                    }
-                    int i2 = this.I;
-                    if (i2 == 1) {
-                        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                        obtain.setLocation(motionEvent.getRawX(), motionEvent.getRawY());
-                        this.n.addMovement(obtain);
-                        obtain.recycle();
-                        k(motionEvent.getRawY() - this.H);
-                        return true;
-                    } else if (i2 == 2) {
-                        frameLayout.setTranslationY(motionEvent.getRawY() - this.H);
-                        return true;
-                    } else if (i2 == 3 && motionEvent.getPointerCount() >= 2) {
-                        if (f8aVar.g() && textureView.getHeight() > 0) {
-                            f2 = f8aVar.e0 / textureView.getHeight();
-                        } else {
-                            f2 = 1.0f;
-                        }
-                        float max = Math.max(0.5f * f2, Math.min(f2 * 4.0f, ((float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0))) / this.M));
-                        textureView.setScaleX(max);
-                        textureView.setScaleY(max);
-                        textureView.setTranslationX(((motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f) - this.P);
-                        textureView.setTranslationY(((motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f) - this.Q);
-                    }
-                }
-                if (motionEvent.getActionMasked() == 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                int i3 = this.I;
-                if (i3 == 1) {
-                    this.n.computeCurrentVelocity(1000);
-                    float yVelocity = this.n.getYVelocity();
-                    int height = getHeight() - f8aVar.h0;
-                    if (f8aVar.l0 < 0.0f) {
-                        float f3 = f();
-                        if (z && Math.abs(yVelocity) >= this.w) {
-                            f = Math.max(-i, Math.min(this.x, yVelocity));
-                        } else {
-                            f = 0.0f;
-                        }
-                        if (f8aVar.m0 < 0.0f) {
-                            l(-f3, 0.0f, 380.0f);
-                        } else {
-                            b();
-                            int round = Math.round(f8aVar.l0);
-                            int round2 = Math.round(f);
-                            float f4 = -f3;
-                            int round3 = Math.round(f4);
-                            OverScroller overScroller = this.r;
-                            overScroller.fling(0, round, 0, round2, 0, 0, round3, 0);
-                            if (overScroller.getFinalY() > f4) {
-                                if (f8aVar.h0 + overScroller.getFinalY() < a.getCurrentActionBarHeight() + f8aVar.U.b) {
-                                    overScroller.abortAnimation();
-                                    l(f4, f, 180.0f);
-                                }
-                            }
-                            postOnAnimation(this.s);
-                        }
-                    } else if (z && (yVelocity > cn.M(700.0f) || (f8aVar.l0 > height / 3.0f && yVelocity > (-cn.M(300.0f))))) {
-                        f8aVar.dismiss();
-                    } else {
-                        a(0.0f, 250L, null);
-                    }
-                } else if (i3 == 2) {
-                    if (z && Math.abs(frameLayout.getTranslationY()) > cn.M(120.0f)) {
-                        f8aVar.m(false, true);
-                        f8aVar.a.setRequestedOrientation(-1);
-                    } else {
-                        frameLayout.animate().translationY(0.0f).setDuration(200L).setInterpolator(k93.f).start();
-                    }
-                } else if (i3 == 3) {
-                    e();
-                } else if (z && this.J && h(motionEvent.getY())) {
-                    f8aVar.dismiss();
-                } else if (z && f8aVar.W) {
-                    f8aVar.k(!f8aVar.q0, true);
-                }
-                this.I = 0;
-                return true;
-            }
-            this.y = motionEvent.getX();
-            this.H = motionEvent.getRawY();
-            this.I = 0;
-            this.J = h(motionEvent.getY());
-            return true;
+    public final void a() {
+        l9a l9aVar = this.R;
+        if (l9aVar != null) {
+            l9aVar.b.post(new gv(l9aVar, this.K, (byte) 6));
         }
+    }
+
+    @Override
+    public final void d() {
+        L(null);
+    }
+
+    @Override
+    public final boolean q() {
         return true;
     }
 
     @Override
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        f8a f8aVar = this.S;
-        if (f8aVar.n != null) {
-            f8aVar.v();
+    public final void t() {
+        z7a z7aVar = this.T;
+        if (z7aVar != null) {
+            an.r(z7aVar);
+            this.T = null;
+        }
+        this.S = false;
+        l9a l9aVar = this.R;
+        if (l9aVar != null) {
+            this.R = null;
+            this.Y = null;
+            d0.add(l9aVar);
+            b8a b8aVar = new b8a(l9aVar, (byte) 0);
+            if (!l9aVar.b.post(new d9a(l9aVar, b8aVar, (byte) 1))) {
+                b8aVar.run();
+            }
+        }
+        c0.remove(this);
+    }
+
+    @Override
+    public final void v() {
+        if (this.U != 0 && SystemClock.elapsedRealtime() - this.W >= 60000) {
+            this.U = 0L;
+            this.V = 0L;
+        }
+    }
+
+    @Override
+    public final void w(TLRPC.TL_error tL_error) {
+        an.h3(new wy9(this, tL_error, (byte) 18));
+    }
+
+    @Override
+    public final void x() {
+        K();
+    }
+
+    @Override
+    public final void y(l2c l2cVar, boolean z) {
+        an.h3(new z7a(this, (byte) 1));
+    }
+
+    @Override
+    public final void z(boolean z) {
+        l9a l9aVar = this.R;
+        if (l9aVar != null) {
+            l9aVar.k(z);
         }
     }
 }

@@ -1,67 +1,62 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class l0g extends a3c implements gj0 {
-    public TaskCompletionSource d;
-    public final n8e[] e;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class l0g {
+    public static final lr6 j = new lr6("ConnectivityMonitor", null);
+    public final foh a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final e0g b = new e0g(this);
 
-    public l0g(n8e[] n8eVarArr) {
-        super(null, false, 9004);
-        this.e = n8eVarArr;
+    public l0g(Context context, foh fohVar) {
+        this.a = fohVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
     }
 
-    @Override
-    public final void a(vu9 vu9Var) {
-        p60 p60Var;
-        Status status = (Status) vu9Var;
-        boolean b = status.b();
-        TaskCompletionSource taskCompletionSource = this.d;
-        if (b) {
-            taskCompletionSource.setResult(null);
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d != null && this.e != null) {
+                j.b("a new network is available", new Object[0]);
+                if (this.d.containsKey(network)) {
+                    this.e.remove(network);
+                }
+                this.d.put(network, linkProperties);
+                this.e.add(network);
+                b();
+            }
+        }
+    }
+
+    public final void b() {
+        if (this.a == null) {
             return;
         }
-        String str = status.b;
-        str = (str == null || str.isEmpty()) ? "User Action indexing error, please try again." : "User Action indexing error, please try again.";
-        switch (status.a) {
-            case 17510:
-                p60Var = new p60(str);
-                break;
-            case 17511:
-                p60Var = new p60(str);
-                break;
-            case 17512:
-            default:
-                p60Var = new p60(str);
-                break;
-            case 17513:
-                p60Var = new p60(str);
-                break;
-            case 17514:
-                p60Var = new p60(str);
-                break;
-        }
-        taskCompletionSource.setException(p60Var);
-    }
-
-    @Override
-    public final void c(vb5 vb5Var, TaskCompletionSource taskCompletionSource) {
-        this.d = taskCompletionSource;
-        wwd wwdVar = (wwd) ((uxd) vb5Var).k();
-        pa3 pa3Var = new pa3(this);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        int i = x7e.a;
-        obtain.writeStrongBinder(pa3Var);
-        obtain.writeTypedArray(this.e, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            wwdVar.a.transact(7, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+        synchronized (this.i) {
+            for (Object obj : this.i) {
+                if (obj == null) {
+                    if (!this.a.a.isShutdown()) {
+                        this.a.execute(new mof(this, (byte) 2));
+                    }
+                } else {
+                    throw new ClassCastException();
+                }
+            }
         }
     }
 }

@@ -1,13 +1,27 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class zsf {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, jbe jbeVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(jbeVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(jbeVar) != obj && atomicReferenceFieldUpdater.get(jbeVar) != obj) {
-                return false;
-            }
+    public static final int a = 0;
+
+    static {
+        zsf.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return true;
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(ayb.i(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

@@ -1,93 +1,26 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class yd9 implements RequestTimeDelegate {
-    public final byte a;
-    public final wwa b;
+import java.util.HashMap;
+public abstract class yd9 {
+    public static final ge9 a;
 
-    public yd9(wwa wwaVar, byte b) {
-        this.a = b;
-        this.b = wwaVar;
-    }
-
-    @Override
-    public final void run(final long j) {
-        byte b = this.a;
-        final wwa wwaVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        wwa wwaVar2 = wwaVar;
-                        switch (b2) {
-                            case 0:
-                                wwaVar2.e = SystemClock.elapsedRealtime();
-                                wwaVar2.c = false;
-                                if (j2 == -1) {
-                                    wwaVar2.d = false;
-                                    wwaVar2.b = 0L;
-                                } else {
-                                    wwaVar2.b = j2;
-                                    wwaVar2.d = true;
-                                }
-                                v28.e().k(288, wwaVar2);
-                                return;
-                            default:
-                                wwaVar2.e = SystemClock.elapsedRealtime();
-                                wwaVar2.c = false;
-                                if (j2 == -1) {
-                                    wwaVar2.d = false;
-                                    wwaVar2.b = 0L;
-                                } else {
-                                    wwaVar2.b = j2;
-                                    wwaVar2.d = true;
-                                }
-                                v28.e().k(288, wwaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        wwa wwaVar2 = wwaVar;
-                        switch (b2) {
-                            case 0:
-                                wwaVar2.e = SystemClock.elapsedRealtime();
-                                wwaVar2.c = false;
-                                if (j2 == -1) {
-                                    wwaVar2.d = false;
-                                    wwaVar2.b = 0L;
-                                } else {
-                                    wwaVar2.b = j2;
-                                    wwaVar2.d = true;
-                                }
-                                v28.e().k(288, wwaVar2);
-                                return;
-                            default:
-                                wwaVar2.e = SystemClock.elapsedRealtime();
-                                wwaVar2.c = false;
-                                if (j2 == -1) {
-                                    wwaVar2.d = false;
-                                    wwaVar2.b = 0L;
-                                } else {
-                                    wwaVar2.b = j2;
-                                    wwaVar2.d = true;
-                                }
-                                v28.e().k(288, wwaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(yd9.class, ca0.a);
+        hashMap2.remove(yd9.class);
+        hashMap.put(qn2.class, v90.a);
+        hashMap2.remove(qn2.class);
+        hashMap.put(uvd.class, ea0.a);
+        hashMap2.remove(uvd.class);
+        hashMap.put(ir6.class, y90.a);
+        hashMap2.remove(ir6.class);
+        hashMap.put(gr6.class, x90.a);
+        hashMap2.remove(gr6.class);
+        hashMap.put(qb5.class, w90.a);
+        hashMap2.remove(qb5.class);
+        hashMap.put(mob.class, da0.a);
+        hashMap2.remove(mob.class);
+        a = new ge9(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

@@ -1,51 +1,104 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ActionMode;
-import java.util.ArrayList;
-public final class sx8 extends ay8 {
-    public final vx8 J;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public final class sx8 extends hy8 implements ag4 {
+    public final bp0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    public sx8(vx8 vx8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = vx8Var;
-    }
-
-    @Override
-    public final void j(boolean z) {
-        this.J.d.w0(this, z);
-    }
-
-    @Override
-    public final void k(ay8 ay8Var) {
-        this.J.d.x0(ay8Var);
-    }
-
-    @Override
-    public final boolean m(ArrayList arrayList) {
-        xx8 xx8Var = this.J.d;
-        if (arrayList.isEmpty()) {
-            return false;
+    public sx8(Context context, krd krdVar) {
+        super(krdVar);
+        this.d = new bp0(0, this, d93.h, 320L, false);
+        this.e = new int[]{16842910, 16842919};
+        this.f = w50.e(context, 2131232519);
+        this.h = new TextPaint(ord.J2);
+        int u0 = ord.u0(ord.c6, krdVar);
+        if (this.b != u0) {
+            ord.G1(this.a, u0, false);
+            this.b = u0;
         }
-        g10 g10Var = this.d;
-        g10Var.getText().replace(g10Var.getSelectionStart(), g10Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < xx8Var.n) {
-            for (int length = xx8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = xx8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            xx8Var.w[i] = (CharSequence) arrayList.remove(0);
-            xx8Var.H++;
-            i++;
-        }
-        xx8Var.D0();
-        xx8Var.k0 = (xx8Var.r0 + i) - 1;
-        xx8Var.b.f();
-        return true;
+        b();
+        c();
     }
 
     @Override
-    public final void h(g10 g10Var, ActionMode actionMode) {
+    public final void P(int i, float f, float f2, bg4 bg4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
+    }
+
+    public final void b() {
+        Drawable drawable = this.f;
+        drawable.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        TextPaint textPaint = this.h;
+        textPaint.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        sx3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(an.M(44.0f) + bounds.left, an.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = an.M(22.33f) + rect.left;
+        an.M(27.0f);
+        sx3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - an.M(56.0f);
+        if (this.n != null && this.r == width) {
+            return;
+        }
+        this.r = width;
+        this.n = new StaticLayout(qo6.M0(2131746748, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+    }
+
+    @Override
+    public final void e0(float f, int i) {
     }
 }

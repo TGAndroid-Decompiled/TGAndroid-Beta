@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-public final class dn9 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+public final class dn9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final d99 e;
+    public final qhe f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
+    public dn9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, d99 d99Var, qhe qheVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = d99Var;
+        this.f = qheVar;
+    }
+
+    public final void a() {
+        int i;
+        if (!this.h && !this.i) {
+            this.i = true;
+            ?? tLMethod = new TLMethod();
+            String str = this.g;
+            if (str != null) {
+                i = 10;
+            } else {
+                i = 15;
             }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
-            }
+            tLMethod.limit = i;
+            tLMethod.peer = this.b;
+            tLMethod.id = this.c;
+            tLMethod.option = this.d;
+            tLMethod.offset = str;
+            ConnectionsManager.getInstance(this.a).sendRequestTyped(tLMethod, new oc((byte) 0), new ym9(this, (byte) 1));
         }
-        return false;
     }
 }

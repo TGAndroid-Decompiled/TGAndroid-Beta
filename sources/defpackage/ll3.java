@@ -1,25 +1,32 @@
 package defpackage;
 
-import java.util.TreeMap;
-public final class ll3 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public long d = 0;
-    public int e;
-    public final int f;
-    public final int g;
-    public int[] h;
-    public final TreeMap i;
+import android.animation.ValueAnimator;
+public final class ll3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final vl3 b;
 
-    public ll3(String str, String str2, long j, int i, int i2, int i3, int[] iArr, TreeMap treeMap) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.e = i;
-        this.f = i2;
-        this.g = i3;
-        this.h = iArr;
-        this.i = treeMap;
+    public ll3(vl3 vl3Var, byte b) {
+        this.a = b;
+        this.b = vl3Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vl3 vl3Var = this.b;
+        switch (b) {
+            case 0:
+                vl3Var.Z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vl3Var.invalidate();
+                return;
+            case 1:
+                vl3Var.a4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vl3Var.invalidate();
+                return;
+            default:
+                vl3Var.C4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vl3Var.invalidate();
+                return;
+        }
     }
 }

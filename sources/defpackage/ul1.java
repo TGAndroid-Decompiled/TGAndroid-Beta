@@ -1,32 +1,28 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ul1 implements arc {
+public final class ul1 implements Runnable {
     public final byte a;
-    public final nm1 b;
-    public final TwoStepVerificationActivity c;
+    public final TLRPC.TL_error b;
 
-    public ul1(nm1 nm1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public ul1(TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = nm1Var;
-        this.c = twoStepVerificationActivity;
+        this.b = tL_error;
     }
 
     @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+    public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        nm1 nm1Var = this.b;
+        TLRPC.TL_error tL_error = this.b;
         switch (b) {
             case 0:
-                nm1Var.G(false, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
-                return;
-            case 1:
-                nm1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                x51.e0(tL_error);
                 return;
             default:
-                nm1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                if (tL_error != null) {
+                    x51.e0(tL_error);
+                    return;
+                }
                 return;
         }
     }

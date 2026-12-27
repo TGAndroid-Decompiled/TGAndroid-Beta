@@ -1,125 +1,43 @@
 package defpackage;
-
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
 public final class yr7 implements Runnable {
     public final byte a;
-    public final qs7 b;
-    public final ArrayList c;
-    public final long d;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public yr7(qs7 qs7Var, long j, ArrayList arrayList, byte b) {
+    public yr7(Object obj, int i, int i2, int i3, int i4, byte b) {
         this.a = b;
-        this.b = qs7Var;
-        this.d = j;
-        this.c = arrayList;
-    }
-
-    private final void a() {
-        qs7 qs7Var = this.b;
-        ArrayList arrayList = this.c;
-        long j = this.d;
-        try {
-            String join = TextUtils.join(", ", arrayList);
-            SQLiteDatabase sQLiteDatabase = qs7Var.b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
-            try {
-                SQLiteDatabase sQLiteDatabase2 = qs7Var.b;
-                sQLiteDatabase2.executeFast("DELETE FROM messages_v2 WHERE uid = " + j + " AND mid IN (SELECT mid FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + "))").stepThis().dispose();
-            } catch (SQLiteException e) {
-                e.printStackTrace();
-            }
-            SQLiteDatabase sQLiteDatabase3 = qs7Var.b;
-            Locale locale2 = Locale.US;
-            sQLiteDatabase3.executeFast("DELETE FROM messages_topics WHERE uid = " + j + " AND topic_id IN (" + join + ")").stepThis().dispose();
-        } catch (SQLiteException e2) {
-            e2.printStackTrace();
-        }
-    }
-
-    private final void b() {
-        Exception exc;
-        Throwable th;
-        SQLitePreparedStatement executeFast;
-        qs7 qs7Var = this.b;
-        long j = this.d;
-        ArrayList arrayList = this.c;
-        long j2 = -j;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            try {
-                qs7Var.b.executeFast("DELETE FROM channel_users_v2 WHERE did = " + j2).stepThis().dispose();
-                qs7Var.b.beginTransaction();
-                executeFast = qs7Var.b.executeFast("REPLACE INTO channel_users_v2 VALUES(?, ?, ?, ?)");
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (Exception e) {
-            exc = e;
-        }
-        try {
-            int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-            for (int i = 0; i < arrayList.size(); i++) {
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) arrayList.get(i);
-                executeFast.requery();
-                executeFast.bindLong(1, j2);
-                executeFast.bindLong(2, qh7.F1(channelParticipant.peer));
-                executeFast.bindInteger(3, currentTimeMillis);
-                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
-                channelParticipant.serializeToStream(nativeByteBuffer);
-                executeFast.bindByteBuffer(4, nativeByteBuffer);
-                executeFast.step();
-                nativeByteBuffer.reuse();
-                currentTimeMillis--;
-            }
-            executeFast.dispose();
-            qs7Var.b.commitTransaction();
-            qs7Var.H0(j, true, null, false, true, 0);
-            SQLiteDatabase sQLiteDatabase = qs7Var.b;
-            if (sQLiteDatabase != null) {
-                sQLiteDatabase.commitTransaction();
-            }
-        } catch (Exception e2) {
-            exc = e2;
-            sQLitePreparedStatement = executeFast;
-            qs7Var.p(exc, true);
-            SQLiteDatabase sQLiteDatabase2 = qs7Var.b;
-            if (sQLiteDatabase2 != null) {
-                sQLiteDatabase2.commitTransaction();
-            }
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            sQLitePreparedStatement = executeFast;
-            SQLiteDatabase sQLiteDatabase3 = qs7Var.b;
-            if (sQLiteDatabase3 != null) {
-                sQLiteDatabase3.commitTransaction();
-            }
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th;
-        }
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yr7.run():void");
-    }
-
-    public yr7(qs7 qs7Var, ArrayList arrayList, long j, byte b) {
-        this.a = b;
-        this.b = qs7Var;
-        this.c = arrayList;
-        this.d = j;
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((at7) obj).G1(i4, i3, i2, i);
+                return;
+            default:
+                rqd rqdVar = (rqd) obj;
+                rqdVar.M = null;
+                rqdVar.h = i4;
+                rqdVar.n = i3;
+                rqdVar.e = i2;
+                rqdVar.f = i;
+                rqdVar.g();
+                rqdVar.requestLayout();
+                return;
+        }
     }
 }

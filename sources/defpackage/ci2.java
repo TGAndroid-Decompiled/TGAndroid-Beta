@@ -1,32 +1,36 @@
 package defpackage;
-
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class ci2 implements hz8 {
+public final class ci2 implements qhe {
     public final byte a;
-    public final ViewGroup b;
+    public final ti2 b;
 
-    public ci2(ViewGroup viewGroup, byte b) {
+    public ci2(ti2 ti2Var, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = ti2Var;
     }
 
     @Override
-    public final void a(float f, float f2) {
+    public final void a(Object obj) {
         byte b = this.a;
-        ViewGroup viewGroup = this.b;
+        ti2 ti2Var = this.b;
         switch (b) {
             case 0:
-                di2 di2Var = (di2) viewGroup;
-                FrameLayout frameLayout = di2Var.c;
-                if (frameLayout != null) {
-                    frameLayout.setAlpha(1.0f - f2);
-                }
-                di2Var.f = f2;
-                di2Var.b();
+                ti2Var.X1 = (opc) obj;
+                ti2Var.W1 = true;
+                ti2Var.Q0(true);
+                ti2Var.V1 = false;
                 return;
             default:
-                ((e4b) viewGroup).invalidate();
+                uj1 uj1Var = (uj1) obj;
+                if (ti2Var.getContext() != null) {
+                    rx1 rx1Var = ti2Var.t1;
+                    kh6 kh6Var = new kh6(22, ti2Var.a, ti2Var.K0, ti2Var.getContext(), rx1Var);
+                    kh6Var.n1(uj1Var);
+                    kh6Var.m1(ti2Var.X1, true);
+                    kh6Var.o1(ti2Var.t1.a());
+                    kh6Var.K2 = new bi2(ti2Var, (byte) 2);
+                    kh6Var.show();
+                    return;
+                }
                 return;
         }
     }

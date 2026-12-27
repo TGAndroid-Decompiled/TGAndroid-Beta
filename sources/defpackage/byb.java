@@ -1,105 +1,121 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class byb extends View {
-    public static final int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
-    public int d;
-    public final io e;
-    public final cyb f;
+public final class byb extends hf7 implements SubMenu {
+    public final lf7 A;
+    public final hf7 z;
 
-    public byb(cyb cybVar, Context context) {
+    public byb(Context context, hf7 hf7Var, lf7 lf7Var) {
         super(context);
-        this.f = cybVar;
-        this.d = 0;
-        this.e = new io(350L, this, new OvershootInterpolator(5.0f));
+        this.z = hf7Var;
+        this.A = lf7Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = ((1.0f - this.e.f(false, f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int height = getHeight() - getPaddingBottom();
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(f2, f2, getWidth() / 2, (getPaddingTop() + height) / 2);
-            Drawable drawable = this.b;
-            if (drawable instanceof rn) {
-                ((rn) drawable).p(System.currentTimeMillis());
-            }
-            this.b.draw(canvas);
-        }
+    public final boolean d(lf7 lf7Var) {
+        return this.z.d(lf7Var);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof rn) {
-            ((rn) drawable).b(this);
+    public final boolean e(hf7 hf7Var, MenuItem menuItem) {
+        if (!super.e(hf7Var, menuItem) && !this.z.e(hf7Var, menuItem)) {
+            return false;
         }
-        this.c = true;
+        return true;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof rn) {
-            ((rn) drawable).o(this);
-        }
-        this.c = false;
+    public final boolean f(lf7 lf7Var) {
+        return this.z.f(lf7Var);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int M = cn.M(3.0f);
-        float f2 = 6.66f;
-        if (this.d == 0) {
-            f = 0.0f;
-        } else {
-            f = 6.66f;
-        }
-        int M2 = cn.M(f + 3.0f);
-        int M3 = cn.M(3.0f);
-        if (this.d != 0) {
-            f2 = 0.0f;
-        }
-        setPadding(M, M2, M3, cn.M(f2 + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
-    }
-
-    public void setDirection(int i) {
-        this.d = i;
-        invalidate();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof rn) {
-            ((rn) drawable2).o(this);
-        }
-        this.b = drawable;
-        if ((drawable instanceof rn) && this.c) {
-            ((rn) drawable).b(this);
-        }
+    public final MenuItem getItem() {
+        return this.A;
     }
 
     @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
+    public final String j() {
+        int i = this.A.a;
+        if (i == 0) {
+            return null;
+        }
+        return ayb.i(i, "android:menu:actionviewstates:");
+    }
+
+    @Override
+    public final hf7 k() {
+        return this.z.k();
+    }
+
+    @Override
+    public final boolean m() {
+        return this.z.m();
+    }
+
+    @Override
+    public final boolean n() {
+        return this.z.n();
+    }
+
+    @Override
+    public final boolean o() {
+        return this.z.o();
+    }
+
+    @Override
+    public final void setGroupDividerEnabled(boolean z) {
+        this.z.setGroupDividerEnabled(z);
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(Drawable drawable) {
+        u(0, null, 0, drawable, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(CharSequence charSequence) {
+        u(0, charSequence, 0, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderView(View view) {
+        u(0, null, 0, null, view);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setIcon(Drawable drawable) {
+        this.A.setIcon(drawable);
+        return this;
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+        this.z.setQwertyMode(z);
+    }
+
+    @Override
+    public final SubMenu setIcon(int i) {
+        this.A.setIcon(i);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(int i) {
+        u(0, null, i, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(int i) {
+        u(i, null, 0, null, null);
+        return this;
     }
 }

@@ -1,72 +1,91 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class d93 implements Drawable.Callback {
-    public final byte a;
-    public final e93 b;
+import android.graphics.PointF;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
+public final class d93 implements Interpolator {
+    public static final d93 f = new d93(0.25d, 0.1d, 0.25d, 1.0d);
+    public static final d93 g = new d93(0.0d, 0.0d, 0.58d, 1.0d);
+    public static final d93 h = new d93(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final d93 i = new d93(0.42d, 0.0d, 1.0d, 1.0d);
+    public static final d93 j = new d93(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final d93 k = new d93(0.34d, 1.56d, 0.64d, 1.0d);
+    public static final PathInterpolator l;
+    public final PointF a;
+    public final PointF b;
+    public final PointF c;
+    public final PointF d;
+    public final PointF e;
 
-    public d93(e93 e93Var, byte b) {
-        this.a = b;
-        this.b = e93Var;
+    static {
+        new PathInterpolator(m3h.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
+        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
+        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+
+    public d93(float f2, float f3, float f4, float f5) {
+        PointF pointF = new PointF(f2, f3);
+        PointF pointF2 = new PointF(f4, f5);
+        this.c = new PointF();
+        this.d = new PointF();
+        this.e = new PointF();
+        float f6 = pointF.x;
+        if (f6 >= 0.0f && f6 <= 1.0f) {
+            float f7 = pointF2.x;
+            if (f7 >= 0.0f && f7 <= 1.0f) {
+                this.a = pointF;
+                this.b = pointF2;
+                return;
+            }
+            po6.j("endX value must be in the range [0, 1]");
+            throw null;
+        }
+        po6.j("startX value must be in the range [0, 1]");
+        throw null;
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        e93 e93Var = this.b;
-        switch (b) {
-            case 0:
-                if (e93Var.c < 1.0f) {
-                    e93Var.invalidateSelf();
-                    return;
-                }
-                return;
-            default:
-                if (e93Var.c > 0.0f) {
-                    e93Var.invalidateSelf();
-                    return;
-                }
-                return;
+    public final float getInterpolation(float f2) {
+        PointF pointF;
+        PointF pointF2;
+        PointF pointF3;
+        PointF pointF4;
+        PointF pointF5;
+        int i2 = 1;
+        float f3 = f2;
+        while (true) {
+            pointF = this.b;
+            pointF2 = this.a;
+            pointF3 = this.c;
+            pointF4 = this.d;
+            pointF5 = this.e;
+            if (i2 >= 14) {
+                break;
+            }
+            float f4 = pointF2.x * 3.0f;
+            pointF5.x = f4;
+            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
+            pointF4.x = f5;
+            float f6 = (1.0f - pointF5.x) - f5;
+            pointF3.x = f6;
+            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
+            if (Math.abs(f7) < 0.001d) {
+                break;
+            }
+            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
+            i2++;
         }
+        float f8 = pointF2.y * 3.0f;
+        pointF5.y = f8;
+        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
+        pointF4.y = f9;
+        float f10 = (1.0f - pointF5.y) - f9;
+        pointF3.y = f10;
+        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
     }
 
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        e93 e93Var = this.b;
-        switch (b) {
-            case 0:
-                if (e93Var.c < 1.0f) {
-                    e93Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-            default:
-                if (e93Var.c > 0.0f) {
-                    e93Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        e93 e93Var = this.b;
-        switch (b) {
-            case 0:
-                if (e93Var.c < 1.0f) {
-                    e93Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-            default:
-                if (e93Var.c > 0.0f) {
-                    e93Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-        }
+    public d93(double d, double d2, double d3, double d4) {
+        this((float) d, (float) d2, (float) d3, (float) d4);
     }
 }

@@ -1,46 +1,43 @@
 package defpackage;
-public final class vue extends bve {
-    public final transient int r;
-    public final transient int s;
-    public final bve w;
 
-    public vue(bve bveVar, int i, int i2) {
-        super((byte) 5);
-        this.w = bveVar;
-        this.r = i;
-        this.s = i2;
-    }
-
-    @Override
-    public final Object get(int i) {
-        ptf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override
-    public final bve subList(int i, int i2) {
-        ptf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+import java.util.Random;
+public final class vue extends dn0 {
+    public final void g(float f, float f2) {
+        if (il6.e(this.r)) {
+            int i = 0;
+            while (true) {
+                float f3 = i;
+                float f4 = this.n;
+                if (f3 < f4) {
+                    float[] fArr = this.i;
+                    float f5 = fArr[i];
+                    float[] fArr2 = this.j;
+                    float f6 = fArr2[i];
+                    float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+                    fArr[i] = f7;
+                    if (f7 >= 1.0f) {
+                        fArr[i] = 0.0f;
+                        float[] fArr3 = this.g;
+                        this.e[i] = fArr3[i];
+                        float[] fArr4 = this.h;
+                        this.f[i] = fArr4[i];
+                        if (f2 < 1.0f) {
+                            float f8 = 360.0f / f4;
+                            float f9 = this.b;
+                            float f10 = this.a;
+                            Random random = this.m;
+                            fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                            fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                            fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                        } else {
+                            c(fArr3, fArr4, i);
+                        }
+                    }
+                    i++;
+                } else {
+                    return;
+                }
+            }
+        }
     }
 }

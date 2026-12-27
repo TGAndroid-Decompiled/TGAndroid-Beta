@@ -1,5 +1,20 @@
 package defpackage;
-public abstract class oi9 {
-    public static final int[] a = {16842755, 16842960, 16842961};
-    public static final int[] b = {16842755, 16842961};
+
+import java.util.HashSet;
+public final class oi9 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public vh7 e;
+    public int f;
+    public boolean g;
+    public final HashSet h = new HashSet();
+
+    public final int a() {
+        if (this.g) {
+            return this.h.size();
+        }
+        return this.f;
+    }
 }

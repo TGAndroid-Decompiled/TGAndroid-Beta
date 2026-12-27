@@ -1,282 +1,164 @@
 package defpackage;
-public final class bh1 {
-    public final byte a;
-    public byte[] b;
-    public int c;
-    public int d;
-    public int e;
 
-    public bh1(int i, int i2) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = new byte[(i2 << 1) - 1];
-        this.e = 0;
-    }
-
-    public final void a() {
-        boolean z;
-        int i;
-        int i2 = this.c;
-        if (i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.q(z);
-    }
-
-    public final int b() {
-        return ((this.e - this.c) << 3) - this.d;
-    }
-
-    public final void c() {
-        if (this.d == 0) {
-            return;
-        }
-        this.d = 0;
-        this.c++;
-        a();
-    }
-
-    public final int d() {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.q(z);
-        return this.c;
-    }
-
-    public final boolean e() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 1:
-                if ((this.b[this.c] & (128 >> this.d)) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                m();
-                return z;
-            default:
-                if ((((this.b[this.d] & 255) >> this.e) & 1) == 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                n(1);
-                return z2;
-        }
-    }
-
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                this.d += i;
-                int i2 = 0;
-                while (true) {
-                    int i3 = this.d;
-                    if (i3 > 8) {
-                        int i4 = i3 - 8;
-                        this.d = i4;
-                        byte[] bArr = this.b;
-                        int i5 = this.c;
-                        this.c = i5 + 1;
-                        i2 |= (bArr[i5] & 255) << i4;
-                    } else {
-                        byte[] bArr2 = this.b;
-                        int i6 = this.c;
-                        int i7 = (i2 | ((bArr2[i6] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
-                        if (i3 == 8) {
-                            this.d = 0;
-                            this.c = i6 + 1;
-                        }
-                        a();
-                        return i7;
-                    }
-                }
-            default:
-                int i8 = this.d;
-                int min = Math.min(i, 8 - this.e);
-                byte[] bArr3 = this.b;
-                int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (255 >> (8 - min));
-                while (min < i) {
-                    i10 |= (bArr3[i9] & 255) << min;
-                    min += 8;
-                    i9++;
-                }
-                int i11 = i10 & ((-1) >>> (32 - i));
-                n(i);
-                return i11;
-        }
-    }
-
-    public final void g(int i, byte[] bArr) {
-        int i2 = i >> 3;
-        for (int i3 = 0; i3 < i2; i3++) {
-            byte[] bArr2 = this.b;
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            byte b = bArr2[i4];
-            int i6 = this.d;
-            byte b2 = (byte) (b << i6);
-            bArr[i3] = b2;
-            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
-        }
-        int i7 = i & 7;
-        if (i7 == 0) {
-            return;
-        }
-        byte b3 = (byte) (bArr[i2] & (255 >> i7));
-        bArr[i2] = b3;
-        int i8 = this.d;
-        if (i8 + i7 > 8) {
-            byte[] bArr3 = this.b;
-            int i9 = this.c;
-            this.c = i9 + 1;
-            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
-            i8 -= 8;
-            this.d = i8;
-        }
-        int i10 = i8 + i7;
-        this.d = i10;
-        byte[] bArr4 = this.b;
-        int i11 = this.c;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
-        if (i10 == 8) {
-            this.d = 0;
-            this.c = i11 + 1;
-        }
-        a();
-    }
-
-    public final long h(int i) {
-        if (i <= 32) {
-            int f = f(i);
-            String str = swc.a;
-            return f & 4294967295L;
-        }
-        int f2 = f(i - 32);
-        int f3 = f(32);
-        String str2 = swc.a;
-        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
-    }
-
-    public final void i(int i, byte[] bArr) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.q(z);
-        System.arraycopy(this.b, this.c, bArr, 0, i);
-        this.c += i;
-        a();
-    }
-
-    public final void j(int i, byte[] bArr) {
-        this.b = bArr;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-    }
-
-    public final void k(yd8 yd8Var) {
-        j(yd8Var.c, yd8Var.a);
-        l(yd8Var.b << 3);
-    }
-
-    public final void l(int i) {
-        int i2 = i / 8;
-        this.c = i2;
-        this.d = i - (i2 << 3);
-        a();
-    }
-
-    public final void m() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            this.c++;
-        }
-        a();
-    }
-
-    public final void n(int i) {
-        boolean z;
-        int i2;
-        switch (this.a) {
-            case 1:
-                int i3 = i / 8;
-                int i4 = this.c + i3;
-                this.c = i4;
-                int i5 = (i - (i3 << 3)) + this.d;
-                this.d = i5;
-                if (i5 > 7) {
-                    this.c = i4 + 1;
-                    this.d = i5 - 8;
-                }
-                a();
-                return;
-            default:
-                int i6 = i / 8;
-                int i7 = this.d + i6;
-                this.d = i7;
-                int i8 = (i - (i6 << 3)) + this.e;
-                this.e = i8;
-                if (i8 > 7) {
-                    i7++;
-                    this.d = i7;
-                    i8 -= 8;
-                    this.e = i8;
-                }
-                if (i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0))) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                tjf.q(z);
-                return;
-        }
-    }
-
-    public final void o(int i) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.q(z);
-        this.c += i;
-        a();
-    }
-
-    public bh1(byte[] bArr) {
-        this.a = (byte) 2;
-        this.b = bArr;
-        this.c = bArr.length;
-    }
-
-    public bh1(int i, byte[] bArr) {
-        this.a = (byte) 1;
-        this.b = bArr;
-        this.e = i;
-    }
+import java.util.ArrayDeque;
+public abstract class bh1 implements kyb {
+    public final ArrayDeque a = new ArrayDeque();
+    public final ArrayDeque b;
+    public final ArrayDeque c;
+    public zg1 d;
+    public long e;
+    public long f;
+    public long g;
 
     public bh1() {
-        this.a = (byte) 1;
-        this.b = swc.b;
+        for (int i = 0; i < 10; i++) {
+            this.a.add(new pyb());
+        }
+        this.b = new ArrayDeque();
+        for (int i2 = 0; i2 < 2; i2++) {
+            ArrayDeque arrayDeque = this.b;
+            ue1 ue1Var = new ue1(this, (byte) 3);
+            ?? obj = new Object();
+            obj.c = ue1Var;
+            arrayDeque.add(obj);
+        }
+        this.c = new ArrayDeque();
+        this.g = -9223372036854775807L;
+    }
+
+    @Override
+    public final void a(long j) {
+        this.g = j;
+    }
+
+    @Override
+    public final void b(long j) {
+        this.e = j;
+    }
+
+    @Override
+    public final Object d() {
+        boolean z;
+        if (this.d == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        i4h.q(z);
+        ArrayDeque arrayDeque = this.a;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        zg1 zg1Var = (zg1) arrayDeque.pollFirst();
+        this.d = zg1Var;
+        return zg1Var;
+    }
+
+    @Override
+    public final void e(Object obj) {
+        boolean z;
+        pyb pybVar = (pyb) obj;
+        if (pybVar == this.d) {
+            z = true;
+        } else {
+            z = false;
+        }
+        i4h.f(z);
+        zg1 zg1Var = (zg1) pybVar;
+        if (!zg1Var.isEndOfStream()) {
+            long j = zg1Var.e;
+            if (j != Long.MIN_VALUE) {
+                long j2 = this.g;
+                if (j2 != -9223372036854775807L && j < j2) {
+                    zg1Var.clear();
+                    this.a.add(zg1Var);
+                    this.d = null;
+                }
+            }
+        }
+        long j3 = this.f;
+        this.f = 1 + j3;
+        zg1Var.s = j3;
+        this.c.add(zg1Var);
+        this.d = null;
+    }
+
+    public abstract kb5 f();
+
+    @Override
+    public void flush() {
+        ArrayDeque arrayDeque;
+        this.f = 0L;
+        this.e = 0L;
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            boolean isEmpty = arrayDeque2.isEmpty();
+            arrayDeque = this.a;
+            if (isEmpty) {
+                break;
+            }
+            zg1 zg1Var = (zg1) arrayDeque2.poll();
+            String str = ghe.a;
+            zg1Var.clear();
+            arrayDeque.add(zg1Var);
+        }
+        zg1 zg1Var2 = this.d;
+        if (zg1Var2 != null) {
+            zg1Var2.clear();
+            arrayDeque.add(zg1Var2);
+            this.d = null;
+        }
+    }
+
+    public abstract void g(zg1 zg1Var);
+
+    @Override
+    public qyb c() {
+        ArrayDeque arrayDeque = this.b;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            if (!arrayDeque2.isEmpty()) {
+                String str = ghe.a;
+                if (((zg1) arrayDeque2.peek()).e <= this.e) {
+                    zg1 zg1Var = (zg1) arrayDeque2.poll();
+                    boolean isEndOfStream = zg1Var.isEndOfStream();
+                    ArrayDeque arrayDeque3 = this.a;
+                    if (isEndOfStream) {
+                        qyb qybVar = (qyb) arrayDeque.pollFirst();
+                        qybVar.addFlag(4);
+                        zg1Var.clear();
+                        arrayDeque3.add(zg1Var);
+                        return qybVar;
+                    }
+                    g(zg1Var);
+                    if (i()) {
+                        kb5 f = f();
+                        qyb qybVar2 = (qyb) arrayDeque.pollFirst();
+                        long j = zg1Var.e;
+                        qybVar2.timeUs = j;
+                        qybVar2.a = f;
+                        qybVar2.b = j;
+                        zg1Var.clear();
+                        arrayDeque3.add(zg1Var);
+                        return qybVar2;
+                    }
+                    zg1Var.clear();
+                    arrayDeque3.add(zg1Var);
+                } else {
+                    return null;
+                }
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public abstract boolean i();
+
+    @Override
+    public void release() {
     }
 }

@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class qo9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public abstract class qo9 extends oo9 {
+    public boolean i3;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.h0(i);
-            this.f = false;
-        } else if (this.f) {
-            Interpolator interpolator = this.e;
-            if (interpolator != null && this.c < 1) {
-                qac.g("If you provide an interpolator, you must set a positive duration");
-                return;
-            }
-            int i2 = this.c;
-            if (i2 >= 1) {
-                recyclerView.v0.b(this.a, this.b, i2, interpolator);
-                int i3 = this.g + 1;
-                this.g = i3;
-                if (i3 > 10) {
-                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+    @Override
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        super.Q0(canvas, rectF, j);
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof po9) {
+                float x = childAt.getX();
+                float y = childAt.getY();
+                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
+                    canvas.save();
+                    canvas.translate(x, y);
+                    fmb fmbVar = (fmb) ((po9) childAt);
+                    if (fmbVar.P) {
+                        fmbVar.b(canvas, this);
+                    }
+                    canvas.restore();
                 }
-                this.f = false;
-                return;
             }
-            qac.g("Scroll duration must be a positive number");
-        } else {
-            this.g = 0;
         }
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    @Override
+    public void dispatchDraw(Canvas canvas) {
+        this.i3 = false;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof po9) {
+                po9 po9Var = (po9) getChildAt(i);
+                canvas.save();
+                canvas.translate(po9Var.getX(), po9Var.getY());
+                fmb fmbVar = (fmb) po9Var;
+                if (fmbVar.P) {
+                    fmbVar.b(canvas, this);
+                }
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void invalidate() {
+        if (this.i3) {
+            return;
+        }
+        super.invalidate();
+        this.i3 = true;
     }
 }

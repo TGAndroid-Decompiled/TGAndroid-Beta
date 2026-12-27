@@ -1,4 +1,3 @@
 package defpackage;
-public interface do2 {
-    long u();
+public final class do2 extends IllegalStateException {
 }

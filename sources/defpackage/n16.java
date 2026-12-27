@@ -1,6 +1,6 @@
 package defpackage;
 public interface n16 {
-    void a(int i);
+    j28 b();
 
-    void b(float f);
+    boolean isActive();
 }

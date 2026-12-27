@@ -1,21 +1,20 @@
 package defpackage;
+public final class sg4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sg4 extends AnimatorListenerAdapter {
-    public final ug4 a;
-
-    public sg4(ug4 ug4Var) {
-        this.a = ug4Var;
+    public sg4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        ug4 ug4Var = this.a;
-        if (ug4Var.r) {
-            ug4Var.d.setVisibility(4);
-        } else {
-            ug4Var.e.setVisibility(4);
-        }
+    public sg4(int i) {
+        this.a = i;
     }
 }

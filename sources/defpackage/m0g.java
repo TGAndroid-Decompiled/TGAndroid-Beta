@@ -1,23 +1,17 @@
 package defpackage;
+public final class m0g implements t68 {
+    public static final m0g a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class m0g implements vu9 {
-    public final Status a;
-    public final xt b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-
-    public m0g(Status status, xt xtVar, String str, String str2, boolean z) {
-        this.a = status;
-        this.b = xtVar;
-        this.c = str;
-        this.d = str2;
-        this.e = z;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

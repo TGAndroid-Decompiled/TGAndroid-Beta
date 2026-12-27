@@ -1,108 +1,56 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public class co4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public int f;
-    public final int h;
-    public boolean n;
-    public int r;
-    public z6c s;
-    public String w;
+import org.telegram.utils.twidget.z;
+public final class co4 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
 
-    public co4(int i) {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        this.h = i;
-        textPaint.setTypeface(cn.o());
-        paint.setStyle(Paint.Style.FILL);
-        if (i < 0) {
-            f = 12.0f;
-        } else {
-            f = i;
-        }
-        textPaint.setTextSize(cn.M(f));
-    }
-
-    public final void a() {
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(this.w, this.a, cn.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineWidth(0);
-            this.e = this.c.getHeight();
-        }
+    public co4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
     @Override
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        a();
-        if (this.n) {
-            this.f = d7c.u0(this.r, this.s);
+    public final void run() {
+        b8f b8fVar;
+        g8f g8fVar;
+        switch (this.a) {
+            case 0:
+                do4 do4Var = (do4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    go4 go4Var = do4Var.N;
+                    go4Var.a = true;
+                    go4Var.b = true;
+                }
+                if (z2) {
+                    do4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(do4Var.e0 - currentTimeMillis) > 30) {
+                    do4Var.e0 = currentTimeMillis;
+                    do4Var.h0.run();
+                    return;
+                }
+                return;
+            default:
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (b8fVar = zVar.R) != null && (g8fVar = b8fVar.g) != null && g8fVar.w && !g8fVar.x) {
+                    g8fVar.l(z4, z5, z6);
+                    return;
+                }
+                return;
         }
-        int i7 = this.f;
-        if (i7 == 0) {
-            i7 = paint.getColor();
-        }
-        Paint paint2 = this.b;
-        paint2.setColor(i7);
-        if (cn.B(i7) > 0.721f) {
-            i6 = -16777216;
-        } else {
-            i6 = -1;
-        }
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i6);
-        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
-        float M = f + cn.M(2.0f);
-        float M2 = (i4 - this.e) + cn.M(1.0f);
-        RectF rectF = cn.P;
-        rectF.set(M, M2, this.d + M, this.e + M2);
-        float M3 = cn.M(4.4f);
-        float M4 = cn.M(-4.0f);
-        if (this.h == 8) {
-            f2 = -3.66f;
-        } else {
-            f2 = -2.33f;
-        }
-        rectF.inset(M4, cn.M(f2));
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        canvas.save();
-        canvas.translate(M, M2);
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        a();
-        return (int) (cn.M(10.0f) + this.d);
-    }
-
-    public co4() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        textPaint.setTypeface(cn.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(cn.M(10.0f));
     }
 }

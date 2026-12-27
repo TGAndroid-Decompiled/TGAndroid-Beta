@@ -1,211 +1,92 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class c39 implements AutoCloseable {
-    public long e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class c39 extends FrameLayout {
+    public float a;
+    public final b39 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
     public boolean f;
-    public ro2 h;
-    public Throwable n;
-    public volatile Set r;
-    public final Object a = new Object();
-    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
-    public final HashMap d = new HashMap();
-    public final ExecutorService b = Executors.newSingleThreadExecutor(new q50((byte) 4));
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final q19 w;
 
-    public c39(zz1 zz1Var, zz1 zz1Var2) {
+    public c39(q19 q19Var, Context context) {
+        super(context);
+        this.w = q19Var;
+        this.f = true;
+        b39 b39Var = new b39(this, context);
+        this.b = b39Var;
+        ImageReceiver imageReceiver = new ImageReceiver(b39Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(b39Var);
+        this.d = imageReceiver2;
+        imageReceiver.x0 = false;
+        imageReceiver2.x0 = false;
+        setClipChildren(false);
+        addView(b39Var, tzg.e(-1, -2, 21));
     }
 
-    public static String b(String str) {
-        if (str == null) {
-            return "";
-        }
-        String lowerCase = str.trim().toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        char c = 65535;
-        switch (lowerCase.hashCode()) {
-            case 3104:
-                if (lowerCase.equals("c#")) {
-                    c = 0;
-                    break;
+    public final void a(boolean z, boolean z2, boolean z3) {
+        float f;
+        boolean z4 = this.e;
+        b39 b39Var = this.b;
+        float f2 = 0.0f;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                if (z2) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
                 }
-                break;
-            case 3261:
-                if (lowerCase.equals("fc")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 96515:
-                if (lowerCase.equals("c++")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 101379:
-                if (lowerCase.equals("fif")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 3561037:
-                if (lowerCase.equals("tl-b")) {
-                    c = 4;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return "csharp";
-            case 1:
-                return "func";
-            case 2:
-                return "cpp";
-            case 3:
-                return "fift";
-            case 4:
-                return "tlb";
-            default:
-                return lowerCase;
-        }
-    }
-
-    public final boolean a() {
-        synchronized (this.a) {
-            if (this.f) {
-                return false;
+                this.h = f;
             }
-            if (this.h != null) {
-                return true;
-            }
-            if (this.n == null) {
-                try {
-                    try {
-                        ro2 a = zz1.a();
-                        try {
-                            LinkedHashSet linkedHashSet = new LinkedHashSet();
-                            Collections.addAll(linkedHashSet, a.a.a());
-                            if (linkedHashSet.contains("func")) {
-                                linkedHashSet.add("fc");
-                            }
-                            if (linkedHashSet.contains("fift")) {
-                                linkedHashSet.add("fif");
-                            }
-                            if (linkedHashSet.contains("tlb")) {
-                                linkedHashSet.add("tl-b");
-                            }
-                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
-                            this.h = a;
-                            return true;
-                        } catch (Error | RuntimeException e) {
-                            a.close();
-                            throw e;
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                        this.n = e;
-                        try {
-                            rk4.g(e, true);
-                        } catch (LinkageError | RuntimeException unused) {
-                        }
-                        return false;
-                    }
-                } catch (LinkageError e3) {
-                    e = e3;
-                    this.n = e;
-                    rk4.g(e, true);
-                    return false;
-                } catch (OutOfMemoryError e4) {
-                    e = e4;
-                    this.n = e;
-                    rk4.g(e, true);
-                    return false;
+            b39Var.invalidate();
+        }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                if (z) {
+                    f2 = 1.0f;
                 }
+                this.n = f2;
             }
-            return false;
+            b39Var.invalidate();
         }
     }
 
     @Override
-    public final void close() {
-        synchronized (this.a) {
-            if (this.f) {
-                return;
-            }
-            this.f = true;
-            Iterator it = this.d.values().iterator();
-            while (true) {
-                int i = 0;
-                if (it.hasNext()) {
-                    ArrayList arrayList = (ArrayList) it.next();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((b39) obj).a = null;
-                    }
-                } else {
-                    this.d.clear();
-                    this.c.clear();
-                    this.e = 0L;
-                    this.b.execute(new x29(this, (byte) 0));
-                    this.b.shutdown();
-                    return;
-                }
-            }
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.H();
+        this.d.H();
     }
 
-    public final void d(a39 a39Var, at4 at4Var) {
-        y29 y29Var = new y29(a39Var, at4Var);
-        long j = y29Var.b;
-        if (j <= 8388608) {
-            LinkedHashMap linkedHashMap = this.c;
-            linkedHashMap.put(a39Var, y29Var);
-            this.e += j;
-            while (true) {
-                if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
-                    return;
-                }
-                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-                this.e -= ((y29) entry.getValue()).b;
-                linkedHashMap.remove(entry.getKey());
-            }
-        }
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.J();
+        this.d.J();
     }
 
-    public final b39 e(String str, String str2, z29 z29Var) {
-        if (str != null) {
-            a39 a39Var = new a39(str, b(str2));
-            ?? obj = new Object();
-            obj.a = z29Var;
-            synchronized (this.a) {
-                if (!this.f) {
-                    ArrayList arrayList = (ArrayList) this.d.get(a39Var);
-                    if (arrayList != null) {
-                        arrayList.add(obj);
-                        return obj;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    arrayList2.add(obj);
-                    this.d.put(a39Var, arrayList2);
-                    this.b.execute(new vk8(this, a39Var, (byte) 25));
-                    return obj;
-                }
-                throw new IllegalStateException("Service is closed");
-            }
-        }
-        throw null;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.v3 * 0.6f);
+        b39 b39Var = this.b;
+        ViewGroup.LayoutParams layoutParams = b39Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = b39Var.getLayoutParams();
+        int M = i3 - an.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
     }
 }

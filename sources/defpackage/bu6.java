@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class bu6 implements DialogInterface.OnDismissListener {
+import java.util.TimerTask;
+public final class bu6 extends TimerTask {
     public final byte a;
-    public final fu6 b;
+    public final cu6 b;
 
-    public bu6(fu6 fu6Var, byte b) {
+    public bu6(cu6 cu6Var, byte b) {
         this.a = b;
-        this.b = fu6Var;
+        this.b = cu6Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        fu6 fu6Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                fu6Var.y0.finishFragment();
-                return;
-            case 1:
-                fu6Var.y0.finishFragment();
-                return;
-            case 2:
-                fu6Var.y0.finishFragment();
+                an.h3(new m46(this, (byte) 20));
                 return;
             default:
-                fu6Var.y0.finishFragment();
+                if (this.b.a0 != null) {
+                    an.h3(new m46(this, (byte) 21));
+                    return;
+                }
                 return;
         }
     }

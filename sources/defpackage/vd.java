@@ -4,8 +4,8 @@ import j$.util.Base64;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tlgen.TLMethod_aicompose_getTones;
 public final class vd {
     public final int a;
     public long c;
@@ -33,7 +33,7 @@ public final class vd {
         if (!z) {
             this.e = true;
             try {
-                String string = cq7.w1(i).d4.getString("ai_styles", null);
+                String string = kq7.w1(i).d4.getString("ai_styles", null);
                 if (string != null) {
                     SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
                     TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
@@ -44,18 +44,18 @@ public final class vd {
                     }
                 }
             } catch (Exception e) {
-                rk4.g(e, true);
+                mk4.g(e, true);
             }
         }
         if (this.f < 0 && System.currentTimeMillis() - this.g >= 1800000) {
-            TLMethod_aicompose_getTones tLMethod_aicompose_getTones = new TLMethod_aicompose_getTones();
-            tLMethod_aicompose_getTones.hash = this.c;
-            this.f = ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_aicompose_getTones, new oc((byte) 0), new c(this, (byte) 9));
+            ?? tLMethod = new TLMethod();
+            tLMethod.hash = this.c;
+            this.f = ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new oc((byte) 0), new d(this, (byte) 9));
         }
     }
 
     public final void c() {
-        v28.f(this.a).k(v28.f4, this);
+        e38.f(this.a).k(e38.f4, this);
     }
 
     public final void d() {
@@ -64,6 +64,6 @@ public final class vd {
         tL_tones.tones.addAll(this.b);
         SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
         tL_tones.serializeToStream(serializedData);
-        cq7.w1(this.a).d4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
+        kq7.w1(this.a).d4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

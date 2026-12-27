@@ -1,64 +1,41 @@
 package defpackage;
-public abstract class rce {
-    public boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
-        synchronized (t2Var) {
-            if (t2Var.b == k2Var) {
-                t2Var.b = k2Var2;
-                return true;
-            }
-            return false;
+
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class rce extends URLSpan {
+    public final gqd a;
+    public boolean b;
+
+    public rce(String str, gqd gqdVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = gqdVar;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).a1 = true;
         }
+        g31.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    public boolean b(t2 t2Var, Object obj, Object obj2) {
-        synchronized (t2Var) {
-            if (t2Var.a == obj) {
-                t2Var.a = obj2;
-                return true;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        gqd gqdVar = this.a;
+        if (gqdVar != null) {
+            gqdVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
             }
-            return false;
+            textPaint.setUnderlineText(z);
         }
-    }
-
-    public boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
-        synchronized (t2Var) {
-            if (t2Var.c == s2Var) {
-                t2Var.c = s2Var2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public k2 d(t2 t2Var) {
-        k2 k2Var;
-        k2 k2Var2 = k2.d;
-        synchronized (t2Var) {
-            k2Var = t2Var.b;
-            if (k2Var != k2Var2) {
-                t2Var.b = k2Var2;
-            }
-        }
-        return k2Var;
-    }
-
-    public s2 e(t2 t2Var) {
-        s2 s2Var;
-        s2 s2Var2 = s2.c;
-        synchronized (t2Var) {
-            s2Var = t2Var.c;
-            if (s2Var != s2Var2) {
-                t2Var.c = s2Var2;
-            }
-        }
-        return s2Var;
-    }
-
-    public void f(s2 s2Var, s2 s2Var2) {
-        s2Var.b = s2Var2;
-    }
-
-    public void g(s2 s2Var, Thread thread) {
-        s2Var.a = thread;
     }
 }

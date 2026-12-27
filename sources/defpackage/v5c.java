@@ -1,81 +1,48 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class v5c {
-    public int a;
-    public int b;
-    public int c;
-    public TLRPC.MessageEntity d;
-    public boolean e;
+import org.telegram.tgnet.Vector;
+public final class v5c extends TLObject {
+    public int from_version;
+    public String lang_code;
+    public ArrayList<TLRPC.LangPackString> strings;
+    public int version;
 
-    public v5c(v5c v5cVar) {
-        this.a = v5cVar.a;
-        this.b = v5cVar.b;
-        this.c = v5cVar.c;
-        this.d = v5cVar.d;
-        this.e = v5cVar.e;
+    public static v5c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (-209337866 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.strings = new ArrayList<>();
+            tLObject = tLObject2;
+        }
+        return (v5c) TLObject.TLdeserialize("langPackDifference", tLObject, inputSerializedData, i, z);
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface b = b();
-        if (b != null) {
-            textPaint.setTypeface(b);
-        }
-        if ((this.a & 16) != 0) {
-            textPaint.setFlags(textPaint.getFlags() | 8);
-        } else {
-            textPaint.setFlags(textPaint.getFlags() & (-9));
-        }
-        int i = this.a;
-        if ((i & 8) == 0 && (i & 8192) == 0) {
-            textPaint.setFlags(textPaint.getFlags() & (-17));
-        } else {
-            textPaint.setFlags(textPaint.getFlags() | 16);
-        }
-        if ((this.a & 512) != 0) {
-            textPaint.bgColor = d7c.v0(null, d7c.L9, false);
-        }
-        int i2 = this.a;
-        if ((i2 & 8192) != 0) {
-            textPaint.setColor(d7c.v0(null, d7c.k7, false));
-        } else if ((i2 & 4096) != 0) {
-            textPaint.setColor(d7c.v0(null, d7c.xi, false));
-        }
+    @Override
+    public final String getName() {
+        return "langPackDifference";
     }
 
-    public final Typeface b() {
-        boolean z = this.e;
-        int i = this.a;
-        if (z) {
-            if ((i & 2) != 0) {
-                return cn.r1("fonts/mw_bolditalic.ttf");
-            }
-            return cn.r1("fonts/mw_bold.ttf");
-        } else if ((i & 4) == 0 && (i & 2048) == 0) {
-            int i2 = i & 1;
-            int i3 = i & 2;
-            if (i2 != 0) {
-                if (i3 != 0) {
-                    return cn.r1("fonts/rmediumitalic.ttf");
-                }
-                return cn.o();
-            } else if (i3 != 0) {
-                return cn.r1("fonts/ritalic.ttf");
-            } else {
-                return null;
-            }
-        } else {
-            return Typeface.MONOSPACE;
-        }
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.lang_code = inputSerializedData.readString(z);
+        this.from_version = inputSerializedData.readInt32(z);
+        this.version = inputSerializedData.readInt32(z);
+        this.strings = Vector.deserialize(inputSerializedData, new b1c((byte) 4), z);
     }
 
-    public final void c(v5c v5cVar) {
-        TLRPC.MessageEntity messageEntity;
-        this.a |= v5cVar.a;
-        if (this.d == null && (messageEntity = v5cVar.d) != null) {
-            this.d = messageEntity;
-        }
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-209337866);
+        outputSerializedData.writeString(this.lang_code);
+        outputSerializedData.writeInt32(this.from_version);
+        outputSerializedData.writeInt32(this.version);
+        Vector.serialize(outputSerializedData, this.strings);
     }
 }

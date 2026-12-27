@@ -1,40 +1,28 @@
 package defpackage;
-public final class ojd implements Runnable {
-    public final byte a;
-    public final vv b;
 
-    public ojd(vv vvVar, byte b) {
-        this.a = b;
-        this.b = vvVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class ojd extends TLMethod {
+    public byte[] file_token;
+    public byte[] request_token;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new cld((byte) 7));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vv vvVar = this.b;
-        switch (b) {
-            case 0:
-                boolean z = vvVar.d0;
-                ad adVar = vvVar.f0;
-                if (z) {
-                    adVar.requestFocus();
-                    cn.I3(adVar);
-                    return;
-                }
-                adVar.clearFocus();
-                cn.x1(adVar);
-                return;
-            default:
-                vvVar.E0 = true;
-                if (vvVar.getParent() != null) {
-                    vvVar.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                try {
-                    vvVar.performHapticFeedback(0, 1);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    public final String getName() {
+        return "upload.reuploadCdnFile";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1691921240);
+        outputSerializedData.writeByteArray(this.file_token);
+        outputSerializedData.writeByteArray(this.request_token);
     }
 }

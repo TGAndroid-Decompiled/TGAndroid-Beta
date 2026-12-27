@@ -1,44 +1,27 @@
 package defpackage;
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public final class lrb implements View.OnApplyWindowInsetsListener {
-    public final mrb a;
+import org.telegram.tgnet.TLRPC;
+public final class lrb implements qhe {
+    public final byte a;
+    public final mrb b;
 
-    public lrb(mrb mrbVar) {
-        this.a = mrbVar;
+    public lrb(mrb mrbVar, byte b) {
+        this.a = b;
+        this.b = mrbVar;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        mrb mrbVar = this.a;
-        irb irbVar = mrbVar.b;
-        Rect rect = mrbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+    public final void a(Object obj) {
+        byte b = this.a;
+        mrb mrbVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+        switch (b) {
+            case 0:
+                mrbVar.d(tL_messages_stickerSet);
+                return;
+            default:
+                mrbVar.b(tL_messages_stickerSet);
+                return;
         }
-        irbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        irbVar.requestLayout();
-        if (i5 >= 30) {
-            windowInsets2 = WindowInsets.CONSUMED;
-            return windowInsets2;
-        }
-        return windowInsets.consumeSystemWindowInsets();
     }
 }

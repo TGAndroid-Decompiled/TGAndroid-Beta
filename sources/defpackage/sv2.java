@@ -1,47 +1,90 @@
 package defpackage;
 
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-public final class sv2 extends qv2 {
-    public int d;
-    public boolean e;
-    public final byte f;
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class sv2 extends kj0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    public sv2(byte b) {
-        super((byte) 0);
-        this.f = b;
+    @Override
+    public final void e() {
+        for (rv2 rv2Var : this.i.values()) {
+            rv2Var.a.d(rv2Var.b);
+        }
     }
 
     @Override
-    public final void t0(Canvas canvas, vhd vhdVar) {
-        switch (this.f) {
-            case 0:
-                u(canvas, vhdVar, vhdVar.b(), -16777216);
-                return;
-            default:
-                u(canvas, vhdVar, vhdVar.e(), vhdVar.j);
-                return;
+    public final void g() {
+        for (rv2 rv2Var : this.i.values()) {
+            rv2Var.a.f(rv2Var.b);
         }
     }
 
-    public final void u(Canvas canvas, vhd vhdVar, int i, int i2) {
-        r(vhdVar.k, vhdVar);
-        Paint paint = (Paint) this.a;
-        Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((oua) this.b).d;
-        if (shader != bitmapShader) {
-            paint.setShader(bitmapShader);
+    @Override
+    public void k() {
+        for (rv2 rv2Var : this.i.values()) {
+            rv2Var.a.k();
         }
-        if (!this.e || this.d != i2) {
-            this.e = true;
-            this.d = i2;
-            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+    }
+
+    @Override
+    public void q() {
+        HashMap hashMap = this.i;
+        for (rv2 rv2Var : hashMap.values()) {
+            kj0 kj0Var = rv2Var.a;
+            qv2 qv2Var = rv2Var.c;
+            kj0Var.p(rv2Var.b);
+            kj0Var.s(qv2Var);
+            kj0Var.r(qv2Var);
         }
-        paint.setColor(i);
-        c(canvas, vhdVar);
+        hashMap.clear();
+    }
+
+    public abstract xc7 u(Integer num, xc7 xc7Var);
+
+    public abstract void x(Integer num, kj0 kj0Var, awd awdVar);
+
+    public final void y(final Integer num, kj0 kj0Var) {
+        HashMap hashMap = this.i;
+        i4h.f(!hashMap.containsKey(num));
+        ?? r1 = new yc7() {
+            @Override
+            public final void a(kj0 kj0Var2, awd awdVar) {
+                sv2.this.x(num, kj0Var2, awdVar);
+            }
+        };
+        qv2 qv2Var = new qv2(this, num);
+        hashMap.put(num, new rv2(kj0Var, r1, qv2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        kj0Var.getClass();
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = qv2Var;
+        ((CopyOnWriteArrayList) kj0Var.c.d).add(obj);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = kj0Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = qv2Var;
+        copyOnWriteArrayList.add(obj2);
+        ex8 ex8Var = this.g;
+        ex8Var.getClass();
+        qf3 qf3Var = this.h;
+        qf3Var.getClass();
+        kj0Var.l(r1, ex8Var, qf3Var);
+        if (this.b.isEmpty()) {
+            kj0Var.d(r1);
+        }
+    }
+
+    public long v(long j, Integer num) {
+        return j;
+    }
+
+    public int w(int i, Integer num) {
+        return i;
     }
 }

@@ -1,17 +1,25 @@
 package defpackage;
-public final class lve implements k68 {
-    public static final lve a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+import java.util.Arrays;
+public final class lve implements wp {
+    public final byte a;
+
+    public lve(o20 o20Var) {
+        this.a = o20Var.a;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof lve) && a3h.a(Integer.valueOf(this.a), Integer.valueOf(((lve) obj).a)) && a3h.a(1, 1) && a3h.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (a3h.a(bool, bool)) {
+                return true;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

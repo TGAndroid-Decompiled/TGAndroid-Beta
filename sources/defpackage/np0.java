@@ -1,32 +1,35 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 public final class np0 implements Runnable {
-    public final byte a;
-    public final SpannableStringBuilder b;
+    public final byte a = 1;
+    public final TLRPC.Chat b;
 
-    public np0(SpannableStringBuilder spannableStringBuilder, byte b) {
-        this.a = b;
-        this.b = spannableStringBuilder;
+    public np0(geb gebVar, TLRPC.Chat chat) {
+        this.b = chat;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
+        TLRPC.Chat chat = this.b;
         switch (b) {
             case 0:
-                b61 Y = b61.Y();
-                if (Y != null) {
-                    Y.Q(2131624029, 30, spannableStringBuilder).j();
+                if (chat != null) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    LaunchActivity.R().showAsSheet(new fr0(-chat.id), obj);
                     return;
                 }
                 return;
             default:
-                u51 I = j88.h().I(2131623990, uo6.M0(2131749427, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
+                geb.h2(elb.m0(chat, true));
                 return;
         }
+    }
+
+    public np0(TLRPC.Chat chat) {
+        this.b = chat;
     }
 }

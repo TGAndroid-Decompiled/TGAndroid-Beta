@@ -1,184 +1,372 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.view.ScaleGestureDetector;
-import android.view.WindowManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.Crop.CropAreaView;
-public final class m83 implements ScaleGestureDetector.OnScaleGestureListener {
-    public final byte a;
-    public final Object b;
+public final class m83 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
+    public String f;
+    public final TextPaint h;
+    public float n;
+    public final RectF r;
+    public float s;
+    public l83 w;
 
-    public m83(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public m83(Context context) {
+        super(context);
+        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
+        Paint paint = new Paint();
+        this.a = paint;
+        Paint.Style style = Paint.Style.FILL;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint.setAlpha(255);
+        paint.setAntiAlias(true);
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        paint2.setStyle(style);
+        paint2.setColor(-11420173);
+        paint2.setAlpha(255);
+        paint2.setAntiAlias(true);
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(2131232296);
+        imageView.setBackgroundDrawable(ord.d0(1090519039, 1, -1));
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setOnClickListener(new View.OnClickListener(this) {
+            public final m83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                m83 m83Var = this.b;
+                switch (b) {
+                    case 0:
+                        l83 l83Var = m83Var.w;
+                        if (l83Var != null) {
+                            m83Var.setMirrored(l83Var.a());
+                            return;
+                        }
+                        return;
+                    case 1:
+                        l83 l83Var2 = m83Var.w;
+                        if (l83Var2 != null) {
+                            l83Var2.b();
+                            return;
+                        }
+                        return;
+                    default:
+                        l83 l83Var3 = m83Var.w;
+                        if (l83Var3 != null) {
+                            m83Var.setRotated(l83Var3.d());
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        imageView.setOnLongClickListener(new yu(this, (byte) 3));
+        imageView.setContentDescription(qo6.M0(2131754835, null));
+        addView(imageView, tzg.e(70, 64, 19));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(2131232294);
+        imageView2.setBackgroundDrawable(ord.d0(1090519039, 1, -1));
+        imageView2.setScaleType(scaleType);
+        imageView2.setOnClickListener(new View.OnClickListener(this) {
+            public final m83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                m83 m83Var = this.b;
+                switch (b) {
+                    case 0:
+                        l83 l83Var = m83Var.w;
+                        if (l83Var != null) {
+                            m83Var.setMirrored(l83Var.a());
+                            return;
+                        }
+                        return;
+                    case 1:
+                        l83 l83Var2 = m83Var.w;
+                        if (l83Var2 != null) {
+                            l83Var2.b();
+                            return;
+                        }
+                        return;
+                    default:
+                        l83 l83Var3 = m83Var.w;
+                        if (l83Var3 != null) {
+                            m83Var.setRotated(l83Var3.d());
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        imageView2.setVisibility(8);
+        imageView2.setContentDescription(qo6.M0(2131754918, null));
+        addView(imageView2, tzg.e(70, 64, 19));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setImageResource(2131232297);
+        imageView3.setBackgroundDrawable(ord.d0(1090519039, 1, -1));
+        imageView3.setScaleType(scaleType);
+        imageView3.setOnClickListener(new View.OnClickListener(this) {
+            public final m83 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                m83 m83Var = this.b;
+                switch (b) {
+                    case 0:
+                        l83 l83Var = m83Var.w;
+                        if (l83Var != null) {
+                            m83Var.setMirrored(l83Var.a());
+                            return;
+                        }
+                        return;
+                    case 1:
+                        l83 l83Var2 = m83Var.w;
+                        if (l83Var2 != null) {
+                            l83Var2.b();
+                            return;
+                        }
+                        return;
+                    default:
+                        l83 l83Var3 = m83Var.w;
+                        if (l83Var3 != null) {
+                            m83Var.setRotated(l83Var3.d());
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        imageView3.setContentDescription(qo6.M0(2131754778, null));
+        addView(imageView3, tzg.e(70, 64, 21));
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(an.M(14.0f));
+        setWillNotDraw(false);
+        b(0.0f);
     }
 
-    public final void b() {
-        float f;
-        qu4 qu4Var = (qu4) this.b;
-        WindowManager.LayoutParams layoutParams = qu4Var.g;
-        int i = (int) (qu4Var.i() * qu4Var.D);
-        layoutParams.width = i;
-        qu4Var.B = i;
-        iu8 iu8Var = qu4Var.b;
-        int Y = iu8Var.Y();
-        int q0 = iu8Var.q0();
-        if (Y > 0 && q0 > 0) {
-            f = q0 / Y;
+    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
+        int cos;
+        int M;
+        int i4;
+        int M2 = (int) ((i2 / 2.0f) - an.M(70.0f));
+        int cos2 = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
+        float abs = Math.abs(cos) / M2;
+        int min = Math.min(255, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
+        if (z) {
+            paint = this.b;
+        }
+        Paint paint2 = paint;
+        paint2.setAlpha(min);
+        if (z) {
+            M = an.M(16.0f);
+            i4 = 4;
         } else {
-            f = 0.5625f;
+            M = an.M(12.0f);
+            i4 = 2;
         }
-        int j = (int) (((int) (qu4.j(f) * f)) * qu4Var.D);
-        layoutParams.height = j;
-        qu4Var.C = j;
-        qu4Var.v();
-        qu4Var.a.b.d();
+        int i5 = i4 / 2;
+        canvas.drawRect(cos2 - i5, (i3 - M) / 2, cos2 + i5, (i3 + M) / 2, paint2);
+    }
+
+    public final void b(float f) {
+        this.n = f;
+        if (Math.abs(f) < 0.099d) {
+            f = Math.abs(f);
+        }
+        this.f = String.format("%.1fº", Float.valueOf(f));
+        invalidate();
     }
 
     @Override
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        int i;
+    public float getRotation() {
+        return this.n;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
         float f;
-        int i2;
-        float n;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                float scaleFactor = scaleGestureDetector.getScaleFactor();
-                if (Float.isNaN(scaleFactor) || Float.isInfinite(scaleFactor)) {
-                    return false;
-                }
-                b93 b93Var = ((n83) obj).b;
-                float focusX = scaleGestureDetector.getFocusX();
-                float focusY = scaleGestureDetector.getFocusY();
-                CropAreaView cropAreaView = b93Var.a;
-                ImageView imageView = b93Var.b;
-                if (b93Var.J) {
-                    return true;
-                }
-                float f2 = b93Var.P.e;
-                if (f2 * scaleFactor > 30.0f) {
-                    scaleFactor = 30.0f / f2;
-                }
-                if (!b93Var.r) {
-                    i = cn.m;
+        Paint paint;
+        boolean z;
+        Paint paint2;
+        boolean z2;
+        super.onDraw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        float f2 = ((-this.n) * 2.0f) % 5.0f;
+        int floor = (int) Math.floor(f / 5.0f);
+        int i = 0;
+        while (true) {
+            Paint paint3 = this.b;
+            if (i < 16) {
+                Paint paint4 = this.a;
+                if (i >= floor && (i != 0 || f2 >= 0.0f)) {
+                    paint = paint4;
                 } else {
-                    i = 0;
+                    paint = paint3;
                 }
-                b93Var.P.f(scaleFactor, b93Var.P.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), b93Var.P.a() * (pl4.y((imageView.getHeight() - b93Var.H) - i, b93Var.I, 2.0f, focusY) / cropAreaView.getCropHeight()));
-                b93Var.r(false);
-                return true;
-            default:
-                qu4 qu4Var = (qu4) obj;
-                qu4Var.D = igf.a(scaleGestureDetector.getScaleFactor() * qu4Var.D, 0.75f, qu4Var.E);
-                qu4Var.B = (int) (qu4Var.i() * qu4Var.D);
-                iu8 iu8Var = qu4Var.b;
-                int Y = iu8Var.Y();
-                int q0 = iu8Var.q0();
-                if (Y > 0 && q0 > 0) {
-                    f = q0 / Y;
+                if (i != floor && (i != 0 || floor != -1)) {
+                    z = false;
                 } else {
-                    f = 0.5625f;
+                    z = true;
                 }
-                qu4Var.C = (int) (((int) (qu4.j(f) * f)) * qu4Var.D);
-                cn.g3(new yo4(this, (byte) 9));
-                if (scaleGestureDetector.getFocusX() >= cn.q.x / 2.0f) {
-                    n = (i2 - qu4Var.B) - qu4.n();
-                } else {
-                    n = qu4.n();
+                m83 m83Var = this;
+                Canvas canvas2 = canvas;
+                m83Var.a(canvas2, i, f2, width, height, z, paint);
+                int i2 = i;
+                if (i2 != 0) {
+                    int i3 = -i2;
+                    if (i3 > floor) {
+                        paint2 = paint3;
+                    } else {
+                        paint2 = paint4;
+                    }
+                    if (i3 == floor + 1) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    m83Var.a(canvas2, i3, f2, width, height, z2, paint2);
                 }
-                h8b h8bVar = qu4Var.H;
-                if (!h8bVar.f) {
-                    h8bVar.b = qu4Var.F;
-                    h8bVar.c = true;
-                    h8bVar.m.i = n;
-                } else {
-                    h8bVar.m.i = n;
-                }
-                h8bVar.h();
-                float focusY2 = scaleGestureDetector.getFocusY();
-                float f3 = qu4Var.C;
-                float e = qu4.e(focusY2 - (f3 / 2.0f), f3);
-                h8b h8bVar2 = qu4Var.I;
-                if (!h8bVar2.f) {
-                    h8bVar2.b = qu4Var.G;
-                    h8bVar2.c = true;
-                    h8bVar2.m.i = e;
-                } else {
-                    h8bVar2.m.i = e;
-                }
-                h8bVar2.h();
-                return true;
+                i = i2 + 1;
+                this = m83Var;
+                canvas = canvas2;
+            } else {
+                m83 m83Var2 = this;
+                Canvas canvas3 = canvas;
+                paint3.setAlpha(255);
+                RectF rectF = m83Var2.r;
+                rectF.left = (width - an.M(2.5f)) / 2;
+                rectF.top = g19.E(22.0f, height, 2);
+                rectF.right = (an.M(2.5f) + width) / 2;
+                rectF.bottom = (an.M(22.0f) + height) / 2;
+                canvas3.drawRoundRect(rectF, an.M(2.0f), an.M(2.0f), paint3);
+                String str = m83Var2.f;
+                TextPaint textPaint = m83Var2.h;
+                canvas3.drawText(m83Var2.f, (width - textPaint.measureText(str)) / 2.0f, an.M(14.0f), textPaint);
+                return;
+            }
         }
     }
 
     @Override
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        float f;
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                qu4 qu4Var = (qu4) this.b;
-                WindowManager.LayoutParams layoutParams = qu4Var.g;
-                iu8 iu8Var = qu4Var.b;
-                if (qu4Var.v) {
-                    qu4Var.v = false;
-                    qu4Var.S = false;
-                    iu8Var.W();
-                    cn.r(qu4Var.U);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), an.M(400.0f)), 1073741824), i2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        float x = motionEvent.getX();
+        if (actionMasked == 0) {
+            this.s = x;
+            l83 l83Var = this.w;
+            if (l83Var != null) {
+                l83Var.e();
+                return true;
+            }
+        } else if (actionMasked != 1 && actionMasked != 3) {
+            if (actionMasked == 2) {
+                float y = ayb.y(this.n, (float) ((((this.s - x) / an.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                if (Build.VERSION.SDK_INT >= 27) {
+                    try {
+                        if ((Math.abs(y - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(y - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
+                            performHapticFeedback(3, 1);
+                        } else if (Math.floor(this.n / 2.5f) != Math.floor(y / 2.5f)) {
+                            an.c4(this);
+                        }
+                    } catch (Exception unused) {
+                    }
                 }
-                qu4Var.w = true;
-                layoutParams.width = (int) (qu4Var.i() * qu4Var.E);
-                int Y = iu8Var.Y();
-                int q0 = iu8Var.q0();
-                if (Y > 0 && q0 > 0) {
-                    f = q0 / Y;
-                } else {
-                    f = 0.5625f;
+                if (Math.abs(y - this.n) > 0.001d) {
+                    if (Math.abs(y) < 0.05d) {
+                        y = 0.0f;
+                    }
+                    b(y);
+                    l83 l83Var2 = this.w;
+                    if (l83Var2 != null) {
+                        l83Var2.f(this.n);
+                    }
+                    this.s = x;
                 }
-                layoutParams.height = (int) (((int) (qu4.j(f) * f)) * qu4Var.E);
-                qu4Var.v();
-                break;
+            }
+        } else {
+            l83 l83Var3 = this.w;
+            if (l83Var3 != null) {
+                l83Var3.c();
+            }
+            an.k2(String.format("%.1f°", Float.valueOf(this.n)));
+            return true;
         }
         return true;
     }
 
-    @Override
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                qu4 qu4Var = (qu4) this.b;
-                sp4 A = sp4.A(qu4Var.d);
-                ((SharedPreferences) A.b).edit().putFloat("scale_factor", qu4Var.D).apply();
-                if (!qu4Var.H.f && !qu4Var.I.f) {
-                    b();
-                    return;
-                }
-                ArrayList arrayList = new ArrayList();
-                mu4 mu4Var = new mu4(this, arrayList);
-                h8b h8bVar = qu4Var.H;
-                if (!h8bVar.f) {
-                    arrayList.add(h8bVar);
-                } else {
-                    h8bVar.a(mu4Var);
-                }
-                h8b h8bVar2 = qu4Var.I;
-                if (!h8bVar2.f) {
-                    arrayList.add(h8bVar2);
-                    return;
-                } else {
-                    h8bVar2.a(mu4Var);
-                    return;
-                }
+    public void setAspectLock(boolean z) {
+        PorterDuffColorFilter porterDuffColorFilter;
+        if (z) {
+            porterDuffColorFilter = new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY);
+        } else {
+            porterDuffColorFilter = null;
         }
+        this.c.setColorFilter(porterDuffColorFilter);
     }
 
-    private final void a(ScaleGestureDetector scaleGestureDetector) {
+    public void setListener(l83 l83Var) {
+        this.w = l83Var;
+    }
+
+    public void setMirrored(boolean z) {
+        PorterDuffColorFilter porterDuffColorFilter = null;
+        if (z) {
+            porterDuffColorFilter = new PorterDuffColorFilter(ord.v0(null, ord.ig, false), PorterDuff.Mode.MULTIPLY);
+        }
+        this.e.setColorFilter(porterDuffColorFilter);
+    }
+
+    public void setRotated(boolean z) {
+        PorterDuffColorFilter porterDuffColorFilter = null;
+        if (z) {
+            porterDuffColorFilter = new PorterDuffColorFilter(ord.v0(null, ord.ig, false), PorterDuff.Mode.MULTIPLY);
+        }
+        this.d.setColorFilter(porterDuffColorFilter);
+    }
+
+    public void setFreeform(boolean z) {
     }
 }

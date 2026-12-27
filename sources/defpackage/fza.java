@@ -1,40 +1,58 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class fza implements bxa {
-    public final a1b a;
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class fza extends rx1 {
+    public boolean je;
+    public final int ke;
+    public final s1b le;
 
-    public fza(a1b a1bVar) {
-        this.a = a1bVar;
+    public fza(s1b s1bVar, Bundle bundle, int i) {
+        super(bundle);
+        this.le = s1bVar;
+        this.ke = i;
+        this.je = true;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, qh7 qh7Var) {
-        a1b a1bVar = this.a;
-        l24.E0(a1bVar.k1, qh7Var, a1bVar.g1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.a.r1;
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        a1b a1bVar = this.a;
-        e eVar = a1bVar.k1;
-        if (z) {
-            h01 j = k09.j(eVar.getParentActivity(), false, 1, null);
-            j.R = str;
-            j.S = false;
-            CharSequence[] charSequenceArr = {uo6.M0(2131747382, "Open"), uo6.M0(2131751690, "Copy")};
-            jj jjVar = new jj(this, str, (byte) 13);
-            j.O = charSequenceArr;
-            j.N = jjVar;
-            eVar.showDialog(j);
-            return;
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        s1b s1bVar = this.le;
+        e1b e1bVar = s1bVar.L;
+        if (this.je) {
+            if (this.o0 != null) {
+                Ma("");
+                this.o0.P(e1bVar.x, false);
+            }
+            pu1 pu1Var = this.H1;
+            if (pu1Var != null) {
+                pu1Var.e(e1bVar.y, false);
+            }
+            q57 mediaDataController = s1bVar.k1.getMediaDataController();
+            int classGuid = getClassGuid();
+            jm9 jm9Var = e1bVar.y;
+            String str = e1bVar.x;
+            ArrayList arrayList = e1bVar.n;
+            ArrayList arrayList2 = e1bVar.h;
+            int i = e1bVar.w;
+            boolean z3 = e1bVar.s;
+            mediaDataController.U0 = jm9Var;
+            mediaDataController.h1 = str;
+            boolean[] zArr = mediaDataController.b1;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.d1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.e1.clear();
+            mediaDataController.e1.addAll(arrayList);
+            mediaDataController.o2();
+            int[] iArr = mediaDataController.a1;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.i1 = this.ke;
+            mediaDataController.getNotificationCenter().k(e38.J0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.f0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.i1), Integer.valueOf(mediaDataController.l0()), Boolean.TRUE);
+            this.je = false;
         }
-        a1bVar.e1(str);
+        super.onTransitionAnimationStart(z, z2);
     }
 }

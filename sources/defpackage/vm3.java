@@ -1,151 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class vm3 extends un9 {
-    public final byte i3;
-    public final to3 j3;
+import android.animation.ValueAnimator;
+public final class vm3 implements Runnable {
+    public final byte a;
+    public final wm3 b;
 
-    public vm3(to3 to3Var, Context context, byte b) {
-        super(context, null);
-        this.i3 = b;
-        this.j3 = to3Var;
+    public vm3(wm3 wm3Var, byte b) {
+        this.a = b;
+        this.b = wm3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        boolean z;
-        switch (this.i3) {
-            case 1:
-                to3 to3Var = this.j3;
-                ArrayList arrayList = to3Var.T;
-                arrayList.clear();
-                int i = 0;
-                for (int i2 = 0; i2 < getChildCount(); i2++) {
-                    bn3 bn3Var = (bn3) getChildAt(i2);
-                    int U = RecyclerView.U(bn3Var);
-                    bn3Var.b = U;
-                    boolean z2 = true;
-                    bn3Var.a = true;
-                    if (U == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    bn3Var.d = z;
-                    if (U != to3Var.H.size() - 1) {
-                        z2 = false;
-                    }
-                    bn3Var.c = z2;
-                    arrayList.add(bn3Var);
-                }
-                Collections.sort(arrayList, to3Var.A0);
-                while (i < arrayList.size()) {
-                    bn3 bn3Var2 = (bn3) arrayList.get(i);
-                    int save = canvas.save();
-                    canvas.translate(bn3Var2.getX(), bn3Var2.getY());
-                    if (bn3Var2.getAlpha() != 1.0f) {
-                        canvas2 = canvas;
-                        canvas2.saveLayerAlpha(-cn.M(4.0f), -cn.M(4.0f), cn.M(50.0f), cn.M(50.0f), (int) (bn3Var2.getAlpha() * 255.0f), 31);
-                    } else {
-                        canvas2 = canvas;
-                    }
-                    canvas2.scale(bn3Var2.getScaleX(), bn3Var2.getScaleY(), cn.M(14.0f), bn3Var2.getCy());
-                    bn3Var2.draw(canvas2);
-                    canvas2.restoreToCount(save);
-                    i++;
-                    canvas = canvas2;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
+    public final void run() {
+        byte b = this.a;
+        wm3 wm3Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 0) {
-                    to3 to3Var = this.j3;
-                    if (to3Var.g0 > 0.2f || to3Var.getAlpha() == 0.0f) {
-                        return false;
-                    }
+                oo3 oo3Var = wm3Var.f0;
+                ValueAnimator valueAnimator = oo3Var.n0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
                 }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.i3) {
-            case 0:
-                if (this.j3.T.contains(view)) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                return false;
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.i3) {
-            case 0:
-                ArrayList arrayList = this.j3.f0;
-                super.onLayout(z, i, i2, i3, i4);
-                for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    ((Runnable) arrayList.get(i5)).run();
-                }
-                arrayList.clear();
+                oo3Var.o0 = null;
                 return;
             default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void q0(int i) {
-        switch (this.i3) {
-            case 1:
-                ss5 ss5Var = this.j3.N;
-                if (ss5Var != null) {
-                    ss5Var.f(true);
-                    return;
-                }
-                return;
-            default:
+                wm3Var.x = false;
+                wm3Var.invalidate();
                 return;
         }
     }

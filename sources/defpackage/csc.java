@@ -1,56 +1,30 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-public class csc extends URLSpan {
-    public final boolean a;
-    public final v5c b;
-    public TLObject c;
-    public String d;
+import org.telegram.tgnet.tl.TL_account;
+public final class csc extends TLMethod {
+    public long bot_id;
+    public String public_key;
+    public String scope;
 
-    public csc(String str, v5c v5cVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = v5cVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_account.authorizationForm.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            k31.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
-        }
-        k31.u(view.getContext(), url);
+    public final String getName() {
+        return "account.getAuthorizationForm";
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        v5c v5cVar = this.b;
-        if (v5cVar != null) {
-            v5cVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-    }
-
-    public csc(String str, int i) {
-        this(str, (v5c) null);
-        this.a = true;
-    }
-
-    public csc(String str) {
-        this(str, (v5c) null);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1456907910);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.scope);
+        outputSerializedData.writeString(this.public_key);
     }
 }

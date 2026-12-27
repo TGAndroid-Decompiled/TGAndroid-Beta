@@ -1,35 +1,67 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class d05 extends AnimatorListenerAdapter {
+import android.graphics.Bitmap;
+public final class d05 implements g15 {
     public final byte a;
-    public final e05 b;
+    public final Object b;
 
-    public d05(e05 e05Var, byte b) {
+    public d05(Object obj, byte b) {
         this.a = b;
-        this.b = e05Var;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final Object apply(Object obj) {
         byte b = this.a;
-        e05 e05Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                int[] iArr = e05Var.Q;
-                e05Var.P = iArr;
-                e05Var.R = 0.0f;
-                e05Var.c(iArr, 0);
-                if (e05Var.isAttachedToWindow()) {
-                    cn.h3(e05Var.U, 2000L);
-                    return;
+                h05 h05Var = (h05) obj2;
+                r5e r5eVar = (r5e) obj;
+                if (r5eVar == null) {
+                    return null;
                 }
-                return;
+                if ((h05Var.b & 2048) != 0 && ap2.f(r5eVar.g)) {
+                    return null;
+                }
+                return r5eVar;
+            case 1:
+                nv7 nv7Var = (nv7) obj2;
+                r5e r5eVar2 = (r5e) obj;
+                if (r5eVar2 == null) {
+                    return null;
+                }
+                if ((nv7Var.b & 1024) != 0 && ap2.f(r5eVar2.g)) {
+                    return null;
+                }
+                return r5eVar2;
+            case 2:
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                q06 q06Var = (q06) ((x5b) obj2).c;
+                if (q06Var.a(Math.max(height, width))) {
+                    if (q06Var.a(height)) {
+                        height--;
+                    }
+                    if (q06Var.a(width)) {
+                        width--;
+                    }
+                    return k00.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
+                }
+                return bitmap;
             default:
-                e05Var.c0 = 1.0f;
-                e05Var.invalidate();
-                return;
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((re) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
+                }
+                return k00.r(bitmap2);
         }
     }
 }

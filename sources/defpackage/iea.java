@@ -1,13 +1,33 @@
 package defpackage;
-public final class iea extends rh3 {
-    public final lp3 F;
+public final class iea extends uqg {
+    public final mea a;
 
-    public iea(lp3 lp3Var) {
-        this.F = lp3Var;
+    public iea(mea meaVar) {
+        this.a = meaVar;
     }
 
     @Override
-    public final void P(vo9 vo9Var) {
-        this.F.invalidate();
+    public final boolean a(int i, int i2) {
+        mea meaVar = this.a;
+        return ((jea) meaVar.n.get(i)).equals(meaVar.r.get(i2));
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        mea meaVar = this.a;
+        if (((jea) meaVar.n.get(i)).a.h == ((jea) meaVar.r.get(i2)).a.h) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.n.size();
     }
 }

@@ -1,9 +1,3 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class yw1 extends qh7 {
-    @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
-    }
+public final class yw1 extends xp6 {
 }

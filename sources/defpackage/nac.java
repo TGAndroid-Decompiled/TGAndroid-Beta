@@ -1,71 +1,88 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class nac {
-    public static final long b = ez.a.objectFieldOffset(nac.class.getDeclaredField("_size$volatile"));
-    private volatile int _size$volatile;
-    public cc4[] a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nac extends x9c {
+    public long actor_id;
+    public long channel_id;
+    public int date;
+    private int flags;
+    public TLRPC.TL_chatInviteExported invite;
+    public TLRPC.ChannelParticipant new_participant;
+    public TLRPC.ChannelParticipant prev_participant;
+    public int qts;
+    public long user_id;
+    public boolean via_chatlist;
 
-    public final void a(cc4 cc4Var) {
-        cc4Var.d((dc4) this);
-        cc4[] cc4VarArr = this.a;
-        if (cc4VarArr == null) {
-            cc4VarArr = new cc4[4];
-            this.a = cc4VarArr;
-        } else if (b() >= cc4VarArr.length) {
-            cc4VarArr = (cc4[]) Arrays.copyOf(cc4VarArr, b() << 1);
-            this.a = cc4VarArr;
+    @Override
+    public final String getName() {
+        return "updateChannelParticipant";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.via_chatlist = TLObject.hasFlag(readInt32, 8);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        this.actor_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        int b2 = b();
-        ez.a.putIntVolatile(this, b, b2 + 1);
-        cc4VarArr[b2] = cc4Var;
-        cc4Var.b = b2;
-        e(b2);
-    }
-
-    public final int b() {
-        return ez.a.getIntVolatile(this, b);
-    }
-
-    public final void c(cc4 cc4Var) {
-        synchronized (this) {
-            if (cc4Var.b() != null) {
-                d(cc4Var.b);
-            }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-    }
-
-    public final defpackage.cc4 d(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nac.d(int):cc4");
-    }
-
-    public final void e(int i) {
-        while (i > 0) {
-            cc4[] cc4VarArr = this.a;
-            cc4VarArr.getClass();
-            int i2 = (i - 1) / 2;
-            cc4 cc4Var = cc4VarArr[i2];
-            cc4Var.getClass();
-            cc4 cc4Var2 = cc4VarArr[i];
-            cc4Var2.getClass();
-            if (cc4Var.compareTo(cc4Var2) <= 0) {
-                return;
-            }
-            f(i, i2);
-            i = i2;
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.invite = TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
+        this.qts = inputSerializedData.readInt32(z);
     }
 
-    public final void f(int i, int i2) {
-        cc4[] cc4VarArr = this.a;
-        cc4VarArr.getClass();
-        cc4 cc4Var = cc4VarArr[i2];
-        cc4Var.getClass();
-        cc4 cc4Var2 = cc4VarArr[i];
-        cc4Var2.getClass();
-        cc4VarArr[i] = cc4Var;
-        cc4VarArr[i2] = cc4Var2;
-        cc4Var.b = i;
-        cc4Var2.b = i2;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        outputSerializedData.writeInt32(-1738720581);
+        int flag = TLObject.setFlag(this.flags, 8, this.via_chatlist);
+        this.flags = flag;
+        boolean z3 = false;
+        if (this.prev_participant != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag2 = TLObject.setFlag(flag, 1, z);
+        this.flags = flag2;
+        if (this.new_participant != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        int flag3 = TLObject.setFlag(flag2, 2, z2);
+        this.flags = flag3;
+        if (this.invite != null) {
+            z3 = true;
+        }
+        int flag4 = TLObject.setFlag(flag3, 4, z3);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeInt32(this.date);
+        outputSerializedData.writeInt64(this.actor_id);
+        outputSerializedData.writeInt64(this.user_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.prev_participant.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.new_participant.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.invite.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.qts);
     }
 }

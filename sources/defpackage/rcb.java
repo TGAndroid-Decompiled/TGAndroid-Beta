@@ -1,43 +1,78 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class rcb extends FrameLayout {
-    public final scb a;
+import org.telegram.tgnet.tl.TL_stars;
+public final class rcb implements View.OnClickListener {
+    public final byte a;
+    public final fdb b;
 
-    public rcb(scb scbVar, Context context) {
-        super(context);
-        this.a = scbVar;
+    public rcb(fdb fdbVar, byte b) {
+        this.a = b;
+        this.b = fdbVar;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        View childAt;
-        super.onLayout(z, i, i2, i3, i4);
-        scb scbVar = this.a;
-        gu5 gu5Var = scbVar.i;
-        if (gu5Var != null && gu5Var.d.getChildCount() >= 2 && scbVar.u != null && scbVar.n != null) {
-            View childAt2 = gu5Var.d.getChildAt(1);
-            float f = 0.0f;
-            float f2 = 0.0f;
-            while (childAt2 != null) {
-                if (childAt2 != scbVar.n) {
-                    f += childAt2.getLeft() - childAt2.getScrollX();
-                    f2 += childAt2.getTop() - childAt2.getScrollY();
-                    if (childAt2.getParent() instanceof View) {
-                        childAt2 = (View) childAt2.getParent();
-                    } else {
-                        childAt2 = null;
-                    }
-                } else {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) scbVar.u.getLayoutParams();
-                    scbVar.u.setTranslationY(((f2 - scbVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - scbVar.u.getMeasuredHeight());
-                    scbVar.u.q(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + ((f - scbVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - cn.M(12.0f));
+    public final void onClick(View view) {
+        ddb ddbVar;
+        byte b = this.a;
+        fdb fdbVar = this.b;
+        switch (b) {
+            case 0:
+                if (fdbVar.T.getAlpha() >= 1.0f) {
+                    fdbVar.k0.run();
                     return;
                 }
-            }
+                return;
+            case 1:
+                if (fdbVar.T.getAlpha() >= 1.0f) {
+                    fdbVar.k0.run();
+                    return;
+                }
+                return;
+            case 2:
+                fdbVar.c((ucb) view);
+                return;
+            case 3:
+                fdbVar.c((ucb) view);
+                return;
+            default:
+                ddb ddbVar2 = (ddb) view;
+                if (ddbVar2.n) {
+                    Runnable runnable = fdbVar.l0;
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                TL_stars.StarGift starGift = ddbVar2.r;
+                if (starGift == null) {
+                    starGift = null;
+                }
+                boolean z = true;
+                if (starGift != null && !ddbVar2.s) {
+                    ddbVar2.a(null, true);
+                    fdbVar.e(true);
+                    return;
+                }
+                int i = 0;
+                while (true) {
+                    ddb[] ddbVarArr = fdbVar.n;
+                    if (i < ddbVarArr.length && (ddbVar = ddbVarArr[i]) != view) {
+                        if (ddbVar != null) {
+                            TL_stars.StarGift starGift2 = ddbVar.r;
+                            if (starGift2 == null) {
+                                starGift2 = null;
+                            }
+                            if (starGift2 != null) {
+                                z = false;
+                            }
+                        }
+                        i++;
+                    }
+                }
+                fdbVar.j0.a(new pu9(fdbVar, ddbVar2, (byte) 18), Boolean.valueOf(z));
+                return;
         }
     }
 }

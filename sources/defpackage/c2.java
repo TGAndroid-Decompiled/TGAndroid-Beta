@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class c2 implements g23 {
-    public final h23 a;
+public abstract class c2 implements a23 {
+    public final b23 a;
 
-    public c2(h23 h23Var) {
-        this.a = h23Var;
+    public c2(b23 b23Var) {
+        this.a = b23Var;
     }
 
     @Override
-    public final Object fold(Object obj, o15 o15Var) {
-        return o15Var.invoke(obj, this);
+    public final Object fold(Object obj, k15 k15Var) {
+        return k15Var.invoke(obj, this);
     }
 
     @Override
-    public g23 get(h23 h23Var) {
-        return q1f.a(this, h23Var);
+    public a23 get(b23 b23Var) {
+        return fmg.a(this, b23Var);
     }
 
     @Override
-    public final h23 getKey() {
+    public final b23 getKey() {
         return this.a;
     }
 
     @Override
-    public i23 minusKey(h23 h23Var) {
-        return q1f.b(this, h23Var);
+    public c23 minusKey(b23 b23Var) {
+        return fmg.b(this, b23Var);
     }
 
     @Override
-    public final i23 plus(i23 i23Var) {
-        return q1f.c(this, i23Var);
+    public final c23 plus(c23 c23Var) {
+        return fmg.c(this, c23Var);
     }
 }

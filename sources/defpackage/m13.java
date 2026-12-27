@@ -1,25 +1,112 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-public final class m13 extends LinearLayout {
-    public final yg0 a;
-    public final q4b b;
-    public final z6c c;
-    public TLRPC.StickerSetCovered d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class m13 extends View implements hrd {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public int d;
+    public long e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
-    public m13(Context context, z6c z6cVar) {
+    public m13(Context context, int i) {
         super(context);
-        this.c = z6cVar;
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        q4b q4bVar = new q4b(context);
-        this.b = q4bVar;
-        q4bVar.setTextSize(16);
-        q4bVar.setTextColor(-1);
-        setOrientation(0);
-        addView(yg0Var, eff.t(24, 24, 17, 17, 0, 17, 0));
-        addView(q4bVar, eff.t(-2, -2, 17, 0, 0, 12, 0));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.d = 0;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(an.M(2.0f));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(an.M(2.0f));
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        if (i == 0) {
+            this.f = ord.v7;
+            this.h = ord.w7;
+        } else if (i == 1) {
+            this.f = ord.x7;
+            this.h = ord.y7;
+        } else if (i == 2) {
+            this.f = ord.z7;
+            this.h = ord.A7;
+        } else if (i == 3) {
+            this.f = ord.B7;
+            this.h = ord.C7;
+        }
+        updateColors();
+    }
+
+    public final void a(int i, int i2) {
+        this.f = -1;
+        this.h = -1;
+        this.n = i;
+        this.r = i2;
+        updateColors();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = System.currentTimeMillis();
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (getVisibility() != 0) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.e;
+        this.e = currentTimeMillis;
+        this.d = (int) ((((float) (j * 360)) / 1000.0f) + this.d);
+        int measuredWidth = (getMeasuredWidth() / 2) - an.M(9.0f);
+        int measuredHeight = (getMeasuredHeight() / 2) - an.M(9.0f);
+        RectF rectF = this.c;
+        rectF.set(measuredWidth, measuredHeight, an.M(18.0f) + measuredWidth, an.M(18.0f) + measuredHeight);
+        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, an.M(9.0f), this.a);
+        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
+        invalidate();
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        this.e = System.currentTimeMillis();
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = this.f;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor(ord.v0(null, i, false));
+        } else {
+            paint.setColor(this.n);
+        }
+        int i2 = this.h;
+        Paint paint2 = this.b;
+        if (i2 >= 0) {
+            paint2.setColor(ord.v0(null, i2, false));
+        } else {
+            paint2.setColor(this.r);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

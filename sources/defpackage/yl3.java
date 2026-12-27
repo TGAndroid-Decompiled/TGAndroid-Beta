@@ -1,31 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class yl3 extends ReplacementSpan {
-    public final int a;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class yl3 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Object b;
 
-    public yl3(int i) {
-        this.a = i;
+    public yl3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                am3 am3Var = (am3) obj;
+                Dialog dialog = am3Var.z0;
+                if (dialog != null) {
+                    am3Var.onDismiss(dialog);
+                    return;
+                }
+                return;
+            default:
+                ImageView imageView = ((PhotoViewer) obj).H3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new vp8(this, (byte) 3)).setDuration(150L).start();
+                    return;
+                }
+                return;
         }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
-        }
-        return this.a;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

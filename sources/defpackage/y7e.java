@@ -1,27 +1,52 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class y7e {
-    public static final int a = 0;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class y7e extends View {
+    public final byte a;
 
-    static {
-        y7e.class.getClassLoader();
+    public y7e(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.a) {
+            case 1:
+                if (qo6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = an.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (qo6.a0) {
+                    i = an.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (an.q.y * 0.4f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
     }
 }

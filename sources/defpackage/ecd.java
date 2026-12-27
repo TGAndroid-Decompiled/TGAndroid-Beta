@@ -1,50 +1,63 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class ecd implements View.OnAttachStateChangeListener {
-    public final js5 a;
-    public final TL_wallet.walletTransaction[] b;
-    public final dcd c;
-    public final int d;
-    public final vwc e;
-    public final az7[] f;
-    public final String[] h;
-    public final boolean[] n;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class ecd extends TLMethod {
+    public int flags;
+    public TLRPC.InputPeer peer;
+    public String ref;
+    public String to_lang;
+    public String tone;
+    public ArrayList<Integer> id = new ArrayList<>();
+    public ArrayList<TLRPC.TL_textWithEntities> text = new ArrayList<>();
 
-    public ecd(js5 js5Var, TL_wallet.walletTransaction[] wallettransactionArr, dcd dcdVar, int i, vwc vwcVar, az7[] az7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = js5Var;
-        this.b = wallettransactionArr;
-        this.c = dcdVar;
-        this.d = i;
-        this.e = vwcVar;
-        this.f = az7VarArr;
-        this.h = strArr;
-        this.n = zArr;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_translateResult.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        dcd dcdVar = this.c;
-        if (dcdVar != null) {
-            int i = this.d;
-            v28.f(i).b(dcdVar, v28.i4);
-            v28.f(i).b(dcdVar, v28.j4);
-        }
-        vwc vwcVar = this.e;
-        if (vwcVar != null) {
-            this.f[0].m(new l1d(vwcVar, this.h, this.n, (byte) 12));
-        }
+    public final String getName() {
+        return "messages.translateText";
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        dcd dcdVar = this.c;
-        if (dcdVar != null) {
-            int i = this.d;
-            v28.f(i).n(dcdVar, v28.i4);
-            v28.f(i).n(dcdVar, v28.j4);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-164244753);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.tone != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 4, z);
+        this.flags = flag;
+        if (this.ref != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 8, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.peer.serializeToStream(outputSerializedData);
+            Vector.serializeInt(outputSerializedData, this.id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.text);
+        }
+        outputSerializedData.writeString(this.to_lang);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.ref);
         }
     }
 }

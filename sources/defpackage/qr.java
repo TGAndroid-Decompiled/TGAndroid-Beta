@@ -1,27 +1,44 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.RatingBar;
-public final class qr extends RatingBar {
-    public final zl2 a;
+import android.widget.SeekBar;
+public class qr extends SeekBar {
+    public final rr a;
 
     public qr(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968908);
-        lac.a(getContext(), this);
-        zl2 zl2Var = new zl2(this, (byte) 1);
-        this.a = zl2Var;
-        zl2Var.V(attributeSet, 2130968908);
+        super(context, attributeSet, 2130968924);
+        yud.a(getContext(), this);
+        rr rrVar = new rr(this);
+        this.a = rrVar;
+        rrVar.W(attributeSet, 2130968924);
     }
 
     @Override
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        rr rrVar = this.a;
+        qr qrVar = rrVar.r;
+        Drawable drawable = rrVar.s;
+        if (drawable != null && drawable.isStateful() && drawable.setState(qrVar.getDrawableState())) {
+            qrVar.invalidateDrawable(drawable);
         }
+    }
+
+    @Override
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.a.s;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+    }
+
+    @Override
+    public final synchronized void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.i0(canvas);
     }
 }

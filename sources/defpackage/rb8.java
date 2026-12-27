@@ -1,31 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rb8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xc8 b;
+import android.content.Context;
+import android.view.ViewGroup;
+public final class rb8 extends to9 {
+    public final Context c;
+    public final tb8 d;
 
-    public rb8(xc8 xc8Var, byte b) {
-        this.a = b;
-        this.b = xc8Var;
+    public rb8(tb8 tb8Var, Context context) {
+        this.d = tb8Var;
+        this.c = context;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xc8 xc8Var = this.b;
-        switch (b) {
-            case 0:
-                xc8Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                xc8Var.Z1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xc8Var.H1 = floatValue;
-                xc8Var.F1.setTransitionProgress(floatValue);
-                return;
+    public final void t(pp9 pp9Var, int i) {
+        float f;
+        sb8 sb8Var = (sb8) pp9Var.a;
+        ViewGroup.LayoutParams layoutParams = sb8Var.getLayoutParams();
+        tb8 tb8Var = this.d;
+        layoutParams.height = ((tb8Var.getHeight() - tb8Var.getPaddingTop()) - tb8Var.getPaddingBottom()) / 2;
+        rn8 rn8Var = tb8Var.l3;
+        if (rn8Var != null) {
+            sb8Var.a = rn8Var.b(i);
+            sb8Var.invalidate();
+            if (tb8Var.k3 == i) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            sb8Var.b = f;
+            sb8Var.invalidate();
         }
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        return new pp9(new sb8(this.d, this.c));
     }
 }

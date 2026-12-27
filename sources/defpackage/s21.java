@@ -1,19 +1,30 @@
 package defpackage;
-public final class s21 {
-    public final String a;
-    public int b;
-    public int c;
-    public i21 d;
-    public i21 e;
-    public int f;
-    public long g;
-    public boolean h;
-    public byte[] i;
-    public int j;
 
-    public s21(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+import android.media.MediaDataSource;
+public final class s21 extends MediaDataSource {
+    public final byte[] a;
+
+    public s21(byte[] bArr) {
+        this.a = bArr;
+    }
+
+    @Override
+    public final long getSize() {
+        return this.a.length;
+    }
+
+    @Override
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
+        }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
+    }
+
+    @Override
+    public final void close() {
     }
 }

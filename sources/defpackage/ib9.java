@@ -1,6 +1,12 @@
 package defpackage;
+public final class ib9 extends pn {
+    @Override
+    public final int getIntrinsicHeight() {
+        return an.M(24.0f);
+    }
 
-import android.view.View;
-public abstract class ib9 extends View {
-    public static final ov3 a = new ov3("profileBlurQueue", true);
+    @Override
+    public final int getIntrinsicWidth() {
+        return an.M(24.0f);
+    }
 }

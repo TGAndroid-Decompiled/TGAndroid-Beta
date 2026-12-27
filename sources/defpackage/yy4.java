@@ -1,8 +1,6 @@
 package defpackage;
-public final class yy4 {
-    public final fz4 a;
 
-    public yy4(fz4 fz4Var) {
-        this.a = fz4Var;
-    }
+import java.util.ArrayList;
+public interface yy4 {
+    boolean a(ArrayList arrayList, ArrayList arrayList2);
 }

@@ -1,33 +1,30 @@
 package defpackage;
-public enum mec extends hgc {
-    public mec() {
-        super("ScriptDataDoubleEscaped", 28);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class mec extends x9c {
+    public long channel_id;
+    public int read_max_id;
+    public TLRPC.Peer saved_peer_id;
+
+    @Override
+    public final String getName() {
+        return "updateReadMonoForumInbox";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char i = mn1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        rdcVar.h(mn1Var.g('-', '<', 0));
-                        return;
-                    }
-                    rdcVar.l(this);
-                    rdcVar.c = hgc.a;
-                    return;
-                }
-                rdcVar.f(i);
-                rdcVar.a(hgc.Y);
-                return;
-            }
-            rdcVar.f(i);
-            rdcVar.a(hgc.W);
-            return;
-        }
-        rdcVar.m(this);
-        mn1Var.a();
-        rdcVar.f((char) 65533);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.saved_peer_id = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.read_max_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2008081266);
+        outputSerializedData.writeInt64(this.channel_id);
+        this.saved_peer_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.read_max_id);
     }
 }

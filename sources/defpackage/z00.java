@@ -1,35 +1,32 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
 public final class z00 implements View.OnClickListener {
     public final byte a;
-    public final k10 b;
+    public final Context b;
+    public final krd c;
 
-    public z00(k10 k10Var, byte b) {
+    public z00(Context context, krd krdVar, byte b) {
         this.a = b;
-        this.b = k10Var;
+        this.b = context;
+        this.c = krdVar;
     }
 
     @Override
     public final void onClick(View view) {
-        byte b = this.a;
-        k10 k10Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                k10Var.dismiss();
+                new mib(this.b, this.c).show();
                 return;
             case 1:
-                int value = k10Var.W1.getValue();
-                int e = (int) k10Var.f2.e();
-                if (value < e) {
-                    cn.D3(k10Var.U1);
-                    y50.w(uo6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new b61(k10Var.c, k10Var.K0), 2131624084, 36);
-                    return;
-                }
-                k10Var.X0(value);
+                new mib(this.b, this.c).show();
+                return;
+            case 2:
+                new mib(this.b, this.c).show();
                 return;
             default:
-                k10Var.W1.setValueAnimated((int) k10Var.f2.e());
+                new mib(this.b, this.c).show();
                 return;
         }
     }

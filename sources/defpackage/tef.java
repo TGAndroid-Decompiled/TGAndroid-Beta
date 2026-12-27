@@ -1,19 +1,56 @@
 package defpackage;
-public abstract class tef {
-    public static g3d a(Class cls) {
+
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
+public final class tef implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Intent b;
+    public final Object c;
+
+    public tef(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
+    }
+
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    return;
+                }
+                return;
+            default:
+                if (intent != null) {
+                    ((dg6) obj).startActivityForResult(intent, 2);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
         try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (g3d) newInstance;
-        } catch (IllegalAccessException e) {
-            ou9.f("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            ou9.f("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            ou9.f("Cannot create an instance of ", cls, e3);
-            return null;
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                String str = "Failed to start resolution intent.";
+                if (true == Build.FINGERPRINT.contains("generic")) {
+                    str = "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.";
+                }
+                Log.e("DialogRedirect", str, e);
+            }
+        } finally {
+            dialogInterface.dismiss();
         }
     }
 }

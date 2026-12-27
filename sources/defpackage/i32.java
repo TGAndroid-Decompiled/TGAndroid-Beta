@@ -1,41 +1,73 @@
 package defpackage;
-public final class i32 implements Runnable {
-    public final byte a;
-    public final y42 b;
-    public final boolean c;
 
-    public i32(y42 y42Var, boolean z, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class i32 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final s32 c;
+
+    public i32(s32 s32Var, boolean z, byte b) {
         this.a = b;
-        this.b = y42Var;
-        this.c = z;
+        this.c = s32Var;
+        this.b = z;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
+        int M;
         byte b = this.a;
-        boolean z = this.c;
-        y42 y42Var = this.b;
+        boolean z = this.b;
+        s32 s32Var = this.c;
         switch (b) {
             case 0:
+                t42 t42Var = s32Var.e;
                 if (!z) {
-                    y42Var.F0.setVisibility(8);
-                    return;
+                    t42Var.L2.setVisibility(8);
+                    M = 0;
+                } else {
+                    t42Var.E2.setVisibility(8);
+                    M = an.M(36.0f);
                 }
-                return;
-            case 1:
-                if (!z) {
-                    y42Var.H0.setVisibility(8);
+                for (int i = 0; i < t42Var.J1.size(); i++) {
+                    ((n52) t42Var.J1.valueAt(i)).setMeasureOffsetY(M);
+                }
+                if (s32Var.a == animator) {
+                    s32Var.a = null;
                     return;
                 }
                 return;
             default:
-                if (z) {
-                    y42Var.E2.setVisibility(4);
-                    return;
-                } else {
-                    y42Var.getClass();
+                t42 t42Var2 = s32Var.e;
+                t42Var2.I2 = z;
+                if (!z) {
+                    t42Var2.J2.setVisibility(8);
                     return;
                 }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                t42 t42Var = this.c.e;
+                if (this.b) {
+                    t42Var.L2.setAlpha(0.0f);
+                    t42Var.L2.setVisibility(0);
+                    int M = an.M(36.0f);
+                    for (int i = 0; i < t42Var.J1.size(); i++) {
+                        ((n52) t42Var.J1.valueAt(i)).setMeasureOffsetY(M);
+                    }
+                    return;
+                }
+                t42Var.E2.setAlpha(0.0f);
+                t42Var.E2.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
     }
 }

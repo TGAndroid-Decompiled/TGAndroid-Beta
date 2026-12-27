@@ -1,16 +1,27 @@
 package defpackage;
-
-import java.util.Map;
-public final class u94 extends y06 {
-    public static final u94 h = new y06(eq9.h, 0);
-
+public final class u94 implements uaa {
     @Override
-    public final Map a() {
-        return this.e;
+    public final int a() {
+        return 0;
     }
 
     @Override
-    public final b16 m() {
-        return this.e;
+    public final boolean j() {
+        return true;
+    }
+
+    @Override
+    public final int n(long j) {
+        return 0;
+    }
+
+    @Override
+    public final int u(ti4 ti4Var, te3 te3Var, int i) {
+        te3Var.setFlags(4);
+        return -4;
+    }
+
+    @Override
+    public final void b() {
     }
 }

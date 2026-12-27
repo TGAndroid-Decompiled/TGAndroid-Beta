@@ -1,59 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-public class ot extends ImageView {
-    public Drawable a;
-    private Path b;
-    public int c;
-    public int d;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class ot extends oo9 implements a38 {
+    public ArrayList i3;
+    public xh6 j3;
+    public int k3;
 
-    public ot(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = cn.M(5.0f);
-        this.d = cn.M(42.0f);
+    public final void I1() {
+        ArrayList arrayList = this.i3;
+        arrayList.clear();
+        arrayList.addAll(Arrays.asList(df6.values()));
+        if (kq7.w1(this.k3).T3()) {
+            int i = 0;
+            while (i < arrayList.size()) {
+                if (((df6) arrayList.get(i)).e) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
+            }
+        }
+        getAdapter().f();
+        e0();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (szg.a((df6) arrayList.get(i2))) {
+                this.j3.g1(i2, an.M(16.0f));
+                return;
+            }
+        }
     }
 
     @Override
-    public void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            int i = this.c;
-            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
-            this.a.draw(canvas);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.q5) {
+            I1();
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        e38.e().b(this, e38.q5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        e38.e().n(this, e38.q5);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        this.b.rewind();
-        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
-    }
-
-    public void setBackgroundOuterPadding(int i) {
-        this.d = i;
-    }
-
-    public void setForeground(int i) {
-        this.a = getContext().getDrawable(i);
-        invalidate();
-    }
-
-    public void setOuterPadding(int i) {
-        this.c = i;
-    }
-
-    public void setPadding(int i) {
-        setPadding(i, i, i, i);
+        e0();
     }
 }

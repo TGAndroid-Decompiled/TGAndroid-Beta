@@ -1,145 +1,61 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
+import android.text.SpannableStringBuilder;
+import java.util.Collections;
+import org.telegram.tgnet.TLRPC;
 public final class pn3 implements Runnable {
     public final byte a;
-    public final eq3 b;
+    public final zp3 b;
+    public final long c;
+    public final boolean d;
 
-    public pn3(eq3 eq3Var, byte b) {
+    public pn3(zp3 zp3Var, long j, boolean z, byte b) {
         this.a = b;
-        this.b = eq3Var;
+        this.b = zp3Var;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        gjc gjcVar;
+        String str;
+        TLRPC.Chat chat;
+        SpannableStringBuilder X2;
         byte b = this.a;
-        eq3 eq3Var = this.b;
+        boolean z = this.d;
+        long j = this.c;
+        zp3 zp3Var = this.b;
         switch (b) {
             case 0:
-                eq3Var.fragmentView.dispatchTouchEvent(cn.S());
+                zp3 zp3Var2 = this.b;
+                npb S1 = zp3Var2.getMessagesController().S1();
+                long j2 = this.c;
+                boolean z2 = this.d;
+                S1.l0(j2, z2, false);
+                sa7 sa7Var = new sa7((byte) 10);
+                sa7Var.b = new pn3(zp3Var2, j2, z2, (byte) 1);
+                sa7Var.c = new pn3(zp3Var2, j2, z2, (byte) 2);
+                if (j2 >= 0) {
+                    TLRPC.User b2 = zp3Var2.getMessagesController().b2(Long.valueOf(j2));
+                    str = b03.m(15, b2.first_name, null);
+                    chat = b2;
+                } else {
+                    TLRPC.Chat O0 = zp3Var2.getMessagesController().O0(Long.valueOf(-j2));
+                    str = O0.title;
+                    chat = O0;
+                }
+                if (zp3Var2.N3()) {
+                    X2 = an.X2(qo6.a0("StoriesMovedToDialogs", null, 2131744211, str));
+                } else {
+                    X2 = an.X2(qo6.a0("StoriesMovedToContacts", null, 2131744212, b03.m(15, str, null)));
+                }
+                zp3Var2.W = x51.Y().V(Collections.singletonList(chat), X2, null, sa7Var).j();
                 return;
             case 1:
-                eq3Var.presentFragment(new ThemeActivity(1));
-                return;
-            case 2:
-                eq3Var.getMessagesController().c5(eq3Var.E3(), false);
-                return;
-            case 3:
-                if (LaunchActivity.R() != null) {
-                    eq3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                    return;
-                }
-                return;
-            case 4:
-                dq3[] dq3VarArr = eq3Var.i0;
-                if (dq3VarArr != null) {
-                    for (dq3 dq3Var : dq3VarArr) {
-                        dq3Var.a.requestLayout();
-                    }
-                }
-                eq3Var.w5();
-                View view = eq3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                lp3 lp3Var = eq3Var.G0;
-                if (lp3Var != null && lp3Var.E0) {
-                    lp3Var.R(false);
-                    return;
-                }
-                eq3Var.b0.r.getText().clear();
-                cn.x1(eq3Var.b0.r);
-                eq3Var.b0.r.clearFocus();
-                eq3Var.c0.b(false);
-                return;
-            case 6:
-                if (eq3Var.W0 != 10) {
-                    eq3Var.I3(false);
-                }
-                if (eq3Var.P && eq3Var.C3().H()) {
-                    eq3Var.I0.h();
-                    return;
-                } else {
-                    eq3Var.Z4(true, true);
-                    return;
-                }
-            case 7:
-                de2 de2Var = eq3Var.D1;
-                if (de2Var != null) {
-                    de2Var.d();
-                }
-                eq3Var.V2();
-                eq3Var.W2();
-                oo3 oo3Var = eq3Var.H1;
-                if (oo3Var != null) {
-                    oo3Var.setTranslationY(-eq3Var.w.d());
-                    return;
-                }
-                return;
-            case 8:
-                eq3Var.E4();
-                return;
-            case 9:
-                eq3Var.c4();
-                return;
-            case 10:
-                eq3Var.getNotificationCenter().k(24, new Object[0]);
-                return;
-            case 11:
-                eq3Var.p3();
-                return;
-            case 12:
-                eq3Var.y5();
-                return;
-            case 13:
-                eq3Var.Y3();
-                return;
-            case 14:
-                eq3Var.T3();
-                return;
-            case 15:
-                eq3Var.getMessagesController().B4(0L, "SETUP_LOGIN_EMAIL");
-                return;
-            case 16:
-                ss5 ss5Var = eq3Var.u0;
-                if (ss5Var != null) {
-                    ss5Var.f(true);
-                }
-                eq3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                return;
-            case 17:
-                eq3Var.i0[0].a.requestLayout();
-                wo3 wo3Var = eq3Var.K3;
-                if (wo3Var != null && (wo3Var.getFragment() instanceof gjc)) {
-                    gjcVar = (gjc) eq3Var.K3.getFragment();
-                } else {
-                    gjcVar = null;
-                }
-                if (gjcVar != null) {
-                    gjcVar.K0();
-                }
-                eq3Var.j3(false);
-                eq3Var.w5();
-                lp3 lp3Var2 = eq3Var.G0;
-                if (lp3Var2 != null) {
-                    lp3Var2.invalidate();
-                    return;
-                }
-                return;
-            case 18:
-                eq3Var.G5();
+                zp3Var.getMessagesController().S1().l0(j, !z, false);
                 return;
             default:
-                u51.e();
-                eq3Var.presentFragment(new SessionsActivity(0));
+                zp3Var.getMessagesController().S1().l0(j, z, true);
                 return;
         }
     }

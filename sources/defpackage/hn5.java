@@ -1,33 +1,45 @@
 package defpackage;
-public final class hn5 implements Runnable {
-    public final byte a;
-    public final in5 b;
 
-    public hn5(in5 in5Var, byte b) {
-        this.a = b;
-        this.b = in5Var;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class hn5 extends FrameLayout {
+    public final mk5 a;
+
+    public hn5(mk5 mk5Var, Context context) {
+        super(context);
+        this.a = mk5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        in5 in5Var = this.b;
-        switch (b) {
-            case 0:
-                int width = in5Var.getWidth();
-                int height = in5Var.getHeight();
-                if (in5Var.w && !in5Var.y && width > 0 && height > 0 && !in5Var.a.isEmpty() && in5Var.I > 0.0f && in5Var.b() && Math.abs(Math.log((width / height) / in5Var.I)) > 0.06d) {
-                    in5Var.f(true);
-                    return;
-                }
-                return;
-            default:
-                if (in5Var.y) {
-                    in5Var.g();
-                    in5Var.post(new hn5(in5Var, (byte) 0));
-                    return;
-                }
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.z0();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
+            z = true;
+        } else {
+            z = false;
         }
+        mk5 mk5Var = this.a;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) mk5Var.l1.getLayoutParams();
+        if (z) {
+            int M = an.M(80.0f);
+            marginLayoutParams.leftMargin = M;
+            marginLayoutParams.rightMargin = M;
+        } else {
+            int M2 = an.M(16.0f);
+            marginLayoutParams.leftMargin = M2;
+            marginLayoutParams.rightMargin = M2;
+        }
+        int E = g19.E(200.0f, View.MeasureSpec.getSize(i), 2);
+        mk5Var.k1.setPadding(E, 0, E, 0);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(an.M(370.0f), 1073741824));
+        measureChildWithMargins(mk5Var.m1, 0, 0, View.MeasureSpec.makeMeasureSpec(an.M(64.0f), 1073741824), 0);
     }
 }

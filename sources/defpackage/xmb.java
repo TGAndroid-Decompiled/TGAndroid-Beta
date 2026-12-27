@@ -1,33 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class xmb extends jwa {
-    public final jnb T2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xmb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final zmb c;
 
-    public xmb(jnb jnbVar, Context context, String str, String str2, z6c z6cVar) {
-        super(context, null, str, false, str2, false, z6cVar);
-        this.T2 = jnbVar;
+    public xmb(zmb zmbVar, boolean z, byte b) {
+        this.a = b;
+        this.c = zmbVar;
+        this.b = z;
     }
 
     @Override
-    public final void D() {
-        super.D();
-        e eVar = this.T2.E1;
-        if (eVar instanceof wx1) {
-            cn.Z2(eVar.getParentActivity(), eVar.getClassGuid());
-            if (((wx1) eVar).e0.getVisibility() == 0) {
-                eVar.getFragmentView().requestLayout();
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zmb zmbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    zmbVar.h.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    zmbVar.y.setVisibility(4);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void H0(jv6 jv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        zmb zmbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    zmbVar.h.setVisibility(0);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    zmbVar.y.setVisibility(0);
+                    return;
+                }
+                return;
         }
-        cn.h3(new v79(this, jv6Var, i, (byte) 21), 100L);
     }
 }

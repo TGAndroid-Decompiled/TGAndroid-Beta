@@ -1,46 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-public final class pl8 implements al9 {
-    public final jm8 a;
+public final class pl8 implements View.OnLongClickListener {
+    public final byte a;
+    public final fn8 b;
 
-    public pl8(jm8 jm8Var) {
-        this.a = jm8Var;
+    public pl8(fn8 fn8Var, byte b) {
+        this.a = b;
+        this.b = fn8Var;
     }
 
     @Override
-    public final boolean A() {
-        ((evb) this.a.u1).b(false);
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void y(View view, pl9 pl9Var, boolean z, boolean z2) {
-        m98 m98Var = new m98(this, pl9Var, view, (byte) 9);
-        if (!z) {
-            this.a.X(m98Var);
-        } else {
-            m98Var.run();
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        boolean z = false;
+        fn8 fn8Var = this.b;
+        switch (b) {
+            case 0:
+                if (fn8Var.p0(true)) {
+                    return false;
+                }
+                y66 I = y66.I(fn8Var.n0.w, fn8Var.f0, view);
+                I.b(2131232131, qo6.M0(2131748449, null), new ml8(fn8Var, (byte) 6), false);
+                if (fn8Var.o3 > 0) {
+                    z = true;
+                }
+                I.l(2131231799, qo6.M0(2131748448, null), new ml8(fn8Var, (byte) 7), z);
+                I.Y(5);
+                I.l0 = true;
+                I.c0();
+                return true;
+            default:
+                fn8Var.p0.j(fn8Var.p0(false));
+                return true;
         }
-    }
-
-    @Override
-    public final boolean z() {
-        return true;
-    }
-
-    @Override
-    public final void M() {
-    }
-
-    @Override
-    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

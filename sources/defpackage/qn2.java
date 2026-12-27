@@ -1,28 +1,23 @@
 package defpackage;
 
-import android.view.View;
-public interface qn2 {
-    boolean D();
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class qn2 {
+    public static final int e = 0;
+    public final uvd a;
+    public final List b;
+    public final qb5 c;
+    public final String d;
 
-    void P();
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
+    }
 
-    void U();
-
-    boolean f0(float f, float f2);
-
-    long getLongPressDuration();
-
-    void h(View view, float f, float f2);
-
-    boolean i0(View view, float f, float f2);
-
-    void m(float f, float f2);
-
-    void q(View view, float f, float f2);
-
-    void r0(View view, float f, float f2);
-
-    void v(float f, float f2);
-
-    boolean x0();
+    public qn2(uvd uvdVar, List list, qb5 qb5Var, String str) {
+        this.a = uvdVar;
+        this.b = list;
+        this.c = qb5Var;
+        this.d = str;
+    }
 }

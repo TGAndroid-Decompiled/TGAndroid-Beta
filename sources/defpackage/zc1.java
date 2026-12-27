@@ -1,166 +1,176 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class zc1 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
+import android.os.Handler;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class zc1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
 
-    public zc1(float f, float f2, float f3, float f4, float f5, float f6) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
-        this.e = f5;
-        this.f = f6;
+    public zc1(j13 j13Var, String str, File file, boolean z, boolean z2) {
+        this.a = (byte) 1;
+        this.d = j13Var;
+        this.e = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    public static zc1 a(int i) {
-        float f;
-        z4d z4dVar = z4d.k;
-        float b = e43.b(Color.red(i));
-        float b2 = e43.b(Color.green(i));
-        float b3 = e43.b(Color.blue(i));
-        float[][] fArr = e43.d;
-        float[] fArr2 = fArr[0];
-        float f2 = (fArr2[2] * b3) + (fArr2[1] * b2) + (fArr2[0] * b);
-        float[] fArr3 = fArr[1];
-        float f3 = (fArr3[2] * b3) + (fArr3[1] * b2) + (fArr3[0] * b);
-        float[] fArr4 = fArr[2];
-        float f4 = (b3 * fArr4[2]) + (b2 * fArr4[1]) + (b * fArr4[0]);
-        float[][] fArr5 = e43.a;
-        float[] fArr6 = fArr5[0];
-        float f5 = (fArr6[2] * f4) + (fArr6[1] * f3) + (fArr6[0] * f2);
-        float[] fArr7 = fArr5[1];
-        float f6 = fArr7[1] * f3;
-        float f7 = fArr7[2] * f4;
-        float[] fArr8 = fArr5[2];
-        float f8 = (f4 * fArr8[2]) + (f3 * fArr8[1]) + (f2 * fArr8[0]);
-        float[] fArr9 = z4dVar.g;
-        float f9 = z4dVar.i;
-        float f10 = z4dVar.d;
-        float f11 = z4dVar.a;
-        float f12 = fArr9[0] * f5;
-        float f13 = fArr9[1] * (f7 + f6 + (fArr7[0] * f2));
-        float f14 = fArr9[2] * f8;
-        float f15 = z4dVar.h;
-        float pow = (float) Math.pow((Math.abs(f12) * f15) / 100.0d, 0.42d);
-        float pow2 = (float) Math.pow((Math.abs(f13) * f15) / 100.0d, 0.42d);
-        float pow3 = (float) Math.pow((Math.abs(f14) * f15) / 100.0d, 0.42d);
-        float signum = ((Math.signum(f12) * 400.0f) * pow) / (pow + 27.13f);
-        float signum2 = ((Math.signum(f13) * 400.0f) * pow2) / (pow2 + 27.13f);
-        float signum3 = ((Math.signum(f14) * 400.0f) * pow3) / (pow3 + 27.13f);
-        double d = signum3;
-        float f16 = ((float) (((signum2 * (-12.0d)) + (signum * 11.0d)) + d)) / 11.0f;
-        float f17 = ((float) ((signum + signum2) - (d * 2.0d))) / 9.0f;
-        float f18 = signum2 * 20.0f;
-        float A = y50.A(signum3, 21.0f, (signum * 20.0f) + f18, 20.0f);
-        float f19 = (((signum * 40.0f) + f18) + signum3) / 20.0f;
-        float atan2 = (((float) Math.atan2(f17, f16)) * 180.0f) / 3.1415927f;
-        if (atan2 < 0.0f) {
-            atan2 += 360.0f;
-        } else if (atan2 >= 360.0f) {
-            atan2 -= 360.0f;
+    @Override
+    public final void run() {
+        am4 am4Var;
+        am4 am4Var2;
+        String str;
+        NativeInstance nativeInstance;
+        switch (this.a) {
+            case 0:
+                ((CameraController) this.d).lambda$stopVideoRecording$17(this.e, this.b, this.c);
+                return;
+            case 1:
+                String str2 = (String) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                l13 l13Var = ((j13) this.d).b;
+                l13Var.i0 = false;
+                l13Var.j0 = str2;
+                if (str2 == null) {
+                    l13Var.j0 = "";
+                }
+                l13Var.k0 = z;
+                l13Var.f(z2, true);
+                return;
+            case 2:
+                ek4 ek4Var = (ek4) this.d;
+                boolean z3 = this.b;
+                String str3 = (String) this.e;
+                boolean z4 = this.c;
+                hk4 hk4Var = ek4Var.d;
+                if (z3) {
+                    hk4Var.n.remove(str3);
+                } else {
+                    hk4Var.h.remove(str3);
+                }
+                xy5 xy5Var = ek4Var.d.I;
+                if (xy5Var != null) {
+                    Utilities.d.b(new fv1(xy5Var, xy5Var.a, str3, z3, (byte) 6));
+                }
+                hk4 hk4Var2 = ek4Var.d;
+                if (z4) {
+                    int i = hk4Var2.s - 1;
+                    hk4Var2.s = i;
+                    if (i < 1 && (am4Var2 = (am4) hk4Var2.f.poll()) != null) {
+                        ek4Var.d.s++;
+                        am4Var2.c();
+                        return;
+                    }
+                    return;
+                }
+                int i2 = hk4Var2.r - 1;
+                hk4Var2.r = i2;
+                if (i2 < 1 && (am4Var = (am4) hk4Var2.e.poll()) != null) {
+                    ek4Var.d.r++;
+                    am4Var.c();
+                    return;
+                }
+                return;
+            case 3:
+                c cVar = (c) this.d;
+                qhe qheVar = (qhe) this.e;
+                boolean z5 = this.b;
+                boolean z6 = this.c;
+                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
+                hf5 hf5Var = cVar.c;
+                if (hf5Var != null && TextUtils.equals(hf5Var.c, tL_walletState.address) && cVar.c.f(tL_walletState.public_key)) {
+                    qheVar.a(null);
+                    return;
+                } else {
+                    cVar.H(z5, z6, false, new o(cVar, qheVar, tL_walletState, (byte) 14));
+                    return;
+                }
+            case 4:
+                boolean z7 = this.b;
+                String str4 = (String) this.e;
+                boolean z8 = this.c;
+                y08 y08Var = ((m18) this.d).a;
+                if (z7) {
+                    str = str4.substring(7);
+                } else {
+                    str = str4;
+                }
+                an.g(str);
+                if (str4.startsWith("@")) {
+                    x51.b0(y08Var).i(qo6.M0(2131743114, null)).j();
+                    return;
+                } else if (z8) {
+                    x51.b0(y08Var).i(qo6.M0(2131749004, null)).j();
+                    return;
+                } else {
+                    x51.b0(y08Var).k(false).j();
+                    return;
+                }
+            case 5:
+                x7a x7aVar = (x7a) this.d;
+                NativeInstance nativeInstance2 = (NativeInstance) this.e;
+                boolean z9 = this.b;
+                boolean z10 = this.c;
+                boolean z11 = x7aVar.w;
+                if (!z11 && (nativeInstance = x7aVar.S) == nativeInstance2 && !z9 && !x7aVar.h) {
+                    if (z10) {
+                        if (!z11 && nativeInstance != null && x7aVar.b0 == null) {
+                            z21 z21Var = new z21(x7aVar.e, x7aVar.f, x7aVar.k(), x7aVar.S, new r7a(x7aVar, nativeInstance));
+                            x7aVar.b0 = z21Var;
+                            z21Var.b.post(new lfe((byte) 6, z21Var, a.o()));
+                            x7aVar.N();
+                            z21 z21Var2 = x7aVar.b0;
+                            Handler handler = z21Var2.b;
+                            q21 q21Var = z21Var2.d;
+                            Objects.requireNonNull(q21Var);
+                            handler.post(new z11(q21Var, (byte) 6));
+                            return;
+                        }
+                        return;
+                    }
+                    z21 z21Var3 = x7aVar.b0;
+                    if (z21Var3 != null) {
+                        z21Var3.k();
+                        x7aVar.b0 = null;
+                    }
+                    x7aVar.c0 = false;
+                    return;
+                }
+                return;
+            default:
+                boolean z12 = this.b;
+                boolean z13 = this.c;
+                ((AtomicBoolean) this.e).set(false);
+                ((x5b) ((jve) this.d).c).f(z12, z13);
+                return;
         }
-        float f20 = (3.1415927f * atan2) / 180.0f;
-        float pow4 = ((float) Math.pow((f19 * z4dVar.b) / f11, f10 * z4dVar.j)) * 100.0f;
-        if (atan2 < 20.14d) {
-            f = atan2 + 360.0f;
-        } else {
-            f = atan2;
-        }
-        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, z4dVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos(((f * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * z4dVar.e) * z4dVar.c) * ((float) Math.sqrt((f17 * f17) + (f16 * f16)))) / (A + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
-        float f21 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
-        float log = ((float) Math.log((f9 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
-        double d2 = f20;
-        return new zc1(atan2, pow5, pow4, f21, log * ((float) Math.cos(d2)), log * ((float) Math.sin(d2)));
     }
 
-    public static zc1 b(float f, float f2, float f3) {
-        z4d z4dVar;
-        float f4 = z4d.k.d;
-        float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
-        float log = ((float) Math.log((z4dVar.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
-        double d = (3.1415927f * f3) / 180.0f;
-        return new zc1(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
+    public zc1(Object obj, Object obj2, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final int c(z4d z4dVar) {
-        float f;
-        float f2 = this.b;
-        int i = (f2 > 0.0d ? 1 : (f2 == 0.0d ? 0 : -1));
-        float f3 = this.c;
-        if (i != 0) {
-            double d = f3;
-            if (d != 0.0d) {
-                f = f2 / ((float) Math.sqrt(d / 100.0d));
-                float f4 = z4dVar.f;
-                float f5 = z4dVar.h;
-                float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
-                double d2 = (this.a * 3.1415927f) / 180.0f;
-                float pow2 = z4dVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / z4dVar.d) / z4dVar.j));
-                float cos = ((float) (Math.cos(2.0d + d2) + 3.8d)) * 0.25f * 3846.1538f * z4dVar.e * z4dVar.c;
-                float f6 = pow2 / z4dVar.b;
-                float sin = (float) Math.sin(d2);
-                float cos2 = (float) Math.cos(d2);
-                float y = (((0.305f + f6) * 23.0f) * pow) / (((pow * 108.0f) * sin) + y50.y(pow, 11.0f, cos2, cos * 23.0f));
-                float f7 = cos2 * y;
-                float f8 = y * sin;
-                float f9 = f6 * 460.0f;
-                float A = y50.A(f8, 288.0f, (451.0f * f7) + f9, 1403.0f);
-                float c = y50.c(f8, 261.0f, f9 - (891.0f * f7), 1403.0f);
-                float c2 = y50.c(f8, 6300.0f, f9 - (f7 * 220.0f), 1403.0f);
-                float f10 = 100.0f / f5;
-                float signum = Math.signum(A) * f10 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A) * 27.13d) / (400.0d - Math.abs(A))), 2.380952380952381d));
-                float signum2 = Math.signum(c) * f10 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
-                float[] fArr = z4dVar.g;
-                float f11 = signum / fArr[0];
-                float f12 = signum2 / fArr[1];
-                float signum3 = ((Math.signum(c2) * f10) * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d))) / fArr[2];
-                float[][] fArr2 = e43.b;
-                float[] fArr3 = fArr2[0];
-                float f13 = (fArr3[2] * signum3) + (fArr3[1] * f12) + (fArr3[0] * f11);
-                float[] fArr4 = fArr2[1];
-                float f14 = fArr4[1] * f12;
-                float f15 = fArr4[2] * signum3;
-                float[] fArr5 = fArr2[2];
-                return mr2.e(f13, f15 + f14 + (fArr4[0] * f11), (signum3 * fArr5[2]) + (f12 * fArr5[1]) + (f11 * fArr5[0]));
-            }
-        }
-        f = 0.0f;
-        float f42 = z4dVar.f;
-        float f52 = z4dVar.h;
-        float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
-        double d22 = (this.a * 3.1415927f) / 180.0f;
-        float pow22 = z4dVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / z4dVar.d) / z4dVar.j));
-        float cos3 = ((float) (Math.cos(2.0d + d22) + 3.8d)) * 0.25f * 3846.1538f * z4dVar.e * z4dVar.c;
-        float f62 = pow22 / z4dVar.b;
-        float sin2 = (float) Math.sin(d22);
-        float cos22 = (float) Math.cos(d22);
-        float y2 = (((0.305f + f62) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + y50.y(pow3, 11.0f, cos22, cos3 * 23.0f));
-        float f72 = cos22 * y2;
-        float f82 = y2 * sin2;
-        float f92 = f62 * 460.0f;
-        float A2 = y50.A(f82, 288.0f, (451.0f * f72) + f92, 1403.0f);
-        float c3 = y50.c(f82, 261.0f, f92 - (891.0f * f72), 1403.0f);
-        float c22 = y50.c(f82, 6300.0f, f92 - (f72 * 220.0f), 1403.0f);
-        float f102 = 100.0f / f52;
-        float signum4 = Math.signum(A2) * f102 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A2) * 27.13d) / (400.0d - Math.abs(A2))), 2.380952380952381d));
-        float signum22 = Math.signum(c3) * f102 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
-        float[] fArr6 = z4dVar.g;
-        float f112 = signum4 / fArr6[0];
-        float f122 = signum22 / fArr6[1];
-        float signum32 = ((Math.signum(c22) * f102) * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d))) / fArr6[2];
-        float[][] fArr22 = e43.b;
-        float[] fArr32 = fArr22[0];
-        float f132 = (fArr32[2] * signum32) + (fArr32[1] * f122) + (fArr32[0] * f112);
-        float[] fArr42 = fArr22[1];
-        float f142 = fArr42[1] * f122;
-        float f152 = fArr42[2] * signum32;
-        float[] fArr52 = fArr22[2];
-        return mr2.e(f132, f152 + f142 + (fArr42[0] * f112), (signum32 * fArr52[2]) + (f122 * fArr52[1]) + (f112 * fArr52[0]));
+    public zc1(Object obj, boolean z, String str, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.e = str;
+        this.c = z2;
     }
 }

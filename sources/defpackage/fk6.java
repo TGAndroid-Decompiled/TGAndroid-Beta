@@ -1,521 +1,202 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-public final class fk6 implements Iterable {
-    public final bk6 a;
-    public final gg4 c;
-    public final ek6 d;
-    public boolean f;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList e = new ArrayList();
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+public final class fk6 implements hf0 {
+    public final tq9 a;
+    public final int b;
 
-    public fk6(bk6 bk6Var, Interpolator interpolator, long j) {
-        this.a = bk6Var;
-        this.d = new ek6(this, bk6Var);
-        if (interpolator != null && j > 0) {
-            this.c = new gg4(0, new jo4(this, (byte) 14), interpolator, j);
-        } else {
-            this.c = null;
-        }
+    public fk6(int i, tq9 tq9Var) {
+        this.b = i;
+        this.a = tq9Var;
     }
 
-    public final void c(float f) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        ek6 ek6Var = this.d;
-        boolean a = ek6Var.b.a(f);
-        if (!ek6Var.d.a(f) && !a) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!ek6Var.e.a(f) && !z) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (!ek6Var.f.a(f) && !z2) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        if (!ek6Var.g.a(f) && !z3) {
-            z4 = false;
-        } else {
-            z4 = true;
-        }
-        if (!ek6Var.c.a(f) && !z4) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (!ek6Var.a.k(f) && !z5) {
-            z6 = false;
-        } else {
-            z6 = true;
-        }
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ck6 ck6Var = (ck6) obj;
-            boolean a2 = ck6Var.c.a(f);
-            if (!ck6Var.d.a(f) && !a2) {
-                z7 = false;
+    public static fk6 b(int i, te8 te8Var) {
+        String str;
+        int i2;
+        hf0 kwbVar;
+        String str2;
+        int i3 = 4;
+        u5g.b(4, "initialCapacity");
+        Object[] objArr = new Object[4];
+        int i4 = te8Var.c;
+        int i5 = -2;
+        int i6 = 0;
+        while (te8Var.a() > 8) {
+            int o = te8Var.o();
+            int o2 = te8Var.b + te8Var.o();
+            te8Var.M(o2);
+            if (o == 1414744396) {
+                kwbVar = b(te8Var.o(), te8Var);
             } else {
-                z7 = true;
-            }
-            if (!ck6Var.e.a(f) && !z7) {
-                z8 = false;
-            } else {
-                z8 = true;
-            }
-            if (!ck6Var.f.a(f) && !z8) {
-                z9 = false;
-            } else {
-                z9 = true;
-            }
-            Object obj2 = ck6Var.a;
-            if (obj2 instanceof oxc) {
-                if (!((oxc) obj2).a(f) && !z9) {
-                    z9 = false;
-                } else {
-                    z9 = true;
+                mf0 mf0Var = null;
+                switch (o) {
+                    case 1718776947:
+                        if (i5 == 2) {
+                            te8Var.O(i3);
+                            int o3 = te8Var.o();
+                            int o4 = te8Var.o();
+                            te8Var.O(i3);
+                            int o5 = te8Var.o();
+                            switch (o5) {
+                                case 808802372:
+                                case 877677894:
+                                case 1145656883:
+                                case 1145656920:
+                                case 1482049860:
+                                case 1684633208:
+                                case 2021026148:
+                                    str2 = "video/mp4v-es";
+                                    break;
+                                case 826496577:
+                                case 828601953:
+                                case 875967048:
+                                    str2 = "video/avc";
+                                    break;
+                                case 842289229:
+                                    str2 = "video/mp42";
+                                    break;
+                                case 859066445:
+                                    str2 = "video/mp43";
+                                    break;
+                                case 1196444237:
+                                case 1735420525:
+                                    str2 = "video/mjpeg";
+                                    break;
+                                default:
+                                    str2 = null;
+                                    break;
+                            }
+                            if (str2 == null) {
+                                g19.q(o5, "Ignoring track with unsupported compression ", "StreamFormatChunk");
+                                kwbVar = mf0Var;
+                                break;
+                            } else {
+                                bx4 bx4Var = new bx4();
+                                bx4Var.z = o3;
+                                bx4Var.A = o4;
+                                bx4Var.s = vt7.n(str2);
+                                kwbVar = new kwb(new cx4(bx4Var));
+                                break;
+                            }
+                        } else {
+                            if (i5 == 1) {
+                                int t = te8Var.t();
+                                if (t == 1) {
+                                    str = "audio/raw";
+                                } else if (t != 85) {
+                                    if (t == 255) {
+                                        str = "audio/mp4a-latm";
+                                    } else if (t != 8192) {
+                                        if (t != 8193) {
+                                            str = null;
+                                        } else {
+                                            str = "audio/vnd.dts";
+                                        }
+                                    } else {
+                                        str = "audio/ac3";
+                                    }
+                                } else {
+                                    str = "audio/mpeg";
+                                }
+                                if (str == null) {
+                                    g19.q(t, "Ignoring track with unsupported format tag ", "StreamFormatChunk");
+                                } else {
+                                    int t2 = te8Var.t();
+                                    int o6 = te8Var.o();
+                                    te8Var.O(6);
+                                    int t3 = te8Var.t();
+                                    String str3 = ghe.a;
+                                    int H = ghe.H(t3, ByteOrder.LITTLE_ENDIAN);
+                                    if (te8Var.a() > 0) {
+                                        i2 = te8Var.t();
+                                    } else {
+                                        i2 = 0;
+                                    }
+                                    bx4 bx4Var2 = new bx4();
+                                    bx4Var2.s = vt7.n(str);
+                                    bx4Var2.M = t2;
+                                    bx4Var2.O = o6;
+                                    if (str.equals("audio/raw") && H != 0) {
+                                        bx4Var2.P = H;
+                                    }
+                                    if (str.equals("audio/mp4a-latm") && i2 > 0) {
+                                        byte[] bArr = new byte[i2];
+                                        te8Var.k(0, i2, bArr);
+                                        bx4Var2.v = t06.u(bArr);
+                                    }
+                                    kwbVar = new kwb(new cx4(bx4Var2));
+                                    break;
+                                }
+                            } else {
+                                rmf.g("StreamFormatChunk", "Ignoring strf box for unsupported track type: ".concat(ghe.M(i5)));
+                            }
+                            kwbVar = mf0Var;
+                        }
+                    case 1751742049:
+                        int o7 = te8Var.o();
+                        te8Var.O(8);
+                        int o8 = te8Var.o();
+                        int o9 = te8Var.o();
+                        te8Var.O(i3);
+                        te8Var.o();
+                        te8Var.O(12);
+                        kwbVar = new lf0(o7, o8, o9);
+                        break;
+                    case 1752331379:
+                        int o10 = te8Var.o();
+                        te8Var.O(12);
+                        te8Var.o();
+                        int o11 = te8Var.o();
+                        int o12 = te8Var.o();
+                        te8Var.O(i3);
+                        int o13 = te8Var.o();
+                        int o14 = te8Var.o();
+                        te8Var.O(i3);
+                        mf0Var = new mf0(o10, o11, o12, o13, o14, te8Var.o());
+                        kwbVar = mf0Var;
+                        break;
+                    case 1852994675:
+                        kwbVar = new mwb(te8Var.y(te8Var.a(), StandardCharsets.UTF_8));
+                        break;
+                    default:
+                        kwbVar = mf0Var;
+                        break;
                 }
             }
-            if (!z9 && !z6) {
-                z6 = false;
-            } else {
-                z6 = true;
+            if (kwbVar != null) {
+                if (kwbVar.getType() == 1752331379) {
+                    i5 = ((mf0) kwbVar).a();
+                }
+                int i7 = i6 + 1;
+                int b = n06.b(objArr.length, i7);
+                if (b > objArr.length) {
+                    objArr = Arrays.copyOf(objArr, b);
+                }
+                objArr[i6] = kwbVar;
+                i6 = i7;
             }
+            te8Var.N(o2);
+            te8Var.M(i4);
+            i3 = 4;
         }
-        if (z6) {
-            this.a.I();
-            if (f == 1.0f) {
-                l(true);
-            }
-        }
+        return new fk6(i, t06.o(i6, objArr));
     }
 
-    public final ck6 g(int i) {
-        return (ck6) this.b.get(i);
-    }
-
-    public final void h(boolean z) {
-        ArrayList arrayList;
-        boolean z2;
-        ArrayList arrayList2 = this.e;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList2.get(i5);
-            i5++;
-            ck6 ck6Var = (ck6) obj;
-            Object obj2 = ck6Var.a;
-            nxc nxcVar = ck6Var.f;
-            oxc oxcVar = ck6Var.e;
-            if (obj2 instanceof dk6) {
-                dk6 dk6Var = (dk6) obj2;
-                if (ck6Var.b == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                arrayList2.size();
-                int b = dk6Var.b(z2);
-                int width = dk6Var.getWidth();
-                int height = dk6Var.getHeight();
-                int i6 = b + width + i;
-                int i7 = i2 + b + height;
-                if (z && ck6Var.c() > 0.0f) {
-                    float f = i;
-                    float f2 = i2;
-                    float f3 = i6;
-                    arrayList = arrayList2;
-                    float f4 = i7;
-                    if (oxcVar.b(f, f2, f3, f4)) {
-                        k();
-                        oxcVar.e(f, f2, f3, f4);
-                    }
-                    float f5 = b;
-                    if (nxcVar.b(f5)) {
-                        k();
-                        nxcVar.c = f5;
-                    }
-                } else {
-                    arrayList = arrayList2;
-                    oxcVar.d(i, i2, i6, i7);
-                    nxcVar.d(b);
-                }
-                i3 = Math.max(i3, width);
-                i4 = Math.max(i4, height);
-                i2 = i7;
-                i = i6;
-            } else {
-                arrayList = arrayList2;
-            }
-            arrayList2 = arrayList;
-        }
-        ArrayList arrayList3 = this.b;
-        if (z) {
-            int size2 = arrayList3.size();
-            int i8 = 0;
-            while (i8 < size2) {
-                Object obj3 = arrayList3.get(i8);
-                i8++;
-                Object obj4 = ((ck6) obj3).a;
+    public final hf0 a(Class cls) {
+        vv4 listIterator = this.a.listIterator(0);
+        while (listIterator.hasNext()) {
+            hf0 hf0Var = (hf0) listIterator.next();
+            if (hf0Var.getClass() == cls) {
+                return hf0Var;
             }
         }
-        int size3 = arrayList3.size();
-        int i9 = 0;
-        while (i9 < size3) {
-            Object obj5 = arrayList3.get(i9);
-            i9++;
-            Object obj6 = ((ck6) obj5).a;
-        }
-        ek6 ek6Var = this.d;
-        if (z) {
-            nxc nxcVar2 = ek6Var.f;
-            bk6 bk6Var = ek6Var.a;
-            nxc nxcVar3 = ek6Var.e;
-            nxc nxcVar4 = ek6Var.d;
-            nxc nxcVar5 = ek6Var.g;
-            float f6 = i;
-            if (nxcVar2.b(f6)) {
-                k();
-                ek6Var.f.c = f6;
-            }
-            float f7 = i2;
-            if (nxcVar5.b(f7)) {
-                k();
-                nxcVar5.c = f7;
-            }
-            float f8 = i3;
-            if (nxcVar4.b(f8)) {
-                k();
-                nxcVar4.c = f8;
-            }
-            float f9 = i4;
-            if (nxcVar3.b(f9)) {
-                k();
-                nxcVar3.c = f9;
-            }
-            if (bk6Var.j()) {
-                k();
-                bk6Var.o();
-                return;
-            }
-            return;
-        }
-        ek6Var.f.d(i);
-        ek6Var.g.d(i2);
-        ek6Var.d.d(i3);
-        ek6Var.e.d(i4);
-        ek6Var.a.c();
+        return null;
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.b.iterator();
-    }
-
-    public final void k() {
-        if (!this.f) {
-            this.f = true;
-            gg4 gg4Var = this.c;
-            if (gg4Var != null) {
-                gg4Var.b();
-                l(false);
-                gg4Var.c(0.0f);
-                return;
-            }
-            l(false);
-        }
-    }
-
-    public final void l(boolean z) {
-        ArrayList arrayList = this.b;
-        boolean z2 = false;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            ck6 ck6Var = (ck6) arrayList.get(size);
-            ck6Var.a(z);
-            if (ck6Var.c() == 0.0f && ck6Var.h) {
-                arrayList.remove(size);
-                Object obj = ck6Var.a;
-                if (obj instanceof il3) {
-                    ((il3) obj).a();
-                }
-                z2 = true;
-            }
-        }
-        if (z2) {
-            arrayList.trimToSize();
-        }
-        ek6 ek6Var = this.d;
-        ek6Var.b.c(z);
-        ek6Var.d.c(z);
-        ek6Var.e.c(z);
-        ek6Var.f.c(z);
-        ek6Var.g.c(z);
-        ek6Var.c.c(z);
-        ek6Var.a.i(z);
-    }
-
-    public final void m(List list, boolean z) {
-        boolean isEmpty;
-        boolean z2;
-        boolean z3;
-        int i;
-        boolean z4;
-        int i2;
-        gg4 gg4Var = this.c;
-        ek6 ek6Var = this.d;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.b;
-        if (!z) {
-            if (gg4Var != null) {
-                gg4Var.b();
-                l(false);
-                gg4Var.c(0.0f);
-            } else {
-                l(false);
-            }
-            for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                Object obj = ((ck6) arrayList2.get(size)).a;
-                if (obj instanceof il3) {
-                    ((il3) obj).a();
-                }
-            }
-            arrayList2.clear();
-            arrayList.clear();
-            if (list != null) {
-                i2 = list.size();
-            } else {
-                i2 = 0;
-            }
-            if (i2 > 0) {
-                arrayList2.ensureCapacity(i2);
-                arrayList.ensureCapacity(i2);
-                for (Object obj2 : list) {
-                    ck6 ck6Var = new ck6(arrayList.size(), obj2, true);
-                    arrayList2.add(ck6Var);
-                    arrayList.add(ck6Var);
-                }
-                arrayList2.trimToSize();
-                arrayList.trimToSize();
-            }
-            ek6Var.a(i2, false);
-            h(false);
-            this.a.I();
-            return;
-        }
-        if (list != null && !list.isEmpty()) {
-            if (arrayList.size() == list.size()) {
-                for (int i3 = 0; i3 < list.size(); i3++) {
-                    if (((ck6) arrayList.get(i3)).equals(list.get(i3))) {
-                    }
-                }
-                isEmpty = true;
-            }
-            isEmpty = false;
-            break;
-        }
-        isEmpty = arrayList.isEmpty();
-        if (!isEmpty) {
-            k();
-            if (list != null && !list.isEmpty()) {
-                boolean z5 = false;
-                int i4 = 0;
-                boolean z6 = false;
-                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                    ck6 ck6Var2 = (ck6) arrayList2.get(i5);
-                    Object obj3 = ck6Var2.a;
-                    nxc nxcVar = ck6Var2.d;
-                    nxc nxcVar2 = ck6Var2.c;
-                    int indexOf = list.indexOf(obj3);
-                    if (indexOf != -1) {
-                        i4++;
-                        float f = indexOf;
-                        if (nxcVar2.b(f)) {
-                            k();
-                            nxcVar2.c = f;
-                        }
-                        if (ck6Var2.b != indexOf) {
-                            ck6Var2.b = indexOf;
-                            if (!z5 && ck6Var2.h) {
-                                z5 = false;
-                            } else {
-                                z5 = true;
-                            }
-                            z6 = true;
-                        }
-                        if (nxcVar.b(1.0f)) {
-                            k();
-                            nxcVar.c = 1.0f;
-                            ck6Var2.h = false;
-                            arrayList.add(ck6Var2);
-                            ek6Var.a(arrayList.size(), true);
-                            z5 = true;
-                        }
-                    } else if (nxcVar.b(0.0f)) {
-                        k();
-                        nxcVar.c = 0.0f;
-                        ck6Var2.h = true;
-                        if (z5) {
-                            z4 = arrayList.remove(ck6Var2);
-                        } else {
-                            int binarySearch = Collections.binarySearch(arrayList, ck6Var2);
-                            if (binarySearch >= 0) {
-                                arrayList.remove(binarySearch);
-                                z4 = true;
-                            } else {
-                                z4 = false;
-                            }
-                        }
-                        if (z4) {
-                            ek6Var.a(arrayList.size(), true);
-                        } else {
-                            qe8.d();
-                            return;
-                        }
-                    } else {
-                        continue;
-                    }
-                }
-                if (z5) {
-                    Collections.sort(arrayList);
-                }
-                if (i4 < list.size()) {
-                    arrayList2.ensureCapacity((list.size() - i4) + arrayList2.size());
-                    int i6 = 0;
-                    for (Object obj4 : list) {
-                        if (obj4 == null) {
-                            int size2 = arrayList2.size();
-                            i = 0;
-                            int i7 = 0;
-                            while (i7 < size2) {
-                                Object obj5 = arrayList2.get(i7);
-                                i7++;
-                                if (((ck6) obj5).a == null) {
-                                    break;
-                                }
-                                i++;
-                            }
-                            i = -1;
-                        } else {
-                            int size3 = arrayList2.size();
-                            i = 0;
-                            int i8 = 0;
-                            while (i8 < size3) {
-                                Object obj6 = arrayList2.get(i8);
-                                i8++;
-                                if (obj4.equals(((ck6) obj6).a)) {
-                                    break;
-                                }
-                                i++;
-                            }
-                            i = -1;
-                        }
-                        if (i == -1) {
-                            if (i6 != arrayList2.size()) {
-                                z6 = true;
-                            }
-                            k();
-                            ck6 ck6Var3 = new ck6(i6, obj4, false);
-                            ck6Var3.d.c = 1.0f;
-                            ck6Var3.h = false;
-                            arrayList2.add(ck6Var3);
-                            int binarySearch2 = Collections.binarySearch(arrayList, ck6Var3);
-                            if (binarySearch2 < 0) {
-                                arrayList.add((-binarySearch2) - 1, ck6Var3);
-                                ek6Var.a(arrayList.size(), true);
-                            } else {
-                                to6.k("Element already exists in list");
-                                return;
-                            }
-                        }
-                        i6++;
-                    }
-                }
-                z3 = z6;
-                z2 = true;
-            } else {
-                if (!this.f) {
-                    int size4 = arrayList2.size();
-                    int i9 = 0;
-                    while (true) {
-                        if (i9 >= size4) {
-                            break;
-                        }
-                        Object obj7 = arrayList2.get(i9);
-                        i9++;
-                        if (((ck6) obj7).d.b(0.0f)) {
-                            k();
-                            break;
-                        }
-                    }
-                }
-                if (this.f) {
-                    int size5 = arrayList2.size();
-                    int i10 = 0;
-                    while (i10 < size5) {
-                        Object obj8 = arrayList2.get(i10);
-                        i10++;
-                        ck6 ck6Var4 = (ck6) obj8;
-                        if (ck6Var4.d.b(0.0f)) {
-                            k();
-                            ck6Var4.d.c = 0.0f;
-                            ck6Var4.h = true;
-                            int binarySearch3 = Collections.binarySearch(arrayList, ck6Var4);
-                            if (binarySearch3 >= 0) {
-                                arrayList.remove(binarySearch3);
-                            }
-                            ek6Var.a(arrayList.size(), true);
-                        }
-                    }
-                }
-                z2 = true;
-                z3 = false;
-            }
-            if (z3) {
-                Collections.sort(arrayList2);
-            }
-            h(z2);
-            if (this.f) {
-                this.f = false;
-                if (gg4Var != null) {
-                    gg4Var.a(1.0f);
-                }
-            } else if (gg4Var == null) {
-                int size6 = arrayList2.size();
-                int i11 = 0;
-                while (i11 < size6) {
-                    Object obj9 = arrayList2.get(i11);
-                    i11++;
-                    ck6 ck6Var5 = (ck6) obj9;
-                    nxc nxcVar3 = ck6Var5.d;
-                    nxcVar3.b = nxcVar3.a;
-                    nxc nxcVar4 = ck6Var5.c;
-                    nxcVar4.b = nxcVar4.a;
-                }
-            }
-        }
+    public final int getType() {
+        return this.b;
     }
 }

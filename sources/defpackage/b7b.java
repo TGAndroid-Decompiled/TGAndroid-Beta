@@ -1,8 +1,24 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public abstract class b7b {
-    public abstract void a(ViewGroup viewGroup);
+import java.net.Socket;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
+public final class b7b {
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
-    public abstract void b();
+    public b7b(SocketFactory socketFactory, ua uaVar, int i, w4h w4hVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = uaVar;
+        this.c = i;
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b7b.a():void");
+    }
 }

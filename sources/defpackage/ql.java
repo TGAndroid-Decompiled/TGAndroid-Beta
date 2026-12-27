@@ -1,22 +1,34 @@
 package defpackage;
-public interface ql {
-    void a(h67 h67Var);
+public abstract class ql {
+    public static final Class a;
+    public static final boolean b;
 
-    void i(we3 we3Var);
+    static {
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+    }
 
-    void k(pl plVar, int i, long j);
-
-    void m(a2d a2dVar);
-
-    void o(hd4 hd4Var);
-
-    void onRenderedFirstFrame(pl plVar);
-
-    void onSeekStarted(pl plVar);
-
-    void t(pl plVar, h67 h67Var);
-
-    void v(pl plVar, int i);
-
-    void x(yd4 yd4Var, zl2 zl2Var);
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
+    }
 }

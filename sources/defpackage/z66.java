@@ -1,137 +1,111 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ProfileActivity;
-public final class z66 extends View {
-    private final Path H;
-    public final int[] I;
-    public final int[] J;
-    public Paint K;
-    public Paint L;
-    public LinearGradient M;
-    public final Matrix N;
-    public final d76 O;
-    public boolean a;
-    public final Bitmap b;
-    public final Paint c;
-    public Bitmap d;
-    public final Paint e;
-    public final float f;
-    public final float h;
-    public final int n;
-    private final Path r;
-    public final RectF s;
-    public float w;
-    public float x;
-    public float y;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import androidx.recyclerview.widget.RecyclerView;
+public final class z66 implements ep9 {
+    public final byte a = 0;
+    public final Object b;
 
-    public z66(d76 d76Var, Context context) {
-        super(context);
-        float f;
-        this.O = d76Var;
-        this.r = new Path();
-        this.s = new RectF();
-        this.H = new Path();
-        this.I = new int[2];
-        this.J = new int[2];
-        this.N = new Matrix();
-        View view = d76Var.f;
-        Rect rect = d76Var.G;
-        if (view != null && (view.getParent() instanceof View)) {
-            this.f = view.getY() + ((View) view.getParent()).getY();
-            if (d76Var.S) {
-                f = Math.min(cn.M(68.0f), Math.max(0.0f, view.getY() + ((View) view.getParent()).getY() + view.getHeight()));
-            } else {
-                f = 0.0f;
-            }
-            this.h = f;
-        } else {
-            this.f = 0.0f;
-            this.h = 0.0f;
-        }
-        this.n = mr2.p(0, d76Var.s);
-        if (d76Var.t && (view instanceof vuc) && (d76Var.c instanceof ProfileActivity)) {
-            this.c = new Paint(3);
-            Bitmap createBitmap = Bitmap.createBitmap(rect.width() + view.getWidth(), rect.height() + view.getHeight(), Bitmap.Config.ARGB_8888);
-            this.b = createBitmap;
-            Canvas canvas = new Canvas(createBitmap);
-            canvas.translate(rect.left, rect.top);
-            view.draw(canvas);
-        } else {
-            this.c = null;
-            this.b = null;
-        }
-        if (!d76Var.u && !d76Var.v) {
-            return;
-        }
-        this.e = new Paint(3);
-        view.setAlpha(0.0f);
-        ViewGroup viewGroup = d76Var.b;
-        m35 m35Var = new m35(this, (byte) 13);
-        if (viewGroup == null) {
-            qba.d(m35Var);
-            return;
-        }
-        int i = qba.S;
-        cn.n2(new ut9(viewGroup, m35Var, (byte) 6), 15.0f);
-    }
-
-    public final boolean a() {
-        int[] iArr;
-        int[] iArr2;
-        this.H.rewind();
-        getLocationInWindow(this.J);
-        ArrayList arrayList = this.O.Y;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.isShown() && view.getAlpha() > 0.0f) {
-                view.getLocationInWindow(this.I);
-                ((a76) view).e(new y66(this, iArr2[0] - iArr[0], iArr2[1] - iArr[1], (byte) 0));
-            }
-        }
-        return !this.H.isEmpty();
-    }
-
-    public final void b(float f, float f2, Path path) {
-        this.H.addPath(path, f, f2);
+    public z66(oo9 oo9Var, Context context) {
+        this.b = oo9Var;
+        bl3 bl3Var = new bl3(context, new ho9(this));
+        oo9Var.O1 = bl3Var;
+        ((l45) bl3Var.b).t = false;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z66.onDraw(android.graphics.Canvas):void");
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                e76 e76Var = (e76) this.b;
+                u04 u04Var = e76Var.M;
+                ((GestureDetector) e76Var.R.b).onTouchEvent(motionEvent);
+                VelocityTracker velocityTracker = e76Var.N;
+                if (velocityTracker != null) {
+                    velocityTracker.addMovement(motionEvent);
+                }
+                if (e76Var.x != -1) {
+                    int actionMasked = motionEvent.getActionMasked();
+                    int findPointerIndex = motionEvent.findPointerIndex(e76Var.x);
+                    if (findPointerIndex >= 0) {
+                        e76Var.j(actionMasked, findPointerIndex, motionEvent);
+                    }
+                    pp9 pp9Var = e76Var.c;
+                    if (pp9Var != null) {
+                        int i = 0;
+                        if (actionMasked != 1) {
+                            if (actionMasked != 2) {
+                                if (actionMasked != 3) {
+                                    if (actionMasked == 6) {
+                                        int actionIndex = motionEvent.getActionIndex();
+                                        if (motionEvent.getPointerId(actionIndex) == e76Var.x) {
+                                            if (actionIndex == 0) {
+                                                i = 1;
+                                            }
+                                            e76Var.x = motionEvent.getPointerId(i);
+                                            e76Var.t(e76Var.I, actionIndex, motionEvent);
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                VelocityTracker velocityTracker2 = e76Var.N;
+                                if (velocityTracker2 != null) {
+                                    velocityTracker2.clear();
+                                }
+                            } else if (findPointerIndex >= 0) {
+                                e76Var.t(e76Var.I, findPointerIndex, motionEvent);
+                                e76Var.p(pp9Var);
+                                e76Var.L.removeCallbacks(u04Var);
+                                u04Var.run();
+                                e76Var.L.invalidate();
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                        e76Var.q(null, 0);
+                        e76Var.x = -1;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        d76 d76Var = this.O;
-        un0.d(d76Var.n, this);
-        ViewGroup viewGroup = d76Var.H;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+    public final boolean b(androidx.recyclerview.widget.RecyclerView r22, android.view.MotionEvent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z66.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void c(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    ((e76) obj).q(null, 0);
+                    return;
+                }
+                return;
+            default:
+                ((oo9) obj).P0(true);
+                return;
         }
     }
 
-    public void setProgress(float f) {
-        if (this.y == f) {
-            return;
-        }
-        this.y = f;
-        invalidate();
+    public z66(e76 e76Var) {
+        this.b = e76Var;
+    }
+
+    private final void d(RecyclerView recyclerView, MotionEvent motionEvent) {
     }
 }

@@ -1,37 +1,75 @@
 package defpackage;
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
-public final class en6 implements Runnable {
-    public final byte a;
-    public final gn6 b;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+public final class en6 implements k9a, TextureView.SurfaceTextureListener {
+    public final iv8 a;
+    public volatile Surface b;
+    public boolean c;
 
-    public en6(gn6 gn6Var, byte b) {
-        this.a = b;
-        this.b = gn6Var;
+    public en6(iv8 iv8Var) {
+        this.a = iv8Var;
+        iv8Var.setSurfaceTextureListener(this);
+        SurfaceTexture surfaceTexture = iv8Var.getSurfaceTexture();
+        if (surfaceTexture != null) {
+            this.b = new Surface(surfaceTexture);
+        }
     }
 
     @Override
-    public final void run() {
-        lu8 lu8Var;
-        LaunchActivity launchActivity;
-        byte b = this.a;
-        gn6 gn6Var = this.b;
-        switch (b) {
-            case 0:
-                lu8 lu8Var2 = gn6Var.a;
-                if (lu8Var2 != null) {
-                    lu8Var2.e();
-                    return;
-                }
+    public final boolean b() {
+        return true;
+    }
+
+    public final void c(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            if (surfaceTexture != null) {
+                e8a.I(this, new m46(surfaceTexture, (byte) 13));
                 return;
-            default:
-                nvb nvbVar = gn6Var.c;
-                if (nvbVar != null && gn6Var.R() && (lu8Var = gn6Var.a) != null && lu8Var.c == 0 && (launchActivity = LaunchActivity.N1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    nvbVar.S();
-                    return;
-                }
-                return;
+            }
+            return;
         }
+        this.c = true;
+        Surface surface = this.b;
+        this.b = null;
+        e8a.I(this, new dn6(surface, surfaceTexture, (byte) 1));
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.b;
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        this.b = new Surface(surfaceTexture);
+        e8a.I(this, null);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            return false;
+        }
+        Surface surface = this.b;
+        this.b = null;
+        e8a.I(this, new dn6(surface, surfaceTexture, (byte) 0));
+        return false;
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override
+    public final void a(int i, int i2) {
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

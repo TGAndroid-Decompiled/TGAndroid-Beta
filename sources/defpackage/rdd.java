@@ -1,32 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rdd extends AnimatorListenerAdapter {
-    public final y42 a;
-    public final ded b;
-    public final sdd c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+public final class rdd extends TLMethod {
+    public String crypto_currency;
+    private int flags;
 
-    public rdd(sdd sddVar, y42 y42Var, ded dedVar) {
-        this.c = sddVar;
-        this.a = y42Var;
-        this.b = dedVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return Vector.TLDeserialize(inputSerializedData, i, z, new npc((byte) 23));
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.c.a(false);
+    public final String getName() {
+        return "payments.getOnrampProviders";
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.a(true);
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            cn.x1(this.b);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1061028060);
+        int i = this.flags;
+        if (this.crypto_currency != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.crypto_currency);
         }
     }
 }

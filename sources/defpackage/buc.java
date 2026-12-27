@@ -1,127 +1,28 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class buc extends duc {
-    public final byte b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class buc extends TLMethod {
+    public String phone_number;
+    public TLRPC.TL_codeSettings settings;
 
-    public buc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (euc.g) {
-                    return euc.e(j, obj);
-                }
-                if (((byte) ((euc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (euc.g) {
-                    return euc.e(j, obj);
-                }
-                if (((byte) ((euc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-        }
+    public final String getName() {
+        return "account.sendChangePhoneCode";
     }
 
     @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (euc.g) {
-                    euc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    euc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (euc.g) {
-                    euc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    euc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (euc.g) {
-                    euc.k(j, obj, b);
-                    return;
-                } else {
-                    euc.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (euc.g) {
-                    euc.k(j, obj, b);
-                    return;
-                } else {
-                    euc.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
-        return false;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2108208411);
+        outputSerializedData.writeString(this.phone_number);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

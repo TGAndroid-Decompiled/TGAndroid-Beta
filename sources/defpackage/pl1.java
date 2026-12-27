@@ -1,121 +1,90 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.util.concurrent.locks.ReentrantLock;
-public final class pl1 extends zh0 {
-    public final byte i;
-    public final Object j;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.ConnectionsManager;
+public final class pl1 implements Runnable {
+    public final byte a;
+    public final jm1 b;
+    public final int c;
 
-    public pl1() {
-        this.i = (byte) 0;
-        this.j = new SparseArray();
+    public pl1(jm1 jm1Var, int i, byte b) {
+        this.a = b;
+        this.b = jm1Var;
+        this.c = i;
     }
 
     @Override
-    public final d50 a(d50 d50Var) {
-        switch (this.i) {
+    public final void run() {
+        long f;
+        boolean z;
+        String H;
+        byte b = this.a;
+        int i = this.c;
+        jm1 jm1Var = this.b;
+        switch (b) {
             case 0:
-                boolean a = jfe.a(d50Var);
-                int i = d50Var.b;
-                if (a) {
-                    ql1 ql1Var = (ql1) ((SparseArray) this.j).get(i);
-                    if (ql1Var != null) {
-                        if (ql1Var.e) {
-                            return d50.e;
+                g31.u(jm1Var.getContext(), qo6.M0(i, null));
+                return;
+            case 1:
+                pl1 pl1Var = jm1Var.i1;
+                ad adVar = jm1Var.R0;
+                q51.e();
+                if (jm1Var.G0.amount < kq7.w1(i).r4.H2.f()) {
+                    jm1Var.P0 = true;
+                    f = jm1Var.G0.amount;
+                    jm1Var.Q0 = f;
+                } else {
+                    jm1Var.P0 = false;
+                    f = kq7.w1(i).r4.H2.f();
+                    jm1Var.Q0 = f;
+                }
+                jm1Var.O0 = true;
+                adVar.setText(Long.toString(f));
+                adVar.setSelection(adVar.getText().length());
+                jm1Var.O0 = false;
+                an.r(pl1Var);
+                pl1Var.run();
+                return;
+            default:
+                pl1 pl1Var2 = jm1Var.i1;
+                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+                yl1 yl1Var = jm1Var.J0;
+                if (jm1Var.Q0 <= 0 && jm1Var.E0 <= currentTime) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                yl1Var.setEnabled(z);
+                if (currentTime < jm1Var.E0) {
+                    yl1Var.i(qo6.M0(2131748001, null), true, true);
+                    if (jm1Var.h1 == null) {
+                        jm1Var.h1 = new SpannableStringBuilder("l");
+                        hr2 hr2Var = new hr2(2131231990, 0);
+                        hr2Var.n = 1;
+                        jm1Var.h1.setSpan(hr2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) jm1Var.h1).append((CharSequence) rv0.F0(jm1Var.E0 - currentTime));
+                    yl1Var.g(spannableStringBuilder, true);
+                    q51 q51Var = jm1Var.S0;
+                    if (q51Var != null) {
+                        u41 u41Var = q51Var.e;
+                        if ((u41Var instanceof x41) && u41Var.isAttachedToWindow()) {
+                            de9.q(null, null, 2131752895, new Object[]{rv0.F0(jm1Var.E0 - currentTime)}, ((x41) jm1Var.S0.e).b);
                         }
-                        return new d50(d50Var.a, ql1Var.b, d50Var.c);
                     }
-                    throw new g50(pl4.p(i, "No mixing matrix set for input channel count=", ". Please call putChannelMixingMatrix() with the appropriate matrix."), d50Var);
+                    an.r(pl1Var2);
+                    an.i3(pl1Var2, 1000L);
+                    return;
                 }
-                throw new g50(d50Var);
-            default:
-                return d50Var;
-        }
-    }
-
-    @Override
-    public final void b() {
-        switch (this.i) {
-            case 1:
-                m();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void f(java.nio.ByteBuffer r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl1.f(java.nio.ByteBuffer):void");
-    }
-
-    @Override
-    public final void j() {
-        switch (this.i) {
-            case 1:
-                m();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void k() {
-        switch (this.i) {
-            case 1:
-                m();
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void m() {
-        if (isActive()) {
-            d50 d50Var = this.b;
-            int i = d50Var.a;
-            int i2 = d50Var.b;
-            int i3 = d50Var.c;
-            lb9 lb9Var = ((a1d) ((w2a) this.j).f).P;
-            if (lb9Var != null) {
-                ReentrantLock reentrantLock = lb9Var.a;
-                reentrantLock.lock();
-                try {
-                    kb9 kb9Var = lb9Var.f;
-                    if (kb9Var != null && lb9Var.c == i) {
-                        kb9Var.b = 0;
-                        kb9Var.i = 0;
-                        kb9Var.j = false;
-                        kb9Var.p = 0.0f;
-                        kb9Var.o = 0.0f;
-                        kb9Var.q = false;
-                        kb9Var.w = 0;
-                        kb9Var.x = null;
-                        kb9Var.z = Double.NEGATIVE_INFINITY;
-                    } else {
-                        lb9Var.f = new kb9(i / 512.0d);
-                    }
-                    lb9Var.c = i;
-                    lb9Var.d = Math.max(1, i2);
-                    lb9Var.e = i3;
-                    lb9Var.g = 0L;
-                    lb9Var.k = 0;
-                    lb9Var.l = 0;
-                    lb9Var.m = 0.0d;
-                    lb9Var.i = Double.NaN;
-                    int i4 = lb9Var.h + 1;
-                    lb9Var.h = i4;
-                    cn.g3(new pr7(lb9Var, i4, (byte) 13));
-                } finally {
-                    reentrantLock.unlock();
+                yl1Var.g(null, true);
+                if (jm1Var.P0) {
+                    H = qo6.M0(2131748002, null);
+                } else {
+                    H = qo6.H(' ', "MonetizationStarsWithdraw", (int) jm1Var.Q0);
                 }
-            }
+                yl1Var.i(wib.h1(false, H, jm1Var.K0), true, true);
+                return;
         }
-    }
-
-    public pl1(w2a w2aVar) {
-        this.i = (byte) 1;
-        this.j = w2aVar;
     }
 }

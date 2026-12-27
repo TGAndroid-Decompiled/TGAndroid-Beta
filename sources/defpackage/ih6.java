@@ -1,11 +1,15 @@
 package defpackage;
-public final class ih6 extends jh6 {
-    public final int g;
-    public final boolean h;
 
-    public ih6(int i, boolean z) {
-        super(-1, -1, -1, null, null);
-        this.g = i;
-        this.h = z;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ih6 extends LinearLayout {
+    public TextView a;
+    public TextView b;
+    public final ip0 c;
+    public LinearLayout d;
+    public final kh6 e;
+
+    public ih6(defpackage.kh6 r44, android.content.Context r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih6.<init>(kh6, android.content.Context):void");
     }
 }

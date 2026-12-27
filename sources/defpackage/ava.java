@@ -1,25 +1,27 @@
 package defpackage;
-public abstract class ava {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
 
-    public ava(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class ava extends e {
+    @Override
+    public final Context getContext() {
+        return an.X(LaunchActivity.N1);
     }
 
-    public abstract void a();
+    @Override
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
 
-    public abstract void b(float f, float f2);
-
-    public ava() {
-        this.b = true;
-        this.c = true;
-        a();
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = an.X(a.b);
+        if (X == null) {
+            return LaunchActivity.N1;
+        }
+        return X;
     }
 }

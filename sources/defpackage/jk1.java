@@ -1,60 +1,59 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class jk1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public boolean b = false;
-    public final r28 c;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class jk1 extends no9 {
+    public final Activity c;
+    public final krd d;
+    public final int e;
+    public final lk1 f;
 
-    public jk1(r28 r28Var, byte b) {
-        this.a = b;
-        this.c = r28Var;
+    public jk1(lk1 lk1Var, Activity activity, krd krdVar, int i) {
+        this.f = lk1Var;
+        this.c = activity;
+        this.d = krdVar;
+        this.e = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r28 r28Var = this.c;
-        switch (b) {
-            case 0:
-                yk1 yk1Var = (yk1) r28Var;
-                yk1Var.r0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk1Var.q0.invalidate();
-                if (!this.b && yk1Var.r0 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            case 1:
-                ck8 ck8Var = (ck8) r28Var;
-                ck8Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ck8Var.b0.invalidate();
-                if (!this.b && ck8Var.c0 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            case 2:
-                uub uubVar = (uub) r28Var;
-                uubVar.I2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                eub eubVar = uubVar.H2;
-                if (eubVar != null) {
-                    eubVar.invalidate();
-                }
-                if (!this.b && uubVar.I2 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
-            default:
-                y9c y9cVar = (y9c) r28Var;
-                y9cVar.n2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y9cVar.m2.invalidate();
-                if (!this.b && y9cVar.n2 > 0.5f) {
-                    this.b = true;
-                    return;
-                }
-                return;
+    public final boolean D(pp9 pp9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        bq7 bq7Var = kq7.w1(this.e).K3;
+        if (bq7Var == null) {
+            return 0;
         }
+        return bq7Var.c.size();
+    }
+
+    @Override
+    public final void t(pp9 pp9Var, int i) {
+        boolean z;
+        kk1 kk1Var = (kk1) pp9Var.a;
+        qsd.h(ord.X5, this.d, kk1Var);
+        if (i == this.f.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        kk1Var.s = z;
+        kk1Var.w.g(z, true);
+        kk1Var.invalidate();
+        bq7 bq7Var = kq7.w1(this.e).K3;
+        if (bq7Var != null) {
+            ArrayList arrayList = bq7Var.c;
+            if (i >= 0 && i < arrayList.size()) {
+                kk1Var.a((aq7) arrayList.get(i));
+            }
+        }
+    }
+
+    @Override
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        return new pp9(new kk1(this.f, this.c));
     }
 }

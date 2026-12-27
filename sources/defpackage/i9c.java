@@ -1,18 +1,37 @@
 package defpackage;
-public final class i9c extends y9c {
-    public final wx1 p2;
-    public final boolean q2;
 
-    public i9c(Object obj, wx1 wx1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = wx1Var;
-        this.q2 = z;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class i9c extends TLObject {
+    public long amount;
+    public int period;
+
+    public static i9c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (88173912 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (i9c) TLObject.TLdeserialize("starsSubscriptionPricing", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        ux1 ux1Var = this.p2.Ma;
-        ux1Var.s(ux1Var.f, ux1Var.g, false, Boolean.valueOf(this.q2), false);
+    public final String getName() {
+        return "starsSubscriptionPricing";
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.period = inputSerializedData.readInt32(z);
+        this.amount = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(88173912);
+        outputSerializedData.writeInt32(this.period);
+        outputSerializedData.writeInt64(this.amount);
     }
 }

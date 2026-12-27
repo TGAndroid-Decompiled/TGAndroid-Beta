@@ -1,39 +1,21 @@
 package defpackage;
-public final class acf extends jte {
-    private static final acf zzb;
-    private int zzd;
-    private int zzf;
-    private kaf zzi;
-    private boolean zzj;
-    private boolean zzk;
-    private String zze = "";
-    private due zzg = ote.e;
-    private hue zzh = u1f.e;
 
+import android.util.Log;
+public final class acf {
     static {
-        acf acfVar = new acf();
-        zzb = acfVar;
-        jte.k(acf.class, acfVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new lre(zzb);
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
                 }
-                return new acf();
+                sb.append(str);
             }
-            return new a2f(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", fie.f, "zzg", fie.e, "zzh", ogf.class, "zzi", "zzj", "zzk"});
+            sb.append("] ");
         }
-        return (byte) 1;
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

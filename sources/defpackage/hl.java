@@ -1,117 +1,211 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.MathContext;
+import org.telegram.tgnet.tl.TL_stars;
 public final class hl {
-    public final mm0 a;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final float g;
-    public final ArrayList b = new ArrayList(5);
-    public final int[] h = new int[3];
+    public final il a;
+    public final long b;
 
-    public hl(mm0 mm0Var, int i, int i2, int i3, int i4, float f) {
-        this.a = mm0Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = f;
+    public hl(long j, il ilVar) {
+        this.a = ilVar;
+        this.b = j;
     }
 
-    public final boolean a(int[] iArr) {
-        float f = this.g;
-        float f2 = f / 2.0f;
-        for (int i = 0; i < 3; i++) {
-            if (Math.abs(f - iArr[i]) >= f2) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final gl b(int i, int i2, int[] iArr) {
-        int i3;
-        int i4 = 0;
-        int i5 = iArr[0];
-        int i6 = iArr[1];
-        int i7 = i5 + i6 + iArr[2];
-        float f = (i2 - i3) - (i6 / 2.0f);
-        int i8 = (int) f;
-        int i9 = i6 << 1;
-        mm0 mm0Var = this.a;
-        int i10 = mm0Var.b;
-        int[] iArr2 = this.h;
-        iArr2[0] = 0;
-        iArr2[1] = 0;
-        iArr2[2] = 0;
-        int i11 = i;
-        while (i11 >= 0 && mm0Var.b(i8, i11)) {
-            int i12 = iArr2[1];
-            if (i12 > i9) {
-                break;
-            }
-            iArr2[1] = i12 + 1;
-            i11--;
-        }
-        float f2 = Float.NaN;
-        if (i11 >= 0 && iArr2[1] <= i9) {
-            while (i11 >= 0 && !mm0Var.b(i8, i11)) {
-                int i13 = iArr2[0];
-                if (i13 > i9) {
-                    break;
-                }
-                iArr2[0] = i13 + 1;
-                i11--;
-            }
-            if (iArr2[0] <= i9) {
-                int i14 = i + 1;
-                while (i14 < i10 && mm0Var.b(i8, i14)) {
-                    int i15 = iArr2[1];
-                    if (i15 > i9) {
-                        break;
-                    }
-                    iArr2[1] = i15 + 1;
-                    i14++;
-                }
-                if (i14 != i10 && iArr2[1] <= i9) {
-                    while (i14 < i10 && !mm0Var.b(i8, i14)) {
-                        int i16 = iArr2[2];
-                        if (i16 > i9) {
-                            break;
-                        }
-                        iArr2[2] = i16 + 1;
-                        i14++;
-                    }
-                    int i17 = iArr2[2];
-                    if (i17 <= i9 && Math.abs(((iArr2[0] + iArr2[1]) + i17) - i7) * 5 < (i7 << 1) && a(iArr2)) {
-                        f2 = (i14 - iArr2[2]) - (iArr2[1] / 2.0f);
-                    }
-                }
-            }
-        }
-        if (!Float.isNaN(f2)) {
-            float f3 = ((iArr[0] + iArr[1]) + iArr[2]) / 3.0f;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                gl glVar = (gl) obj;
-                float f4 = glVar.c;
-                float f5 = glVar.a;
-                float f6 = glVar.b;
-                if (Math.abs(f2 - f6) <= f3 && Math.abs(f - f5) <= f3) {
-                    float abs = Math.abs(f3 - f4);
-                    if (abs <= 1.0f || abs <= f4) {
-                        return new gl((f5 + f) / 2.0f, (f6 + f2) / 2.0f, (glVar.c + f3) / 2.0f);
-                    }
-                }
-            }
-            arrayList.add(new gl(f, f2, f3));
+    public static hl h(long j, il ilVar) {
+        if (ilVar == null) {
             return null;
         }
+        return new hl(j * 1000000000, ilVar);
+    }
+
+    public static hl i(String str, il ilVar) {
+        try {
+            BigDecimal multiply = new BigDecimal(str).multiply(BigDecimal.valueOf(1000000000L));
+            if (multiply.compareTo(BigDecimal.valueOf(Long.MAX_VALUE)) > 0) {
+                return null;
+            }
+            return j(multiply.longValue(), ilVar);
+        } catch (NumberFormatException unused) {
+            return null;
+        }
+    }
+
+    public static hl j(long j, il ilVar) {
+        if (ilVar == null) {
+            return null;
+        }
+        return new hl(j, ilVar);
+    }
+
+    public static hl k(double d, il ilVar) {
+        il ilVar2 = il.b;
+        if (ilVar == ilVar2) {
+            return new hl((long) ((d / kq7.w1(mfe.w0).r4.k.i) * 1.0E9d), ilVar2).o(2);
+        }
+        il ilVar3 = il.a;
+        if (ilVar == ilVar3) {
+            return new hl((long) (((d * 100000.0d) / kq7.w1(mfe.w0).r4.I3.i) * 1.0E9d), ilVar3).o(0);
+        }
+        return h(0L, ilVar);
+    }
+
+    public static hl m(TL_stars.StarsAmount starsAmount) {
+        if (starsAmount instanceof TL_stars.TL_starsAmount) {
+            return j((starsAmount.amount * 1000000000) + starsAmount.nanos, il.a);
+        }
+        if (starsAmount instanceof TL_stars.TL_starsTonAmount) {
+            return j(starsAmount.amount, il.b);
+        }
         return null;
+    }
+
+    public static hl n(TL_stars.StarsAmount starsAmount) {
+        hl m = m(starsAmount);
+        if (m != null) {
+            return m;
+        }
+        return j(0L, il.a);
+    }
+
+    public final long a() {
+        return this.b / 1000000000;
+    }
+
+    public final String b() {
+        BigDecimal stripTrailingZeros;
+        BigDecimal divide = new BigDecimal(this.b).divide(BigDecimal.valueOf(1000000000L), MathContext.UNLIMITED);
+        if (divide.signum() == 0) {
+            stripTrailingZeros = new BigDecimal(BigInteger.ZERO, 0);
+        } else {
+            stripTrailingZeros = divide.stripTrailingZeros();
+        }
+        return stripTrailingZeros.toPlainString();
+    }
+
+    public final double c() {
+        return this.b / 1.0E9d;
+    }
+
+    public final String d() {
+        StringBuilder sb = new StringBuilder(qo6.E(a(), ','));
+        long j = this.b % 1000000000;
+        if (j == 0) {
+            return sb.toString();
+        }
+        sb.append('.');
+        String l = Long.toString(j);
+        int length = 9 - l.length();
+        for (int i = 0; i < length; i++) {
+            sb.append('0');
+        }
+        int length2 = l.length();
+        while (length2 > 0 && l.charAt(length2 - 1) == '0') {
+            length2--;
+        }
+        sb.append((CharSequence) l, 0, length2);
+        return sb.toString();
+    }
+
+    public final hl e(il ilVar) {
+        if (this.a == ilVar) {
+            return this;
+        }
+        return k(f(), ilVar);
+    }
+
+    public final boolean equals(Object obj) {
+        hl hlVar;
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof hl) && (this == (hlVar = (hl) obj) || (this.a == hlVar.a && this.b == hlVar.b))) {
+            return true;
+        }
+        return false;
+    }
+
+    public final double f() {
+        il ilVar = this.a;
+        if (ilVar == il.a) {
+            return ((c() / 1000.0d) * kq7.w1(mfe.w0).r4.I3.i) / 100.0d;
+        }
+        if (ilVar == il.b) {
+            return c() * kq7.w1(mfe.w0).r4.k.i;
+        }
+        return 0.0d;
+    }
+
+    public final String g() {
+        int i = ((this.b % 1000000000) > 0L ? 1 : ((this.b % 1000000000) == 0L ? 0 : -1));
+        il ilVar = this.a;
+        if (i == 0) {
+            int ordinal = ilVar.ordinal();
+            if (ordinal != 0) {
+                if (ordinal == 1) {
+                    return qo6.H(' ', "TonCount", (int) a());
+                }
+                return "";
+            }
+            return qo6.H(' ', "StarsCount", (int) a());
+        }
+        int ordinal2 = ilVar.ordinal();
+        if (ordinal2 != 0) {
+            if (ordinal2 != 1) {
+                return "";
+            }
+            return qo6.a0(null, null, 2131743497, b());
+        }
+        return qo6.a0(null, null, 2131744566, b());
+    }
+
+    public final boolean l() {
+        if (this.b == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final hl o(int i) {
+        long j = 9 - i;
+        if (j <= 0) {
+            return this;
+        }
+        long j2 = 1;
+        for (int i2 = 0; i2 < j; i2++) {
+            j2 *= 10;
+        }
+        return j((this.b / j2) * j2, this.a);
+    }
+
+    public final hl p() {
+        hl o = o(2);
+        if (o.b == this.b) {
+            return this;
+        }
+        long j = 1;
+        for (int i = 0; i < 7; i++) {
+            j *= 10;
+        }
+        return j(o.b + j, this.a);
+    }
+
+    public final TL_stars.StarsAmount q() {
+        il ilVar = il.a;
+        long j = this.b;
+        il ilVar2 = this.a;
+        if (ilVar2 == ilVar) {
+            TL_stars.TL_starsAmount tL_starsAmount = new TL_stars.TL_starsAmount();
+            tL_starsAmount.amount = j / 1000000000;
+            tL_starsAmount.nanos = (int) (j % 1000000000);
+            return tL_starsAmount;
+        } else if (ilVar2 == il.b) {
+            TL_stars.TL_starsTonAmount tL_starsTonAmount = new TL_stars.TL_starsTonAmount();
+            tL_starsTonAmount.amount = j;
+            return tL_starsTonAmount;
+        } else {
+            return null;
+        }
     }
 }

@@ -1,17 +1,27 @@
 package defpackage;
-public final class awe implements k68 {
-    public static final awe a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+import android.animation.ValueAnimator;
+public final class awe implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final pxe b;
+
+    public awe(pxe pxeVar, byte b) {
+        this.a = b;
+        this.b = pxeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        pxe pxeVar = this.b;
+        switch (b) {
+            case 0:
+                pxeVar.c1(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                pxeVar.T0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pxeVar.m1();
+                return;
         }
-        throw new ClassCastException();
     }
 }

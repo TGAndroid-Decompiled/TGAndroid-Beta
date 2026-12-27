@@ -1,25 +1,30 @@
 package defpackage;
-public final class l1c {
-    public static final l1c a;
-    public static final l1c b;
-    public static final l1c c;
-    public static final l1c[] d;
 
-    static {
-        ?? r0 = new Enum("LEFT", 0);
-        a = r0;
-        ?? r1 = new Enum("CENTER", 1);
-        b = r1;
-        ?? r3 = new Enum("RIGHT", 2);
-        c = r3;
-        d = new l1c[]{r0, r1, r3};
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class l1c extends TLObject {
+    public TLRPC.TL_attachMenuBot bot;
+    public ArrayList<TLRPC.User> users;
+
+    @Override
+    public final String getName() {
+        return "attachMenuBotsBot";
     }
 
-    public static l1c valueOf(String str) {
-        return (l1c) Enum.valueOf(l1c.class, str);
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bot = TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
-    public static l1c[] values() {
-        return (l1c[]) d.clone();
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1816172929);
+        this.bot.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

@@ -1,48 +1,79 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class k45 extends ey5 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.PhotoViewer;
+public final class k45 {
+    public static final int x;
+    public static final int y;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final c1 f;
+    public final j45 g;
+    public i45 h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public MotionEvent n;
+    public MotionEvent o;
+    public MotionEvent p;
+    public boolean q;
+    public float r;
+    public float s;
+    public float t;
+    public float u;
+    public boolean v;
+    public VelocityTracker w;
 
-    public k45(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
+    static {
+        ViewConfiguration.getLongPressTimeout();
+        x = ViewConfiguration.getTapTimeout();
+        y = ViewConfiguration.getDoubleTapTimeout();
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && k45.class == obj.getClass()) {
-                k45 k45Var = (k45) obj;
-                if (Objects.equals(this.b, k45Var.b) && this.c.equals(k45Var.c) && this.d.equals(k45Var.d) && Arrays.equals(this.e, k45Var.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
+    public k45(Context context, j45 j45Var) {
+        int scaledTouchSlop;
         int i;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+        int i2;
+        this.f = new c1(this, (byte) 4);
+        this.g = j45Var;
+        if (j45Var instanceof i45) {
+            this.h = (i45) j45Var;
         }
-        return Arrays.hashCode(this.e) + yw2.k(yw2.k((527 + i) * 31, 31, this.c), 31, this.d);
+        this.v = true;
+        if (context == null) {
+            i = ViewConfiguration.getTouchSlop();
+            this.d = ViewConfiguration.getMinimumFlingVelocity();
+            this.e = ViewConfiguration.getMaximumFlingVelocity();
+            i2 = 100;
+            scaledTouchSlop = i;
+        } else {
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
+            i = scaledTouchSlop2;
+            i2 = scaledDoubleTapSlop;
+        }
+        this.a = i * i;
+        this.b = scaledTouchSlop * scaledTouchSlop;
+        this.c = i2 * i2;
     }
 
-    @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    public final boolean a(android.view.MotionEvent r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k45.a(android.view.MotionEvent):boolean");
+    }
+
+    public k45(Context context, PhotoViewer photoViewer) {
+        this(context, (j45) photoViewer);
     }
 }

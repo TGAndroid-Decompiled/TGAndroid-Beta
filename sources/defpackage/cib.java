@@ -1,114 +1,95 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class cib extends g4d {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final z6c e;
-    public final long f;
-    public xn9 g;
-    public ia5 h;
-    public final ArrayList i = new ArrayList();
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class cib extends neb {
+    public Paint[] r;
+    public final short s;
+    public final byte w;
 
-    public cib(Context context, int i, boolean z, long j, int i2, z6c z6cVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = z6cVar;
-        this.f = j;
-        i();
+    public cib(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        xn9 xn9Var = this.g;
-        if (xn9Var != null) {
-            xn9Var.L(view);
+    public final void a() {
+        int i;
+        int f;
+        float f2;
+        int i2;
+        int i3;
+        meb mebVar = new meb(this.s);
+        this.a = mebVar;
+        mebVar.N = 105;
+        int i4 = 0;
+        mebVar.L = false;
+        mebVar.G = false;
+        mebVar.J = true;
+        mebVar.H = true;
+        mebVar.I = false;
+        mebVar.m = true;
+        mebVar.h = true;
+        byte b = this.w;
+        if (b == 1) {
+            mebVar.k = an.M(24.0f);
         }
-    }
-
-    @Override
-    public final View d(int i) {
-        bib bibVar = new bib(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            bibVar.setClipChildren(false);
-            bibVar.setClipToPadding(false);
-            ptc ptcVar = bibVar.a;
-            ptcVar.setClipToPadding(false);
-            ptcVar.A1(cn.M(12.0f), cn.M(16.0f), false);
-            ptcVar.j3.r = false;
-            ptcVar.setCaptureSectionsDecoratorAllowed(true);
-            ptcVar.setOverScrollMode(0);
-            ia5 ia5Var = this.h;
-            if (ia5Var != null) {
-                ia5Var.b(ptcVar);
+        if (b == 2) {
+            i = 40;
+        } else {
+            i = 20;
+        }
+        this.r = new Paint[i];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i4 >= paintArr.length) {
+                break;
             }
-        }
-        return bibVar;
-    }
-
-    @Override
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                if (h != 2) {
-                    return "";
+            paintArr[i4] = new Paint(1);
+            if (b == 2) {
+                if (i4 >= 20) {
+                    f2 = (i4 - 20) / 19.0f;
+                    i2 = -1005568;
+                    i3 = -2062336;
+                } else if (i4 % 5 == 0) {
+                    f = -2340;
+                } else {
+                    f2 = i4 / 19.0f;
+                    i2 = -10645;
+                    i3 = -20165;
                 }
-                return uo6.M0(2131744371, null);
+                f = gr2.f(f2, i2, i3);
+            } else {
+                f = gr2.f(i4 / (this.r.length - 1), -371690, -14281);
             }
-            return uo6.M0(2131744372, null);
+            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+            i4++;
         }
-        return uo6.M0(2131744373, null);
+        meb mebVar2 = this.a;
+        mebVar2.l = new v42(this, (byte) 10);
+        mebVar2.r = (byte) 17;
+        mebVar2.s = (byte) 18;
+        mebVar2.t = (byte) 19;
+        if (b == 2) {
+            mebVar2.M = true;
+            mebVar2.r = (byte) 9;
+            mebVar2.s = (byte) 11;
+            mebVar2.t = (byte) 13;
+            mebVar2.o = 1.6f;
+            mebVar2.x = (short) 1400;
+            mebVar2.y = (short) 1600;
+            mebVar2.K = true;
+        }
+        mebVar2.P = ord.A6;
+        mebVar2.c();
     }
 
     @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return ((yrc) arrayList.get(i)).A;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        if (i == 0) {
-            zfb v = zfb.v(i2, this.c);
-            arrayList.add(yrc.F(0));
-            if (v.K(1)) {
-                arrayList.add(yrc.F(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(yrc.F(2));
-                return;
-            }
-            return;
-        }
-        fw0 g = fw0.g(i2);
-        arrayList.add(yrc.F(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(yrc.F(1));
-        }
-        if (!g.k(j).a[2].isEmpty()) {
-            arrayList.add(yrc.F(2));
-        }
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

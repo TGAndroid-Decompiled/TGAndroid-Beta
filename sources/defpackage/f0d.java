@@ -1,62 +1,38 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class f0d extends o3 {
-    public static final sp4 h;
-    public static final sp4 n;
-    public static final sp4 r;
-    public int e;
-    public int[] f;
-
-    static {
-        hg4 hg4Var = new hg4(f0d.class, "VideoMediaHeaderBox.java");
-        h = hg4Var.e(hg4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = hg4Var.e(hg4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = hg4Var.e(hg4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        hg4Var.e(hg4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        hg4Var.e(hg4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class f0d extends TLMethod {
+    public a4c chatlist;
+    public ArrayList<TLRPC.InputPeer> peers = new ArrayList<>();
+    public String title;
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = ldf.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = ldf.f(byteBuffer);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (283567014 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
+        return (wic) TLObject.TLdeserialize("chatlists.exportedChatlistInvite", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        odf.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            odf.d(i, byteBuffer);
-        }
+    public final String getName() {
+        return "chatlists.exportChatlistInvite";
     }
 
     @Override
-    public final long getContentSize() {
-        return 12L;
-    }
-
-    public final String toString() {
-        qqa b = hg4.b(r, this, this);
-        ss9.a().getClass();
-        ss9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        bs1.q(hg4.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        sp4 sp4Var = n;
-        bs1.q(hg4.b(sp4Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        bs1.q(hg4.b(sp4Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        bs1.q(hg4.b(sp4Var, this, this));
-        return bxb.j(sb, this.f[2], "]");
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2072885362);
+        this.chatlist.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.title);
+        Vector.serialize(outputSerializedData, this.peers);
     }
 }

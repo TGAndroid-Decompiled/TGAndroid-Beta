@@ -1,22 +1,17 @@
 package defpackage;
-public final class q2g {
-    public static final q2g c;
-    public static final q2g d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class q2g implements t68 {
+    public static final q2g a = new Object();
 
     static {
-        if (y2g.d) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new q2g(false, null);
-        c = new q2g(true, null);
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    public q2g(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

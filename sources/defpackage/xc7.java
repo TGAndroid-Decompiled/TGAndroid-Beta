@@ -1,36 +1,73 @@
 package defpackage;
+public final class xc7 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-import android.util.Pair;
-public final class xc7 implements Runnable {
-    public final byte a;
-    public final ad7 b;
-    public final Pair c;
-    public final h67 d;
-
-    public xc7(ad7 ad7Var, Pair pair, h67 h67Var, byte b) {
-        this.a = b;
-        this.b = ad7Var;
-        this.c = pair;
-        this.d = h67Var;
+    public xc7(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        h67 h67Var = this.d;
-        Pair pair = this.c;
-        ad7 ad7Var = this.b;
-        switch (b) {
-            case 0:
-                lf3 lf3Var = ad7Var.b.i;
-                int intValue = ((Integer) pair.first).intValue();
-                qc7 qc7Var = (qc7) pair.second;
-                qc7Var.getClass();
-                lf3Var.k(intValue, qc7Var, h67Var);
-                return;
-            default:
-                ad7Var.b.i.i(((Integer) pair.first).intValue(), (qc7) pair.second, h67Var);
-                return;
+    public final xc7 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
+        return new xc7(obj, this.b, this.c, this.d, this.e);
+    }
+
+    public final boolean b(xc7 xc7Var) {
+        if (xc7Var == null) {
+            return false;
+        }
+        if (this == xc7Var) {
+            return true;
+        }
+        if (!this.a.equals(xc7Var.a) || this.b != xc7Var.b || this.c != xc7Var.c || this.d != xc7Var.d) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c() {
+        if (this.b != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof xc7)) {
+            return false;
+        }
+        xc7 xc7Var = (xc7) obj;
+        if (b(xc7Var) && this.e == xc7Var.e) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public xc7(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public xc7(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public xc7(Object obj) {
+        this(-1L, obj);
     }
 }

@@ -1,42 +1,23 @@
 package defpackage;
-public final class otc extends rh3 {
-    public final ptc F;
 
-    public otc(ptc ptcVar) {
-        this.F = ptcVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class otc extends TLMethod {
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void M() {
-        ptc ptcVar = this.F;
-        if (ptcVar.h1()) {
-            ptcVar.invalidate();
-        }
-        ptcVar.O1();
+    public final String getName() {
+        return "account.resendPasswordEmail";
     }
 
     @Override
-    public final void O() {
-        ptc ptcVar = this.F;
-        if (ptcVar.h1()) {
-            ptcVar.invalidate();
-        }
-        ptcVar.O1();
-    }
-
-    @Override
-    public final void P(vo9 vo9Var) {
-        ptc ptcVar = this.F;
-        ptcVar.invalidate();
-        ptcVar.O1();
-    }
-
-    @Override
-    public final void Q() {
-        ptc ptcVar = this.F;
-        if (ptcVar.h1()) {
-            ptcVar.invalidate();
-        }
-        ptcVar.O1();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2055154197);
     }
 }

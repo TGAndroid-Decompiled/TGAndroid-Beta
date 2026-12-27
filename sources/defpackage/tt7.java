@@ -1,112 +1,50 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Deque;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class tt7 implements ExecutorService, AutoCloseable {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final ThreadPoolExecutor a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class tt7 extends c4 {
+    public static final Parcelable.Creator<tt7> CREATOR = new bdf((byte) 13);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final String f;
+    public final String h;
+    public final int n;
+    public final int r;
 
-    public tt7() {
-        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new si3(defaultThreadFactory, (byte) 2));
-        this.a = threadPoolExecutor;
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
+    public tt7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = j2;
+        this.f = str;
+        this.h = str2;
+        this.n = i4;
+        this.r = i5;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public final void close() {
-        a3.e(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        Deque deque = (Deque) b.get();
-        if (deque != null && deque.size() <= 1) {
-            deque.add(runnable);
-            if (deque.size() <= 1) {
-                do {
-                    runnable.run();
-                    deque.removeFirst();
-                    runnable = (Runnable) deque.peekFirst();
-                } while (runnable != null);
-                return;
-            }
-            return;
-        }
-        this.a.execute(new p9a(runnable, (byte) 3));
-    }
-
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        g6h.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        g6h.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        g6h.q(parcel, 5, 8);
+        parcel.writeLong(this.e);
+        g6h.l(parcel, 6, this.f);
+        g6h.l(parcel, 7, this.h);
+        g6h.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        g6h.q(parcel, 9, 4);
+        parcel.writeInt(this.r);
+        g6h.s(parcel, r);
     }
 }

@@ -1,24 +1,46 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public class cq extends Exception {
-    @Deprecated
-    protected final Status mStatus;
+import android.os.Build;
+public class cq extends dq {
+    public final byte d;
 
-    public cq(com.google.android.gms.common.api.Status r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cq.<init>(com.google.android.gms.common.api.Status):void");
+    public cq(String str, String str2, byte b) {
+        super(str, str2);
+        this.d = b;
     }
 
-    public Status getStatus() {
-        return this.mStatus;
-    }
-
-    public int getStatusCode() {
-        return this.mStatus.a;
-    }
-
-    @Deprecated
-    public String getStatusMessage() {
-        return this.mStatus.b;
+    @Override
+    public final boolean a() {
+        switch (this.d) {
+            case 0:
+                return true;
+            case 1:
+                if (Build.VERSION.SDK_INT >= 24) {
+                    return true;
+                }
+                return false;
+            case 2:
+                return false;
+            case 3:
+                if (Build.VERSION.SDK_INT >= 26) {
+                    return true;
+                }
+                return false;
+            case 4:
+                if (Build.VERSION.SDK_INT >= 27) {
+                    return true;
+                }
+                return false;
+            case 5:
+                if (Build.VERSION.SDK_INT >= 28) {
+                    return true;
+                }
+                return false;
+            default:
+                if (Build.VERSION.SDK_INT >= 29) {
+                    return true;
+                }
+                return false;
+        }
     }
 }

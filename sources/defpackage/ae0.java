@@ -1,34 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class ae0 extends FrameLayout {
-    private Path a;
-    public final Paint b;
-    public final ie0 c;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
+public final class ae0 implements ValueAnimator.AnimatorUpdateListener {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final ge0 d;
 
-    public ae0(ie0 ie0Var, Activity activity) {
-        super(activity);
-        this.c = ie0Var;
-        this.a = new Path();
-        this.b = new Paint(1);
+    public ae0(ge0 ge0Var, float f, float f2, boolean z) {
+        this.d = ge0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint = this.b;
-        d7c.m(paint);
-        paint.setColor(d7c.u0(d7c.A8, this.c.getResourceProvider()));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        this.a.rewind();
-        this.a.addRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        n4b n4bVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ge0 ge0Var = this.d;
+        ge0Var.Q = floatValue;
+        float V1 = an.V1(this.a, this.b, floatValue);
+        n4bVar = ((e) ge0Var).simpleActionBar;
+        n4bVar.setTitlesAlpha(ge0Var.Q);
+        if (ge0Var.J && !this.c) {
+            ge0Var.x0(false, 1.0f - ge0Var.Q);
+        }
+        ge0Var.r.setTranslationY(V1);
+        ge0Var.y.setTranslationY(V1);
+        ge0Var.fragmentView.invalidate();
     }
 }

@@ -1,60 +1,69 @@
 package defpackage;
+public final class w5e {
+    public static final w5e d = new w5e(new v5e[0]);
+    public static final String e;
+    public final int a;
+    public final tq9 b;
+    public int c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class w5e extends c4 implements Parcelable {
-    public static final Parcelable.Creator<w5e> CREATOR = new u0e((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
+    static {
+        String str = ghe.a;
+        e = "0";
+    }
 
-    public w5e(String str, String str2, String str3) {
-        rjf.h(str);
-        this.a = str;
-        rjf.h(str2);
-        this.b = str2;
-        rjf.h(str3);
-        this.c = str3;
+    public w5e(v5e... v5eVarArr) {
+        tq9 r = t06.r(v5eVarArr);
+        this.b = r;
+        this.a = v5eVarArr.length;
+        int i = 0;
+        while (i < r.d) {
+            int i2 = i + 1;
+            for (int i3 = i2; i3 < r.d; i3++) {
+                if (((v5e) r.get(i)).equals(r.get(i3))) {
+                    rmf.e("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+                }
+            }
+            i = i2;
+        }
+    }
+
+    public final v5e a(int i) {
+        return (v5e) this.b.get(i);
+    }
+
+    public final int b(v5e v5eVar) {
+        int indexOf = this.b.indexOf(v5eVar);
+        if (indexOf >= 0) {
+            return indexOf;
+        }
+        return -1;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof w5e)) {
+        if (this != obj) {
+            if (obj != null && w5e.class == obj.getClass()) {
+                w5e w5eVar = (w5e) obj;
+                if (this.a == w5eVar.a && this.b.equals(w5eVar.b)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        w5e w5eVar = (w5e) obj;
-        if (this.a.equals(w5eVar.a) && lif.a(w5eVar.b, this.b) && lif.a(w5eVar.c, this.c)) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        int i = this.c;
+        if (i == 0) {
+            int hashCode = this.b.hashCode();
+            this.c = hashCode;
+            return hashCode;
+        }
+        return i;
     }
 
     public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return y50.k(bxb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.l(parcel, 2, this.a);
-        nlf.l(parcel, 3, this.b);
-        nlf.l(parcel, 4, this.c);
-        nlf.s(parcel, r);
+        return this.b.toString();
     }
 }

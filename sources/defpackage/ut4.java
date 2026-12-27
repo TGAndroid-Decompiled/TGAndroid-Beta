@@ -1,39 +1,23 @@
 package defpackage;
-
-import android.view.View;
 public final class ut4 implements Runnable {
     public final byte a;
-    public final wt4 b;
+    public final nrd b;
 
-    public ut4(wt4 wt4Var, byte b) {
+    public ut4(nrd nrdVar, byte b) {
         this.a = b;
-        this.b = wt4Var;
+        this.b = nrdVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        wt4 wt4Var = this.b;
+        nrd nrdVar = this.b;
         switch (b) {
             case 0:
-                View view = wt4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    vt4 vt4Var = wt4Var.s;
-                    vt4Var.getClass();
-                    System.currentTimeMillis();
-                    vt4Var.c = false;
-                    wt4Var.s.a();
-                    return;
-                }
+                e38.e().k(280, nrdVar, Boolean.TRUE, null, -1);
                 return;
             default:
-                View view2 = wt4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    vt4 vt4Var2 = wt4Var.s;
-                    vt4Var2.b = false;
-                    vt4Var2.a();
-                    return;
-                }
+                nrdVar.r();
                 return;
         }
     }

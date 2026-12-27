@@ -1,47 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class xof {
-    public static v8g j;
-    public static final qxd k;
-    public final String a;
-    public final String b;
-    public final dof c;
-    public final f1b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+import android.os.Bundle;
+import java.util.LinkedHashMap;
+public abstract class xof {
+    public static final sr5 a = new Object();
+    public static final ju7 b = new Object();
+    public static final zn2 c = new zn2((byte) 26);
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new qxd(objArr);
+    public static final jba a(x63 x63Var) {
+        lba lbaVar;
+        Bundle bundle;
+        x63Var.getClass();
+        qba qbaVar = (qba) x63Var.b(a);
+        if (qbaVar != null) {
+            doe doeVar = (doe) x63Var.b(b);
+            if (doeVar != null) {
+                Bundle bundle2 = (Bundle) x63Var.b(c);
+                String str = (String) x63Var.b(ihh.e);
+                if (str != null) {
+                    pba d = qbaVar.g().d();
+                    if (d instanceof lba) {
+                        lbaVar = (lba) d;
+                    } else {
+                        lbaVar = null;
+                    }
+                    if (lbaVar != null) {
+                        LinkedHashMap linkedHashMap = c(doeVar).b;
+                        jba jbaVar = (jba) linkedHashMap.get(str);
+                        if (jbaVar == null) {
+                            Class[] clsArr = jba.f;
+                            lbaVar.a();
+                            Bundle bundle3 = lbaVar.c;
+                            if (bundle3 != null) {
+                                bundle = bundle3.getBundle(str);
+                            } else {
+                                bundle = null;
+                            }
+                            Bundle bundle4 = lbaVar.c;
+                            if (bundle4 != null) {
+                                bundle4.remove(str);
+                            }
+                            Bundle bundle5 = lbaVar.c;
+                            if (bundle5 != null && bundle5.isEmpty()) {
+                                lbaVar.c = null;
+                            }
+                            jba a2 = j6h.a(bundle, bundle2);
+                            linkedHashMap.put(str, a2);
+                            return a2;
+                        }
+                        return jbaVar;
+                    }
+                    dld.b("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
+                    return null;
+                }
+                po6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
+                return null;
+            }
+            po6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
+            return null;
+        }
+        po6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
+        return null;
     }
 
-    public xof(Context context, f1b f1bVar, dof dofVar, String str) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = yr2.a(context);
-        this.d = f1bVar;
-        this.c = dofVar;
-        mqf.A4();
-        this.g = str;
-        bw6.b0();
-        this.e = bw6.g0(new au7(this, (byte) 5));
-        bw6.b0();
-        f1bVar.getClass();
-        this.f = bw6.g0(new mof(f1bVar, (byte) 0));
-        qxd qxdVar = k;
-        if (qxdVar.containsKey(str)) {
-            i = pz3.d(context, (String) qxdVar.get(str), false);
-        } else {
-            i = -1;
+    public static final void b(qba qbaVar) {
+        wf6 wf6Var = qbaVar.m().b;
+        if (wf6Var != wf6.b && wf6Var != wf6.c) {
+            po6.j("Failed requirement.");
+        } else if (qbaVar.g().d() == null) {
+            lba lbaVar = new lba(qbaVar.g(), (doe) qbaVar);
+            qbaVar.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", lbaVar);
+            qbaVar.m().a(new ln9(lbaVar, (byte) 2));
         }
-        this.h = i;
+    }
+
+    public static final mba c(doe doeVar) {
+        x63 x63Var;
+        ?? obj = new Object();
+        coe f = doeVar.f();
+        if (doeVar instanceof rq5) {
+            x63Var = ((rq5) doeVar).d();
+        } else {
+            x63Var = v63.b;
+        }
+        f.getClass();
+        x63Var.getClass();
+        return (mba) new sh8(f, (aoe) obj, x63Var).P(cq9.a(mba.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
     }
 }

@@ -1,36 +1,34 @@
 package defpackage;
-public enum qfc extends hgc {
-    public qfc() {
-        super("BeforeDoctypePublicIdentifier", 55);
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
+public final class qfc extends x9c {
+    public String first_name;
+    public String last_name;
+    public long user_id;
+    public ArrayList<cgc> usernames;
+
+    @Override
+    public final String getName() {
+        return "updateUserName";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    cec cecVar = hgc.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            rdcVar.m(this);
-                            rdcVar.c = hgc.G0;
-                            return;
-                        }
-                        rdcVar.l(this);
-                        rdcVar.j();
-                        rdcVar.c = cecVar;
-                        return;
-                    }
-                    rdcVar.m(this);
-                    rdcVar.j();
-                    rdcVar.c = cecVar;
-                    return;
-                }
-                rdcVar.c = hgc.y0;
-                return;
-            }
-            rdcVar.c = hgc.x0;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.first_name = inputSerializedData.readString(z);
+        this.last_name = inputSerializedData.readString(z);
+        this.usernames = Vector.deserialize(inputSerializedData, new akd((byte) 8), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1484486364);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.first_name);
+        outputSerializedData.writeString(this.last_name);
+        Vector.serialize(outputSerializedData, this.usernames);
     }
 }

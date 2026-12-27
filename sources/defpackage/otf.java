@@ -1,57 +1,46 @@
 package defpackage;
-public abstract class otf {
-    public static String a(m4e m4eVar) {
-        String str;
-        StringBuilder sb = new StringBuilder(m4eVar.size());
-        for (int i = 0; i < m4eVar.size(); i++) {
-            int h = m4eVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                str = "\\a";
-                                break;
-                            case 8:
-                                str = "\\b";
-                                break;
-                            case 9:
-                                str = "\\t";
-                                break;
-                            case 10:
-                                str = "\\n";
-                                break;
-                            case 11:
-                                str = "\\v";
-                                break;
-                            case 12:
-                                str = "\\f";
-                                break;
-                            case 13:
-                                str = "\\r";
-                                break;
-                            default:
-                                if (h < 32 || h > 126) {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    h = (h & 7) + 48;
-                                }
-                                sb.append((char) h);
-                                continue;
-                                break;
-                        }
-                    } else {
-                        str = "\\\\";
-                    }
-                } else {
-                    str = "\\'";
-                }
-            } else {
-                str = "\\\"";
-            }
-            sb.append(str);
-        }
-        return sb.toString();
+public final class otf extends vtf {
+    public final transient int r;
+    public final transient int s;
+    public final vtf w;
+
+    public otf(vtf vtfVar, int i, int i2) {
+        super((byte) 4);
+        this.w = vtfVar;
+        this.r = i;
+        this.s = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        gdh.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final vtf subList(int i, int i2) {
+        gdh.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

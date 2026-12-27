@@ -1,47 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class jaa extends kp {
-    public boolean s;
-    public final io w;
-    public final SaveToGallerySettingsActivity x;
-
-    public jaa(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new io(this);
-        getDrawable().K = true;
-    }
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class jaa implements ef6, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(jaa.class, Object.class, "b");
+    public volatile u05 a;
+    public volatile Object b;
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.s) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final Object getValue() {
+        Object obj = this.b;
+        yhg yhgVar = yhg.c;
+        if (obj != yhgVar) {
+            return obj;
         }
-        io ioVar = this.w;
-        ioVar.f(false, f);
-        int i = d7c.s6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(mr2.f(ioVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(d7c.h6)));
-        super.dispatchDraw(canvas);
+        u05 u05Var = this.a;
+        if (u05Var != null) {
+            Object invoke = u05Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, yhgVar, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != yhgVar) {
+                    return this.b;
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
     }
 
-    public final void e(boolean z, boolean z2) {
-        float f;
-        if (this.s != z) {
-            this.s = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.w.f(z2, f);
-            invalidate();
+    public final String toString() {
+        if (this.b != yhg.c) {
+            return String.valueOf(getValue());
         }
+        return "Lazy value not initialized yet.";
     }
 }

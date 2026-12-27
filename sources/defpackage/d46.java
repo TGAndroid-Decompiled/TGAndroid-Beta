@@ -1,17 +1,33 @@
 package defpackage;
-public final class d46 {
-    public volatile boolean a;
-    public volatile int b;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = xta.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class d46 {
+    public static final Charset a;
+    public static final byte[] b;
+
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new cp2(bArr, 0, 0, false).e(0);
+        } catch (r46 e) {
+            throw new IllegalArgumentException(e);
         }
-        return this.b;
+    }
+
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        yaf.i(str);
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

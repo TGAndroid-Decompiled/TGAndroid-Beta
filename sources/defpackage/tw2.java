@@ -1,34 +1,49 @@
 package defpackage;
-public final class tw2 extends sw2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
 
-    public final uw2 u(gx2 gx2Var) {
+import java.util.function.IntSupplier;
+public final class tw2 extends mw2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
+
+    public final void u() {
+        this.h = 25;
+    }
+
+    public final uw2 v(ax2 ax2Var) {
         boolean z;
-        double d = this.d;
-        if (d >= this.e && d <= this.f) {
-            z = true;
+        i8a i8aVar;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            i8aVar = intSupplier;
         } else {
-            z = false;
+            int i = this.d;
+            if (i >= this.f && i <= this.g) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Integer.valueOf(i));
+            i8aVar = new i8a(this.d);
         }
-        r(z, Double.valueOf(d));
-        uw2 uw2Var = new uw2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(gx2Var, uw2Var);
+        uw2 uw2Var = new uw2(s(), i8aVar, this.f, this.g, this.h, this.a);
+        q(ax2Var, uw2Var);
         return uw2Var;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-            return;
-        }
-        throw new IllegalArgumentException("precision " + d);
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    public final void x(int i, int i2) {
+        if (i <= i2) {
+            this.f = i;
+            this.g = i2;
+            return;
+        }
+        po6.j(w50.h(i, i2, "range ", ".."));
     }
 }

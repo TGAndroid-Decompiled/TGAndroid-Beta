@@ -1,30 +1,24 @@
 package defpackage;
+public final class a4a implements Runnable {
+    public final byte a;
+    public final c4a b;
 
-import android.hardware.camera2.CameraCharacteristics;
-import android.util.Range;
-import android.util.Size;
-public final class a4a {
-    public final String a;
-    public final y5a b;
-    public final CameraCharacteristics c;
-    public final Size d;
-    public final int e;
-    public final z5a f;
-    public final a6a g;
-    public final Range h;
-    public final lr i;
-    public final float j;
+    public a4a(c4a c4aVar, byte b) {
+        this.a = b;
+        this.b = c4aVar;
+    }
 
-    public a4a(String str, y5a y5aVar, CameraCharacteristics cameraCharacteristics, Size size, int i, z5a z5aVar, a6a a6aVar, Range range, lr lrVar, float f) {
-        this.a = str;
-        this.b = y5aVar;
-        this.c = cameraCharacteristics;
-        this.d = size;
-        this.e = i;
-        this.f = z5aVar;
-        this.g = a6aVar;
-        this.h = range;
-        this.i = lrVar;
-        this.j = f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        c4a c4aVar = this.b;
+        switch (b) {
+            case 0:
+                c4aVar.g(false);
+                return;
+            default:
+                e38.f(c4aVar.c).k(317, new Object[0]);
+                return;
+        }
     }
 }

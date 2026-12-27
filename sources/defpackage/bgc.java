@@ -1,22 +1,23 @@
 package defpackage;
-public enum bgc extends hgc {
-    public bgc() {
-        super("BogusDoctype", 65);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+public final class bgc extends x9c {
+    public long query_id;
+
+    @Override
+    public final String getName() {
+        return "updateWebViewResultSent";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        cec cecVar = hgc.a;
-        if (d != '>') {
-            if (d != 65535) {
-                return;
-            }
-            rdcVar.j();
-            rdcVar.c = cecVar;
-            return;
-        }
-        rdcVar.j();
-        rdcVar.c = cecVar;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.query_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(361936797);
+        outputSerializedData.writeInt64(this.query_id);
     }
 }

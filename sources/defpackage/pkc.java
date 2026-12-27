@@ -1,33 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class pkc extends Drawable {
-    public Paint a;
-    public RectF b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pkc extends TLObject {
+    public String phone_number;
+    public TLRPC.User user;
 
     @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(cn.M(1.0f), (rectF.height() - cn.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, cn.M(14.0f), cn.M(14.0f), this.a);
+    public final String getName() {
+        return "help.support";
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.phone_number = inputSerializedData.readString(z);
+        this.user = TLRPC.User.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(398898678);
+        outputSerializedData.writeString(this.phone_number);
+        this.user.serializeToStream(outputSerializedData);
     }
 }

@@ -1,18 +1,39 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class f4e implements vu9 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class f4e extends AnimatorListenerAdapter {
     public final byte a;
-    public final Status b;
+    public final n4e b;
 
-    public f4e(Status status, byte b) {
+    public f4e(n4e n4eVar, byte b) {
         this.a = b;
-        this.b = status;
+        this.b = n4eVar;
     }
 
     @Override
-    public final Status a() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        return this.b;
+        n4e n4eVar = this.b;
+        switch (b) {
+            case 0:
+                if (n4eVar.e0 == animator) {
+                    n4eVar.e0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (n4eVar.n0 == animator) {
+                    n4eVar.n0 = null;
+                }
+                n4eVar.b(1.0f);
+                return;
+            default:
+                if (n4eVar.N == animator) {
+                    n4eVar.N = null;
+                    return;
+                }
+                return;
+        }
     }
 }

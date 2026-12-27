@@ -1,15 +1,24 @@
 package defpackage;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.tl.TL_iv;
-public interface d2c {
-    w1c c(TL_iv.pageTableCell pagetablecell, int i);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class d2c extends TLObject {
+    public int onlines;
 
-    Paint getHeaderPaint();
+    @Override
+    public final String getName() {
+        return "chatOnlines";
+    }
 
-    Paint getLinePaint();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.onlines = inputSerializedData.readInt32(z);
+    }
 
-    Paint getStripPaint();
-
-    void j(w1c w1cVar, int i);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-264117680);
+        outputSerializedData.writeInt32(this.onlines);
+    }
 }

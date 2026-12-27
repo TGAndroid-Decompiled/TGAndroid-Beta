@@ -1,33 +1,67 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class u77 implements SeekBar.OnSeekBarChangeListener {
-    public final x04 a = new x04(this, (byte) 28);
-    public final w77 b;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
+public final class u77 implements Animation.AnimationListener {
+    public final byte a;
+    public final e87 b;
 
-    public u77(w77 w77Var) {
-        this.b = w77Var;
+    public u77(e87 e87Var, byte b) {
+        this.a = b;
+        this.b = e87Var;
     }
 
     @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            short s = w77.J0;
-            ((e97) seekBar.getTag()).j(i);
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        w77 w77Var = this.b;
-        if (w77Var.g0 != null) {
-            w77Var.e0.removeCallbacks(this.a);
-        }
-        w77Var.g0 = (e97) seekBar.getTag();
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
     }
 
     @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.e0.postDelayed(this.a, 500L);
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                e87 e87Var = this.b;
+                OverlayListView overlayListView = e87Var.Y;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ya8 ya8Var = (ya8) obj;
+                    if (!ya8Var.j) {
+                        ya8Var.i = overlayListView.getDrawingTime();
+                        ya8Var.j = true;
+                    }
+                }
+                e87Var.Y.postDelayed(e87Var.I0, e87Var.B0);
+                return;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

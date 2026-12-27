@@ -1,16 +1,33 @@
 package defpackage;
 
-import j$.util.function.Consumer$CC;
-import java.util.function.Consumer;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
-public final class ye6 implements Consumer {
-    @Override
-    public final void accept(Object obj) {
-        ((Boolean) obj).getClass();
-        String str = LaunchActivity.I1;
+public final class ye6 implements OnBackInvokedCallback {
+    public final LaunchActivity a;
+
+    public ye6(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        return Consumer$CC.$default$andThen(this, consumer);
+    public final void onBackInvoked() {
+        boolean S1 = an.S1();
+        LaunchActivity launchActivity = this.a;
+        if (S1) {
+            launchActivity.onBackPressed();
+        } else if (!launchActivity.e0(true)) {
+        } else {
+            ActionBarLayout actionBarLayout = launchActivity.s0;
+            if (actionBarLayout != null) {
+                if (!actionBarLayout.m1) {
+                    actionBarLayout.F();
+                    return;
+                }
+                actionBarLayout.m1 = false;
+                actionBarLayout.d(false);
+                return;
+            }
+            launchActivity.onBackPressed();
+        }
     }
 }

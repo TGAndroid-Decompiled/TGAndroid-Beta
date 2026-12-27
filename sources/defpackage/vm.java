@@ -1,29 +1,24 @@
 package defpackage;
 
 import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class vm extends ClickableSpan {
-    public final int a;
-    public final Runnable b;
+import android.text.style.CharacterStyle;
+public final class vm extends CharacterStyle {
+    public final boolean a;
+    public final int b;
+    public final krd c;
 
-    public vm(int i, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
+    public vm(boolean z, int i, krd krdVar) {
+        this.a = z;
+        this.b = i;
+        this.c = krdVar;
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
         textPaint.setUnderlineText(false);
-        textPaint.setColor(this.a);
+        if (this.a) {
+            textPaint.setTypeface(an.o());
+        }
+        textPaint.setColor(ord.u0(this.b, this.c));
     }
 }

@@ -1,40 +1,26 @@
 package defpackage;
 
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class ix0 implements vwc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+public final class ix0 extends rx1 {
+    public boolean je;
+    public final TLRPC.User ke;
+    public final long le;
+    public final hy0 me;
 
-    public ix0(tgd tgdVar, c cVar, TLRPC.User user, String str) {
-        this.a = (byte) 18;
-        this.b = tgdVar;
-        this.c = cVar;
-        this.e = user;
-        this.d = str;
+    public ix0(hy0 hy0Var, Bundle bundle, TLRPC.User user, long j) {
+        super(bundle);
+        this.me = hy0Var;
+        this.ke = user;
+        this.le = j;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ix0.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public ix0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public ix0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.je) {
+            this.je = true;
+            x51.b0(this).I(2131623990, qo6.a0(null, null, 2131751662, zfe.r(this.ke)), an.S2(qo6.a0(null, null, 2131751663, zfe.r(this.me.b0)), -1, 0, new hv(this, this.le, (byte) 3), null)).j();
+        }
     }
 }

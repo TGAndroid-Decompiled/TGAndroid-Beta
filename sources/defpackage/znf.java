@@ -1,22 +1,42 @@
 package defpackage;
+public final class znf implements mj1 {
+    public final s8f a;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-public abstract class znf {
-    public static final Object a(Task task, y26 y26Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
+    public znf(s8f s8fVar) {
+        this.a = s8fVar;
+    }
+
+    @Override
+    public final void a(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(mqf mqfVar) {
+        g4h.i(mqfVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        xd1 xd1Var = new xd1(1, fdf.a(y26Var));
-        xd1Var.s();
-        task.addOnCompleteListener(hv3.b, new r29(xd1Var, (byte) 19));
-        return xd1Var.q();
+        if (obj != null && znf.class == obj.getClass() && this.a == ((znf) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

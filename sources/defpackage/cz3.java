@@ -1,14 +1,19 @@
 package defpackage;
+
+import android.util.SparseArray;
 public final class cz3 {
     public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
+    public final int b;
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public xy3 h;
+    public n11 i;
 
-    public cz3(int i, boolean z, byte[] bArr, byte[] bArr2) {
+    public cz3(int i, int i2) {
         this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+        this.b = i2;
     }
 }

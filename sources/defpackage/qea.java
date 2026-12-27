@@ -1,25 +1,29 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class qea extends lo9 {
+import androidx.appcompat.widget.SearchView;
+public final class qea implements Runnable {
     public final byte a;
-    public final zp0 b;
+    public final SearchView b;
 
-    public qea(zp0 zp0Var, byte b) {
+    public qea(SearchView searchView, byte b) {
         this.a = b;
-        this.b = zp0Var;
+        this.b = searchView;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void run() {
         byte b = this.a;
-        zp0 zp0Var = this.b;
+        SearchView searchView = this.b;
         switch (b) {
             case 0:
-                ((lp3) zp0Var.c).T();
+                searchView.r();
                 return;
             default:
-                ((lp3) zp0Var.c).T();
+                o93 o93Var = searchView.l0;
+                if (o93Var instanceof izb) {
+                    o93Var.b(null);
+                    return;
+                }
                 return;
         }
     }

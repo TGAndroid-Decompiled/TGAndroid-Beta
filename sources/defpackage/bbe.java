@@ -1,71 +1,93 @@
 package defpackage;
-public final class bbe extends ysf {
-    @Override
-    public final vae a(age ageVar) {
-        vae vaeVar;
-        vae vaeVar2 = vae.d;
-        synchronized (ageVar) {
-            vaeVar = ageVar.b;
-            if (vaeVar != vaeVar2) {
-                ageVar.b = vaeVar2;
+
+import android.text.Layout;
+public final class bbe {
+    public String a;
+    public int b;
+    public boolean c;
+    public int d;
+    public boolean e;
+    public float k;
+    public String l;
+    public Layout.Alignment o;
+    public Layout.Alignment p;
+    public uod r;
+    public String t;
+    public String u;
+    public String v;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int m = -1;
+    public int n = -1;
+    public int q = -1;
+    public float s = Float.MAX_VALUE;
+
+    public final void a(bbe bbeVar) {
+        int i;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        String str;
+        if (bbeVar != null) {
+            if (!this.c && bbeVar.c) {
+                this.b = bbeVar.b;
+                this.c = true;
             }
-        }
-        return vaeVar;
-    }
-
-    @Override
-    public final dbe b(age ageVar) {
-        dbe dbeVar;
-        dbe dbeVar2 = dbe.c;
-        synchronized (ageVar) {
-            dbeVar = ageVar.c;
-            if (dbeVar != dbeVar2) {
-                ageVar.c = dbeVar2;
+            if (this.h == -1) {
+                this.h = bbeVar.h;
             }
-        }
-        return dbeVar;
-    }
-
-    @Override
-    public final void c(dbe dbeVar, dbe dbeVar2) {
-        dbeVar.b = dbeVar2;
-    }
-
-    @Override
-    public final void d(dbe dbeVar, Thread thread) {
-        dbeVar.a = thread;
-    }
-
-    @Override
-    public final boolean e(age ageVar, vae vaeVar, vae vaeVar2) {
-        synchronized (ageVar) {
-            if (ageVar.b == vaeVar) {
-                ageVar.b = vaeVar2;
-                return true;
+            if (this.i == -1) {
+                this.i = bbeVar.i;
             }
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean f(jbe jbeVar, Object obj, Object obj2) {
-        synchronized (jbeVar) {
-            if (jbeVar.a == obj) {
-                jbeVar.a = obj2;
-                return true;
+            if (this.a == null && (str = bbeVar.a) != null) {
+                this.a = str;
             }
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean g(jbe jbeVar, dbe dbeVar, dbe dbeVar2) {
-        synchronized (jbeVar) {
-            if (jbeVar.c == dbeVar) {
-                jbeVar.c = dbeVar2;
-                return true;
+            if (this.f == -1) {
+                this.f = bbeVar.f;
             }
-            return false;
+            if (this.g == -1) {
+                this.g = bbeVar.g;
+            }
+            if (this.n == -1) {
+                this.n = bbeVar.n;
+            }
+            if (this.o == null && (alignment2 = bbeVar.o) != null) {
+                this.o = alignment2;
+            }
+            if (this.p == null && (alignment = bbeVar.p) != null) {
+                this.p = alignment;
+            }
+            if (this.q == -1) {
+                this.q = bbeVar.q;
+            }
+            if (this.j == -1) {
+                this.j = bbeVar.j;
+                this.k = bbeVar.k;
+            }
+            if (this.r == null) {
+                this.r = bbeVar.r;
+            }
+            if (this.s == Float.MAX_VALUE) {
+                this.s = bbeVar.s;
+            }
+            if (this.t == null) {
+                this.t = bbeVar.t;
+            }
+            if (this.u == null) {
+                this.u = bbeVar.u;
+            }
+            if (this.v == null) {
+                this.v = bbeVar.v;
+            }
+            if (!this.e && bbeVar.e) {
+                this.d = bbeVar.d;
+                this.e = true;
+            }
+            if (this.m == -1 && (i = bbeVar.m) != -1) {
+                this.m = i;
+            }
         }
     }
 }

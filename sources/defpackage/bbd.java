@@ -1,56 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
-public final class bbd extends xdd {
-    public final byte H = 0;
-    public final Object I;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class bbd extends TLMethod {
+    public int count;
+    private int flags;
+    public TL_stars.PaidReactionPrivacy isPrivate;
+    public int msg_id;
+    public TLRPC.InputPeer peer;
+    public long random_id;
 
-    public bbd(rfd rfdVar, Context context, z5d z5dVar) {
-        super(context, z5dVar, 0);
-        this.I = rfdVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                cbd cbdVar = (cbd) obj;
-                cbdVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                cbdVar.a.invalidate();
-                return;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((rfd) obj).a.setVisibility(0);
-                return;
-        }
+    public final String getName() {
+        return "messages.sendPaidReaction";
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.H) {
-            case 1:
-                ImageView imageView = ((rfd) this.I).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                return;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(1488702288);
+        int i = this.flags;
+        if (this.isPrivate != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public bbd(cbd cbdVar, Context context, yad yadVar) {
-        super(context, yadVar, 2);
-        this.I = cbdVar;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(this.count);
+        outputSerializedData.writeInt64(this.random_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.isPrivate.serializeToStream(outputSerializedData);
+        }
     }
 }

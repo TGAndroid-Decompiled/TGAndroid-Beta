@@ -1,56 +1,97 @@
 package defpackage;
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class uj1 extends na {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+public final class uj1 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public int g;
+    public ppc h;
+    public int i = 0;
+    public long j;
+    public TLRPC.Chat k;
+    public boolean l;
+    public boolean m;
 
-    public uj1(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
-    }
-
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this != obj) {
-            if (obj != null && uj1.class == obj.getClass()) {
-                uj1 uj1Var = (uj1) obj;
-                TL_stories.Boost boost = uj1Var.d;
-                boolean z2 = uj1Var.f;
-                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-                if (prepaidGiveaway2 != null && (prepaidGiveaway = uj1Var.e) != null) {
-                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
-                        return true;
-                    }
-                    return false;
-                }
-                TL_stories.Boost boost2 = this.d;
-                if (boost2 != null && boost != null) {
-                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == uj1Var.g) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    public final void a(ppc ppcVar) {
+        this.h = ppcVar;
+        this.i = 0;
+        this.g = 0;
+        this.d = false;
+        this.a = false;
+        this.e = false;
+        this.c = 0L;
+        if (ppcVar.my_boosts.isEmpty()) {
+            this.b = true;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public uj1(int i, String str) {
-        super(i, false);
-        this.c = str;
+        ArrayList<TL_stories.TL_myBoost> arrayList = ppcVar.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            if (this.j == dm3.n(tL_myBoost.peer)) {
+                this.i++;
+            }
+        }
+        if (this.i > 0) {
+            this.d = true;
+        }
+        ArrayList<TL_stories.TL_myBoost> arrayList2 = ppcVar.my_boosts;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size2) {
+                break;
+            }
+            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
+            i2++;
+            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
+            if (tL_myBoost3.peer == null) {
+                this.g = tL_myBoost3.slot;
+                break;
+            }
+        }
+        if (this.g == 0) {
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList<TL_stories.TL_myBoost> arrayList4 = ppcVar.my_boosts;
+            int size3 = arrayList4.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
+                i3++;
+                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
+                TLRPC.Peer peer = tL_myBoost5.peer;
+                if (peer != null && dm3.n(peer) != (-this.k.id)) {
+                    arrayList3.add(tL_myBoost5);
+                }
+            }
+            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
+                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                this.c = dm3.n(tL_myBoost6.peer);
+                this.g = tL_myBoost6.slot;
+                this.a = true;
+            } else if (arrayList3.size() >= 1) {
+                this.e = true;
+                if (!jq0.k()) {
+                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                    this.c = dm3.n(tL_myBoost7.peer);
+                    this.g = tL_myBoost7.slot;
+                }
+                this.a = true;
+            } else {
+                this.a = false;
+            }
+        } else {
+            this.a = true;
+        }
+        if (this.m) {
+            this.a = false;
+        }
     }
 }

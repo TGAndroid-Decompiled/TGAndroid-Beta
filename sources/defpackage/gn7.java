@@ -1,27 +1,9 @@
 package defpackage;
-public final class gn7 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public gn7(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gn7.a():void");
-    }
-
-    private final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gn7.b():void");
-    }
-
+import java.util.function.LongFunction;
+public final class gn7 implements LongFunction {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gn7.run():void");
+    public final Object apply(long j) {
+        return String.valueOf(j);
     }
 }

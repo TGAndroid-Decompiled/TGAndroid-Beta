@@ -1,30 +1,17 @@
 package defpackage;
+public final class m5g implements t68 {
+    public static final m5g a = new Object();
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-public final class m5g {
-    public static WeakReference b;
-    public final fj4 a;
-
-    public m5g(Context context) {
-        this.a = new yb5(context, lke.a, yp.g, new twf((byte) 20));
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static synchronized m5g a(LaunchActivity launchActivity) {
-        m5g m5gVar;
-        synchronized (m5g.class) {
-            WeakReference weakReference = b;
-            if (weakReference == null) {
-                m5gVar = null;
-            } else {
-                m5gVar = (m5g) weakReference.get();
-            }
-            if (m5gVar == null) {
-                m5gVar = new m5g(launchActivity.getApplicationContext());
-                b = new WeakReference(m5gVar);
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        return m5gVar;
+        throw new ClassCastException();
     }
 }

@@ -1,60 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
-public final class jub extends s29 {
-    public final uub G0;
+import org.telegram.messenger.camera.CameraController;
+public final class jub implements Runnable {
+    public final byte a;
+    public final lub b;
 
-    public jub(uub uubVar, Activity activity, so0 so0Var, g30 g30Var) {
-        super(activity, so0Var, g30Var);
-        this.G0 = uubVar;
+    public jub(lub lubVar, byte b) {
+        this.a = b;
+        this.b = lubVar;
     }
 
     @Override
-    public final void a() {
-        crb crbVar = this.d;
-        if (crbVar != null && !crbVar.u) {
-            if (this.n != null) {
-                Matrix matrix = crbVar.n0;
-                Matrix matrix2 = this.d0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
+    public final void run() {
+        byte b = this.a;
+        lub lubVar = this.b;
+        switch (b) {
+            case 0:
+                lvb lvbVar = lubVar.a;
+                ff1 ff1Var = lvbVar.G0;
+                if (ff1Var != null) {
+                    ff1Var.g(false);
                 }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
+                if (lvbVar.U1 && lvbVar.V1 && lvbVar.F0 != null) {
+                    lvbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(lvbVar.F0.getCameraSessionRecording(), false, false);
+                    return;
                 }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.n0;
-                matrix3.reset();
-                this.m0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
-            }
-            invalidate();
-        }
-        this.G0.h();
-    }
-
-    @Override
-    public final void h() {
-        ytb ytbVar;
-        uub uubVar = this.G0;
-        crb crbVar = uubVar.O1;
-        if (crbVar != null && crbVar.u && crbVar.K && (ytbVar = uubVar.z1) != null && ytbVar.v0 != null) {
-            for (int i = 0; i < uubVar.z1.v0.getChildCount(); i++) {
-                View childAt = uubVar.z1.v0.getChildAt(i);
-                if (childAt instanceof ah7) {
-                    ((ah7) childAt).s();
-                }
-            }
+                return;
+            case 1:
+                lubVar.a.J(1, true);
+                return;
+            case 2:
+                lubVar.a.J(1, true);
+                return;
+            default:
+                lubVar.a.J(1, true);
+                return;
         }
     }
 }

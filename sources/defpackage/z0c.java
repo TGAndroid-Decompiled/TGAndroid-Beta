@@ -1,3 +1,24 @@
 package defpackage;
-public interface z0c {
+
+import android.os.Message;
+import java.util.ArrayList;
+public final class z0c {
+    public Message a;
+
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = a1c.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
+        }
+    }
+
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
+    }
 }

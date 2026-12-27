@@ -1,3 +1,8 @@
 package defpackage;
-public final class e1c extends gk6 {
+
+import android.media.MediaRouter2;
+public abstract class e1c {
+    public static boolean a(MediaRouter2 mediaRouter2) {
+        return mediaRouter2.showSystemOutputSwitcher();
+    }
 }

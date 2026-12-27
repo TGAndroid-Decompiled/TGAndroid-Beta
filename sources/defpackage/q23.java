@@ -1,4 +1,4 @@
 package defpackage;
 public interface q23 {
-    i23 c();
+    void m(long j);
 }

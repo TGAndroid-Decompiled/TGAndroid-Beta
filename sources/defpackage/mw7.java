@@ -1,40 +1,22 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.Set;
-import java.util.SortedMap;
-public final class mw7 extends z2 {
-    public transient lw7 h;
+import java.io.FileOutputStream;
+public final class mw7 extends q13 {
+    public FileOutputStream a;
+    public long b;
+    public Object c;
+    public final ju7 d;
+    public int e;
 
-    @Override
-    public final Map d() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new g3(this, (NavigableMap) map);
-        }
-        if (map instanceof SortedMap) {
-            return new j3(this, (SortedMap) map);
-        }
-        return new e3(this, map, (byte) 0);
+    public mw7(ju7 ju7Var, p13 p13Var) {
+        super(p13Var);
+        this.d = ju7Var;
     }
 
     @Override
-    public final Set f() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new h3(this, (NavigableMap) map);
-        }
-        if (map instanceof SortedMap) {
-            return new k3(this, (SortedMap) map);
-        }
-        return new f3(this, map);
-    }
-
-    @Override
-    public final Collection m() {
-        return (List) this.h.get();
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.i(null, this);
     }
 }

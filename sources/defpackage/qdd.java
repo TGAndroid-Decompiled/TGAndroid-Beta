@@ -1,16 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class qdd extends xdd {
-    public final sdd H;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qdd extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
 
-    public qdd(sdd sddVar, Context context, odd oddVar) {
-        super(context, oddVar, 2);
-        this.H = sddVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.payments_GiveawayInfo.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void a() {
-        this.H.s = true;
+    public final String getName() {
+        return "payments.getGiveawayInfo";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-198994907);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

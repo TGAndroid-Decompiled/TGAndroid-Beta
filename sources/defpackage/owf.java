@@ -1,16 +1,17 @@
 package defpackage;
+public final class owf implements t68 {
+    public static final owf a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class owf implements IInterface {
-    public final IBinder a;
-
-    public owf(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

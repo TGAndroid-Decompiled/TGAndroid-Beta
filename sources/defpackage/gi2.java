@@ -1,46 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class gi2 extends bl9 {
-    public float q1;
-    public long r1;
+import android.animation.ValueAnimator;
+public final class gi2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final pud b;
+    public final float c;
+    public final boolean d;
+    public final ti2 e;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.r1);
-        this.r1 = System.currentTimeMillis();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.q1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.q1;
-            if (f != 0.0f) {
-                this.q1 = bs1.v((float) min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.q1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.q1;
-            if (f2 != 1.0f) {
-                this.q1 = jz6.A((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public gi2(ti2 ti2Var, pud pudVar, float f, boolean z) {
+        this.e = ti2Var;
+        this.b = pudVar;
+        this.c = f;
+        this.d = z;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8 && this.q1 != 0.0f) {
-            this.q1 = 0.0f;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ti2 ti2Var = this.e;
+        ti2Var.K1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
+        }
+        this.b.setRadius(this.c * floatValue);
+        if (!this.a && ti2Var.K1 > 0.5f) {
+            this.a = true;
         }
     }
 }

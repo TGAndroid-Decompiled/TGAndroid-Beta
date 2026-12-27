@@ -1,39 +1,48 @@
 package defpackage;
-public final class e0g extends y5g {
-    private static final e0g zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private int zzg;
-    private int zzi;
-    private int zzj;
-    private String zzh = "";
-    private String zzk = "";
 
-    static {
-        e0g e0gVar = new e0g();
-        zzb = e0gVar;
-        y5g.e(e0g.class, e0gVar);
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+public final class e0g extends ConnectivityManager.NetworkCallback {
+    public final l0g a;
+
+    public e0g(l0g l0gVar) {
+        this.a = l0gVar;
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override
+    public final void onLost(Network network) {
+        l0g l0gVar = this.a;
+        synchronized (l0gVar.h) {
+            if (l0gVar.d != null && l0gVar.e != null) {
+                l0g.j.b("the network is lost", new Object[0]);
+                if (l0gVar.e.remove(network)) {
+                    l0gVar.d.remove(network);
                 }
-                return new e0g();
+                l0gVar.b();
             }
-            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
         }
-        return (byte) 1;
+    }
+
+    @Override
+    public final void onUnavailable() {
+        l0g l0gVar = this.a;
+        synchronized (l0gVar.h) {
+            if (l0gVar.d != null && l0gVar.e != null) {
+                l0g.j.b("all networks are unavailable.", new Object[0]);
+                l0gVar.d.clear();
+                l0gVar.e.clear();
+                l0gVar.b();
+            }
+        }
+    }
+
+    @Override
+    public final void onAvailable(Network network) {
     }
 }

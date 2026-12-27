@@ -1,8 +1,28 @@
 package defpackage;
-public final class gy9 implements y1a {
-    public final az9 a;
 
-    public gy9(az9 az9Var) {
-        this.a = az9Var;
+import java.util.ArrayList;
+public final class gy9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final sd7 h;
+    public final ArrayList i;
+    public final ArrayList j;
+
+    public gy9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, sd7 sd7Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = sd7Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

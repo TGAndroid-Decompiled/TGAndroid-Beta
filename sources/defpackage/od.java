@@ -7,17 +7,17 @@ public final class od extends jd {
     public boolean s;
 
     @Override
-    public final void t0(Canvas canvas, vhd vhdVar) {
-        d(vhdVar);
-        int e = vhdVar.e();
-        if (!this.s || this.n != vhdVar.j || this.r != e) {
+    public final void j0(Canvas canvas, m2f m2fVar) {
+        d(m2fVar);
+        int e = m2fVar.e();
+        if (!this.s || this.n != m2fVar.j || this.r != e) {
             this.s = true;
-            int i = vhdVar.j;
+            int i = m2fVar.j;
             this.n = i;
             this.r = e;
             this.b.setColorUniform("colorGradient", i);
             this.b.setColorUniform("colorSoftLight", e);
         }
-        a(canvas, vhdVar);
+        a(canvas, m2fVar);
     }
 }

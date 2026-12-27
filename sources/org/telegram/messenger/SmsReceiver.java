@@ -20,8 +20,8 @@ public class SmsReceiver extends BroadcastReceiver {
         d = true;
         b = "error";
         String str = "OTHER";
-        if (th instanceof cq) {
-            String a2 = b0f.a(((cq) th).getStatusCode());
+        if (th instanceof aq) {
+            String a2 = qkg.a(((aq) th).getStatusCode());
             if (a2.matches("[A-Z_]{1,32}")) {
                 str = a2;
             }
@@ -42,8 +42,8 @@ public class SmsReceiver extends BroadcastReceiver {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
                 String string = sharedPreferences.getString("sms_hash", null);
                 if ("com.google.android.gms.auth.api.phone.SMS_RETRIEVED".equals(intent.getAction())) {
-                    synchronized (cn.k) {
-                        z = cn.j;
+                    synchronized (an.k) {
+                        z = an.j;
                     }
                     if (z) {
                         Bundle extras = intent.getExtras();
@@ -57,7 +57,7 @@ public class SmsReceiver extends BroadcastReceiver {
                                 c = "TIMEOUT";
                             } else {
                                 b = "error";
-                                String a2 = b0f.a(i);
+                                String a2 = qkg.a(i);
                                 if (!a2.matches("[A-Z_]{1,32}")) {
                                     a2 = "OTHER";
                                 }
@@ -81,12 +81,12 @@ public class SmsReceiver extends BroadcastReceiver {
                                 SharedPreferences.Editor edit = sharedPreferences.edit();
                                 edit.putString("sms_hash_code", string + "|" + replace).commit();
                             }
-                            cn.g3(new nz2(replace, (byte) 7));
+                            an.h3(new hz2(replace, (byte) 7));
                         }
                     }
                 }
             } catch (Throwable th) {
-                rk4.g(th, true);
+                mk4.g(th, true);
             }
         }
     }

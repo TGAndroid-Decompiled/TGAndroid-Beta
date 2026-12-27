@@ -1,15 +1,30 @@
 package defpackage;
-public final class jyc {
-    public final byte a;
-    public final byte b;
 
-    public jyc(int i) {
-        this.a = (byte) (i & 224);
-        this.b = (byte) (i & 31);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    public b4c password;
+    public TLRPC.InputUser user_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public jyc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final String getName() {
+        return "channels.editCreator";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1892102881);
+        this.channel.serializeToStream(outputSerializedData);
+        this.user_id.serializeToStream(outputSerializedData);
+        this.password.serializeToStream(outputSerializedData);
     }
 }

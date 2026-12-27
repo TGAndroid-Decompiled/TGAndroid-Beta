@@ -1,26 +1,39 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoAds;
-public final class qyc implements Runnable {
-    public final byte a;
-    public final VideoAds b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qyc extends TLMethod {
+    public TLRPC.InputChannel channel;
+    private int flags;
 
-    public qyc(VideoAds videoAds, byte b) {
-        this.a = b;
-        this.b = videoAds;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return glc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoAds videoAds = this.b;
-        switch (b) {
-            case 0:
-                VideoAds.k(videoAds);
-                return;
-            default:
-                VideoAds.n(videoAds);
-                return;
+    public final String getName() {
+        return "channels.getChannelRecommendations";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(631707458);
+        int i = this.flags;
+        if (this.channel != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.channel.serializeToStream(outputSerializedData);
         }
     }
 }

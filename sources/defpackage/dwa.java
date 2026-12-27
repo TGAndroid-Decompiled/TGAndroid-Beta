@@ -1,26 +1,34 @@
 package defpackage;
-public final class dwa implements Runnable {
-    public final byte a;
-    public final gwa b;
-    public final int c;
-    public final String d;
+public final class dwa extends xq {
+    public final byte c;
+    public final bxa d;
 
-    public dwa(gwa gwaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = gwaVar;
-        this.c = i;
-        this.d = str;
+    public dwa(bxa bxaVar, byte b) {
+        this.c = b;
+        this.d = bxaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dwa.run():void");
-    }
-
-    public dwa(gwa gwaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = gwaVar;
-        this.d = str;
-        this.c = i;
+    public final int i(int i) {
+        byte b = this.c;
+        bxa bxaVar = this.d;
+        switch (b) {
+            case 0:
+                if (i != 0) {
+                    return 1;
+                }
+                return bxaVar.B1.J;
+            case 1:
+                ywa ywaVar = bxaVar.G1;
+                if (i != ywaVar.x && i != ywaVar.y && i != ywaVar.H && i != ywaVar.J && ywaVar.d(i) != 0) {
+                    return 1;
+                }
+                return 4;
+            default:
+                if (i != 0) {
+                    return 1;
+                }
+                return bxaVar.C1.J;
+        }
     }
 }

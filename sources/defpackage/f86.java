@@ -1,53 +1,36 @@
 package defpackage;
+public final class f86 extends d86 {
+    public final n86 e;
+    public final g86 f;
+    public final fl2 h;
+    public final Object n;
 
-import java.util.concurrent.CancellationException;
-public final class f86 extends CancellationException {
-    public final transient e86 a;
-
-    public f86(String str, Throwable th, e86 e86Var) {
-        super(str);
-        this.a = e86Var;
-        if (th != null) {
-            initCause(th);
-        }
+    public f86(n86 n86Var, g86 g86Var, fl2 fl2Var, Object obj) {
+        this.e = n86Var;
+        this.f = g86Var;
+        this.h = fl2Var;
+        this.n = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof f86) {
-                f86 f86Var = (f86) obj;
-                if (!n46.a(f86Var.getMessage(), getMessage()) || !n46.a(f86Var.a, this.a) || !n46.a(f86Var.getCause(), getCause())) {
-                    return false;
-                }
-                return true;
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        fl2 fl2Var = this.h;
+        fl2 E = n86.E(fl2Var);
+        n86 n86Var = this.e;
+        g86 g86Var = this.f;
+        Object obj = this.n;
+        if (E == null || !n86Var.O(g86Var, E, obj)) {
+            g86Var.a.c(new gk6(2), 2);
+            fl2 E2 = n86.E(fl2Var);
+            if (E2 != null && n86Var.O(g86Var, E2, obj)) {
+                return;
             }
-            return false;
+            n86Var.f(n86Var.p(g86Var, obj));
         }
-        return true;
-    }
-
-    @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        int i;
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        if (cause != null) {
-            i = cause.hashCode();
-        } else {
-            i = 0;
-        }
-        return hashCode + i;
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
     }
 }

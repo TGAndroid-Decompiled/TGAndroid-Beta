@@ -1,63 +1,44 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import java.util.HashMap;
-import java.util.Map;
-public final class cj3 extends plc {
-    public final boolean J;
-    public final boolean K;
-    public final boolean L;
-    public final boolean M;
-    public boolean N;
-    public final boolean O;
-    public final boolean P;
-    public final SparseArray Q;
-    public final SparseBooleanArray R;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public final class cj3 {
+    public final String a;
+    public final kb5 b;
 
-    public cj3(dj3 dj3Var) {
-        d(dj3Var);
-        this.J = dj3Var.w0;
-        this.K = dj3Var.x0;
-        this.L = dj3Var.y0;
-        this.M = dj3Var.z0;
-        this.N = dj3Var.A0;
-        this.O = dj3Var.B0;
-        this.P = dj3Var.C0;
-        SparseArray sparseArray = dj3Var.D0;
-        SparseArray sparseArray2 = new SparseArray();
-        for (int i = 0; i < sparseArray.size(); i++) {
-            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+    public cj3(Set set, kb5 kb5Var) {
+        this.a = b(set);
+        this.b = kb5Var;
+    }
+
+    public static String b(Set set) {
+        StringBuilder sb = new StringBuilder();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            sc0 sc0Var = (sc0) it.next();
+            sb.append(sc0Var.a);
+            sb.append('/');
+            sb.append(sc0Var.b);
+            if (it.hasNext()) {
+                sb.append(' ');
+            }
         }
-        this.Q = sparseArray2;
-        this.R = dj3Var.E0.clone();
+        return sb.toString();
     }
 
-    @Override
-    public final void a(nlc nlcVar) {
-        this.H.put(nlcVar.a, nlcVar);
-    }
-
-    @Override
-    public final qlc b() {
-        return new dj3(this);
-    }
-
-    @Override
-    public final plc c() {
-        super.c();
-        return this;
-    }
-
-    public cj3() {
-        this.Q = new SparseArray();
-        this.R = new SparseBooleanArray();
-        this.J = true;
-        this.K = true;
-        this.L = true;
-        this.M = true;
-        this.N = true;
-        this.O = true;
-        this.P = true;
+    public final String a() {
+        Set unmodifiableSet;
+        kb5 kb5Var = this.b;
+        synchronized (((HashSet) kb5Var.a)) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) kb5Var.a);
+        }
+        boolean isEmpty = unmodifiableSet.isEmpty();
+        String str = this.a;
+        if (isEmpty) {
+            return str;
+        }
+        return str + ' ' + b(kb5Var.R0());
     }
 }

@@ -1,57 +1,33 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class cpd extends bpd {
-    public x26 o;
-    public x26 p;
-    public x26 q;
-
-    public cpd(ipd ipdVar, WindowInsets windowInsets) {
-        super(ipdVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
-    }
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class cpd extends MetricAffectingSpan {
+    public TextPaint a;
 
     @Override
-    public x26 h() {
-        x26 x26Var = this.p;
-        if (x26Var == null) {
-            x26 c = x26.c(this.c.getMandatorySystemGestureInsets());
-            this.p = c;
-            return c;
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
-        return x26Var;
     }
 
     @Override
-    public x26 j() {
-        x26 x26Var = this.o;
-        if (x26Var == null) {
-            x26 c = x26.c(this.c.getSystemGestureInsets());
-            this.o = c;
-            return c;
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
-        return x26Var;
-    }
-
-    @Override
-    public x26 l() {
-        x26 x26Var = this.q;
-        if (x26Var == null) {
-            x26 c = x26.c(this.c.getTappableElementInsets());
-            this.q = c;
-            return c;
-        }
-        return x26Var;
-    }
-
-    @Override
-    public ipd m(int i, int i2, int i3, int i4) {
-        return ipd.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override
-    public void s(x26 x26Var) {
     }
 }

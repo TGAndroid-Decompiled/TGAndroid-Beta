@@ -1,48 +1,38 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class yb3 extends a2 {
-    public final byte f;
+import org.telegram.ui.DataSettingsActivity;
+public final class yb3 implements Runnable {
+    public final byte a;
+    public final DataSettingsActivity b;
 
-    public yb3(String str, byte b) {
-        super(str);
-        this.f = b;
+    public yb3(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(e());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                odf.f(0, allocate);
-                odf.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                d(writableByteChannel);
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().H(true);
                 return;
-            default:
-                super.getBox(writableByteChannel);
-                return;
-        }
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
             case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
+                dataSettingsActivity.a0 = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.A0(r9 == true ? 1 : 0);
+                    return;
                 }
-                return j + i;
+                return;
             default:
-                return super.getSize();
+                x91.n0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                yb3 yb3Var = new yb3(dataSettingsActivity2, (byte) 1);
+                an.i3(yb3Var, 100L);
+                x91.l0(new z8e(dataSettingsActivity2, yb3Var, System.currentTimeMillis(), (byte) 1));
+                return;
         }
     }
 }

@@ -1,18 +1,41 @@
 package defpackage;
-public final class apf implements k68 {
-    public static final apf a = new Object();
-    public static final hj4 b = new hj4("width", y50.o(u9e.h(o9e.class, new j7e(1))));
-    public static final hj4 c = new hj4("height", y50.o(u9e.h(o9e.class, new j7e(2))));
-    public static final hj4 d = new hj4("startX", y50.o(u9e.h(o9e.class, new j7e(3))));
-    public static final hj4 e = new hj4("startY", y50.o(u9e.h(o9e.class, new j7e(4))));
+
+import java.util.Set;
+public abstract class apf extends ykf implements Set {
+    public transient lof f;
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        o3g o3gVar = (o3g) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.a(b, o3gVar.a);
-        l68Var.a(c, o3gVar.b);
-        l68Var.a(d, o3gVar.c);
-        l68Var.a(e, o3gVar.d);
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

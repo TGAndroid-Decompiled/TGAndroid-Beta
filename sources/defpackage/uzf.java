@@ -1,40 +1,25 @@
 package defpackage;
-public final class uzf extends y5g {
-    private static final uzf zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
-
-    static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(uzf.class, y5gVar);
+public final class uzf extends ryf {
+    @Override
+    public final void a(long j, Object obj) {
+        ((emf) ((lwf) qbg.l(j, obj))).a = false;
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
+    public final void b(uuf uufVar, uuf uufVar2, long j) {
+        lwf lwfVar = (lwf) qbg.l(j, uufVar);
+        lwf lwfVar2 = (lwf) qbg.l(j, uufVar2);
+        int size = lwfVar.size();
+        int size2 = lwfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((emf) lwfVar).a) {
+                lwfVar = lwfVar.i(size2 + size);
             }
-            twf twfVar = twf.w;
-            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", twfVar, "zzj", twfVar, "zzk"});
+            lwfVar.addAll(lwfVar2);
         }
-        return (byte) 1;
+        if (size > 0) {
+            lwfVar2 = lwfVar;
+        }
+        qbg.d(j, uufVar, lwfVar2);
     }
 }

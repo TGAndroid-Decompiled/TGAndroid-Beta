@@ -1,20 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-public final class eka extends nka {
-    public final fka O;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class eka extends View {
+    public final Paint a;
+    public int b;
+    public LinearGradient c;
+    public final gka d;
 
-    public eka(fka fkaVar, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.O = fkaVar;
+    public eka(gka gkaVar, Context context) {
+        super(context);
+        this.d = gkaVar;
+        this.a = new Paint(1);
+        this.b = ord.u0(ord.b5, gkaVar.K0);
+        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(68.0f), new int[]{ord.q1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int measuredHeight = getMeasuredHeight();
-        fka fkaVar = this.O;
-        fkaVar.j2 = cn.M(78.0f) + measuredHeight;
-        fkaVar.i2.G();
+    public final void onDraw(Canvas canvas) {
+        int u0 = ord.u0(ord.b5, this.d.K0);
+        if (u0 != this.b) {
+            this.b = u0;
+            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, an.M(68.0f), new int[]{ord.q1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+        }
+        LinearGradient linearGradient = this.c;
+        Paint paint = this.a;
+        paint.setShader(linearGradient);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

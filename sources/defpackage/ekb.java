@@ -1,25 +1,60 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ekb extends bi2 {
-    public final boolean[] g1;
-    public final mkb h1;
-    public final gkb i1;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ekb extends xoe {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final elb e;
 
-    public ekb(gkb gkbVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, mkb mkbVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.i1 = gkbVar;
-        this.g1 = zArr;
-        this.h1 = mkbVar;
+    public ekb(elb elbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = elbVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            mkb mkbVar = this.h1;
-            if (b61.a(mkbVar)) {
-                b61.C(this.i1.a.first_name, mkbVar).j();
-            }
+    public final View d(int i) {
+        elb elbVar = this.e;
+        if (elbVar.r0) {
+            return elbVar.m0;
         }
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return elbVar.m0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return elbVar.n0;
+        }
+        return this.d;
+    }
+
+    @Override
+    public final int e() {
+        if (this.e.r0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

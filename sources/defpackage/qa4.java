@@ -1,3 +1,3 @@
 package defpackage;
-public final class qa4 extends RuntimeException {
+public abstract class qa4 {
 }

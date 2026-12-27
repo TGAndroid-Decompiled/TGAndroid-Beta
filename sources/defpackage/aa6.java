@@ -1,6 +1,8 @@
 package defpackage;
-
-import java.util.List;
 public interface aa6 {
-    List getAnnotations();
+    void b(s50 s50Var, Object obj);
+
+    Object c(bsh bshVar);
+
+    xqa d();
 }

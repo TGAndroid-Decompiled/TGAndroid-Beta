@@ -1,84 +1,78 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class bx9 implements s42 {
-    public final y42 a;
-    public final kx9 b;
+public final class bx9 extends kce {
+    public static final int b = 0;
 
-    public bx9(kx9 kx9Var, y42 y42Var) {
-        this.b = kx9Var;
-        this.a = y42Var;
+    static {
+        kce.h(new kce());
     }
 
     @Override
-    public final void I0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        y42 y42Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = y42Var.s1;
-        kx9 kx9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            az9 az9Var = kx9Var.T;
-            mn0 mn0Var = az9Var.m4;
-            az9Var.m4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
+    public final void b(View view, lce lceVar, boolean z, wde wdeVar, cee ceeVar) {
+        vh7 vh7Var;
+        sd7 sd7Var;
+        cx9 cx9Var = (cx9) view;
+        jn0 jn0Var = (jn0) lceVar.H;
+        cx9Var.a = jn0Var;
+        cx9Var.W = (pz9) lceVar.I;
+        cx9Var.Q = qo6.a0;
+        cx9Var.c(jn0Var);
+        cx9Var.J.b();
+        TLRPC.Document j = cx9Var.j();
+        if (cx9Var.b0 != j) {
+            cx9Var.b0 = j;
+            if (j == null) {
+                vh7Var = null;
+            } else {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                tL_message.out = true;
+                tL_message.id = -Long.valueOf(j.id).hashCode();
+                tL_message.peer_id = new TLRPC.TL_peerUser();
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                TLRPC.Peer peer = tL_message.peer_id;
+                int i = cx9Var.n;
+                long e = mfe.h(i).e();
+                peer.user_id = e;
+                tL_peerUser.user_id = e;
+                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                tL_message.message = "";
+                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                tL_message.media = tL_messageMediaDocument;
+                tL_messageMediaDocument.flags |= 3;
+                tL_messageMediaDocument.document = j;
+                tL_message.flags |= 768;
+                jn0 jn0Var2 = cx9Var.a;
+                if (jn0Var2 != null && (sd7Var = jn0Var2.g) != null && !TextUtils.isEmpty(sd7Var.e)) {
+                    tL_message.attachPath = cx9Var.a.g.e;
                 }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof l17) {
-                    az9 az9Var2 = kx9Var.T;
-                    if (mn0Var != null) {
-                        az9Var2.Y1(mn0Var, (l17) obj);
-                    } else {
-                        az9Var2.j2((l17) obj);
-                    }
-                } else {
-                    i4++;
-                }
+                vh7Var = new vh7(i, tL_message, false, true);
             }
+            cx9Var.a0 = vh7Var;
         }
-        kx9Var.T.m4 = null;
-        y42Var.V(true);
+        cx9Var.h(j);
+        cx9Var.l();
+        if (cx9Var.R) {
+            cx9Var.m(false);
+        }
+        cx9Var.requestLayout();
+        cx9Var.invalidate();
     }
 
     @Override
-    public final boolean K() {
+    public final View d(Context context, oo9 oo9Var, int i, krd krdVar) {
+        cx9 cx9Var = new cx9(i, krdVar, context);
+        cx9Var.setBackground(new by9(ord.u0(ord.X5, krdVar)));
+        cx9Var.d0 = true;
+        return cx9Var;
+    }
+
+    @Override
+    public final boolean f() {
         return false;
-    }
-
-    @Override
-    public final boolean M0() {
-        return false;
-    }
-
-    @Override
-    public final void u(o1 o1Var) {
-        v28.f(this.b.getCurrentAccount()).d(o1Var);
-    }
-
-    @Override
-    public final void g0() {
-    }
-
-    @Override
-    public final void j0() {
-    }
-
-    @Override
-    public final void A0(TLRPC.User user) {
-    }
-
-    @Override
-    public final void x0(Object obj) {
-    }
-
-    @Override
-    public final void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

@@ -1,89 +1,265 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-public final class ee0 extends un9 {
-    public final ArrayList i3;
-    public final int j3;
-    public int k3;
-    public final lt l3;
-    public de0 m3;
-    public final ie0 n3;
+import org.telegram.messenger.ImageReceiver;
+public final class ee0 extends vg0 {
+    public final byte K;
+    public final Object L;
 
-    public ee0(ie0 ie0Var, Activity activity) {
-        super(activity, null);
-        this.n3 = ie0Var;
-        this.i3 = new ArrayList();
-        this.j3 = 200;
-        this.k3 = -1;
-        bi6 bi6Var = new bi6();
-        bi6Var.i1(0);
-        setLayoutManager(bi6Var);
-        for (int i = 0; i < 7; i++) {
-            ?? obj = new Object();
-            int i2 = this.j3;
-            this.j3 = i2 + 1;
-            obj.a = i2;
-            int[] iArr = ie0.i0[i];
-            obj.c = iArr[0];
-            obj.d = iArr[1];
-            obj.e = iArr[2];
-            obj.f = iArr[3];
-            this.i3.add(obj);
-        }
-        for (int i3 = 0; i3 < 30; i3++) {
-            ?? obj2 = new Object();
-            int i4 = this.j3;
-            this.j3 = i4 + 1;
-            obj2.a = i4;
-            int[] iArr2 = ie0.j0[i3];
-            obj2.c = iArr2[0];
-            obj2.d = iArr2[1];
-            obj2.e = 0;
-            obj2.f = 0;
-            obj2.b = true;
-            this.i3.add(obj2);
-        }
-        setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
-        setClipToPadding(false);
-        this.j1 = true;
-        setOnItemClickListener(new t(this, (byte) 7));
-        lt ltVar = new lt(this, (byte) 1);
-        this.l3 = ltVar;
-        setAdapter(ltVar);
-        setOverScrollMode(1);
+    public ee0(hy0 hy0Var, Context context) {
+        super(context);
+        this.K = (byte) 1;
+        this.L = hy0Var;
+        this.a = new gn(this, this, (byte) 1);
     }
 
-    public final void I1(de0 de0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.i3;
-            if (i < arrayList.size()) {
-                if (((de0) arrayList.get(i)).equals(de0Var)) {
-                    this.k3 = ((de0) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
-            } else {
-                this.m3 = de0Var;
-                this.k3 = 1;
-                break;
-            }
+    @Override
+    public final ImageReceiver d() {
+        switch (this.K) {
+            case 6:
+                return new gn(this, this, (byte) 3);
+            default:
+                return super.d();
         }
-        this.l3.f();
+    }
+
+    @Override
+    public final void invalidate() {
+        byte b = this.K;
+        Object obj = this.L;
+        switch (b) {
+            case 0:
+                super.invalidate();
+                ((fe0) obj).invalidate();
+                return;
+            case 1:
+            case 6:
+            default:
+                super.invalidate();
+                return;
+            case 2:
+                ya1 ya1Var = ((fl1) obj).f;
+                if (ya1Var != null) {
+                    ya1Var.invalidate();
+                }
+                super.invalidate();
+                return;
+            case 3:
+                ya1 ya1Var2 = ((cd2) obj).f;
+                if (ya1Var2 != null) {
+                    ya1Var2.invalidate();
+                }
+                super.invalidate();
+                return;
+            case 4:
+                if (!tu5.b(this)) {
+                    super.invalidate();
+                    ((r54) obj).f();
+                    return;
+                }
+                return;
+            case 5:
+                ya1 ya1Var3 = ((ap5) obj).e;
+                if (ya1Var3 != null) {
+                    ya1Var3.invalidate();
+                }
+                super.invalidate();
+                return;
+            case 7:
+                ya1 ya1Var4 = ((jt6) obj).h;
+                if (ya1Var4 != null) {
+                    ya1Var4.invalidate();
+                }
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        byte b = this.K;
+        float f = 1.0f;
+        Object obj = this.L;
+        switch (b) {
+            case 1:
+                if (((hy0) obj).w) {
+                    super.onDraw(canvas);
+                    return;
+                }
+                Drawable s = this.a.s();
+                if (s != null) {
+                    this.a.h0(0.0f, 0.0f, getWidth(), (getWidth() / s.getIntrinsicWidth()) * s.getIntrinsicHeight());
+                    this.a.g(canvas);
+                    return;
+                }
+                return;
+            case 8:
+                if (this.a.U0) {
+                    RectF rectF = an.P;
+                    rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                    ((cn8) obj).a(1.0f, canvas, rectF, true);
+                }
+                super.onDraw(canvas);
+                return;
+            case 9:
+                rxa rxaVar = (rxa) obj;
+                ee0 ee0Var = rxaVar.b;
+                if (ee0Var.getImageReceiver().A()) {
+                    f = 1.0f - ee0Var.getImageReceiver().l1;
+                }
+                rxaVar.d.setAlpha(f);
+                rxaVar.a.setAlpha(f);
+                super.onDraw(canvas);
+                return;
+            case 10:
+                jfe jfeVar = (jfe) obj;
+                rb2 rb2Var = jfeVar.a0;
+                if (jfeVar.J) {
+                    rb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                    dqb.h(jfeVar.b0, canvas, this.a, rb2Var);
+                    return;
+                }
+                super.onDraw(canvas);
+                return;
+            case 11:
+                super.onDraw(canvas);
+                i2f i2fVar = (i2f) obj;
+                j2f j2fVar = i2fVar.s;
+                Object obj2 = i2fVar.h;
+                if ((obj2 instanceof g3f) || (obj2 instanceof h3f)) {
+                    canvas.drawLine(1.0f, 0.0f, getMeasuredWidth() - 1, 0.0f, j2fVar.n);
+                    canvas.drawLine(0.0f, 0.0f, 0.0f, getMeasuredHeight(), j2fVar.n);
+                    canvas.drawLine(getMeasuredWidth() - 1, 0.0f, getMeasuredWidth() - 1, getMeasuredHeight(), j2fVar.n);
+                    canvas.drawLine(1.0f, getMeasuredHeight() - 1, getMeasuredWidth() - 1, getMeasuredHeight() - 1, j2fVar.n);
+                }
+                if (i2fVar.e) {
+                    j2fVar.r.setColor(ord.Z);
+                    int measuredWidth = getMeasuredWidth() / 2;
+                    int measuredHeight = getMeasuredHeight() / 2;
+                    canvas.drawCircle(measuredWidth, measuredHeight, an.M(20.0f), j2fVar.r);
+                    Drawable drawable = j2fVar.w;
+                    drawable.setBounds(xr1.z(2, measuredWidth, drawable), xr1.y(2, measuredHeight, j2fVar.w), xr1.w(2, measuredWidth, j2fVar.w), xr1.j(2, measuredHeight, j2fVar.w));
+                    j2fVar.w.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.l3.b();
-        ie0 ie0Var = this.n3;
-        ie0Var.S = size;
-        if (size < cn.M(39.0f)) {
-            ie0Var.S = cn.M(39.0f);
-        } else if (ie0Var.S > cn.M(150.0f)) {
-            ie0Var.S = cn.M(48.0f);
+        switch (this.K) {
+            case 6:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(240.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.K) {
+            case 10:
+                if (((jfe) this.L).a0.a(this, motionEvent)) {
+                    return true;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.K) {
+            case 6:
+                if (drawable != ((wp6) this.L).n && !super.verifyDrawable(drawable)) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    public ee0(byte b, Context context, Object obj) {
+        super(context);
+        this.K = b;
+        this.L = obj;
+    }
+
+    @Override
+    public final void invalidate(Rect rect) {
+        switch (this.K) {
+            case 0:
+                super.invalidate(rect);
+                ((fe0) this.L).invalidate();
+                return;
+            default:
+                super.invalidate(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.K;
+        Object obj = this.L;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((fe0) obj).invalidate();
+                return;
+            case 1:
+            case 6:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 2:
+                ya1 ya1Var = ((fl1) obj).f;
+                if (ya1Var != null) {
+                    ya1Var.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 3:
+                ya1 ya1Var2 = ((cd2) obj).f;
+                if (ya1Var2 != null) {
+                    ya1Var2.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 4:
+                if (tu5.b(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 5:
+                ya1 ya1Var3 = ((ap5) obj).e;
+                if (ya1Var3 != null) {
+                    ya1Var3.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 7:
+                ya1 ya1Var4 = ((jt6) obj).h;
+                if (ya1Var4 != null) {
+                    ya1Var4.invalidate();
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+        }
     }
 }

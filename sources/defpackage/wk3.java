@@ -1,19 +1,12 @@
 package defpackage;
+public interface wk3 {
+    void a(fod fodVar, fod fodVar2, int i);
 
-import android.view.View;
-public final class wk3 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+    char b();
 
-    public wk3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
+    int c();
 
-    @Override
-    public final void onClick(android.view.View r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wk3.onClick(android.view.View):void");
-    }
+    int d(vk3 vk3Var, vk3 vk3Var2);
+
+    char e();
 }

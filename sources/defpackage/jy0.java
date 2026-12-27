@@ -1,26 +1,290 @@
 package defpackage;
-public final class jy0 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public jy0(wx1 wx1Var, d76 d76Var, String str) {
-        this.a = (byte) 29;
-        this.b = wx1Var;
-        this.d = d76Var;
-        this.c = str;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jy0 implements RequestDelegate {
+    public final byte a;
+    public final nz0 b;
+
+    public jy0(nz0 nz0Var, byte b) {
+        this.a = b;
+        this.b = nz0Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy0.run():void");
-    }
-
-    public jy0(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final nz0 nz0Var = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        o6f o6fVar;
+                        o6f o6fVar2;
+                        o6f o6fVar3;
+                        o6f o6fVar4;
+                        o6f o6fVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nz0 nz0Var2 = nz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (o6fVar = nz0Var2.A0) != null) {
+                                    o6fVar.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (o6fVar2 = nz0Var2.A0) != null) {
+                                    o6fVar2.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (o6fVar3 = nz0Var2.A0) != null) {
+                                    o6fVar3.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (o6fVar4 = nz0Var2.A0) != null) {
+                                    o6fVar4.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (o6fVar5 = nz0Var2.A0) != null) {
+                                    o6fVar5.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                an.h3(new y20(nz0Var, tL_error, (byte) 24));
+                return;
+            case 2:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        o6f o6fVar;
+                        o6f o6fVar2;
+                        o6f o6fVar3;
+                        o6f o6fVar4;
+                        o6f o6fVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nz0 nz0Var2 = nz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (o6fVar = nz0Var2.A0) != null) {
+                                    o6fVar.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (o6fVar2 = nz0Var2.A0) != null) {
+                                    o6fVar2.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (o6fVar3 = nz0Var2.A0) != null) {
+                                    o6fVar3.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (o6fVar4 = nz0Var2.A0) != null) {
+                                    o6fVar4.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (o6fVar5 = nz0Var2.A0) != null) {
+                                    o6fVar5.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        o6f o6fVar;
+                        o6f o6fVar2;
+                        o6f o6fVar3;
+                        o6f o6fVar4;
+                        o6f o6fVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nz0 nz0Var2 = nz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (o6fVar = nz0Var2.A0) != null) {
+                                    o6fVar.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (o6fVar2 = nz0Var2.A0) != null) {
+                                    o6fVar2.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (o6fVar3 = nz0Var2.A0) != null) {
+                                    o6fVar3.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (o6fVar4 = nz0Var2.A0) != null) {
+                                    o6fVar4.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (o6fVar5 = nz0Var2.A0) != null) {
+                                    o6fVar5.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        o6f o6fVar;
+                        o6f o6fVar2;
+                        o6f o6fVar3;
+                        o6f o6fVar4;
+                        o6f o6fVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nz0 nz0Var2 = nz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (o6fVar = nz0Var2.A0) != null) {
+                                    o6fVar.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (o6fVar2 = nz0Var2.A0) != null) {
+                                    o6fVar2.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (o6fVar3 = nz0Var2.A0) != null) {
+                                    o6fVar3.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (o6fVar4 = nz0Var2.A0) != null) {
+                                    o6fVar4.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (o6fVar5 = nz0Var2.A0) != null) {
+                                    o6fVar5.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        o6f o6fVar;
+                        o6f o6fVar2;
+                        o6f o6fVar3;
+                        o6f o6fVar4;
+                        o6f o6fVar5;
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        nz0 nz0Var2 = nz0Var;
+                        switch (b2) {
+                            case 0:
+                                if (tL_error2 == null && (o6fVar = nz0Var2.A0) != null) {
+                                    o6fVar.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 1:
+                                if (tL_error2 == null && (o6fVar2 = nz0Var2.A0) != null) {
+                                    o6fVar2.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 2:
+                                if (tL_error2 == null && (o6fVar3 = nz0Var2.A0) != null) {
+                                    o6fVar3.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            case 3:
+                                if (tL_error2 == null && (o6fVar4 = nz0Var2.A0) != null) {
+                                    o6fVar4.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tL_error2 == null && (o6fVar5 = nz0Var2.A0) != null) {
+                                    o6fVar5.a(tLObject2);
+                                    nz0Var2.s();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+        }
     }
 }

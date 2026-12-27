@@ -1,72 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class gs2 extends FrameLayout implements w6c {
-    public final yg0 a;
-    public final z6c b;
-    public final TextView c;
-    public final TextView d;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class gs2 extends st8 {
+    public final is2 a;
 
-    public gs2(Context context, z6c z6cVar) {
-        super(context);
-        this.b = z6cVar;
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        yg0Var.setRoundRadius(cn.M(20.0f));
-        addView(yg0Var, eff.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(cn.o());
-        textView.setTextSize(1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, eff.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(17);
-        textView2.setLineSpacing(cn.M(2.0f), 1.0f);
-        addView(textView2, eff.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
-        updateColors();
+    public gs2(is2 is2Var) {
+        this.a = is2Var;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(d7c.A6));
-        hashSet.add(Integer.valueOf(d7c.t6));
+    public final void F() {
+        this.a.x.getImageReceiver().u0(true, true);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = d7c.P0;
-        yg0 yg0Var = this.a;
-        wx3.a(canvas, drawable, (yg0Var.getWidth() / 2.0f) + yg0Var.getLeft(), (yg0Var.getHeight() / 2.0f) + yg0Var.getTop(), yg0Var.getHeight());
+    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        if (fileLocation != null) {
+            is2 is2Var = this.a;
+            TLRPC.Chat O0 = is2Var.getMessagesController().O0(Long.valueOf(is2Var.c));
+            if (O0 == null || (chatPhoto = O0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
+                fileLocation2 = null;
+            }
+            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                int[] iArr = new int[2];
+                is2Var.x.getLocationInWindow(iArr);
+                zt8 zt8Var = new zt8();
+                zt8Var.b = iArr[0];
+                zt8Var.c = iArr[1];
+                vg0 vg0Var = is2Var.x;
+                zt8Var.d = vg0Var;
+                ImageReceiver imageReceiver = vg0Var.getImageReceiver();
+                zt8Var.a = imageReceiver;
+                zt8Var.f = -is2Var.c;
+                zt8Var.e = imageReceiver.o();
+                zt8Var.g = -1L;
+                zt8Var.h = is2Var.x.getImageReceiver().y();
+                zt8Var.k = 1.0f;
+                zt8Var.p = true;
+                return zt8Var;
+            }
+        }
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(218.0f), 1073741824));
-    }
-
-    public void setSubtitle(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    public final void g(String str, String str2, boolean z) {
+        this.a.J.p(str, str2, z);
     }
 
     @Override
-    public final void updateColors() {
-        int i = d7c.A6;
-        z6c z6cVar = this.b;
-        this.c.setTextColor(d7c.u0(i, z6cVar));
-        this.d.setTextColor(d7c.u0(d7c.t6, z6cVar));
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final int x() {
+        return 1;
     }
 }

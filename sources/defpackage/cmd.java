@@ -1,15 +1,26 @@
 package defpackage;
+public final class cmd extends gmd {
+    public int d;
 
-import android.webkit.JavascriptInterface;
-public final class cmd {
-    public final dmd a;
-
-    public cmd(dmd dmdVar) {
-        this.a = dmdVar;
+    @Override
+    public final int a(pmd pmdVar, imd imdVar, bmd bmdVar, int i, boolean z) {
+        return Math.max(0, this.a - bmdVar.a(imdVar, i));
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        cn.g3(new xjd(this, str, (byte) 7));
+    @Override
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
+    }
+
+    @Override
+    public final void c() {
+        super.c();
+        this.d = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

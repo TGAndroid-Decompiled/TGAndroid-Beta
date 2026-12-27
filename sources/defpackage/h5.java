@@ -18,7 +18,7 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 1:
                 return;
             case 2:
-                emf.a.edit().putInt("dismissed_count", emf.a.getInt("dismissed_count", 0) + 1).apply();
+                w6h.a.edit().putInt("dismissed_count", w6h.a.getInt("dismissed_count", 0) + 1).apply();
                 return;
             case 3:
             case 4:
@@ -29,7 +29,7 @@ public final class h5 implements DialogInterface.OnDismissListener {
             case 6:
                 return;
             default:
-                gnd.i = false;
+                v7f.i = false;
                 return;
         }
     }

@@ -1,61 +1,49 @@
 package defpackage;
-public final class nub extends pub {
-    public final byte g;
-    public final Object h;
 
-    public nub(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class nub extends AnimatorListenerAdapter {
+    public final byte a;
+    public final lvb b;
+
+    public nub(lvb lvbVar, byte b) {
+        this.a = b;
+        this.b = lvbVar;
     }
 
     @Override
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lvb lvbVar = this.b;
         switch (b) {
             case 0:
-                t69 t69Var = (t69) obj;
-                t69Var.U = false;
-                t69Var.invalidate();
+                lvbVar.n2 = null;
+                lvbVar.r.setTranslationY(0.0f);
+                lvbVar.r.b(0.0f);
                 return;
             case 1:
-                jm8 w = ((nvb) obj).w();
-                if (w != null) {
-                    w.W(true);
-                    return;
+                lvbVar.n.removeView(lvbVar.Q0);
+                lvbVar.Q0 = null;
+                lvbVar.r2 = null;
+                lvbVar.t2 = null;
+                ka6 ka6Var = lvbVar.g1.P;
+                boolean z = true;
+                if (lvbVar.j0 == 1) {
+                    z = false;
                 }
+                ka6Var.b(z);
                 return;
             default:
-                yg0 yg0Var = (yg0) obj;
-                yg0Var.post(new tsb(yg0Var, (byte) 4));
-                return;
-        }
-    }
-
-    @Override
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                t69 t69Var = (t69) obj;
-                t69Var.U = true;
-                t69Var.invalidate();
-                return;
-            case 1:
-                jm8 w = ((nvb) obj).w();
-                if (w != null) {
-                    w.W(false);
+                wub wubVar = lvbVar.H2;
+                if (wubVar != null) {
+                    if (wubVar.getParent() != null) {
+                        ((ViewGroup) lvbVar.H2.getParent()).removeView(lvbVar.H2);
+                    }
+                    lvbVar.H2 = null;
                 }
-                ql8 ql8Var = this.f;
-                if (ql8Var != null) {
-                    ql8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                ((yg0) obj).setVisibility(0);
+                lvbVar.J2 = null;
+                super.onAnimationEnd(animator);
                 return;
         }
     }

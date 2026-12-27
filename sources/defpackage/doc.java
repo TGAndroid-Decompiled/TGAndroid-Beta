@@ -1,24 +1,22 @@
 package defpackage;
-public final class doc implements ec6, dc6 {
-    public final yoc a;
-    public final qh7 b;
-    public final u41 c;
-    public final qt2 d;
 
-    public doc(yoc yocVar, qh7 qh7Var, u41 u41Var, qt2 qt2Var) {
-        this.a = yocVar;
-        this.b = qh7Var;
-        this.c = u41Var;
-        this.d = qt2Var;
-    }
-
-    @Override
-    public final void a(String str) {
-        cn.g3(new web(this.a, this.b, str, this.c, this.d, (byte) 11));
-    }
-
-    @Override
-    public final void j(Exception exc) {
-        cn.g3(new bab(this.a, this.b, this.c, this.d, (byte) 19));
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public abstract class doc extends TLObject {
+    public long bot_id;
+    public String credentials_title;
+    public String currency;
+    public int date;
+    public String description;
+    public TLRPC.TL_paymentRequestedInfo info;
+    public TLRPC.TL_invoice invoice;
+    public TLRPC.WebDocument photo;
+    public long provider_id;
+    public u8c shipping;
+    public long tip_amount;
+    public String title;
+    public long total_amount;
+    public String transaction_id;
+    public ArrayList<TLRPC.User> users = new ArrayList<>();
 }

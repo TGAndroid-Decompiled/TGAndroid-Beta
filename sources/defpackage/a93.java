@@ -1,10 +1,25 @@
 package defpackage;
-public interface a93 {
-    void E0(boolean z);
 
-    void T0(boolean z);
+import android.security.keystore.KeyGenParameterSpec;
+import javax.crypto.KeyGenerator;
+public abstract class a93 {
+    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
+        return builder.build();
+    }
 
-    void Z0();
+    public static KeyGenParameterSpec.Builder b(String str, int i) {
+        return new KeyGenParameterSpec.Builder(str, i);
+    }
 
-    void p0();
+    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
+        keyGenerator.init(keyGenParameterSpec);
+    }
+
+    public static void d(KeyGenParameterSpec.Builder builder) {
+        builder.setBlockModes("CBC");
+    }
+
+    public static void e(KeyGenParameterSpec.Builder builder) {
+        builder.setEncryptionPaddings("PKCS7Padding");
+    }
 }

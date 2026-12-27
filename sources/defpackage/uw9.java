@@ -1,31 +1,61 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class uw9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final kx9 b;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class uw9 implements aqd {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final ww9 d;
 
-    public uw9(kx9 kx9Var, byte b) {
-        this.a = b;
-        this.b = kx9Var;
+    public uw9(ww9 ww9Var, Layout layout, int i, int i2) {
+        this.d = ww9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        kx9 kx9Var = this.b;
-        switch (b) {
-            case 0:
-                kx9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kx9Var.I0();
-                kx9Var.T.setTranslationX(cn.Y1(kx9Var.M, kx9Var.K[0] - kx9Var.L[0], 0));
-                kx9Var.T.setTranslationY(cn.Y1(kx9Var.M, kx9Var.K[1] - kx9Var.L[1], 0));
-                kx9Var.S.invalidate();
-                return;
-            default:
-                kx9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kx9Var.j0();
-                return;
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        jn0 jn0Var = this.d.f;
+        if (jn0Var != null) {
+            TL_iv.PageBlock pageBlock = jn0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                return r3a.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
+            }
+            return "";
         }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

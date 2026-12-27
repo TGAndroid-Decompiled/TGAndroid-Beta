@@ -1,26 +1,22 @@
 package defpackage;
 
-import android.content.res.Configuration;
-import android.os.LocaleList;
+import android.app.Activity;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
 public abstract class uq {
-    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
-        LocaleList locales = configuration.getLocales();
-        LocaleList locales2 = configuration2.getLocales();
-        if (!locales.equals(locales2)) {
-            configuration3.setLocales(locales2);
-            configuration3.locale = configuration2.locale;
-        }
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
     }
 
-    public static wo6 b(Configuration configuration) {
-        return wo6.b(configuration.getLocales().toLanguageTags());
+    public static OnBackInvokedCallback b(Object obj, ar arVar) {
+        Objects.requireNonNull(arVar);
+        tq tqVar = new tq(arVar, (byte) 0);
+        vh.a(obj).registerOnBackInvokedCallback(1000000, tqVar);
+        return tqVar;
     }
 
-    public static void c(wo6 wo6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(wo6Var.a.a()));
-    }
-
-    public static void d(Configuration configuration, wo6 wo6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(wo6Var.a.a()));
+    public static void c(Object obj, Object obj2) {
+        vh.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

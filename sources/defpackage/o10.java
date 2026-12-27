@@ -1,29 +1,37 @@
 package defpackage;
 
 import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
-public final class o10 implements Runnable {
+public final class o10 implements View.OnClickListener {
     public final byte a;
-    public final Context b;
-    public final z6c c;
-    public final TL_stars.StarGift d;
+    public final long b;
+    public final Context c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public o10(Context context, z6c z6cVar, TL_stars.StarGift starGift, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = z6cVar;
-        this.d = starGift;
+    public o10(Context context, krd krdVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.d = krdVar;
+        this.b = j;
+        this.f = starGift;
+        this.e = arrayList;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                v10.X0(this.c, this.b, this.d);
-                return;
-            default:
-                v10.X0(this.c, this.b, this.d);
-                return;
-        }
+    public final void onClick(android.view.View r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o10.onClick(android.view.View):void");
+    }
+
+    public o10(e11 e11Var, long j, Context context, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.f = e11Var;
+        this.b = j;
+        this.c = context;
+        this.d = obj;
+        this.e = obj2;
     }
 }

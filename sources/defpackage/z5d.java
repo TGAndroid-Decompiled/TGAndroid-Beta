@@ -1,47 +1,28 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.a;
-public final class z5d implements Runnable {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class z5d extends TLMethod {
+    public int msg_id;
+    public TLRPC.InputPeer peer;
 
-    public z5d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a() {
-        long j;
-        akd akdVar = (akd) this.b;
-        File databasePath = a.b.getDatabasePath("webview.db");
-        long j2 = 0;
-        if (databasePath != null && databasePath.exists()) {
-            j = databasePath.length();
-        } else {
-            j = 0;
-        }
-        File databasePath2 = a.b.getDatabasePath("webviewCache.db");
-        if (databasePath2 != null && databasePath2.exists()) {
-            j += databasePath2.length();
-        }
-        File file = new File(a.b.getApplicationInfo().dataDir, "app_webview");
-        if (file.exists()) {
-            j += akd.l0(file, Boolean.FALSE);
-        }
-        File file2 = new File(a.b.getApplicationInfo().dataDir, "cache/WebView");
-        if (file2.exists()) {
-            j += akd.l0(file2, null);
-        }
-        File file3 = new File(a.b.getApplicationInfo().dataDir, "app_webview");
-        if (file3.exists()) {
-            j2 = akd.l0(file3, Boolean.TRUE);
-        }
-        cn.g3(new o50(akdVar, j, j2, (byte) 5));
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.TL_messages_discussionMessage.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z5d.run():void");
+    public final String getName() {
+        return "messages.getDiscussionMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1147761405);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.msg_id);
     }
 }

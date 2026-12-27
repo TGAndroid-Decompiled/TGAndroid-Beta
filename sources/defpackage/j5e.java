@@ -1,14 +1,29 @@
 package defpackage;
-public abstract class j5e {
-    public static final ng4 a;
-    public static final ng4[] b;
 
-    static {
-        ng4 ng4Var = new ng4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        ng4 ng4Var2 = new ng4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        ng4 ng4Var3 = new ng4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        ng4 ng4Var4 = new ng4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = ng4Var4;
-        b = new ng4[]{ng4Var, ng4Var2, ng4Var3, ng4Var4, new ng4("fpnv_test_sessions", -1, 1L, true), new ng4("fpnv_verify_phone_number", -1, 1L, true)};
+import android.animation.ValueAnimator;
+public final class j5e implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final l5e b;
+
+    public j5e(l5e l5eVar, byte b) {
+        this.a = b;
+        this.b = l5eVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        l5e l5eVar = this.b;
+        switch (b) {
+            case 0:
+                l5eVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l5eVar.h();
+                l5eVar.g();
+                return;
+            default:
+                l5eVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                l5eVar.h.invalidate();
+                return;
+        }
     }
 }

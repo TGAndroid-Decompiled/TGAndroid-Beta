@@ -1,51 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
-public abstract class p5b extends LinearLayout {
-    public boolean a() {
-        return this instanceof ns6;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class p5b implements b46 {
+    public final sx7 a = new sx7();
+    public final mgf b = new mgf((byte) 7);
+    public final zl8 c = new zl8(new b0c(2, null), (byte) 16);
+
+    public p5b(String str) {
     }
 
-    public boolean b() {
-        return this instanceof ns6;
+    @Override
+    public final Object a(kd3 kd3Var) {
+        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
     }
 
-    public boolean c(boolean z) {
-        return true;
+    @Override
+    public final Object b(p13 p13Var) {
+        return new Integer(((AtomicInteger) this.b.b).get());
     }
 
-    public String getHeaderName() {
-        return "";
+    @Override
+    public final java.lang.Object c(defpackage.w05 r7, defpackage.p13 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p5b.c(w05, p13):java.lang.Object");
     }
 
-    public void d() {
+    @Override
+    public final cv4 d() {
+        return this.c;
     }
 
-    public void e() {
-    }
-
-    public void g() {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void updateColors() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    @Override
+    public final java.lang.Object e(defpackage.k15 r6, defpackage.p13 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p5b.e(k15, p13):java.lang.Object");
     }
 }

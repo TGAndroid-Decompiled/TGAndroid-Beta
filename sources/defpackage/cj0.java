@@ -1,22 +1,23 @@
 package defpackage;
-public final class cj0 implements bj0 {
-    public final t2b a;
 
-    public cj0(t2b t2bVar) {
-        this.a = t2bVar;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public abstract class cj0 extends BasePendingResult implements dj0 {
+    public final xp o;
+    public final zp p;
+
+    public cj0(zp zpVar, xdf xdfVar) {
+        super(xdfVar);
+        g4h.i(xdfVar, "GoogleApiClient must not be null");
+        g4h.i(zpVar, "Api must not be null");
+        this.o = zpVar.b;
+        this.p = zpVar;
     }
 
-    @Override
-    public final void a(tx2 tx2Var) {
-        boolean d = tx2Var.d();
-        t2b t2bVar = this.a;
-        if (d) {
-            t2bVar.j(null, t2bVar.E);
-            return;
-        }
-        ef9 ef9Var = t2bVar.u;
-        if (ef9Var != null) {
-            ((cc5) ef9Var.b).onConnectionFailed(tx2Var);
-        }
+    public abstract void n(sb5 sb5Var);
+
+    public final void o(Status status) {
+        g4h.a("Failed result must not be success", !status.b());
+        a(d(status));
     }
 }

@@ -1,18 +1,6 @@
 package defpackage;
 
-import java.io.Closeable;
-public abstract class hke {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                b8f.a(th, th2);
-            }
-        }
-    }
+import android.content.Context;
+public interface hke {
+    jke a(Context context, lq2 lq2Var, boolean z, gl2 gl2Var);
 }

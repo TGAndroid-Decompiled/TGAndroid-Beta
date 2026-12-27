@@ -2,213 +2,350 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class ms5 extends FrameLayout implements w6c {
-    public final io H;
-    public boolean I;
-    public final io J;
-    public long K;
-    public int L;
-    public d19 M;
-    public Drawable N;
-    public final yg0 a;
-    public final ac b;
-    public final le0 c;
-    public int d;
-    public TLRPC.User e;
-    public long f;
-    public final int h;
-    public float n;
-    public boolean r;
-    public final a33 s;
-    public final dl2 w;
-    public final boolean x;
-    public boolean y;
+import androidx.appcompat.widget.ActionBarContainer;
+import org.telegram.messenger.ImageReceiver;
+public final class ms5 extends Drawable {
+    public static Paint c;
+    public final byte a;
+    public Object b;
 
-    public ms5(z6c z6cVar, Context context, boolean z) {
-        super(context);
-        this.c = new le0((z6c) null);
-        this.h = yuc.w0;
-        k93 k93Var = k93.h;
-        this.H = new io(this, 0L, 350L, k93Var);
-        this.J = new io(this, 0L, 350L, k93Var);
-        this.L = d7c.X5;
-        this.x = z;
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        yg0Var.setRoundRadius(cn.M(27.0f));
-        addView(yg0Var, eff.d(54, 54.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        ac acVar = new ac(context, (byte) 21);
-        this.b = acVar;
-        v28.i(acVar);
-        f8c.X(acVar, d7c.A6, z6cVar);
-        acVar.setTextSize(1, 12.0f);
-        acVar.setMaxLines(1);
-        acVar.setGravity(49);
-        acVar.setLines(1);
-        acVar.setEllipsize(TextUtils.TruncateAt.END);
-        addView(acVar, eff.d(-1, -2.0f, 51, 6.0f, 64.0f, 6.0f, 0.0f));
-        a33 a33Var = new a33(context, z6cVar);
-        this.s = a33Var;
-        addView(a33Var, eff.d(-1, 28.0f, 48, 0.0f, 4.0f, 0.0f, 0.0f));
-        int i = d7c.Q8;
-        int i2 = d7c.O8;
-        z23 z23Var = a33Var.a;
-        z23Var.u = i;
-        z23Var.v = i2;
-        a33Var.setGravity(5);
-        if (z) {
-            dl2 dl2Var = new dl2(21, z6cVar, context);
-            this.w = dl2Var;
-            dl2Var.b(d7c.v5, d7c.b5, d7c.w5);
-            dl2Var.setDrawUnchecked(false);
-            dl2Var.setDrawBackgroundAsArc(4);
-            dl2Var.setProgressDelegate(new w55(this, (byte) 14));
-            addView(dl2Var, eff.d(24, 24.0f, 49, 19.0f, 42.0f, 0.0f, 0.0f));
-            dl2Var.a(false, false);
-            setWillNotDraw(false);
-        }
+    public ms5(Context context) {
+        this.a = (byte) 4;
+        this.b = r0;
+        Drawable e = w50.e(context, 2131232831);
+        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
+        Drawable[] drawableArr = {e, context.getResources().getDrawable(2131232832).mutate()};
     }
 
-    public final void a(long j, boolean z, CharSequence charSequence) {
-        if (this.f != j) {
-            this.r = false;
-            invalidate();
-        }
-        this.f = j;
-        boolean D = im3.D(j);
-        yg0 yg0Var = this.a;
-        int i = this.h;
-        le0 le0Var = this.c;
-        ac acVar = this.b;
-        if (D) {
-            TLRPC.User b2 = cq7.w1(i).b2(Long.valueOf(j));
-            this.e = b2;
-            if (charSequence != null) {
-                acVar.setText(charSequence);
-            } else if (b2 != null) {
-                acVar.setText(lvc.k(b2, true));
-            } else {
-                acVar.setText("");
-            }
-            le0Var.q(this.e);
-            yg0Var.g(this.e, le0Var);
-        } else {
-            TLRPC.Chat O0 = cq7.w1(i).O0(Long.valueOf(-j));
-            if (charSequence != null) {
-                acVar.setText(charSequence);
-            } else if (O0 != null) {
-                acVar.setText(O0.title);
-            } else {
-                acVar.setText("");
-            }
-            le0Var.p(O0);
-            this.e = null;
-            yg0Var.g(O0, le0Var);
-        }
-        c(false);
-        b(0);
-    }
-
-    public final void b(int i) {
-        int i2;
-        int i3 = cq7.A5;
-        int i4 = i & 4;
-        int i5 = this.h;
-        if (i4 != 0 && this.e != null) {
-            this.e = cq7.w1(i5).b2(Long.valueOf(this.e.id));
-            this.a.invalidate();
-            invalidate();
-        }
-        if (i == 0 || (i & 256) != 0 || (i & 2048) != 0) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) cq7.w1(i5).W.f(this.f);
-            a33 a33Var = this.s;
-            if (dialog != null && (i2 = dialog.unread_count) != 0) {
-                if (this.d != i2) {
-                    this.d = i2;
-                    a33Var.a.c(i2, this.r);
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                canvas.save();
+                ns5 ns5Var = (ns5) this.b;
+                canvas.drawPath(ns5Var.I0, ns5Var.f0);
+                canvas.restore();
+                return;
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (actionBarContainer.h) {
+                    Drawable drawable = actionBarContainer.f;
+                    if (drawable != null) {
+                        drawable.draw(canvas);
+                        return;
+                    }
+                    return;
+                }
+                Drawable drawable2 = actionBarContainer.d;
+                if (drawable2 != null) {
+                    drawable2.draw(canvas);
+                }
+                Drawable drawable3 = actionBarContainer.e;
+                if (drawable3 != null && actionBarContainer.n) {
+                    drawable3.draw(canvas);
                     return;
                 }
                 return;
-            }
-            this.d = 0;
-            a33Var.a.c(0, this.r);
-        }
-    }
-
-    public final void c(boolean z) {
-        TL_account.RequirementToContact requirementToContact;
-        boolean z2;
-        if (this.y && this.e != null) {
-            requirementToContact = cq7.w1(this.h).T2(this.e.id);
-        } else {
-            requirementToContact = null;
-        }
-        boolean z3 = requirementToContact instanceof TL_account.requirementToContactPremium;
-        if (this.I == z3 && this.K == im3.j(requirementToContact)) {
-            return;
-        }
-        this.I = z3;
-        this.K = im3.j(requirementToContact);
-        if (!z) {
-            this.H.g(this.I, true);
-            if (this.K > 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.J.g(z2, true);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean drawChild(android.graphics.Canvas r20, android.view.View r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ms5.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
-    }
-
-    public long getDialogId() {
-        return this.f;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.x) {
-            yg0 yg0Var = this.a;
-            int measuredWidth = (yg0Var.getMeasuredWidth() / 2) + yg0Var.getLeft();
-            int measuredHeight = (yg0Var.getMeasuredHeight() / 2) + yg0Var.getTop();
-            d7c.l0.setColor(d7c.v0(null, d7c.v5, false));
-            d7c.l0.setAlpha((int) (this.w.getProgress() * 255.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, cn.M(28.0f), d7c.l0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(86.0f), 1073741824));
-        this.s.a.C = cn.M(13.0f);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            a33 a33Var = this.s;
-            if (a33Var != null) {
-                a33Var.invalidate();
-            }
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+            case 2:
+                canvas.save();
+                canvas.translate(0.0f, an.M(1.0f));
+                nz0 nz0Var = (nz0) this.b;
+                nz0Var.Q0.setBounds(getBounds());
+                nz0Var.Q0.draw(canvas);
+                canvas.restore();
+                return;
+            case 3:
+                Rect bounds = getBounds();
+                d65 d65Var = (d65) this.b;
+                d65Var.t0.setBounds(bounds.left, bounds.top + d65Var.O1, bounds.right, bounds.bottom);
+                d65Var.t0.draw(canvas);
+                return;
+            case 4:
+                Drawable[] drawableArr = (Drawable[]) this.b;
+                for (int i = 0; i < drawableArr.length; i++) {
+                    drawableArr[i].setBounds(getBounds());
+                    drawableArr[i].draw(canvas);
+                }
+                return;
+            case 5:
+                z19 z19Var = (z19) this.b;
+                Rect bounds2 = getBounds();
+                z19Var.d(bounds2.left, 0.0f, bounds2.top, bounds2.right, 0.0f, bounds2.bottom);
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, z19Var.f);
+                return;
+            case 6:
+                canvas.save();
+                l24 l24Var = (l24) this.b;
+                if (l24Var.getBounds() != null) {
+                    canvas.scale(0.8333333f, 0.8333333f, l24Var.getBounds().centerX(), l24Var.getBounds().centerY());
+                }
+                l24Var.draw(canvas);
+                canvas.restore();
+                return;
+            case 7:
+                canvas.save();
+                canvas.translate(getBounds().left, getBounds().top);
+                ((bvb) this.b).draw(canvas);
+                canvas.restore();
+                return;
+            case 8:
+                ImageReceiver imageReceiver = (ImageReceiver) this.b;
+                imageReceiver.i0(getBounds());
+                imageReceiver.g(canvas);
+                return;
+            case 9:
+                Rect bounds3 = getBounds();
+                canvas.drawCircle(bounds3.centerX(), bounds3.centerY(), Math.max(bounds3.width(), bounds3.height()) / 2, (Paint) this.b);
+                return;
+            default:
+                ((eod) this.b).c(getBounds().centerX() - (((eod) this.b).c / 2.0f), getBounds().centerY(), 1.0f, ord.v0(null, ord.A6, false), canvas);
+                return;
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return an.M(20.0f);
+            case 3:
+            case 5:
+            case 6:
+            default:
+                return super.getIntrinsicHeight();
+            case 4:
+                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
+            case 7:
+                return ((bvb) this.b).getHeight();
+            case 8:
+                return an.M(30.0f);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return an.M(20.0f);
+            case 3:
+            case 5:
+            case 6:
+            default:
+                return super.getIntrinsicWidth();
+            case 4:
+                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
+            case 7:
+                return ((bvb) this.b).getWidth();
+            case 8:
+                return an.M(30.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+                return 0;
+            case 2:
+                return -2;
+            case 3:
+                return -3;
+            case 4:
+            case 5:
+                return -2;
+            case 6:
+                return ((l24) this.b).getOpacity();
+            case 7:
+            case 8:
+            case 9:
+            default:
+                return -2;
+        }
+    }
+
+    @Override
+    public final void getOutline(Outline outline) {
+        switch (this.a) {
+            case 1:
+                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
+                if (actionBarContainer.h) {
+                    if (actionBarContainer.f != null) {
+                        actionBarContainer.d.getOutline(outline);
+                        return;
+                    }
+                    return;
+                }
+                Drawable drawable = actionBarContainer.d;
+                if (drawable != null) {
+                    drawable.getOutline(outline);
+                    return;
+                }
+                return;
+            default:
+                super.getOutline(outline);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((nz0) this.b).Q0.setAlpha(i);
+                return;
+            case 3:
+                return;
+            case 4:
+                int i2 = 0;
+                while (true) {
+                    Drawable[] drawableArr = (Drawable[]) this.b;
+                    if (i2 < drawableArr.length) {
+                        drawableArr[i2].setAlpha(i);
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            case 5:
+                return;
+            case 6:
+                ((l24) this.b).setAlpha(i);
+                return;
+            case 7:
+                return;
+            case 8:
+                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
+                return;
+            case 9:
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        switch (this.a) {
+            case 6:
+                ((l24) this.b).setBounds(rect);
+                return;
+            default:
+                super.setBounds(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            case 2:
+                ((nz0) this.b).Q0.setColorFilter(colorFilter);
+                return;
+            case 3:
+            case 4:
+            case 5:
+                return;
+            case 6:
+                ((l24) this.b).setColorFilter(colorFilter);
+                return;
+            case 7:
+                return;
+            case 8:
+                ((ImageReceiver) this.b).r1 = colorFilter;
+                return;
+            case 9:
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 6:
+                ((l24) this.b).setBounds(i, i2, i3, i4);
+                return;
+            default:
+                super.setBounds(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(int i) {
+    }
+
+    private final void f(int i) {
+    }
+
+    private final void g(int i) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    private final void j(ColorFilter colorFilter) {
+    }
+
+    private final void k(ColorFilter colorFilter) {
+    }
+
+    private final void l(ColorFilter colorFilter) {
+    }
+
+    private final void m(ColorFilter colorFilter) {
+    }
+
+    private final void n(ColorFilter colorFilter) {
+    }
+
+    private final void o(ColorFilter colorFilter) {
+    }
+
+    public ms5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public ms5(ActionBarContainer actionBarContainer) {
+        this.a = (byte) 1;
+        this.b = actionBarContainer;
+    }
+
+    public ms5() {
+        this.a = (byte) 9;
+    }
+
+    public ms5(String str) {
+        this.a = (byte) 10;
+        this.b = new eod(str.substring(0, !str.isEmpty()), 14.0f, an.o());
     }
 }

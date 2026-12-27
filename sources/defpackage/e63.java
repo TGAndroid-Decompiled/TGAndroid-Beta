@@ -1,152 +1,168 @@
 package defpackage;
 
+import android.app.PendingIntent;
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class e63 extends tn9 {
-    public final f63 c;
+import android.content.Intent;
+import android.os.CancellationSignal;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class e63 implements w05 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public e63(f63 f63Var) {
-        this.c = f63Var;
+    public e63(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.d = obj4;
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        if (vo9Var.f == 3) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        f63 f63Var = this.c;
-        if (f63Var.T1) {
-            return f63Var.S1.size() + 3;
-        }
-        if (f63Var.U1) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
-            }
-            if (i == 2) {
-                return 2;
-            }
-            return 3;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        TLObject O0;
-        String str;
-        boolean z;
-        int i2 = vo9Var.f;
-        View view = vo9Var.a;
-        boolean z2 = true;
-        if (i2 == 3) {
-            f63 f63Var = this.c;
-            TLRPC.Peer peer = (TLRPC.Peer) f63Var.S1.get(i - 3);
-            long F1 = qh7.F1(peer);
-            int i3 = (F1 > 0L ? 1 : (F1 == 0L ? 0 : -1));
-            int i4 = f63Var.a;
-            if (i3 > 0) {
-                O0 = cq7.w1(i4).b2(Long.valueOf(F1));
-                str = uo6.M0(2131742794, null);
-            } else {
-                O0 = cq7.w1(i4).O0(Long.valueOf(-F1));
-                str = null;
-            }
-            ip5 ip5Var = (ip5) view;
-            if (i != b() - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ip5Var.e(O0, null, str, z);
-            if (peer != f63Var.X1) {
-                z2 = false;
-            }
-            ip5Var.c(z2, false);
-        } else if (i2 == 2) {
-            tr5 tr5Var = (tr5) view;
-            tr5Var.setTextSize(15.0f);
-            tr5Var.setPadding(0, 0, 0, cn.M(2.0f));
-            tr5Var.setText(uo6.M0(2131742888, null).replace(":", ""));
-        } else if (i2 == 1) {
-            ((m4c) view).setText(cn.I2(cn.R2(uo6.M0(2131742875, null), d7c.F6, 0, new dd2(this, (byte) 23), null), true, cn.M(1.0f), cn.M(1.0f)));
-        }
-    }
-
-    @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        String a0;
-        String a02;
-        Context context = viewGroup.getContext();
-        f63 f63Var = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    boolean z = f63Var.V1;
-                    ?? t1Var = new t1((byte) 5, context, false);
-                    t1Var.setOrientation(1);
-                    ?? imageView = new ImageView(context);
-                    imageView.setAutoRepeat(true);
-                    imageView.f(2131624340, 112, 112, null);
-                    imageView.d();
-                    t1Var.addView(imageView, eff.t(112, 112, 49, 0, 24, 0, 0));
-                    TextView textView = new TextView(context);
-                    textView.setTypeface(cn.o());
-                    if (z) {
-                        a0 = uo6.a0(null, null, 2131744356, new Object[0]);
-                    } else {
-                        a0 = uo6.a0(null, null, 2131744353, new Object[0]);
+    public final Object invoke(Object obj) {
+        Object obj2;
+        byte b = this.a;
+        rde rdeVar = rde.a;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        Object obj5 = this.e;
+        Object obj6 = this.b;
+        switch (b) {
+            case 0:
+                CancellationSignal cancellationSignal = (CancellationSignal) obj6;
+                j63 j63Var = (j63) obj5;
+                Context context = j63Var.e;
+                Executor executor = (Executor) obj4;
+                a73 a73Var = (a73) obj3;
+                o53 o53Var = (o53) obj;
+                PendingIntent pendingIntent = o53Var.a;
+                u53 u53Var = o53Var.b;
+                if (pendingIntent == null) {
+                    if (u53Var == null) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!w73.a(cancellationSignal)) {
+                            executor.execute(new c63(a73Var, (byte) 1));
+                        }
+                        return rdeVar;
                     }
-                    textView.setText(a0);
-                    textView.setTextSize(1, 20.0f);
-                    f8c.X(textView, d7c.A6, null);
-                    t1Var.addView(textView, eff.t(-2, -2, 1, 0, 14, 0, 7));
-                    TextView textView2 = new TextView(context);
-                    textView2.setTextSize(1, 14.0f);
-                    textView2.setGravity(1);
-                    f8c.X(textView2, d7c.d5, null);
-                    if (z) {
-                        a02 = uo6.a0(null, null, 2131742903, new Object[0]);
-                    } else {
-                        a02 = uo6.a0(null, null, 2131742778, new Object[0]);
-                    }
-                    textView2.setText(a02);
-                    textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-                    t1Var.addView(textView2, eff.t(-2, -2, 1, 28, 0, 28, 17));
-                    frameLayout = t1Var;
                 } else {
-                    frameLayout = new ip5(context, 1, 0, false);
+                    Intent intent = new Intent(context, HiddenActivity.class);
+                    j73.a(j63Var.i, intent, "CREATE_PUBLIC_KEY_CREDENTIAL");
+                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
+                    try {
+                        context.startActivity(intent);
+                    } catch (Exception unused) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!w73.a(cancellationSignal)) {
+                            Executor executor2 = j63Var.g;
+                            if (executor2 != null) {
+                                executor2.execute(new d63(j63Var, (byte) 0));
+                            } else {
+                                i46.f("executor");
+                                throw null;
+                            }
+                        }
+                    }
                 }
-            } else {
-                frameLayout = new tr5(context, 22);
-            }
-        } else {
-            m4c m4cVar = new m4c(context);
-            f8c.h(d7c.U6, f63Var.K0, m4cVar);
-            m4cVar.setTopPadding(17);
-            m4cVar.setBottomPadding(17);
-            frameLayout = m4cVar;
+                if (u53Var != null) {
+                    v53 a = qng.a(u53Var.a, u53Var.b);
+                    if (a instanceof m63) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!w73.a(cancellationSignal)) {
+                            executor.execute(new sz2(a73Var, (m63) a, (byte) 11));
+                        }
+                        return rdeVar;
+                    }
+                }
+                if (pendingIntent == null) {
+                    CredentialProviderPlayServicesImpl.Companion.getClass();
+                    if (!w73.a(cancellationSignal)) {
+                        executor.execute(new c63(a73Var, (byte) 0));
+                    }
+                }
+                return rdeVar;
+            case 1:
+                CancellationSignal cancellationSignal2 = (CancellationSignal) obj6;
+                p45 p45Var = (p45) obj5;
+                Context context2 = p45Var.e;
+                Executor executor3 = (Executor) obj4;
+                a73 a73Var2 = (a73) obj3;
+                gn8 gn8Var = (gn8) obj;
+                CredentialProviderPlayServicesImpl.Companion.getClass();
+                if (!w73.a(cancellationSignal2)) {
+                    Intent intent2 = new Intent(context2, HiddenActivity.class);
+                    j73.a(p45Var.i, intent2, "BEGIN_SIGN_IN");
+                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", gn8Var.a);
+                    try {
+                        context2.startActivity(intent2);
+                    } catch (Exception unused2) {
+                        CredentialProviderPlayServicesImpl.Companion.getClass();
+                        if (!w73.a(cancellationSignal2)) {
+                            executor3.execute(new c63(a73Var2, (byte) 9));
+                        }
+                    }
+                }
+                return rdeVar;
+            default:
+                String str = (String) obj5;
+                String str2 = (String) obj4;
+                x09 x09Var = (x09) obj3;
+                mx7 mx7Var = (mx7) obj;
+                ((wr5) obj6).getClass();
+                x09 x09Var2 = wr5.c;
+                x09 x09Var3 = wr5.d;
+                String str3 = "";
+                if (((String) wyg.a(mx7Var, x09Var3, "")).equals(str)) {
+                    x09 d = wr5.d(mx7Var, str);
+                    if (d != null && !d.a.equals(str2)) {
+                        wr5.f(mx7Var, str);
+                        HashSet hashSet = new HashSet((Collection) wyg.a(mx7Var, x09Var, new HashSet()));
+                        hashSet.add(str);
+                        mx7Var.d(x09Var, hashSet);
+                    }
+                    return null;
+                }
+                long longValue = ((Long) wyg.a(mx7Var, x09Var2, 0L)).longValue();
+                if (longValue + 1 == 30) {
+                    long longValue2 = ((Long) wyg.a(mx7Var, x09Var2, 0L)).longValue();
+                    Set hashSet2 = new HashSet();
+                    String str4 = null;
+                    for (Map.Entry entry : mx7Var.a().entrySet()) {
+                        if (entry.getValue() instanceof Set) {
+                            Set<String> set = (Set) entry.getValue();
+                            for (String str5 : set) {
+                                if (str4 == null || str4.compareTo(str5) > 0) {
+                                    str3 = ((x09) entry.getKey()).a;
+                                    str4 = str5;
+                                    hashSet2 = set;
+                                }
+                            }
+                        }
+                    }
+                    obj2 = null;
+                    HashSet hashSet3 = new HashSet(hashSet2);
+                    hashSet3.remove(str4);
+                    str3.getClass();
+                    mx7Var.d(new x09(str3), hashSet3);
+                    longValue = longValue2 - 1;
+                    mx7Var.d(x09Var2, Long.valueOf(longValue));
+                } else {
+                    obj2 = null;
+                }
+                HashSet hashSet4 = new HashSet((Collection) wyg.a(mx7Var, x09Var, new HashSet()));
+                hashSet4.add(str);
+                mx7Var.d(x09Var, hashSet4);
+                mx7Var.d(x09Var2, Long.valueOf(longValue + 1));
+                mx7Var.d(x09Var3, str);
+                return obj2;
         }
-        frameLayout.setLayoutParams(new ho9(-1, -2));
-        return new vo9(frameLayout);
     }
 }

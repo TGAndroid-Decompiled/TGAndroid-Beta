@@ -1,23 +1,40 @@
 package defpackage;
 
-import j$.util.function.BiFunction$CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class v21 implements BiFunction {
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
+public final class v21 implements VideoSink {
     public final byte a;
+    public final Object b;
 
-    public final BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$CC.$default$andThen(this, function);
+    public v21(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+                w21 w21Var = (w21) obj;
+                VideoSink incomingVideoSink = w21Var.v.a.getIncomingVideoSink(w21Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    return;
+                }
+                return;
+            case 1:
+                Iterator it = ((m9a) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                return;
             default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                return;
         }
     }
 }

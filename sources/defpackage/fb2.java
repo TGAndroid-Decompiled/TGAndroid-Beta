@@ -2,40 +2,81 @@ package defpackage;
 
 import android.text.Editable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class fb2 implements d82, f52 {
-    public final ob2 a;
-    public final y42 b;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class fb2 implements n42 {
+    public final t42 a;
+    public final ib2 b;
 
-    public fb2(ob2 ob2Var, y42 y42Var) {
-        this.a = ob2Var;
-        this.b = y42Var;
+    public fb2(ib2 ib2Var, t42 t42Var) {
+        this.b = ib2Var;
+        this.a = t42Var;
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        y42 y42Var = this.b;
-        if (messageMedia != null && messageMedia.geo != null) {
-            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
-            pageblockmap.geo = messageMedia.geo;
-            pageblockmap.zoom = 15;
-            pageblockmap.w = 600;
-            pageblockmap.h = 400;
-            ob2 ob2Var = this.a;
-            ob2Var.N.W1(pageblockmap);
-            ob2Var.r0(true);
-            y42Var.V(true);
-            return;
-        }
-        y42Var.V(true);
+    public final boolean I() {
+        return false;
     }
 
     @Override
-    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.N.f2((qh7) arrayList.get(0));
+    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        uz9 uz9Var = this.b.N;
+        t42 t42Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = t42Var.s1;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            jn0 jn0Var = uz9Var.m4;
+            uz9Var.m4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
+                }
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof t17) {
+                    if (jn0Var != null) {
+                        uz9Var.Y1(jn0Var, (t17) obj);
+                    } else {
+                        uz9Var.j2((t17) obj);
+                    }
+                } else {
+                    i4++;
+                }
+            }
         }
-        this.b.V(true);
+        uz9Var.m4 = null;
+        t42Var.V(true);
+    }
+
+    @Override
+    public final boolean K0() {
+        return false;
+    }
+
+    @Override
+    public final void s(o1 o1Var) {
+        e38.f(this.b.M).d(o1Var);
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void m0() {
+    }
+
+    @Override
+    public final void E0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void z0(Object obj) {
+    }
+
+    @Override
+    public final void A0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

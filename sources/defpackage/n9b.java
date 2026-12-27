@@ -1,87 +1,98 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-public final class n9b extends xrc {
-    static {
-        xrc.h(new xrc());
-    }
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class n9b extends gi0 {
+    public final Matrix H1;
+    public final float[] I1;
+    Path J1;
+    public boolean[] K1;
+    public float[] L1;
 
-    public static yrc i(int i, m9b m9bVar) {
-        yrc M = yrc.M(n9b.class);
-        M.v = 1;
-        M.A = i;
-        M.H = m9bVar;
-        return M;
-    }
-
-    @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        boolean z2;
-        String str;
-        o9b o9bVar = (o9b) view;
-        m9b m9bVar = (m9b) yrcVar.H;
-        int i = yrcVar.A;
-        Integer[] numArr = new Integer[1];
-        if (i == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        o9bVar.s = z2;
-        yg0 yg0Var = o9bVar.d;
-        TextView textView = o9bVar.e;
-        r85 r85Var = o9bVar.c;
-        o9bVar.w = m9bVar;
-        if (i == 0) {
-            r85Var.d(null);
-            r85Var.e(null);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = m9bVar.c;
-            textView.setText(stargiftattributemodel.name);
-            o9bVar.b(80, yrcVar.H, stargiftattributemodel.document, true);
-            yg0Var.setColorFilter(null);
-            r85Var.A = d7c.xi;
-            str = ndb.y1(stargiftattributemodel.rarity, numArr);
-        } else if (i == 1) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = m9bVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern = m9bVar.b;
-            r85Var.d(stargiftattributebackdrop);
-            r85Var.e(stargiftattributepattern);
-            r85Var.A = d7c.X5;
-            textView.setText(stargiftattributebackdrop.name);
-            o9bVar.b(48, yrcVar.H, stargiftattributepattern.document, false);
-            yg0Var.setColorFilter(new PorterDuffColorFilter(mr2.p(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = ndb.y1(stargiftattributebackdrop.rarity, numArr);
-        } else if (i == 2) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = m9bVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern2 = m9bVar.b;
-            r85Var.d(stargiftattributebackdrop2);
-            r85Var.e(stargiftattributepattern2);
-            r85Var.A = d7c.X5;
-            textView.setText(stargiftattributepattern2.name);
-            o9bVar.b(64, yrcVar.H, stargiftattributepattern2.document, false);
-            yg0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = ndb.y1(stargiftattributepattern2.rarity, numArr);
-        } else {
-            str = "";
-        }
-        if (i == 0) {
-            f8c.X(textView, d7c.d5, o9bVar.a);
-        } else {
-            f8c.q(textView);
-            textView.setTextColor(-1);
-        }
-        o9bVar.f.setText(str);
-        o9bVar.h = numArr[0];
-        o9bVar.a();
+    public n9b(Context context) {
+        super(context, null);
+        this.H1 = new Matrix();
+        this.I1 = new float[2];
+        this.J1 = new Path();
+        this.A0 = true;
+        this.B0 = true;
+        this.e = false;
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new o9b(context, z6cVar);
+    public o9b h(nn1 nn1Var) {
+        return new o9b(nn1Var);
+    }
+
+    public final int M(float f, float f2) {
+        RectF rectF = this.L0;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY() + an.M(16.0f);
+        if (f >= centerX) {
+            if (f2 <= centerY) {
+                return 0;
+            }
+            if (f2 >= centerY) {
+                return 1;
+            }
+        }
+        if (f < centerX && f2 >= centerY) {
+            return 2;
+        }
+        return 3;
+    }
+
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
+    }
+
+    @Override
+    public void k(android.graphics.Canvas r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n9b.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void n(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n9b.n(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.q0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.r0 = i;
+            int i2 = this.r0;
+            if (i2 < this.q0) {
+                l(canvas, (rn1) arrayList.get(i2));
+                p(canvas, (rn1) arrayList.get(this.r0));
+                i = this.r0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                o(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public void q(defpackage.h7e r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n9b.q(h7e):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        return 100L;
     }
 }

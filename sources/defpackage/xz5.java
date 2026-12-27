@@ -1,11 +1,11 @@
 package defpackage;
+public final class xz5 {
+    public static final xz5 c = new xz5(-9223372036854775807L, -9223372036854775807L);
+    public final long a;
+    public final long b;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public interface xz5 {
-    void A(int i, Drawable drawable);
-
-    void r(ImageReceiver imageReceiver);
-
-    void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+    public xz5(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
 }

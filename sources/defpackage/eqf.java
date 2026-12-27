@@ -1,17 +1,37 @@
 package defpackage;
-public final class eqf implements k68 {
-    public static final eqf a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+import java.util.Iterator;
+public final class eqf extends wmf {
+    public final transient kqf h;
+    public final transient hqf n;
+
+    public eqf(kqf kqfVar, hqf hqfVar) {
+        super((byte) 0);
+        this.h = kqfVar;
+        this.n = hqfVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

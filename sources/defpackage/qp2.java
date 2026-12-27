@@ -1,175 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-public final class qp2 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Path d;
-    public final float[] e;
-    public final boolean f;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class qp2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final Object e;
 
-    public qp2(pp2 pp2Var, boolean z) {
-        float f;
-        float f2;
-        float f3;
-        pp2 pp2Var2 = pp2Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        Path path = new Path();
-        this.d = path;
-        this.e = new float[8];
-        this.f = z;
-        paint.setColor(-1);
-        float O = cn.O(13.333333f);
-        float O2 = cn.O(18.666666f);
-        float O3 = cn.O(3.0f);
-        float O4 = cn.O(10.0f);
-        float O5 = cn.O(15.333333f);
-        float O6 = cn.O(1.0f);
-        float f4 = 1.33f;
-        float O7 = cn.O(1.33f);
-        path.setFillType(Path.FillType.EVEN_ODD);
-        RectF rectF = cn.P;
-        float f5 = 2.0f;
-        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
-        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
-        ArrayList arrayList = pp2Var2.e;
-        int i = pp2Var2.c;
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            int i4 = i3 + 1;
-            op2 op2Var = (op2) obj;
-            int[] iArr = pp2Var2.d;
-            float f6 = f4;
-            int i5 = op2Var.c;
-            int i6 = op2Var.b;
-            int i7 = iArr[i5];
-            float f7 = f5;
-            int i8 = i7 - 1;
-            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
-            int i9 = i - 1;
-            int i10 = i2;
-            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
-            RectF rectF2 = cn.P;
-            ArrayList arrayList2 = arrayList;
-            float f8 = (-O4) / f7;
-            int i11 = i;
-            float f9 = i6;
-            float f10 = f9 * O7;
-            int i12 = size;
-            float f11 = (-O5) / f7;
-            float f12 = O4;
-            float f13 = i5;
-            float f14 = f13 * O7;
-            float f15 = O5;
-            float f16 = O6;
-            rectF2.set(f10 + (max * f9) + f8, f14 + (max2 * f13) + f11, yw2.i(max, i6 + 1, f8, f10), yw2.i(max2, i5 + 1, f11, f14));
-            float[] fArr = this.e;
-            float f17 = 0.0f;
-            if (i6 == 0 && i5 == 0) {
-                f = f16;
-            } else {
-                f = 0.0f;
-            }
-            fArr[1] = f;
-            fArr[i10] = f;
-            if (i6 == i8 && i5 == 0) {
-                f2 = f16;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            if (i6 == i8 && i5 == i9) {
-                f3 = f16;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (i6 == 0 && i5 == i9) {
-                f17 = f16;
-            }
-            fArr[7] = f17;
-            fArr[6] = f17;
-            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
-            pp2Var2 = pp2Var;
-            f4 = f6;
-            f5 = f7;
-            i2 = i10;
-            arrayList = arrayList2;
-            i = i11;
-            i3 = i4;
-            size = i12;
-            O4 = f12;
-            O6 = f16;
-            O5 = f15;
+    public qp2(Object obj, int i, int i2, int i3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                sp2 sp2Var = (sp2) ((rp2) obj).b;
+                urb urbVar = sp2Var.n;
+                if (urbVar != null) {
+                    if (urbVar.k0 != i3 || urbVar.l0 != i2 || urbVar.Q != i) {
+                        urbVar.k0 = i3;
+                        urbVar.l0 = i2;
+                        urbVar.Q = i;
+                        TextureView textureView = sp2Var.e;
+                        if (textureView != null) {
+                            textureView.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                at7 at7Var = (at7) obj;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = at7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindInteger(2, i2);
+                        sQLitePreparedStatement.bindInteger(3, i);
+                        sQLitePreparedStatement.step();
+                    } catch (Exception e) {
+                        at7Var.p(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            case 2:
+                uz9 uz9Var = (uz9) obj;
+                View L4 = uz9Var.L4(i3);
+                if (L4 instanceof ppd) {
+                    uz9Var.y3.a0(i2, i, (ppd) L4);
+                    return;
+                }
+                return;
+            default:
+                ((kz9) obj).b.H4(i3, i2, i);
+                return;
         }
-        Paint paint2 = this.b;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        this.b.setStrokeWidth(cn.M(3.33f));
-        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.c.setStyle(style);
-        this.c.setStrokeWidth(cn.M(f4));
-        this.c.setColor(-1);
-        this.c.setStrokeCap(Paint.Cap.ROUND);
-        this.c.setStrokeJoin(Paint.Join.ROUND);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        boolean z = this.f;
-        if (z) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, 255, 31);
-        } else {
-            canvas.save();
-        }
-        canvas.translate(getBounds().centerX(), getBounds().centerY());
-        canvas.drawPath(this.d, this.a);
-        if (z) {
-            canvas.drawLine(-cn.M(8.66f), -cn.M(8.66f), cn.M(8.66f), cn.M(8.66f), this.b);
-            canvas.drawLine(-cn.M(8.66f), -cn.M(8.66f), cn.M(8.66f), cn.M(8.66f), this.c);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(32.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(32.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

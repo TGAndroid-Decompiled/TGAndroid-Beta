@@ -1,45 +1,34 @@
 package defpackage;
 
-import android.view.View;
-public final class mfa implements a78, we {
+import org.telegram.tgnet.TLRPC;
+public final class mfa implements Runnable {
     public final byte a;
-    public final qfa b;
+    public final tfa b;
+    public final TLRPC.EncryptedChat c;
 
-    public mfa(qfa qfaVar, byte b) {
+    public mfa(tfa tfaVar, TLRPC.EncryptedChat encryptedChat, byte b) {
         this.a = b;
-        this.b = qfaVar;
+        this.b = tfaVar;
+        this.c = encryptedChat;
     }
 
     @Override
-    public final void y(ef efVar, int i) {
+    public final void run() {
         byte b = this.a;
-        qfa qfaVar = this.b;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        tfa tfaVar = this.b;
         switch (b) {
+            case 0:
+                tfaVar.getNotificationCenter().k(38, encryptedChat);
+                tfaVar.w(encryptedChat, null);
+                return;
             case 1:
-                ef efVar2 = qfaVar.h0;
-                if (efVar2 != null) {
-                    efVar2.dismiss();
-                    return;
-                }
+                tfaVar.getNotificationCenter().k(38, encryptedChat);
+                tfaVar.w(encryptedChat, null);
                 return;
             default:
-                ef efVar3 = qfaVar.h0;
-                if (efVar3 != null) {
-                    efVar3.dismiss();
-                    qfaVar.h0 = null;
-                }
-                qfaVar.dismiss();
+                tfaVar.getNotificationCenter().k(38, encryptedChat);
                 return;
         }
-    }
-
-    @Override
-    public final ipd z1(View view, ipd ipdVar) {
-        x26 J0 = cn.J0(ipdVar, false);
-        qfa qfaVar = this.b;
-        qfaVar.e = J0;
-        qfaVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
-        qfaVar.b.requestLayout();
-        return ipd.b;
     }
 }

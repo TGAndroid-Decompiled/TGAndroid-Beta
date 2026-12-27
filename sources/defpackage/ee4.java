@@ -1,14 +1,8 @@
 package defpackage;
-public final class ee4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final k2b d;
+public final class ee4 extends RuntimeException {
+    public final byte a;
 
-    public ee4(int i, int i2, int i3, k2b k2bVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = k2bVar;
+    public ee4(int r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ee4.<init>(int):void");
     }
 }

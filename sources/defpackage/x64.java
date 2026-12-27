@@ -1,84 +1,98 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
-public final class x64 extends wn9 {
-    public boolean j3;
-    public final n94 k3;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class x64 extends s74 {
+    public final e I0;
+    public final boolean J0;
+    public final j94 K0;
 
-    public x64(n94 n94Var, Context context) {
-        super(context, null);
-        this.k3 = n94Var;
+    public x64(j94 j94Var, Context context, krd krdVar, e eVar, boolean z) {
+        super(j94Var, context, krdVar);
+        this.K0 = j94Var;
+        this.I0 = eVar;
+        this.J0 = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.k3.p2.g();
+    public final void j() {
+        y64 y64Var = this.K0.G0;
+        if (y64Var != null) {
+            y64Var.invalidate();
+        }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        n94 n94Var = this.k3;
-        if (!n94Var.f) {
-            n13 e = n13.e();
-            x64 x64Var = n94Var.H0;
-            n94Var.getMeasuredHeight();
-            boolean h = e.h(motionEvent, x64Var, n94Var.j2, this.r2);
-            if (!super.onInterceptTouchEvent(motionEvent) && !h) {
-                return false;
+    public final void o(int i, int i2) {
+        j94 j94Var = this.K0;
+        u04 u04Var = j94Var.i2;
+        int i3 = j94Var.I1;
+        int i4 = i - i3;
+        int i5 = i2 - i3;
+        int i6 = j94Var.g1;
+        q57 e0 = q57.e0(i6);
+        ArrayList arrayList = j94Var.h1;
+        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
+        Collections.sort(e0.u0(0), new c21(this, (byte) 4));
+        ArrayList arrayList2 = j94Var.H2;
+        if (arrayList2 != null) {
+            arrayList2.clear();
+            j94Var.H2.addAll(arrayList);
+        }
+        j94Var.B();
+        an.r(u04Var);
+        an.i3(u04Var, 1500L);
+        q57 e02 = q57.e0(i6);
+        e02.b0[0] = q57.t(e02.K[0]);
+        t9d t9dVar = new t9d();
+        t9dVar.masks = false;
+        t9dVar.emojis = false;
+        for (int i7 = j94Var.i0; i7 < arrayList.size(); i7 = kuf.f(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, t9dVar.order)) {
+        }
+        ConnectionsManager.getInstance(i6).sendRequest(t9dVar, new cj2((byte) 0));
+        e38.f(i6).k(e38.z0, 0, Boolean.TRUE);
+        j94Var.X(true);
+        if (pxa.V) {
+            pxa.P();
+            e eVar = this.I0;
+            if (eVar != null) {
+                x51.b0(eVar).L(2131624018, qo6.M0(2131751260, null), qo6.M0(2131751259, null), qo6.N0("Settings"), new qi0(eVar, (byte) 2)).j();
+                return;
             }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        n94 n94Var = this.k3;
-        if (n94Var.M0 && n94Var.C0.b() > 0) {
-            this.j3 = true;
-            n94Var.I0.g1(0, 0);
-            n94Var.M0 = false;
-            this.j3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        n94Var.n(true);
-    }
-
-    @Override
-    public final void q0(int i) {
-        int i2;
-        n94 n94Var = this.k3;
-        i94 i94Var = n94Var.D0;
-        if (n94Var.G0 != null) {
-            b74 b74Var = n94Var.F0;
-            if (n94Var.H0.canScrollVertically(-1)) {
-                i2 = cn.i1();
-            } else {
-                i2 = 0;
-            }
-            b74Var.setUnderlineHeight(i2);
-        }
-        if (i94Var != null && getAdapter() == i94Var && i94Var.d == 0) {
-            i94 i94Var2 = i94Var.S.x;
-            if (!i94Var2.U.K0.J && !i94Var2.H) {
-                if (n94Var.I0.M0() + 50 > i94Var.b()) {
-                    h94 h94Var = i94Var.S;
-                    Objects.requireNonNull(h94Var);
-                    cn.g3(new w64(h94Var, (byte) 0));
-                }
+            FrameLayout frameLayout = j94Var.r;
+            if (frameLayout != null) {
+                new x51(frameLayout, j94Var.d2).I(2131624018, qo6.M0(2131751260, null), qo6.M0(2131751259, null)).j();
             }
         }
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.j3) {
-            return;
+    public final void p() {
+        j94 j94Var = this.K0;
+        j94Var.Y();
+        y64 y64Var = j94Var.G0;
+        if (y64Var != null) {
+            y64Var.invalidate();
         }
-        super.requestLayout();
+        invalidate();
+        k84 k84Var = j94Var.x1;
+        if (k84Var != null) {
+            k84Var.t();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            if (!this.J0) {
+                this.K0.B0.invalidate();
+            }
+        }
     }
 }

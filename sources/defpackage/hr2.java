@@ -1,95 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class hr2 extends FrameLayout {
-    public final TextView a;
-    public final er2 b;
-    public final EditTextBoldCursor c;
-    public byte d;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
+public class hr2 extends ReplacementSpan {
+    public int H;
+    public int I;
+    public final byte J;
+    public float K;
+    public float L;
+    public float M;
+    public boolean N;
+    public Paint.FontMetricsInt O;
+    public boolean a;
+    public int b;
+    public Drawable c;
+    public boolean d;
     public boolean e;
-    public final kr2 f;
+    public boolean f;
+    public int h;
+    public int n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public int y;
 
-    public hr2(kr2 kr2Var, Context context) {
-        super(context);
-        this.f = kr2Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(cn.o());
-        addView(textView, eff.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
-        er2 er2Var = new er2(kr2Var, context);
-        this.b = er2Var;
-        addView(er2Var, eff.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.c = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(d7c.Z(cn.M(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(uo6.M0(2131751277, null), 6);
-        editTextBoldCursor.setInputType(2);
-        editTextBoldCursor.setTypeface(cn.o());
-        editTextBoldCursor.addTextChangedListener(new h10(this));
-        editTextBoldCursor.setOnFocusChangeListener(new pv0(this, (byte) 2));
-        editTextBoldCursor.setOnEditorActionListener(new hj((byte) 2));
-        addView(editTextBoldCursor, eff.e(72, 36, 85));
+    public hr2(int i, Drawable drawable) {
+        this.a = true;
+        this.d = true;
+        this.e = true;
+        this.f = false;
+        this.n = 0;
+        this.x = 1.0f;
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.M = 1.0f;
+        this.c = drawable;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        }
+        this.J = i;
     }
 
     public final void a(int i) {
-        this.d = i;
-        this.b.c = i;
-        TextView textView = this.a;
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    textView.setText(uo6.M0(2131747232, null).toUpperCase());
-                }
-            } else {
-                textView.setText(uo6.M0(2131747231, null).toUpperCase());
-            }
+        boolean z;
+        this.h = i;
+        if (i < 0) {
+            z = true;
         } else {
-            textView.setText(uo6.M0(2131747229, null).toUpperCase());
+            z = false;
         }
-        b();
+        this.e = z;
     }
 
-    public final void b() {
-        this.e = true;
-        er2 er2Var = this.b;
-        er2Var.d = mr2.p(er2Var.e.o1, 255);
-        er2Var.a();
-        er2Var.invalidate();
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        int selectionEnd = editTextBoldCursor.getSelectionEnd();
-        byte b = this.d;
-        kr2 kr2Var = this.f;
-        if (b != 0) {
-            if (b != 1) {
-                if (b == 2) {
-                    editTextBoldCursor.setText(String.valueOf(Color.blue(kr2Var.o1)));
-                }
-            } else {
-                editTextBoldCursor.setText(String.valueOf(Color.green(kr2Var.o1)));
+    public final void b(Paint.FontMetricsInt fontMetricsInt) {
+        this.N = true;
+        this.O = fontMetricsInt;
+        if (fontMetricsInt != null) {
+            c(Math.abs(this.O.ascent) + Math.abs(fontMetricsInt.descent));
+            if (this.H == 0) {
+                c(an.M(20.0f));
             }
-        } else {
-            editTextBoldCursor.setText(String.valueOf(Color.red(kr2Var.o1)));
         }
-        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
-        this.e = false;
+    }
+
+    public final void c(int i) {
+        this.H = i;
+        this.c.setBounds(0, 0, i, i);
+    }
+
+    public final void d(float f) {
+        this.r = 0.0f;
+        this.s = f;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(52.0f), 1073741824));
+    public void draw(android.graphics.Canvas r4, java.lang.CharSequence r5, int r6, int r7, float r8, int r9, int r10, int r11, android.graphics.Paint r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hr2.draw(android.graphics.Canvas, java.lang.CharSequence, int, int, float, int, int, int, android.graphics.Paint):void");
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (this.N && this.O != null) {
+            if (fontMetricsInt == null) {
+                fontMetricsInt = new Paint.FontMetricsInt();
+            }
+            Paint.FontMetricsInt fontMetricsInt2 = this.O;
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+            return (int) (Math.abs(this.K) * Math.abs(this.L) * this.H);
+        }
+        int i3 = this.I;
+        float f = this.L;
+        if (i3 != 0) {
+            return (int) (Math.abs(f) * this.I);
+        }
+        float abs = Math.abs(this.K) * Math.abs(f);
+        int i4 = this.H;
+        if (i4 == 0) {
+            i4 = this.c.getIntrinsicWidth();
+        }
+        return (int) (abs * i4);
+    }
+
+    public hr2(Drawable drawable) {
+        this(0, drawable);
+    }
+
+    public hr2(int i, int i2) {
+        this(i2, a.b.getDrawable(i).mutate());
+    }
+
+    public hr2(int i) {
+        this(i, 0);
     }
 }

@@ -1,8 +1,12 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
+import android.content.res.Resources;
+import android.widget.ThemedSpinnerAdapter;
+import j$.util.Objects;
 public abstract class wr {
-    public static void a(ViewTreeObserver viewTreeObserver, ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener) {
-        viewTreeObserver.removeOnGlobalLayoutListener(onGlobalLayoutListener);
+    public static void a(ThemedSpinnerAdapter themedSpinnerAdapter, Resources.Theme theme) {
+        if (!Objects.equals(themedSpinnerAdapter.getDropDownViewTheme(), theme)) {
+            themedSpinnerAdapter.setDropDownViewTheme(theme);
+        }
     }
 }

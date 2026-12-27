@@ -1,65 +1,60 @@
 package defpackage;
-public final class o96 {
-    public static final o96 d = new o96();
-    public final z63 a = new z63((byte) 19);
-    public final h5g b = i4e.a;
-    public final wvd c = new wvd((byte) 27);
 
-    public final Object a(fa6 fa6Var, String str) {
-        byte b;
-        fa6Var.getClass();
-        rlc rlcVar = new rlc(str);
-        Object l = new l7g(this, fqd.c, rlcVar, fa6Var.d()).l(fa6Var);
-        String str2 = (String) rlcVar.f;
-        int i = rlcVar.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                rlcVar.b = i2;
-                b = wce.a(charAt);
-                break;
+import java.util.Date;
+import java.util.HashMap;
+public final class o96 implements ia4 {
+    public static final l96 e = new l96((byte) 0);
+    public static final m96 f = new zhe() {
+        @Override
+        public final void a(Object obj, Object obj2) {
+            switch (r1) {
+                case 0:
+                    ((aie) obj2).b((String) obj);
+                    return;
+                default:
+                    ((aie) obj2).c(((Boolean) obj).booleanValue());
+                    return;
             }
-            i = i2;
         }
-        rlcVar.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
+    };
+    public static final m96 h = new zhe() {
+        @Override
+        public final void a(Object obj, Object obj2) {
+            switch (r1) {
+                case 0:
+                    ((aie) obj2).b((String) obj);
+                    return;
+                default:
+                    ((aie) obj2).c(((Boolean) obj).booleanValue());
+                    return;
+            }
         }
-        rlc.m(rlcVar, "Expected EOF after parsing, but had " + str.charAt(rlcVar.b - 1) + " instead", 0, 6);
-        throw null;
+    };
+    public static final n96 n = new Object();
+    public final HashMap a;
+    public final HashMap b;
+    public final l96 c;
+    public boolean d;
+
+    public o96() {
+        HashMap hashMap = new HashMap();
+        this.a = hashMap;
+        HashMap hashMap2 = new HashMap();
+        this.b = hashMap2;
+        this.c = e;
+        this.d = false;
+        hashMap2.put(String.class, f);
+        hashMap.remove(String.class);
+        hashMap2.put(Boolean.class, h);
+        hashMap.remove(Boolean.class);
+        hashMap2.put(Date.class, n);
+        hashMap.remove(Date.class);
     }
 
-    public final String b(fa6 fa6Var, Object obj) {
-        char[] cArr;
-        Object removeLast;
-        fa6Var.getClass();
-        an1 an1Var = new an1((byte) 1);
-        zm1 zm1Var = zm1.c;
-        synchronized (zm1Var) {
-            lu luVar = zm1Var.a;
-            cArr = null;
-            if (luVar.isEmpty()) {
-                removeLast = null;
-            } else {
-                removeLast = luVar.removeLast();
-            }
-            char[] cArr2 = (char[]) removeLast;
-            if (cArr2 != null) {
-                zm1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
-        }
-        if (cArr == null) {
-            cArr = new char[128];
-        }
-        an1Var.b = cArr;
-        try {
-            new u50(new l61(an1Var, (byte) 3), this, fqd.c, new u50[fqd.n.c()]).j(fa6Var, obj);
-            return an1Var.toString();
-        } finally {
-            an1Var.b();
-        }
+    @Override
+    public final ia4 c(Class cls, t68 t68Var) {
+        this.a.put(cls, t68Var);
+        this.b.remove(cls);
+        return this;
     }
 }

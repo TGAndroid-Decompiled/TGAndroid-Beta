@@ -1,27 +1,46 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class aua extends xrc {
-    public static final int b = 0;
+import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.a;
+public final class aua implements ohe, phe, s78 {
+    public final jua a;
 
-    static {
-        xrc.h(new xrc());
+    public aua(jua juaVar) {
+        this.a = juaVar;
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        Object obj = yrcVar.H;
-        if (obj instanceof q89) {
-            q89 q89Var = (q89) obj;
-            ((cua) view).b(yrcVar.m, q89Var.d, q89Var.e, z);
-        } else if (obj instanceof pp7) {
-            ((cua) view).a(yrcVar.m, ((pp7) obj).b, true, z);
+    public final w9f D1(View view, w9f w9fVar) {
+        t26 J0 = an.J0(w9fVar, false);
+        int i = J0.d;
+        jua juaVar = this.a;
+        juaVar.g0 = i;
+        int i2 = J0.b;
+        if (juaVar.T != null) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
+            ViewGroup.LayoutParams layoutParams = juaVar.T.getLayoutParams();
+            if (layoutParams.height != currentActionBarHeight) {
+                layoutParams.height = currentActionBarHeight;
+                juaVar.T.setLayoutParams(layoutParams);
+            }
         }
+        wi0.i(juaVar.c, i2, i, an.M(12.0f), juaVar.h0);
+        return w9f.b;
     }
 
     @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        return new cua(context);
+    public final Boolean e(lce lceVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.r0(lceVar, view));
+    }
+
+    @Override
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.q0((lce) obj);
     }
 }

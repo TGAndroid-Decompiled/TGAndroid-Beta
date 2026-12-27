@@ -1,121 +1,252 @@
 package defpackage;
-public final class iqd implements nga {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
 
-    public iqd(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
+import android.graphics.Color;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class iqd extends c4 {
+    public static final Parcelable.Creator<iqd> CREATOR = new n1g((byte) 6);
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public String r;
+    public int s;
+    public int w;
+    public String x;
+    public JSONObject y;
+
+    public iqd(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
+        this.a = f;
         this.b = i;
-        this.c = j2;
-        this.d = jhf.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.h = i6;
+        this.n = i7;
+        this.r = str;
+        this.s = i8;
+        this.w = i9;
+        this.x = str2;
+        if (str2 != null) {
+            try {
+                this.y = new JSONObject(this.x);
+                return;
+            } catch (JSONException unused) {
+                this.y = null;
+                this.x = null;
+                return;
+            }
+        }
+        this.y = null;
     }
 
-    @Override
-    public final long a() {
-        return this.f;
+    public static final int d(String str) {
+        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
+            try {
+                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
+            } catch (NumberFormatException unused) {
+            }
+        }
+        return 0;
     }
 
-    @Override
-    public final long b() {
-        return this.a + this.b;
+    public static final String e(int i) {
+        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
     }
 
-    @Override
-    public final boolean c() {
-        if (this.g != null) {
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("fontScale", this.a);
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("foregroundColor", e(i));
+            }
+            int i2 = this.c;
+            if (i2 != 0) {
+                jSONObject.put("backgroundColor", e(i2));
+            }
+            int i3 = this.d;
+            if (i3 != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            if (i3 == 4) {
+                                jSONObject.put("edgeType", "DEPRESSED");
+                            }
+                        } else {
+                            jSONObject.put("edgeType", "RAISED");
+                        }
+                    } else {
+                        jSONObject.put("edgeType", "DROP_SHADOW");
+                    }
+                } else {
+                    jSONObject.put("edgeType", "OUTLINE");
+                }
+            } else {
+                jSONObject.put("edgeType", "NONE");
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                jSONObject.put("edgeColor", e(i4));
+            }
+            int i5 = this.f;
+            if (i5 != 0) {
+                if (i5 != 1) {
+                    if (i5 == 2) {
+                        jSONObject.put("windowType", "ROUNDED_CORNERS");
+                    }
+                } else {
+                    jSONObject.put("windowType", "NORMAL");
+                }
+            } else {
+                jSONObject.put("windowType", "NONE");
+            }
+            int i6 = this.h;
+            if (i6 != 0) {
+                jSONObject.put("windowColor", e(i6));
+            }
+            if (this.f == 2) {
+                jSONObject.put("windowRoundedCornerRadius", this.n);
+            }
+            String str = this.r;
+            if (str != null) {
+                jSONObject.put("fontFamily", str);
+            }
+            switch (this.s) {
+                case 0:
+                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
+                    break;
+                case 1:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
+                    break;
+                case 2:
+                    jSONObject.put("fontGenericFamily", "SERIF");
+                    break;
+                case 3:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
+                    break;
+                case 4:
+                    jSONObject.put("fontGenericFamily", "CASUAL");
+                    break;
+                case 5:
+                    jSONObject.put("fontGenericFamily", "CURSIVE");
+                    break;
+                case 6:
+                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
+                    break;
+            }
+            int i7 = this.w;
+            if (i7 != 0) {
+                if (i7 != 1) {
+                    if (i7 != 2) {
+                        if (i7 == 3) {
+                            jSONObject.put("fontStyle", "BOLD_ITALIC");
+                        }
+                    } else {
+                        jSONObject.put("fontStyle", "ITALIC");
+                    }
+                } else {
+                    jSONObject.put("fontStyle", "BOLD");
+                }
+            } else {
+                jSONObject.put("fontStyle", "NORMAL");
+            }
+            JSONObject jSONObject2 = this.y;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof iqd)) {
+            return false;
+        }
+        iqd iqdVar = (iqd) obj;
+        JSONObject jSONObject = this.y;
+        if (jSONObject != null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        JSONObject jSONObject2 = iqdVar.y;
+        if (jSONObject2 != null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        if (z != z2) {
+            return false;
+        }
+        if ((jSONObject == null || jSONObject2 == null || t96.a(jSONObject, jSONObject2)) && this.a == iqdVar.a && this.b == iqdVar.b && this.c == iqdVar.c && this.d == iqdVar.d && this.e == iqdVar.e && this.f == iqdVar.f && this.h == iqdVar.h && this.n == iqdVar.n && pg1.d(this.r, iqdVar.r) && this.s == iqdVar.s && this.w == iqdVar.w) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final long d(long j) {
-        long j2;
-        double d;
-        long j3 = j - this.a;
-        if (c() && j3 > this.b) {
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d2 = (j3 * 256.0d) / this.e;
-            int f = swc.f(jArr, (long) d2, true);
-            long j4 = this.c;
-            long j5 = (f * j4) / 100;
-            long j6 = jArr[f];
-            int i = f + 1;
-            long j7 = (j4 * i) / 100;
-            if (f == 99) {
-                j2 = 256;
-            } else {
-                j2 = jArr[i];
-            }
-            if (j6 == j2) {
-                d = 0.0d;
-            } else {
-                d = (d2 - j6) / (j2 - j6);
-            }
-            return Math.round(d * (j7 - j5)) + j5;
-        }
-        return 0L;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
     }
 
     @Override
-    public final boolean e() {
-        return false;
-    }
-
-    @Override
-    public final hga f(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            kga kgaVar = new kga(0L, j2 + i);
-            return new hga(kgaVar, kgaVar);
-        }
-        long k = swc.k(j, 0L, this.c);
-        double d3 = (k * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.y;
+        if (jSONObject2 == null) {
+            jSONObject = null;
         } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
-            }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
+            jSONObject = jSONObject2.toString();
         }
-        long j3 = this.e;
-        kga kgaVar2 = new kga(k, j2 + swc.k(Math.round((d4 / d) * j3), i, j3 - 1));
-        return new hga(kgaVar2, kgaVar2);
-    }
-
-    @Override
-    public final int g() {
-        return this.d;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+        this.x = jSONObject;
+        int r = g6h.r(parcel, 20293);
+        float f = this.a;
+        g6h.q(parcel, 2, 4);
+        parcel.writeFloat(f);
+        int i2 = this.b;
+        g6h.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        int i3 = this.c;
+        g6h.q(parcel, 4, 4);
+        parcel.writeInt(i3);
+        int i4 = this.d;
+        g6h.q(parcel, 5, 4);
+        parcel.writeInt(i4);
+        int i5 = this.e;
+        g6h.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        int i6 = this.f;
+        g6h.q(parcel, 7, 4);
+        parcel.writeInt(i6);
+        int i7 = this.h;
+        g6h.q(parcel, 8, 4);
+        parcel.writeInt(i7);
+        int i8 = this.n;
+        g6h.q(parcel, 9, 4);
+        parcel.writeInt(i8);
+        g6h.l(parcel, 10, this.r);
+        int i9 = this.s;
+        g6h.q(parcel, 11, 4);
+        parcel.writeInt(i9);
+        int i10 = this.w;
+        g6h.q(parcel, 12, 4);
+        parcel.writeInt(i10);
+        g6h.l(parcel, 13, this.x);
+        g6h.s(parcel, r);
     }
 }

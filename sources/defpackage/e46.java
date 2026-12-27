@@ -1,34 +1,36 @@
 package defpackage;
-public final class e46 {
-    public final int a;
-    public final int b;
+public final class e46 extends zx5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    public e46(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public e46(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && e46.class == obj.getClass()) {
-            e46 e46Var = (e46) obj;
-            if (this.a == e46Var.a && this.b == e46Var.b) {
-                return true;
+        if (this != obj) {
+            if (obj != null && e46.class == obj.getClass()) {
+                e46 e46Var = (e46) obj;
+                if (this.c.equals(e46Var.c) && this.b.equals(e46Var.b) && this.d.equals(e46Var.d)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return (this.a * 31) + this.b;
+        return this.d.hashCode() + sw2.k(sw2.k(527, 31, this.b), 31, this.c);
     }
 
+    @Override
     public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return bxb.j(sb, this.b, ")");
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

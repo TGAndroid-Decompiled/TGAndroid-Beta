@@ -1,76 +1,201 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class vtf extends y5g {
-    private static final c6g zzb = new bvd((byte) 4);
-    private static final vtf zzd;
-    private int zze;
-    private nuf zzf;
-    private izf zzg;
-    private g6g zzh = u7g.d;
-    private b6g zzi = z5g.d;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class vtf extends kbf implements List, RandomAccess, j$.util.List {
+    public static final bsf n = new bsf(nxf.w, 0);
 
-    static {
-        vtf vtfVar = new vtf();
-        zzd = vtfVar;
-        y5g.e(vtf.class, vtfVar);
+    public static nxf A(int i, Object[] objArr) {
+        if (i == 0) {
+            return nxf.w;
+        }
+        return new nxf(i, objArr);
     }
 
-    public static stf l() {
-        return (stf) zzd.j();
-    }
-
-    public static void m(vtf vtfVar, nuf nufVar) {
-        vtfVar.zzf = nufVar;
-        vtfVar.zze |= 1;
-    }
-
-    public static void n(vtf vtfVar, ArrayList arrayList) {
-        int i;
-        b6g b6gVar = vtfVar.zzi;
-        if (!((o4g) b6gVar).a) {
-            int size = b6gVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            z5g z5gVar = (z5g) b6gVar;
-            if (i >= z5gVar.c) {
-                vtfVar.zzi = new z5g(Arrays.copyOf(z5gVar.b, i), z5gVar.c, true);
-            } else {
-                qe8.d();
-                return;
+    public static nxf B(Object[] objArr) {
+        if (objArr.length == 0) {
+            return nxf.w;
+        }
+        Object[] objArr2 = (Object[]) objArr.clone();
+        int length = objArr2.length;
+        for (int i = 0; i < length; i++) {
+            if (objArr2[i] == null) {
+                yaf.i(ayb.i(i, "at index "));
+                return null;
             }
         }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((z5g) vtfVar.zzi).zzh(((osf) obj).a);
-        }
+        return A(length, objArr2);
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new x5g(zzd);
-                }
-                return new vtf();
+    public final bsf listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
             }
-            return new v7g(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", czf.class, "zzi", twf.H});
+            return new bsf(this, i);
         }
-        return (byte) 1;
+        bv3.d(gdh.c(i, size, "index"));
+        return null;
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (ddh.a(get(i), list.get(i))) {
+                            }
+                        }
+                        return true;
+                    }
+                    bsf listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!ddh.a(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    public int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    public int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public int p(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public final jee u() {
+        return listIterator(0);
+    }
+
+    public vtf y() {
+        if (size() <= 1) {
+            return this;
+        }
+        return new itf(this);
+    }
+
+    @Override
+    public vtf subList(int i, int i2) {
+        gdh.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return nxf.w;
+        }
+        return new otf(this, i, i3);
     }
 }

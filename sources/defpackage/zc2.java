@@ -1,32 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zc2 implements RequestDelegate {
-    public final byte a;
-    public final id2 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class zc2 extends hod {
+    public final byte e0 = 0;
 
-    public zc2(id2 id2Var, byte b) {
-        this.a = b;
-        this.b = id2Var;
+    public zc2(b99 b99Var, Context context, krd krdVar) {
+        super(18, krdVar, context, false, false);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        id2 id2Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new hr1(id2Var, tL_error, tLObject, (byte) 14));
-                return;
+    public final int e(int i) {
+        switch (this.e0) {
             case 1:
-                cn.g3(new bd2(id2Var, (byte) 2));
+                RectF rectF = ProfileActivity.o7;
+                return i;
+            default:
+                return i;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.e0) {
+            case 0:
+                if (qo6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = an.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (qo6.a0) {
+                    i = an.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
                 return;
             default:
-                id2Var.getClass();
-                cn.g3(new bd2(id2Var, (byte) 3));
+                super.onDraw(canvas);
                 return;
         }
+    }
+
+    public zc2(Context context) {
+        super(context);
     }
 }

@@ -1,36 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class y8d implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final b9d b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y8d extends TLMethod {
+    public TLRPC.InputFile file;
+    public int media_count;
+    public TLRPC.InputPeer peer;
 
-    public y8d(b9d b9dVar, byte b) {
-        this.a = b;
-        this.b = b9dVar;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (375566091 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
+        }
+        return (hmc) TLObject.TLdeserialize("messages.historyImport", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        b9d b9dVar = this.b;
-        switch (b) {
-            case 0:
-                b9dVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b9dVar.invalidate();
-                return;
-            case 1:
-                b9dVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b9dVar.invalidate();
-                return;
-            case 2:
-                b9dVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b9dVar.invalidate();
-                return;
-            default:
-                b9dVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                b9dVar.invalidate();
-                return;
-        }
+    public final String getName() {
+        return "messages.initHistoryImport";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(873008187);
+        this.peer.serializeToStream(outputSerializedData);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.media_count);
     }
 }

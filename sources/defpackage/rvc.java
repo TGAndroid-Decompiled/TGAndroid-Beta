@@ -1,167 +1,61 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class rvc implements jn9, ln9 {
-    public final svc a;
-
-    public rvc(svc svcVar) {
-        this.a = svcVar;
-    }
-
-    @Override
-    public final boolean G(View view) {
-        return false;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class rvc extends TLMethod {
+    private int flags;
+    public int limit;
+    public String offset;
+    public String provider;
+    public String query;
 
     @Override
-    public final void f(float f, float f2, int i, View view) {
-        long j;
-        float f3;
-        mvc mvcVar;
-        svc svcVar = this.a;
-        zt0 zt0Var = svcVar.X1;
-        tv7 tv7Var = svcVar.T1;
-        HashSet hashSet = svcVar.a2;
-        if (view instanceof w3c) {
-            ji5 ji5Var = svcVar.q2;
-            if (ji5Var != null) {
-                ji5Var.run();
-                svcVar.dismiss();
-            }
-        } else if (view instanceof qka) {
-            qka qkaVar = (qka) view;
-            TLRPC.User user = qkaVar.getUser();
-            TLRPC.Chat chat = qkaVar.getChat();
-            if (user == null) {
-                if (chat != null) {
-                    j = -chat.id;
-                } else {
-                    return;
-                }
-            } else {
-                j = user.id;
-            }
-            boolean z = false;
-            if (hashSet.isEmpty()) {
-                hashSet.add(Long.valueOf(j));
-                vwc vwcVar = svcVar.s2;
-                if (vwcVar != null) {
-                    dl2 dl2Var = svcVar.W1;
-                    if (dl2Var != null && dl2Var.a.q) {
-                        z = true;
-                    }
-                    vwcVar.a(Boolean.valueOf(z), hashSet);
-                    svcVar.s2 = null;
-                }
-                svcVar.dismiss();
-                return;
-            }
-            boolean z2 = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                svcVar.g2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == svcVar.X0() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                svcVar.Z0();
-                return;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z3 = !isEmpty;
-            if (z2 != z3) {
-                zt0Var.setVisibility(0);
-                ViewPropertyAnimator animate = zt0Var.animate();
-                float f4 = 0.0f;
-                if (!isEmpty) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.0f;
-                }
-                ViewPropertyAnimator alpha = animate.alpha(f3);
-                if (isEmpty) {
-                    f4 = cn.M(12.0f);
-                }
-                ViewPropertyAnimator duration = alpha.translationY(f4).setInterpolator(k93.h).setDuration(320L);
-                if (isEmpty) {
-                    mvcVar = new mvc(svcVar, (byte) 1);
-                } else {
-                    mvcVar = null;
-                }
-                duration.withEndAction(mvcVar).start();
-                yja yjaVar = svcVar.i2;
-                boolean z4 = !z3;
-                if (yjaVar.H != z4) {
-                    yjaVar.H = z4;
-                    cn.e0(yjaVar.f, new wja(z4));
-                }
-            }
-            svcVar.U0();
-            tv7Var.b(true, hashSet, new mvc(svcVar, (byte) 2), null);
-            svcVar.c1(true, true);
-            svcVar.V0();
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (852822840 != i) {
+            tLObject = null;
+        } else {
+            ?? tLObject2 = new TLObject();
+            tLObject2.models = new ArrayList<>();
+            tLObject = tLObject2;
         }
-    }
-
-    public rvc(svc svcVar, za3 za3Var, int i) {
-        this.a = svcVar;
+        return (cic) TLObject.TLdeserialize("agent.models", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void e() {
+    public final String getName() {
+        return "agent.getModels";
     }
 
     @Override
-    public final void j(float f) {
-    }
-
-    @Override
-    public final void x(View view, float f, float f2) {
-    }
-
-    @Override
-    public final boolean mo10f(float f, float f2, int i, View view) {
-        svc svcVar = this.a;
-        zt0 zt0Var = svcVar.X1;
-        HashSet hashSet = svcVar.a2;
-        if (view instanceof qka) {
-            qka qkaVar = (qka) view;
-            TLRPC.User user = qkaVar.getUser();
-            long j = user != null ? user.id : -qkaVar.getChat().id;
-            boolean z = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                svcVar.g2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == svcVar.X0() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                svcVar.Z0();
-                return true;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z2 = !isEmpty;
-            if (z != z2) {
-                zt0Var.setVisibility(0);
-                zt0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? cn.M(12.0f) : 0.0f).setInterpolator(k93.h).setDuration(320L).withEndAction(isEmpty ? new mvc(svcVar, (byte) 6) : null).start();
-                yja yjaVar = svcVar.i2;
-                boolean z3 = !z2;
-                if (yjaVar.H != z3) {
-                    yjaVar.H = z3;
-                    cn.e0(yjaVar.f, new wja(z3));
-                }
-            }
-            svcVar.U0();
-            svcVar.T1.b(true, hashSet, new mvc(svcVar, (byte) 8), null);
-            svcVar.c1(true, true);
-            svcVar.V0();
-            return true;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        outputSerializedData.writeInt32(-388683502);
+        int i = this.flags;
+        boolean z2 = false;
+        if (this.query != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
+        int flag = TLObject.setFlag(i, 1, z);
+        this.flags = flag;
+        if (this.offset != null) {
+            z2 = true;
+        }
+        int flag2 = TLObject.setFlag(flag, 2, z2);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.provider);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.offset);
+        }
+        outputSerializedData.writeInt32(this.limit);
     }
 }

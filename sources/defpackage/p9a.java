@@ -1,63 +1,18 @@
 package defpackage;
+public final class p9a {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
-public final class p9a implements Runnable {
-    public final byte a;
-    public final Runnable b;
-
-    public p9a(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    static {
+        String str = ghe.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    return;
-                } catch (Exception e) {
-                    wff.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                return;
-            case 3:
-                Deque deque = (Deque) tt7.b.get();
-                rjf.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                    return;
-                }
-                return;
-            default:
-                tt7.b.set(new ArrayDeque());
-                runnable.run();
-                return;
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
-        }
+    public p9a(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

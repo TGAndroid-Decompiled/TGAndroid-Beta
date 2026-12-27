@@ -1,473 +1,1103 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import android.util.Pair;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
-import java.io.Serializable;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.ImageReceiver;
+import java.util.concurrent.CountDownLatch;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.zip.GZIPInputStream;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class hk4 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Object d;
+import org.telegram.tgnet.tl.TL_stories;
+public final class hk4 extends ii0 {
+    public static Pattern M;
+    public static volatile jv3 N = new jv3("fileUploadQueue");
+    public static SparseArray O = null;
+    public static final hk4[] P = new hk4[4];
+    public static final zj4 Q = new Object();
+    public final HashMap H;
+    public xy5 I;
+    public int J;
+    public final ConcurrentHashMap K;
+    public final ak4 L;
+    public int a;
+    public final jk4[] b;
+    public final jk4[] c;
+    public final uk4 d;
+    public final LinkedList e;
+    public final LinkedList f;
+    public final ConcurrentHashMap h;
+    public final ConcurrentHashMap n;
+    public int r;
+    public int s;
+    public final ConcurrentHashMap w;
+    public final ConcurrentHashMap x;
+    public final HashMap y;
 
-    public hk4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public hk4(int i) {
+        super(i);
+        this.b = new jk4[5];
+        this.c = new jk4[5];
+        this.e = new LinkedList();
+        this.f = new LinkedList();
+        this.h = new ConcurrentHashMap();
+        this.n = new ConcurrentHashMap();
+        this.r = 0;
+        this.s = 0;
+        this.w = new ConcurrentHashMap();
+        this.x = new ConcurrentHashMap(10, 1.0f, 2);
+        this.y = new HashMap();
+        this.H = new HashMap();
+        this.I = null;
+        this.K = new ConcurrentHashMap();
+        this.L = new ak4(this, (byte) 0);
+        this.d = new uk4(i);
+        int i2 = 0;
+        while (true) {
+            jk4[] jk4VarArr = this.b;
+            if (i2 >= jk4VarArr.length) {
+                break;
+            }
+            jk4VarArr[i2] = new jk4(i, 0, N);
+            this.c[i2] = new jk4(i, 1, N);
+            i2++;
+        }
+        if (!a41.a) {
+            return;
+        }
+        N.a(this.L);
+        N.c(this.L, 10000L);
     }
 
-    @Override
-    public final void run() {
-        int R;
-        int i;
-        gz5 gz5Var;
-        tz5 tz5Var;
-        TLRPC.Document document;
-        ufa ufaVar;
-        bkd bkdVar;
-        TLRPC.FileLocation fileLocation;
-        ufa ufaVar2;
+    public static File B(int i) {
+        File file = (File) O.get(i);
+        if (file == null && i != 4) {
+            file = (File) O.get(4);
+        }
+        if (a41.b && file != null) {
+            try {
+                if (!file.isDirectory()) {
+                    file.mkdirs();
+                }
+            } catch (Exception unused) {
+            }
+        }
+        return file;
+    }
+
+    public static String C(TLRPC.Document document) {
         String str;
-        bkd bkdVar2;
-        String file;
-        ArrayList arrayList;
-        String str2;
-        TLRPC.PhotoSize photoSize;
-        int i2;
-        int i3;
-        boolean z;
-        boolean z2;
-        int i4 = 5;
-        switch (this.a) {
-            case 0:
-                mk4 mk4Var = (mk4) this.c;
-                String str3 = (String) this.d;
-                byte b = this.b;
-                wj4 wj4Var = (wj4) mk4Var.w.get(str3);
-                if (wj4Var != null && wj4Var.X0 != (R = mk4Var.R(b))) {
-                    wj4Var.X0 = R;
-                    ok4 ok4Var = wj4Var.f1;
-                    ((ArrayList) ok4Var.d).remove(wj4Var);
-                    ok4Var.a(wj4Var);
-                    ok4Var.b(false);
-                    StringBuilder p = k09.p("update priority ", str3, " position in queue ");
-                    p.append(((ArrayList) wj4Var.f1.d).indexOf(wj4Var));
-                    p.append(" account=");
-                    y50.q(mk4Var.currentAccount, p);
-                    return;
+        String D = D(document);
+        int lastIndexOf = D.lastIndexOf(46);
+        if (lastIndexOf != -1) {
+            str = D.substring(lastIndexOf + 1);
+        } else {
+            str = null;
+        }
+        if (str == null || str.length() == 0) {
+            str = document.mime_type;
+        }
+        if (str == null) {
+            str = "";
+        }
+        return str.toUpperCase();
+    }
+
+    public static String D(TLRPC.Document document) {
+        String str = null;
+        if (document == null) {
+            return null;
+        }
+        String str2 = document.file_name_fixed;
+        if (str2 != null) {
+            return str2;
+        }
+        String str3 = document.file_name;
+        if (str3 == null) {
+            for (int i = 0; i < document.attributes.size(); i++) {
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeFilename) {
+                    str = documentAttribute.file_name;
                 }
-                return;
-            case 1:
-                ((cb9) ((kl3) this.c).c).g(this.b, (Serializable) this.d);
-                return;
-            case 2:
-                gy3 gy3Var = (gy3) this.c;
-                ((hy3) this.d).o(gy3Var.a, gy3Var.b, this.b);
-                return;
-            case 3:
-                sz5 sz5Var = (sz5) this.c;
-                ImageReceiver imageReceiver = (ImageReceiver) this.d;
-                int i5 = this.b;
-                for (int i6 = 0; i6 < 3; i6++) {
-                    if (i6 == 0) {
-                        i = 1;
-                    } else if (i6 == 1) {
-                        i = 0;
-                    } else {
-                        i = 3;
+            }
+            str3 = str;
+        }
+        String s = s(str3);
+        if (s != null) {
+            return s;
+        }
+        return "";
+    }
+
+    public static String E(String str) {
+        if (str != null) {
+            char c = 65535;
+            switch (str.hashCode()) {
+                case 187091926:
+                    if (str.equals("audio/ogg")) {
+                        c = 0;
+                        break;
                     }
-                    int z3 = imageReceiver.z(i);
-                    if (z3 != 0 && (gz5Var = (gz5) sz5Var.k.get(z3)) != null && (tz5Var = gz5Var.i) != null) {
-                        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = tz5Var.f;
-                        if (tL_fileLocationToBeDeprecated != null) {
-                            str = gz5Var.g;
-                            fileLocation = tL_fileLocationToBeDeprecated;
-                            document = null;
-                            ufaVar = null;
-                            bkdVar2 = null;
-                        } else {
-                            TLRPC.Document document2 = tz5Var.i;
-                            if (document2 != null) {
-                                document = document2;
-                                ufaVar = null;
-                            } else {
-                                ufa ufaVar3 = tz5Var.h;
-                                if (ufaVar3 != null) {
-                                    ufaVar = ufaVar3;
-                                    document = null;
-                                    ufaVar2 = null;
-                                    fileLocation = ufaVar2;
-                                    bkdVar = ufaVar2;
-                                    str = fileLocation;
-                                    bkdVar2 = bkdVar;
-                                } else {
-                                    bkd bkdVar3 = tz5Var.v;
-                                    if (bkdVar3 != null) {
-                                        bkdVar = bkdVar3;
-                                        document = null;
-                                        ufaVar = null;
-                                        fileLocation = null;
-                                        str = fileLocation;
-                                        bkdVar2 = bkdVar;
-                                    } else {
-                                        document = null;
-                                        ufaVar = null;
-                                    }
-                                }
-                            }
-                            ufaVar2 = ufaVar;
-                            fileLocation = ufaVar2;
-                            bkdVar = ufaVar2;
-                            str = fileLocation;
-                            bkdVar2 = bkdVar;
-                        }
-                        mk4.I(gz5Var.o).i(i5, document, ufaVar, bkdVar2, fileLocation, str);
+                    break;
+                case 1331848029:
+                    if (str.equals("video/mp4")) {
+                        c = 1;
+                        break;
                     }
-                }
-                return;
-            case 4:
-                sz5 sz5Var2 = (sz5) this.c;
-                jz5 jz5Var = (jz5) this.d;
-                byte b2 = this.b;
-                LinkedList linkedList = sz5Var2.B;
-                HashMap hashMap = sz5Var2.C;
-                if (jz5Var != null) {
-                    File file2 = jz5Var.b;
-                    sz5Var2.E--;
-                    int i7 = jz5Var.h;
-                    String str4 = jz5Var.a;
-                    if (b2 == 1) {
-                        if (jz5Var.f) {
-                            af5 af5Var = new af5(sz5Var2, new jz5(sz5Var2, jz5Var.a, file2, jz5Var.c, jz5Var.h), (byte) 18);
-                            sz5Var2.D.put(str4, af5Var);
-                            cn.h3(af5Var, 1000L);
-                        } else {
-                            hashMap.remove(str4);
-                            v28.f(i7).k(139, str4, 0);
-                        }
-                    } else if (b2 == 2) {
-                        hashMap.remove(str4);
-                        File file3 = new File(mk4.B(4), Utilities.a(str4) + "." + jz5Var.c);
-                        if (file2.renameTo(file3)) {
-                            file = file3.toString();
-                        } else {
-                            file = file2.toString();
-                        }
-                        v28.f(i7).k(138, str4, file);
+                    break;
+                case 2039520277:
+                    if (str.equals("video/x-matroska")) {
+                        c = 2;
+                        break;
                     }
-                }
-                while (sz5Var2.E < 2 && !linkedList.isEmpty()) {
-                    ((jz5) linkedList.poll()).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                    sz5Var2.E++;
-                }
-                return;
-            case 5:
-                pq6 pq6Var = (pq6) this.c;
-                byte b3 = this.b;
-                oq6 oq6Var = (oq6) this.d;
-                try {
-                    if (b3 == 2) {
-                        pq6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE 1").stepThis().dispose();
-                    } else if (b3 == 1) {
-                        if (oq6Var != null) {
-                            pq6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE uid = " + oq6Var.a).stepThis().dispose();
-                        } else {
-                            return;
-                        }
-                    } else if (oq6Var != null) {
-                        SQLitePreparedStatement executeFast = pq6Var.getMessagesStorage().b.executeFast("REPLACE INTO sharing_locations VALUES(?, ?, ?, ?, ?, ?)");
-                        executeFast.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(oq6Var.h.k.getObjectSize());
-                        oq6Var.h.k.serializeToStream(nativeByteBuffer);
-                        executeFast.bindLong(1, oq6Var.a);
-                        executeFast.bindInteger(2, oq6Var.b);
-                        executeFast.bindInteger(3, oq6Var.c);
-                        executeFast.bindInteger(4, oq6Var.d);
-                        executeFast.bindByteBuffer(5, nativeByteBuffer);
-                        executeFast.bindInteger(6, oq6Var.f);
-                        executeFast.step();
-                        executeFast.dispose();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    rk4.g(e, true);
-                    return;
-                }
-            case 6:
-                i57 i57Var = (i57) this.c;
-                byte b4 = this.b;
-                TLRPC.Document document3 = (TLRPC.Document) this.d;
-                if (b4 == 0) {
-                    i4 = 3;
-                } else if (b4 == 1) {
-                    i4 = 4;
-                } else if (b4 == 5) {
-                    i4 = 7;
-                }
-                try {
-                    i57Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document3.id + "' AND type = " + i4).stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    rk4.g(e2, true);
-                    return;
-                }
-            case 7:
-                i57 i57Var2 = (i57) this.c;
-                byte b5 = this.b;
-                TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) this.d;
-                try {
-                    i57Var2.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = " + ((int) b5)).stepThis().dispose();
-                    SQLitePreparedStatement executeFast2 = i57Var2.getMessagesStorage().b.executeFast("INSERT INTO emoji_statuses VALUES(?, ?)");
-                    executeFast2.requery();
-                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_emojiStatuses.getObjectSize());
-                    tL_emojiStatuses.serializeToStream(nativeByteBuffer2);
-                    executeFast2.bindByteBuffer(1, nativeByteBuffer2);
-                    executeFast2.bindInteger(2, b5);
-                    executeFast2.step();
-                    nativeByteBuffer2.reuse();
-                    executeFast2.dispose();
-                } catch (Exception e3) {
-                    rk4.g(e3, true);
-                }
-                i57Var2.L0[b5] = false;
-                return;
-            case 8:
-                i57 i57Var3 = (i57) this.c;
-                TLRPC.StickerSet stickerSet = (TLRPC.StickerSet) this.d;
-                byte b6 = this.b;
-                i57Var3.X.l(stickerSet.id);
-                i57Var3.e1(b6, false, true, false, new e47(i57Var3, stickerSet, (byte) 1));
-                return;
-            case 9:
-                Pair pair = (Pair) this.d;
-                ((ad7) this.c).b.i.o(((Integer) pair.first).intValue(), (qc7) pair.second, this.b);
-                return;
-            case 10:
-                cq7 cq7Var = (cq7) this.c;
-                gt2 gt2Var = (gt2) this.d;
-                byte b7 = this.b;
-                if (gt2Var != null) {
-                    gt2Var.a(Integer.valueOf(b7), null);
-                }
-                cq7Var.getNotificationCenter().k(2, 8192);
-                return;
-            case 11:
-                qs7 qs7Var = (qs7) this.c;
-                qs7Var.i1((TLRPC.messages_Dialogs) this.d, this.b);
-                try {
-                    qs7Var.a.b(new oq7(qs7Var, (byte) 26));
-                    return;
-                } catch (Exception e4) {
-                    qs7Var.p(e4, true);
-                    return;
-                }
-            case 12:
-                byte b8 = this.b;
-                ArrayList arrayList2 = (ArrayList) this.d;
-                gx3 downloadController = ((qs7) this.c).getDownloadController();
-                HashMap hashMap2 = downloadController.f;
-                if (!arrayList2.isEmpty()) {
-                    if (b8 == 1) {
-                        arrayList = downloadController.b;
-                    } else if (b8 == 2) {
-                        arrayList = downloadController.c;
-                    } else if (b8 == 4) {
-                        arrayList = downloadController.e;
-                    } else {
-                        arrayList = downloadController.d;
-                    }
-                    for (int i8 = 0; i8 < arrayList2.size(); i8++) {
-                        hx3 hx3Var = (hx3) arrayList2.get(i8);
-                        TLObject tLObject = hx3Var.a;
-                        if (tLObject instanceof TLRPC.Document) {
-                            str2 = mk4.t(null, (TLRPC.Document) tLObject);
-                            photoSize = null;
-                        } else if (tLObject instanceof TLRPC.Photo) {
-                            TLRPC.PhotoSize y = mk4.y(((TLRPC.Photo) tLObject).sizes, cn.b1(false), false, null, false);
-                            photoSize = y;
-                            str2 = mk4.t(null, y);
-                        } else {
-                            str2 = null;
-                            photoSize = null;
-                        }
-                        if (str2 != null && !hashMap2.containsKey(str2)) {
-                            TLObject tLObject2 = hx3Var.a;
-                            if (photoSize != null) {
-                                TLRPC.Photo photo = (TLRPC.Photo) tLObject2;
-                                if (hx3Var.d) {
-                                    i3 = 2;
-                                } else if (hx3Var.e) {
-                                    i3 = 1;
-                                } else {
-                                    i3 = 0;
-                                }
-                                downloadController.getFileLoader().Y(tz5.i(photoSize, photo), hx3Var.f, null, 0, i3);
-                            } else if (tLObject2 instanceof TLRPC.Document) {
-                                TLRPC.Document document4 = (TLRPC.Document) tLObject2;
-                                mk4 fileLoader = downloadController.getFileLoader();
-                                String str5 = hx3Var.f;
-                                if (hx3Var.d) {
-                                    i2 = 2;
-                                } else {
-                                    i2 = 0;
-                                }
-                                fileLoader.a0(document4, str5, 0, i2);
-                            }
-                            arrayList.add(hx3Var);
-                            hashMap2.put(str2, hx3Var);
-                            downloadController.h.put(new Pair(Long.valueOf(hx3Var.c), Integer.valueOf(hx3Var.b)), hx3Var);
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 13:
-                ((wg8) this.c).F1((ufa) this.d, this.b);
-                return;
-            case 14:
-                mn0 mn0Var = (mn0) this.d;
-                byte b9 = this.b;
-                v2a v2aVar = ((q2a) this.c).a;
-                if (v2aVar.H != null) {
-                    v2a.c(mn0Var.b, "");
-                    ((jy9) v2aVar.H).c(mn0Var, b9);
-                    return;
-                }
-                return;
-            default:
-                k3b k3bVar = (k3b) this.c;
-                final uw1 uw1Var = (uw1) this.d;
-                byte b10 = this.b;
-                if (!k3bVar.r()) {
-                    cn.g3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b11 = r2;
-                            uw1 uw1Var2 = uw1Var;
-                            switch (b11) {
-                                case 0:
-                                    uw1Var2.a(Boolean.FALSE);
-                                    return;
-                                default:
-                                    uw1Var2.a(Boolean.FALSE);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                TL_account.inputSimStatus inputsimstatus = p3b.d(k3bVar.d, a.b, k3bVar.a()).a;
-                if (inputsimstatus == null) {
-                    inputsimstatus = new TL_account.inputSimStatus();
-                }
-                if (b10 == 1) {
-                    inputsimstatus.status = new TL_account.simMatchStatusSimMissing();
-                    inputsimstatus.slots = null;
-                    inputsimstatus.ambiguous = false;
-                    inputsimstatus.active_subscription_count = 0;
-                    inputsimstatus.flags = (inputsimstatus.flags & (-3)) | 16;
-                } else if (b10 == 2) {
-                    inputsimstatus.status = new TL_account.simMatchStatusNumberMismatch();
-                    ArrayList<TL_account.inputSimSlot> arrayList3 = inputsimstatus.slots;
-                    if (arrayList3 != null) {
-                        int size = arrayList3.size();
-                        int i9 = 0;
-                        while (i9 < size) {
-                            TL_account.inputSimSlot inputsimslot = arrayList3.get(i9);
-                            i9++;
-                            TL_account.inputSimSlot inputsimslot2 = inputsimslot;
-                            if ((inputsimslot2.flags & 1) != 0) {
-                                z2 = true;
-                            } else {
-                                z2 = false;
-                            }
-                            inputsimslot2.number_readable = z2;
-                            inputsimslot2.number_matches = false;
-                        }
-                    }
-                } else {
-                    inputsimstatus.status = new TL_account.simMatchStatusMatched();
-                    ArrayList<TL_account.inputSimSlot> arrayList4 = inputsimstatus.slots;
-                    if (arrayList4 != null && !arrayList4.isEmpty()) {
-                        TL_account.inputSimSlot inputsimslot3 = inputsimstatus.slots.get(0);
-                        ArrayList<TL_account.inputSimSlot> arrayList5 = inputsimstatus.slots;
-                        int size2 = arrayList5.size();
-                        int i10 = 0;
-                        while (i10 < size2) {
-                            TL_account.inputSimSlot inputsimslot4 = arrayList5.get(i10);
-                            i10++;
-                            TL_account.inputSimSlot inputsimslot5 = inputsimslot4;
-                            if (inputsimslot5.subscription_id == k3bVar.d) {
-                                inputsimslot3 = inputsimslot5;
-                            }
-                        }
-                        if ((inputsimslot3.flags & 1) != 0) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        inputsimslot3.number_matches = z;
-                        inputsimslot3.number_readable = z;
-                        if (z) {
-                            inputsimstatus.matched_subscription_id = inputsimslot3.subscription_id;
-                            inputsimstatus.flags |= 2;
-                            inputsimstatus.ambiguous = false;
-                        }
-                    }
-                }
-                if (inputsimstatus.status == null) {
-                    cn.g3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b11 = r2;
-                            uw1 uw1Var2 = uw1Var;
-                            switch (b11) {
-                                case 0:
-                                    uw1Var2.a(Boolean.FALSE);
-                                    return;
-                                default:
-                                    uw1Var2.a(Boolean.FALSE);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                inputsimstatus.env = p3b.e(a.b);
-                inputsimstatus.trigger = "recovery";
-                inputsimstatus.seq = k3bVar.w();
-                inputsimstatus.check_date = (int) (System.currentTimeMillis() / 1000);
-                inputsimstatus.fresh = true;
-                k3bVar.v("debug report: ".concat(k3b.f(inputsimstatus)));
-                k3bVar.k(inputsimstatus, k3b.C(inputsimstatus));
-                k3bVar.D();
-                k3bVar.K = inputsimstatus.seq;
-                k3bVar.L = new yw9(uw1Var, (byte) 10);
-                k3bVar.w = 0;
-                k3bVar.m();
-                return;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    return ".ogg";
+                case 1:
+                    return ".mp4";
+                case 2:
+                    return ".mkv";
+                default:
+                    return "";
+            }
+        }
+        return "";
+    }
+
+    public static String F(File file) {
+        String name = file.getName();
+        try {
+            return name.substring(name.lastIndexOf(46) + 1);
+        } catch (Exception unused) {
+            return "";
         }
     }
 
-    public hk4(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    public static tk4 G(Object obj) {
+        if (obj instanceof String) {
+            String str = (String) obj;
+            if (str.startsWith("sent_")) {
+                Pattern pattern = M;
+                if (pattern == null) {
+                    pattern = Pattern.compile("sent_.*_([0-9]+)_([0-9]+)_([0-9]+)_([0-9]+)");
+                    M = pattern;
+                }
+                try {
+                    Matcher matcher = pattern.matcher(str);
+                    if (matcher.matches()) {
+                        ?? obj2 = new Object();
+                        obj2.b = Integer.parseInt(matcher.group(1));
+                        obj2.a = Long.parseLong(matcher.group(2));
+                        obj2.c = Integer.parseInt(matcher.group(3));
+                        obj2.d = Long.parseLong(matcher.group(4));
+                        return obj2;
+                    }
+                    return null;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return null;
+                }
+            }
+            return null;
+        } else if (obj instanceof vh7) {
+            vh7 vh7Var = (vh7) obj;
+            ?? obj3 = new Object();
+            obj3.b = vh7Var.i1();
+            obj3.a = vh7.E0(vh7Var.k);
+            obj3.c = vh7Var.D;
+            obj3.d = vh7Var.Z1();
+            return obj3;
+        } else if (obj instanceof TL_stories.StoryItem) {
+            ?? obj4 = new Object();
+            obj4.a = ((TL_stories.StoryItem) obj).dialogId;
+            obj4.c = 23;
+            return obj4;
+        } else {
+            return null;
+        }
+    }
+
+    public static hk4 I(int i) {
+        hk4 hk4Var;
+        hk4[] hk4VarArr = P;
+        hk4 hk4Var2 = hk4VarArr[i];
+        if (hk4Var2 == null) {
+            synchronized (hk4.class) {
+                hk4Var = hk4VarArr[i];
+                if (hk4Var == null) {
+                    hk4Var = new hk4(i);
+                    hk4VarArr[i] = hk4Var;
+                }
+            }
+            return hk4Var;
+        }
+        return hk4Var2;
+    }
+
+    public static String J(String str) {
+        int lastIndexOf = str.lastIndexOf(47);
+        if (lastIndexOf != -1) {
+            return str.substring(lastIndexOf + 1);
+        }
+        return "";
+    }
+
+    public static File K(String str, TLObject tLObject, boolean z) {
+        return M(tLObject, str, false, z);
+    }
+
+    public static File L(TLObject tLObject) {
+        return M(tLObject, null, false, true);
+    }
+
+    public static java.io.File M(org.telegram.tgnet.TLObject r11, java.lang.String r12, boolean r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hk4.M(org.telegram.tgnet.TLObject, java.lang.String, boolean, boolean):java.io.File");
+    }
+
+    public static File N(TLObject tLObject, boolean z) {
+        return M(tLObject, null, z, true);
+    }
+
+    public static File O(TLRPC.Message message) {
+        return P(message, false, true);
+    }
+
+    public static File P(TLRPC.Message message, boolean z, boolean z2) {
+        TLRPC.PhotoSize y;
+        TLRPC.PhotoSize y2;
+        TLRPC.PhotoSize y3;
+        if (message == null) {
+            return new File("");
+        }
+        boolean z3 = false;
+        if (message instanceof TLRPC.TL_messageService) {
+            TLRPC.Photo photo = message.action.photo;
+            if (photo != null) {
+                ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
+                if (arrayList.size() > 0 && (y3 = y(arrayList, an.b1(false), false, null, false)) != null) {
+                    return M(y3, null, z, z2);
+                }
+            }
+        } else if (vh7.r1(message) instanceof TLRPC.TL_messageMediaDocument) {
+            TLRPC.Document document = vh7.r1(message).document;
+            if (z || vh7.r1(message).ttl_seconds != 0) {
+                z3 = true;
+            }
+            return M(document, null, z3, z2);
+        } else if (vh7.r1(message) instanceof TLRPC.TL_messageMediaPhoto) {
+            ArrayList<TLRPC.PhotoSize> arrayList2 = vh7.r1(message).photo.sizes;
+            if (arrayList2.size() > 0 && (y2 = y(arrayList2, an.b1(true), false, null, true)) != null) {
+                if (z || vh7.r1(message).ttl_seconds != 0) {
+                    z3 = true;
+                }
+                return M(y2, null, z3, z2);
+            }
+        } else if (vh7.r1(message) instanceof TLRPC.TL_messageMediaWebPage) {
+            if (vh7.r1(message).webpage.document != null) {
+                return M(vh7.r1(message).webpage.document, null, z, z2);
+            }
+            if (vh7.r1(message).webpage.photo != null) {
+                ArrayList<TLRPC.PhotoSize> arrayList3 = vh7.r1(message).webpage.photo.sizes;
+                if (arrayList3.size() > 0 && (y = y(arrayList3, an.b1(false), false, null, false)) != null) {
+                    return M(y, null, z, z2);
+                }
+            }
+        } else if (vh7.r1(message) instanceof TLRPC.TL_messageMediaInvoice) {
+            return M(((TLRPC.TL_messageMediaInvoice) vh7.r1(message)).photo, null, true, z2);
+        }
+        return new File("");
+    }
+
+    public static File Q(TLRPC.Message message) {
+        return P(message, false, true);
+    }
+
+    public static TLRPC.TL_photoStrippedSize T(ArrayList arrayList) {
+        if (arrayList == null) {
+            return null;
+        }
+        for (int i = 0; i < arrayList.size(); i++) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i);
+            if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
+                return (TLRPC.TL_photoStrippedSize) photoSize;
+            }
+        }
+        return null;
+    }
+
+    public static TLRPC.VideoSize U(TLRPC.Photo photo) {
+        if (photo != null && photo.video_sizes != null) {
+            for (int i = 0; i < photo.video_sizes.size(); i++) {
+                TLRPC.VideoSize videoSize = photo.video_sizes.get(i);
+                if ((videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) || (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup)) {
+                    return videoSize;
+                }
+            }
+        }
+        return null;
+    }
+
+    public static boolean X(TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated, TLRPC.Photo photo) {
+        if (tL_fileLocationToBeDeprecated != null && (photo instanceof TLRPC.TL_photo)) {
+            int size = photo.sizes.size();
+            for (int i = 0; i < size; i++) {
+                TLRPC.FileLocation fileLocation = photo.sizes.get(i).location;
+                if (fileLocation != null && fileLocation.local_id == tL_fileLocationToBeDeprecated.local_id && fileLocation.volume_id == tL_fileLocationToBeDeprecated.volume_id) {
+                    return true;
+                }
+            }
+            if ((-tL_fileLocationToBeDeprecated.volume_id) == photo.id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void a(CountDownLatch countDownLatch, boolean z) {
+        try {
+            countDownLatch.await();
+        } catch (Exception e) {
+            mk4.g(e, false);
+            if (z) {
+                a(countDownLatch, false);
+            }
+        }
+    }
+
+    public static File k(int i) {
+        return (File) O.get(i);
+    }
+
+    public static boolean o(int i, long j) {
+        boolean p = mfe.h(k5.a(i).a).p();
+        if (j >= 2097152000) {
+            if (j >= 4194304000L || !p) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public static void q(GZIPInputStream gZIPInputStream, File file) {
+        FileOutputStream fileOutputStream = new FileOutputStream(file);
+        byte[] bArr = new byte[4096];
+        int i = 0;
+        do {
+            int read = gZIPInputStream.read(bArr);
+            if (read <= 0) {
+                break;
+            }
+            Thread.yield();
+            fileOutputStream.write(bArr, 0, read);
+            i += read;
+        } while (i < 2097152);
+        fileOutputStream.getFD().sync();
+        fileOutputStream.close();
+    }
+
+    public static void r(int i, ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        N.b(new wj4(arrayList, i));
+    }
+
+    public static String s(String str) {
+        if (str != null) {
+            return str.replaceAll("[\u0001-\u001f<>\u202e:\"/\\\\|?*\u007f]+", "").trim();
+        }
+        return str;
+    }
+
+    public static String t(String str, TLObject tLObject) {
+        String str2 = "";
+        if (tLObject instanceof TLRPC.Document) {
+            TLRPC.Document document = (TLRPC.Document) tLObject;
+            String D = D(document);
+            int lastIndexOf = D.lastIndexOf(46);
+            if (lastIndexOf != -1) {
+                str2 = D.substring(lastIndexOf);
+            }
+            if (str2.length() <= 1) {
+                str2 = E(document.mime_type);
+            }
+            int length = str2.length();
+            int i = document.dc_id;
+            if (length > 1) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(i);
+                sb.append("_");
+                return qz6.q(sb, document.id, str2);
+            }
+            return i + "_" + document.id;
+        } else if (tLObject instanceof mga) {
+            TLRPC.TL_secureFile tL_secureFile = ((mga) tLObject).b;
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(tL_secureFile.dc_id);
+            sb2.append("_");
+            return qz6.q(sb2, tL_secureFile.id, ".jpg");
+        } else if (tLObject instanceof TLRPC.TL_secureFile) {
+            TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) tLObject;
+            StringBuilder sb3 = new StringBuilder();
+            sb3.append(tL_secureFile2.dc_id);
+            sb3.append("_");
+            return qz6.q(sb3, tL_secureFile2.id, ".jpg");
+        } else if (tLObject instanceof r4f) {
+            r4f r4fVar = (r4f) tLObject;
+            return Utilities.a(r4fVar.a) + "." + nz5.x(r4fVar.a, J(r4fVar.e));
+        } else {
+            if (tLObject instanceof TLRPC.PhotoSize) {
+                TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) tLObject;
+                TLRPC.FileLocation fileLocation = photoSize.location;
+                if (fileLocation != null && !(fileLocation instanceof TLRPC.TL_fileLocationUnavailable)) {
+                    StringBuilder sb4 = new StringBuilder();
+                    sb4.append(photoSize.location.volume_id);
+                    sb4.append("_");
+                    sb4.append(photoSize.location.local_id);
+                    sb4.append(".");
+                    if (str == null) {
+                        str = "jpg";
+                    }
+                    sb4.append(str);
+                    return sb4.toString();
+                }
+            } else if (tLObject instanceof TLRPC.TL_videoSize) {
+                TLRPC.TL_videoSize tL_videoSize = (TLRPC.TL_videoSize) tLObject;
+                TLRPC.FileLocation fileLocation2 = tL_videoSize.location;
+                if (fileLocation2 != null && !(fileLocation2 instanceof TLRPC.TL_fileLocationUnavailable)) {
+                    StringBuilder sb5 = new StringBuilder();
+                    sb5.append(tL_videoSize.location.volume_id);
+                    sb5.append("_");
+                    sb5.append(tL_videoSize.location.local_id);
+                    sb5.append(".");
+                    if (str == null) {
+                        str = "mp4";
+                    }
+                    sb5.append(str);
+                    return sb5.toString();
+                }
+            } else if (tLObject instanceof TLRPC.FileLocation) {
+                if (!(tLObject instanceof TLRPC.TL_fileLocationUnavailable)) {
+                    TLRPC.FileLocation fileLocation3 = (TLRPC.FileLocation) tLObject;
+                    StringBuilder sb6 = new StringBuilder();
+                    sb6.append(fileLocation3.volume_id);
+                    sb6.append("_");
+                    sb6.append(fileLocation3.local_id);
+                    sb6.append(".");
+                    if (str == null) {
+                        str = "jpg";
+                    }
+                    sb6.append(str);
+                    return sb6.toString();
+                }
+            } else if (tLObject instanceof TLRPC.UserProfilePhoto) {
+                TLRPC.UserProfilePhoto userProfilePhoto = (TLRPC.UserProfilePhoto) tLObject;
+                if (userProfilePhoto.photo_small != null) {
+                    if ("s".equals("s")) {
+                        return t(str, userProfilePhoto.photo_small);
+                    }
+                    return t(str, userProfilePhoto.photo_big);
+                }
+                StringBuilder sb7 = new StringBuilder();
+                sb7.append(userProfilePhoto.photo_id);
+                sb7.append("_s.");
+                if (str == null) {
+                    str = "jpg";
+                }
+                sb7.append(str);
+                return sb7.toString();
+            } else if (tLObject instanceof TLRPC.ChatPhoto) {
+                TLRPC.ChatPhoto chatPhoto = (TLRPC.ChatPhoto) tLObject;
+                if (chatPhoto.photo_small != null) {
+                    if ("s".equals(null)) {
+                        return t(str, chatPhoto.photo_small);
+                    }
+                    return t(str, chatPhoto.photo_big);
+                }
+                StringBuilder sb8 = new StringBuilder();
+                sb8.append(chatPhoto.photo_id);
+                sb8.append("_null.");
+                if (str == null) {
+                    str = "jpg";
+                }
+                sb8.append(str);
+                return sb8.toString();
+            }
+            return "";
+        }
+    }
+
+    public static String u(TLObject tLObject) {
+        return t(null, tLObject);
+    }
+
+    public static TLRPC.PhotoSize w(int i, ArrayList arrayList) {
+        return y(arrayList, i, false, null, false);
+    }
+
+    public static TLRPC.PhotoSize x(int i, ArrayList arrayList, boolean z) {
+        return y(arrayList, i, z, null, false);
+    }
+
+    public static org.telegram.tgnet.TLRPC.PhotoSize y(java.util.ArrayList r8, int r9, boolean r10, org.telegram.tgnet.TLRPC.PhotoSize r11, boolean r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hk4.y(java.util.ArrayList, int, boolean, org.telegram.tgnet.TLRPC$PhotoSize, boolean):org.telegram.tgnet.TLRPC$PhotoSize");
+    }
+
+    public static TLRPC.VideoSize z(int i, ArrayList arrayList) {
+        TLRPC.FileLocation fileLocation;
+        TLRPC.VideoSize videoSize = null;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            int i2 = 0;
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                TLRPC.VideoSize videoSize2 = (TLRPC.VideoSize) arrayList.get(i3);
+                if (videoSize2 != null && !(videoSize2 instanceof TLRPC.TL_videoSizeEmojiMarkup) && !(videoSize2 instanceof TLRPC.TL_videoSizeStickerMarkup)) {
+                    int max = Math.max(videoSize2.w, videoSize2.h);
+                    if (videoSize == null || ((i > 100 && (fileLocation = videoSize.location) != null && fileLocation.dc_id == Integer.MIN_VALUE) || (max <= i && i2 < max))) {
+                        videoSize = videoSize2;
+                        i2 = max;
+                    }
+                }
+            }
+        }
+        return videoSize;
+    }
+
+    public final void A(ArrayList arrayList) {
+        arrayList.clear();
+        arrayList.addAll(getDownloadController().K);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((vh7) arrayList.get(i)).Q = true;
+        }
+    }
+
+    public final int H(Object obj) {
+        int i = this.J;
+        this.J = i + 1;
+        this.K.put(Integer.valueOf(i), obj);
+        return i;
+    }
+
+    public final int R(int i) {
+        int i2;
+        int i3;
+        if (i == 4) {
+            return Integer.MAX_VALUE;
+        }
+        if (i == 3) {
+            i2 = this.a;
+            this.a = i2 + 1;
+            i3 = 1048577;
+        } else if (i == 2) {
+            i2 = this.a;
+            this.a = i2 + 1;
+            i3 = 65537;
+        } else if (i == 1) {
+            return 65536;
+        } else {
+            return 0;
+        }
+        return i2 + i3;
+    }
+
+    public final void S(ArrayList arrayList) {
+        arrayList.clear();
+        arrayList.addAll(getDownloadController().L);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((vh7) arrayList.get(i)).Q = true;
+        }
+    }
+
+    public final boolean V(String str) {
+        if (str != null && this.x.containsKey(str)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean W(TLRPC.Document document, boolean z) {
+        String str;
+        if (document != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(t(null, document));
+            if (z) {
+                str = "p";
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            if (this.H.containsKey(sb.toString())) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void Y(oz5 oz5Var, Object obj, String str, int i, int i2) {
+        int i3;
+        if (oz5Var == null) {
+            return;
+        }
+        if (i2 == 0 && (oz5Var.c != null || (oz5Var.k != null && oz5Var.r() == 0))) {
+            i3 = 1;
+        } else {
+            i3 = i2;
+        }
+        Z(oz5Var.i, oz5Var.h, oz5Var.v, oz5Var.f, oz5Var, obj, str, oz5Var.r(), i, i3);
+    }
+
+    public final void Z(final TLRPC.Document document, final mga mgaVar, final r4f r4fVar, final TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated, final oz5 oz5Var, final Object obj, final String str, final long j, final int i, final int i2) {
+        String str2;
+        if (tL_fileLocationToBeDeprecated != null) {
+            str2 = t(str, tL_fileLocationToBeDeprecated);
+        } else {
+            str2 = null;
+            if (document != null) {
+                str2 = t(null, document);
+            } else if (r4fVar != null) {
+                str2 = t(null, r4fVar);
+            }
+        }
+        String str3 = str2;
+        ?? r0 = new Runnable() {
+            @Override
+            public final void run() {
+                hk4.this.b0(document, mgaVar, r4fVar, tL_fileLocationToBeDeprecated, oz5Var, obj, str, j, i, null, 0L, false, i2);
+            }
+        };
+        if (i2 != 10 && !TextUtils.isEmpty(str3) && !str3.contains("-2147483648")) {
+            ?? obj2 = new Object();
+            obj2.a = r0;
+            this.x.put(str3, obj2);
+        }
+        N.b(r0);
+    }
+
+    public final void a0(TLRPC.Document document, Object obj, int i, int i2) {
+        int i3;
+        if (document == null) {
+            return;
+        }
+        if (i2 == 0 && document.key != null) {
+            i3 = 1;
+        } else {
+            i3 = i2;
+        }
+        Z(document, null, null, null, null, obj, null, 0L, i, i3);
+    }
+
+    public final void b(String str, boolean z) {
+        if (str == null) {
+            return;
+        }
+        N.b(new pn7(this, z, str, (byte) 19));
+    }
+
+    public final defpackage.rj4 b0(org.telegram.tgnet.TLRPC.Document r33, defpackage.mga r34, defpackage.r4f r35, org.telegram.tgnet.TLRPC.TL_fileLocationToBeDeprecated r36, defpackage.oz5 r37, java.lang.Object r38, java.lang.String r39, long r40, int r42, defpackage.sj4 r43, long r44, boolean r46, int r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hk4.b0(org.telegram.tgnet.TLRPC$Document, mga, r4f, org.telegram.tgnet.TLRPC$TL_fileLocationToBeDeprecated, oz5, java.lang.Object, java.lang.String, long, int, sj4, long, boolean, int):rj4");
+    }
+
+    public final void c() {
+        yj4 yj4Var;
+        for (String str : this.x.keySet()) {
+            gk4 gk4Var = (gk4) this.x.get(str);
+            if (gk4Var != null) {
+                yj4Var = gk4Var.a;
+            } else {
+                yj4Var = null;
+            }
+            if (yj4Var != null) {
+                N.a(yj4Var);
+            }
+            N.b(new xj4(this, str, (byte) 0));
+        }
+    }
+
+    public final void c0(TLRPC.Document document, boolean z, boolean z2) {
+        if (document == null) {
+            return;
+        }
+        if (z2) {
+            an.h3(new bk4(this, document, z, (byte) 1));
+        } else {
+            d0(document, z);
+        }
+    }
+
+    public final void d(TLRPC.Document document) {
+        g(document);
+    }
+
+    public final void d0(TLRPC.Document document, boolean z) {
+        String str;
+        String t = t(null, document);
+        StringBuilder s = kl4.s(t);
+        if (z) {
+            str = "p";
+        } else {
+            str = "";
+        }
+        s.append(str);
+        if (this.H.remove(s.toString()) != null) {
+            getNotificationCenter().k(e38.j1, t);
+        }
+    }
+
+    public final void e(TLRPC.Document document, mga mgaVar, r4f r4fVar, TLRPC.FileLocation fileLocation, String str, String str2) {
+        boolean z;
+        if (fileLocation != null || document != null || r4fVar != null || mgaVar != null || !TextUtils.isEmpty(str2)) {
+            yj4 yj4Var = null;
+            if (fileLocation != null) {
+                str2 = t(str, fileLocation);
+            } else if (document != null) {
+                str2 = t(null, document);
+            } else if (mgaVar != null) {
+                str2 = t(null, mgaVar);
+            } else if (r4fVar != null) {
+                str2 = t(null, r4fVar);
+            }
+            gk4 gk4Var = (gk4) this.x.remove(str2);
+            if (gk4Var != null) {
+                yj4Var = gk4Var.a;
+                z = true;
+            } else {
+                z = false;
+            }
+            if (yj4Var != null) {
+                N.a(yj4Var);
+            }
+            N.b(new xj4(this, str2, (byte) 1));
+            if (z && document != null) {
+                an.h3(new ak4(this, (byte) 1));
+            }
+        }
+    }
+
+    public final void e0(TLRPC.Document document, boolean z, boolean z2) {
+        if (document == null) {
+            return;
+        }
+        if (z2) {
+            an.h3(new bk4(this, document, z, (byte) 0));
+        } else {
+            g0(document, z);
+        }
+    }
+
+    public final void f(TLRPC.PhotoSize photoSize) {
+        e(null, null, null, photoSize.location, null, null);
+    }
+
+    public final void f0(TLRPC.Document document, boolean z) {
+        String str;
+        if (document != null) {
+            String t = t(null, document);
+            StringBuilder s = kl4.s(t);
+            String str2 = "p";
+            if (!z) {
+                str = "p";
+            } else {
+                str = "";
+            }
+            s.append(str);
+            String sb = s.toString();
+            HashMap hashMap = this.H;
+            if (hashMap.containsKey(sb)) {
+                StringBuilder s2 = kl4.s(t);
+                if (!z) {
+                    str2 = "";
+                }
+                s2.append(str2);
+                hashMap.put(s2.toString(), Boolean.TRUE);
+                getNotificationCenter().k(e38.j1, t);
+            }
+        }
+    }
+
+    public final void g(TLRPC.Document document) {
+        e(document, null, null, null, null, null);
+    }
+
+    public final void g0(TLRPC.Document document, boolean z) {
+        String str;
+        String t = t(null, document);
+        StringBuilder s = kl4.s(t);
+        if (z) {
+            str = "p";
+        } else {
+            str = "";
+        }
+        s.append(str);
+        this.H.put(s.toString(), Boolean.TRUE);
+        getNotificationCenter().k(e38.j1, t);
+    }
+
+    public final void h(ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            e(null, null, null, null, null, (String) arrayList.get(i));
+        }
+    }
+
+    public final void h0(String str, TLObject tLObject) {
+        boolean z = tLObject instanceof TLRPC.Document;
+        uk4 uk4Var = this.d;
+        int i = 4;
+        if (z) {
+            TLRPC.Document document = (TLRPC.Document) tLObject;
+            if (document.key == null) {
+                if (vh7.c5(document)) {
+                    i = 1;
+                } else if (vh7.W4(document)) {
+                    i = 2;
+                } else {
+                    i = 3;
+                }
+            }
+            int i2 = i;
+            long j = document.id;
+            int i3 = document.dc_id;
+            uk4Var.getClass();
+            uk4Var.i(new rk4(uk4Var, j, i3, i2, str, 1));
+        } else if (tLObject instanceof TLRPC.PhotoSize) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) tLObject;
+            if (!(photoSize instanceof TLRPC.TL_photoStrippedSize) && !(photoSize instanceof TLRPC.TL_photoPathSize)) {
+                TLRPC.FileLocation fileLocation = photoSize.location;
+                if (fileLocation != null && fileLocation.key == null && ((fileLocation.volume_id != -2147483648L || fileLocation.local_id >= 0) && photoSize.size >= 0)) {
+                    i = 0;
+                }
+                uk4Var.getClass();
+                uk4Var.i(new rk4(uk4Var, fileLocation.volume_id, fileLocation.dc_id + (fileLocation.local_id << 16), i, str, 1));
+            }
+        }
+    }
+
+    public final void i(int i, TLRPC.Document document, mga mgaVar, r4f r4fVar, TLRPC.FileLocation fileLocation, String str) {
+        String str2;
+        if (fileLocation == null && document == null && r4fVar == null && mgaVar == null) {
+            return;
+        }
+        if (fileLocation != null) {
+            str2 = t(str, fileLocation);
+        } else if (document != null) {
+            str2 = t(null, document);
+        } else if (mgaVar != null) {
+            str2 = t(null, mgaVar);
+        } else if (r4fVar != null) {
+            str2 = t(null, r4fVar);
+        } else {
+            str2 = null;
+        }
+        N.b(new ck4(this, str2, i, (byte) 0));
+    }
+
+    public final void i0(final qhe qheVar, final String str) {
+        final e34 e34Var = new e34(this, r0, (byte) 21);
+        a38[] a38VarArr = {new a38() {
+            @Override
+            public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+                int i3 = e38.W1;
+                String str2 = str;
+                qhe qheVar2 = qheVar;
+                e34 e34Var2 = e34Var;
+                if (i == i3) {
+                    if (objArr[0] == str2) {
+                        qheVar2.a((TLRPC.InputFile) objArr[1]);
+                        e34Var2.run();
+                    }
+                } else if (i == e38.X1 && objArr[0] == str2) {
+                    qheVar2.a(null);
+                    e34Var2.run();
+                }
+            }
+        }};
+        getNotificationCenter().a(a38VarArr[0], e38.W1);
+        getNotificationCenter().a(a38VarArr[0], e38.X1);
+        k0(false, 67108864, str, false);
+    }
+
+    public final void j() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(getDownloadController().L);
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((vh7) arrayList2.get(i)).L(true);
+            if (((vh7) arrayList2.get(i)).z0) {
+                arrayList.add((vh7) arrayList2.get(i));
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            an.h3(new e34(this, arrayList, (byte) 23));
+        }
+    }
+
+    public final void j0(final String str, final boolean z, final boolean z2, final long j, final int i, final boolean z3) {
+        if (str == null) {
+            return;
+        }
+        N.b(new Runnable() {
+            @Override
+            public final void run() {
+                long j2;
+                hk4 hk4Var = hk4.this;
+                HashMap hashMap = hk4Var.y;
+                ConcurrentHashMap concurrentHashMap = hk4Var.h;
+                ConcurrentHashMap concurrentHashMap2 = hk4Var.n;
+                boolean z4 = z;
+                String str2 = str;
+                if (z4) {
+                    if (concurrentHashMap2.containsKey(str2)) {
+                        return;
+                    }
+                } else if (concurrentHashMap.containsKey(str2)) {
+                    return;
+                }
+                long j3 = j;
+                int i2 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
+                if (i2 != 0 && ((Long) hashMap.get(str2)) != null) {
+                    hashMap.remove(str2);
+                    j2 = 0;
+                } else {
+                    j2 = j3;
+                }
+                String str3 = str2;
+                am4 am4Var = new am4(hk4Var.currentAccount, i, j2, str3, z4);
+                xy5 xy5Var = hk4Var.I;
+                if (xy5Var != null && i2 != 0) {
+                    xy5Var.a(am4Var, str3, 0L, j3, z4);
+                    am4Var = am4Var;
+                    str3 = str3;
+                    z4 = z4;
+                }
+                if (z4) {
+                    concurrentHashMap2.put(str3, am4Var);
+                } else {
+                    concurrentHashMap.put(str3, am4Var);
+                }
+                if (z3) {
+                    am4Var.E = true;
+                }
+                boolean z5 = z2;
+                am4Var.o = new ek4(hk4Var, z4, str3, z5);
+                if (z5) {
+                    int i3 = hk4Var.s;
+                    if (i3 < 1) {
+                        hk4Var.s = i3 + 1;
+                        am4Var.c();
+                        return;
+                    }
+                    hk4Var.f.add(am4Var);
+                    return;
+                }
+                int i4 = hk4Var.r;
+                if (i4 < 1) {
+                    hk4Var.r = i4 + 1;
+                    am4Var.c();
+                    return;
+                }
+                hk4Var.e.add(am4Var);
+            }
+        });
+    }
+
+    public final void k0(boolean z, int i, String str, boolean z2) {
+        j0(str, z, z2, 0L, i, false);
+    }
+
+    public final int l(String str) {
+        rj4 rj4Var;
+        int i = 0;
+        if (str != null && (rj4Var = (rj4) this.w.get(str)) != null && rj4Var.l) {
+            rj4Var.l = false;
+            i = 1;
+            if (!rj4Var.m && rj4Var.c0 >= 10485760) {
+                rj4Var.m = true;
+                return 2;
+            }
+        }
+        return i;
+    }
+
+    public final void m(ArrayList arrayList) {
+        uk4 uk4Var = this.d;
+        uk4Var.getClass();
+        if (!arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList(arrayList);
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            long currentTimeMillis = System.currentTimeMillis();
+            long[] jArr = new long[1];
+            xq1 xq1Var = new xq1(uk4Var, arrayList2, jArr, countDownLatch, (byte) 15);
+            uk4Var.d();
+            jv3 jv3Var = uk4Var.a;
+            Handler handler = jv3Var.a;
+            if (handler != null) {
+                handler.postAtFrontOfQueue(xq1Var);
+            } else {
+                synchronized (jv3Var.b) {
+                    ArrayList arrayList3 = jv3Var.c;
+                    if (arrayList3 != null) {
+                        arrayList3.add(new iv3(1, 0L, xq1Var));
+                    } else {
+                        jv3Var.a.postAtFrontOfQueue(xq1Var);
+                    }
+                }
+            }
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                mk4.g(e, true);
+            }
+            StringBuilder sb = new StringBuilder("checkMediaExistance size=");
+            sb.append(arrayList.size());
+            sb.append(" time=");
+            sb.append(System.currentTimeMillis() - currentTimeMillis);
+            sb.append(" thread_time=");
+            g19.r(jArr[0], sb);
+            boolean z = a41.a;
+            if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+                mk4.g(new Exception("warning, not allowed in main thread"), true);
+            }
+        }
+    }
+
+    public final int n(String str) {
+        am4 am4Var;
+        int i = 0;
+        if (str != null && (am4Var = (am4) this.h.get(str)) != null && am4Var.T) {
+            am4Var.T = false;
+            i = 1;
+            if (!am4Var.U && Math.max(am4Var.t, am4Var.G) >= 10485760) {
+                am4Var.U = true;
+                return 2;
+            }
+        }
+        return i;
+    }
+
+    public final void p(String str, boolean z, long j, long j2, Float f) {
+        N.b(new uj4(this, z, str, j, j2, f));
+    }
+
+    public final float v(String str, float f) {
+        rj4 rj4Var;
+        if (!TextUtils.isEmpty(str) && (rj4Var = (rj4) this.w.get(str)) != null) {
+            ArrayList arrayList = rj4Var.O;
+            long j = rj4Var.c0;
+            if (j != 0 && arrayList != null) {
+                return (((float) rj4Var.f((int) (((float) j) * f), j, arrayList)) / ((float) rj4Var.c0)) + f;
+            }
+        }
+        return 0.0f;
     }
 }

@@ -1,92 +1,51 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.ServiceConfigurationError;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class xqe {
-    public static int a(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 180) {
-                    if (i == 270) {
-                        return 3;
-                    }
-                    to6.k(bxb.i(i, "Invalid rotation: "));
-                    return 0;
-                }
-                return 2;
-            }
-            return 1;
-        }
-        return 0;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class xqe extends View {
+    public final Paint a;
+    public final af0 b;
+    public eod c;
+
+    public xqe(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-14538189);
+        af0 af0Var = new af0(this, false);
+        this.b = af0Var;
+        af0Var.p = an.M(100.0f);
+        af0Var.o = an.M(30.0f);
+        af0Var.x = false;
+        af0Var.s = an.M(24.0f);
+        af0Var.h(an.M(18.0f));
+        af0Var.t = 0.58f;
     }
 
-    public static uoe b() {
-        String str;
-        ClassLoader classLoader = xqe.class.getClassLoader();
-        if (!uoe.class.equals(uoe.class)) {
-            if (!uoe.class.getPackage().equals(xqe.class.getPackage())) {
-                to6.k(uoe.class.getName());
-                return null;
-            }
-            str = uoe.class.getPackage().getName() + ".BlazeGenerated" + uoe.class.getSimpleName() + "Loader";
-        } else {
-            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
-        try {
-            try {
-                try {
-                    yw2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
-            }
-        } catch (ClassNotFoundException unused) {
-            try {
-                ArrayList arrayList = new ArrayList();
-                for (Object obj : Arrays.asList(new xqe[0])) {
-                    try {
-                        if (obj == null) {
-                            throw null;
-                        }
-                        throw new ClassCastException();
-                        break;
-                    } catch (ServiceConfigurationError e5) {
-                        Logger.getLogger(jne.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(uoe.class.getSimpleName()), (Throwable) e5);
-                    }
-                }
-                if (arrayList.size() == 1) {
-                    return (uoe) arrayList.get(0);
-                }
-                if (arrayList.size() == 0) {
-                    return null;
-                }
-                try {
-                    return (uoe) uoe.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    wfa.q(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    wfa.q(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    wfa.q(e8);
-                    return null;
-                }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
-            }
-        }
+        af0 af0Var = this.b;
+        float c = af0Var.c() + an.M(4.0f) + an.M(7.0f) + this.c.c + an.M(13.0f);
+        RectF rectF = an.P;
+        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
+        float M = an.M(30.0f) / 2.0f;
+        canvas.drawRoundRect(rectF, M, M, this.a);
+        canvas.save();
+        canvas.translate(rectF.left + an.M(4.0f), 0.0f);
+        af0Var.g(canvas);
+        canvas.translate(af0Var.A + an.M(7.0f), 0.0f);
+        this.c.c(0.0f, M, 1.0f, -1, canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(30.0f));
     }
 }

@@ -1,24 +1,32 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
-public final class gxc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static gxc c;
-    public final zt7 a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gxc extends TLMethod {
+    public TLRPC.InputUser bot;
+    public String lang_code;
+    public TLRPC.InputMedia media;
+    public TLRPC.InputMedia new_media;
 
-    public gxc(zt7 zt7Var) {
-        this.a = zt7Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return q1c.a(inputSerializedData, i, z);
     }
 
-    public final boolean a(cd0 cd0Var) {
-        if (!TextUtils.isEmpty(cd0Var.c)) {
-            this.a.getClass();
-            if (cd0Var.f + cd0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final String getName() {
+        return "bots.editPreviewMedia";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2061148049);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.lang_code);
+        this.media.serializeToStream(outputSerializedData);
+        this.new_media.serializeToStream(outputSerializedData);
     }
 }

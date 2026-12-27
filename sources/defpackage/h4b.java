@@ -1,231 +1,188 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-public class h4b implements kf7 {
-    public final e4b a;
-    public final zi0 b;
-    public final z6c c;
-    public final mo0 d;
-    public View e;
-    public boolean f;
-    public boolean n;
-    public RectF r;
-    public int s;
-    public int w;
-    public int h = 0;
-    public final int[] x = new int[2];
-    public final Rect y = new Rect();
-
-    public h4b(e4b e4bVar, zi0 zi0Var, z6c z6cVar) {
-        this.a = e4bVar;
-        this.b = zi0Var;
-        this.c = z6cVar;
-        this.d = che.m(z6cVar);
-    }
-
-    @Override
-    public final boolean a() {
-        return this instanceof i4b;
-    }
-
-    @Override
-    public final void b(e4b e4bVar, t7 t7Var) {
-        boolean z;
-        if (e4bVar != null) {
-            z = true;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.Build;
+import android.provider.Settings;
+import android.telephony.TelephonyManager;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+public abstract class h4b {
+    public static void a(TL_account.inputSimStatus inputsimstatus, ArrayList arrayList, boolean z, int i) {
+        boolean z2;
+        int size = arrayList.size();
+        TL_account.inputSimSlot inputsimslot = null;
+        boolean z3 = false;
+        TL_account.inputSimSlot inputsimslot2 = null;
+        TL_account.inputSimSlot inputsimslot3 = null;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList.get(i4);
+            i4++;
+            TL_account.inputSimSlot inputsimslot4 = (TL_account.inputSimSlot) obj;
+            if ((inputsimslot4.flags & 1) != 0) {
+                i2++;
+                if (inputsimslot4.subscription_id == i) {
+                    inputsimslot3 = inputsimslot4;
+                }
+            }
+            if (inputsimslot4.number_readable) {
+                i3++;
+            }
+            if (inputsimslot4.number_matches && (inputsimslot2 == null || inputsimslot4 == inputsimslot3)) {
+                inputsimslot2 = inputsimslot4;
+            }
+        }
+        if (!z) {
+            inputsimstatus.status = w8c.simMatchStatusNoPermission;
+            if (i > 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (inputsimslot3 != null) {
+                inputsimstatus.matched_subscription_id = inputsimslot3.subscription_id;
+                inputsimstatus.flags |= 2;
+            } else if (!z2) {
+                if (arrayList.size() == 1 && i2 == 1) {
+                    inputsimstatus.matched_subscription_id = ((TL_account.inputSimSlot) arrayList.get(0)).subscription_id;
+                    inputsimstatus.flags |= 2;
+                } else if (arrayList.size() > 1) {
+                    inputsimstatus.ambiguous = true;
+                }
+            }
+        } else if (inputsimslot2 != null) {
+            inputsimstatus.status = w8c.simMatchStatusMatched;
+            inputsimstatus.matched_subscription_id = inputsimslot2.subscription_id;
+            inputsimstatus.flags |= 2;
+        } else if (i3 == arrayList.size()) {
+            inputsimstatus.status = w8c.simMatchStatusNumberMismatch;
+            if (inputsimslot3 != null) {
+                inputsimstatus.matched_subscription_id = inputsimslot3.subscription_id;
+                inputsimstatus.flags |= 2;
+            }
         } else {
-            z = false;
+            inputsimstatus.status = w8c.simMatchStatusNoNumberOnSim;
+            if (inputsimslot3 != null && !inputsimslot3.number_readable) {
+                inputsimstatus.matched_subscription_id = inputsimslot3.subscription_id;
+                inputsimstatus.flags |= 2;
+            } else if (i <= 0) {
+                int size2 = arrayList.size();
+                int i5 = 0;
+                int i6 = 0;
+                while (i6 < size2) {
+                    Object obj2 = arrayList.get(i6);
+                    i6++;
+                    TL_account.inputSimSlot inputsimslot5 = (TL_account.inputSimSlot) obj2;
+                    if (!inputsimslot5.number_readable) {
+                        i5++;
+                        inputsimslot = inputsimslot5;
+                    }
+                }
+                if (i5 == 1 && (inputsimslot.flags & 1) != 0) {
+                    inputsimstatus.matched_subscription_id = inputsimslot.subscription_id;
+                    inputsimstatus.flags |= 2;
+                    return;
+                }
+                if (i5 > 1) {
+                    z3 = true;
+                }
+                inputsimstatus.ambiguous = z3;
+            }
         }
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        e(this.e, z);
     }
 
-    @Override
-    public boolean c(t7 t7Var, RectF rectF) {
-        RectF rectF2 = this.r;
-        if (rectF2 != null) {
-            rectF.set(rectF2);
+    public static boolean b(Context context) {
+        if (context.checkSelfPermission(c()) == 0) {
             return true;
         }
-        rectF.set(0.0f, 0.0f, this.e.getWidth(), this.e.getHeight());
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
         return false;
     }
 
-    public void e(View view, boolean z) {
-        if (z) {
-            this.h = view.getVisibility();
-            view.setVisibility(4);
-        } else if (view.getVisibility() == 4) {
-            view.setVisibility(this.h);
+    public static String c() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return "android.permission.READ_PHONE_NUMBERS";
         }
+        return "android.permission.READ_PHONE_STATE";
     }
 
-    @Override
-    public final boolean f() {
-        return false;
+    public static defpackage.g4b d(int r22, android.content.Context r23, java.lang.String r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4b.d(int, android.content.Context, java.lang.String):g4b");
     }
 
-    @Override
-    public final boolean g(t7 t7Var) {
-        return false;
-    }
-
-    @Override
-    public final int getButtonsGlassBackgroundColor() {
-        mo0 mo0Var = this.d;
-        return mo0Var.a(mo0Var.e);
-    }
-
-    @Override
-    public final zn0 getButtonsGlassColorProvider() {
-        return this.d;
-    }
-
-    @Override
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override
-    public int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override
-    public final zn0 getMenuGlassColorProvider() {
-        return this.d;
-    }
-
-    @Override
-    public final View getMenuHostView() {
-        return this.e;
-    }
-
-    @Override
-    public int getMenuLiftedClipTop() {
-        return 0;
-    }
-
-    @Override
-    public View getMenuLiftedView() {
-        return null;
-    }
-
-    @Override
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override
-    public final z6c getMenuResourcesProvider() {
-        return this.c;
-    }
-
-    @Override
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuShiftX() {
-        return this.s;
-    }
-
-    @Override
-    public int getMenuShiftY() {
-        return this.w;
-    }
-
-    @Override
-    public View getMenuView() {
-        return this.e;
-    }
-
-    @Override
-    public final e4b getOpenMenuOverlay() {
-        if (this.f) {
-            return this.a;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public float j(RectF rectF) {
-        jz6.a(this, rectF);
-        return 0.0f;
-    }
-
-    @Override
-    public boolean k() {
-        int i;
-        View view = this.e;
-        if (view != null && !this.n) {
-            int[] iArr = this.x;
-            view.getLocationOnScreen(iArr);
-            View view2 = this.e;
-            Rect rect = this.y;
-            view2.getWindowVisibleDisplayFrame(rect);
-            if (rect.height() > 0) {
-                i = rect.centerY();
+    public static a5c e(Context context) {
+        Network network;
+        NetworkCapabilities networkCapabilities;
+        boolean z;
+        ?? tLObject = new TLObject();
+        String str = null;
+        boolean z2 = true;
+        try {
+            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
+            if (connectivityManager != null) {
+                network = connectivityManager.getActiveNetwork();
             } else {
-                i = cn.q.y / 2;
+                network = null;
             }
-            if ((this.e.getHeight() / 2) + iArr[1] > i) {
-                return true;
+            if (network != null) {
+                networkCapabilities = connectivityManager.getNetworkCapabilities(network);
+            } else {
+                networkCapabilities = null;
             }
-            return false;
+            if (networkCapabilities != null) {
+                if (!networkCapabilities.hasTransport(1) && !networkCapabilities.hasTransport(3)) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                tLObject.wifi = z;
+                tLObject.cellular = networkCapabilities.hasTransport(0);
+                tLObject.vpn = networkCapabilities.hasTransport(4);
+            }
+        } catch (Throwable unused) {
         }
-        return false;
-    }
-
-    @Override
-    public final boolean l(t7 t7Var) {
-        return !(this instanceof i4b);
-    }
-
-    @Override
-    public final ho0 m(e4b e4bVar) {
-        ho0 c = this.b.e.c(e4bVar, null, false);
-        c.q(this.d);
-        k09.s(c, cn.M(21.0f), 6.0f);
-        return c;
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    @Override
-    public final void setMenuGlassFrostedProgress(float f) {
-        gb5 gb5Var = this.b.f;
-        if (gb5Var != null) {
-            gb5Var.l(f);
+        try {
+            if (Settings.Global.getInt(context.getContentResolver(), "airplane_mode_on", 0) == 0) {
+                z2 = false;
+            }
+            tLObject.airplane = z2;
+        } catch (Throwable unused2) {
         }
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
+            if (telephonyManager != null && !tLObject.airplane) {
+                tLObject.roaming = telephonyManager.isNetworkRoaming();
+                String networkOperator = telephonyManager.getNetworkOperator();
+                if (networkOperator != null && networkOperator.matches("[0-9]{5,6}")) {
+                    str = networkOperator;
+                }
+                tLObject.network_mcc_mnc = str;
+            }
+        } catch (Throwable unused3) {
+        }
+        return tLObject;
+    }
+
+    public static String f(String str) {
+        if (str == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        for (int i2 = 0; i2 < str.length(); i2++) {
+            char charAt = str.charAt(i2);
+            if (charAt >= '0' && charAt <= '9') {
+                sb.append(charAt);
+            }
+        }
+        while (i < sb.length() && sb.charAt(i) == '0') {
+            i++;
+        }
+        return sb.substring(i);
     }
 }

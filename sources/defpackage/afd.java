@@ -1,44 +1,31 @@
 package defpackage;
-public final class afd {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
 
-    public afd(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+public final class afd extends TLMethod {
+    public long amount;
+    public int duration;
+    public long random_id;
+    public String slug;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return roc.a(inputSerializedData, i, z);
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
+    @Override
+    public final String getName() {
+        return "payments.sendStarGiftOnchainOffer";
     }
 
-    public final boolean b(float f) {
-        boolean z;
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = this.a;
-            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
-            this.c = f4;
-            this.a = (f4 * min) + f3;
-            f -= min;
-        }
-        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            a(this.b);
-        }
-        return z;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1250062274);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt32(this.duration);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

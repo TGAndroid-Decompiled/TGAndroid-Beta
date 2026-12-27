@@ -1,4 +1,12 @@
 package defpackage;
+
+import android.view.View;
 public interface t8f {
-    byte[] a(int i, int i2, byte[] bArr);
+    void V();
+
+    View X();
+
+    void q(w9f w9fVar);
+
+    void y();
 }

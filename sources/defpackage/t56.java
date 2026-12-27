@@ -1,13 +1,30 @@
 package defpackage;
+public final class t56 implements Runnable {
+    public final byte a;
+    public final n7 b;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class t56 extends FrameLayout {
-    public TextView a;
+    public t56(n7 n7Var, byte b) {
+        this.a = b;
+        this.b = n7Var;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(84.0f), 1073741824));
+    public final void run() {
+        byte b = this.a;
+        n7 n7Var = this.b;
+        switch (b) {
+            case 0:
+                an.J3(n7Var);
+                return;
+            case 1:
+                an.J3(n7Var);
+                return;
+            case 2:
+                an.J3(n7Var);
+                return;
+            default:
+                an.J3(n7Var);
+                return;
+        }
     }
 }

@@ -1,164 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.CheckBoxBase;
-public class dl2 extends View {
-    public final CheckBoxBase a;
-    public Drawable b;
-    public int c;
+import sun.misc.Unsafe;
+public final class dl2 extends d86 {
+    public final td1 e;
 
-    public dl2(int i, z6c z6cVar, Context context) {
-        super(context);
-        this.a = new CheckBoxBase(i, z6cVar, this);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.a.f(-1, z, z2);
-    }
-
-    public final void b(int i, int i2, int i3) {
-        this.a.h(i, i2, i3);
-    }
-
-    public CheckBoxBase getCheckBoxBase() {
-        return this.a;
-    }
-
-    public boolean getDrawUnchecked() {
-        return this.a.z;
-    }
-
-    public float getProgress() {
-        return this.a.getProgress();
+    public dl2(td1 td1Var) {
+        this.e = td1Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.l = true;
+    public final boolean k() {
+        return true;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.l = false;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.b != null) {
-            int measuredWidth = getMeasuredWidth() >> 1;
-            int measuredHeight = getMeasuredHeight() >> 1;
-            Drawable drawable = this.b;
-            drawable.setBounds(bs1.z(2, measuredWidth, drawable), bs1.y(2, measuredHeight, this.b), bs1.w(2, measuredWidth, this.b), bs1.j(2, measuredHeight, this.b));
-            this.b.draw(canvas);
-            Paint paint = new Paint();
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(cn.M(1.2f));
-            paint.setColor(d7c.v0(null, d7c.O6, false));
-            canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - cn.M(1.5f), paint);
-            return;
-        }
-        this.a.a(canvas);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.a.q);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.e(0, 0, i3 - i, i4 - i2);
-    }
-
-    public void setCirclePaintProvider(j45 j45Var) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.I == j45Var) {
-            return;
-        }
-        checkBoxBase.I = j45Var;
-        checkBoxBase.b();
-    }
-
-    public void setDrawBackgroundAsArc(int i) {
-        this.a.d(i);
-    }
-
-    public void setDrawUnchecked(boolean z) {
-        this.a.k(z);
-    }
-
-    public void setDuration(long j) {
-        this.a.J = j;
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.k != z) {
-            checkBoxBase.k = z;
-            checkBoxBase.b();
-        }
-        super.setEnabled(z);
-    }
-
-    public void setForbidden(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.n == z) {
-            return;
-        }
-        checkBoxBase.n = z;
-        checkBoxBase.b();
-    }
-
-    public void setIcon(int i) {
-        if (i != this.c) {
-            this.c = i;
-            if (i == 0) {
-                this.b = null;
-                return;
+    public final void l(Throwable th) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        n86 j = j();
+        td1 td1Var = this.e;
+        Throwable p = td1Var.p(j);
+        if (td1Var.w()) {
+            ov3 ov3Var = (ov3) td1Var.d;
+            long j2 = ov3.n;
+            loop0: while (true) {
+                Object objectVolatile = cz.a.getObjectVolatile(ov3Var, j2);
+                dy2 dy2Var = ace.b;
+                if (i46.a(objectVolatile, dy2Var)) {
+                    do {
+                        unsafe = cz.a;
+                        if (unsafe.compareAndSwapObject(ov3Var, ov3.n, dy2Var, p)) {
+                            return;
+                        }
+                    } while (unsafe.getObjectVolatile(ov3Var, j2) == dy2Var);
+                } else if (objectVolatile instanceof Throwable) {
+                    return;
+                } else {
+                    do {
+                        unsafe2 = cz.a;
+                        if (unsafe2.compareAndSwapObject(ov3Var, ov3.n, objectVolatile, (Object) null)) {
+                            break loop0;
+                        }
+                    } while (unsafe2.getObjectVolatile(ov3Var, j2) == objectVolatile);
+                }
             }
-            Drawable mutate = getContext().getDrawable(i).mutate();
-            this.b = mutate;
-            f8c.x(this, mutate, d7c.O6, null, PorterDuff.Mode.MULTIPLY);
         }
-    }
-
-    public void setNum(int i) {
-        String str;
-        CheckBoxBase checkBoxBase = this.a;
-        if (i >= 0) {
-            checkBoxBase.getClass();
-            str = String.valueOf(i + 1);
-        } else if (checkBoxBase.p != null) {
-            str = checkBoxBase.E;
-        } else {
-            str = null;
+        td1Var.m(p);
+        if (!td1Var.w()) {
+            td1Var.n();
         }
-        String str2 = checkBoxBase.E;
-        if (str2 == null) {
-            if (str == null) {
-                return;
-            }
-        } else if (str2.equals(str)) {
-            return;
-        }
-        checkBoxBase.E = str;
-        checkBoxBase.b();
-    }
-
-    public void setProgressDelegate(el2 el2Var) {
-        this.a.F = el2Var;
     }
 }

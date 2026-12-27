@@ -1,72 +1,34 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-public final class dm0 {
-    public String a = null;
-    public String b = null;
-    public String c = null;
-    public byte d = 0;
+import android.content.DialogInterface;
+import java.lang.ref.WeakReference;
+public final class dm0 implements DialogInterface.OnClickListener {
+    public final byte a = 0;
+    public final Object b;
 
-    public final dm0 a() {
-        String str;
-        boolean z;
-        if (!TextUtils.isEmpty(this.a)) {
-            if (mfe.c(this.d)) {
-                byte b = this.d;
-                if (b != 0) {
-                    z = mfe.b(b);
-                } else {
-                    z = false;
+    public dm0(em0 em0Var) {
+        this.b = new WeakReference(em0Var);
+    }
+
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                WeakReference weakReference = (WeakReference) obj;
+                if (weakReference.get() != null) {
+                    ((em0) weakReference.get()).e(true);
+                    return;
                 }
-                if (TextUtils.isEmpty(this.c) && !z) {
-                    to6.k("Negative text must be set and non-empty.");
-                    return null;
-                } else if (!TextUtils.isEmpty(this.c) && z) {
-                    to6.k("Negative text must not be set if device credential authentication is allowed.");
-                    return null;
-                } else {
-                    String str2 = this.a;
-                    String str3 = this.b;
-                    String str4 = this.c;
-                    byte b2 = this.d;
-                    ?? obj = new Object();
-                    obj.a = str2;
-                    obj.b = str3;
-                    obj.c = str4;
-                    obj.d = b2;
-                    return obj;
-                }
-            }
-            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
-            sb.append(Build.VERSION.SDK_INT);
-            sb.append(": ");
-            byte b3 = this.d;
-            if (b3 != 15) {
-                if (b3 != 255) {
-                    if (b3 != 32768) {
-                        if (b3 != 32783) {
-                            if (b3 != 33023) {
-                                str = String.valueOf((int) b3);
-                            } else {
-                                str = "BIOMETRIC_WEAK | DEVICE_CREDENTIAL";
-                            }
-                        } else {
-                            str = "BIOMETRIC_STRONG | DEVICE_CREDENTIAL";
-                        }
-                    } else {
-                        str = "DEVICE_CREDENTIAL";
-                    }
-                } else {
-                    str = "BIOMETRIC_WEAK";
-                }
-            } else {
-                str = "BIOMETRIC_STRONG";
-            }
-            sb.append(str);
-            throw new IllegalArgumentException(sb.toString());
+                return;
+            default:
+                ((pq4) obj).G0.e(true);
+                return;
         }
-        to6.k("Title must be set and non-empty.");
-        return null;
+    }
+
+    public dm0(pq4 pq4Var) {
+        this.b = pq4Var;
     }
 }

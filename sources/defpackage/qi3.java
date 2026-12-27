@@ -1,20 +1,15 @@
 package defpackage;
+public final class qi3 implements n09 {
+    public final bj3 a;
+    public final wi3 b;
 
-import android.graphics.Insets;
-import android.view.WindowInsetsAnimation;
-import android.view.animation.Interpolator;
-public abstract class qi3 {
-    public static WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
-        return new WindowInsetsAnimation.Bounds(insets, insets2);
+    public qi3(bj3 bj3Var, wi3 wi3Var) {
+        this.a = bj3Var;
+        this.b = wi3Var;
     }
 
-    public static WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
-        return new WindowInsetsAnimation(i, interpolator, j);
-    }
-
-    public static void c() {
-    }
-
-    public static void d() {
+    @Override
+    public final boolean apply(java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qi3.apply(java.lang.Object):boolean");
     }
 }

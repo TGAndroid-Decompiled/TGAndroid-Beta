@@ -1,25 +1,33 @@
 package defpackage;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class cl4 implements ho2 {
-    public final File a;
-    public final jqa b;
-    public final AtomicBoolean c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class cl4 implements Runnable {
+    public final byte a;
+    public final jl4 b;
+    public final TLRPC.TL_messages_sendMedia c;
+    public final Object[] d;
 
-    public cl4(File file, jqa jqaVar) {
-        jqaVar.getClass();
-        this.a = file;
-        this.b = jqaVar;
-        this.c = new AtomicBoolean(false);
-    }
-
-    public static java.lang.Object a(defpackage.cl4 r7, defpackage.w13 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cl4.a(cl4, w13):java.lang.Object");
+    public cl4(jl4 jl4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = jl4Var;
+        this.c = tL_messages_sendMedia;
+        this.d = objArr;
     }
 
     @Override
-    public final void close() {
-        this.c.set(true);
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        jl4 jl4Var = this.b;
+        switch (b) {
+            case 0:
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                jl4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (ipa) objArr[4], booleanValue);
+                return;
+            default:
+                jl4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (ipa) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
+        }
     }
 }

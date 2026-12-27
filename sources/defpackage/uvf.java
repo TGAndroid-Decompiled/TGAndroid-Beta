@@ -1,60 +1,131 @@
 package defpackage;
-public final class uvf extends y5g {
-    private static final uvf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? y5gVar = new y5g();
-        zzb = y5gVar;
-        y5g.e(uvf.class, y5gVar);
+import j$.util.SortedSet;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.NavigableSet;
+public abstract class uvf extends luf implements NavigableSet, Iterable, SortedSet {
+    public final transient Comparator s;
+    public transient uvf w;
+
+    public uvf(Comparator comparator) {
+        super((byte) 4);
+        this.s = comparator;
     }
 
-    public static svf l() {
-        return (svf) zzb.j();
-    }
-
-    public static void m(uvf uvfVar, int i) {
-        uvfVar.zzd |= 2;
-        uvfVar.zzf = i;
-    }
-
-    public static void n(uvf uvfVar, int i) {
-        uvfVar.zzd |= 4;
-        uvfVar.zzg = i;
-    }
-
-    public static void o(uvf uvfVar, int i) {
-        uvfVar.zzd |= 8;
-        uvfVar.zzh = i;
-    }
-
-    public static void p(uvf uvfVar, int i) {
-        uvfVar.zze = i - 1;
-        uvfVar.zzd |= 1;
+    public static yxf E(Comparator comparator) {
+        if (bxf.b != comparator) {
+            bsf bsfVar = vtf.n;
+            return new yxf(nxf.w, comparator);
+        }
+        return yxf.y;
     }
 
     @Override
-    public final Object h(int i, y5g y5gVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new x5g(zzb);
-                }
-                return new y5g();
+    public final uvf descendingSet() {
+        yxf yxfVar = this.w;
+        if (yxfVar == null) {
+            yxf yxfVar2 = (yxf) this;
+            Comparator reverseOrder = Collections.reverseOrder(yxfVar2.s);
+            if (yxfVar2.isEmpty()) {
+                yxfVar = E(reverseOrder);
+            } else {
+                yxfVar = new yxf(yxfVar2.x.y(), reverseOrder);
             }
-            return new v7g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", jxe.w, "zzf", "zzg", "zzh"});
+            this.w = yxfVar;
+            yxfVar.w = this;
         }
-        return (byte) 1;
+        return yxfVar;
+    }
+
+    @Override
+    public final yxf subSet(Object obj, boolean z, Object obj2, boolean z2) {
+        obj.getClass();
+        obj2.getClass();
+        if (this.s.compare(obj, obj2) <= 0) {
+            yxf yxfVar = (yxf) this;
+            yxf H = yxfVar.H(yxfVar.G(obj, z), yxfVar.x.size());
+            return H.H(0, H.F(obj2, z2));
+        }
+        lf8.d();
+        return null;
+    }
+
+    public final void addFirst(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    public final void addLast(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Comparator comparator() {
+        return this.s;
+    }
+
+    @Override
+    public abstract Object first();
+
+    public final Object getFirst() {
+        return first();
+    }
+
+    public final Object getLast() {
+        return last();
+    }
+
+    @Override
+    public final java.util.SortedSet headSet(Object obj) {
+        obj.getClass();
+        yxf yxfVar = (yxf) this;
+        return yxfVar.H(0, yxfVar.F(obj, false));
+    }
+
+    @Override
+    public abstract Object last();
+
+    @Override
+    public final Object pollFirst() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object pollLast() {
+        throw new UnsupportedOperationException();
+    }
+
+    public final Object removeFirst() {
+        throw new UnsupportedOperationException();
+    }
+
+    public final Object removeLast() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final java.util.SortedSet subSet(Object obj, Object obj2) {
+        return subSet(obj, true, obj2, false);
+    }
+
+    @Override
+    public final java.util.SortedSet tailSet(Object obj) {
+        obj.getClass();
+        yxf yxfVar = (yxf) this;
+        return yxfVar.H(yxfVar.G(obj, true), yxfVar.x.size());
+    }
+
+    @Override
+    public final NavigableSet headSet(Object obj, boolean z) {
+        obj.getClass();
+        yxf yxfVar = (yxf) this;
+        return yxfVar.H(0, yxfVar.F(obj, z));
+    }
+
+    @Override
+    public final NavigableSet tailSet(Object obj, boolean z) {
+        obj.getClass();
+        yxf yxfVar = (yxf) this;
+        return yxfVar.H(yxfVar.G(obj, z), yxfVar.x.size());
     }
 }

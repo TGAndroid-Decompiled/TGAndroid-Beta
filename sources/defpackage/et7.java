@@ -1,8 +1,18 @@
 package defpackage;
-public final class et7 extends ze3 {
-    public long r;
+public enum et7 implements zd9 {
+    UNKNOWN_OS(0),
+    ANDROID(1),
+    IOS(2),
+    WEB(3);
+    
+    public final byte a;
 
-    public et7() {
-        super(1, 0);
+    et7(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

@@ -6,25 +6,25 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class ge implements Runnable {
     public final byte a;
-    public final ef b;
+    public final df b;
 
-    public ge(ef efVar, byte b) {
+    public ge(df dfVar, byte b) {
         this.a = b;
-        this.b = efVar;
+        this.b = dfVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ef efVar = this.b;
+        df dfVar = this.b;
         switch (b) {
             case 0:
-                efVar.dismiss();
+                dfVar.dismiss();
                 return;
             case 1:
-                if (!efVar.isShowing()) {
+                if (!dfVar.isShowing()) {
                     try {
-                        efVar.show();
+                        dfVar.show();
                         return;
                     } catch (Exception unused) {
                         return;
@@ -32,37 +32,37 @@ public final class ge implements Runnable {
                 }
                 return;
             case 2:
-                int i = ef.n1;
-                efVar.c();
+                int i = df.n1;
+                dfVar.c();
                 return;
             case 3:
                 try {
-                    efVar.dismiss();
+                    dfVar.dismiss();
                     return;
                 } catch (Exception e) {
-                    rk4.g(e, true);
+                    mk4.g(e, true);
                     return;
                 }
             case 4:
-                efVar.dismiss();
+                dfVar.dismiss();
                 return;
             case 5:
-                efVar.dismiss();
+                dfVar.dismiss();
                 return;
             case 6:
                 ConcurrentHashMap concurrentHashMap = MediaController.N1;
                 try {
-                    efVar.dismiss();
+                    dfVar.dismiss();
                     return;
                 } catch (Exception e2) {
-                    rk4.g(e2, true);
+                    mk4.g(e2, true);
                     return;
                 }
             default:
-                efVar.dismiss();
+                dfVar.dismiss();
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    u51 Q = b61.b0(T).Q(2131624012, 36, uo6.M0(2131748191, null));
+                    q51 Q = x51.b0(T).Q(2131624012, 36, qo6.M0(2131748191, null));
                     Q.u = true;
                     Q.j();
                     return;

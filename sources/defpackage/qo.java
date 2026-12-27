@@ -1,183 +1,105 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.animation.ObjectAnimator;
+import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 import java.util.ArrayList;
-public abstract class qo extends Drawable {
-    public final TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public CharSequence d;
-    public final ArrayList e;
-    public final ArrayList f;
-    private final Path g;
-    public final RectF h;
-    public final short i;
-    public final byte j;
-    public final short k;
-    public final float l;
-    public final float m;
-    public final k93 n;
-    public int o;
+import java.util.Locale;
+public final class qo {
+    public static final po h = new po("progress", (byte) 0);
+    public final TextPaint c;
+    public ObjectAnimator d;
+    public final wf2 g;
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public float e = 0.0f;
+    public int f = 1;
 
-    public qo() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.g = new Path();
-        this.h = new RectF();
-        this.i = (short) 260;
-        this.j = (byte) 14;
-        this.k = (short) 300;
-        this.l = 0.18f;
-        this.m = 0.18f;
-        this.n = k93.h;
-        this.o = 255;
-        textPaint.setTextSize(cn.M(16.0f));
+    public qo(wf2 wf2Var, TextPaint textPaint) {
+        this.c = textPaint;
+        this.g = wf2Var;
     }
 
-    public final void a(ArrayList arrayList, StaticLayout staticLayout, CharSequence charSequence, int i, int i2, Class cls, boolean z) {
-        float primaryHorizontal;
-        int lineForOffset = staticLayout.getLineForOffset(i);
-        int lineForOffset2 = staticLayout.getLineForOffset(Math.max(i, i2 - 1));
-        for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
-            int max = Math.max(i, staticLayout.getLineStart(i3));
-            int min = Math.min(i2, staticLayout.getLineEnd(i3));
-            if (min > max) {
-                this.g.reset();
-                staticLayout.getSelectionPath(max, min, this.g);
-                Path path = this.g;
-                RectF rectF = this.h;
-                path.computeBounds(rectF, true);
-                if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
-                    float primaryHorizontal2 = staticLayout.getPrimaryHorizontal(max);
-                    if (min >= staticLayout.getLineEnd(i3)) {
-                        primaryHorizontal = staticLayout.getLineRight(i3);
-                    } else {
-                        primaryHorizontal = staticLayout.getPrimaryHorizontal(min);
-                    }
-                    rectF.set(Math.min(primaryHorizontal2, primaryHorizontal), staticLayout.getLineTop(i3), Math.max(primaryHorizontal2, primaryHorizontal), staticLayout.getLineBottom(i3));
-                }
-                if (rectF.width() > 0.0f && rectF.height() > 0.0f) {
-                    arrayList.add(new po(charSequence.subSequence(max, min).toString(), cls, i3, max, min, new RectF((float) Math.floor(rectF.left), staticLayout.getLineTop(i3), (float) Math.ceil(rectF.right), staticLayout.getLineBottom(i3)), z));
-                }
-            }
+    public final int a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        float f = 0.0f;
+        for (int i = 0; i < size; i++) {
+            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
         }
+        return (int) Math.ceil(f);
     }
 
-    public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
-        int max = Math.max(0, Math.min(255, Math.round(this.o * f4)));
-        if (max <= 0) {
+    public final void b(int i, boolean z) {
+        boolean z2;
+        float f;
+        String str;
+        TextPaint textPaint;
+        float f2;
+        ArrayList arrayList;
+        int i2 = this.f;
+        ArrayList arrayList2 = this.a;
+        if (i2 == i && !arrayList2.isEmpty()) {
             return;
         }
-        float f5 = f - (rectF.left + 0.0f);
-        float f6 = rectF.top;
-        float f7 = f2 - f6;
-        if (i == 0) {
-            f6 -= cn.M(4.0f);
+        ObjectAnimator objectAnimator = this.d;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+            this.d = null;
         }
-        int lineCount = staticLayout.getLineCount() - 1;
-        float f8 = rectF.bottom;
-        if (i == lineCount) {
-            f8 += cn.M(4.0f);
-        }
-        canvas.save();
-        canvas.translate(f5, f7);
-        if (f3 != 1.0f) {
-            canvas.scale(f3, f3, rectF.centerX() + 0.0f, rectF.centerY());
-        }
-        canvas.translate(0.0f, 0.0f);
-        canvas.clipRect(rectF.left, f6, rectF.right, f8);
-        if (max < 255) {
-            if (z) {
-                int saveLayerAlpha = canvas.saveLayerAlpha(rectF.left, f6, rectF.right, f8, max, 31);
-                staticLayout.draw(canvas);
-                canvas.restoreToCount(saveLayerAlpha);
-            } else {
-                TextPaint paint = staticLayout.getPaint();
-                int alpha = paint.getAlpha();
-                paint.setAlpha((max * alpha) / 255);
-                staticLayout.draw(canvas);
-                paint.setAlpha(alpha);
-            }
+        ArrayList arrayList3 = this.b;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList2);
+        arrayList2.clear();
+        Locale locale = Locale.US;
+        String valueOf = String.valueOf(this.f);
+        String valueOf2 = String.valueOf(i);
+        if (i > this.f) {
+            z2 = true;
         } else {
-            staticLayout.draw(canvas);
+            z2 = false;
         }
-        canvas.restore();
-    }
-
-    public final float c(float f) {
-        if (f <= 0.0f) {
-            return 0.0f;
-        }
-        if (f >= 1.0f) {
-            return 1.0f;
-        }
-        k93 k93Var = this.n;
-        if (k93Var == null) {
-            return f;
-        }
-        return k93Var.getInterpolation(f);
-    }
-
-    public final boolean d() {
-        if (!this.f.isEmpty()) {
-            return true;
-        }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                return false;
+        this.f = i;
+        float f3 = 0.0f;
+        this.e = 0.0f;
+        int i3 = 0;
+        while (i3 < valueOf2.length()) {
+            int i4 = i3 + 1;
+            String substring = valueOf2.substring(i3, i4);
+            if (!arrayList3.isEmpty() && i3 < valueOf.length()) {
+                str = valueOf.substring(i3, i4);
+            } else {
+                str = null;
             }
-            if (((po) arrayList.get(i)).a(uptimeMillis)) {
-                return true;
+            if (str != null && str.equals(substring)) {
+                arrayList2.add((StaticLayout) arrayList3.get(i3));
+                arrayList3.set(i3, null);
+                f2 = f3;
+                arrayList = arrayList3;
+            } else {
+                f2 = f3;
+                arrayList = arrayList3;
+                arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(textPaint.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
             }
-            i++;
+            f3 = f2;
+            i3 = i4;
+            arrayList3 = arrayList;
         }
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e() {
-        this.c = null;
-        this.d = null;
-        this.e.clear();
-        this.f.clear();
-    }
-
-    public final void f(android.text.StaticLayout r52, boolean r53) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo.f(android.text.StaticLayout, boolean):void");
-    }
-
-    @Override
-    public final int getAlpha() {
-        return this.o;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.o = Math.max(0, Math.min(255, i));
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+        float f4 = f3;
+        ArrayList arrayList4 = arrayList3;
+        if (z && !arrayList4.isEmpty()) {
+            if (z2) {
+                f = -1.0f;
+            } else {
+                f = 1.0f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, f, f4);
+            this.d = ofFloat;
+            ofFloat.setDuration(150L);
+            this.d.addListener(new g0(this, (byte) 9));
+            this.d.start();
+        }
+        this.g.invalidate();
     }
 }

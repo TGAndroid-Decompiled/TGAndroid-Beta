@@ -1,85 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class a29 extends n19 {
-    public static a29 M2;
-    public final p8 K2;
-    public final String L2;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+public final class a29 {
+    public static a29 j;
+    public final z19 a;
+    public final Paint b;
+    public Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public y19 f;
+    public y19 g;
+    public final y19 h;
+    public int i;
 
-    public a29(e eVar, int i, TLRPC.User user, s75 s75Var, String str, boolean z, z6c z6cVar) {
-        super(eVar, i, user, s75Var, null, z6cVar);
-        this.L2 = str;
-        u51.a((FrameLayout) this.b, new f10((byte) 11));
-        if (!z) {
-            un9 un9Var = this.m1;
-            int i2 = this.v0;
-            un9Var.setPadding(i2, 0, i2, cn.M(68.0f));
-            p8 p8Var = new p8(getContext(), this.K0);
-            this.K2 = p8Var;
-            p8Var.setOnClickListener(new uy8(this, (byte) 3));
-            p8 p8Var2 = this.K2;
-            p8Var2.e = true;
-            d81 d81Var = p8Var2.a;
-            d81Var.setEnabled(true);
-            d81Var.i(uo6.M0(2131749364, null), false, true);
-            f8c.h(d7c.b5, p8Var2.c, p8Var2.b);
-            this.b.addView(this.K2, eff.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+    public a29() {
+        z19 z19Var = new z19(ord.uk, ord.vk, ord.wk, ord.xk, null);
+        this.a = z19Var;
+        z19 z19Var2 = new z19(ord.Ok, ord.Pk, -1, -1, null);
+        this.b = z19Var.f;
+        this.e = a.b.getDrawable(2131232322).mutate();
+        this.f = c(a.b.getDrawable(2131232377), z19Var);
+        this.h = c(a.b.getDrawable(2131232377), z19Var2);
+        this.g = c(a.b.getDrawable(2131232324), z19Var);
+        this.d = a.b.getDrawable(2131232322).mutate();
+        z19Var.a();
+        b();
+    }
+
+    public static y19 c(Drawable drawable, z19 z19Var) {
+        if (drawable == null) {
+            return null;
         }
-        E();
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int minimumHeight = drawable.getMinimumHeight();
+        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
+        drawable.draw(canvas);
+        z19Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        z19Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
+        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, z19Var.f);
+        z19Var.f.setXfermode(null);
+        int[] iArr = z19Var.l;
+        ?? bitmapDrawable = new BitmapDrawable(a.b.getResources(), createBitmap);
+        bitmapDrawable.b = drawable;
+        int[] iArr2 = new int[iArr.length];
+        bitmapDrawable.a = iArr2;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+        return bitmapDrawable;
     }
 
-    @Override
-    public final void D() {
-        super.D();
-        M2 = null;
-    }
-
-    @Override
-    public final int W0() {
-        return 6;
-    }
-
-    @Override
-    public final void X0(View view) {
-        ((pi6) view).setSlug(this.L2);
-    }
-
-    @Override
-    public final View Y0(Context context, int i) {
-        if (i == 6) {
-            pi6 pi6Var = new pi6(context, this.K0);
-            pi6Var.setPadding(0, 0, 0, cn.M(8.0f));
-            return pi6Var;
+    public static a29 d() {
+        a29 a29Var = j;
+        if (a29Var == null) {
+            a29 a29Var2 = new a29();
+            j = a29Var2;
+            return a29Var2;
         }
-        return null;
+        return a29Var;
     }
 
-    @Override
-    public final void a1(boolean z) {
-        super.a1(z);
-        this.J2.setLineSpacing(cn.M(2.0f), 1.0f);
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = cn.M(14.0f);
-        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = cn.M(12.0f);
-        this.J2.setText(cn.K2(cn.R2(uo6.M0(2131749368, "GiftPremiumAboutThisLink"), d7c.Rc, 0, new y19(this, (byte) 0), null), cn.W2(uo6.M0(2131749367, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    public final y19 a(y19 y19Var) {
+        z19 z19Var = this.a;
+        int[] iArr = z19Var.l;
+        int i = iArr[0];
+        int[] iArr2 = y19Var.a;
+        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
+            return y19Var;
+        }
+        return c(y19Var.b, z19Var);
     }
 
-    @Override
-    public final void b1() {
-        int i = this.Z1;
-        this.a2 = i;
-        this.b2 = i + 1;
-        int i2 = i + 2;
-        this.Z1 = i2;
-        this.c2 = i2;
-        this.d2 = i2;
-        int size = this.R1.size() + i2;
-        this.e2 = size;
-        this.Z1 = size + 1;
-        this.f2 = size;
+    public final void b() {
+        int i = ord.t9;
+        if (ord.v0(null, i, false) != this.i) {
+            this.i = ord.v0(null, i, false);
+            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+        }
+        this.f = a(this.f);
+        this.g = a(this.g);
+    }
+
+    public final Paint e() {
+        if (kq7.w1(mfe.w0).T3()) {
+            Paint paint = this.c;
+            if (paint == null) {
+                paint = new Paint(1);
+                this.c = paint;
+            }
+            paint.setColor(ord.v0(null, ord.xi, false));
+            return this.c;
+        }
+        return this.b;
+    }
+
+    public final void f(float f, float f2, int i, int i2) {
+        this.a.d(0, f, 0, i, f2, i2);
     }
 }

@@ -1,189 +1,386 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import androidx.mediarouter.app.OverlayListView;
-import j$.util.DesugarCollections;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$RouteCallback;
+import android.media.RouteDiscoveryPreference;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Messenger;
+import android.text.TextUtils;
+import android.util.ArrayMap;
+import android.util.ArraySet;
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
-public final class o77 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final boolean a;
-    public final w77 b;
+import java.util.Map;
+public final class o77 extends e97 {
+    public final j77 H;
+    public final z60 I;
+    public ArrayList J;
+    public final ArrayMap K;
+    public final MediaRouter2 r;
+    public final zo4 s;
+    public final ArrayMap w;
+    public final MediaRouter2$RouteCallback x;
+    public final n77 y;
 
-    public o77(w77 w77Var, boolean z) {
-        this.b = w77Var;
-        this.a = z;
+    static {
+        Log.isLoggable("MR2Provider", 3);
+    }
+
+    public o77(Context context, zo4 zo4Var) {
+        super(context, null);
+        this.w = new ArrayMap();
+        this.y = new n77(this);
+        this.H = new j77(this);
+        this.J = new ArrayList();
+        this.K = new ArrayMap();
+        this.r = MediaRouter2.getInstance(context);
+        this.s = zo4Var;
+        this.I = new z60(new Handler(Looper.getMainLooper()), (byte) 0);
+        if (Build.VERSION.SDK_INT >= 34) {
+            this.x = new m77(this, (byte) 1);
+        } else {
+            this.x = new m77(this, (byte) 0);
+        }
+    }
+
+    public static Messenger n(MediaRouter2.RoutingController routingController) {
+        Bundle controlHints = routingController.getControlHints();
+        if (controlHints == null) {
+            return null;
+        }
+        return (Messenger) controlHints.getParcelable("androidx.mediarouter.media.KEY_MESSENGER");
+    }
+
+    public static String p(d97 d97Var) {
+        MediaRouter2.RoutingController routingController;
+        if (!(d97Var instanceof k77) || (routingController = ((k77) d97Var).g) == null) {
+            return null;
+        }
+        return routingController.getId();
     }
 
     @Override
-    public final void onGlobalLayout() {
+    public final c97 c(String str) {
+        for (Map.Entry entry : this.w.entrySet()) {
+            k77 k77Var = (k77) entry.getValue();
+            if (TextUtils.equals(str, k77Var.f)) {
+                return k77Var;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final d97 d(String str) {
+        return new l77((String) this.K.get(str), null);
+    }
+
+    @Override
+    public final d97 e(String str, String str2) {
+        String str3 = (String) this.K.get(str);
+        for (k77 k77Var : this.w.values()) {
+            if (TextUtils.equals(str2, k77Var.p())) {
+                return new l77(str3, k77Var);
+            }
+        }
+        Log.w("MR2Provider", "Could not find the matching GroupRouteController. routeId=" + str + ", routeGroupId=" + str2);
+        return new l77(str3, null);
+    }
+
+    @Override
+    public final void f(j87 j87Var) {
         int i;
-        int i2;
         boolean z;
-        boolean z2;
-        HashMap hashMap;
-        HashMap hashMap2;
-        Bitmap bitmap;
-        ImageView.ScaleType scaleType;
-        w77 w77Var = this.b;
-        w77Var.N.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-        if (w77Var.z0) {
-            w77Var.A0 = true;
+        RouteDiscoveryPreference build;
+        if (n97.c == null) {
+            i = 0;
+        } else {
+            i = n97.c().B;
+        }
+        MediaRouter2$RouteCallback mediaRouter2$RouteCallback = this.x;
+        j77 j77Var = this.H;
+        n77 n77Var = this.y;
+        if (i > 0) {
+            p97 p97Var = n97.c().u;
+            if (p97Var == null) {
+                z = false;
+            } else {
+                z = p97Var.d;
+            }
+            if (j87Var == null) {
+                j87Var = new j87(f97.c, false);
+            }
+            j87Var.a();
+            ArrayList c = j87Var.b.c();
+            if (z) {
+                if (!c.contains("android.media.intent.category.LIVE_AUDIO")) {
+                    c.add("android.media.intent.category.LIVE_AUDIO");
+                }
+            } else {
+                c.remove("android.media.intent.category.LIVE_AUDIO");
+            }
+            ?? obj = new Object();
+            obj.f(c);
+            f97 g = obj.g();
+            boolean b = j87Var.b();
+            if (g != null) {
+                Bundle bundle = new Bundle();
+                bundle.putBundle("selector", g.a);
+                bundle.putBoolean("activeScan", b);
+                MediaRouter2 mediaRouter2 = this.r;
+                g.a();
+                if (g.b.contains(null)) {
+                    ji3.c();
+                    build = new RouteDiscoveryPreference.Builder(new ArrayList(), false).build();
+                } else {
+                    boolean z2 = bundle.getBoolean("activeScan");
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList c2 = g.c();
+                    int size = c2.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj2 = c2.get(i2);
+                        i2++;
+                        String str = (String) obj2;
+                        str.getClass();
+                        char c3 = 65535;
+                        switch (str.hashCode()) {
+                            case -2065577523:
+                                if (str.equals("android.media.intent.category.REMOTE_PLAYBACK")) {
+                                    c3 = 0;
+                                    break;
+                                }
+                                break;
+                            case 956939050:
+                                if (str.equals("android.media.intent.category.LIVE_AUDIO")) {
+                                    c3 = 1;
+                                    break;
+                                }
+                                break;
+                            case 975975375:
+                                if (str.equals("android.media.intent.category.LIVE_VIDEO")) {
+                                    c3 = 2;
+                                    break;
+                                }
+                                break;
+                        }
+                        switch (c3) {
+                            case 0:
+                                str = "android.media.route.feature.REMOTE_PLAYBACK";
+                                break;
+                            case 1:
+                                str = "android.media.route.feature.LIVE_AUDIO";
+                                break;
+                            case 2:
+                                str = "android.media.route.feature.LIVE_VIDEO";
+                                break;
+                        }
+                        arrayList.add(str);
+                    }
+                    build = new RouteDiscoveryPreference.Builder(arrayList, z2).build();
+                }
+                z60 z60Var = this.I;
+                mediaRouter2.registerRouteCallback(z60Var, mediaRouter2$RouteCallback, build);
+                this.r.registerTransferCallback(z60Var, n77Var);
+                this.r.registerControllerCallback(z60Var, j77Var);
+                return;
+            }
+            po6.j("selector must not be null");
             return;
         }
-        e97 e97Var = w77Var.r;
-        int i3 = w77Var.U.getLayoutParams().height;
-        w77.o(-1, w77Var.U);
-        w77Var.u(w77Var.h());
-        View decorView = w77Var.getWindow().getDecorView();
-        decorView.measure(View.MeasureSpec.makeMeasureSpec(w77Var.getWindow().getAttributes().width, 1073741824), 0);
-        w77.o(i3, w77Var.U);
-        if ((w77Var.O.getDrawable() instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) w77Var.O.getDrawable()).getBitmap()) != null) {
-            i = w77Var.k(bitmap.getWidth(), bitmap.getHeight());
-            ImageView imageView = w77Var.O;
-            if (bitmap.getWidth() >= bitmap.getHeight()) {
-                scaleType = ImageView.ScaleType.FIT_XY;
-            } else {
-                scaleType = ImageView.ScaleType.FIT_CENTER;
-            }
-            imageView.setScaleType(scaleType);
-        } else {
-            i = 0;
-        }
-        int l = w77Var.l(w77Var.h());
-        int size = w77Var.a0.size();
-        if (w77Var.n()) {
-            i2 = DesugarCollections.unmodifiableList(e97Var.v).size() * w77Var.i0;
-        } else {
-            i2 = 0;
-        }
-        if (size > 0) {
-            i2 += w77Var.k0;
-        }
-        int min = Math.min(i2, w77Var.j0);
-        if (!w77Var.y0) {
-            min = 0;
-        }
-        int max = Math.max(i, min) + l;
-        Rect rect = new Rect();
-        decorView.getWindowVisibleDisplayFrame(rect);
-        int height = rect.height() - (w77Var.M.getMeasuredHeight() - w77Var.N.getMeasuredHeight());
-        if (i > 0 && max <= height) {
-            w77Var.O.setVisibility(0);
-            w77.o(i, w77Var.O);
-        } else {
-            if (w77Var.U.getMeasuredHeight() + w77Var.Y.getLayoutParams().height >= w77Var.N.getMeasuredHeight()) {
-                w77Var.O.setVisibility(8);
-            }
-            max = min + l;
-            i = 0;
-        }
-        if (w77Var.h() && max <= height) {
-            w77Var.V.setVisibility(0);
-        } else {
-            w77Var.V.setVisibility(8);
-        }
-        if (w77Var.V.getVisibility() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        w77Var.u(z);
-        if (w77Var.V.getVisibility() == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int l2 = w77Var.l(z2);
-        int max2 = Math.max(i, min) + l2;
-        if (max2 > height) {
-            min -= max2 - height;
-        } else {
-            height = max2;
-        }
-        w77Var.U.clearAnimation();
-        w77Var.Y.clearAnimation();
-        w77Var.N.clearAnimation();
-        LinearLayout linearLayout = w77Var.U;
-        boolean z3 = this.a;
-        if (z3) {
-            w77Var.f(l2, linearLayout);
-            w77Var.f(min, w77Var.Y);
-            w77Var.f(height, w77Var.N);
-        } else {
-            w77.o(l2, linearLayout);
-            w77.o(min, w77Var.Y);
-            w77.o(height, w77Var.N);
-        }
-        w77.o(rect.height(), w77Var.L);
-        List unmodifiableList = DesugarCollections.unmodifiableList(e97Var.v);
-        boolean isEmpty = unmodifiableList.isEmpty();
-        ArrayList arrayList = w77Var.a0;
-        if (isEmpty) {
-            arrayList.clear();
-            w77Var.Z.notifyDataSetChanged();
-        } else if (new HashSet(arrayList).equals(new HashSet(unmodifiableList))) {
-            w77Var.Z.notifyDataSetChanged();
-        } else {
-            if (z3) {
-                OverlayListView overlayListView = w77Var.Y;
-                v77 v77Var = w77Var.Z;
-                hashMap = new HashMap();
-                int firstVisiblePosition = overlayListView.getFirstVisiblePosition();
-                for (int i4 = 0; i4 < overlayListView.getChildCount(); i4++) {
-                    Object item = v77Var.getItem(firstVisiblePosition + i4);
-                    View childAt = overlayListView.getChildAt(i4);
-                    hashMap.put(item, new Rect(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()));
+        this.r.unregisterRouteCallback(mediaRouter2$RouteCallback);
+        this.r.unregisterTransferCallback(n77Var);
+        this.r.unregisterControllerCallback(j77Var);
+    }
+
+    public final MediaRoute2Info o(String str) {
+        if (str != null) {
+            ArrayList arrayList = this.J;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                MediaRoute2Info f = po6.f(obj);
+                if (TextUtils.equals(f.getId(), str)) {
+                    return f;
                 }
-            } else {
-                hashMap = null;
             }
-            if (z3) {
-                Context context = w77Var.s;
-                OverlayListView overlayListView2 = w77Var.Y;
-                v77 v77Var2 = w77Var.Z;
-                hashMap2 = new HashMap();
-                int firstVisiblePosition2 = overlayListView2.getFirstVisiblePosition();
-                for (int i5 = 0; i5 < overlayListView2.getChildCount(); i5++) {
-                    Object item2 = v77Var2.getItem(firstVisiblePosition2 + i5);
-                    View childAt2 = overlayListView2.getChildAt(i5);
-                    Bitmap createBitmap = Bitmap.createBitmap(childAt2.getWidth(), childAt2.getHeight(), Bitmap.Config.ARGB_8888);
-                    childAt2.draw(new Canvas(createBitmap));
-                    hashMap2.put(item2, new BitmapDrawable(context.getResources(), createBitmap));
-                }
-            } else {
-                hashMap2 = null;
+            return null;
+        }
+        return null;
+    }
+
+    public final void q() {
+        ArrayList arrayList = new ArrayList();
+        ArraySet arraySet = new ArraySet();
+        for (MediaRoute2Info mediaRoute2Info : this.r.getRoutes()) {
+            MediaRoute2Info f = po6.f(mediaRoute2Info);
+            if (f != null && !arraySet.contains(f) && !f.isSystemRoute()) {
+                arraySet.add(f);
+                arrayList.add(f);
             }
-            ArrayList arrayList2 = w77Var.a0;
-            HashSet hashSet = new HashSet(unmodifiableList);
-            hashSet.removeAll(arrayList2);
-            w77Var.b0 = hashSet;
-            HashSet hashSet2 = new HashSet(w77Var.a0);
-            hashSet2.removeAll(unmodifiableList);
-            w77Var.c0 = hashSet2;
-            w77Var.a0.addAll(0, w77Var.b0);
-            w77Var.a0.removeAll(w77Var.c0);
-            w77Var.Z.notifyDataSetChanged();
-            if (z3 && w77Var.y0) {
-                if (w77Var.c0.size() + w77Var.b0.size() > 0) {
-                    w77Var.Y.setEnabled(false);
-                    w77Var.Y.requestLayout();
-                    w77Var.z0 = true;
-                    w77Var.Y.getViewTreeObserver().addOnGlobalLayoutListener(new q77(w77Var, hashMap, hashMap2));
+        }
+        if (arrayList.equals(this.J)) {
+            return;
+        }
+        this.J = arrayList;
+        ArrayMap arrayMap = this.K;
+        arrayMap.clear();
+        ArrayList arrayList2 = this.J;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            MediaRoute2Info f2 = po6.f(obj);
+            Bundle extras = f2.getExtras();
+            if (extras != null && extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID") != null) {
+                arrayMap.put(f2.getId(), extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"));
+            } else {
+                Log.w("MR2Provider", "Cannot find the original route Id. route=" + f2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = this.J;
+        int size2 = arrayList4.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList4.get(i3);
+            i3++;
+            MediaRoute2Info f3 = po6.f(obj2);
+            h87 z = y2b.z(f3);
+            if (f3 != null) {
+                arrayList3.add(z);
+            }
+        }
+        ArrayList arrayList5 = new ArrayList();
+        if (!arrayList3.isEmpty()) {
+            int size3 = arrayList3.size();
+            while (i < size3) {
+                Object obj3 = arrayList3.get(i);
+                i++;
+                h87 h87Var = (h87) obj3;
+                if (h87Var != null) {
+                    if (!arrayList5.contains(h87Var)) {
+                        arrayList5.add(h87Var);
+                    } else {
+                        po6.j("route descriptor already added");
+                        return;
+                    }
+                } else {
+                    po6.j("route must not be null");
                     return;
                 }
             }
-            w77Var.b0 = null;
-            w77Var.c0 = null;
         }
+        g(new xw4(arrayList5, true));
+    }
+
+    public final void r(MediaRouter2.RoutingController routingController) {
+        g87 g87Var;
+        int i;
+        k77 k77Var = (k77) this.w.get(routingController);
+        if (k77Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No matching routeController found. routingController=" + routingController);
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No selected routes. This may happen when the selected routes become invalid.routingController=" + routingController);
+            return;
+        }
+        ArrayList i2 = y2b.i(selectedRoutes);
+        int i3 = 0;
+        h87 z = y2b.z(po6.f(selectedRoutes.get(0)));
+        Bundle controlHints = routingController.getControlHints();
+        String string = this.a.getString(2131689663);
+        h87 h87Var = null;
+        if (controlHints != null) {
+            try {
+                String string2 = controlHints.getString("androidx.mediarouter.media.KEY_SESSION_NAME");
+                if (!TextUtils.isEmpty(string2)) {
+                    string = string2;
+                }
+                Bundle bundle = controlHints.getBundle("androidx.mediarouter.media.KEY_GROUP_ROUTE");
+                if (bundle != null) {
+                    h87Var = new h87(bundle);
+                }
+            } catch (Exception e) {
+                Log.w("MR2Provider", "Exception while unparceling control hints.", e);
+            }
+        }
+        if (h87Var == null) {
+            g87Var = new g87(routingController.getId(), string);
+            Bundle bundle2 = g87Var.a;
+            bundle2.putInt("connectionState", 2);
+            bundle2.putInt("playbackType", 1);
+        } else {
+            g87Var = new g87(h87Var);
+        }
+        int volume = routingController.getVolume();
+        Bundle bundle3 = g87Var.a;
+        bundle3.putInt("volume", volume);
+        bundle3.putInt("volumeMax", routingController.getVolumeMax());
+        bundle3.putInt("volumeHandling", routingController.getVolumeHandling());
+        g87Var.c.clear();
+        g87Var.a(z.b());
+        ArrayList arrayList = g87Var.b;
+        arrayList.clear();
+        if (!i2.isEmpty()) {
+            int size = i2.size();
+            while (i3 < size) {
+                Object obj = i2.get(i3);
+                i3++;
+                String str = (String) obj;
+                if (!TextUtils.isEmpty(str)) {
+                    if (!arrayList.contains(str)) {
+                        arrayList.add(str);
+                    }
+                } else {
+                    po6.j("groupMemberId must not be empty");
+                    return;
+                }
+            }
+        }
+        h87 b = g87Var.b();
+        ArrayList i4 = y2b.i(routingController.getSelectableRoutes());
+        ArrayList i5 = y2b.i(routingController.getDeselectableRoutes());
+        xw4 xw4Var = (xw4) this.n;
+        if (xw4Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: providerDescriptor is not set.");
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        List<h87> list = xw4Var.b;
+        if (!list.isEmpty()) {
+            for (h87 h87Var2 : list) {
+                String d = h87Var2.d();
+                if (i2.contains(d)) {
+                    i = 3;
+                } else {
+                    i = 1;
+                }
+                arrayList2.add(new b97(h87Var2, i, i5.contains(d), i4.contains(d), true));
+            }
+        }
+        k77Var.o = b;
+        k77Var.l(b, arrayList2);
+    }
+
+    public final void s(String str) {
+        MediaRoute2Info o = o(str);
+        if (o == null) {
+            Log.w("MR2Provider", "transferTo: Specified route not found. routeId=" + str);
+            return;
+        }
+        this.r.transferTo(o);
     }
 }

@@ -1,61 +1,247 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public final class vq implements OnBackInvokedCallback {
-    public final byte a;
-    public final Object b;
+import android.view.ActionMode;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SearchEvent;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import java.util.ArrayList;
+import java.util.List;
+public final class vq implements Window.Callback {
+    public final Window.Callback a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public final ar e;
 
-    public vq(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vq(ar arVar, Window.Callback callback) {
+        this.e = arVar;
+        if (callback != null) {
+            this.a = callback;
+        } else {
+            po6.j("Window callback may not be null");
+            throw null;
+        }
     }
 
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((cr) obj).s();
-                return;
-            case 1:
-                ((y05) obj).invoke();
-                return;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                Activity activity = photoViewer.H;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).onBackPressed();
-                    return;
-                } else if (photoViewer.W0()) {
-                    photoViewer.C(true, false);
-                    return;
-                } else {
-                    return;
-                }
-            case 3:
-                ((uub) obj).L();
-                return;
-            case 4:
-                nvb nvbVar = (nvb) obj;
-                LaunchActivity launchActivity = LaunchActivity.N1;
-                if (launchActivity != null) {
-                    launchActivity.onBackPressed();
-                    return;
-                } else {
-                    nvbVar.p();
-                    return;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                return;
-            default:
-                ((r5d) obj).run();
-                return;
+    public final void a(Window.Callback callback) {
+        try {
+            this.b = true;
+            callback.onContentChanged();
+        } finally {
+            this.b = false;
         }
+    }
+
+    public final boolean b(int i, Menu menu) {
+        return this.a.onMenuOpened(i, menu);
+    }
+
+    public final void c(int i, Menu menu) {
+        this.a.onPanelClosed(i, menu);
+    }
+
+    public final void d(List list, Menu menu, int i) {
+        w8f.a(this.a, list, menu, i);
+    }
+
+    @Override
+    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
+        return this.a.dispatchGenericMotionEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        boolean z = this.c;
+        Window.Callback callback = this.a;
+        if (z) {
+            return callback.dispatchKeyEvent(keyEvent);
+        }
+        if (!this.e.i(keyEvent) && !callback.dispatchKeyEvent(keyEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean dispatchKeyShortcutEvent(android.view.KeyEvent r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vq.dispatchKeyShortcutEvent(android.view.KeyEvent):boolean");
+    }
+
+    @Override
+    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTrackballEvent(motionEvent);
+    }
+
+    @Override
+    public final void onActionModeFinished(ActionMode actionMode) {
+        this.a.onActionModeFinished(actionMode);
+    }
+
+    @Override
+    public final void onActionModeStarted(ActionMode actionMode) {
+        this.a.onActionModeStarted(actionMode);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        this.a.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onContentChanged() {
+        if (this.b) {
+            this.a.onContentChanged();
+        }
+    }
+
+    @Override
+    public final boolean onCreatePanelMenu(int i, Menu menu) {
+        if (i == 0 && !(menu instanceof hf7)) {
+            return false;
+        }
+        return this.a.onCreatePanelMenu(i, menu);
+    }
+
+    @Override
+    public final View onCreatePanelView(int i) {
+        return this.a.onCreatePanelView(i);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.a.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        return this.a.onMenuItemSelected(i, menuItem);
+    }
+
+    @Override
+    public final boolean onMenuOpened(int i, Menu menu) {
+        a9f p;
+        b(i, menu);
+        if (i == 108 && (p = this.e.p()) != null) {
+            ArrayList arrayList = p.m;
+            if (true != p.l) {
+                p.l = true;
+                if (arrayList.size() > 0) {
+                    arrayList.get(0).getClass();
+                    zwd.f();
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final void onPanelClosed(int i, Menu menu) {
+        if (this.d) {
+            this.a.onPanelClosed(i, menu);
+            return;
+        }
+        c(i, menu);
+        ar arVar = this.e;
+        if (i == 108) {
+            a9f p = arVar.p();
+            if (p != null) {
+                ArrayList arrayList = p.m;
+                if (p.l) {
+                    p.l = false;
+                    if (arrayList.size() > 0) {
+                        arrayList.get(0).getClass();
+                        zwd.f();
+                    }
+                }
+            }
+        } else if (i == 0) {
+            zq o = arVar.o(i);
+            if (o.m) {
+                arVar.h(o, false);
+            }
+        }
+    }
+
+    @Override
+    public final void onPointerCaptureChanged(boolean z) {
+        x8f.a(this.a, z);
+    }
+
+    @Override
+    public final boolean onPreparePanel(int i, View view, Menu menu) {
+        hf7 hf7Var;
+        if (menu instanceof hf7) {
+            hf7Var = (hf7) menu;
+        } else {
+            hf7Var = null;
+        }
+        if (i == 0 && hf7Var == null) {
+            return false;
+        }
+        if (hf7Var != null) {
+            hf7Var.x = true;
+        }
+        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
+        if (hf7Var != null) {
+            hf7Var.x = false;
+        }
+        return onPreparePanel;
+    }
+
+    @Override
+    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
+        hf7 hf7Var = this.e.o(0).h;
+        if (hf7Var != null) {
+            d(list, hf7Var, i);
+        } else {
+            d(list, menu, i);
+        }
+    }
+
+    @Override
+    public final boolean onSearchRequested(SearchEvent searchEvent) {
+        return v8f.a(this.a, searchEvent);
+    }
+
+    @Override
+    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
+        this.a.onWindowAttributesChanged(layoutParams);
+    }
+
+    @Override
+    public final void onWindowFocusChanged(boolean z) {
+        this.a.onWindowFocusChanged(z);
+    }
+
+    @Override
+    public final android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vq.onWindowStartingActionMode(android.view.ActionMode$Callback, int):android.view.ActionMode");
+    }
+
+    @Override
+    public final boolean onSearchRequested() {
+        return this.a.onSearchRequested();
+    }
+
+    @Override
+    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
+        return null;
     }
 }

@@ -20,25 +20,25 @@ public final class n7 extends EditTextBoldCursor {
     public n7(Context context) {
         super(context);
         this.Q1 = (byte) 12;
-        this.R1 = new z63((byte) 13);
+        this.R1 = new t63((byte) 13);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         switch (this.Q1) {
             case 12:
-                z63 z63Var = (z63) this.R1;
+                t63 t63Var = (t63) this.R1;
                 if (length() == 0) {
                     super.onDraw(canvas);
                     return;
                 }
                 canvas.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
                 super.onDraw(canvas);
-                RectF rectF = cn.P;
-                rectF.set(getScrollX(), 0.0f, cn.M(12.0f) + getScrollX(), getHeight());
-                z63Var.l(canvas, rectF, 0, 1.0f);
-                rectF.set((getWidth() + getScrollX()) - cn.M(12.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-                z63Var.l(canvas, rectF, 2, 1.0f);
+                RectF rectF = an.P;
+                rectF.set(getScrollX(), 0.0f, an.M(12.0f) + getScrollX(), getHeight());
+                t63Var.l(canvas, rectF, 0, 1.0f);
+                rectF.set((getWidth() + getScrollX()) - an.M(12.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                t63Var.l(canvas, rectF, 2, 1.0f);
                 canvas.restore();
                 return;
             default:
@@ -56,19 +56,19 @@ public final class n7 extends EditTextBoldCursor {
             case 2:
                 super.onFocusChanged(z, i, rect);
                 if (!z) {
-                    cn.x1(((u34) obj).e);
+                    an.x1(((r34) obj).e);
                     return;
                 }
                 return;
             case 5:
                 super.onFocusChanged(z, i, rect);
-                ca8 ca8Var = (ca8) obj;
+                va8 va8Var = (va8) obj;
                 if (!z && !isFocused()) {
                     f = 0.0f;
                 } else {
                     f = 1.0f;
                 }
-                ca8Var.b(f, f, true);
+                va8Var.b(f, f, true);
                 return;
             default:
                 super.onFocusChanged(z, i, rect);
@@ -83,11 +83,11 @@ public final class n7 extends EditTextBoldCursor {
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 StringBuilder sb = new StringBuilder();
                 sb.append((CharSequence) getText());
-                xd2 xd2Var = (xd2) this.R1;
-                rd2 rd2Var = xd2Var.h;
-                if (rd2Var != null && rd2Var.getTextView() != null && !TextUtils.isEmpty(xd2Var.h.getTextView().getText())) {
+                qd2 qd2Var = (qd2) this.R1;
+                ld2 ld2Var = qd2Var.h;
+                if (ld2Var != null && ld2Var.getTextView() != null && !TextUtils.isEmpty(qd2Var.h.getTextView().getText())) {
                     sb.append("\n");
-                    sb.append(xd2Var.h.getTextView().getText());
+                    sb.append(qd2Var.h.getTextView().getText());
                 }
                 accessibilityNodeInfo.setText(sb);
                 return;
@@ -106,12 +106,12 @@ public final class n7 extends EditTextBoldCursor {
                 t7 t7Var = (t7) obj;
                 if (i == 67 && t7Var.e.length() == 0 && ((t7Var.h.getVisibility() == 0 && t7Var.h.length() > 0) || t7Var.s())) {
                     if (t7Var.s()) {
-                        lq4 lq4Var = (lq4) y50.g(1, t7Var.k0);
+                        eq4 eq4Var = (eq4) w50.g(1, t7Var.k0);
                         p7 p7Var = t7Var.L;
                         if (p7Var != null) {
-                            p7Var.j(lq4Var);
+                            p7Var.j(eq4Var);
                         }
-                        t7Var.J(lq4Var);
+                        t7Var.J(eq4Var);
                         return true;
                     }
                     t7Var.s.callOnClick();
@@ -119,27 +119,27 @@ public final class n7 extends EditTextBoldCursor {
                 }
                 return super.onKeyDown(i, keyEvent);
             case 3:
-                mz4 mz4Var = (mz4) obj;
-                if (i == 67 && mz4Var.r.length() == 0 && mz4Var.e()) {
-                    if (!mz4Var.e()) {
+                iz4 iz4Var = (iz4) obj;
+                if (i == 67 && iz4Var.r.length() == 0 && iz4Var.e()) {
+                    if (!iz4Var.e()) {
                         return true;
                     }
-                    lq4 lq4Var2 = (lq4) y50.g(1, mz4Var.K);
-                    lz4 lz4Var = mz4Var.M;
-                    if (lz4Var != null) {
-                        ((ip3) lz4Var).a(lq4Var2);
+                    eq4 eq4Var2 = (eq4) w50.g(1, iz4Var.K);
+                    hz4 hz4Var = iz4Var.M;
+                    if (hz4Var != null) {
+                        ((dp3) hz4Var).a(eq4Var2);
                     }
-                    mz4Var.g(lq4Var2);
+                    iz4Var.g(eq4Var2);
                     return true;
                 }
                 return super.onKeyDown(i, keyEvent);
             case 7:
-                v3b v3bVar = (v3b) obj;
-                if (i == 67 && length() == 0 && v3bVar.L()) {
-                    v3bVar.W();
+                n4b n4bVar = (n4b) obj;
+                if (i == 67 && length() == 0 && n4bVar.K()) {
+                    n4bVar.W();
                     return true;
-                } else if (i == 67 && length() == 0 && v3bVar.Q()) {
-                    v3bVar.v();
+                } else if (i == 67 && length() == 0 && n4bVar.Q()) {
+                    n4bVar.v();
                     return true;
                 } else {
                     return super.onKeyDown(i, keyEvent);
@@ -154,7 +154,7 @@ public final class n7 extends EditTextBoldCursor {
         switch (this.Q1) {
             case 0:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(cn.M(3.0f) + Math.max(View.MeasureSpec.getSize(i), getMeasuredWidth()), getMeasuredHeight());
+                setMeasuredDimension(an.M(3.0f) + Math.max(View.MeasureSpec.getSize(i), getMeasuredWidth()), getMeasuredHeight());
                 return;
             case 3:
                 super.onMeasure(i, i2);
@@ -172,11 +172,11 @@ public final class n7 extends EditTextBoldCursor {
         switch (this.Q1) {
             case 11:
                 super.onTextChanged(charSequence, i, i2, i3);
-                i02 i02Var = ((dad) this.R1).b;
-                if (i02Var != null) {
-                    ChatActivityEnterView chatActivityEnterView = i02Var.a;
+                d02 d02Var = ((uue) this.R1).b;
+                if (d02Var != null) {
+                    ChatActivityEnterView chatActivityEnterView = d02Var.a;
                     float f = ChatActivityEnterView.s9;
-                    chatActivityEnterView.T2();
+                    chatActivityEnterView.S2();
                     return;
                 }
                 return;
@@ -191,8 +191,8 @@ public final class n7 extends EditTextBoldCursor {
         switch (this.Q1) {
             case 4:
                 if (i == 16908322 || i == 16908337) {
-                    ((ct6) this.R1).H = true;
-                    postDelayed(new vs3(this, (byte) 27), 1000L);
+                    ((ys6) this.R1).H = true;
+                    postDelayed(new xt3(this, (byte) 26), 1000L);
                 }
                 return super.onTextContextMenuItem(i);
             default:
@@ -207,55 +207,55 @@ public final class n7 extends EditTextBoldCursor {
         switch (b) {
             case 0:
                 boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (motionEvent.getAction() == 1 && !cn.I3(this)) {
+                if (motionEvent.getAction() == 1 && !an.J3(this)) {
                     clearFocus();
                     requestFocus();
                 }
                 return onTouchEvent;
             case 2:
-                n7 n7Var = ((u34) obj).e;
+                n7 n7Var = ((r34) obj).e;
                 if (!n7Var.isEnabled()) {
                     return super.onTouchEvent(motionEvent);
                 }
                 if (motionEvent.getAction() == 0) {
                     n7Var.requestFocus();
-                    cn.I3(n7Var);
+                    an.J3(n7Var);
                 }
                 return super.onTouchEvent(motionEvent);
             case 6:
-                nka nkaVar = (nka) obj;
-                hp5 hp5Var = nkaVar.f;
-                if (hp5Var != null) {
-                    hp5Var.a();
-                    nkaVar.f = null;
+                gla glaVar = (gla) obj;
+                cp5 cp5Var = glaVar.f;
+                if (cp5Var != null) {
+                    cp5Var.a();
+                    glaVar.f = null;
                 }
-                if (motionEvent.getAction() == 0 && !cn.I3(this)) {
-                    nkaVar.fullScroll(130);
+                if (motionEvent.getAction() == 0 && !an.J3(this)) {
+                    glaVar.fullScroll(130);
                     clearFocus();
                     requestFocus();
                 }
                 return super.onTouchEvent(motionEvent);
             case 8:
-                vsb vsbVar = (vsb) obj;
-                hp5 hp5Var2 = vsbVar.f;
-                if (hp5Var2 != null) {
-                    hp5Var2.a();
-                    vsbVar.f = null;
+                mtb mtbVar = (mtb) obj;
+                cp5 cp5Var2 = mtbVar.f;
+                if (cp5Var2 != null) {
+                    cp5Var2.a();
+                    mtbVar.f = null;
                 }
-                if (motionEvent.getAction() == 0 && !cn.I3(this)) {
-                    vsbVar.fullScroll(130);
+                if (motionEvent.getAction() == 0 && !an.J3(this)) {
+                    mtbVar.fullScroll(130);
                     clearFocus();
                     requestFocus();
                 }
                 return super.onTouchEvent(motionEvent);
             case 9:
                 UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
-                hp5 hp5Var3 = usersSelectActivity.U;
-                if (hp5Var3 != null) {
-                    hp5Var3.a();
+                cp5 cp5Var3 = usersSelectActivity.U;
+                if (cp5Var3 != null) {
+                    cp5Var3.a();
                     usersSelectActivity.U = null;
                 }
-                if (motionEvent.getAction() == 0 && !cn.I3(this)) {
+                if (motionEvent.getAction() == 0 && !an.J3(this)) {
                     clearFocus();
                     requestFocus();
                 }
@@ -270,9 +270,9 @@ public final class n7 extends EditTextBoldCursor {
         switch (this.Q1) {
             case 10:
                 Layout layout = getLayout();
-                j9d j9dVar = ((u9d) this.R1).R;
-                if (i2 != 0 && layout != null && j9dVar != null) {
-                    float maxTextHeight = j9dVar.getMaxTextHeight();
+                bue bueVar = ((lue) this.R1).R;
+                if (i2 != 0 && layout != null && bueVar != null) {
+                    float maxTextHeight = bueVar.getMaxTextHeight();
                     if (maxTextHeight > 0.0f && layout.getHeight() <= maxTextHeight + 1.0f) {
                         i2 = 0;
                     }

@@ -1,85 +1,177 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class dh7 {
-    public static final char[] a;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class dh7 implements krd {
+    public final TextPaint a = new TextPaint();
+    public final TextPaint b = new TextPaint();
+    public final TextPaint c = new TextPaint();
+    public final era d = new era();
+    public final kd8 e;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
+    public dh7(kd8 kd8Var) {
+        this.e = kd8Var;
+        for (int i : g19.G(3)) {
+            this.d.i(i).c.a(-16777216);
         }
+        this.a.setTextSize(an.M(Math.max(16, pxa.S0) - 2));
+        this.b.setTextSize(an.M(Math.max(16, pxa.S0) - 2));
+        this.c.setTextSize(an.M(15.0f));
+        this.c.setTypeface(an.o());
     }
 
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
+    @Override
+    public final boolean a() {
+        return this.e.G0;
+    }
+
+    @Override
+    public final ColorFilter b() {
+        return ord.p3;
+    }
+
+    @Override
+    public final Paint c(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
                 }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                o81 o81Var = o81.c;
-                sb.append(cof.a(new o81(((String) obj).getBytes(i46.a))));
-                sb.append('\"');
-            } else if (obj instanceof o81) {
-                sb.append(": \"");
-                sb.append(cof.a((o81) obj));
-                sb.append('\"');
-            } else if (obj instanceof f45) {
-                sb.append(" {");
-                c((f45) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 2;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                return this.b;
+            case 1:
+                return this.c;
+            case 2:
+                return this.a;
+            default:
+                return ord.W0(str);
         }
     }
 
-    public static void c(defpackage.f45 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dh7.c(f45, java.lang.StringBuilder, int):void");
+    @Override
+    public final era d() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean e() {
+        return pxa.B0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final boolean g() {
+        return false;
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        kd8 kd8Var = this.e;
+        dh7 dh7Var = kd8Var.I0;
+        if (str.equals("drawableMsgIn")) {
+            vg7 vg7Var = kd8Var.J0;
+            if (vg7Var == null) {
+                vg7 vg7Var2 = new vg7(0, false, false, dh7Var);
+                kd8Var.J0 = vg7Var2;
+                return vg7Var2;
+            }
+            return vg7Var;
+        } else if (str.equals("drawableMsgInSelected")) {
+            vg7 vg7Var3 = kd8Var.K0;
+            if (vg7Var3 == null) {
+                vg7 vg7Var4 = new vg7(0, false, true, dh7Var);
+                kd8Var.K0 = vg7Var4;
+                return vg7Var4;
+            }
+            return vg7Var3;
+        } else if (str.equals("drawableMsgOut")) {
+            vg7 vg7Var5 = kd8Var.L0;
+            if (vg7Var5 == null) {
+                vg7 vg7Var6 = new vg7(0, true, false, dh7Var);
+                kd8Var.L0 = vg7Var6;
+                return vg7Var6;
+            }
+            return vg7Var5;
+        } else if (str.equals("drawableMsgOutSelected")) {
+            vg7 vg7Var7 = kd8Var.M0;
+            if (vg7Var7 == null) {
+                vg7 vg7Var8 = new vg7(0, true, true, dh7Var);
+                kd8Var.M0 = vg7Var8;
+                return vg7Var8;
+            }
+            return vg7Var7;
+        } else if (str.equals("drawableMsgInMedia")) {
+            vg7 vg7Var9 = kd8Var.N0;
+            if (vg7Var9 == null) {
+                vg7Var9 = new vg7(1, false, false, dh7Var);
+                kd8Var.N0 = vg7Var9;
+            }
+            vg7Var9.invalidateSelf();
+            return kd8Var.N0;
+        } else if (str.equals("drawableMsgInMediaSelected")) {
+            vg7 vg7Var10 = kd8Var.O0;
+            if (vg7Var10 == null) {
+                vg7 vg7Var11 = new vg7(1, false, true, dh7Var);
+                kd8Var.O0 = vg7Var11;
+                return vg7Var11;
+            }
+            return vg7Var10;
+        } else if (str.equals("drawableMsgOutMedia")) {
+            vg7 vg7Var12 = kd8Var.P0;
+            if (vg7Var12 == null) {
+                vg7 vg7Var13 = new vg7(1, true, false, dh7Var);
+                kd8Var.P0 = vg7Var13;
+                return vg7Var13;
+            }
+            return vg7Var12;
+        } else if (str.equals("drawableMsgOutMediaSelected")) {
+            vg7 vg7Var14 = kd8Var.Q0;
+            if (vg7Var14 == null) {
+                vg7 vg7Var15 = new vg7(1, true, true, dh7Var);
+                kd8Var.Q0 = vg7Var15;
+                return vg7Var15;
+            }
+            return vg7Var14;
+        } else {
+            return ord.R0(str);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        return this.e.H0.get(i, ord.v0(null, i, false));
+    }
+
+    @Override
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final void i(int i, int i2) {
     }
 }

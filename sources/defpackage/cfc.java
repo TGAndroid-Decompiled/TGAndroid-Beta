@@ -1,15 +1,27 @@
 package defpackage;
-public enum cfc extends hgc {
-    public cfc() {
-        super("BogusComment", 42);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.tl.TL_stars;
+public final class cfc extends x9c {
+    public long gift_id;
+    public TL_stars.StarGiftAuctionState state;
+
+    @Override
+    public final String getName() {
+        return "updateStarGiftAuctionState";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        mn1Var.q();
-        hdc hdcVar = new hdc();
-        hdcVar.e.append(mn1Var.f('>'));
-        rdcVar.g(hdcVar);
-        rdcVar.a(hgc.a);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.gift_id = inputSerializedData.readInt64(z);
+        this.state = TL_stars.StarGiftAuctionState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1222788802);
+        outputSerializedData.writeInt64(this.gift_id);
+        this.state.serializeToStream(outputSerializedData);
     }
 }

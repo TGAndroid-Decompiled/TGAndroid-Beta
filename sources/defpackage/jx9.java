@@ -1,112 +1,71 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class jx9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class jx9 implements Runnable {
+    public final byte a;
+    public final ey9 b;
+    public final jn0 c;
 
-    public jx9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(d7c.I.o());
+    public jx9(ey9 ey9Var, jn0 jn0Var, byte b) {
+        this.a = b;
+        this.b = ey9Var;
+        this.c = jn0Var;
     }
 
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = cn.M(12.0f);
-        float M2 = cn.M(4.0f);
-        if (z) {
-            f = 0.3f;
-        } else {
-            f = 0.1f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jn0 jn0Var = this.c;
+        ey9 ey9Var = this.b;
+        switch (b) {
+            case 0:
+                View L1 = ey9Var.T.L1(jn0Var);
+                boolean z = L1 instanceof l0a;
+                uz9 uz9Var = ey9Var.T;
+                if (z) {
+                    ((l0a) L1).h(jn0Var, uz9Var.getMapDelegate());
+                    return;
+                } else {
+                    uz9Var.j3.O(false);
+                    return;
+                }
+            case 1:
+                uz9 uz9Var2 = ey9Var.T;
+                ArrayList arrayList = uz9.D4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                uz9Var2.g5(this.c, pageblockpullquote, 0, 0, false, false);
+                return;
+            case 2:
+                ey9Var.T.h5(jn0Var, new TL_iv.pageBlockPreformatted());
+                return;
+            case 3:
+                ey9Var.T.h5(jn0Var, new TL_iv.pageBlockFooter());
+                return;
+            case 4:
+                ey9Var.T.h5(jn0Var, new TL_iv.pageBlockParagraph());
+                return;
+            case 5:
+                uz9 uz9Var3 = ey9Var.T;
+                ArrayList arrayList2 = uz9.D4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                uz9Var3.g5(this.c, pageblockblockquote, 0, 0, false, false);
+                return;
+            case 6:
+                ey9Var.T.i5(jn0Var, 0);
+                return;
+            case 7:
+                ey9Var.T.i5(jn0Var, 1);
+                return;
+            case 8:
+                ey9Var.T.i5(jn0Var, 2);
+                return;
+            default:
+                ey9Var.T.i5(jn0Var, 3);
+                return;
         }
-        this.b.setShadowLayer(M, 0.0f, M2, d7c.q1(f, -16777216));
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx9.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
     }
 }

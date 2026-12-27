@@ -1,51 +1,94 @@
 package defpackage;
 
+import android.os.SystemClock;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class en extends FrameLayout {
-    public boolean a;
-    public int b;
-    public kp c;
-    public kp d;
+public final class en {
+    public final View a;
+    public final Runnable b;
+    public int c;
+    public int d;
+    public boolean e;
+    public final short f;
+    public final d93 g;
+    public boolean h;
+    public long i;
+    public int j;
 
-    public kp getSubtitleTextView() {
-        return this.d;
+    public en(View view, long j, d93 d93Var) {
+        this.f = (short) 200;
+        d93 d93Var2 = d93.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = d93Var;
+        this.e = true;
     }
 
-    public kp getTitle() {
+    public final int a(int i, boolean z) {
+        long j = this.f;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!z && j > 0 && !this.e) {
+            if (this.d != i) {
+                this.h = true;
+                this.d = i;
+                this.j = this.c;
+                this.i = elapsedRealtime;
+            }
+        } else {
+            this.d = i;
+            this.c = i;
+            this.h = false;
+            this.e = false;
+        }
+        if (this.h) {
+            float a = x0h.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
+            if (elapsedRealtime - this.i >= 0) {
+                int i2 = this.j;
+                int i3 = this.d;
+                d93 d93Var = this.g;
+                if (d93Var == null) {
+                    this.c = gr2.f(a, i2, i3);
+                } else {
+                    this.c = gr2.f(d93Var.getInterpolation(a), i2, i3);
+                }
+            }
+            if (a >= 1.0f) {
+                this.h = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            }
+        }
         return this.c;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        kp kpVar = this.d;
-        kp kpVar2 = this.c;
-        int E = k09.E(42.0f, a.getCurrentActionBarHeight(), 2);
-        if (this.a) {
-            i5 = cn.m;
-        } else {
-            i5 = 0;
-        }
-        int i6 = E + i5;
-        int i7 = this.b;
-        if (kpVar.getVisibility() != 8) {
-            kpVar2.layout(i7, (cn.M(1.0f) + i6) - kpVar2.getPaddingTop(), kpVar2.getMeasuredWidth() + i7, kpVar2.getPaddingBottom() + ((cn.M(1.3f) + (kpVar2.getTextHeight() + i6)) - kpVar2.getPaddingTop()));
-        } else {
-            kpVar2.layout(i7, (cn.M(11.0f) + i6) - kpVar2.getPaddingTop(), kpVar2.getMeasuredWidth() + i7, kpVar2.getPaddingBottom() + ((cn.M(11.0f) + (kpVar2.getTextHeight() + i6)) - kpVar2.getPaddingTop()));
-        }
-        kpVar.layout(i7, cn.M(20.0f) + i6, kpVar.getMeasuredWidth() + i7, cn.M(24.0f) + kpVar.getTextHeight() + i6);
+    public en(View view) {
+        this.f = (short) 200;
+        this.g = d93.f;
+        this.a = view;
+        this.e = true;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        kp kpVar = this.c;
-        int paddingRight = kpVar.getPaddingRight() + size;
-        int M = paddingRight - cn.M(16.0f);
-        kpVar.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(kpVar.getPaddingRight() + cn.M(32.0f), Integer.MIN_VALUE));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(cn.M(20.0f), Integer.MIN_VALUE));
-        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
+    public en(View view, long j, d93 d93Var, int i) {
+        this.f = (short) 200;
+        d93 d93Var2 = d93.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = d93Var;
+        this.e = true;
+    }
+
+    public en(Runnable runnable, long j, d93 d93Var) {
+        this.f = (short) 200;
+        d93 d93Var2 = d93.f;
+        this.b = runnable;
+        this.f = (int) j;
+        this.g = d93Var;
+        this.e = true;
     }
 }

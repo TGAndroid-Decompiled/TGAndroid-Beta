@@ -1,20 +1,30 @@
 package defpackage;
-public enum tbf implements iyd {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
 
-    tbf(int i) {
-        this.a = i;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class tbf extends Binder implements IInterface {
+    public tbf(String str) {
+        attachInterface(this, str);
+    }
+
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        }
+        return a(i, parcel, parcel2, i2);
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final IBinder asBinder() {
+        return this;
     }
 }

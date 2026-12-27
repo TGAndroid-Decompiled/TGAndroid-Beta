@@ -2,158 +2,115 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.Iterator;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public abstract class mt0 extends LinearLayout implements n16, nr9 {
-    public final z6c a;
-    public final FrameLayout b;
-    public TLRPC.TL_replyKeyboardMarkup c;
-    public jt0 d;
-    public int e;
-    public boolean f;
+public final class mt0 extends Drawable implements o00 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public final Drawable f;
     public int h;
-    public final ArrayList n;
-    public final ScrollView r;
-    public int s;
-    public final GradientDrawable w;
-    public int x;
-    public final or9 y;
 
-    public mt0(Context context, z6c z6cVar) {
-        super(context);
-        this.n = new ArrayList();
-        this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new or9(this, k93.h, 320L);
-        this.a = z6cVar;
-        setOrientation(1);
-        ScrollView scrollView = new ScrollView(context);
-        this.r = scrollView;
-        scrollView.setClipToPadding(false);
-        addView(scrollView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        scrollView.addView(frameLayout);
-        d();
+    public mt0(Context context, TLRPC.User user, TLRPC.User user2) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.d = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(null);
+        this.e = imageReceiver2;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(an.M(2.0f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-1);
+        Drawable mutate = context.getResources().getDrawable(2131231135).mutate();
+        this.f = mutate;
+        int v0 = ord.v0(null, ord.F5, false);
+        this.h = v0;
+        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+        je0 je0Var = new je0((krd) null);
+        je0Var.q(user);
+        imageReceiver.T(user, je0Var, null);
+        imageReceiver.p0(an.M(25.0f));
+        je0 je0Var2 = new je0((krd) null);
+        je0Var2.q(user2);
+        imageReceiver2.T(user2, je0Var2, null);
+        imageReceiver2.p0(an.M(25.0f));
     }
 
     @Override
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
-        }
-        this.s = i;
-        ScrollView scrollView = this.r;
-        if (scrollView.getPaddingBottom() != i) {
-            scrollView.setPadding(0, 0, 0, i);
-        }
-        invalidate();
-    }
-
-    public final void d() {
-        cn.y3(this.r, d7c.u0(d7c.tf, this.a));
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((kt0) arrayList.get(i)).a();
-                i++;
-            } else {
-                invalidate();
-                return;
-            }
-        }
+    public final void a(tj9 tj9Var) {
+        this.e.o0(tj9Var);
+        this.d.o0(tj9Var);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float T0 = cn.T0(this.s);
-        if (T0 > 0.0f) {
-            int q1 = d7c.q1(T0, d7c.u0(d7c.tf, this.a));
-            int i = this.x;
-            GradientDrawable gradientDrawable = this.w;
-            if (i != q1) {
-                gradientDrawable.setColors(new int[]{q1, d7c.q1(0.66f, q1), mr2.p(q1, 0)});
-                this.x = q1;
-            }
-            gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
-            gradientDrawable.draw(canvas);
-        }
+    public final void b(ImageReceiver imageReceiver) {
+        this.d.J();
+        this.e.J();
     }
 
     @Override
-    public final void e(or9 or9Var) {
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            ck6 ck6Var = (ck6) it.next();
-            float c = ck6Var.c();
-            Object obj = ck6Var.a;
-            float V1 = cn.V1(0.7f, 1.0f, c);
-            ((lt0) obj).setAlpha(c);
-            ((lt0) obj).setScaleX(V1);
-            ((lt0) obj).setScaleY(V1);
-        }
-    }
-
-    public int getKeyboardHeight() {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup = this.c;
-        if (tL_replyKeyboardMarkup == null) {
-            return 0;
-        }
-        if (this.f) {
-            return this.e;
-        }
-        int M = cn.M(this.h) * tL_replyKeyboardMarkup.rows.size();
-        return hd9.x(4.0f, this.c.rows.size() - 1, cn.M(16.0f) + M);
-    }
-
-    public void setButtons(org.telegram.tgnet.TLRPC.TL_replyKeyboardMarkup r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mt0.setButtons(org.telegram.tgnet.TLRPC$TL_replyKeyboardMarkup):void");
-    }
-
-    public void setDelegate(jt0 jt0Var) {
-        this.d = jt0Var;
-    }
-
-    public void setPanelHeight(int i) {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup;
-        int max;
-        this.e = i;
-        if (this.f && (tL_replyKeyboardMarkup = this.c) != null && !tL_replyKeyboardMarkup.rows.isEmpty()) {
-            if (!this.f) {
-                max = 44;
-            } else {
-                max = (int) Math.max(44.0f, (((this.e - cn.M(16.0f)) - (cn.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / cn.p);
-            }
-            this.h = max;
-            int M = cn.M(max);
-            Iterator it = this.y.iterator();
-            while (it.hasNext()) {
-                ck6 ck6Var = (ck6) it.next();
-                int childCount = ((lt0) ck6Var.a).getChildCount();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = ((lt0) ck6Var.a).getChildAt(i2);
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                    if (layoutParams.height != M) {
-                        layoutParams.height = M;
-                        childAt.setLayoutParams(layoutParams);
-                    }
-                }
-            }
-        }
+    public final void c(ImageReceiver imageReceiver) {
+        this.d.H();
+        this.e.H();
     }
 
     @Override
-    public final void c() {
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int i = ord.F5;
+        int v0 = ord.v0(null, i, false);
+        Paint paint = this.b;
+        paint.setColor(v0);
+        float M = an.M(136.0f) / 2.0f;
+        ImageReceiver imageReceiver = this.d;
+        imageReceiver.h0(bounds.centerX() - M, bounds.centerY() - an.M(25.0f), an.M(50.0f), an.M(50.0f));
+        imageReceiver.g(canvas);
+        float centerX = (bounds.centerX() - M) + an.M(41.0f);
+        float M2 = an.M(16.0f) + bounds.centerY();
+        canvas.drawCircle(centerX, M2, an.M(14.0f), paint);
+        canvas.drawCircle(centerX, M2, an.M(12.0f), this.c);
+        int v02 = ord.v0(null, i, false);
+        int i2 = this.h;
+        Drawable drawable = this.f;
+        if (v02 != i2) {
+            this.h = v02;
+            drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+        }
+        drawable.setBounds((int) (centerX - an.M(9.0f)), (int) (M2 - an.M(9.0f)), (int) (centerX + an.M(9.0f)), (int) (M2 + an.M(9.0f)));
+        drawable.draw(canvas);
+        int centerX2 = bounds.centerX();
+        Paint paint2 = this.a;
+        canvas.drawLine(bounds.centerX() - an.M(3.33f), bounds.centerY() - an.M(7.0f), an.M(3.33f) + centerX2, bounds.centerY(), paint2);
+        canvas.drawLine(bounds.centerX() - an.M(3.33f), an.M(7.0f) + bounds.centerY(), an.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
+        ImageReceiver imageReceiver2 = this.e;
+        imageReceiver2.h0((bounds.centerX() + M) - an.M(50.0f), bounds.centerY() - an.M(25.0f), an.M(50.0f), an.M(50.0f));
+        imageReceiver2.g(canvas);
     }
 
     @Override
-    public final void b(float f) {
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

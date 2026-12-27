@@ -1,20 +1,26 @@
 package defpackage;
-public final class ed3 extends w13 {
-    public rd3 a;
-    public ix7 b;
-    public Object c;
-    public final rd3 d;
-    public int e;
+public final class ed3 extends b0c implements w05 {
+    public Throwable a;
+    public byte b;
+    public final ld3 c;
 
-    public ed3(rd3 rd3Var, w13 w13Var) {
-        super(w13Var);
-        this.d = rd3Var;
+    public ed3(ld3 ld3Var, p13 p13Var) {
+        super(1, p13Var);
+        this.c = ld3Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.b(this);
+    public final p13 create(p13 p13Var) {
+        return new ed3(this.c, p13Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        return ((ed3) create((p13) obj)).invokeSuspend(rde.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

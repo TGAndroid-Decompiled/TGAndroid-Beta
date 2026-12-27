@@ -1,61 +1,29 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class slc {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final hlc b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class slc extends rlc {
+    public TLRPC.TL_chatInviteExported invite;
+    public ArrayList<TLRPC.User> users;
 
-    static {
-        String str = swc.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    @Override
+    public final String getName() {
+        return "messages.exportedChatInvite";
     }
 
-    public slc(hlc hlcVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = hlcVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        tjf.f(z2);
-        this.b = hlcVar;
-        if (z && i2 > 1) {
-            z3 = true;
-        }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.invite = TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && slc.class == obj.getClass()) {
-                slc slcVar = (slc) obj;
-                if (this.c == slcVar.c && this.b.equals(slcVar.b) && Arrays.equals(this.d, slcVar.d) && Arrays.equals(this.e, slcVar.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(410107472);
+        this.invite.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

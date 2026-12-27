@@ -8,6 +8,6 @@ public final class vy extends TL_iv.PageBlock {
     public TL_iv.PageBlock d;
     public TL_iv.RichText e;
     public String f;
-    public ay i;
+    public yx i;
     public int j = Integer.MAX_VALUE;
 }

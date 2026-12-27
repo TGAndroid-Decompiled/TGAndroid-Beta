@@ -1,17 +1,6 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
-public final class wa5 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-
-    public wa5(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-    }
+import android.graphics.Canvas;
+public interface wa5 {
+    void h(float f, float f2, float f3, float f4, Canvas canvas);
 }

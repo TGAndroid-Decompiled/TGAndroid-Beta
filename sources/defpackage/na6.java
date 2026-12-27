@@ -1,6 +1,3 @@
 package defpackage;
-
-import android.view.KeyEvent;
-public interface na6 {
-    boolean i(KeyEvent keyEvent);
+public final class na6 extends Exception {
 }

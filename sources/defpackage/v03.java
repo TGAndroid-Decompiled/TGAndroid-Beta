@@ -1,36 +1,29 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public final class v03 implements w03 {
-    public final ContentInfo a;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class v03 implements Runnable {
+    public final byte a;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
 
-    public v03(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
+    public v03(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
     }
 
     @Override
-    public final int a() {
-        return this.a.getFlags();
-    }
-
-    @Override
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override
-    public final int f() {
-        return this.a.getSource();
-    }
-
-    public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+    public final void run() {
+        byte b = this.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                return;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                    return;
+                }
+                return;
+        }
     }
 }

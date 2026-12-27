@@ -1,44 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.RectF;
+import java.util.function.IntSupplier;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class w69 extends ProfileStoriesView {
-    public final Context x0;
-    public final ProfileActivity y0;
+public final class w69 implements IntSupplier {
+    public final byte a;
+    public final a38 b;
 
-    public w69(ProfileActivity profileActivity, Context context, int i, long j, boolean z, ff6 ff6Var, t69 t69Var, z6c z6cVar, Context context2) {
-        super(context, i, j, z, ff6Var, t69Var, z6cVar);
-        this.y0 = profileActivity;
-        this.x0 = context2;
+    public w69(a38 a38Var, byte b) {
+        this.a = b;
+        this.b = a38Var;
     }
 
     @Override
-    public final void e(dv8 dv8Var) {
-        TL_stories.PeerStories peerStories;
-        TL_stories.PeerStories peerStories2;
-        ProfileActivity profileActivity = this.y0;
-        long a = profileActivity.a();
-        uob S1 = profileActivity.getMessagesController().S1();
-        boolean J = S1.J(a);
-        Context context = this.x0;
-        if (!J && !S1.L(a) && !S1.P(a)) {
-            TLRPC.UserFull userFull = profileActivity.z2;
-            if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.h1 != profileActivity.getUserConfig().n) {
-                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.z2.stories, dv8Var);
-                return;
-            }
-            TLRPC.ChatFull chatFull = profileActivity.y2;
-            if (chatFull != null && (peerStories = chatFull.stories) != null && !peerStories.stories.isEmpty()) {
-                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.y2.stories, dv8Var);
-                return;
-            } else {
-                profileActivity.g2();
-                return;
-            }
+    public final int getAsInt() {
+        byte b = this.a;
+        a38 a38Var = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                p99 p99Var = ((ProfileActivity) a38Var).g1;
+                if (p99Var != null && p99Var.c) {
+                    return p99Var.f;
+                }
+                return 0;
+            default:
+                return gr2.f(((y8a) a38Var).X, -1290001879, 1375731712);
         }
-        profileActivity.getOrCreateStoryViewer().H(context, a, dv8Var);
     }
 }

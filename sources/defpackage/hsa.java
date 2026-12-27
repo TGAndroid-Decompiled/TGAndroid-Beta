@@ -1,64 +1,63 @@
 package defpackage;
 
-import android.media.session.MediaSession;
 import android.os.Bundle;
-import android.text.TextUtils;
 import j$.util.Objects;
 public final class hsa {
+    public static final String d;
+    public static final String e;
     public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
     public final int a;
     public final String b;
-    public final nc7 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+    public final Bundle c;
 
     static {
-        String str = swc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+        String str = ghe.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    public hsa(int i2, String str, nc7 nc7Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
-        this.a = i2;
+    public hsa(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        i4h.f(z);
+        this.a = i;
         this.b = str;
-        this.c = nc7Var;
-        this.d = bundle;
-        this.e = token;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof hsa) {
-            hsa hsaVar = (hsa) obj;
-            if (this.a == hsaVar.a && TextUtils.equals(this.b, hsaVar.b) && this.c == hsaVar.c && Objects.equals(this.e, hsaVar.e)) {
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof hsa)) {
+            return false;
+        }
+        hsa hsaVar = (hsa) obj;
+        if (this.a == hsaVar.a && Objects.equals(this.b, hsaVar.b)) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+        return Objects.hash(Integer.valueOf(this.a), this.b);
     }
 
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
+    public hsa(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

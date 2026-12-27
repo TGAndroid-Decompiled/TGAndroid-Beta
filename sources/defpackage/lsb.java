@@ -1,190 +1,180 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_contacts_editCloseFriends;
-import org.telegram.tlgen.TLMethod_contacts_setBlocked;
-public final class lsb implements View.OnClickListener {
-    public final byte a;
-    public final ssb b;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
+public class lsb extends View {
+    public final boolean H;
+    public boolean I;
+    public long J;
+    private final Path K;
+    public final tcb L;
+    public final go a;
+    public final TL_stories.MediaArea b;
+    public final Paint c;
+    public final Paint d;
+    public LinearGradient e;
+    public LinearGradient f;
+    public final Matrix h;
+    public final e4a n;
+    public final p71 r;
+    public final boolean s;
+    public final boolean w;
+    public final boolean x;
+    public final boolean y;
 
-    public lsb(ssb ssbVar, byte b) {
-        this.a = b;
-        this.b = ssbVar;
+    public lsb(Context context, FrameLayout frameLayout, TL_stories.MediaArea mediaArea) {
+        super(context);
+        boolean z;
+        boolean z2;
+        boolean z3 = true;
+        this.c = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.h = new Matrix();
+        e4a d0 = ord.d0(1174405119, 2, -1);
+        this.n = d0;
+        this.r = new p71(this);
+        this.s = false;
+        this.w = false;
+        this.I = false;
+        this.K = new Path();
+        this.L = new tcb(this, (byte) 26);
+        this.b = mediaArea;
+        boolean z4 = mediaArea instanceof TL_stories.TL_mediaAreaGeoPoint;
+        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && !(mediaArea instanceof TL_stories.TL_mediaAreaUrl)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        this.s = z;
+        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue)) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        this.w = z2;
+        if (!z4 && !(mediaArea instanceof TL_stories.TL_mediaAreaVenue) && (mediaArea.coordinates.flags & 1) == 0) {
+            z3 = false;
+        }
+        this.x = z3;
+        this.H = z3;
+        this.y = z3;
+        this.a = new go(frameLayout, 0L, 120L, new LinearInterpolator());
+        paint.setStyle(Paint.Style.STROKE);
+        d0.setCallback(this);
+    }
+
+    public final void b(Canvas canvas) {
+        if (!this.H) {
+            return;
+        }
+        float innerRadius = getInnerRadius();
+        RectF rectF = an.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.K.rewind();
+        this.K.addRoundRect(rectF, innerRadius, innerRadius, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.K);
+        int width = getWidth();
+        int height = getHeight();
+        e4a e4aVar = this.n;
+        e4aVar.setBounds(0, 0, width, height);
+        e4aVar.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onClick(View view) {
-        wsb wsbVar;
-        byte b = this.a;
-        ssb ssbVar = this.b;
-        switch (b) {
-            case 0:
-                HashMap hashMap = ssbVar.d;
-                jv6 jv6Var = ssbVar.b;
-                ArrayList arrayList = ssbVar.c;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    jv6Var.k(((Long) obj).longValue(), Boolean.FALSE);
-                }
-                for (ArrayList arrayList2 : hashMap.values()) {
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        Object obj2 = arrayList2.get(i2);
-                        i2++;
-                        jv6Var.k(((Long) obj2).longValue(), Boolean.FALSE);
-                    }
-                }
-                arrayList.clear();
-                hashMap.clear();
-                ssbVar.d0.C1.clear();
-                ssbVar.y.d.a();
-                ssbVar.g(true);
-                ssbVar.f(true);
-                return;
-            case 1:
-                HashMap hashMap2 = ssbVar.d;
-                ArrayList arrayList3 = ssbVar.c;
-                ysb ysbVar = ssbVar.d0;
-                d81 d81Var = ssbVar.w;
-                if (!d81Var.U) {
-                    int i3 = ysb.W1;
-                    int i4 = ysbVar.a;
-                    HashMap hashMap3 = ysbVar.n1;
-                    ArrayList arrayList4 = ysbVar.m1;
-                    HashMap hashMap4 = ysbVar.r1;
-                    ArrayList arrayList5 = ysbVar.q1;
-                    cq7 w1 = cq7.w1(i4);
-                    int i5 = ssbVar.a;
-                    if (i5 == 5) {
-                        ksb ksbVar = ysbVar.O1;
-                        if (ksbVar != null) {
-                            ksbVar.a(arrayList3);
-                        }
-                        ysbVar.dismiss();
-                        return;
-                    } else if (i5 == 1) {
-                        TLMethod_contacts_editCloseFriends tLMethod_contacts_editCloseFriends = new TLMethod_contacts_editCloseFriends();
-                        tLMethod_contacts_editCloseFriends.id.addAll(arrayList3);
-                        d81Var.setLoading(true);
-                        ConnectionsManager.getInstance(ysbVar.a).sendRequest(tLMethod_contacts_editCloseFriends, new g3b(ssbVar, w1, (byte) 14));
-                        return;
-                    } else if (i5 == 0) {
-                        int i6 = ysbVar.G1;
-                        if (i6 == 3) {
-                            wsbVar = new wsb(ysbVar.G1, ysbVar.a, new ArrayList(ysb.I0(arrayList5, hashMap4)));
-                            ArrayList arrayList6 = wsbVar.c;
-                            arrayList6.clear();
-                            arrayList6.addAll(arrayList5);
-                            HashMap hashMap5 = wsbVar.d;
-                            hashMap5.clear();
-                            hashMap5.putAll(hashMap4);
-                        } else if (i6 == 2) {
-                            wsbVar = new wsb(i6, ysbVar.a, ysbVar.p1);
-                        } else if (i6 == 4) {
-                            wsbVar = new wsb(ysbVar.G1, ysbVar.a, new ArrayList(ysb.I0(arrayList4, hashMap3)));
-                            ArrayList arrayList7 = wsbVar.c;
-                            arrayList7.clear();
-                            arrayList7.addAll(arrayList4);
-                            HashMap hashMap6 = wsbVar.d;
-                            hashMap6.clear();
-                            hashMap6.putAll(hashMap3);
-                        } else {
-                            wsbVar = new wsb(i6, ysbVar.a, (ArrayList) null);
-                        }
-                        ysbVar.C0(wsbVar, new xl8(ysbVar, (byte) 1), false);
-                        return;
-                    } else if (i5 == 2) {
-                        if (ysbVar.S1) {
-                            ysbVar.B0();
-                            ysbVar.C0(new wsb(2, ysbVar.a, arrayList3), new xl8(ysbVar, (byte) 1), false);
-                            return;
-                        }
-                        ysbVar.B0();
-                        ysbVar.k1.E(0);
-                        return;
-                    } else if (i5 == 3) {
-                        if (ysbVar.S1) {
-                            HashSet I0 = ysb.I0(arrayList3, hashMap2);
-                            if (!I0.isEmpty()) {
-                                ysbVar.B0();
-                                wsb wsbVar2 = new wsb(3, ysbVar.a, new ArrayList(I0));
-                                ArrayList arrayList8 = wsbVar2.c;
-                                arrayList8.clear();
-                                arrayList8.addAll(arrayList3);
-                                HashMap hashMap7 = wsbVar2.d;
-                                hashMap7.clear();
-                                hashMap7.putAll(hashMap2);
-                                ysbVar.C0(wsbVar2, new jsb(ssbVar, (byte) 1), false);
-                                return;
-                            }
-                            return;
-                        } else if (!ysb.I0(arrayList3, hashMap2).isEmpty()) {
-                            ysbVar.G1 = 3;
-                            ysbVar.B0();
-                            ysbVar.k1.E(0);
-                            return;
-                        } else {
-                            return;
-                        }
-                    } else if (i5 == 6) {
-                        HashSet I02 = ysb.I0(arrayList3, hashMap2);
-                        d81Var.setLoading(true);
-                        uob S1 = cq7.w1(ysbVar.a).S1();
-                        jsb jsbVar = new jsb(ssbVar, (byte) 2);
-                        int i7 = S1.a;
-                        TLMethod_contacts_setBlocked tLMethod_contacts_setBlocked = new TLMethod_contacts_setBlocked();
-                        tLMethod_contacts_setBlocked.my_stories_from = true;
-                        HashSet hashSet = S1.L;
-                        tLMethod_contacts_setBlocked.limit = hashSet.size();
-                        int size3 = S1.N - hashSet.size();
-                        S1.N = size3;
-                        if (size3 < 0) {
-                            S1.N = 0;
-                        }
-                        hashSet.clear();
-                        Iterator it = I02.iterator();
-                        while (it.hasNext()) {
-                            Long l = (Long) it.next();
-                            TLRPC.InputPeer n1 = cq7.w1(i7).n1(l.longValue());
-                            if (!(n1 instanceof TLRPC.TL_inputPeerEmpty)) {
-                                hashSet.add(l);
-                                tLMethod_contacts_setBlocked.id.add(n1);
-                            }
-                        }
-                        S1.N = hashSet.size() + S1.N;
-                        tLMethod_contacts_setBlocked.limit = Math.max(tLMethod_contacts_setBlocked.limit, hashSet.size());
-                        ConnectionsManager.getInstance(i7).sendRequest(tLMethod_contacts_setBlocked, new aja(jsbVar, (byte) 8));
-                        return;
-                    } else {
-                        ysbVar.G1 = i5;
-                        ysbVar.B0();
-                        ysbVar.k1.E(0);
-                        return;
-                    }
-                }
-                return;
-            default:
-                ysb ysbVar2 = ssbVar.d0;
-                if (ysbVar2.H1) {
-                    ysbVar2.F1 = 5;
-                    ysbVar2.k1.E(1);
-                    return;
-                }
-                ysb ysbVar3 = new ysb(ssbVar.getContext(), ysbVar2.K0);
-                ysbVar3.O1 = new ksb(ssbVar, (byte) 1);
-                ysbVar3.J1 = ysbVar2.J1;
-                ysbVar3.show();
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        e4a e4aVar = this.n;
+        p71 p71Var = this.r;
+        if (action == 0) {
+            if (getParent() instanceof View) {
+                View view = (View) getParent();
+                Objects.requireNonNull(view);
+                p71Var.f = new he(view, (byte) 5);
+            }
+            p71Var.c(true);
+            e4aVar.setHotspot(motionEvent.getX(), motionEvent.getY());
+            e4aVar.setState(new int[]{16842919, 16842910});
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            p71Var.c(false);
+            e4aVar.setState(new int[0]);
         }
+        super.dispatchTouchEvent(motionEvent);
+        return true;
+    }
+
+    public float getInnerRadius() {
+        TL_stories.MediaArea mediaArea;
+        TL_stories.MediaAreaCoordinates mediaAreaCoordinates;
+        if ((getParent() instanceof View) && (mediaArea = this.b) != null && (mediaAreaCoordinates = mediaArea.coordinates) != null) {
+            if ((mediaAreaCoordinates.flags & 1) != 0) {
+                return (float) (((mediaAreaCoordinates.radius / 100.0d) * getWidth()) / getScaleX());
+            }
+            return getMeasuredHeight() * 0.2f;
+        }
+        return getMeasuredHeight() * 0.2f;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float innerRadius = getInnerRadius();
+        b(canvas);
+        if (this.w && this.I && this.e != null) {
+            float measuredWidth = getMeasuredWidth() * 0.7f;
+            float currentTimeMillis = ((float) (System.currentTimeMillis() - this.J)) / 600.0f;
+            float measuredWidth2 = ((getMeasuredWidth() + measuredWidth) * currentTimeMillis) - measuredWidth;
+            if (currentTimeMillis >= 1.0f) {
+                this.I = false;
+                return;
+            }
+            Matrix matrix = this.h;
+            matrix.reset();
+            matrix.postScale(measuredWidth / 40.0f, 1.0f);
+            matrix.postTranslate(measuredWidth2, 0.0f);
+            this.e.setLocalMatrix(matrix);
+            LinearGradient linearGradient = this.e;
+            Paint paint = this.c;
+            paint.setShader(linearGradient);
+            RectF rectF = an.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, innerRadius, innerRadius, paint);
+            this.f.setLocalMatrix(matrix);
+            LinearGradient linearGradient2 = this.f;
+            Paint paint2 = this.d;
+            paint2.setShader(linearGradient2);
+            float O = an.O(1.5f);
+            paint2.setStrokeWidth(O);
+            float f = O / 2.0f;
+            rectF.inset(f, f);
+            float f2 = innerRadius - f;
+            canvas.drawRoundRect(rectF, f2, f2, paint2);
+            invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.n && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void a(Canvas canvas) {
     }
 }

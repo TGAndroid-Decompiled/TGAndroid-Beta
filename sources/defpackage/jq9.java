@@ -1,41 +1,76 @@
 package defpackage;
 
-import android.app.RemoteInput;
-import android.os.Build;
 import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class jq9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+public final class jq9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final de b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final pq9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
 
-    public jq9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public jq9(pq9 pq9Var, Messenger messenger) {
+        this.r = pq9Var;
+        this.a = messenger;
+        de deVar = new de(this);
+        this.b = deVar;
+        this.c = new Messenger(deVar);
     }
 
-    public static RemoteInput[] a(jq9[] jq9VarArr) {
-        if (jq9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[jq9VarArr.length];
-        for (int i = 0; i < jq9VarArr.length; i++) {
-            jq9 jq9Var = jq9VarArr[i];
-            jq9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(jq9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(jq9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = jq9Var.c.iterator();
-                while (it.hasNext()) {
-                    b30.j(addExtras, (String) it.next());
-                }
+    public final void a(int i) {
+        int i2 = this.d;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
+    }
+
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i != 2) {
+                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+                return false;
             }
-            if (Build.VERSION.SDK_INT >= 29) {
-                ue.C(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
+            return false;
         }
-        return remoteInputArr;
+    }
+
+    @Override
+    public final void binderDied() {
+        this.r.s.post(new iq9(this, (byte) 1));
+    }
+
+    public final void c(int i, int i2) {
+        Bundle i3 = de9.i(i2, "volume");
+        int i4 = this.d;
+        this.d = i4 + 1;
+        b(7, i4, i, null, i3);
+    }
+
+    public final void d(int i, int i2) {
+        Bundle i3 = de9.i(i2, "volume");
+        int i4 = this.d;
+        this.d = i4 + 1;
+        b(8, i4, i, null, i3);
     }
 }

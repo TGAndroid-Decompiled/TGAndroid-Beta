@@ -1,40 +1,49 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class xya extends vwa {
-    public final a1b p0;
+import android.graphics.Rect;
+public final class xya extends tc9 {
+    public final s1b y;
 
-    public xya(a1b a1bVar, Context context, z6c z6cVar) {
-        super(0, z6cVar, context);
-        this.p0 = a1bVar;
+    public xya(s1b s1bVar, Context context, bpb bpbVar, wya wyaVar, krd krdVar) {
+        super(context, bpbVar, wyaVar, krdVar);
+        this.y = s1bVar;
     }
 
     @Override
-    public final boolean d(qh7 qh7Var) {
-        ArrayList arrayList;
-        long playlistTopicId;
-        a1b a1bVar = this.p0;
-        p0b[] p0bVarArr = a1bVar.i1;
-        if (!qh7.d5(qh7Var.k) && !qh7Var.s4()) {
-            if (!qh7Var.U3()) {
-                return false;
+    public final void c() {
+        bza bzaVar;
+        Rect rect = this.w;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+        invalidate();
+        s1b s1bVar = this.y;
+        o0b[] o0bVarArr = s1bVar.b0;
+        if (o0bVarArr != null) {
+            for (o0b o0bVar : o0bVarArr) {
+                if (o0bVar != null && (bzaVar = o0bVar.h) != null) {
+                    int paddingTop = bzaVar.getPaddingTop();
+                    bza bzaVar2 = o0bVar.h;
+                    int paddingLeft = bzaVar2.getPaddingLeft();
+                    int U = s1bVar.U(o0bVar.y);
+                    int paddingRight = o0bVar.h.getPaddingRight();
+                    bza bzaVar3 = o0bVar.h;
+                    int T = s1bVar.T(s1bVar.y0());
+                    bzaVar3.l3 = T;
+                    bzaVar2.setPadding(paddingLeft, U, paddingRight, T);
+                    int paddingTop2 = paddingTop - o0bVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        an.K(o0bVar.h, new bya(o0bVar, paddingTop2, (byte) 2));
+                    }
+                }
+                if (o0bVar != null && o0bVar.n != null) {
+                    s1bVar.N1(o0bVar);
+                }
             }
-            MediaController x = MediaController.x();
-            ArrayList arrayList2 = p0bVarArr[4].a;
-            long j = a1bVar.V0;
-            playlistTopicId = a1bVar.getPlaylistTopicId();
-            return x.m0(arrayList2, qh7Var, j, true, null, playlistTopicId);
         }
-        boolean Q = MediaController.x().Q(qh7Var);
-        MediaController x2 = MediaController.x();
-        if (Q) {
-            arrayList = p0bVarArr[4].a;
-        } else {
-            arrayList = null;
+        cq3 cq3Var = s1bVar.G0;
+        if (cq3Var != null) {
+            cq3Var.setTranslationY(s1bVar.B1);
         }
-        x2.q0(arrayList, false);
-        return Q;
     }
 }

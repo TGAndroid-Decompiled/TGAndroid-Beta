@@ -1,100 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.tgnet.TLRPC;
-public abstract class cm5 extends FrameLayout implements w6c {
-    public yg0 a;
-    public q4b b;
-    public q4b c;
-    public ImageView d;
-    public le0 e;
-    public TLRPC.User f;
-    public Paint h;
-    public int n;
-    public boolean r;
-    public int s;
-
-    public final void a(int i, int i2) {
-        this.n = i;
-        ImageView imageView = this.d;
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        this.c.setTextColor(i2);
-        d7c.G1(imageView.getDrawable(), i2 & 620756991, true);
-    }
+public abstract class cm5 extends to9 implements GroupCallMessagesController.CallMessageListener {
+    public List c;
+    public boolean d;
+    public int e;
+    public TLRPC.InputGroupCall f;
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M;
-        int i;
-        if (this.r) {
-            if (uo6.a0) {
-                M = 0.0f;
-            } else {
-                M = cn.M(68.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (uo6.a0) {
-                i = cn.M(68.0f);
-            } else {
-                i = 0;
-            }
-            canvas2 = canvas;
-            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
-        } else {
-            canvas2 = canvas;
+    public final int b() {
+        List list = this.c;
+        if (list != null) {
+            return list.size();
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public TLRPC.User getUser() {
-        return this.f;
+        return 0;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
+        if (this.c == null) {
+            this.c = new ArrayList();
+        }
+        this.c.add(0, groupCallMessage);
+        i(0);
     }
 
     @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(58.0f), 1073741824));
-    }
-
-    public void setDrawDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        int v0;
-        try {
-            this.h.setColor(d7c.v0(null, d7c.Pg, false));
-            if (this.d != null && this.c != null && (v0 = d7c.v0(null, this.n, false)) != this.s) {
-                this.s = v0;
-                a(this.n, v0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            rk4.g(e, true);
+    public final void onPopGroupCallMessage() {
+        List list = this.c;
+        if (list != null && !list.isEmpty()) {
+            int size = this.c.size() - 1;
+            this.c.remove(size);
+            s(size);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void t(pp9 pp9Var, int i) {
+        am5 am5Var = (am5) pp9Var;
+        List list = this.c;
+        if (list != null && list.size() > i) {
+            ((bm5) am5Var.a).set((GroupCallMessage) this.c.get(i));
+        }
     }
 }

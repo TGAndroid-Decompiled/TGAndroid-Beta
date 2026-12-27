@@ -1,85 +1,69 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class c00 {
-    public final Drawable a;
-    public final int b;
-    public final Paint c = new Paint();
-    public final Paint d = new Paint(1);
-    public final RectF e = new RectF();
-    private final Path f = new Path();
-    public final float[] g = new float[8];
-    public float h = Float.NaN;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
+import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.InputMethodManager;
+public final class c00 implements Runnable {
+    public final byte a;
+    public final m00 b;
 
-    public c00(int i, Drawable drawable) {
-        this.a = drawable;
-        this.b = i;
+    public c00(m00 m00Var, byte b) {
+        this.a = b;
+        this.b = m00Var;
     }
 
-    public final void a(Canvas canvas, p00 p00Var) {
-        float M = cn.M(12.0f) * p00Var.v;
-        float M2 = cn.M(45.0f) + p00Var.e;
-        if (M < 1.0f) {
-            canvas.clipRect(p00Var.h, p00Var.u, p00Var.i, M2);
-            return;
-        }
-        float f = this.h;
-        float f2 = p00Var.u;
-        if (f != f2 || this.i != M || this.j != p00Var.h || this.k != p00Var.i || this.l != M2) {
-            this.h = f2;
-            this.i = M;
-            this.j = p00Var.h;
-            this.k = p00Var.i;
-            this.l = M2;
-            this.f.rewind();
-            RectF rectF = this.e;
-            rectF.set(p00Var.h, p00Var.u, p00Var.i, M2);
-            float[] fArr = this.g;
-            fArr[3] = M;
-            fArr[2] = M;
-            fArr[1] = M;
-            fArr[0] = M;
-            this.f.addRoundRect(rectF, fArr, Path.Direction.CW);
-        }
-        canvas.clipPath(this.f);
-    }
-
-    public final void b(Canvas canvas, p00 p00Var, int i, int i2) {
-        int i3;
-        int i4;
-        Drawable drawable = this.a;
-        drawable.setAlpha(255);
-        int i5 = this.b;
-        drawable.setBounds(0, i2 - i5, i, hd9.v(45.0f, p00Var.e, i5));
-        drawable.draw(canvas);
-        if (p00Var.v < 1.0f) {
-            int i6 = p00Var.w;
-            Paint paint = this.c;
-            paint.setColor(i6);
-            paint.setAlpha((int) ((1.0f - p00Var.v) * Color.alpha(p00Var.w)));
-            int M = cn.M(24.0f);
-            float f = i2;
-            float f2 = i2 + M;
-            canvas.drawRect(p00Var.h, f, i3 + M, f2, paint);
-            canvas.drawRect(i4 - M, f, p00Var.i, f2, paint);
-        }
-    }
-
-    public final void c(Canvas canvas, p00 p00Var, int i, int i2, float f, float f2, float f3, float f4) {
-        if (f3 > f && f4 > f2) {
-            canvas.save();
-            canvas.clipRect(f, f2, f3, f4);
-            b(canvas, p00Var, i, i2);
-            canvas.restore();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        m00 m00Var = this.b;
+        switch (b) {
+            case 0:
+                m00Var.b.invalidate();
+                c42 c42Var = m00Var.d;
+                if (c42Var != null) {
+                    c42Var.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                m00Var.q();
+                return;
+            case 2:
+                m00Var.X = false;
+                if (!m00Var.Q) {
+                    m00Var.q();
+                    return;
+                }
+                return;
+            case 3:
+                if (!m00Var.Q) {
+                    if (m00Var.e0 >= 0 && m00Var.W.g > 0) {
+                        m00Var.t();
+                        return;
+                    } else {
+                        m00Var.f();
+                        return;
+                    }
+                }
+                return;
+            default:
+                DecelerateInterpolator decelerateInterpolator = m00.t0;
+                j00 j00Var = m00Var.b;
+                if (m00Var.e0 >= 0 && j00Var.getWindowToken() != null) {
+                    try {
+                        InputMethodManager inputMethodManager = (InputMethodManager) j00Var.getContext().getSystemService("input_method");
+                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(j00Var.getWindowToken(), 0, new h00(m00Var, m00Var.f0)) && !m00Var.g0) {
+                            c00 c00Var = m00Var.h0;
+                            an.r(c00Var);
+                            an.i3(c00Var, 2500L);
+                            return;
+                        }
+                        return;
+                    } catch (Exception e) {
+                        mk4.g(e, true);
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

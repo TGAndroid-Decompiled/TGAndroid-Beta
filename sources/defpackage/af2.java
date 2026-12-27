@@ -1,85 +1,23 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.style.ClickableSpan;
 import android.view.View;
-public final class af2 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final vo9 c;
-    public final ff2 d;
+import org.telegram.tgnet.TLRPC;
+public final class af2 extends ClickableSpan {
+    public final TLRPC.User a;
+    public final bf2 b;
 
-    public af2(ff2 ff2Var, vo9 vo9Var, View view) {
-        this.d = ff2Var;
-        this.c = vo9Var;
-        this.b = view;
+    public af2(bf2 bf2Var, TLRPC.User user) {
+        this.b = bf2Var;
+        this.a = user;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(1.0f);
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final void onClick(View view) {
+        wf2 wf2Var = this.b.a;
+        pf2 pf2Var = wf2Var.rb;
+        if (pf2Var != null) {
+            pf2Var.X(wf2Var, this.a, 0.0f, 0.0f);
         }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vo9 vo9Var = this.c;
-        ff2 ff2Var = this.d;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationY(0.0f);
-                view.setTranslationY(0.0f);
-                if (ff2Var.y.remove(vo9Var)) {
-                    ff2Var.u(vo9Var);
-                    ff2Var.G();
-                    return;
-                }
-                return;
-            default:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                if (ff2Var.A.remove(vo9Var)) {
-                    ff2Var.d(vo9Var);
-                    ff2Var.G();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
-    }
-
-    public af2(ff2 ff2Var, View view, vo9 vo9Var) {
-        this.d = ff2Var;
-        this.b = view;
-        this.c = vo9Var;
-    }
-
-    private final void a(Animator animator) {
     }
 }

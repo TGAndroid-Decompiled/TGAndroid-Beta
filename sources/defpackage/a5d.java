@@ -1,92 +1,117 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tlgen.TLMethod_stories_getStoriesViews;
-public class a5d {
-    public static long g;
-    public final uob a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final ulc f = new ulc(this, (byte) 26);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
+public class a5d extends TLMethod {
+    public static final int constructor = 1453575101;
+    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
+    public int flags;
+    public int id;
+    public boolean invert_media;
+    public TLRPC.InputMedia media;
+    public String message;
+    public boolean no_webpage;
+    public TLRPC.InputPeer peer;
+    public int quick_reply_shortcut_id;
+    public TLRPC.ReplyMarkup reply_markup;
+    public TL_iv.TL_inputRichMessage rich_message;
+    public int schedule_date;
+    public int schedule_repeat_period;
+    public boolean transcribed;
+    public ArrayList<TLRPC.TL_transcriptionTimestamp> transcription_timestamps;
 
-    public a5d(int i, long j, uob uobVar) {
-        this.b = i;
-        this.a = uobVar;
-        this.c = j;
+    @Override
+    public String getName() {
+        return "messages.editMessage";
     }
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x != null && x.stories != null) {
-            int i = 0;
-            while (i < x.stories.size()) {
-                i = jz6.f(x.stories.get(i).id, i, 1, arrayList);
-            }
+    @Override
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        outputSerializedData.writeInt32(1453575101);
+        int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 65536, this.invert_media);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16777216, this.transcribed);
+        this.flags = flag3;
+        boolean z5 = false;
+        if (this.message != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int flag4 = TLObject.setFlag(flag3, 2048, z);
+        this.flags = flag4;
+        if (this.transcription_timestamps != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        int flag5 = TLObject.setFlag(flag4, 33554432, z2);
+        this.flags = flag5;
+        if (this.media != null) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int flag6 = TLObject.setFlag(flag5, 16384, z3);
+        this.flags = flag6;
+        if (this.reply_markup != null) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        int flag7 = TLObject.setFlag(flag6, 4, z4);
+        this.flags = flag7;
+        if (this.rich_message != null) {
+            z5 = true;
+        }
+        int flag8 = TLObject.setFlag(flag7, 8388608, z5);
+        this.flags = flag8;
+        outputSerializedData.writeInt32(flag8);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            outputSerializedData.writeString(this.message);
+        }
+        if (TLObject.hasFlag(this.flags, 33554432)) {
+            Vector.serialize(outputSerializedData, this.transcription_timestamps);
+        }
+        if (TLObject.hasFlag(this.flags, 16384)) {
+            this.media.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.reply_markup.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            outputSerializedData.writeInt32(this.schedule_date);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            outputSerializedData.writeInt32(this.schedule_repeat_period);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            outputSerializedData.writeInt32(this.quick_reply_shortcut_id);
+        }
+        if (TLObject.hasFlag(this.flags, 8388608)) {
+            this.rich_message.serializeToStream(outputSerializedData);
         }
     }
 
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-            return;
-        }
-        this.e = false;
-        cn.r(this.f);
-        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-        this.d = 0;
-    }
-
-    public final void c() {
-        if (!this.e) {
-            return;
-        }
-        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-        if (currentTimeMillis > 0) {
-            ulc ulcVar = this.f;
-            cn.r(ulcVar);
-            cn.h3(ulcVar, currentTimeMillis);
-            return;
-        }
-        if (this.d == 0) {
-            TLMethod_stories_getStoriesViews tLMethod_stories_getStoriesViews = new TLMethod_stories_getStoriesViews();
-            a(tLMethod_stories_getStoriesViews.id);
-            if (!tLMethod_stories_getStoriesViews.id.isEmpty()) {
-                int i = this.b;
-                tLMethod_stories_getStoriesViews.peer = cq7.w1(i).n1(this.c);
-                this.d = ConnectionsManager.getInstance(i).sendRequest(tLMethod_stories_getStoriesViews, new g3b(this, tLMethod_stories_getStoriesViews, (byte) 27));
-                return;
-            }
-        }
-        this.d = 0;
-        this.e = false;
-    }
-
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            uob uobVar = this.a;
-            TL_stories.PeerStories x = uobVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
-                }
-                gpb gpbVar = uobVar.k;
-                gpbVar.b.a.b(new fpb(gpbVar, x, (byte) 0));
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 }

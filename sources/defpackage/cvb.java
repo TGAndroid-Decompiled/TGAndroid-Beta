@@ -1,100 +1,139 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.widget.FrameLayout;
-public final class cvb extends zu5 {
-    public final nvb d;
+import org.telegram.messenger.Utilities;
+public final class cvb extends xe1 {
+    private final Path U1;
+    public final lvb V1;
 
-    public cvb(nvb nvbVar, Context context) {
-        super(context);
-        this.d = nvbVar;
+    public cvb(lvb lvbVar, Activity activity, FrameLayout frameLayout, b6b b6bVar, FrameLayout frameLayout2, ua3 ua3Var, po0 po0Var) {
+        super(activity, frameLayout, b6bVar, frameLayout2, ua3Var, po0Var);
+        this.V1 = lvbVar;
+        this.U1 = new Path();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        nvb nvbVar = this.d;
-        jm8 currentPeerView = nvbVar.r0.getCurrentPeerView();
-        tla tlaVar = nvbVar.x;
-        if (tlaVar != null && currentPeerView != null) {
-            ql8 ql8Var = currentPeerView.G0;
-            tlaVar.setOffset(nvbVar.i0);
-            int i = (nvbVar.x.f > 1.0f ? 1 : (nvbVar.x.f == 1.0f ? 0 : -1));
-            dvb dvbVar = nvbVar.r0;
-            if (i == 0) {
-                dvbVar.setVisibility(4);
-            } else {
-                dvbVar.setVisibility(0);
-            }
-            nvbVar.r0.B();
-            float top = ql8Var.getTop() + currentPeerView.getTop();
-            float f2 = nvbVar.x.f;
-            getMeasuredHeight();
-            getMeasuredHeight();
-            if (ql8Var.getMeasuredHeight() > 0) {
-                nvbVar.t1 = ql8Var.getMeasuredHeight();
-            }
-            float V1 = cn.V1(1.0f, nvbVar.x.n / nvbVar.t1, f2);
-            nvbVar.r0.setPivotY(top);
-            nvbVar.r0.setPivotX(getMeasuredWidth() / 2.0f);
-            nvbVar.r0.setScaleX(V1);
-            nvbVar.r0.setScaleY(V1);
-            currentPeerView.z2 = true;
-            if (nvbVar.i0 == 0.0f) {
-                currentPeerView.M0(0.0f, 0.0f, null);
-            } else {
-                currentPeerView.M0(f2, V1, nvbVar.x.getCrossfadeToImage());
-            }
-            currentPeerView.invalidate();
-            currentPeerView.c1.b = (int) cn.V1(10.0f, 6.0f / f, nvbVar.x.f);
-            ql8Var.invalidateOutline();
-            nvbVar.r0.setTranslationY((nvbVar.x.b - top) * f2);
+    public final boolean e() {
+        q51 q51Var;
+        if (kq7.w1(this.b0).T3() || ((q51Var = q51.x) != null && q51Var.a == 2)) {
+            return false;
         }
-        if (currentPeerView != null) {
-            nvbVar.g1.setTranslationY(((currentPeerView.G0.getY() + currentPeerView.getY()) - nvbVar.g1.getTop()) - cn.M(4.0f));
+        int f = kq7.w1(this.b0).r4.A1.f();
+        SpannableStringBuilder X2 = an.X2(qo6.G(Math.round(f / kq7.w1(this.b0).r4.z1.f()), "CaptionPremiumSubtitle", String.valueOf(f)));
+        int indexOf = X2.toString().indexOf("__");
+        if (indexOf >= 0) {
+            X2.replace(indexOf, indexOf + 2, (CharSequence) "");
+            int indexOf2 = X2.toString().indexOf("__");
+            if (indexOf2 >= 0) {
+                X2.replace(indexOf2, indexOf2 + 2, (CharSequence) "");
+                X2.setSpan(new zw4(ord.Rc, this.a), indexOf, indexOf2, 33);
+                X2.setSpan(new u51(this, (byte) 11), indexOf, indexOf2, 33);
+            }
         }
-        super.dispatchDraw(canvas);
+        q51 I = new x51(this.V1.p0, this.a).I(2131623970, qo6.M0(2131752499, null), X2);
+        I.a = 2;
+        I.j = 5000;
+        I.k(false);
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i2);
-        nvb nvbVar = this.d;
-        if (!nvbVar.b || nvbVar.c) {
-            View rootView = getRootView();
-            Rect rect = cn.Q;
-            getWindowVisibleDisplayFrame(rect);
-            int i4 = 0;
-            if (rect.bottom != 0 || rect.top != 0) {
-                int height = rootView.getHeight();
-                if (rect.top != 0) {
-                    i3 = cn.m;
-                } else {
-                    i3 = 0;
+    public final boolean g() {
+        return this.V1.v0.c();
+    }
+
+    @Override
+    public final int getTimelineHeight() {
+        owd owdVar;
+        lvb lvbVar = this.V1;
+        if (lvbVar.c1 != null && (owdVar = lvbVar.d1) != null && owdVar.getVisibility() == 0) {
+            return lvbVar.d1.getTimelineHeight();
+        }
+        return 0;
+    }
+
+    @Override
+    public final void h(to0 to0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
+        if (!canvas.isHardwareAccelerated()) {
+            return;
+        }
+        canvas.save();
+        this.U1.rewind();
+        this.U1.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.U1);
+        canvas.translate(f2, f3);
+        to0Var.b(canvas, true);
+        canvas.restore();
+    }
+
+    @Override
+    public final void i(Bitmap bitmap) {
+        this.V1.n.R(12.0f, bitmap);
+        Utilities.stackBlurBitmap(bitmap, 12);
+    }
+
+    @Override
+    public final boolean l(float f, float f2) {
+        lvb lvbVar = this.V1;
+        qub qubVar = lvbVar.z1;
+        if (qubVar != null && qubVar.v0 != null) {
+            cvb cvbVar = lvbVar.g1;
+            if (!cvbVar.s0) {
+                float x = cvbVar.getX() + f;
+                float y = lvbVar.g1.getY() + f2;
+                float x2 = lvbVar.p0.getX() + x;
+                float y2 = lvbVar.p0.getY() + y;
+                float x3 = x2 - lvbVar.l0.getX();
+                float y3 = y2 - lvbVar.l0.getY();
+                for (int i = 0; i < lvbVar.z1.v0.getChildCount(); i++) {
+                    View childAt = lvbVar.z1.v0.getChildAt(i);
+                    if (childAt instanceof db4) {
+                        mn9 selectionBounds = ((db4) childAt).getSelectionBounds();
+                        RectF rectF = an.P;
+                        float f3 = selectionBounds.a;
+                        float f4 = selectionBounds.b;
+                        rectF.set(f3, f4, selectionBounds.c + f3, selectionBounds.d + f4);
+                        if (rectF.contains(x3, y3)) {
+                            return true;
+                        }
+                    }
                 }
-                i4 = Math.max(0, ((height - i3) - cn.s1(rootView)) - (rect.bottom - rect.top));
             }
-            nvbVar.g(i4);
-            size += nvbVar.t0;
         }
-        int size2 = View.MeasureSpec.getSize(i);
-        int i5 = (int) ((size2 * 16.0f) / 9.0f);
-        dvb dvbVar = nvbVar.r0;
-        if (size > i5) {
-            dvbVar.getLayoutParams().width = -1;
-            size = i5;
-        } else {
-            int i6 = (int) ((size / 16.0f) * 9.0f);
-            dvbVar.getLayoutParams().width = i6;
-            size2 = i6;
+        return false;
+    }
+
+    @Override
+    public final void n() {
+        u79 u79Var = this.V1.x0;
+        if (u79Var != null) {
+            u79Var.invalidate();
         }
-        nvbVar.C0.getLayoutParams().height = size + 1;
-        nvbVar.C0.getLayoutParams().width = size2;
-        ((FrameLayout.LayoutParams) nvbVar.C0.getLayoutParams()).topMargin = cn.m;
-        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void q(boolean z) {
+        boolean z2;
+        urb urbVar;
+        lvb lvbVar = this.V1;
+        j39 j39Var = lvbVar.f1;
+        if (!lvbVar.R1 && !z) {
+            npb S1 = kq7.w1(this.b0).S1();
+            int A = lvbVar.A();
+            xz n = S1.n();
+            if (n == null || !n.a(S1.a, A) || ((urbVar = lvbVar.O1) != null && urbVar.g)) {
+                z2 = true;
+                j39Var.setShareEnabled(z2);
+            }
+        }
+        z2 = false;
+        j39Var.setShareEnabled(z2);
     }
 }

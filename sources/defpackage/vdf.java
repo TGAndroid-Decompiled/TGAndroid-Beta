@@ -1,35 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vdf extends c4 {
-    public static final Parcelable.Creator<vdf> CREATOR = new w8f((byte) 14);
-    public final int a;
-    public final float b;
-    public final int c;
+import java.util.Arrays;
+public final class vdf {
+    public final gq a;
+    public final ig4 b;
 
-    public vdf(int i, int i2, float f, int i3) {
-        if (i == 1) {
-            this.a = i2;
-            this.b = f;
-            this.c = i3;
-            return;
-        }
-        to6.k("Unknown language.");
-        throw null;
+    public vdf(gq gqVar, ig4 ig4Var) {
+        this.a = gqVar;
+        this.b = ig4Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(1);
-        nlf.q(parcel, 3, 4);
-        parcel.writeInt(this.a);
-        nlf.q(parcel, 4, 4);
-        parcel.writeFloat(this.b);
-        nlf.q(parcel, 5, 4);
-        parcel.writeInt(this.c);
-        nlf.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (obj instanceof vdf) {
+            vdf vdfVar = (vdf) obj;
+            if (a3h.a(this.a, vdfVar.a) && a3h.a(this.b, vdfVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        us4 us4Var = new us4(this);
+        us4Var.d(this.a, "key");
+        us4Var.d(this.b, "feature");
+        return us4Var.toString();
     }
 }

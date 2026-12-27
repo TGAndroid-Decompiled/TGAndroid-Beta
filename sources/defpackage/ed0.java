@@ -1,61 +1,37 @@
 package defpackage;
-public final class ed0 extends l3a {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final long f;
 
-    public ed0(String str, String str2, String str3, String str4, long j) {
-        if (str != null) {
-            this.b = str;
-            if (str2 != null) {
-                this.c = str2;
-                this.d = str3;
-                if (str4 != null) {
-                    this.e = str4;
-                    this.f = j;
-                    return;
-                }
-                pod.j("Null variantId");
-                throw null;
-            }
-            pod.j("Null parameterKey");
-            throw null;
-        }
-        pod.j("Null rolloutId");
-        throw null;
+import java.util.Set;
+public final class ed0 {
+    public final long a;
+    public final long b;
+    public final Set c;
+
+    public ed0(long j, long j2, Set set) {
+        this.a = j;
+        this.b = j2;
+        this.c = set;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof l3a) {
-                ed0 ed0Var = (ed0) ((l3a) obj);
-                if (this.b.equals(ed0Var.b) && this.c.equals(ed0Var.c) && this.d.equals(ed0Var.d) && this.e.equals(ed0Var.e) && this.f == ed0Var.f) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof ed0) {
+            ed0 ed0Var = (ed0) obj;
+            if (this.a == ed0Var.a && this.b == ed0Var.b && this.c.equals(ed0Var.c)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.f;
-        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        long j = this.a;
+        long j2 = this.b;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
-        sb.append(this.b);
-        sb.append(", parameterKey=");
-        sb.append(this.c);
-        sb.append(", parameterValue=");
-        sb.append(this.d);
-        sb.append(", variantId=");
-        sb.append(this.e);
-        sb.append(", templateVersion=");
-        return jz6.q(sb, this.f, "}");
+        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
     }
 }

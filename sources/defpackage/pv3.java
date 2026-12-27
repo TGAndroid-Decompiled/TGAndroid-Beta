@@ -1,38 +1,35 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-public final class pv3 {
-    public static ArrayList j;
-    public static pv3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final rx m = new rx((byte) 6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public o1 i;
+import sun.misc.Unsafe;
+public final class pv3 extends fca {
+    public static final long f = cz.a.objectFieldOffset(pv3.class.getDeclaredField("_decision$volatile"));
+    private volatile int _decision$volatile;
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = e41.a;
-            rk4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (!arrayList.isEmpty()) {
-                j = (ArrayList) pl4.n(1, arrayList);
-            } else {
-                j = new ArrayList(100);
+    @Override
+    public final void f(Object obj) {
+        g(obj);
+    }
+
+    @Override
+    public final void g(Object obj) {
+        while (true) {
+            Unsafe unsafe = cz.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1) {
+                    ace.c(uxg.a(this.e), hlg.a(obj));
+                    return;
+                } else {
+                    dld.b("Already resumed");
+                    return;
+                }
             }
-            cn.g3(m);
+            pv3 pv3Var = this;
+            if (unsafe.compareAndSwapInt(pv3Var, j, 0, 2)) {
+                return;
+            }
+            this = pv3Var;
         }
-        j.add(runnable);
     }
 }

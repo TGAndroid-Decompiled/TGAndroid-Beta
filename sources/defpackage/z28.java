@@ -1,12 +1,10 @@
 package defpackage;
+public final class z28 {
+    public final int a;
+    public final Object[] b;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-public abstract class z28 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
-        }
-        return mediaStyle;
+    public z28(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
     }
 }

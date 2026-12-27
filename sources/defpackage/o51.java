@@ -1,55 +1,135 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.view.View;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class o51 extends p41 {
-    public final yi9 a;
-    public final kp b;
-    public final kp c;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class o51 extends k41 implements hrd {
+    public final krd a;
+    public Runnable b;
+    public Runnable c;
+    public q51 d;
+    public final TextView e;
+    public boolean f;
+    public final Drawable h;
+    public final Drawable n;
 
-    public o51(Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        int i = d7c.qj;
-        getThemedColor(i);
-        setBackground(getThemedColor(d7c.oj));
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, eff.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        getThemedColor(d7c.pj);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, eff.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        kp kpVar = new kp(context, true, true, true);
-        this.b = kpVar;
-        kpVar.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
-        f8c.U(kpVar, i, z6cVar);
-        kpVar.setTextSize(cn.M(14.0f));
-        kpVar.setTypeface(cn.o());
-        kpVar.setEllipsizeByGradient(true);
-        linearLayout.addView(kpVar, eff.o(-1, 20));
-        kp kpVar2 = new kp(context, true, true, true);
-        this.c = kpVar2;
-        kpVar2.setPadding(cn.M(4.0f), 0, cn.M(4.0f), 0);
-        f8c.U(kpVar2, i, z6cVar);
-        kpVar2.setTypeface(Typeface.SANS_SERIF);
-        kpVar2.setTextSize(cn.M(13.0f));
-        kpVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(kpVar2, eff.o(-1, 18));
+    public o51(krd krdVar, Context context, boolean z, boolean z2) {
+        super(context);
+        int v0;
+        float f;
+        float f2;
+        this.a = krdVar;
+        int i = ord.pj;
+        if (krdVar != null) {
+            v0 = krdVar.h(i);
+        } else {
+            v0 = ord.v0(null, i, false);
+        }
+        if (z) {
+            TextView textView = new TextView(context);
+            this.e = textView;
+            textView.setBackground(ord.d0((v0 & 16777215) | 419430400, 7, -1));
+            this.h = textView.getBackground();
+            sw2.t(textView, 1, 14.0f);
+            g19.y(textView, i, krdVar, null, 2131743334);
+            textView.setGravity(16);
+            if (z2) {
+                f = 34.0f;
+            } else {
+                f = 12.0f;
+            }
+            if (qo6.a0) {
+                f2 = 12.0f;
+            } else {
+                f2 = f;
+                f = 12.0f;
+            }
+            vah.a(textView, f2, 8.0f, f, 8.0f);
+            addView(textView, tzg.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        }
+        if (z2) {
+            ImageView imageView = new ImageView(getContext());
+            imageView.setImageResource(2131231007);
+            qsd.s(imageView, i, krdVar, PorterDuff.Mode.MULTIPLY);
+            if (!z) {
+                imageView.setBackground(ord.d0((v0 & 16777215) | 419430400, 1, -1));
+                this.n = imageView.getBackground();
+            }
+            vah.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, tzg.h(56.0f, 48.0f, 16));
+        }
+        setOnClickListener(new j1(this, (byte) 26));
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public final void c() {
+        this.d = null;
+        Runnable runnable = this.c;
+        if (runnable != null && !this.f) {
+            runnable.run();
+        }
     }
 
     @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    public final void d(q51 q51Var) {
+        this.d = q51Var;
+    }
+
+    public final void e(String str) {
+        TextView textView = this.e;
+        if (textView != null) {
+            textView.setText(str);
+        }
+    }
+
+    public final void f() {
+        if (this.d != null) {
+            this.f = true;
+            Runnable runnable = this.b;
+            if (runnable != null) {
+                runnable.run();
+            }
+            q51 q51Var = this.d;
+            if (q51Var != null) {
+                q51Var.b();
+            }
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int v0;
+        Drawable drawable;
+        try {
+            int i = ord.pj;
+            krd krdVar = this.a;
+            if (krdVar != null) {
+                v0 = krdVar.h(i);
+            } else {
+                v0 = ord.v0(null, i, false);
+            }
+            int i2 = (v0 & 16777215) | 419430400;
+            TextView textView = this.e;
+            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
+                ord.G1(drawable, i2, true);
+            }
+            Drawable drawable2 = this.n;
+            if (drawable2 != null) {
+                ord.G1(drawable2, i2, true);
+            }
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public o51(krd krdVar, Context context, boolean z) {
+        this(krdVar, context, z, !z);
     }
 }

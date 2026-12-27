@@ -1,211 +1,359 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class cp2 extends EditTextBoldCursor {
-    public static final n4b h2;
-    public static final n4b i2;
-    public static final n4b j2;
-    public static final n4b k2;
-    public float Q1;
-    public float R1;
-    public float S1;
-    public float T1;
-    public h8b U1;
-    public h8b V1;
-    public h8b W1;
-    public h8b X1;
-    public boolean Y1;
-    public float Z1;
-    public float a2;
-    public boolean b2;
-    public Bitmap c2;
-    public Canvas d2;
-    public ValueAnimator e2;
-    public ValueAnimator f2;
-    public boolean g2;
+import java.io.IOException;
+import java.util.Arrays;
+public final class cp2 extends ep2 {
+    public final byte[] c;
+    public int d;
+    public int e;
+    public int f;
+    public final int g;
+    public int h;
+    public int i = Integer.MAX_VALUE;
 
-    static {
-        n4b n4bVar = new n4b(new zz1((byte) 20), new zz1((byte) 21));
-        n4bVar.c = 100.0f;
-        h2 = n4bVar;
-        n4b n4bVar2 = new n4b(new zz1((byte) 22), new zz1((byte) 23));
-        n4bVar2.c = 100.0f;
-        i2 = n4bVar2;
-        n4b n4bVar3 = new n4b(new zz1((byte) 24), new zz1((byte) 25));
-        n4bVar3.c = 100.0f;
-        j2 = n4bVar3;
-        n4b n4bVar4 = new n4b(new zz1((byte) 26), new zz1((byte) 27));
-        n4bVar4.c = 100.0f;
-        k2 = n4bVar4;
+    public cp2(byte[] bArr, int i, int i2, boolean z) {
+        this.c = bArr;
+        this.d = i2 + i;
+        this.f = i;
+        this.g = i;
     }
 
-    public static void D(h8b h8bVar, float f) {
-        i8b i8bVar = h8bVar.m;
-        if (i8bVar != null && f == ((float) i8bVar.i)) {
-            return;
+    public final long A() {
+        int i = this.f;
+        if (this.d - i >= 8) {
+            this.f = i + 8;
+            byte[] bArr = this.c;
+            return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
         }
-        h8bVar.d();
-        i8b i8bVar2 = new i8b(f);
-        i8bVar2.b(400.0f);
-        i8bVar2.a(1.0f);
-        i8bVar2.i = f;
-        h8bVar.m = i8bVar2;
-        h8bVar.h();
+        throw r46.e();
     }
 
-    public final void B(float f) {
-        D(this.V1, f * 100.0f);
+    public final int B() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cp2.B():int");
     }
 
-    public final void C(float f) {
-        D(this.U1, f * 100.0f);
+    public final long C() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cp2.C():long");
     }
 
-    public final void E(float f) {
-        D(this.W1, f * 100.0f);
-        h8b h8bVar = this.X1;
-        h8bVar.d();
-        if (f != 0.0f) {
-            i8b k = bs1.k(1.0f, 500.0f, 0.75f);
-            k.i = 100.0d;
-            h8bVar.m = k;
-            h8bVar.b = 100.0f;
-            h8bVar.c = true;
-            h8bVar.a = 4000.0f;
-            h8bVar.h();
-            return;
-        }
-        this.T1 = 1.0f;
-    }
-
-    public final void F() {
-        if (getMeasuredHeight() != 0 && getMeasuredWidth() != 0 && getLayout() != null) {
-            Bitmap bitmap = this.c2;
-            if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.c2.getWidth() != getMeasuredWidth()) {
-                Bitmap bitmap2 = this.c2;
-                if (bitmap2 != null) {
-                    bitmap2.recycle();
+    public final long D() {
+        long j = 0;
+        for (int i = 0; i < 64; i += 7) {
+            int i2 = this.f;
+            if (i2 != this.d) {
+                this.f = i2 + 1;
+                byte b = this.c[i2];
+                j |= (b & Byte.MAX_VALUE) << i;
+                if ((b & 128) == 0) {
+                    return j;
                 }
-                this.c2 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                this.d2 = new Canvas(this.c2);
-            }
-            this.c2.eraseColor(0);
-            CharSequence transformation = getTransformationMethod().getTransformation(getText(), this);
-            StaticLayout staticLayout = new StaticLayout(transformation, getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(transformation, 0, transformation.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
-            this.d2.save();
-            this.d2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
-            staticLayout.draw(this.d2);
-            this.d2.restore();
-            this.a2 = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f2 = ofFloat;
-            ofFloat.addUpdateListener(new av1(this, (byte) 15));
-            this.f2.setDuration(220L);
-            this.f2.start();
-        }
-    }
-
-    public float getErrorProgress() {
-        return this.R1;
-    }
-
-    public float getFocusedProgress() {
-        return this.Q1;
-    }
-
-    public float getSuccessProgress() {
-        return this.S1;
-    }
-
-    public float getSuccessScaleProgress() {
-        return this.T1;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.U1.d();
-        this.V1.d();
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        if (!isFocused()) {
-            m();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        po2 po2Var;
-        ClipDescription primaryClipDescription;
-        String str;
-        int i;
-        if (motionEvent.getAction() == 0) {
-            this.g2 = true;
-            motionEvent.getX();
-            motionEvent.getY();
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (getParent() instanceof po2) {
-                po2Var = (po2) getParent();
             } else {
-                po2Var = null;
+                throw r46.e();
             }
-            if (motionEvent.getAction() == 1 && this.g2) {
-                if (isFocused() && po2Var != null) {
-                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
-                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
-                        return false;
-                    }
-                    primaryClipDescription.hasMimeType("text/plain");
-                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
-                    if (itemAt != null && itemAt.getText() != null) {
-                        str = itemAt.getText().toString();
-                    } else {
-                        str = "";
-                    }
-                    try {
-                        i = Integer.parseInt(str);
-                    } catch (Exception unused) {
-                        i = -1;
-                    }
-                    if (i > 0) {
-                        startActionMode(new bp2(this, (byte) 0));
-                    }
-                } else {
-                    requestFocus();
-                }
-                setSelection(0);
-                if (this.Y1) {
-                    cn.I3(this);
-                }
-            }
-            this.g2 = false;
         }
-        return this.g2;
+        throw r46.c();
+    }
+
+    public final void E() {
+        int i = this.d + this.e;
+        this.d = i;
+        int i2 = i - this.g;
+        int i3 = this.i;
+        if (i2 > i3) {
+            int i4 = i2 - i3;
+            this.e = i4;
+            this.d = i - i4;
+            return;
+        }
+        this.e = 0;
+    }
+
+    public final void F(int i) {
+        if (i >= 0) {
+            int i2 = this.d;
+            int i3 = this.f;
+            if (i <= i2 - i3) {
+                this.f = i3 + i;
+                return;
+            }
+            throw r46.e();
+        }
+        throw r46.d();
     }
 
     @Override
-    public final boolean requestFocus(int i, Rect rect) {
-        ((ViewGroup) getParent()).invalidate();
-        return super.requestFocus(i, rect);
+    public final void a(int i) {
+        if (this.h == i) {
+            return;
+        }
+        throw new IOException("Protocol message end-group tag did not match expected tag.");
     }
 
-    public void setShowSoftInputOnFocusCompat(boolean z) {
-        this.Y1 = z;
-        setShowSoftInputOnFocus(z);
+    @Override
+    public final int b() {
+        return this.f - this.g;
+    }
+
+    @Override
+    public final boolean c() {
+        if (this.f == this.d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(int i) {
+        this.i = i;
+        E();
+    }
+
+    @Override
+    public final int e(int i) {
+        if (i >= 0) {
+            int b = b() + i;
+            if (b >= 0) {
+                int i2 = this.i;
+                if (b <= i2) {
+                    this.i = b;
+                    E();
+                    return i2;
+                }
+                throw r46.e();
+            }
+            throw new IOException("Failed to parse the message.");
+        }
+        throw r46.d();
+    }
+
+    @Override
+    public final boolean f() {
+        if (C() != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final k81 g() {
+        byte[] bArr;
+        int B = B();
+        byte[] bArr2 = this.c;
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                k81 h = k81.h(i2, B, bArr2);
+                this.f += B;
+                return h;
+            }
+        }
+        if (B == 0) {
+            return k81.c;
+        }
+        if (B > 0) {
+            int i3 = this.d;
+            int i4 = this.f;
+            if (B <= i3 - i4) {
+                int i5 = B + i4;
+                this.f = i5;
+                bArr = Arrays.copyOfRange(bArr2, i4, i5);
+            } else {
+                throw r46.e();
+            }
+        } else if (B == 0) {
+            bArr = d46.b;
+        } else {
+            throw r46.d();
+        }
+        k81 k81Var = k81.c;
+        return new k81(bArr);
+    }
+
+    @Override
+    public final double h() {
+        return Double.longBitsToDouble(A());
+    }
+
+    @Override
+    public final int i() {
+        return B();
+    }
+
+    @Override
+    public final int j() {
+        return z();
+    }
+
+    @Override
+    public final long k() {
+        return A();
+    }
+
+    @Override
+    public final float l() {
+        return Float.intBitsToFloat(z());
+    }
+
+    @Override
+    public final int m() {
+        return B();
+    }
+
+    @Override
+    public final long n() {
+        return C();
+    }
+
+    @Override
+    public final int o() {
+        return z();
+    }
+
+    @Override
+    public final long p() {
+        return A();
+    }
+
+    @Override
+    public final int q() {
+        int B = B();
+        return (B >>> 1) ^ (-(B & 1));
+    }
+
+    @Override
+    public final long r() {
+        long C = C();
+        return (C >>> 1) ^ (-(C & 1));
+    }
+
+    @Override
+    public final String s() {
+        int B = B();
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                String str = new String(this.c, i2, B, d46.a);
+                this.f += B;
+                return str;
+            }
+        }
+        if (B == 0) {
+            return "";
+        }
+        if (B < 0) {
+            throw r46.d();
+        }
+        throw r46.e();
+    }
+
+    @Override
+    public final String t() {
+        int B = B();
+        if (B > 0) {
+            int i = this.d;
+            int i2 = this.f;
+            if (B <= i - i2) {
+                String a = fhe.a.a(i2, B, this.c);
+                this.f += B;
+                return a;
+            }
+        }
+        if (B == 0) {
+            return "";
+        }
+        if (B <= 0) {
+            throw r46.d();
+        }
+        throw r46.e();
+    }
+
+    @Override
+    public final int u() {
+        if (c()) {
+            this.h = 0;
+            return 0;
+        }
+        int B = B();
+        this.h = B;
+        if ((B >>> 3) != 0) {
+            return B;
+        }
+        throw new IOException("Protocol message contained an invalid tag (zero).");
+    }
+
+    @Override
+    public final int v() {
+        return B();
+    }
+
+    @Override
+    public final long w() {
+        return C();
+    }
+
+    @Override
+    public final boolean x(int i) {
+        int i2 = i & 7;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        if (i2 == 4) {
+                            return false;
+                        }
+                        if (i2 == 5) {
+                            F(4);
+                            return true;
+                        }
+                        throw r46.b();
+                    }
+                    y();
+                    a(((i >>> 3) << 3) | 4);
+                    return true;
+                }
+                F(B());
+                return true;
+            }
+            F(8);
+            return true;
+        }
+        int i4 = this.d - this.f;
+        byte[] bArr = this.c;
+        if (i4 >= 10) {
+            while (i3 < 10) {
+                int i5 = this.f;
+                this.f = i5 + 1;
+                if (bArr[i5] < 0) {
+                    i3++;
+                }
+            }
+            throw r46.c();
+        }
+        while (i3 < 10) {
+            int i6 = this.f;
+            if (i6 != this.d) {
+                this.f = i6 + 1;
+                if (bArr[i6] < 0) {
+                    i3++;
+                }
+            } else {
+                throw r46.e();
+            }
+        }
+        throw r46.c();
+        return true;
+    }
+
+    public final int z() {
+        int i = this.f;
+        if (this.d - i >= 4) {
+            this.f = i + 4;
+            byte[] bArr = this.c;
+            return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+        }
+        throw r46.e();
     }
 }

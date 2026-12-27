@@ -1,39 +1,53 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class y64 extends wh5 {
-    public final n94 Q;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public final class y64 extends FrameLayout {
+    public final Paint a;
+    public final j94 b;
 
-    public y64(n94 n94Var) {
-        super(5);
-        this.Q = n94Var;
+    public y64(j94 j94Var, Context context) {
+        super(context);
+        this.b = j94Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final int n0(int i, cm2 cm2Var, so9 so9Var) {
-        int n0 = super.n0(i, cm2Var, so9Var);
-        n94 n94Var = this.Q;
-        if (n0 != 0 && n94Var.H0.getScrollState() == 1) {
-            n94Var.b2 = false;
-            n94Var.Y();
+    public final void dispatchDraw(Canvas canvas) {
+        j94 j94Var = this.b;
+        x64 x64Var = j94Var.F0;
+        float M = an.M(50.0f) * j94Var.x1.o();
+        if (M > getMeasuredHeight()) {
+            return;
         }
-        if (n94Var.X0 == null) {
-            h74 h74Var = new h74(n94Var, n94Var.g1, n94Var.x1.a(), n94Var.x1.f(), (byte) 0);
-            n94Var.X0 = h74Var;
-            h74Var.a();
+        canvas.save();
+        if (M != 0.0f) {
+            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
         }
-        n94Var.X0.b();
-        return n0;
+        int x = j94Var.x(ord.tf);
+        Paint paint = this.a;
+        paint.setColor(x);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), x64Var.getExpandedOffset() + an.M(36.0f), paint);
+        super.dispatchDraw(canvas);
+        if (x64Var.s != null) {
+            canvas.save();
+            float f = x64Var.g0 - x64Var.h0;
+            float f2 = x64Var.w;
+            if (f2 > 0.0f) {
+                f = ((x64Var.s.getX() - x64Var.getScrollX()) * x64Var.w) + ((1.0f - f2) * f);
+            }
+            canvas.translate(f, 0.0f);
+            x64Var.s.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, so9 so9Var, int i) {
-        try {
-            di6 di6Var = new di6(recyclerView.getContext(), 2);
-            di6Var.a = i;
-            v0(di6Var);
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.b.Y();
     }
 }

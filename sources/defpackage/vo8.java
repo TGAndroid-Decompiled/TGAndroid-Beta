@@ -1,82 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-public final class vo8 extends View {
-    public boolean H;
-    public long I;
-    public float J;
-    public float K;
-    public float L;
-    public uo8 M;
-    public TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public boolean r;
-    public io s;
-    public boolean w;
-    public xo8 x;
-    public dtb y;
+import android.graphics.Path;
+import android.graphics.RectF;
+public class vo8 extends Path {
+    public int a;
+    public int b;
+    public int c;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float e = this.s.e(this.r);
-        if (e > 0.0f && this.c != null && this.f != null) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
-            canvas.save();
-            canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
-            this.c.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + cn.M(60.0f));
-            this.f.draw(canvas);
-            canvas.restore();
-            canvas.restore();
+    public final void a(int i, int i2, int i3) {
+        if (this.a == i && this.b == i2 && this.c == i3) {
+            return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        TextPaint textPaint = this.a;
-        textPaint.setColor(-1);
-        float f2 = 0.0f;
-        textPaint.setShadowLayer(cn.M(8.0f), 0.0f, 0.0f, 805306368);
-        textPaint.setTextSize(cn.M(34.0f));
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(-1);
-        textPaint2.setShadowLayer(cn.M(12.0f), 0.0f, 0.0f, 805306368);
-        textPaint2.setTextSize(cn.M(58.0f));
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(uo6.M0(2131751049, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                f = this.c.getLineWidth(0);
-            } else {
-                f = 0.0f;
-            }
-            this.d = f;
-            if (this.c.getLineCount() > 0) {
-                f2 = this.c.getLineLeft(0);
-            }
-            this.e = f2;
-        }
-    }
-
-    public void setAllowTouch(boolean z) {
-        this.w = z;
-    }
-
-    public void setFilterView(xo8 xo8Var) {
-        this.x = xo8Var;
+        rewind();
+        RectF rectF = an.P;
+        float f = i - i3;
+        float f2 = i2 + i3;
+        rectF.set(f, i2 - i3, i + i3, f2);
+        arcTo(rectF, -180.0f, 270.0f, false);
+        float f3 = i3 / 81.0f;
+        float f4 = i;
+        float f5 = f2 - (3.0f * f3);
+        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
+        float f6 = f2 - f3;
+        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
+        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
+        float f7 = f4 - (63.73f * f3);
+        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
+        float f8 = i2;
+        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
+        close();
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

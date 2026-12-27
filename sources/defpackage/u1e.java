@@ -1,34 +1,27 @@
 package defpackage;
-public abstract class u1e {
-    public static final Class a;
-    public static final boolean b;
 
-    static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+import org.telegram.ui.ActionBar.e;
+public final class u1e implements Runnable {
+    public final byte a;
+    public final a2e b;
+
+    public u1e(a2e a2eVar, byte b) {
+        this.a = b;
+        this.b = a2eVar;
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        a2e a2eVar = this.b;
+        switch (b) {
+            case 0:
+                new w19((e) a2eVar, 11, false).show();
+                return;
+            default:
+                a2eVar.e.requestFocus();
+                an.J3(a2eVar.e);
+                return;
         }
-        return false;
     }
 }

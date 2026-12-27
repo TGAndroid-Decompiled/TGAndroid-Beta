@@ -1,17 +1,23 @@
 package defpackage;
-public final class jae implements k68 {
-    public static final jae a = new Object();
 
-    static {
-        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)), 5)));
+import android.animation.ValueAnimator;
+public final class jae implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final int b;
+    public final nae c;
+
+    public jae(nae naeVar, int i) {
+        this.c = naeVar;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        nae naeVar = this.c;
+        naeVar.R = true;
+        naeVar.n.scrollBy(0, floatValue - this.a);
+        naeVar.R = false;
+        this.a = floatValue;
     }
 }

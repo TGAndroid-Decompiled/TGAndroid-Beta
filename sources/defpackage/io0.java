@@ -1,6 +1,4 @@
 package defpackage;
 public interface io0 {
-    ho0 b();
-
-    void c(ho0 ho0Var);
+    int f(krd krdVar, boolean z);
 }

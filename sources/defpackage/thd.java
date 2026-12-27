@@ -1,229 +1,28 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-public final class thd extends View {
-    public float H;
-    public ObjectAnimator I;
-    public final View J;
-    public int[] K;
-    public final n40 L;
-    public final Paint M;
-    public float N;
-    public final z6c a;
-    public final oqa b;
-    public final Paint c;
-    public final Paint d;
-    public final TextPaint e;
-    public final Paint f;
-    public String h;
-    public int n;
-    public int r;
-    public final RectF s;
-    public boolean w;
-    public final Canvas x;
-    public final Bitmap y;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class thd extends TLMethod {
+    public int position;
+    public TLRPC.InputDocument sticker;
 
-    public thd(Context context, boolean z, View view, z6c z6cVar) {
-        super(context);
-        this.K = new int[4];
-        this.L = new n40(this);
-        this.M = new Paint(1);
-        this.a = z6cVar;
-        this.b = new oqa(z6cVar);
-        this.s = new RectF();
-        if (z) {
-            Bitmap createBitmap = Bitmap.createBitmap(cn.M(18.0f), cn.M(18.0f), Bitmap.Config.ARGB_4444);
-            this.y = createBitmap;
-            this.x = new Canvas(createBitmap);
-        }
-        this.J = view;
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        textPaint.setTextSize(cn.M(14.0f));
-        textPaint.setTypeface(cn.o());
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(2.0f));
-        paint.setColor(0);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        paint2.setColor(0);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.f = new Paint(1);
-    }
-
-    private void setProgress(float f) {
-        if (this.H == f) {
-            return;
-        }
-        this.H = f;
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z == this.w) {
-            return;
-        }
-        this.w = z;
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.L, f);
-            this.I = ofFloat;
-            ofFloat.setDuration(300L);
-            this.I.start();
-            return;
-        }
-        ObjectAnimator objectAnimator = this.I;
-        if (objectAnimator != null) {
-            objectAnimator.cancel();
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.H = f;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        int[] iArr = this.K;
-        if (iArr == null) {
-            iArr = new int[4];
-            this.K = iArr;
-        }
-        iArr[i] = i2;
-        invalidate();
-    }
-
-    public TextPaint getTextPaint() {
-        return this.e;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        Canvas canvas2 = canvas;
-        RectF rectF = this.s;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        View view = this.J;
-        oqa oqaVar = this.b;
-        d7c.H1(this, view, oqaVar);
-        canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, oqaVar.b(1.0f, 1));
-        if (this.N > 0.0f) {
-            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.M);
-        }
-        int i = d7c.Tc;
-        z6c z6cVar = this.a;
-        int u0 = d7c.u0(i, z6cVar);
-        TextPaint textPaint = this.e;
-        textPaint.setColor(u0);
-        int E = k09.E(28.0f, getMeasuredWidth() - this.n, 2);
-        canvas2.drawText(this.h, cn.M(28.0f) + E, cn.M(21.0f), textPaint);
-        canvas2.save();
-        canvas2.translate(E, cn.M(7.0f));
-        Bitmap bitmap = this.y;
-        int i2 = 0;
-        Paint paint = this.f;
-        if (bitmap != null) {
-            float f4 = this.H;
-            int i3 = (f4 > 0.5f ? 1 : (f4 == 0.5f ? 0 : -1));
-            float f5 = f4 / 0.5f;
-            if (i3 <= 0) {
-                f = f5;
-                f2 = 1.0f;
-            } else {
-                f5 = 2.0f - f5;
-                f = 1.0f;
-                f2 = 1.0f;
-            }
-            float M = cn.M(f2) * f5;
-            rectF.set(M, M, cn.M(18.0f) - M, cn.M(18.0f) - M);
-            bitmap.eraseColor(0);
-            paint.setColor(d7c.u0(i, z6cVar));
-            Canvas canvas3 = this.x;
-            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-            if (f != f2) {
-                float min = Math.min(cn.M(7.0f), (cn.M(7.0f) * f) + M);
-                rectF.set(cn.M(2.0f) + min, cn.M(2.0f) + min, cn.M(16.0f) - min, cn.M(16.0f) - min);
-                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.c);
-            }
-            if (this.H > 0.5f) {
-                Paint paint2 = this.d;
-                canvas3.drawLine(cn.M(7.3f), cn.M(13.0f), (int) (cn.M(7.3f) - (cn.M(2.5f) * f3)), (int) (cn.M(13.0f) - (cn.M(2.5f) * (f2 - f5))), paint2);
-                canvas3.drawLine(cn.M(7.3f), cn.M(13.0f), (int) ((cn.M(6.0f) * f3) + cn.M(7.3f)), (int) (cn.M(13.0f) - (cn.M(6.0f) * f3)), paint2);
-            }
-            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-        } else {
-            rectF.set(0.0f, 0.0f, cn.M(18.0f), cn.M(18.0f));
-            int[] iArr = this.K;
-            if (iArr[3] != 0) {
-                while (i2 < 4) {
-                    paint.setColor(this.K[i2]);
-                    RectF rectF2 = rectF;
-                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
-                    i2++;
-                    rectF = rectF2;
-                    canvas2 = canvas;
-                }
-            } else {
-                RectF rectF3 = rectF;
-                if (iArr[2] != 0) {
-                    while (i2 < 3) {
-                        paint.setColor(this.K[i2]);
-                        RectF rectF4 = rectF3;
-                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint);
-                        rectF3 = rectF4;
-                        i2++;
-                    }
-                } else if (iArr[1] != 0) {
-                    while (i2 < 2) {
-                        paint.setColor(this.K[i2]);
-                        RectF rectF5 = rectF3;
-                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint);
-                        i2++;
-                        rectF3 = rectF5;
-                    }
-                } else {
-                    canvas2 = canvas;
-                    paint.setColor(iArr[0]);
-                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
-                }
-            }
-            canvas2 = canvas;
-        }
-        canvas2.restore();
+    public final String getName() {
+        return "stickers.changeStickerPosition";
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(56.0f) + this.r, 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(32.0f), 1073741824));
-    }
-
-    public void setDimAmount(float f) {
-        this.N = f;
-        this.M.setColor(mr2.p(-16777216, (int) (f * 255.0f)));
-        invalidate();
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-4795190);
+        this.sticker.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.position);
     }
 }

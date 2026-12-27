@@ -1,21 +1,6 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
 public abstract class d2b {
-    public Object a(List list) {
-        return null;
-    }
-
-    public List b() {
-        return new ArrayList();
-    }
-
-    public Object c() {
-        return null;
-    }
-
-    public Object d(List list) {
-        return null;
-    }
+    public static final LinkedHashSet a = new LinkedHashSet();
 }

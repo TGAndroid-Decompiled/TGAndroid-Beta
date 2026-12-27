@@ -1,35 +1,33 @@
 package defpackage;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class clc {
-    public final int a;
-    public final gx4 b;
-    public boolean i;
-    public byte[] j;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-    public final HashMap h = new HashMap();
-    public long k = -9223372036854775807L;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class clc extends TLObject {
+    public int count;
+    public ArrayList<TLRPC.TL_chatInviteImporter> importers;
+    public ArrayList<TLRPC.User> users;
 
-    public clc(int i, gx4 gx4Var) {
-        this.a = i;
-        this.b = gx4Var;
+    @Override
+    public final String getName() {
+        return "messages.chatInviteImporters";
     }
 
-    public final int a() {
-        gx4 gx4Var = this.b;
-        if (lt7.i(gx4Var.t)) {
-            int i = gx4Var.P;
-            if (i != -1) {
-                return i;
-            }
-            return 48000;
-        }
-        return 90000;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.importers = Vector.deserialize(inputSerializedData, new fjc((byte) 10), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2118733814);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.importers);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

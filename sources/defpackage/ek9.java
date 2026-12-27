@@ -1,21 +1,27 @@
 package defpackage;
+public final class ek9 implements Runnable {
+    public final byte a;
+    public final dr0 b;
+    public final tj9 c;
 
-import android.content.Context;
-public final class ek9 extends nt4 {
-    public final jk9 b0;
-
-    public ek9(jk9 jk9Var, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.b0 = jk9Var;
+    public ek9(dr0 dr0Var, tj9 tj9Var, byte b) {
+        this.a = b;
+        this.b = dr0Var;
+        this.c = tj9Var;
     }
 
     @Override
-    public final int getAdditionalHeight() {
-        mg7 mg7Var;
-        jk9 jk9Var = this.b0;
-        if (!jk9Var.L.isEmpty() && (mg7Var = jk9Var.N) != null) {
-            return cn.M(8.0f) + mg7Var.getMeasuredHeight();
+    public final void run() {
+        byte b = this.a;
+        tj9 tj9Var = this.c;
+        dr0 dr0Var = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new ek9(dr0Var, tj9Var, (byte) 1));
+                return;
+            default:
+                dr0Var.removeView(tj9Var);
+                return;
         }
-        return 0;
     }
 }

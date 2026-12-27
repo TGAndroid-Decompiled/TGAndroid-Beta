@@ -1,200 +1,39 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-public final class bod extends Layout {
-    public final aod a;
+import android.widget.FrameLayout;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class bod extends FrameLayout {
+    public pj6 a;
+    public aod b;
+    public TLRPC.TL_help_termsOfService c;
+    public ScrollView d;
+    public int e;
 
-    public bod(aod aodVar) {
-        super(aodVar.a, cod.b, Math.max(1, aodVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = aodVar;
-    }
-
-    @Override
-    public final int getBottomPadding() {
-        return 0;
-    }
-
-    @Override
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean getLineContainsTab(int i) {
-        return false;
-    }
-
-    @Override
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            aod aodVar = this.a;
-            float[][] fArr = aodVar.g;
-            if (i2 < fArr.length) {
-                int i3 = i2 + 1;
-                if (i < aodVar.e[i3]) {
-                    return i2;
-                }
-                i2 = i3;
-            } else {
-                return fArr.length - 1;
-            }
+    public final void a() {
+        aod aodVar = this.b;
+        int i = this.e;
+        oe6 oe6Var = (oe6) aodVar;
+        oe6Var.getClass();
+        mfe.h(i).d0 = null;
+        mfe.h(i).u(false);
+        LaunchActivity launchActivity = oe6Var.a;
+        ArrayList arrayList = launchActivity.h0;
+        if (!arrayList.isEmpty()) {
+            ((e) w50.g(1, arrayList)).onResume();
         }
+        launchActivity.E0.animate().alpha(0.0f).setDuration(150L).setInterpolator(an.G).withEndAction(new m46(oe6Var, (byte) 6)).start();
+        ?? tLMethod = new TLMethod();
+        tLMethod.id = this.c.id;
+        ConnectionsManager.getInstance(this.e).sendRequest(tLMethod, new cj2((byte) 0));
     }
 
-    @Override
-    public final float getLineLeft(int i) {
-        float[][] fArr = this.a.g;
-        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
-    }
-
-    @Override
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override
-    public final float getLineRight(int i) {
-        float[][] fArr = this.a.g;
-        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
-        return fArr2[fArr2.length - 1];
-    }
-
-    @Override
-    public final int getLineStart(int i) {
-        aod aodVar = this.a;
-        return aodVar.e[Math.max(0, Math.min(i, aodVar.g.length))];
-    }
-
-    @Override
-    public final int getLineTop(int i) {
-        aod aodVar = this.a;
-        return aodVar.f[Math.max(0, Math.min(i, aodVar.g.length))];
-    }
-
-    @Override
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override
-    public final int getOffsetForHorizontal(int i, float f) {
-        float[][] fArr;
-        aod aodVar = this.a;
-        int max = Math.max(0, Math.min(i, aodVar.g.length - 1));
-        float[] fArr2 = aodVar.g[max];
-        int[] iArr = aodVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
-                    i3 = i5;
-                }
-            }
-        }
-        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(aodVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        aod aodVar = this.a;
-        float[] fArr = aodVar.g[lineForOffset];
-        return fArr[Math.max(0, Math.min(i - aodVar.e[lineForOffset], fArr.length - 1))];
-    }
-
-    @Override
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override
-    public final void getSelectionPath(int i, int i2, Path path) {
-        float lineLeft;
-        float lineRight;
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                if (i3 == lineForOffset) {
-                    lineLeft = getPrimaryHorizontal(i);
-                } else {
-                    lineLeft = getLineLeft(i3);
-                }
-                float f = lineLeft;
-                if (i3 == lineForOffset2) {
-                    lineRight = getPrimaryHorizontal(i2);
-                } else {
-                    lineRight = getLineRight(i3);
-                }
-                float f2 = lineRight;
-                if (f2 > f) {
-                    path2 = path;
-                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
-                }
-                i3++;
-                path = path2;
-            }
-        }
-    }
-
-    @Override
-    public final int getTopPadding() {
-        return 0;
-    }
-
-    @Override
-    public final boolean isRtlCharAt(int i) {
-        return false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
+    public void setDelegate(aod aodVar) {
+        this.b = aodVar;
     }
 }

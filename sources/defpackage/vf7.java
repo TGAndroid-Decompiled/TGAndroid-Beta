@@ -1,20 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-public interface vf7 {
-    boolean b(cxb cxbVar);
+import android.transition.Transition;
+import android.widget.PopupWindow;
+public abstract class vf7 {
+    public static void a(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setEnterTransition(transition);
+    }
 
-    boolean c();
-
-    boolean e(ff7 ff7Var);
-
-    void f(bf7 bf7Var, boolean z);
-
-    void h(uf7 uf7Var);
-
-    boolean i(ff7 ff7Var);
-
-    void j();
-
-    void k(Context context, bf7 bf7Var);
+    public static void b(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setExitTransition(transition);
+    }
 }

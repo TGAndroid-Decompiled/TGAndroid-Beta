@@ -1,48 +1,51 @@
 package defpackage;
-public final class wm6 extends xm6 implements hg6 {
-    public final kg6 e;
-    public final bx7 f;
+public final class wm6 implements Runnable {
+    public final byte a;
+    public final ym6 b;
 
-    public wm6(bx7 bx7Var, kg6 kg6Var, n68 n68Var) {
-        super(bx7Var, n68Var);
-        this.f = bx7Var;
-        this.e = kg6Var;
+    public wm6(ym6 ym6Var, byte b) {
+        this.a = b;
+        this.b = ym6Var;
     }
 
     @Override
-    public final void b(kg6 kg6Var, ag6 ag6Var) {
-        kg6 kg6Var2 = this.e;
-        bg6 bg6Var = kg6Var2.m().b;
-        if (bg6Var == bg6.a) {
-            this.f.h(this.a);
-            return;
+    public final void run() {
+        byte b = this.a;
+        ym6 ym6Var = this.b;
+        switch (b) {
+            case 0:
+                ym6Var.u();
+                e38.f(ym6Var.e).k(178, Long.valueOf(ym6Var.s.id));
+                ym6Var.E(true);
+                return;
+            case 1:
+                ym6Var.A();
+                return;
+            case 2:
+                ym6Var.B();
+                return;
+            case 3:
+                e38.f(ym6Var.e).k(178, Long.valueOf(ym6Var.j()));
+                return;
+            case 4:
+            case 7:
+                ym6Var.G();
+                return;
+            case 5:
+                ym6Var.B();
+                return;
+            case 6:
+                if (!ym6Var.w) {
+                    ym6Var.x();
+                    return;
+                }
+                return;
+            case 8:
+                ym6Var.A();
+                return;
+            default:
+                ym6Var.f();
+                return;
         }
-        bg6 bg6Var2 = null;
-        while (bg6Var2 != bg6Var) {
-            a(e());
-            bg6Var2 = bg6Var;
-            bg6Var = kg6Var2.m().b;
-        }
-    }
-
-    @Override
-    public final void c() {
-        this.e.m().b(this);
-    }
-
-    @Override
-    public final boolean d(kg6 kg6Var) {
-        if (this.e == kg6Var) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean e() {
-        if (this.e.m().b.compareTo(bg6.d) >= 0) {
-            return true;
-        }
-        return false;
     }
 }

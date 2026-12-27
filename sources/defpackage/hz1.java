@@ -1,43 +1,45 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class hz1 implements jt0, we, p04, m8 {
-    public final ChatActivityEnterView a;
+public final class hz1 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean b;
+    public final a38 c;
 
-    public hz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public hz1(a38 a38Var, boolean z, byte b) {
+        this.a = b;
+        this.c = a38Var;
+        this.b = z;
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView;
-        p02 p02Var;
-        float f = ChatActivityEnterView.s9;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (p02Var = (chatActivityEnterView = this.a).R0) != null && p02Var.isShowing()) {
-            chatActivityEnterView.R0.dismiss();
-        }
-    }
-
-    @Override
-    public final void u() {
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.I0.f();
-        y12 y12Var = chatActivityEnterView.R3;
-        if (y12Var != null) {
-            y12Var.V0(chatActivityEnterView.I0.getTextToUse());
-        }
-    }
-
-    @Override
-    public final void y(ef efVar, int i) {
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.V();
-        u02 u02Var = chatActivityEnterView.I0;
-        if (u02Var != null) {
-            u02Var.setText("");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = true;
+        boolean z2 = this.b;
+        a38 a38Var = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) a38Var;
+                float f = ChatActivityEnterView.s9;
+                if (sd.b(chatActivityEnterView.U, chatActivityEnterView.n()) == null) {
+                    z = false;
+                }
+                if (z || z2) {
+                    an.i3(new py1(chatActivityEnterView, z, (byte) 0), 180L);
+                    return;
+                }
+                return;
+            default:
+                lvb lvbVar = (lvb) a38Var;
+                lvbVar.E2 = false;
+                lvbVar.b1.x(7, true);
+                if (z2) {
+                    lvbVar.p(true);
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,70 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class erc implements RequestDelegate {
-    public final byte a;
-    public final lrc b;
-
-    public erc(lrc lrcVar, byte b) {
-        this.a = b;
-        this.b = lrcVar;
+import org.telegram.tgnet.tl.TL_keyboard;
+public abstract class erc {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto != null) {
+            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+            if (cls.isInstance(type)) {
+                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+            }
+            return null;
+        }
+        return null;
     }
 
-    @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final lrc lrcVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        lrc lrcVar2 = lrcVar;
-                        switch (b2) {
-                            case 0:
-                                lrcVar2.q0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                lrcVar2.r0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                cn.g3(new grc(lrcVar, tL_error, (byte) 1));
-                return;
-            case 2:
-                cn.g3(new grc(lrcVar, tL_error, (byte) 0));
-                return;
-            case 3:
-                cn.g3(new grc(lrcVar, tL_error, (byte) 3));
-                return;
-            default:
-                lrcVar.getClass();
-                cn.g3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        lrc lrcVar2 = lrcVar;
-                        switch (b2) {
-                            case 0:
-                                lrcVar2.q0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                lrcVar2.r0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
+            return false;
         }
+        return true;
+    }
+
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (a(keyboardButtonProto, cls) != null) {
+            return true;
+        }
+        return false;
     }
 }

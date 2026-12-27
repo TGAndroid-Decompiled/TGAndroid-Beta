@@ -1,113 +1,130 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class cy extends FrameLayout {
-    public final LinearLayout a;
-    public boolean b;
-    public final yg0 c;
-    public final TextView d;
-    public final TextView e;
-    public final TextView f;
-    public final d81 h;
-    public ValueAnimator n;
-    public boolean r;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.List;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
+public final class cy extends st8 {
+    public final int[] a = new int[2];
+    public final List b;
+    public final o c;
 
-    public cy(Context context) {
-        super(context);
-        this.r = true;
-        setVisibility(8);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setPadding(cn.M(32.0f), cn.M(24.0f), cn.M(32.0f), cn.M(24.0f));
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(3);
-        addView(linearLayout, eff.e(-2, -2, 17));
-        yg0 yg0Var = new yg0(context);
-        this.c = yg0Var;
-        linearLayout.addView(yg0Var, eff.o(100, 100));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 19.0f);
-        textView.setTypeface(cn.o());
-        textView.setTextColor(-1);
-        TextView l = hd9.l(linearLayout, textView, eff.t(-2, -2, 3, 0, 4, 0, 2), context);
-        this.e = l;
-        l.setTextSize(1, 15.0f);
-        l.setTextColor(-1);
-        l.setSingleLine(false);
-        l.setMaxLines(3);
-        TextView l2 = hd9.l(linearLayout, l, eff.t(-2, -2, 3, 0, 0, 0, 1), context);
-        this.f = l2;
-        l2.setTextSize(1, 12.0f);
-        l2.setTextColor(-1);
-        l2.setAlpha(0.4f);
-        linearLayout.addView(l2, eff.r(-2, -2, 3));
-        d81 d81Var = new d81(null, context, true);
-        this.h = d81Var;
-        d81Var.setMinWidth(cn.M(140.0f));
-        d81Var.i(uo6.M0(2131745904, null), false, true);
-        linearLayout.addView(d81Var, eff.t(-2, 40, 3, 0, 12, 0, 0));
-    }
-
-    public final void a(String str, String str2) {
-        this.d.setText(uo6.M0(2131742268, null));
-        hd9.q(null, null, 2131742270, new Object[]{str}, this.e);
-        this.f.setText(str2);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        int i;
-        int i2;
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (z2) {
-            float f = 1.0f;
-            float f2 = 0.0f;
-            if (!z) {
-                f2 = 1.0f;
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.n = ofFloat;
-            ofFloat.addUpdateListener(new f0(this, (byte) 9));
-            this.n.start();
-            return;
-        }
-        int i3 = -1;
-        if (!z) {
-            i = -16777216;
-        } else {
-            i = -1;
-        }
-        this.d.setTextColor(i);
-        if (!z) {
-            i2 = -16777216;
-        } else {
-            i2 = -1;
-        }
-        this.e.setTextColor(i2);
-        if (!z) {
-            i3 = -16777216;
-        }
-        this.f.setTextColor(i3);
+    public cy(o oVar, List list) {
+        this.c = oVar;
+        this.b = list;
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0 && !this.b) {
-            this.b = true;
-            i57.e0(yuc.w0).g2(this.c, "tg_placeholders_android", "🧐", "100_100");
+    public final void C() {
+        this.c.k();
+    }
+
+    @Override
+    public final zt8 M(vh7 vh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (i >= 0) {
+            List list = this.b;
+            if (i < list.size()) {
+                o oVar = this.c;
+                int[] iArr = this.a;
+                ImageReceiver e0 = e0(oVar.y0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
+                if (e0 != null) {
+                    zt8 zt8Var = new zt8();
+                    zt8Var.b = iArr[0];
+                    zt8Var.c = iArr[1];
+                    zt8Var.d = oVar.y0[0].b;
+                    zt8Var.a = e0;
+                    zt8Var.e = e0.o();
+                    zt8Var.h = e0.y();
+                    zt8Var.j = oVar.N0;
+                    return zt8Var;
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final void Z(int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cy.Z(int):void");
+    }
+
+    public final ImageReceiver e0(ViewGroup viewGroup, TL_iv.PageBlock pageBlock, int[] iArr) {
+        int childCount = viewGroup.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            ImageReceiver f0 = f0(viewGroup.getChildAt(i), pageBlock, iArr);
+            if (f0 != null) {
+                return f0;
+            }
+        }
+        return null;
+    }
+
+    public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
+        yn9 yn9Var;
+        ImageReceiver f0;
+        ImageReceiver f02;
+        VideoPlayerHolderBase videoPlayerHolderBase;
+        if (view instanceof zw) {
+            zw zwVar = (zw) view;
+            if (zwVar.R == pageBlock) {
+                view.getLocationInWindow(iArr);
+                return zwVar.e;
+            }
+            return null;
+        } else if (view instanceof ux) {
+            ux uxVar = (ux) view;
+            ImageReceiver imageReceiver = uxVar.e;
+            TextureView textureView = uxVar.n;
+            if (uxVar.P == pageBlock) {
+                view.getLocationInWindow(iArr);
+                o oVar = this.c;
+                if (uxVar == oVar.y && (videoPlayerHolderBase = oVar.x) != null && videoPlayerHolderBase.firstFrameRendered && textureView.getSurfaceTexture() != null) {
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        Surface surface = new Surface(textureView.getSurfaceTexture());
+                        Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                        an.z0(surface, createBitmap);
+                        surface.release();
+                        imageReceiver.e0(createBitmap);
+                    } else {
+                        imageReceiver.e0(textureView.getBitmap());
+                    }
+                    textureView.setAlpha(0.0f);
+                }
+                return imageReceiver;
+            }
+            return null;
+        } else if (view instanceof jw) {
+            ImageReceiver e0 = e0(((jw) view).a, pageBlock, iArr);
+            if (e0 != null) {
+                return e0;
+            }
+            return null;
+        } else if (view instanceof mx) {
+            ImageReceiver e02 = e0(((mx) view).b, pageBlock, iArr);
+            if (e02 != null) {
+                return e02;
+            }
+            return null;
+        } else if (view instanceof uw) {
+            yn9 yn9Var2 = ((uw) view).d;
+            if (yn9Var2 != null && (f02 = f0(yn9Var2.a, pageBlock, iArr)) != null) {
+                return f02;
+            }
+            return null;
+        } else if ((view instanceof xw) && (yn9Var = ((xw) view).d) != null && (f0 = f0(yn9Var.a, pageBlock, iArr)) != null) {
+            return f0;
+        } else {
+            return null;
         }
     }
 }

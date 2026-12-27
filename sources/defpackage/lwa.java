@@ -1,112 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class lwa extends Drawable {
-    public final Paint a;
-    public final vi9 b;
-    public final Drawable c;
-    public final z6c d;
-    public int e;
-    public int f;
-    public int g;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class lwa extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final bxa c;
 
-    public lwa(Context context, View view, boolean z, int i, z6c z6cVar) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.g = 255;
-        this.d = z6cVar;
-        this.e = d7c.u0(d7c.Qk, z6cVar);
-        this.f = d7c.u0(d7c.Rk, z6cVar);
-        paint.setShader(new LinearGradient(0.0f, 0.0f, cn.M(56.0f), cn.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        if (z) {
-            vi9 vi9Var = new vi9(2131624249, cn.M(42.0f), cn.M(42.0f), true, null);
-            this.b = vi9Var;
-            vi9Var.N(view);
-            cn.h3(new l55(vi9Var, (byte) 8), 450L);
-            this.c = null;
-            return;
-        }
-        this.b = null;
-        Drawable e = y50.e(context, i);
-        this.c = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+    public lwa(bxa bxaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = bxaVar;
+        this.b = z;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        z6c z6cVar = this.d;
-        try {
-            int u0 = d7c.u0(d7c.Qk, z6cVar);
-            int u02 = d7c.u0(d7c.Rk, z6cVar);
-            if (u0 != this.e || u02 != this.f) {
-                this.e = u0;
-                this.f = u02;
-                paint.setShader(new LinearGradient(0.0f, 0.0f, cn.M(56.0f), cn.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
-        }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
-        paint.setAlpha(this.g);
-        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
-        canvas.drawRoundRect(rectF, min, min, paint);
-        canvas.restore();
-        Drawable drawable = this.b;
-        if (drawable != null) {
-            f = 20.0f;
-        } else {
-            f = 15.0f;
-        }
-        int M = cn.M(f);
-        Rect rect = cn.Q;
-        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-        if (drawable == null) {
-            drawable = this.c;
-        }
-        if (drawable != null) {
-            drawable.setBounds(rect);
-            drawable.setAlpha(this.g);
-            drawable.draw(canvas);
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        bxa bxaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = bxaVar.N1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(bxaVar.x1)) {
+                    bxaVar.x1 = null;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(56.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(56.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        bxa bxaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = bxaVar.N1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        bxaVar.M1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = bxaVar.p1;
+                if (animator.equals(bxaVar.x1)) {
+                    if (!z) {
+                        bxaVar.l1.setVisibility(4);
+                        FrameLayout frameLayout2 = bxaVar.W1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        bxaVar.o1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    bxaVar.x1 = null;
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,76 +1,45 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 public final class ty4 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
-    public final int m = d7c.Gh;
-    public final int n = d7c.Hh;
-    public final int o = d7c.Ih;
-    public final int p = d7c.Jh;
-    public final int q = d7c.Rh;
-    public final int r = d7c.Sh;
-    public final int s = d7c.Th;
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public u05 c;
+    public final bz4 d;
 
-    public ty4(int i) {
-        this.i = i;
-        a();
+    public ty4(bz4 bz4Var) {
+        this.d = bz4Var;
     }
 
     public final void a() {
-        int i = this.i;
-        if (i == 0) {
-            int v0 = d7c.v0(null, this.m, false);
-            this.j = v0;
-            int v02 = d7c.v0(null, this.n, false);
-            this.k = v02;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 1) {
-            int v03 = d7c.v0(null, this.o, false);
-            this.j = v03;
-            int v04 = d7c.v0(null, this.p, false);
-            this.k = v04;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
-        } else if (i == 3) {
-            int v05 = d7c.v0(null, this.q, false);
-            this.j = v05;
-            int v06 = d7c.v0(null, this.s, false);
-            this.l = v06;
-            int v07 = d7c.v0(null, this.r, false);
-            this.k = v07;
-            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+        boolean K = bz4.K(3);
+        bz4 bz4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + bz4Var);
         }
-    }
-
-    public final void b(Paint paint) {
-        int i = this.i;
-        if (i != 0 && i != 1 && i != 3) {
-            paint.setShader(null);
-            paint.setColor(d7c.v0(null, d7c.Kh, false));
-        } else if (!ml6.e(512)) {
-            paint.setShader(null);
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i == 3) {
-                paint.setColor(mr2.f(0.5f, mr2.f(0.5f, i2, i3), this.l));
-            } else {
-                paint.setColor(mr2.f(0.5f, i2, i3));
+        if (bz4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + bz4Var.h);
+        }
+        cg0 cg0Var = bz4Var.h;
+        if (cg0Var != null) {
+            cg0Var.r = false;
+            cg0Var.d();
+            cg0 cg0Var2 = bz4Var.h;
+            bp4 bp4Var = new bp4(bz4Var, (byte) 13);
+            ArrayList arrayList = cg0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                cg0Var2.p = arrayList;
             }
-        } else {
-            paint.setShader(this.g);
+            arrayList.add(bp4Var);
+            bz4Var.h.e(false, true);
+            bz4Var.i = true;
+            bz4Var.A(true);
+            bz4Var.E();
+            bz4Var.i = false;
+            bz4Var.h = null;
         }
     }
 }

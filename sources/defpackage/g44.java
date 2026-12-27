@@ -1,32 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-public final class g44 implements Runnable {
-    public final ArrayList a;
-    public final byte b;
+import androidx.emoji2.text.EmojiCompatInitializer;
+public final class g44 implements eg6 {
+    public final xf6 a;
 
-    public g44(List list, int i, Throwable th) {
-        wjf.a(list, "initCallbacks cannot be null");
-        this.a = new ArrayList(list);
-        this.b = i;
-    }
-
-    @Override
-    public final void run() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        if (this.b != 1) {
-            while (i < size) {
-                ((f44) arrayList.get(i)).getClass();
-                i++;
-            }
-            return;
-        }
-        while (i < size) {
-            ((f44) arrayList.get(i)).a();
-            i++;
-        }
+    public g44(EmojiCompatInitializer emojiCompatInitializer, xf6 xf6Var) {
+        this.a = xf6Var;
     }
 }

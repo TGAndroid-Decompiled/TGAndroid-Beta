@@ -1,16 +1,20 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class eo2 extends g26 {
-    public static final Pattern e = qy6.n;
+import android.content.Intent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class eo2 extends c4 {
+    public static final Parcelable.Creator<eo2> CREATOR = new zgf((byte) 1);
+    public final Intent a;
 
-    @Override
-    public final defpackage.iw6 b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eo2.b():iw6");
+    public eo2(Intent intent) {
+        this.a = intent;
     }
 
     @Override
-    public final char c() {
-        return ']';
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 1, this.a, i);
+        g6h.s(parcel, r);
     }
 }

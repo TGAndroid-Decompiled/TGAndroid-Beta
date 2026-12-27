@@ -1,22 +1,12 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class sp9 {
-    public final tp9 a;
+import android.view.View;
+public interface sp9 {
+    boolean B(int i);
 
-    public sp9(tp9 tp9Var) {
-        this.a = tp9Var;
-    }
+    void e(boolean z);
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
+    boolean m(int i);
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        tp9 tp9Var = this.a;
-        tp9Var.g = string;
-        tp9Var.h = bundle.getString("transferableTitle");
-    }
+    void v(View view, boolean z);
 }

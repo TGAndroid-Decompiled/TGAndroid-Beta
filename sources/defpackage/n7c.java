@@ -1,15 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.ThemeActivity;
-public final class n7c extends d6 {
-    public final ThemeActivity a;
-
-    public n7c(ThemeActivity themeActivity) {
-        this.a = themeActivity;
-    }
-
-    @Override
-    public final void b(int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n7c.b(int):void");
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+public abstract class n7c extends TLObject {
+    public static n7c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (i != -1917633461) {
+            if (i != -253435722) {
+                if (i != 1862904881) {
+                    tLObject = null;
+                } else {
+                    tLObject = new TLObject();
+                }
+            } else {
+                ?? tLObject2 = new TLObject();
+                tLObject2.options = new ArrayList<>();
+                tLObject = tLObject2;
+            }
+        } else {
+            tLObject = new TLObject();
+        }
+        return (n7c) TLObject.TLdeserialize("ReportResult", tLObject, inputSerializedData, i, z);
     }
 }

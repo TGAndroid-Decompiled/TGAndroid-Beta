@@ -1,13 +1,48 @@
 package defpackage;
-public abstract class spf {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        tjf.d(j, "out of range: %s", z);
-        return (byte) j;
+public final class spf extends bmf {
+    public static final spf r = new spf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
+
+    public spf(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+    }
+
+    @Override
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int g() {
+        return this.n;
+    }
+
+    @Override
+    public final Object get(int i) {
+        lgh.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

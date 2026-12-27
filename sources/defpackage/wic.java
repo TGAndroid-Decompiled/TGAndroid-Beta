@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-public final class wic extends lo9 {
-    public final byte a;
-    public final gjc b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class wic extends TLObject {
+    public TLRPC.DialogFilter filter;
+    public TL_chatlists.TL_exportedChatlistInvite invite;
 
-    public wic(gjc gjcVar, byte b) {
-        this.a = b;
-        this.b = gjcVar;
+    @Override
+    public final String getName() {
+        return "chatlists.exportedChatlistInvite";
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ox3 ox3Var;
-        byte b = this.a;
-        gjc gjcVar = this.b;
-        switch (b) {
-            case 0:
-                gjcVar.H0();
-                return;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (ox3Var = gjcVar.l1) != null) {
-                    ox3Var.f(i, i2);
-                    gjcVar.G0();
-                    return;
-                }
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.filter = TLRPC.DialogFilter.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.invite = TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(283567014);
+        this.filter.serializeToStream(outputSerializedData);
+        this.invite.serializeToStream(outputSerializedData);
     }
 }

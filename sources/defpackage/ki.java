@@ -1,54 +1,47 @@
 package defpackage;
-public final class ki implements p58 {
-    public final byte a;
-    public final int[] b;
 
-    public ki(int[] iArr, byte b) {
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+public final class ki implements ve {
+    public final byte a;
+    public final Context b;
+
+    public ki(Context context, byte b) {
         this.a = b;
-        this.b = iArr;
+        this.b = context;
     }
 
     @Override
-    public final String c(int i) {
+    public final void o(df dfVar, int i) {
         byte b = this.a;
-        int[] iArr = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                int i2 = iArr[i];
-                if (i2 == 0) {
-                    return uo6.M0(2131753803, null);
+                try {
+                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
+                    return;
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                    return;
                 }
-                if (i2 < 10080) {
-                    return uo6.G(i2 / 1440, "Days", new Object[0]);
+            case 1:
+                g31.u(context, a41.g);
+                return;
+            case 2:
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    return;
+                } catch (Exception unused) {
+                    return;
                 }
-                if (i2 < 44640) {
-                    return uo6.G(i2 / 10080, "Weeks", new Object[0]);
-                }
-                if (i2 < 525600) {
-                    return uo6.G(i2 / 44640, "Months", new Object[0]);
-                }
-                return uo6.G(i2 / 525600, "Years", new Object[0]);
             default:
-                int i3 = iArr[i];
-                if (i3 == 0) {
-                    return uo6.M0(2131747941, null);
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    return;
+                } catch (Exception unused2) {
+                    return;
                 }
-                if (i3 < 60) {
-                    return uo6.G(i3, "Minutes", new Object[0]);
-                }
-                if (i3 < 1440) {
-                    return uo6.G(i3 / 60, "Hours", new Object[0]);
-                }
-                if (i3 < 10080) {
-                    return uo6.G(i3 / 1440, "Days", new Object[0]);
-                }
-                if (i3 < 44640) {
-                    return uo6.G(i3 / 10080, "Weeks", new Object[0]);
-                }
-                if (i3 < 525600) {
-                    return uo6.G(i3 / 44640, "Months", new Object[0]);
-                }
-                return uo6.G(i3 / 525600, "Years", new Object[0]);
         }
     }
 }

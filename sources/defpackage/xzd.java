@@ -1,54 +1,42 @@
 package defpackage;
-
-import java.util.Iterator;
-import java.util.Map;
-public final class xzd extends dzd {
-    public final transient ryd r;
-    public final transient Object[] s;
-    public final transient int w;
-
-    public xzd(ryd rydVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = rydVar;
-        this.s = objArr;
-        this.w = i;
+public enum xzd extends u0e {
+    public xzd() {
+        super("CommentEndBang", 49);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
+    public final void c(eyd eydVar, in1 in1Var) {
+        uxd uxdVar = eydVar.n;
+        char d = in1Var.d();
+        tzd tzdVar = u0e.n0;
+        if (d != 0) {
+            if (d != '-') {
+                pyd pydVar = u0e.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        StringBuilder sb = uxdVar.e;
+                        sb.append("--!");
+                        sb.append(d);
+                        eydVar.c = tzdVar;
+                        return;
+                    }
+                    eydVar.l(this);
+                    eydVar.i();
+                    eydVar.c = pydVar;
+                    return;
+                }
+                eydVar.i();
+                eydVar.c = pydVar;
+                return;
             }
+            uxdVar.e.append("--!");
+            eydVar.c = u0e.o0;
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        dyd dydVar = this.n;
-        if (dydVar == null) {
-            dydVar = new tzd(this);
-            this.n = dydVar;
-        }
-        return dydVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        dyd dydVar = this.n;
-        if (dydVar == null) {
-            dydVar = new tzd(this);
-            this.n = dydVar;
-        }
-        return dydVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+        eydVar.m(this);
+        StringBuilder sb2 = uxdVar.e;
+        sb2.append("--!");
+        sb2.append((char) 65533);
+        eydVar.c = tzdVar;
     }
 }

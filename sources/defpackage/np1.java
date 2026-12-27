@@ -1,57 +1,55 @@
 package defpackage;
-
-import android.content.SharedPreferences;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class np1 implements Runnable {
+public final class np1 implements gy2 {
     public final byte a;
-    public final boolean[] b;
+    public final rx1 b;
 
-    public np1(boolean[] zArr, byte b) {
+    public np1(rx1 rx1Var, byte b) {
         this.a = b;
-        this.b = zArr;
+        this.b = rx1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean[] zArr = this.b;
-        switch (b) {
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                zArr[0] = true;
-                return;
-            case 1:
-                dt3[] dt3VarArr = DictationAsr.a;
-                zArr[0] = true;
-                return;
-            case 2:
-                dt3[] dt3VarArr2 = DictationAsr.a;
-                zArr[0] = true;
-                return;
-            case 3:
-                zArr[0] = true;
-                return;
-            case 4:
-                zArr[0] = true;
-                return;
-            case 5:
-                zArr[0] = true;
-                return;
-            case 6:
-                zArr[0] = true;
-                return;
-            case 7:
-                zArr[0] = true;
-                return;
-            case 8:
-                if (!zArr[0]) {
-                    SharedPreferences g1 = cq7.g1();
-                    g1.edit().putInt("showchattagsinfo", g1.getInt("showchattagsinfo", 3) - 1).apply();
-                    zArr[0] = true;
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                rx1 rx1Var = this.b;
+                if (intValue == 0) {
+                    rx1Var.E1 = 0;
+                    rx1Var.Cd(true);
+                    rx1Var.getMessagesController().G3(rx1Var.q6, rx1Var.c());
                     return;
                 }
+                rx1Var.Cd(true);
+                rx1Var.l(num.intValue(), 0, false, 0, true, 0);
+                return;
+            case 1:
+                Integer num2 = (Integer) obj;
+                int intValue2 = num2.intValue();
+                rx1 rx1Var2 = this.b;
+                if (intValue2 == 0) {
+                    rx1Var2.F1 = 0;
+                    rx1Var2.Bd(true);
+                    rx1Var2.getMessagesController().F3(rx1Var2.q6, rx1Var2.c());
+                    return;
+                }
+                int i = rx1Var2.F1 - 1;
+                rx1Var2.F1 = i;
+                if (i <= 0) {
+                    rx1Var2.getMessagesController().F3(rx1Var2.q6, rx1Var2.c());
+                }
+                rx1Var2.Bd(true);
+                rx1Var2.l(num2.intValue(), 0, false, 0, true, 0);
                 return;
             default:
-                zArr[0] = true;
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                rx1 rx1Var3 = this.b;
+                rx1Var3.C7 = booleanValue;
+                if (!booleanValue) {
+                    rx1Var3.X6();
+                    return;
+                }
                 return;
         }
     }

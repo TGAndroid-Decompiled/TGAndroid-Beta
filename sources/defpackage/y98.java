@@ -1,38 +1,57 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public final class y98 {
-    public final LaunchActivity a;
-    public final ArrayList b = new ArrayList();
-    public int c = Integer.MIN_VALUE;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class y98 implements TextWatcher {
+    public final z98 a;
 
-    public y98(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public y98(z98 z98Var) {
+        this.a = z98Var;
     }
 
-    public final void a() {
-        boolean isEmpty = this.b.isEmpty();
-        LaunchActivity launchActivity = this.a;
-        try {
-            if (!isEmpty && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (Build.VERSION.SDK_INT < 24 || !launchActivity.isInMultiWindowMode())) {
-                if (this.c == Integer.MIN_VALUE) {
-                    this.c = launchActivity.getRequestedOrientation();
-                }
-                if (launchActivity.getRequestedOrientation() != 1) {
-                    launchActivity.setRequestedOrientation(1);
-                    return;
-                }
-                return;
-            }
-            int i = this.c;
-            if (i != Integer.MIN_VALUE) {
-                launchActivity.setRequestedOrientation(i);
-                this.c = Integer.MIN_VALUE;
-            }
-        } catch (Exception e) {
-            rk4.g(e, true);
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        boolean z;
+        hl i;
+        long j;
+        if (editable == null) {
+            obj = "";
+        } else {
+            obj = editable.toString();
         }
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
+        }
+        if (!obj.isEmpty() && !".".equals(obj)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            i = null;
+        } else {
+            i = hl.i(obj, il.b);
+        }
+        if (!z && i == null) {
+            editable.delete(obj.length() - 1, obj.length());
+            return;
+        }
+        if (z) {
+            j = 0;
+        } else {
+            j = i.b;
+        }
+        this.a.A0(j);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

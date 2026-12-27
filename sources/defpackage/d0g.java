@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class d0g {
+
+import java.util.concurrent.TimeoutException;
+public final class d0g extends TimeoutException {
+    @Override
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
 }

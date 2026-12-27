@@ -1,157 +1,131 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.utils.twidget.z;
-public final class ku0 implements Runnable {
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import org.json.JSONObject;
+public final class ku0 implements SensorEventListener {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public long b;
+    public float[] c;
+    public final ou0 d;
 
-    public ku0(FirebaseMessaging firebaseMessaging, long j) {
-        this.a = (byte) 1;
-        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new w58("firebase-iid-executor"));
-        this.d = firebaseMessaging;
-        this.b = j;
-        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
-        this.c = newWakeLock;
-        newWakeLock.setReferenceCounted(false);
+    public ku0(ou0 ou0Var, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = ou0Var;
+                this.c = new float[3];
+                return;
+            default:
+                this.d = ou0Var;
+                return;
+        }
     }
 
-    public final boolean a() {
-        NetworkInfo networkInfo;
-        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
-        if (connectivityManager != null) {
-            networkInfo = connectivityManager.getActiveNetworkInfo();
-        } else {
-            networkInfo = null;
-        }
-        if (networkInfo != null && networkInfo.isConnected()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean b() {
-        try {
-            if (((FirebaseMessaging) this.d).a() == null) {
-                Log.e("FirebaseMessaging", "Token retrieval failed: null");
-                return false;
-            } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Token successfully retrieved");
-                return true;
-            } else {
-                return true;
-            }
-        } catch (IOException e) {
-            String message = e.getMessage();
-            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
-                if (e.getMessage() == null) {
-                    Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
-                    return false;
+    public final void c() {
+        byte b = this.a;
+        ou0 ou0Var = this.d;
+        switch (b) {
+            case 0:
+                if (ou0Var.k != null && this.c != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("x", -this.c[0]);
+                        jSONObject.put("y", -this.c[1]);
+                        jSONObject.put("z", -this.c[2]);
+                        cy0 cy0Var = ou0Var.k;
+                        cy0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
                 }
-                throw e;
-            }
-            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
-            return false;
-        } catch (SecurityException unused) {
-            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
-            return false;
+                return;
+            default:
+                float[] fArr = this.c;
+                if (ou0Var.k != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("x", fArr[0]);
+                        jSONObject2.put("y", fArr[1]);
+                        jSONObject2.put("z", fArr[2]);
+                        cy0 cy0Var2 = ou0Var.k;
+                        cy0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                    } catch (Exception unused2) {
+                    }
+                    fArr[0] = 0.0f;
+                    fArr[1] = 0.0f;
+                    fArr[2] = 0.0f;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void run() {
-        String str;
-        switch (this.a) {
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        byte b = this.a;
+        ou0 ou0Var = this.d;
+        switch (b) {
             case 0:
-                mu0 mu0Var = (mu0) this.e;
-                if (mu0Var.y == ((AnimatorSet) this.c)) {
-                    nu0 nu0Var = mu0Var.d;
-                    mnd mndVar = nu0Var.w;
-                    if (mndVar != null && !mndVar.e()) {
-                        z zVar = nu0Var.w.e;
-                        if (zVar == null) {
-                            str = null;
-                        } else {
-                            str = zVar.U;
-                        }
-                        if (str == null && System.currentTimeMillis() - this.b < 250) {
-                            cn.h3(this, 16L);
-                            return;
-                        }
+                f00 f00Var = ou0Var.m;
+                if (f00Var != null) {
+                    an.r(f00Var);
+                    ou0Var.m = null;
+                }
+                if (!ou0Var.l && ou0Var.k != null) {
+                    long currentTimeMillis = System.currentTimeMillis() - this.b;
+                    this.c = sensorEvent.values;
+                    long j = ou0Var.c;
+                    if (currentTimeMillis < j) {
+                        f00 f00Var2 = new f00(this, (byte) 29);
+                        ou0Var.m = f00Var2;
+                        an.i3(f00Var2, j - currentTimeMillis);
+                        return;
                     }
-                    ((z47) this.d).run();
+                    c();
                     return;
                 }
                 return;
             default:
-                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-                qqa B = qqa.B();
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
-                if (B.I(firebaseMessaging.b)) {
-                    wakeLock.acquire();
+                lu0 lu0Var = ou0Var.o;
+                if (lu0Var != null) {
+                    an.r(lu0Var);
+                    ou0Var.o = null;
                 }
-                try {
-                    try {
-                        synchronized (firebaseMessaging) {
-                            firebaseMessaging.k = true;
-                        }
-                        if (!firebaseMessaging.i.e()) {
-                            firebaseMessaging.f(false);
-                            if (!qqa.B().I(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else if (qqa.B().E(firebaseMessaging.b) && !a()) {
-                            tzb tzbVar = new tzb();
-                            tzbVar.c = this;
-                            tzbVar.a();
-                            if (!qqa.B().I(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else {
-                            if (b()) {
-                                firebaseMessaging.f(false);
-                            } else {
-                                firebaseMessaging.i(this.b);
-                            }
-                            if (!qqa.B().I(firebaseMessaging.b)) {
-                                return;
-                            }
-                        }
-                    } catch (IOException e) {
-                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
-                        firebaseMessaging.f(false);
-                        if (!qqa.B().I(firebaseMessaging.b)) {
-                            return;
-                        }
+                if (!ou0Var.l && ou0Var.k != null) {
+                    float[] fArr = this.c;
+                    float f = fArr[0];
+                    float[] fArr2 = sensorEvent.values;
+                    fArr[0] = f + fArr2[0];
+                    fArr[1] = fArr[1] + fArr2[1];
+                    fArr[2] = fArr[2] + fArr2[2];
+                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
+                    long j2 = ou0Var.e;
+                    if (currentTimeMillis2 < j2) {
+                        lu0 lu0Var2 = new lu0(this, (byte) 0);
+                        ou0Var.o = lu0Var2;
+                        an.i3(lu0Var2, j2 - currentTimeMillis2);
+                        return;
                     }
-                    wakeLock.release();
+                    c();
                     return;
-                } catch (Throwable th) {
-                    if (qqa.B().I(firebaseMessaging.b)) {
-                        wakeLock.release();
-                    }
-                    throw th;
                 }
+                return;
         }
     }
 
-    public ku0(mu0 mu0Var, AnimatorSet animatorSet, long j, z47 z47Var) {
-        this.a = (byte) 0;
-        this.e = mu0Var;
-        this.c = animatorSet;
-        this.b = j;
-        this.d = z47Var;
+    private final void a(Sensor sensor, int i) {
+    }
+
+    private final void b(Sensor sensor, int i) {
     }
 }

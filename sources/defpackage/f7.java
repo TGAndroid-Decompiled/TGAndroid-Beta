@@ -1,15 +1,15 @@
 package defpackage;
 
 import android.widget.FrameLayout;
-public final class f7 extends go2 {
+public final class f7 extends ao2 {
     public final byte h;
     public final Object i;
 
-    public f7(b94 b94Var) {
+    public f7(x84 x84Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = b94Var;
-        this.f = cn.M(7.0f);
+        this.i = x84Var;
+        this.f = an.M(7.0f);
     }
 
     @Override
@@ -20,22 +20,22 @@ public final class f7 extends go2 {
             case 0:
                 return ((t7) obj).c.b.v0;
             case 1:
-                return d7c.u0(d7c.vf, (z6c) obj);
+                return ord.u0(ord.vf, (krd) obj);
             case 2:
-                return d7c.u0(d7c.vf, ((b94) obj).K.d2);
+                return ord.u0(ord.vf, ((x84) obj).K.d2);
             case 3:
-                return ((q65) obj).q;
+                return ((n65) obj).q;
             case 4:
-                return d7c.u0(d7c.K5, ((ida) obj).e);
+                return ord.u0(ord.K5, ((aea) obj).e);
             default:
-                return d7c.u0(d7c.vf, ((oha) obj).J.d1);
+                return ord.u0(ord.vf, ((hia) obj).J.d1);
         }
     }
 
-    public f7(q65 q65Var) {
+    public f7(n65 n65Var) {
         super(1.5f);
         this.h = (byte) 3;
-        this.i = q65Var;
+        this.i = n65Var;
     }
 
     public f7(FrameLayout frameLayout, byte b) {
@@ -43,17 +43,17 @@ public final class f7 extends go2 {
         this.i = frameLayout;
     }
 
-    public f7(z6c z6cVar) {
+    public f7(krd krdVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = z6cVar;
-        this.f = cn.M(7.0f);
+        this.i = krdVar;
+        this.f = an.M(7.0f);
     }
 
-    public f7(oha ohaVar) {
+    public f7(hia hiaVar) {
         super(1.25f);
         this.h = (byte) 5;
-        this.i = ohaVar;
-        this.f = cn.M(7.0f);
+        this.i = hiaVar;
+        this.f = an.M(7.0f);
     }
 }

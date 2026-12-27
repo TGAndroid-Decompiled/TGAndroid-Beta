@@ -1,28 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class imb extends LinearLayout {
-    public TextView a;
-    public boolean b;
+import android.content.Context;
+public final class imb extends vg0 implements a38 {
+    public final int K;
+    public int L;
+    public String M;
+
+    public imb(Context context, int i) {
+        super(context);
+        this.M = "tg_placeholders_android";
+        this.K = i;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - cn.M(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == e38.A0) {
+            if (this.M.equals((String) objArr[0])) {
+                v();
+            }
         }
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        e38.f(this.K).b(this, e38.A0);
     }
 
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        e38.f(this.K).n(this, e38.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.L != i) {
+            this.L = i;
+            v();
+        }
+    }
+
+    public void setStickerPackName(String str) {
+        this.M = str;
+    }
+
+    public final void v() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.imb.v():void");
     }
 }

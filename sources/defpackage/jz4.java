@@ -1,4 +1,4 @@
 package defpackage;
 public interface jz4 {
-    void a();
+    void a(int i);
 }

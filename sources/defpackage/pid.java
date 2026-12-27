@@ -1,30 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
-public final class pid extends View {
-    public int a;
-    public final WallpapersListActivity b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class pid extends TLMethod {
+    public int limit;
+    public int offset_id;
+    public TLRPC.InputPeer peer;
 
-    public pid(WallpapersListActivity wallpapersListActivity, Context context) {
-        super(context);
-        this.b = wallpapersListActivity;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stories.TL_stories_stories.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        WallpapersListActivity wallpapersListActivity = this.b;
-        wallpapersListActivity.s.setColor(this.a);
-        canvas.drawCircle(cn.M(25.0f), cn.M(31.0f), cn.M(18.0f), wallpapersListActivity.s);
-        if (this.a == d7c.v0(null, d7c.X5, false)) {
-            canvas.drawCircle(cn.M(25.0f), cn.M(31.0f), cn.M(18.0f), wallpapersListActivity.w);
-        }
+    public final String getName() {
+        return "stories.getStoriesArchive";
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(cn.M(50.0f), cn.M(62.0f));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1271586794);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

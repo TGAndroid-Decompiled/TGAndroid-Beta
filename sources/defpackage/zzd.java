@@ -1,36 +1,42 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class zzd extends dzd {
-    public final transient g0e r;
-    public final transient d0e s;
-
-    public zzd(g0e g0eVar, d0e d0eVar) {
-        super((byte) 2);
-        this.r = g0eVar;
-        this.s = d0eVar;
+public enum zzd extends u0e {
+    public zzd() {
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.r.get(obj) != null) {
-            return true;
+    public final void c(eyd eydVar, in1 in1Var) {
+        vxd vxdVar = eydVar.m;
+        boolean o = in1Var.o();
+        a0e a0eVar = u0e.t0;
+        if (o) {
+            vxdVar.s();
+            eydVar.c = a0eVar;
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.s.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.h;
+        char d = in1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        vxdVar.s();
+                        vxdVar.e.append(d);
+                        eydVar.c = a0eVar;
+                        return;
+                    }
+                    return;
+                }
+                eydVar.l(this);
+                vxdVar.s();
+                eydVar.j();
+                eydVar.c = u0e.a;
+                return;
+            }
+            return;
+        }
+        eydVar.m(this);
+        vxdVar.s();
+        vxdVar.e.append((char) 65533);
+        eydVar.c = a0eVar;
     }
 }

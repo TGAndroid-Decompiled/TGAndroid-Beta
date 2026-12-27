@@ -1,37 +1,87 @@
 package defpackage;
-public abstract class dje {
-    public static y31 a(int i, w31 w31Var, int i2) {
-        int i3 = i2 & 2;
-        w31 w31Var2 = w31.a;
-        if (i3 != 0) {
-            w31Var = w31Var2;
+
+import android.os.Parcel;
+import android.util.SparseIntArray;
+public final class dje extends cje {
+    public final SparseIntArray d;
+    public final Parcel e;
+    public final int f;
+    public final int g;
+    public final String h;
+    public int i;
+    public int j;
+    public int k;
+
+    public dje(Parcel parcel) {
+        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new x4b(0), new x4b(0), new x4b(0));
+    }
+
+    @Override
+    public final dje a() {
+        Parcel parcel = this.e;
+        int dataPosition = parcel.dataPosition();
+        int i = this.j;
+        if (i == this.f) {
+            i = this.g;
         }
-        if (i != -2) {
-            if (i != -1) {
-                if (i != 0) {
-                    if (i != Integer.MAX_VALUE) {
-                        if (w31Var == w31Var2) {
-                            return new y31(i);
-                        }
-                        return new mx2(i, w31Var);
+        return new dje(parcel, dataPosition, i, w50.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
+    }
+
+    @Override
+    public final boolean e(int i) {
+        while (true) {
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i2 < this.g) {
+                if (i3 != i) {
+                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
+                        int i4 = this.j;
+                        Parcel parcel = this.e;
+                        parcel.setDataPosition(i4);
+                        int readInt = parcel.readInt();
+                        this.k = parcel.readInt();
+                        this.j += readInt;
+                    } else {
+                        return false;
                     }
-                    return new y31(Integer.MAX_VALUE);
-                } else if (w31Var == w31Var2) {
-                    return new y31(0);
                 } else {
-                    return new mx2(1, w31Var);
+                    return true;
                 }
-            } else if (w31Var == w31Var2) {
-                return new mx2(1, w31.b);
+            } else if (i3 == i) {
+                return true;
             } else {
-                to6.k("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-                return null;
+                return false;
             }
-        } else if (w31Var == w31Var2) {
-            ai1.p.getClass();
-            return new y31(zh1.b);
-        } else {
-            return new mx2(1, w31Var);
         }
+    }
+
+    @Override
+    public final void i(int i) {
+        int i2 = this.i;
+        SparseIntArray sparseIntArray = this.d;
+        Parcel parcel = this.e;
+        if (i2 >= 0) {
+            int i3 = sparseIntArray.get(i2);
+            int dataPosition = parcel.dataPosition();
+            parcel.setDataPosition(i3);
+            parcel.writeInt(dataPosition - i3);
+            parcel.setDataPosition(dataPosition);
+        }
+        this.i = i;
+        sparseIntArray.put(i, parcel.dataPosition());
+        parcel.writeInt(0);
+        parcel.writeInt(i);
+    }
+
+    public dje(Parcel parcel, int i, int i2, String str, pu puVar, pu puVar2, pu puVar3) {
+        super(puVar, puVar2, puVar3);
+        this.d = new SparseIntArray();
+        this.i = -1;
+        this.k = -1;
+        this.e = parcel;
+        this.f = i;
+        this.g = i2;
+        this.j = i;
+        this.h = str;
     }
 }

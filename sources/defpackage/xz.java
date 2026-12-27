@@ -1,119 +1,67 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayDeque;
-public final class xz extends MediaCodec.Callback {
-    public final HandlerThread b;
-    public Handler c;
-    public MediaFormat h;
-    public MediaFormat i;
-    public MediaCodec.CodecException j;
-    public MediaCodec.CryptoException k;
-    public long l;
-    public boolean m;
-    public IllegalStateException n;
-    public mo4 o;
-    public final Object a = new Object();
-    public final rp d = new rp((byte) 1);
-    public final rp e = new rp((byte) 1);
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
+import java.nio.charset.StandardCharsets;
+import org.telegram.tgnet.ConnectionsManager;
+public final class xz implements y6b {
+    public final byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
 
-    public xz(HandlerThread handlerThread) {
-        this.b = handlerThread;
+    public xz(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    public final void a() {
-        ArrayDeque arrayDeque = this.g;
-        if (!arrayDeque.isEmpty()) {
-            this.i = (MediaFormat) arrayDeque.getLast();
-        }
-        rp rpVar = this.d;
-        rpVar.d = rpVar.c;
-        rp rpVar2 = this.e;
-        rpVar2.d = rpVar2.c;
-        this.f.clear();
-        arrayDeque.clear();
-    }
-
-    public final void b() {
-        IllegalStateException illegalStateException = this.n;
-        if (illegalStateException == null) {
-            MediaCodec.CodecException codecException = this.j;
-            if (codecException == null) {
-                MediaCodec.CryptoException cryptoException = this.k;
-                if (cryptoException == null) {
-                    return;
-                }
-                this.k = null;
-                throw cryptoException;
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+                return false;
             }
-            this.j = null;
-            throw codecException;
+        } else if (this.c >= i2) {
+            return false;
         }
-        this.n = null;
-        throw illegalStateException;
+        return true;
     }
 
-    public final void c(IllegalStateException illegalStateException) {
-        synchronized (this.a) {
-            this.n = illegalStateException;
-        }
-    }
-
-    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
-        synchronized (this.a) {
-            this.k = cryptoException;
-        }
-    }
-
-    @Override
-    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
-        synchronized (this.a) {
-            this.j = codecException;
-        }
-    }
-
-    @Override
-    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        ce4 ce4Var;
-        synchronized (this.a) {
-            this.d.a(i);
-            mo4 mo4Var = this.o;
-            if (mo4Var != null && (ce4Var = ((c07) mo4Var.b).b0) != null) {
-                ce4Var.a();
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            if (b != 3) {
+                return 14;
             }
+            return 16;
+        }
+        return 15;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                String str = ghe.a;
+                int i = this.c;
+                sb.append(new String(new byte[]{(byte) (i >> 24), (byte) (i >> 16), (byte) (i >> 8), (byte) i}, StandardCharsets.US_ASCII));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return ayb.j(sb, this.d, "}");
+            default:
+                return super.toString();
         }
     }
 
-    @Override
-    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        ce4 ce4Var;
-        synchronized (this.a) {
-            MediaFormat mediaFormat = this.i;
-            if (mediaFormat != null) {
-                this.e.a(-2);
-                this.g.add(mediaFormat);
-                this.i = null;
-            }
-            this.e.a(i);
-            this.f.add(bufferInfo);
-            mo4 mo4Var = this.o;
-            if (mo4Var != null && (ce4Var = ((c07) mo4Var.b).b0) != null) {
-                ce4Var.a();
-            }
-        }
+    public xz(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override
-    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
-        synchronized (this.a) {
-            this.e.a(-2);
-            this.g.add(mediaFormat);
-            this.i = null;
-        }
+    public xz(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

@@ -1,53 +1,35 @@
 package defpackage;
+public enum e0e extends u0e {
+    public e0e() {
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
+    }
 
-import android.text.TextUtils;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-public abstract class e0e {
-    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
-
-    public static boolean a() {
-        File file = new File("/proc/bus/input/devices");
-        ArrayList arrayList = null;
-        if (file.canRead()) {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    } else if (readLine.startsWith("N: Name=\"")) {
-                        String substring = readLine.substring(9, readLine.length() - 1);
-                        if (!TextUtils.isEmpty(substring)) {
-                            arrayList2.add(substring);
-                        }
+    @Override
+    public final void c(eyd eydVar, in1 in1Var) {
+        vxd vxdVar = eydVar.m;
+        char d = in1Var.d();
+        if (d != 0) {
+            if (d != '\"') {
+                pyd pydVar = u0e.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        vxdVar.f.append(d);
+                        return;
                     }
+                    eydVar.l(this);
+                    eydVar.j();
+                    eydVar.c = pydVar;
+                    return;
                 }
-                bufferedReader.close();
-                arrayList = arrayList2;
-            } catch (IOException e) {
-                rk4.g(e, true);
+                eydVar.m(this);
+                eydVar.j();
+                eydVar.c = pydVar;
+                return;
             }
+            eydVar.c = u0e.z0;
+            return;
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    if (str.toLowerCase().contains(a[i2])) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+        eydVar.m(this);
+        vxdVar.f.append((char) 65533);
     }
 }

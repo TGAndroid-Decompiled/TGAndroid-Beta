@@ -1,46 +1,87 @@
 package defpackage;
-public final class gsf {
+
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaTrack;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.vision.face.internal.client.FaceParcel;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+public final class gsf implements Parcelable.Creator {
     public final byte a;
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = nrf.a(j, bArr);
-                    byte a2 = nrf.a(j + 1, bArr);
-                    gsf gsfVar = vrf.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    bf5.i();
-                    return 0;
-                }
-            } else {
-                byte a3 = nrf.a(j, bArr);
-                gsf gsfVar2 = vrf.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        gsf gsfVar3 = vrf.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+    public gsf(byte b) {
+        this.a = b;
     }
 
-    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gsf.b(java.lang.String, byte[], int, int):int");
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gsf.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public final boolean c(int r23, int r24, byte[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gsf.c(int, int, byte[]):boolean");
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new asf[i];
+            case 1:
+                return new o67[i];
+            case 2:
+                return new hm2[i];
+            case 3:
+                return new qq5[i];
+            case 4:
+                return new ahf[i];
+            case 5:
+                return new CommonWalletObject[i];
+            case 6:
+                return new nu2[i];
+            case 7:
+                return new q70[i];
+            case 8:
+                return new ea[i];
+            case 9:
+                return new q67[i];
+            case 10:
+                return new auf[i];
+            case 11:
+                return new s67[i];
+            case 12:
+                return new g77[i];
+            case 13:
+                return new quf[i];
+            case 14:
+                return new h77[i];
+            case 15:
+                return new i77[i];
+            case 16:
+                return new ld7[i];
+            case 17:
+                return new MediaTrack[i];
+            case 18:
+                return new rsf[i];
+            case 19:
+                return new ic4[i];
+            case 20:
+                return new gh0[i];
+            case 21:
+                return new FaceParcel[i];
+            case 22:
+                return new tb6[i];
+            case 23:
+                return new ConnectionConfiguration[i];
+            case 24:
+                return new dtf[i];
+            case 25:
+                return new Scope[i];
+            case 26:
+                return new p70[i];
+            case 27:
+                return new vt[i];
+            case 28:
+                return new g0g[i];
+            default:
+                return new DataItemAssetParcelable[i];
+        }
     }
 }

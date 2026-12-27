@@ -1,33 +1,73 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ze2 extends AnimatorListenerAdapter {
-    public final dg2 a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final ff2 f;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class ze2 extends FrameLayout implements hrd {
+    public final pga a;
+    public final RadialProgressView b;
+    public final krd c;
+    public final gra d;
+    public float e;
+    public int f;
 
-    public ze2(ff2 ff2Var, dg2 dg2Var, float f, float f2, float f3, float f4) {
-        this.f = ff2Var;
-        this.a = dg2Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public ze2(Context context, krd krdVar) {
+        super(context);
+        int i;
+        this.c = krdVar;
+        this.d = new gra(krdVar);
+        pga pgaVar = new pga(this, context);
+        this.a = pgaVar;
+        pgaVar.setWillNotDraw(false);
+        addView(pgaVar, tzg.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, krdVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(an.M(28.0f));
+        if (ord.h1(krdVar)) {
+            i = ord.Ea;
+        } else {
+            i = ord.Tc;
+        }
+        radialProgressView.setProgressColor(ord.u0(i, krdVar));
+        pgaVar.addView(radialProgressView, tzg.e(32, 32, 17));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        dg2 dg2Var = this.a;
-        dg2Var.getTransitionParams().e();
-        dg2Var.getPhotoImage().h0(this.b, this.c, this.d, this.e);
-        ce2 ce2Var = this.f.P;
-        if (ce2Var != null) {
-            ce2Var.h.setAlpha(1.0f);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(44.0f), 1073741824));
+    }
+
+    public void setProgressVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
         }
-        dg2Var.invalidate();
+        this.a.setVisibility(i);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        krd krdVar = this.c;
+        try {
+            RadialProgressView radialProgressView = this.b;
+            if (ord.h1(krdVar)) {
+                i = ord.Ea;
+            } else {
+                i = ord.Tc;
+            }
+            radialProgressView.setProgressColor(ord.u0(i, krdVar));
+            invalidate();
+        } catch (Exception e) {
+            mk4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

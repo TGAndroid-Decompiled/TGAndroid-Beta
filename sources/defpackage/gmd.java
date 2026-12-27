@@ -1,12 +1,36 @@
 package defpackage;
-public final class gmd {
-    public final m93 a;
-    public final long b;
-    public final long c;
+public class gmd {
+    public int a;
+    public int b;
+    public int c;
 
-    public gmd(m93 m93Var, long j, long j2) {
-        this.a = m93Var;
-        this.b = j;
-        this.c = j2;
+    public gmd() {
+        c();
+    }
+
+    public int a(pmd pmdVar, imd imdVar, bmd bmdVar, int i, boolean z) {
+        return this.a - bmdVar.a(imdVar, i);
+    }
+
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
+    }
+
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            bmd bmdVar = pmd.a0;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
     }
 }

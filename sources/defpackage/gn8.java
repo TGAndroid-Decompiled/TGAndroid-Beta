@@ -1,18 +1,22 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-public final class gn8 extends a {
-    public final mn8 L1;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gn8 extends c4 {
+    public static final Parcelable.Creator<gn8> CREATOR = new oa7((byte) 7);
+    public final PendingIntent a;
 
-    public gn8(mn8 mn8Var, Activity activity) {
-        super(activity, null);
-        this.L1 = mn8Var;
+    public gn8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.L1.b.invalidate();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 1, this.a, i);
+        g6h.s(parcel, r);
     }
 }

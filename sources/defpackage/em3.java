@@ -1,42 +1,40 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.view.View;
-public final class em3 extends paf {
-    public final byte a = 1;
-    public final cy4 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class em3 implements tp3, cz2 {
+    public final im3 a;
 
-    public em3(fm3 fm3Var, em3 em3Var) {
-        this.b = fm3Var;
+    public em3(im3 im3Var) {
+        this.a = im3Var;
     }
 
     @Override
-    public final View b(int i) {
-        byte b = this.a;
-        cy4 cy4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((fm3) cy4Var).z0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + cy4Var + " does not have a view");
-        }
+    public final boolean I() {
+        return false;
     }
 
     @Override
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((fm3) this.b).D0;
-            default:
-                return false;
-        }
+    public final void b(TLRPC.User user) {
+        this.a.y0(user);
     }
 
-    public em3(cy4 cy4Var) {
-        this.b = cy4Var;
+    @Override
+    public final boolean s(zp3 zp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u3e u3eVar) {
+        if (!arrayList.isEmpty()) {
+            long j = ((zs7) arrayList.get(0)).a;
+            if (dm3.D(j)) {
+                im3 im3Var = this.a;
+                im3Var.y0(im3Var.getMessagesController().b2(Long.valueOf(j)));
+                return true;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean w(zp3 zp3Var) {
+        return false;
     }
 }

@@ -1,33 +1,42 @@
 package defpackage;
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_phone_getGroupParticipants;
-public final class a7a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final e7a a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+public final class a7a extends Drawable {
+    public Paint a;
 
-    public a7a(e7a e7aVar) {
-        this.a = e7aVar;
+    public final void a(Canvas canvas, Path path) {
+        canvas.save();
+        if (Build.VERSION.SDK_INT >= 26) {
+            canvas.clipOutPath(path);
+        } else {
+            canvas.clipPath(path, Region.Op.DIFFERENCE);
+        }
+        canvas.drawPath(path, this.a);
+        canvas.restore();
     }
 
     @Override
-    public final void run(long j, int[] iArr) {
-        e7a e7aVar = this.a;
-        if (e7aVar.S == null) {
-            return;
-        }
-        TLMethod_phone_getGroupParticipants tLMethod_phone_getGroupParticipants = new TLMethod_phone_getGroupParticipants();
-        tLMethod_phone_getGroupParticipants.call = e7aVar.f;
-        tLMethod_phone_getGroupParticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = jz6.f(iArr[i], i, 1, tLMethod_phone_getGroupParticipants.sources);
-        }
-        ConnectionsManager.getInstance(e7aVar.e).sendRequest(tLMethod_phone_getGroupParticipants, new rl7(e7aVar, iArr, j, (byte) 15));
+    public final void draw(Canvas canvas) {
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - an.M(1.0f), (getBounds().width() - an.M(8.0f)) / 2.0f, this.a);
     }
 
     @Override
-    public final void run(int i, String str) {
-        this.a.s(i, str);
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

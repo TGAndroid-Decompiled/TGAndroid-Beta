@@ -1,8 +1,34 @@
 package defpackage;
-public final class u3d {
-    public Object a;
-    public int b;
-    public boolean c;
-    public float d;
-    public float e;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u3d extends TLMethod {
+    private int flags;
+    public boolean fullscreen;
+    public boolean media;
+    public byte[] random_id;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final String getName() {
+        return "messages.clickSponsoredMessage";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2110454402);
+        int flag = TLObject.setFlag(this.flags, 1, this.media);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.fullscreen);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeByteArray(this.random_id);
+    }
 }

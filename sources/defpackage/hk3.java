@@ -1,299 +1,720 @@
 package defpackage;
-public abstract class hk3 {
-    public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
-    public static final int[] b = {1, 2, 3, 6};
-    public static final int[] c = {48000, 44100, 32000};
-    public static final int[] d = {24000, 22050, 16000};
-    public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
-    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 576, 640};
-    public static final int[] g = {69, 87, 104, 121, 139, 174, 208, 243, 278, 348, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
-    public static int a(int i, int i2) {
-        int i3 = i2 / 2;
-        if (i >= 0 && i < 3 && i2 >= 0 && i3 < 19) {
-            int i4 = c[i];
-            if (i4 == 44100) {
-                return ((i2 % 2) + g[i3]) << 1;
-            }
-            int i5 = f[i3];
-            if (i4 == 32000) {
-                return i5 * 6;
-            }
-            return i5 << 2;
+import android.content.ClipDescription;
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.graphics.drawable.Drawable;
+import android.location.Location;
+import android.media.Rating;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.GestureDetector;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.EditText;
+import java.io.EOFException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.PhotoViewer;
+public final class hk3 implements xca, gfa, kn2, ie9, fo4, w68, jw4, u9, dpe, tv5, aw5, r90, ud8, rv5, yr9, s78, id1, mc9, va4 {
+    public final byte a;
+    public Object b;
+
+    public hk3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 24:
+                this.b = new Bundle();
+                return;
+            default:
+                this.b = Collections.newSetFromMap(new WeakHashMap());
+                return;
         }
-        return -1;
     }
 
-    public static void b(re reVar, int[] iArr, int[] iArr2, js jsVar) {
-        int i;
-        int u0;
-        int u02;
-        int i2 = 0;
-        while (i2 < iArr2.length) {
-            int q = jsVar.q(reVar, iArr);
-            if (q >= 0 && q <= 15) {
-                iArr2[i2] = q;
-            } else {
-                switch (q) {
-                    case 16:
-                        i = iArr2[i2 - 1];
-                        u0 = reVar.u0(iArr, 2) + 3;
+    public static al6 z(Looper looper, Object obj, String str) {
+        g4h.i(obj, "Listener must not be null");
+        g4h.i(looper, "Looper must not be null");
+        return new al6(looper, obj, str);
+    }
+
+    public final ClipDescription A() {
+        return ((o26) this.b).getDescription();
+    }
+
+    public final void B() {
+        bx7 bx7Var = (bx7) this.b;
+        bx7Var.q = true;
+        if (bx7Var.i.isEmpty()) {
+            rj3 rj3Var = bx7Var.n;
+            rj3Var.getClass();
+            rj3Var.k();
+            return;
+        }
+        bx7Var.b();
+    }
+
+    @Override
+    public final void B0() {
+        at8 at8Var = (at8) this.b;
+        at8Var.b.a.g();
+        at8Var.x.setViewHidden(false);
+        PhotoViewer photoViewer = at8Var.O;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        photoViewer.h2(true, true);
+    }
+
+    @Override
+    public final boolean C(String str, bd1 bd1Var) {
+        return false;
+    }
+
+    @Override
+    public final void D(vl3 vl3Var) {
+        ((zp3) this.b).k5(vl3Var);
+    }
+
+    @Override
+    public final w9f D1(View view, w9f w9fVar) {
+        vj7 vj7Var = (vj7) this.b;
+        t26 J0 = an.J0(w9fVar, false);
+        vj7Var.d = J0;
+        vj7Var.J.setPadding(J0.a, J0.b, J0.c, J0.d);
+        vj7Var.I.requestLayout();
+        return w9f.b;
+    }
+
+    @Override
+    public final void F() {
+        at8 at8Var = (at8) this.b;
+        at8Var.e.animate().alpha(1.0f).setDuration(320L).setUpdateListener(new lg6(at8Var, (byte) 7)).setInterpolator(d93.h);
+    }
+
+    @Override
+    public final boolean G(float f, float f2) {
+        return ((sp3) this.b).i0.isInPreviewMode();
+    }
+
+    @Override
+    public final boolean I(View view, float f, float f2) {
+        return false;
+    }
+
+    public final void L(String str, Bitmap bitmap) {
+        Integer num = (Integer) u67.c.get(str);
+        if (num != null && num.intValue() != 2) {
+            po6.j(qz6.n("The ", str, " key cannot be used to put a Bitmap"));
+        } else {
+            ((Bundle) this.b).putParcelable(str, bitmap);
+        }
+    }
+
+    @Override
+    public final void L0() {
+        ((at8) this.b).x.setViewHidden(true);
+    }
+
+    public final void M(long j, String str) {
+        Integer num = (Integer) u67.c.get(str);
+        if (num != null && num.intValue() != 0) {
+            po6.j(qz6.n("The ", str, " key cannot be used to put a long"));
+        } else {
+            ((Bundle) this.b).putLong(str, j);
+        }
+    }
+
+    public final void N(String str, kk9 kk9Var) {
+        Rating rating;
+        float f = kk9Var.b;
+        Integer num = (Integer) u67.c.get(str);
+        if (num != null && num.intValue() != 3) {
+            po6.j(qz6.n("The ", str, " key cannot be used to put a Rating"));
+            return;
+        }
+        Bundle bundle = (Bundle) this.b;
+        Rating rating2 = kk9Var.c;
+        if (rating2 == null) {
+            boolean b = kk9Var.b();
+            int i = kk9Var.a;
+            if (b) {
+                boolean z = true;
+                switch (i) {
+                    case 1:
+                        if (i != 1 || f != 1.0f) {
+                            z = false;
+                        }
+                        rating2 = Rating.newHeartRating(z);
+                        kk9Var.c = rating2;
                         break;
-                    case 17:
-                        u02 = reVar.u0(iArr, 3) + 3;
-                        u0 = u02;
-                        i = 0;
+                    case 2:
+                        if (i != 2 || f != 1.0f) {
+                            z = false;
+                        }
+                        rating2 = Rating.newThumbRating(z);
+                        kk9Var.c = rating2;
                         break;
-                    case 18:
-                        u02 = reVar.u0(iArr, 7) + 11;
-                        u0 = u02;
-                        i = 0;
+                    case 3:
+                    case 4:
+                    case 5:
+                        rating2 = Rating.newStarRating(i, kk9Var.a());
+                        kk9Var.c = rating2;
+                        break;
+                    case 6:
+                        rating2 = Rating.newPercentageRating((i == 6 && kk9Var.b()) ? -1.0f : -1.0f);
+                        kk9Var.c = rating2;
                         break;
                     default:
-                        throw new Exception(String.format("[%s] Bad code length '%d' at the bit index '%d'.", hk3.class.getSimpleName(), Integer.valueOf(q), iArr));
+                        rating = null;
+                        break;
                 }
-                for (int i3 = 0; i3 < u0; i3++) {
-                    iArr2[i2 + i3] = i;
-                }
-                i2 += u0 - 1;
+                bundle.putParcelable(str, rating);
             }
-            i2++;
+            rating2 = Rating.newUnratedRating(i);
+            kk9Var.c = rating2;
+        }
+        rating = rating2;
+        bundle.putParcelable(str, rating);
+    }
+
+    @Override
+    public final void N1(float f) {
+        bt8 bt8Var = (bt8) this.b;
+        rn8.e(bt8Var.u1).k(String.valueOf(p31.a.indexOf(bt8Var.A0.getCurrentBrush())), f);
+        l0c l0cVar = bt8Var.p1;
+        l0cVar.c = f;
+        bt8Var.p0(l0cVar, null);
+    }
+
+    public final void O(String str, String str2) {
+        Integer num = (Integer) u67.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            po6.j(qz6.n("The ", str, " key cannot be used to put a String"));
+        } else {
+            ((Bundle) this.b).putCharSequence(str, str2);
         }
     }
 
-    public static int c(re reVar, int[] iArr, js jsVar) {
-        int i;
-        int q = jsVar.q(reVar, iArr);
-        int i2 = 2;
-        int i3 = 5;
-        switch (q) {
-            case 0:
+    public final void P(CharSequence charSequence, String str) {
+        Integer num = (Integer) u67.c.get(str);
+        if (num != null && num.intValue() != 1) {
+            po6.j(qz6.n("The ", str, " key cannot be used to put a CharSequence"));
+        } else {
+            ((Bundle) this.b).putCharSequence(str, charSequence);
+        }
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    public final byte R() {
+        int read = ((f81) this.b).read();
+        if (read >= 0) {
+            return (byte) read;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final boolean S(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean T() {
+        return true;
+    }
+
+    public final int U() {
+        return ((R() & 255) << 24) | ((R() & 255) << 16) | ((R() & 255) << 8) | (R() & 255);
+    }
+
+    public final int V() {
+        return ((R() & Byte.MAX_VALUE) << 21) | ((R() & Byte.MAX_VALUE) << 14) | ((R() & Byte.MAX_VALUE) << 7) | (R() & Byte.MAX_VALUE);
+    }
+
+    @Override
+    public final void V0(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hk3.V0(java.lang.Object):void");
+    }
+
+    public final void W(long j) {
+        long j2 = 0;
+        while (j2 < j) {
+            long skip = ((f81) this.b).skip(j - j2);
+            if (skip > 0) {
+                j2 += skip;
+            } else {
+                throw new EOFException();
+            }
+        }
+    }
+
+    @Override
+    public final String Y() {
+        return null;
+    }
+
+    @Override
+    public final void a(float f) {
+        switch (this.a) {
             case 1:
-            case 2:
-            case 3:
-                return q + 1;
-            case 4:
-                i2 = 1;
-                break;
-            case 5:
-                i2 = 1;
-                i3 = 7;
-                break;
-            case 6:
-                i3 = 9;
-                break;
-            case 7:
-                i3 = 13;
-                break;
-            case 8:
-                i3 = 17;
-                i2 = 3;
-                break;
-            case 9:
-                i3 = 25;
-                i2 = 3;
-                break;
-            case 10:
-                i3 = 33;
-                i2 = 4;
-                break;
-            case 11:
-                i3 = 49;
-                i2 = 4;
-                break;
-            case 12:
-                i = 65;
-                i2 = 5;
-                i3 = i;
-                break;
-            case 13:
-                i = 97;
-                i2 = 5;
-                i3 = i;
-                break;
-            case 14:
-                i3 = 129;
-                i2 = 6;
-                break;
-            case 15:
-                i3 = 193;
-                i2 = 6;
-                break;
-            case 16:
-                i3 = 257;
-                i2 = 7;
-                break;
-            case 17:
-                i3 = 385;
-                i2 = 7;
-                break;
-            case 18:
-                i3 = 513;
-                i2 = 8;
-                break;
-            case 19:
-                i3 = 769;
-                i2 = 8;
-                break;
-            case 20:
-                i3 = 1025;
-                i2 = 9;
-                break;
-            case 21:
-                i3 = 1537;
-                i2 = 9;
-                break;
-            case 22:
-                i3 = 2049;
-                i2 = 10;
-                break;
-            case 23:
-                i3 = 3073;
-                i2 = 10;
-                break;
-            case 24:
-                i3 = 4097;
-                i2 = 11;
-                break;
-            case 25:
-                i3 = 6145;
-                i2 = 11;
-                break;
-            case 26:
-                i3 = 8193;
-                i2 = 12;
-                break;
-            case 27:
-                i3 = 12289;
-                i2 = 12;
-                break;
-            case 28:
-                i3 = 16385;
-                i2 = 13;
-                break;
-            case 29:
-                i3 = 24577;
-                i2 = 13;
-                break;
+                im3 im3Var = (im3) this.b;
+                hm3[] hm3VarArr = im3Var.f;
+                int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+                if (i != 0 || hm3VarArr[1].getVisibility() == 0) {
+                    if (im3Var.r) {
+                        hm3 hm3Var = hm3VarArr[0];
+                        hm3Var.setTranslationX((-f) * hm3Var.getMeasuredWidth());
+                        hm3VarArr[1].setTranslationX(hm3VarArr[0].getMeasuredWidth() - (f * hm3VarArr[0].getMeasuredWidth()));
+                    } else {
+                        hm3 hm3Var2 = hm3VarArr[0];
+                        hm3Var2.setTranslationX(hm3Var2.getMeasuredWidth() * f);
+                        hm3VarArr[1].setTranslationX((f * hm3VarArr[0].getMeasuredWidth()) - hm3VarArr[0].getMeasuredWidth());
+                    }
+                    if (i == 0) {
+                        hm3 hm3Var3 = hm3VarArr[0];
+                        hm3VarArr[0] = hm3VarArr[1];
+                        hm3VarArr[1] = hm3Var3;
+                        hm3Var3.setVisibility(8);
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                throw new Exception(String.format("[%s] Bad distance code '%d' at the bit index '%d'.", hk3.class.getSimpleName(), Integer.valueOf(q), Integer.valueOf(iArr[0])));
+                return;
         }
-        return reVar.u0(iArr, i2) + i3;
     }
 
-    public static void d(re reVar, int[] iArr, js[] jsVarArr) {
-        int u0 = reVar.u0(iArr, 5) + 257;
-        int u02 = reVar.u0(iArr, 5) + 1;
-        int u03 = reVar.u0(iArr, 4) + 4;
-        int[] iArr2 = new int[19];
-        for (int i = 0; i < u03; i++) {
-            iArr2[a[i]] = (byte) reVar.u0(iArr, 3);
-        }
-        js jsVar = new js(iArr2);
-        int[] iArr3 = new int[u0];
-        b(reVar, iArr, iArr3, jsVar);
-        js jsVar2 = new js(iArr3);
-        int[] iArr4 = new int[u02];
-        b(reVar, iArr, iArr4, jsVar);
-        js jsVar3 = new js(iArr4);
-        jsVarArr[0] = jsVar2;
-        jsVarArr[1] = jsVar3;
+    @Override
+    public final boolean b() {
+        return true;
     }
 
-    public static int e(re reVar, int[] iArr, int i) {
-        int i2;
-        int i3 = 1;
-        switch (i) {
-            case 257:
-            case 258:
-            case 259:
-            case 260:
-            case 261:
-            case 262:
-            case 263:
-            case 264:
-                return i - 254;
-            case 265:
-                i2 = 11;
-                break;
-            case 266:
-                i2 = 13;
-                break;
-            case 267:
-                i2 = 15;
-                break;
-            case 268:
-                i2 = 17;
-                break;
-            case 269:
-                i2 = 19;
-                i3 = 2;
-                break;
-            case 270:
-                i2 = 23;
-                i3 = 2;
-                break;
-            case 271:
-                i2 = 27;
-                i3 = 2;
-                break;
-            case 272:
-                i2 = 31;
-                i3 = 2;
-                break;
-            case 273:
-                i2 = 35;
-                i3 = 3;
-                break;
-            case 274:
-                i2 = 43;
-                i3 = 3;
-                break;
-            case 275:
-                i2 = 51;
-                i3 = 3;
-                break;
-            case 276:
-                i2 = 59;
-                i3 = 3;
-                break;
-            case 277:
-                i2 = 67;
-                i3 = 4;
-                break;
-            case 278:
-                i2 = 83;
-                i3 = 4;
-                break;
-            case 279:
-                i2 = 99;
-                i3 = 4;
-                break;
-            case 280:
-                i2 = 115;
-                i3 = 4;
-                break;
-            case 281:
-                i2 = 131;
-                i3 = 5;
-                break;
-            case 282:
-                i2 = 163;
-                i3 = 5;
-                break;
-            case 283:
-                i2 = 195;
-                i3 = 5;
-                break;
-            case 284:
-                i2 = 227;
-                i3 = 5;
-                break;
-            case 285:
-                return 258;
-            default:
-                throw new Exception(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", hk3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
+    @Override
+    public final void close() {
+        ContentProviderClient contentProviderClient = (ContentProviderClient) this.b;
+        if (contentProviderClient != null) {
+            contentProviderClient.release();
         }
-        return reVar.u0(iArr, i3) + i2;
+    }
+
+    @Override
+    public final void d(int i, boolean z) {
+        boolean z2;
+        switch (this.a) {
+            case 1:
+                im3 im3Var = (im3) this.b;
+                hm3[] hm3VarArr = im3Var.f;
+                if (hm3VarArr[0].f != i) {
+                    if (i == im3Var.e.getFirstTabId()) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    im3Var.x = z2;
+                    hm3 hm3Var = hm3VarArr[1];
+                    hm3Var.f = i;
+                    hm3Var.setVisibility(0);
+                    im3Var.z0(true);
+                    im3Var.r = z;
+                    return;
+                }
+                return;
+            default:
+                x85 x85Var = (x85) this.b;
+                if (x85Var.k2 != i) {
+                    x85Var.n2 = true;
+                    x85Var.k2 = i;
+                    x85Var.c2.g();
+                    x85Var.S1.O(true);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        ((ap5) this.b).closeOpenMenuOverlay(true);
+    }
+
+    @Override
+    public final void e() {
+        qub qubVar = (qub) this.b;
+        qubVar.x0(null, true);
+        if (qubVar.q0) {
+            lvb lvbVar = qubVar.k2;
+            lvbVar.g1.f.l();
+            lvbVar.l0(-1, false, true);
+            qubVar.q0 = false;
+        }
+        qubVar.I0(false);
+    }
+
+    @Override
+    public final void finish() {
+        Point point = an.q;
+        if (point.x > point.y) {
+            ((zp3) this.b).finishPreviewFragment();
+        }
+    }
+
+    @Override
+    public final float get() {
+        bt8 bt8Var = (bt8) this.b;
+        p31 currentBrush = bt8Var.A0.getCurrentBrush();
+        int i = bt8Var.u1;
+        if (currentBrush == null) {
+            return rn8.e(i).i;
+        }
+        return rn8.e(i).f(String.valueOf(p31.a.indexOf(currentBrush)), currentBrush.c());
+    }
+
+    @Override
+    public final float getBlurAngle() {
+        return ((v17) this.b).t;
+    }
+
+    @Override
+    public final float getBlurExcludeBlurSize() {
+        return ((v17) this.b).s;
+    }
+
+    @Override
+    public final PointF getBlurExcludePoint() {
+        return ((v17) this.b).r;
+    }
+
+    @Override
+    public final float getBlurExcludeSize() {
+        return ((v17) this.b).q;
+    }
+
+    @Override
+    public final int getBlurType() {
+        return ((v17) this.b).n;
+    }
+
+    @Override
+    public final float getContrastValue() {
+        return w50.B(((v17) this.b).d, 100.0f, 0.3f, 1.0f);
+    }
+
+    @Override
+    public final float getEnhanceValue() {
+        return ((v17) this.b).a / 100.0f;
+    }
+
+    @Override
+    public final float getExposureValue() {
+        return ((v17) this.b).c / 100.0f;
+    }
+
+    @Override
+    public final float getFadeValue() {
+        return ((v17) this.b).g / 100.0f;
+    }
+
+    @Override
+    public final float getGrainValue() {
+        return (((v17) this.b).m / 100.0f) * 0.04f;
+    }
+
+    @Override
+    public final float getHighlightsValue() {
+        return w50.A(((v17) this.b).j, 0.75f, 100.0f, 100.0f);
+    }
+
+    @Override
+    public final long getLongPressDuration() {
+        return ViewConfiguration.getLongPressTimeout();
+    }
+
+    @Override
+    public final float getSaturationValue() {
+        float f = ((v17) this.b).f / 100.0f;
+        if (f > 0.0f) {
+            f *= 1.05f;
+        }
+        return f + 1.0f;
+    }
+
+    @Override
+    public final float getShadowsValue() {
+        return w50.A(((v17) this.b).k, 0.55f, 100.0f, 100.0f);
+    }
+
+    @Override
+    public final float getSharpenValue() {
+        return w50.B(((v17) this.b).o, 100.0f, 0.6f, 0.11f);
+    }
+
+    @Override
+    public final float getSoftenSkinValue() {
+        return ((v17) this.b).b / 100.0f;
+    }
+
+    @Override
+    public final int getTintHighlightsColor() {
+        return ((v17) this.b).i;
+    }
+
+    @Override
+    public final float getTintHighlightsIntensityValue() {
+        if (((v17) this.b).i == 0) {
+            return 0.0f;
+        }
+        return 0.5f;
+    }
+
+    @Override
+    public final int getTintShadowsColor() {
+        return ((v17) this.b).h;
+    }
+
+    @Override
+    public final float getTintShadowsIntensityValue() {
+        if (((v17) this.b).h == 0) {
+            return 0.0f;
+        }
+        return 0.5f;
+    }
+
+    @Override
+    public final float getVignetteValue() {
+        return ((v17) this.b).l / 100.0f;
+    }
+
+    @Override
+    public final float getWarmthValue() {
+        return ((v17) this.b).e / 100.0f;
+    }
+
+    @Override
+    public final void j(Object obj) {
+        t9 t9Var = (t9) obj;
+        bz4 bz4Var = (bz4) this.b;
+        xy4 xy4Var = (xy4) bz4Var.F.pollLast();
+        if (xy4Var == null) {
+            Log.w("FragmentManager", "No Activities were started for result for " + this);
+            return;
+        }
+        String str = xy4Var.a;
+        int i = xy4Var.b;
+        yx4 q = bz4Var.c.q(str);
+        if (q == null) {
+            Log.w("FragmentManager", "Activity result delivered for unknown Fragment " + str);
+            return;
+        }
+        q.x(i, t9Var.a, t9Var.b);
+    }
+
+    @Override
+    public final void l(float f) {
+        Point point = an.q;
+        if (point.x > point.y) {
+            ((zp3) this.b).movePreviewFragment(f);
+        }
+    }
+
+    @Override
+    public final void m() {
+        ((h58) this.b).a();
+    }
+
+    @Override
+    public final ByteBuffer n() {
+        v17 v17Var = (v17) this.b;
+        v17Var.p.c();
+        return (ByteBuffer) v17Var.p.f;
+    }
+
+    @Override
+    public final void o(int i, int i2) {
+        ap5 ap5Var = (ap5) this.b;
+        ap5Var.Y = i;
+        an.a4(ap5Var.b);
+    }
+
+    @Override
+    public final void onLocationChanged(Location location) {
+        if (location == null) {
+            return;
+        }
+        ((lq6) this.b).m(location);
+    }
+
+    @Override
+    public final void p(float f, float f2) {
+        ((ActionBarLayout) zp3.q1(((sp3) this.b).i0)).p();
+    }
+
+    @Override
+    public final boolean p1(int i, View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return true;
+    }
+
+    @Override
+    public final Cursor s(Uri uri, String[] strArr, String[] strArr2) {
+        ContentProviderClient contentProviderClient = (ContentProviderClient) this.b;
+        if (contentProviderClient == null) {
+            return null;
+        }
+        try {
+            return contentProviderClient.query(uri, strArr, "query = ?", strArr2, null, null);
+        } catch (RemoteException e) {
+            Log.w("FontsProvider", "Unable to query the content provider", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final void t(String str) {
+        String c = g31.c(str);
+        if (!TextUtils.isEmpty(c)) {
+            kq7.w1(((rz7) this.b).a).e2().a(c, null, new wo0((byte) 18));
+        } else {
+            an.h3(new w07((byte) 4));
+        }
+    }
+
+    @Override
+    public final db4 v() {
+        return ((qub) this.b).n0;
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return !((v17) this.b).p.r();
+    }
+
+    @Override
+    public final void H() {
+    }
+
+    @Override
+    public final void J() {
+    }
+
+    @Override
+    public final void T1() {
+    }
+
+    @Override
+    public final void f() {
+    }
+
+    @Override
+    public final void k() {
+    }
+
+    @Override
+    public final void onDismiss() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void u() {
+    }
+
+    @Override
+    public final void w() {
+    }
+
+    private final void E(float f) {
+    }
+
+    @Override
+    public final void C0(xv7 xv7Var) {
+    }
+
+    @Override
+    public final void X0(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void i(q58 q58Var) {
+    }
+
+    public hk3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public hk3(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public hk3(Context context, GestureDetector.OnGestureListener onGestureListener) {
+        this.a = (byte) 10;
+        this.b = new GestureDetector(context, onGestureListener, null);
+    }
+
+    public hk3(EditText editText) {
+        this.a = (byte) 4;
+        this.b = new sa7(editText);
+    }
+
+    public hk3(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = (byte) 16;
+        if (Build.VERSION.SDK_INT >= 25) {
+            this.b = new n26(uri, clipDescription, uri2);
+        } else {
+            this.b = new t63(uri, clipDescription, uri2, (byte) 17);
+        }
+    }
+
+    @Override
+    public final void g(float f, float f2) {
+    }
+
+    public hk3(Context context, Uri uri) {
+        this.a = (byte) 8;
+        this.b = context.getContentResolver().acquireUnstableContentProviderClient(uri);
+    }
+
+    @Override
+    public final Object mo11get() {
+        return new tb4((ke9) ((zo4) this.b).b);
+    }
+
+    @Override
+    public final void K(View view, float f, float f2) {
+    }
+
+    @Override
+    public final void c(View view, float f, float f2) {
+    }
+
+    @Override
+    public final void h(View view, float f, float f2) {
     }
 }

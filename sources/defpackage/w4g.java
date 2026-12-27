@@ -1,23 +1,18 @@
 package defpackage;
-public final class w4g extends a5g {
-    @Override
-    public final byte c(int i) {
-        if (((47 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(bxb.i(i, "Index < 0: "));
+
+import java.io.Closeable;
+public abstract class w4g {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
             }
-            throw new ArrayIndexOutOfBoundsException(pl4.p(i, "Index > length: ", ", 47"));
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                qsg.a(th, th2);
+            }
         }
-        return this.b[i];
-    }
-
-    @Override
-    public final byte g(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int h() {
-        return 47;
     }
 }

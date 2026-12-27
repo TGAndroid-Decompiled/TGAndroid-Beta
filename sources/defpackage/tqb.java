@@ -1,26 +1,36 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class tqb implements cxc {
+public final class tqb implements Runnable {
     public final byte a;
-    public final uqb b;
+    public final jrb b;
+    public final int c;
+    public final int d;
 
-    public tqb(uqb uqbVar, byte b) {
+    public tqb(jrb jrbVar, int i, int i2, byte b) {
         this.a = b;
-        this.b = uqbVar;
+        this.b = jrbVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        uqb uqbVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+        int i = this.d;
+        int i2 = this.c;
+        jrb jrbVar = this.b;
         switch (b) {
             case 0:
-                uqbVar.d(tL_messages_stickerSet);
+                jrbVar.f(i2 + 1, i + 1);
                 return;
             default:
-                uqbVar.b(tL_messages_stickerSet);
+                if (!jrbVar.i && i2 == jrbVar.h) {
+                    if (jrbVar.m == i) {
+                        jrbVar.m = -1;
+                    }
+                    jrbVar.A = false;
+                    jrbVar.o();
+                    return;
+                }
                 return;
         }
     }

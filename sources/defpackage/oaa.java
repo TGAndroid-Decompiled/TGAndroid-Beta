@@ -1,42 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class oaa implements Runnable {
-    public final byte a;
-    public final qaa b;
-
-    public oaa(qaa qaaVar, byte b) {
-        this.a = b;
-        this.b = qaaVar;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class oaa extends a2 {
+    public oaa() {
+        super("stsd");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qaa qaaVar = this.b;
-        switch (b) {
-            case 0:
-                qaaVar.o = false;
-                qaaVar.l = false;
-                return;
-            case 1:
-                qaaVar.o = false;
-                return;
-            case 2:
-                qaaVar.k();
-                return;
-            case 3:
-                qaaVar.g(false);
-                return;
-            default:
-                if (!qaaVar.o) {
-                    qaaVar.o = true;
-                    ArrayList arrayList = new ArrayList(qaaVar.j);
-                    qs7 a0 = qs7.a0(qaaVar.a);
-                    a0.a.b(new ig9(qaaVar, a0, arrayList, (byte) 18));
-                    return;
-                }
-                return;
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        dyg.f(0, allocate);
+        dyg.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 8 + b;
+        if (b + 16 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
         }
+        return j + i;
     }
 }

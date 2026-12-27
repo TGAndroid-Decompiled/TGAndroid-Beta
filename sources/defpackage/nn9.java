@@ -1,132 +1,93 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-public final class nn9 extends p45 {
-    public View a;
-    public final e76 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.CheckBoxSquare;
+public final class nn9 extends FrameLayout {
+    public final mj6 a;
+    public final pj6 b;
+    public final CheckBoxSquare c;
 
-    public nn9(e76 e76Var) {
-        this.b = e76Var;
-    }
-
-    @Override
-    public final boolean a() {
-        if (((un9) this.b.b).a1 != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void b(View view, MotionEvent motionEvent) {
-        un9 un9Var = (un9) this.b.b;
-        if (view != null) {
-            if (un9Var.X0 != null || un9Var.Y0 != null) {
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                un9Var.s1(view, x, y, true);
-                int i = un9Var.Q1;
-                if (un9Var.T1 && i != -1) {
-                    try {
-                        view.playSoundEffect(0);
-                    } catch (Exception unused) {
-                    }
-                    view.sendAccessibilityEvent(1);
-                    in9 in9Var = un9Var.X0;
-                    if (in9Var != null) {
-                        in9Var.d(i, view);
-                    } else {
-                        jn9 jn9Var = un9Var.Y0;
-                        if (jn9Var != null) {
-                            jn9Var.f(x - view.getX(), y - view.getY(), i, view);
-                        }
-                    }
-                }
-                mn9 mn9Var = new mn9(this, view, i, x, y);
-                un9Var.U1 = mn9Var;
-                cn.h3(mn9Var, ViewConfiguration.getPressedStateDuration());
-                i25 i25Var = un9Var.g1;
-                if (i25Var != null) {
-                    cn.r(i25Var);
-                    un9Var.g1 = null;
-                    un9Var.P1 = null;
-                    un9Var.R1 = false;
-                    un9Var.v1(view, motionEvent);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        jn9 jn9Var;
-        un9 un9Var = (un9) this.b.b;
-        View view = this.a;
-        if (view != null && (jn9Var = un9Var.Y0) != null && jn9Var.G(view)) {
-            un9Var.Y0.x(this.a, motionEvent.getX(), motionEvent.getY());
-            this.a = null;
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
+    public nn9(Context context, krd krdVar) {
+        super(context);
         int i;
-        un9 un9Var = (un9) this.b.b;
-        View view = un9Var.P1;
-        if (view != null && (i = un9Var.Q1) != -1) {
-            kn9 kn9Var = un9Var.Z0;
-            if (kn9Var == null) {
-                ln9 ln9Var = un9Var.a1;
-                if (ln9Var != null && ln9Var.mo10f(motionEvent.getX() - un9Var.P1.getX(), motionEvent.getY() - un9Var.P1.getY(), i, view)) {
-                    try {
-                        view.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    view.sendAccessibilityEvent(2);
-                    un9Var.b1 = true;
-                }
-            } else if (kn9Var.d(i, view)) {
-                try {
-                    view.performHapticFeedback(0);
-                } catch (Exception unused2) {
-                }
-                view.sendAccessibilityEvent(2);
-            }
+        int i2;
+        float f;
+        float f2;
+        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
+        this.c = checkBoxSquare;
+        checkBoxSquare.setDuplicateParentStateEnabled(false);
+        checkBoxSquare.setFocusable(false);
+        checkBoxSquare.setFocusableInTouchMode(false);
+        checkBoxSquare.setClickable(false);
+        if (qo6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        addView(checkBoxSquare, tzg.d(18, 18.0f, i | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        mj6 mj6Var = new mj6(this);
+        this.a = mj6Var;
+        pj6 pj6Var = new pj6(context, mj6Var, krdVar);
+        this.b = pj6Var;
+        qsd.X(pj6Var, ord.A6, krdVar);
+        qsd.G(pj6Var, ord.D6, krdVar);
+        pj6Var.setTextSize(1, 15.0f);
+        pj6Var.setMaxLines(2);
+        if (qo6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        pj6Var.setGravity(i2 | 16);
+        pj6Var.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z = qo6.a0;
+        int i3 = (z ? 5 : 3) | 48;
+        if (z) {
+            f = 16.0f;
+        } else {
+            f = 58.0f;
+        }
+        if (z) {
+            f2 = 58.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(pj6Var, tzg.d(-1, -1.0f, i3, f, 21.0f, f2, 21.0f));
+        setWillNotDraw(false);
+    }
+
+    public CheckBoxSquare getCheckBox() {
+        return this.c;
+    }
+
+    public TextView getTextView() {
+        return this.b;
     }
 
     @Override
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        jn9 jn9Var;
-        View view = this.a;
-        if (view != null && (jn9Var = ((un9) this.b.b).Y0) != null && jn9Var.G(view)) {
-            b(this.a, motionEvent);
-            this.a = null;
-            return true;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        mj6 mj6Var = this.a;
+        if (mj6Var != null) {
+            canvas.save();
+            pj6 pj6Var = this.b;
+            canvas.translate(pj6Var.getLeft(), pj6Var.getTop());
+            if (mj6Var.g(canvas)) {
+                invalidate();
+            }
+            canvas.restore();
         }
-        return false;
     }
 
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        un9 un9Var = (un9) this.b.b;
-        View view = un9Var.P1;
-        if (view != null) {
-            jn9 jn9Var = un9Var.Y0;
-            if (jn9Var != null && jn9Var.G(view)) {
-                this.a = un9Var.P1;
-                return false;
-            }
-            b(un9Var.P1, motionEvent);
-        }
-        return false;
+    public void setChecked(boolean z) {
+        this.c.a(z, true);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

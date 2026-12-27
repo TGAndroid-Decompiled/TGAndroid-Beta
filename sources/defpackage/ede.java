@@ -1,101 +1,138 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ede extends v9e {
-    public static final Object[] I;
-    public static final ede J;
-    public final transient int H;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class ede {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final ade f = new ade(this, (byte) 0);
 
-    static {
-        Object[] objArr = new Object[0];
-        I = objArr;
-        J = new ede(0, 0, 0, objArr, objArr);
-    }
-
-    public ede(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 4);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.H = i3;
-    }
-
-    @Override
-    public final f9e B() {
-        return f9e.A(this.H, this.s);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
-                while (true) {
-                    int i = rotateLeft & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 != null) {
-                        if (obj2.equals(obj)) {
-                            return true;
-                        }
-                        rotateLeft = i + 1;
-                    } else {
-                        return false;
-                    }
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return false;
+    public ede(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.d = true;
+            at7.b0(i).a.b(new ade(this, (byte) 2));
         }
     }
 
-    @Override
-    public final int hashCode() {
-        return this.w;
+    public final void a() {
+        this.b.clear();
+        d();
+        e38.f(this.a).k(e38.g3, new Object[0]);
+        e();
     }
 
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
+    public final void b(zcc zccVar) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            dde ddeVar = (dde) arrayList.get(i);
+            if (ddeVar != null && !ddeVar.a && ddeVar.b == zccVar.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (zccVar.unconfirmed) {
+            arrayList.add(new dde(this, zccVar));
+        }
+        e38.f(this.a).k(e38.g3, new Object[0]);
+        e();
+        d();
     }
 
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.H;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final void c(adc adcVar) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                dde ddeVar = (dde) arrayList.get(i);
+                if (ddeVar != null && ddeVar.a && ddeVar.c == adcVar.bot_id) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
+            } else {
+                arrayList.add(new dde(this, adcVar));
+                e38.f(this.a).k(e38.g3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+        }
     }
 
-    @Override
-    public final int q() {
-        return this.H;
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        if (this.d) {
+            this.e = true;
+            return;
+        }
+        this.g = true;
+        at7.b0(this.a).a.b(new ade(this, (byte) 1));
     }
 
-    @Override
-    public final int s() {
-        return 0;
+    public final void e() {
+        ade adeVar = this.f;
+        an.r(adeVar);
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            long j = Long.MAX_VALUE;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                j = Math.min(j, ((dde) obj).a());
+            }
+            if (j == Long.MAX_VALUE) {
+                return;
+            }
+            an.i3(adeVar, Math.max(0L, j * 1000));
+        }
     }
 
-    @Override
-    public final int size() {
-        return this.H;
-    }
-
-    @Override
-    public final wtc u() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.s;
+    public final void f(boolean z, ArrayList arrayList, qhe qheVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        qhe[] qheVarArr = new qhe[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            qheVarArr[i] = new l62(zArr, i, z, (dde) arrayList2.get(i));
+        }
+        Utilities.B(new io7(this, zArr, arrayList2, z, qheVar, (byte) 25), qheVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((dde) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((dde) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (!hashSet.isEmpty()) {
+                d();
+                e38.f(this.a).k(e38.g3, new Object[0]);
+                e();
+            }
+        }
     }
 }

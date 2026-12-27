@@ -1,6 +1,10 @@
 package defpackage;
-public abstract class tvf {
-    public static int a(int i) {
-        return (i >>> 1) ^ (-(i & 1));
+public final class tvf {
+    public static final tvf c = new Object();
+    public volatile Thread a;
+    public volatile tvf b;
+
+    public tvf() {
+        zvf.h.d(this, Thread.currentThread());
     }
 }

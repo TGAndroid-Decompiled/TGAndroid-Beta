@@ -1,45 +1,28 @@
 package defpackage;
 
-import java.io.IOException;
-public class be8 extends IOException {
-    public final boolean a;
-    public final byte b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class be8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ce8 b;
 
-    public be8(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static be8 a(String str, Exception exc) {
-        return new be8(str, exc, true, 1);
-    }
-
-    public static be8 b(String str, Exception exc) {
-        return new be8(str, exc, true, 4);
-    }
-
-    public static be8 c(String str) {
-        return new be8(str, null, true, 8);
-    }
-
-    public static be8 d(String str) {
-        return new be8(str, null, false, 1);
+    public be8(ce8 ce8Var, byte b) {
+        this.a = b;
+        this.b = ce8Var;
     }
 
     @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ce8 ce8Var = this.b;
+        switch (b) {
+            case 0:
+                ce8Var.K = null;
+                ce8Var.f.f(new s28(this, (byte) 9));
+                return;
+            default:
+                ce8Var.f.f(new s28(this, (byte) 10));
+                return;
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return bxb.j(sb, this.b, "}");
     }
 }

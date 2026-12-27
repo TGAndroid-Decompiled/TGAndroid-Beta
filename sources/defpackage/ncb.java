@@ -1,65 +1,132 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ncb extends View {
-    public final bdb a;
-    public final ImageReceiver b;
-    public final Drawable c;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.UsersSelectActivity;
+import org.telegram.ui.WallpapersListActivity;
+public final class ncb extends fp9 {
+    public final byte a;
+    public final Object b;
 
-    public ncb(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        bdb bdbVar = new bdb(this, starGift, 60, 0.27f);
-        this.a = bdbVar;
-        bdbVar.O = (byte) 3;
-        le0 le0Var = new le0((z6c) null);
-        le0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.p0(cn.M(30.0f));
-        imageReceiver.T(tLObject, le0Var, null);
-        Drawable mutate = context.getDrawable(2131231007).mutate();
-        this.c = mutate;
-        f8c.x(this, mutate, d7c.t6, null, PorterDuff.Mode.MULTIPLY);
-        mutate.setBounds(cn.M(-12.0f), cn.M(-12.0f), cn.M(12.0f), cn.M(12.0f));
+    public ncb(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.H();
+    public final void a(RecyclerView recyclerView, int i) {
+        yn9 yn9Var;
+        k0f k0fVar;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 6:
+                if (i == 0) {
+                    ((jud) obj).w0 = false;
+                    return;
+                }
+                return;
+            case 7:
+                if (i == 1) {
+                    an.x1(((axd) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 8:
+                if (i == 1) {
+                    an.x1(((d1e) obj).getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 9:
+            case 10:
+            case 15:
+            case 17:
+            case 18:
+            default:
+                return;
+            case 11:
+                if (i == 1) {
+                    an.x1(((gge) obj).T1.getEditText());
+                    return;
+                }
+                return;
+            case 12:
+                sge sgeVar = (sge) obj;
+                if (i == 1) {
+                    sgeVar.V1 = false;
+                    return;
+                } else if (i == 0) {
+                    if (sgeVar.V1) {
+                        sgeVar.V1 = false;
+                        return;
+                    }
+                    oo9 oo9Var = sgeVar.m1;
+                    pp9 N = oo9Var.N(0);
+                    pp9 N2 = oo9Var.N(1);
+                    if (N != null && N2 != null && !sgeVar.L) {
+                        int top = N.a.getTop() - oo9Var.getPaddingTop();
+                        int top2 = (N2.a.getTop() + ((int) oo9Var.getY())) - an.m;
+                        if (top < 0 && top2 > 0) {
+                            if (top2 <= (-top)) {
+                                top = top2;
+                            }
+                            if (oo9Var.canScrollVertically(top)) {
+                                sgeVar.V1 = true;
+                                oo9Var.C0(0, top, d93.h);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            case 13:
+                xge xgeVar = (xge) obj;
+                tda tdaVar = xgeVar.m1;
+                if (i == 0 && xgeVar.z1) {
+                    if (an.M(13.0f) + xgeVar.w1 + xgeVar.u0 < (an.m << 1) && tdaVar.canScrollVertically(1) && (yn9Var = (yn9) tdaVar.N(0)) != null) {
+                        View view = yn9Var.a;
+                        if (view.getTop() > 0) {
+                            tdaVar.C0(0, view.getTop(), null);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 14:
+                if (i == 1) {
+                    an.x1(((UsersSelectActivity) obj).c);
+                    return;
+                }
+                return;
+            case 16:
+                if (i == 1 && (k0fVar = ((pxe) obj).r0) != null) {
+                    k0fVar.a();
+                    return;
+                }
+                return;
+            case 19:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (i == 1) {
+                    an.x1(wallpapersListActivity.getParentActivity().getCurrentFocus());
+                }
+                if (i != 0) {
+                    z = true;
+                }
+                wallpapersListActivity.j0 = z;
+                return;
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.J();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (cn.M(156.0f) / 2);
-        int height = (getHeight() / 2) - cn.M(30.0f);
-        bdb bdbVar = this.a;
-        bdbVar.setBounds(width, height, cn.M(60.0f) + width, cn.M(60.0f) + height);
-        bdbVar.draw(canvas);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, getHeight() / 2.0f);
-        this.c.draw(canvas);
-        canvas.restore();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(cn.M(96.0f) + width, height, cn.M(60.0f), cn.M(60.0f));
-        imageReceiver.g(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), 1073741824));
+    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ncb.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
     }
 }

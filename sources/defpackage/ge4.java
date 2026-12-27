@@ -1,24 +1,50 @@
 package defpackage;
-public final class ge4 {
-    public final qc7 a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final byte i;
 
-    public ge4(qc7 qc7Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
-        this.a = qc7Var;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.g = z4;
-        this.h = z5;
-        this.i = i;
-    }
+import java.util.List;
+public interface ge4 {
+    boolean a(int i, long j);
+
+    void b(long j, long j2, long j3, List list, zz6[] zz6VarArr);
+
+    v5e c();
+
+    int d();
+
+    int e(cx4 cx4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, yl2 yl2Var, List list);
+
+    void h(boolean z);
+
+    cx4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    cx4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

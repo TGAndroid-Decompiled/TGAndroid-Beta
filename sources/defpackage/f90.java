@@ -1,23 +1,19 @@
 package defpackage;
-public final class f90 implements k68 {
+public final class f90 implements t68 {
     public static final f90 a = new Object();
-    public static final hj4 b = hj4.c("timestamp");
-    public static final hj4 c = hj4.c("type");
-    public static final hj4 d = hj4.c("app");
-    public static final hj4 e = hj4.c("device");
-    public static final hj4 f = hj4.c("log");
-    public static final hj4 g = hj4.c("rollouts");
+    public static final cj4 b = cj4.c("rolloutVariant");
+    public static final cj4 c = cj4.c("parameterKey");
+    public static final cj4 d = cj4.c("parameterValue");
+    public static final cj4 e = cj4.c("templateVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        u43 u43Var = (u43) obj;
-        l68 l68Var = (l68) obj2;
-        l68Var.g(b, ((nb0) u43Var).a);
-        nb0 nb0Var = (nb0) u43Var;
-        l68Var.a(c, nb0Var.b);
-        l68Var.a(d, nb0Var.c);
-        l68Var.a(e, nb0Var.d);
-        l68Var.a(f, nb0Var.e);
-        l68Var.a(g, nb0Var.f);
+        m43 m43Var = (m43) obj;
+        u68 u68Var = (u68) obj2;
+        u68Var.a(b, ((ac0) m43Var).a);
+        ac0 ac0Var = (ac0) m43Var;
+        u68Var.a(c, ac0Var.b);
+        u68Var.a(d, ac0Var.c);
+        u68Var.g(e, ac0Var.d);
     }
 }

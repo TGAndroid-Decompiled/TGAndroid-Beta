@@ -1,10 +1,23 @@
 package defpackage;
-public interface sxb {
-    public static final h5g E = new h5g((byte) 27);
+public final class sxb extends zxb {
+    public final String c;
+    public final zxb[] d;
 
-    uxb M(gx4 gx4Var);
+    public sxb(String str, zxb[] zxbVarArr) {
+        this.c = str;
+        this.d = zxbVarArr;
+    }
 
-    int V0(gx4 gx4Var);
+    @Override
+    public final java.lang.Object c(defpackage.m65 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sxb.c(m65):java.lang.Object");
+    }
 
-    boolean t(gx4 gx4Var);
+    public final Object i(m65 m65Var, int i) {
+        zxb[] zxbVarArr = this.d;
+        if (i < zxbVarArr.length) {
+            return zxbVarArr[i].c(m65Var);
+        }
+        return null;
+    }
 }

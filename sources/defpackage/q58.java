@@ -1,4 +1,9 @@
 package defpackage;
-public interface q58 {
-    void b(int i);
+public final class q58 {
+    public int a;
+    public boolean b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
 }

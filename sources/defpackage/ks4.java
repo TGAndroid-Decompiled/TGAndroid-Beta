@@ -1,18 +1,12 @@
 package defpackage;
-public final class ks4 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public int j;
-    public final ls4 k;
+public final class ks4 extends hs {
+    public static final ks4 e;
 
-    public ks4(ls4 ls4Var) {
-        this.k = ls4Var;
+    static {
+        int[] iArr = new int[32];
+        for (int i = 0; i < 32; i++) {
+            iArr[i] = 5;
+        }
+        e = new hs(iArr);
     }
 }

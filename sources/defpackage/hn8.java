@@ -1,15 +1,22 @@
 package defpackage;
-public final class hn8 extends d6 {
-    public final mn8 a;
 
-    public hn8(mn8 mn8Var) {
-        this.a = mn8Var;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hn8 extends c4 {
+    public static final Parcelable.Creator<hn8> CREATOR = new oa7((byte) 8);
+    public final PendingIntent a;
+
+    public hn8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
     }
 
     @Override
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = g6h.r(parcel, 20293);
+        g6h.k(parcel, 1, this.a, i);
+        g6h.s(parcel, r);
     }
 }

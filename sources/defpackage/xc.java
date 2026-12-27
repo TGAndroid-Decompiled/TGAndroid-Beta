@@ -17,7 +17,7 @@ public final class xc extends ViewGroup {
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setTextSize(1, 14.0f);
-        textView.setTypeface(cn.o());
+        textView.setTypeface(an.o());
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(16);
@@ -33,11 +33,11 @@ public final class xc extends ViewGroup {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
-        int M = cn.M(10.0f);
-        int M2 = cn.M(6.83f);
+        int M = an.M(10.0f);
+        int M2 = an.M(6.83f);
         int i6 = i4 - i2;
         int i7 = i3 - i;
-        boolean z2 = uo6.a0;
+        boolean z2 = qo6.a0;
         TextView textView = this.a;
         int measuredWidth = textView.getMeasuredWidth();
         if (z2) {
@@ -68,8 +68,8 @@ public final class xc extends ViewGroup {
     @Override
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i2);
-        int M = cn.M(10.0f);
-        int M2 = cn.M(6.83f);
+        int M = an.M(10.0f);
+        int M2 = an.M(6.83f);
         boolean z = true;
         int i3 = M << 1;
         int min = Math.min(this.d.e, View.MeasureSpec.getSize(i)) - i3;
@@ -92,7 +92,7 @@ public final class xc extends ViewGroup {
                 textView.measure(1073741824, makeMeasureSpec);
             }
         }
-        textView2.measure(View.MeasureSpec.makeMeasureSpec(Math.max(cn.M(48.0f), min), Integer.MIN_VALUE), makeMeasureSpec);
+        textView2.measure(View.MeasureSpec.makeMeasureSpec(Math.max(an.M(48.0f), min), Integer.MIN_VALUE), makeMeasureSpec);
         setMeasuredDimension(textView2.getMeasuredWidth() + i3, size);
     }
 }

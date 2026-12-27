@@ -1,84 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class tz0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final y3d f;
-    public final int h;
-    public int n;
-    public int r;
+import android.animation.ValueAnimator;
+public final class tz0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public tz0(Context context, y3d y3dVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = y3dVar;
-        this.h = i;
+    public tz0(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         int i;
-        RectF rectF;
-        int M;
-        cn.M(5.0f);
-        int i2 = this.n;
-        Paint paint = this.a;
-        if (i2 >= 0) {
-            paint.setColor((d7c.v0(null, i2, false) & 16777215) | (-1275068416));
-        } else {
-            if (d7c.B0().o()) {
-                i = -11184811;
-            } else {
-                i = -4473925;
-            }
-            paint.setColor(i);
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ((d01) obj).t0(i2, intValue, intValue);
+                return;
+            case 1:
+                b14 b14Var = (b14) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b14Var.d.setTranslationY(floatValue);
+                float f = 1.0f - (floatValue / i2);
+                b14Var.b0 = f;
+                if (i2 > 0 && ((i = b14Var.O) == 2 || i == 3)) {
+                    b14Var.d.setAlpha(f);
+                }
+                b14Var.c();
+                return;
+            case 2:
+                tn9 tn9Var = (tn9) ((w62) obj).d;
+                tn9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
+                tn9Var.d = true;
+                tn9Var.a.invalidate();
+                return;
+            case 3:
+                r8b r8bVar = (r8b) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r8bVar.n = floatValue2;
+                r8bVar.setAlpha((int) ((1.0f - floatValue2) * i2));
+                r8bVar.p = true;
+                r8bVar.invalidateSelf();
+                return;
+            default:
+                wf2 wf2Var = (wf2) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (wf2Var.getMessageObject() != null && wf2Var.getMessageObject().i1() == i2) {
+                    wf2Var.setSelectedBackgroundProgress(floatValue3);
+                    return;
+                }
+                return;
         }
-        this.d = this.f.getCurrentItem();
-        int i3 = 0;
-        while (true) {
-            int i4 = this.h;
-            rectF = this.e;
-            if (i3 >= i4) {
-                break;
-            }
-            if (i3 != this.d) {
-                rectF.set(cn.M(11.0f) * i3, 0.0f, cn.M(5.0f) + M, cn.M(5.0f));
-                canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
-            }
-            i3++;
-        }
-        int i5 = this.r;
-        if (i5 >= 0) {
-            paint.setColor(d7c.v0(null, i5, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M2 = cn.M(11.0f) * this.d;
-        if (this.b != 0.0f) {
-            if (this.c >= this.d) {
-                rectF.set(M2, 0.0f, (cn.M(11.0f) * this.b) + cn.M(5.0f) + M2, cn.M(5.0f));
-            } else {
-                rectF.set(hd9.d(1.0f, this.b, cn.M(11.0f), M2), 0.0f, cn.M(5.0f) + M2, cn.M(5.0f));
-            }
-        } else {
-            rectF.set(M2, 0.0f, cn.M(5.0f) + M2, cn.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
-    }
-
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
     }
 }

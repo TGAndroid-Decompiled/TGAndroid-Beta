@@ -1,19 +1,10 @@
 package defpackage;
-public abstract class v87 {
-    public abstract void f(int i);
+public final class v87 {
+    public final Object a;
+    public final byte b;
 
-    public void h(int i) {
-        g();
-    }
-
-    public abstract void i(int i);
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void g() {
+    public v87(Object obj, int i) {
+        this.a = obj;
+        this.b = i;
     }
 }

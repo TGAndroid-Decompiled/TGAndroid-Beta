@@ -1,63 +1,25 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import java.util.ArrayList;
-public final class kv1 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
-    public final Object e;
+public final class kv1 extends st8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final rx1 c;
 
-    public kv1(i57 i57Var, int i, boolean z, cxc cxcVar) {
-        this.a = (byte) 8;
-        this.d = i57Var;
-        this.c = i;
-        this.b = z;
-        this.e = cxcVar;
+    public kv1(rx1 rx1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = rx1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kv1.run():void");
+    public final void L(int i, sje sjeVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.K((t17) this.b.get(0), sjeVar, z, i2, z2, 0L);
     }
 
-    public kv1(lv1 lv1Var, boolean z, ArrayList arrayList, int i) {
-        this.a = (byte) 0;
-        this.d = lv1Var;
-        this.b = z;
-        this.e = arrayList;
-        this.c = i;
-    }
-
-    public kv1(x5b x5bVar, boolean z, int i, dg2 dg2Var) {
-        this.a = (byte) 10;
-        this.d = x5bVar;
-        this.b = z;
-        this.c = i;
-        this.e = dg2Var;
-    }
-
-    public kv1(Object obj, int i, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.e = obj2;
-        this.b = z;
-    }
-
-    public kv1(Object obj, Object obj2, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.c = i;
-        this.b = z;
-    }
-
-    public kv1(Object obj, Object obj2, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    @Override
+    public final qz5 k(int i) {
+        return new qz5(this.a, null, 0);
     }
 }

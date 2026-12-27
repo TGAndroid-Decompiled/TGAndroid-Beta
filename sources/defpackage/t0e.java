@@ -1,79 +1,26 @@
 package defpackage;
-
-import java.util.Map;
-public final class t0e extends n3 {
-    public final Object b;
-    public int c;
-    public final cu2 d;
-
-    public t0e(cu2 cu2Var, int i) {
-        super((byte) 1, false);
-        this.d = cu2Var;
-        Object[] objArr = cu2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        cu2 cu2Var = this.d;
-        if (i != -1 && i < cu2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = cu2Var.d;
-            objArr.getClass();
-            if (nxf.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = cu2.w;
-        this.c = cu2Var.x(obj);
+public enum t0e extends u0e {
+    public t0e() {
+        super("EndTagOpen", 8);
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        cu2 cu2Var = this.d;
-        Map n = cu2Var.n();
-        if (n != null) {
-            return n.get(this.b);
+    public final void c(eyd eydVar, in1 in1Var) {
+        boolean j = in1Var.j();
+        pyd pydVar = u0e.a;
+        if (j) {
+            eydVar.l(this);
+            eydVar.h("</");
+            eydVar.c = pydVar;
+        } else if (in1Var.o()) {
+            eydVar.d(false);
+            eydVar.c = u0e.r;
+        } else if (in1Var.m('>')) {
+            eydVar.m(this);
+            eydVar.a(pydVar);
+        } else {
+            eydVar.m(this);
+            eydVar.a(u0e.j0);
         }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = cu2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        cu2 cu2Var = this.d;
-        Map n = cu2Var.n();
-        Object obj2 = this.b;
-        if (n != null) {
-            return n.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            cu2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = cu2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        int i2 = this.c;
-        Object[] objArr2 = cu2Var.e;
-        objArr2.getClass();
-        objArr2[i2] = obj;
-        return obj3;
     }
 }

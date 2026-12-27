@@ -1,21 +1,21 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class v2b implements yp {
-    public static final v2b a = new Object();
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof v2b) && lif.a(null, null) && lif.a(null, null) && lif.a(null, null) && lif.a(null, null) && lif.a(null, null)) {
-            return true;
-        }
-        return false;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class v2b {
+    public Object a(List list) {
+        return null;
     }
 
-    public final int hashCode() {
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
+    public List b() {
+        return new ArrayList();
+    }
+
+    public Object c() {
+        return null;
+    }
+
+    public Object d(List list) {
+        return null;
     }
 }

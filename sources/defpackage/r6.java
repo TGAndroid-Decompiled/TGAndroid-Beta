@@ -10,7 +10,7 @@ public final class r6 {
     public int e;
     public Drawable f;
     public int g;
-    public z6c h;
+    public krd h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -63,17 +63,17 @@ public final class r6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((cxc) obj).a(this.m);
+                    ((qhe) obj).a(this.m);
                 }
                 this.n = null;
             }
         }
     }
 
-    public final void b(go1 go1Var) {
+    public final void b(co1 co1Var) {
         t7 t7Var = this.m;
         if (t7Var != null) {
-            go1Var.a(t7Var);
+            co1Var.a(t7Var);
             return;
         }
         ArrayList arrayList = this.n;
@@ -81,7 +81,7 @@ public final class r6 {
             arrayList = new ArrayList();
             this.n = arrayList;
         }
-        arrayList.add(go1Var);
+        arrayList.add(co1Var);
     }
 
     public final void c() {

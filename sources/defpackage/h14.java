@@ -1,55 +1,71 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-public final class h14 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class h14 extends b76 {
+    public boolean e;
+    public final j14 f;
 
-    public h14(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public h14(j14 j14Var) {
+        this.f = j14Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                m14 m14Var = (m14) ((la7) obj).c;
-                if (i == 0) {
-                    m14Var.e.remove(i2 - m14Var.n);
-                    m14Var.l0();
-                    l14 l14Var = m14Var.f;
-                    if (l14Var != null) {
-                        l14Var.a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                ((NotificationsSettingsActivity) obj).K0(i2, i);
-                return;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.getClass();
-                SharedPreferences.Editor edit = cq7.g1().edit();
-                edit.putInt("sortContactsBy", i);
-                edit.commit();
-                f0 f0Var = themeActivity.a;
-                if (f0Var != null) {
-                    f0Var.g(i2);
-                    return;
-                }
-                return;
+    public final void a(RecyclerView recyclerView, pp9 pp9Var) {
+        super.a(recyclerView, pp9Var);
+        pp9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, pp9 pp9Var, pp9 pp9Var2) {
+        boolean z;
+        boolean z2 = false;
+        if (pp9Var.f != pp9Var2.f) {
+            return false;
+        }
+        int b = pp9Var.b();
+        int b2 = pp9Var2.b();
+        j14 j14Var = this.f;
+        g14 g14Var = j14Var.a;
+        j14 j14Var2 = g14Var.f;
+        int i = j14Var2.n;
+        ArrayList arrayList = j14Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = j14Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, (Long) arrayList.get(i2));
+            g14Var.j(b, b2);
+            dp5 dp5Var = (dp5) pp9Var.a;
+            if (b2 != j14Var.r - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            dp5Var.setDrawDivider(z);
+            dp5 dp5Var2 = (dp5) pp9Var2.a;
+            if (b != j14Var.r - 1) {
+                z2 = true;
+            }
+            dp5Var2.setDrawDivider(z2);
+            this.e = true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void q(pp9 pp9Var, int i) {
+        j14 j14Var = this.f;
+        if (i != 0) {
+            j14Var.b.P0(false);
+            pp9Var.a.setPressed(true);
+        } else if (this.e) {
+            i14 i14Var = j14Var.f;
+            if (i14Var != null) {
+                i14Var.a();
+            }
+            this.e = false;
         }
     }
 }

@@ -1,19 +1,81 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class gm6 implements Comparator {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class gm6 extends ReplacementSpan {
     public final byte a;
+    public final Object b;
+    public final Paint c;
+    public final eod d;
 
     public gm6(byte b) {
         this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new eod(qo6.M0(2131748464, null), 9.0f, an.o());
+                return;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new eod(qo6.M0(2131748464, null), 8.0f, an.o());
+                return;
+        }
     }
 
     @Override
-    public final int compare(java.lang.Object r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm6.compare(java.lang.Object, java.lang.Object):int");
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        eod eodVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + an.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - an.M(6.0f), eodVar.j() + f + an.M(8.0f), an.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(an.M(4.0f) + f, M, 1.0f, -1, canvas);
+                return;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + an.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - an.M(7.0f), eodVar.j() + f + an.M(12.0f), an.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(an.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                return;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + an.M(1.0f);
+                paint2.setColor(ord.u0(ord.xi, (krd) obj));
+                RectF rectF3 = an.P;
+                rectF3.set(f, M3 - an.M(9.0f), an.M(16.0f) + f + eodVar.c, an.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, an.M(9.0f), an.M(9.0f), paint2);
+                this.d.c(f + an.M(8.0f), M3, 1.0f, -1, canvas);
+                return;
+        }
     }
 
-    public gm6(r28 r28Var, byte b) {
-        this.a = b;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + an.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + an.M(12.0f));
+            default:
+                return (int) (an.M(16.0f) + this.d.c);
+        }
+    }
+
+    public gm6(krd krdVar) {
+        this.a = (byte) 2;
+        this.b = krdVar;
+        this.d = new eod(qo6.M0(2131744690, null), 12.0f, an.o());
+        this.c = new Paint(1);
     }
 }

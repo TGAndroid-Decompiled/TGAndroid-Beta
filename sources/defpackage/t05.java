@@ -1,27 +1,62 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.UUID;
-public final class t05 {
-    public static final boolean c;
-    public final UUID a;
-    public final byte[] b;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class t05 extends LinkedHashMap {
+    public static final int b = 0;
+    public final byte a;
 
-    static {
-        boolean z;
-        if ("Amazon".equals(Build.MANUFACTURER)) {
-            String str = Build.MODEL;
-            if ("AFTM".equals(str) || "AFTB".equals(str)) {
-                z = true;
-                c = z;
-            }
-        }
-        z = false;
-        c = z;
+    public t05(int i, float f, boolean z, byte b2) {
+        super(i, f, z);
+        this.a = b2;
     }
 
-    public t05(UUID uuid, byte[] bArr) {
-        this.a = uuid;
-        this.b = bArr;
+    public final Matcher b(Pattern pattern, String str) {
+        Matcher matcher = (Matcher) get(pattern);
+        if (matcher == null) {
+            Matcher matcher2 = pattern.matcher(str);
+            put(pattern, matcher2);
+            return matcher2;
+        }
+        matcher.reset(str);
+        return matcher;
+    }
+
+    @Override
+    public final boolean removeEldestEntry(Map.Entry entry) {
+        switch (this.a) {
+            case 0:
+                if (size() > 4) {
+                    return true;
+                }
+                return false;
+            case 1:
+                if (size() > 32) {
+                    return true;
+                }
+                return false;
+            case 2:
+                if (size() > 600) {
+                    return true;
+                }
+                return false;
+            case 3:
+                if (size() > 512) {
+                    return true;
+                }
+                return false;
+            case 4:
+                if (size() > 100) {
+                    return true;
+                }
+                return false;
+            default:
+                if (size() > 8192) {
+                    return true;
+                }
+                return false;
+        }
     }
 }

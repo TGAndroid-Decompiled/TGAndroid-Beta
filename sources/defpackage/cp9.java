@@ -1,10 +1,8 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class cp9 implements Serializable {
-    public boolean a;
+import android.view.View;
+public interface cp9 {
+    void b(View view);
 
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+    void c(View view);
 }

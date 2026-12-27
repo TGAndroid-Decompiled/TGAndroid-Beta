@@ -1,6 +1,19 @@
 package defpackage;
-public final class nra {
-    public final fa6 serializer() {
-        return mra.a;
+
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class nra implements View.OnLongClickListener {
+    public final TLRPC.TL_authorization a;
+    public final tra b;
+
+    public nra(tra traVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = traVar;
+        this.a = tL_authorization;
+    }
+
+    @Override
+    public final boolean onLongClick(View view) {
+        this.b.z0(this.a.country);
+        return true;
     }
 }

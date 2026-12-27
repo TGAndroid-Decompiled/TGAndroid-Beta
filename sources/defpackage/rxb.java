@@ -1,41 +1,27 @@
 package defpackage;
+public final class rxb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-import java.util.List;
-public abstract class rxb extends bf3 implements kxb {
-    public kxb a;
-    public long b;
-
-    @Override
-    public final void clear() {
-        super.clear();
-        this.a = null;
+    public rxb(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxb.<init>(int, int):void");
     }
 
-    @Override
-    public final int d(long j) {
-        kxb kxbVar = this.a;
-        kxbVar.getClass();
-        return kxbVar.d(j - this.b);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && rxb.class == obj.getClass()) {
+                rxb rxbVar = (rxb) obj;
+                if (this.a == rxbVar.a && this.b == rxbVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final long j(int i) {
-        kxb kxbVar = this.a;
-        kxbVar.getClass();
-        return kxbVar.j(i) + this.b;
-    }
-
-    @Override
-    public final List p(long j) {
-        kxb kxbVar = this.a;
-        kxbVar.getClass();
-        return kxbVar.p(j - this.b);
-    }
-
-    @Override
-    public final int q() {
-        kxb kxbVar = this.a;
-        kxbVar.getClass();
-        return kxbVar.q();
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

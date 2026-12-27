@@ -1,10 +1,6 @@
 package defpackage;
+public interface hh7 {
+    lk9 a(Class cls);
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class hh7 extends CharacterStyle {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(d7c.i2.linkColor);
-    }
+    boolean b(Class cls);
 }

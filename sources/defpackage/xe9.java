@@ -1,69 +1,72 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public final class xe9 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+public final class xe9 implements a38 {
+    public static final xe9 c;
+    public static final List d;
+    public boolean a;
+    public d99 b;
 
-    public xe9() {
-        a();
+    static {
+        ?? obj = new Object();
+        obj.b = new d99(obj, (byte) 9);
+        c = obj;
+        d = Arrays.asList(5, 10, 15, 30, 60);
     }
 
     public final void a() {
-        int M = cn.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, cn.O(4.98f));
-        this.a.lineTo(cn.O(4.95f), cn.O(9.0f));
-        this.a.lineTo(M - cn.O(4.95f), cn.O(9.0f));
-        this.a.lineTo(f, cn.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(cn.O(1.0f));
-        this.c = cn.p;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c != cn.p) {
-            a();
+        this.a = false;
+        if (pxa.W0) {
+            ArrayList arrayList = new ArrayList(pxa.v1);
+            Collections.sort(arrayList, new sv7((byte) 17));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                oxa oxaVar = (oxa) obj;
+                if (oxaVar != pxa.x1 && !oxaVar.c && oxaVar.d) {
+                    SharedPreferences.Editor edit = kq7.g1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    oxaVar.a.i(edit);
+                    edit.apply();
+                    pxa.x1 = oxaVar;
+                    e38.e().k(e38.J4, new Object[0]);
+                    e38.e().k(e38.L4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, pxa.x1.a);
+                    return;
+                }
+            }
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(cn.O(7.56f), cn.O(8.0f), cn.M(18.0f) - cn.O(7.56f), cn.O(11.1f), paint);
-        canvas.restore();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        d99 d99Var = this.b;
+        if (i == e38.K4) {
+            boolean z = pxa.a;
+            if (kq7.g1().getBoolean("proxy_enabled", false) && pxa.x1 != null && pxa.W0 && pxa.v1.size() > 1 && this.a) {
+                a();
+            }
+        } else if (i == e38.J4) {
+            an.r(d99Var);
+        } else if (i == e38.V1 && i2 == mfe.w0) {
+            boolean z2 = pxa.a;
+            if (((kq7.g1().getBoolean("proxy_enabled", false) && pxa.x1 != null) || pxa.W0) && pxa.v1.size() > 1) {
+                if (ConnectionsManager.getInstance(i2).getConnectionState() == 4) {
+                    if (!this.a) {
+                        an.i3(d99Var, ((Integer) d.get(pxa.X0)).intValue() * 1000);
+                        return;
+                    }
+                    return;
+                }
+                an.r(d99Var);
+            }
+        }
     }
 }

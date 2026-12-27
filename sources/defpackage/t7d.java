@@ -1,32 +1,27 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class t7d implements RequestDelegate {
-    public final byte a;
-    public final VoIPService b;
-    public final qs7 c;
+public final class t7d extends TLMethod {
+    public long hash;
+    public int limit;
 
-    public t7d(VoIPService voIPService, qs7 qs7Var, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = qs7Var;
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return tmc.a(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        qs7 qs7Var = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startOutgoingCall$11(qs7Var, tLObject, tL_error);
-                return;
-            default:
-                voIPService.lambda$acceptIncomingCall$100(qs7Var, tLObject, tL_error);
-                return;
-        }
+    public final String getName() {
+        return "messages.getRecentReactions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(960896434);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

@@ -1,17 +1,26 @@
 package defpackage;
-public final class zle implements k68 {
-    public static final zle a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
+import org.telegram.messenger.video.VideoPlayerRewinder;
+public final class zle implements Runnable {
+    public final byte a;
+    public final VideoPlayerRewinder b;
+
+    public zle(VideoPlayerRewinder videoPlayerRewinder, byte b) {
+        this.a = b;
+        this.b = videoPlayerRewinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerRewinder.a(videoPlayerRewinder);
+                return;
+            default:
+                VideoPlayerRewinder.b(videoPlayerRewinder);
+                return;
         }
-        throw new ClassCastException();
     }
 }

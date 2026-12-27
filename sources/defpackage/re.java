@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class re implements l13, y0d, rzc, md1, tm0, g6b {
+public final class re implements f13, ple, ike, id1, qm0, y6b {
     public final byte a;
     public int b;
     public Object c;
@@ -39,7 +39,7 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
                     this.c = new Object[i];
                     return;
                 } else {
-                    to6.k("The max pool size must be > 0");
+                    po6.j("The max pool size must be > 0");
                     throw null;
                 }
             case 15:
@@ -54,65 +54,55 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final qh7 B() {
+    public final boolean C(String str, bd1 bd1Var) {
+        return false;
+    }
+
+    @Override
+    public final vh7 D() {
         return null;
     }
 
     @Override
-    public final void C(String str) {
-        String c = k31.c(str);
-        if (TextUtils.isEmpty(c)) {
-            cn.g3(new sy6((byte) 16));
-        } else {
-            cq7.w1(this.b).e2().a(c, null, new i85((e) this.c, (byte) 1));
-        }
-    }
-
-    @Override
-    public final boolean D() {
+    public final boolean E() {
         return false;
     }
 
     @Override
-    public final boolean F() {
+    public final boolean G() {
         return false;
     }
 
     @Override
-    public final boolean G(TLRPC.Document document) {
+    public final boolean H(TLRPC.Document document) {
         return false;
     }
 
     @Override
-    public final String I(boolean z) {
+    public final String J(boolean z) {
         return null;
     }
 
     @Override
-    public final bl6 J(l67 l67Var) {
-        bl6 J = ((tm0) this.c).J(l67Var);
-        if (J == null) {
+    public final boolean L() {
+        return false;
+    }
+
+    @Override
+    public final xk6 M(t67 t67Var) {
+        xk6 M = ((qm0) this.c).M(t67Var);
+        if (M == null) {
             return null;
         }
-        return e4.o(J, new h05(this, (byte) 3));
+        return e4.o(M, new d05(this, (byte) 3));
     }
 
     @Override
-    public final boolean L(String str, fd1 fd1Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final d76 N(ViewGroup viewGroup) {
-        d76 I = d76.I(viewGroup, null, new View(((ta2) this.c).getContext()));
+    public final y66 N(ViewGroup viewGroup) {
+        y66 I = y66.I(viewGroup, null, new View(((oa2) this.c).getContext()));
         I.s = (short) 0;
         I.t = false;
-        String M0 = uo6.M0(2131745833, null);
+        String M0 = qo6.M0(2131745833, null);
         final int i = this.b;
         I.b(2131232346, M0, new Runnable(this) {
             public final re b;
@@ -128,15 +118,15 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
                 re reVar = this.b;
                 switch (b) {
                     case 0:
-                        ((ta2) reVar.c).r0(i2);
+                        ((oa2) reVar.c).s0(i2);
                         return;
                     default:
-                        ((ta2) reVar.c).w0(i2, null);
+                        ((oa2) reVar.c).w0(i2, null);
                         return;
                 }
             }
         }, false);
-        I.b(2131232123, uo6.M0(2131751521, null), new Runnable(this) {
+        I.b(2131232123, qo6.M0(2131751521, null), new Runnable(this) {
             public final re b;
 
             {
@@ -150,10 +140,10 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
                 re reVar = this.b;
                 switch (b) {
                     case 0:
-                        ((ta2) reVar.c).r0(i2);
+                        ((oa2) reVar.c).s0(i2);
                         return;
                     default:
-                        ((ta2) reVar.c).w0(i2, null);
+                        ((oa2) reVar.c).w0(i2, null);
                         return;
                 }
             }
@@ -167,7 +157,12 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final boolean U(TLRPC.Document document) {
+    public final xk6 S(byte[] bArr) {
+        return e4.o(((qm0) this.c).S(bArr), new d05(this, (byte) 3));
+    }
+
+    @Override
+    public final boolean V(TLRPC.Document document) {
         return false;
     }
 
@@ -177,8 +172,8 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final bl6 Y(byte[] bArr) {
-        return e4.o(((tm0) this.c).Y(bArr), new h05(this, (byte) 3));
+    public final String Y() {
+        return null;
     }
 
     @Override
@@ -239,9 +234,9 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void c(jzc jzcVar) {
-        rw7 rw7Var = (rw7) this.c;
-        rw7Var.e.execute(new wq7(rw7Var, jzcVar, (byte) 14));
+    public final void c(ake akeVar) {
+        bx7 bx7Var = (bx7) this.c;
+        bx7Var.e.execute(new vq7(bx7Var, akeVar, (byte) 15));
     }
 
     public final void c0(long j) {
@@ -277,48 +272,12 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         return null;
     }
 
-    @Override
-    public final void e0() {
-        boolean z;
-        int i = this.b;
-        pj3 pj3Var = ((rw7) this.c).o;
-        pj3Var.getClass();
-        synchronized (pj3Var) {
-            tjf.q(swc.l(pj3Var.f, i));
-            boolean z2 = false;
-            if (pj3Var.o != -1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tjf.q(z);
-            ((oj3) pj3Var.f.get(i)).b = true;
-            int i2 = 0;
-            while (true) {
-                if (i2 < pj3Var.f.size()) {
-                    if (!((oj3) pj3Var.f.valueAt(i2)).b) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    z2 = true;
-                    break;
-                }
-            }
-            pj3Var.g = z2;
-            if (((oj3) pj3Var.f.get(pj3Var.o)).a.isEmpty()) {
-                if (i == pj3Var.o) {
-                    pj3Var.d();
-                }
-                if (z2) {
-                    pj3Var.a.s();
-                    return;
-                }
-            }
-            if (i != pj3Var.o && ((oj3) pj3Var.f.get(i)).a.size() == 1) {
-                pj3Var.e.f(new lj3(pj3Var, (byte) 1), true);
-            }
+    public final int e0(int i, int i2) {
+        int r0 = r0();
+        if (r0 >= 0 && r0 <= i && ((r0 * i2) << 2) <= ((g7f) this.c).d - this.b) {
+            return r0;
         }
+        throw g7f.a();
     }
 
     @Override
@@ -326,22 +285,14 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         return false;
     }
 
-    public final int f0(int i, int i2) {
-        int q0 = q0();
-        if (q0 >= 0 && q0 <= i && ((q0 * i2) << 2) <= ((smd) this.c).d - this.b) {
-            return q0;
-        }
-        throw smd.a();
-    }
-
-    public final ff g0() {
+    public final ef f0() {
         int i;
         Message message;
         ce ceVar = (ce) this.c;
         ContextThemeWrapper contextThemeWrapper = ceVar.a;
-        ff ffVar = new ff(contextThemeWrapper, this.b);
+        ef efVar = new ef(contextThemeWrapper, this.b);
         View view = ceVar.e;
-        fe feVar = ffVar.f;
+        fe feVar = efVar.f;
         if (view != null) {
             feVar.r = view;
         } else {
@@ -365,10 +316,10 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         }
         CharSequence charSequence2 = ceVar.f;
         if (charSequence2 != null) {
-            gm0 gm0Var = ceVar.g;
+            dm0 dm0Var = ceVar.g;
             feVar.getClass();
-            if (gm0Var != null) {
-                message = feVar.z.obtainMessage(-2, gm0Var);
+            if (dm0Var != null) {
+                message = feVar.z.obtainMessage(-2, dm0Var);
             } else {
                 message = null;
             }
@@ -401,27 +352,32 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
             feVar.f = view2;
             feVar.g = false;
         }
-        ffVar.setCancelable(true);
-        ffVar.setCanceledOnTouchOutside(true);
-        ffVar.setOnCancelListener(null);
-        ffVar.setOnDismissListener(null);
-        cf7 cf7Var = ceVar.h;
-        if (cf7Var != null) {
-            ffVar.setOnKeyListener(cf7Var);
+        efVar.setCancelable(true);
+        efVar.setCanceledOnTouchOutside(true);
+        efVar.setOnCancelListener(null);
+        efVar.setOnDismissListener(null);
+        if7 if7Var = ceVar.h;
+        if (if7Var != null) {
+            efVar.setOnKeyListener(if7Var);
         }
-        return ffVar;
+        return efVar;
     }
 
     @Override
-    public final boolean h() {
+    public final boolean g() {
         return false;
     }
 
-    public final defpackage.jqc h0(int r8, defpackage.le9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.re.h0(int, le9):jqc");
+    public final defpackage.wae g0(int r8, defpackage.hf9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.re.g0(int, hf9):wae");
     }
 
-    public final void i0(int i) {
+    @Override
+    public final TLRPC.PollAnswer h() {
+        return null;
+    }
+
+    public final void h0(int i) {
         ByteBuffer allocate = ByteBuffer.allocate(i);
         int position = ((ByteBuffer) this.c).position();
         ((ByteBuffer) this.c).position(0);
@@ -430,28 +386,23 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         this.c = allocate;
     }
 
-    @Override
-    public final TLRPC.PollAnswer j() {
-        return null;
-    }
-
     public final float j0() {
-        float intBitsToFloat = Float.intBitsToFloat(q0());
+        float intBitsToFloat = Float.intBitsToFloat(r0());
         if (!Float.isNaN(intBitsToFloat) && !Float.isInfinite(intBitsToFloat)) {
             return intBitsToFloat;
         }
         return 0.0f;
     }
 
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
     public final void k0(int i, float[] fArr) {
         for (int i2 = 0; i2 < i; i2++) {
             fArr[i2] = j0();
         }
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
     }
 
     public final byte l0(int i) {
@@ -461,17 +412,22 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         throw new IndexOutOfBoundsException(String.format("Bad index: index=%d, length=%d", Integer.valueOf(i), Integer.valueOf(this.b)));
     }
 
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
     public final int m0(Bitmap bitmap) {
-        pxc pxcVar = (pxc) this.c;
-        if (pxcVar.c(bitmap)) {
+        die dieVar = (die) this.c;
+        if (dieVar.c(bitmap)) {
             this.b = bitmap.getPixel(bitmap.getWidth() / 2, bitmap.getHeight() / 2) | (-16777216);
-            pxcVar.f(bitmap);
+            dieVar.f(bitmap);
         }
         return this.b;
     }
 
     @Override
-    public final boolean n() {
+    public final boolean n(int i) {
         return false;
     }
 
@@ -479,13 +435,8 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         if (i >= 0 && i < this.b) {
             return ((long[]) this.c)[i];
         }
-        to6.h(this.b, bxb.l(i, "Invalid index ", ", size is "));
+        po6.h(this.b, ayb.l(i, "Invalid index ", ", size is "));
         return 0L;
-    }
-
-    @Override
-    public final boolean o(int i) {
-        return false;
     }
 
     public final boolean o0(int i) {
@@ -497,7 +448,7 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
 
     @Override
     public final void onStateChanged(boolean z, int i) {
-        cn.g3(new cv(this, this.b, i, (byte) 10));
+        an.h3(new av(this, this.b, i, (byte) 9));
     }
 
     @Override
@@ -505,26 +456,26 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         return false;
     }
 
-    public final List p0(le9 le9Var) {
+    public final List p0(hf9 hf9Var) {
         boolean z;
         String str;
         int i;
         List list;
         boolean z2;
         List list2 = (List) this.c;
-        if (r0(32)) {
+        if (s0(32)) {
             return list2;
         }
-        yd8 yd8Var = new yd8((byte[]) le9Var.b);
-        while (yd8Var.a() > 0) {
-            int A = yd8Var.A();
-            int A2 = yd8Var.b + yd8Var.A();
+        te8 te8Var = new te8((byte[]) hf9Var.b);
+        while (te8Var.a() > 0) {
+            int A = te8Var.A();
+            int A2 = te8Var.b + te8Var.A();
             if (A == 134) {
                 ArrayList arrayList = new ArrayList();
-                int A3 = yd8Var.A() & 31;
+                int A3 = te8Var.A() & 31;
                 for (int i2 = 0; i2 < A3; i2++) {
-                    String y = yd8Var.y(3, StandardCharsets.UTF_8);
-                    int A4 = yd8Var.A();
+                    String y = te8Var.y(3, StandardCharsets.UTF_8);
+                    int A4 = te8Var.A();
                     if ((A4 & 128) != 0) {
                         z = true;
                     } else {
@@ -537,50 +488,87 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
                         str = "application/cea-608";
                         i = 1;
                     }
-                    byte A5 = (byte) yd8Var.A();
-                    yd8Var.O(1);
+                    byte A5 = (byte) te8Var.A();
+                    te8Var.O(1);
                     if (z) {
                         if ((A5 & 64) != 0) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        byte[] bArr = gp2.a;
+                        byte[] bArr = ap2.a;
                         list = Collections.singletonList(z2 ? new byte[]{1} : new byte[]{0});
                     } else {
                         list = null;
                     }
-                    fx4 fx4Var = new fx4();
-                    fx4Var.s = lt7.n(str);
-                    fx4Var.d = y;
-                    fx4Var.S = i;
-                    fx4Var.v = list;
-                    arrayList.add(new gx4(fx4Var));
+                    bx4 bx4Var = new bx4();
+                    bx4Var.s = vt7.n(str);
+                    bx4Var.d = y;
+                    bx4Var.S = i;
+                    bx4Var.v = list;
+                    arrayList.add(new cx4(bx4Var));
                 }
                 list2 = arrayList;
             }
-            yd8Var.N(A2);
+            te8Var.N(A2);
         }
         return list2;
     }
 
-    public final int q0() {
+    @Override
+    public final void q0() {
+        boolean z;
+        int i = this.b;
+        ij3 ij3Var = ((bx7) this.c).o;
+        ij3Var.getClass();
+        synchronized (ij3Var) {
+            i4h.q(ghe.l(ij3Var.f, i));
+            boolean z2 = false;
+            if (ij3Var.o != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            i4h.q(z);
+            ((hj3) ij3Var.f.get(i)).b = true;
+            int i2 = 0;
+            while (true) {
+                if (i2 < ij3Var.f.size()) {
+                    if (!((hj3) ij3Var.f.valueAt(i2)).b) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    z2 = true;
+                    break;
+                }
+            }
+            ij3Var.g = z2;
+            if (((hj3) ij3Var.f.get(ij3Var.o)).a.isEmpty()) {
+                if (i == ij3Var.o) {
+                    ij3Var.d();
+                }
+                if (z2) {
+                    ij3Var.a.B();
+                    return;
+                }
+            }
+            if (i != ij3Var.o && ((hj3) ij3Var.f.get(i)).a.size() == 1) {
+                ij3Var.e.f(new ej3(ij3Var, (byte) 1), true);
+            }
+        }
+    }
+
+    public final int r0() {
         int i = this.b;
         int i2 = i + 4;
-        smd smdVar = (smd) this.c;
-        if (i2 <= smdVar.d) {
-            int i3 = smdVar.a.getInt(i);
+        g7f g7fVar = (g7f) this.c;
+        if (i2 <= g7fVar.d) {
+            int i3 = g7fVar.a.getInt(i);
             this.b += 4;
             return i3;
         }
-        throw smd.a();
-    }
-
-    public final boolean r0(int i) {
-        if ((this.b & i) != 0) {
-            return true;
-        }
-        return false;
+        throw g7f.a();
     }
 
     @Override
@@ -588,40 +576,47 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         return false;
     }
 
-    public final void s0(int i) {
+    public final boolean s0(int i) {
+        if ((this.b & i) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void t(String str) {
+        String c = g31.c(str);
+        if (TextUtils.isEmpty(c)) {
+            an.h3(new w07((byte) 15));
+        } else {
+            kq7.w1(this.b).e2().a(c, null, new f85((e) this.c, (byte) 1));
+        }
+    }
+
+    public final void t0(int i) {
         int capacity = ((ByteBuffer) this.c).capacity();
         int i2 = this.b;
         if (capacity < i2 + 1) {
-            i0(i2 + 1024);
+            h0(i2 + 1024);
         }
         ((ByteBuffer) this.c).put((byte) i);
         this.b++;
     }
 
-    public final void t0(byte[] bArr) {
-        int capacity = ((ByteBuffer) this.c).capacity();
-        int i = this.b;
-        if (capacity < bArr.length + i) {
-            i0(i + bArr.length + 1024);
-        }
-        ((ByteBuffer) this.c).put(bArr);
-        this.b += bArr.length;
-    }
-
     public final String toString() {
         switch (this.a) {
-            case 18:
-                u06 u06Var = (u06) this.c;
-                int i = u06Var.b;
+            case 17:
+                q06 q06Var = (q06) this.c;
+                int i = q06Var.b;
                 ArrayList arrayList = new ArrayList(i);
                 for (int i2 = 0; i2 < i; i2++) {
-                    int b = u06Var.b(i2);
-                    String str = swc.a;
+                    int b = q06Var.b(i2);
+                    String str = ghe.a;
                     arrayList.add(new String(new byte[]{(byte) (b >> 24), (byte) (b >> 16), (byte) (b >> 8), (byte) b}, StandardCharsets.US_ASCII));
                 }
                 StringBuilder sb = new StringBuilder("UnsupportedBrands{major=");
                 int i3 = this.b;
-                String str2 = swc.a;
+                String str2 = ghe.a;
                 sb.append(new String(new byte[]{(byte) (i3 >> 24), (byte) (i3 >> 16), (byte) (i3 >> 8), (byte) i3}, StandardCharsets.US_ASCII));
                 sb.append(", compatible=");
                 sb.append(arrayList);
@@ -632,7 +627,17 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         }
     }
 
-    public final int u0(int[] iArr, int i) {
+    public final void u0(byte[] bArr) {
+        int capacity = ((ByteBuffer) this.c).capacity();
+        int i = this.b;
+        if (capacity < bArr.length + i) {
+            h0(i + bArr.length + 1024);
+        }
+        ((ByteBuffer) this.c).put(bArr);
+        this.b += bArr.length;
+    }
+
+    public final int v0(int[] iArr, int i) {
         int i2 = iArr[0];
         int i3 = 1;
         int i4 = 0;
@@ -648,16 +653,11 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         return i5;
     }
 
-    @Override
-    public final String v0() {
-        return null;
-    }
-
-    public final long w0(vg3 vg3Var) {
-        yd8 yd8Var = (yd8) this.c;
+    public final long w0(pg3 pg3Var) {
+        te8 te8Var = (te8) this.c;
         int i = 0;
-        vg3Var.h(yd8Var.a, 0, 1, false);
-        int i2 = yd8Var.a[0] & 255;
+        pg3Var.e(te8Var.a, 0, 1, false);
+        int i2 = te8Var.a[0] & 255;
         if (i2 == 0) {
             return Long.MIN_VALUE;
         }
@@ -668,10 +668,10 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
             i4++;
         }
         int i5 = i2 & (~i3);
-        vg3Var.h(yd8Var.a, 1, i4, false);
+        pg3Var.e(te8Var.a, 1, i4, false);
         while (i < i4) {
             i++;
-            i5 = (i5 << 8) + (yd8Var.a[i] & 255);
+            i5 = (i5 << 8) + (te8Var.a[i] & 255);
         }
         this.b = i4 + 1 + this.b;
         return i5;
@@ -682,7 +682,7 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         int i = this.b;
         for (int i2 = 0; i2 < i; i2++) {
             if (objArr[i2] == obj) {
-                qac.g("Already in the pool!");
+                dld.b("Already in the pool!");
                 return;
             }
         }
@@ -691,11 +691,6 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
             objArr[i3] = obj;
             this.b = i3 + 1;
         }
-    }
-
-    @Override
-    public final boolean y() {
-        return true;
     }
 
     public final byte[] y0(int i, int i2) {
@@ -711,6 +706,11 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
+    public final boolean z() {
+        return true;
+    }
+
+    @Override
     public final void onRenderedFirstFrame() {
     }
 
@@ -719,11 +719,11 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void S() {
+    public final void T() {
     }
 
     @Override
-    public final void W() {
+    public final void i0() {
     }
 
     @Override
@@ -731,27 +731,27 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void u() {
-    }
-
-    @Override
     public final void v() {
     }
 
     @Override
-    public final void A(String str) {
+    public final void w() {
     }
 
     @Override
-    public final void E(TLRPC.Document document) {
+    public final void B(String str) {
     }
 
     @Override
-    public final void H(TLRPC.Document document) {
+    public final void C0(xv7 xv7Var) {
     }
 
     @Override
-    public final void J0(nv7 nv7Var) {
+    public final void F(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void I(TLRPC.Document document) {
     }
 
     @Override
@@ -759,27 +759,27 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void O(xoa xoaVar) {
+    public final void O(ppa ppaVar) {
     }
 
     @Override
-    public final void V(String str) {
+    public final void W(String str) {
     }
 
     @Override
-    public final void k(float f) {
+    public final void l(float f) {
     }
 
     @Override
-    public final void onRenderedFirstFrame(pl plVar) {
+    public final void onRenderedFirstFrame(nl nlVar) {
     }
 
     @Override
-    public final void onSeekFinished(pl plVar) {
+    public final void onSeekFinished(nl nlVar) {
     }
 
     @Override
-    public final void onSeekStarted(pl plVar) {
+    public final void onSeekStarted(nl nlVar) {
     }
 
     @Override
@@ -787,7 +787,7 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void q(String str) {
+    public final void p(String str) {
     }
 
     @Override
@@ -795,11 +795,11 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void t(TLRPC.Document document) {
+    public final void u(TLRPC.Document document) {
     }
 
     @Override
-    public final void w(TLRPC.Document document) {
+    public final void x(TLRPC.Document document) {
     }
 
     @Override
@@ -807,23 +807,23 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    public final void U(TLRPC.InputStickerSet inputStickerSet, boolean z) {
     }
 
     @Override
-    public final void g(int i, int i2) {
+    public final void i(int i, int i2) {
     }
 
     @Override
-    public final void i(long j, boolean z) {
+    public final void j(long j, boolean z) {
     }
 
     @Override
-    public final void onError(a1d a1dVar, Exception exc) {
+    public final void onError(rle rleVar, Exception exc) {
     }
 
     @Override
-    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    public final void y(TLRPC.StickerSet stickerSet, String str) {
     }
 
     public re(int i, Object obj, byte b) {
@@ -838,10 +838,10 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         this.b = i;
     }
 
-    public re(tx2 tx2Var, int i) {
-        this.a = (byte) 21;
-        rjf.h(tx2Var);
-        this.c = tx2Var;
+    public re(nx2 nx2Var, int i) {
+        this.a = (byte) 20;
+        g4h.h(nx2Var);
+        this.c = nx2Var;
         this.b = i;
     }
 
@@ -849,9 +849,9 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
         this.a = b;
         switch (b) {
             case 14:
-                this.c = new yd8(8);
+                this.c = new te8(8);
                 return;
-            case 19:
+            case 18:
                 this.c = new Object();
                 return;
             default:
@@ -862,34 +862,34 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     public re(int[] iArr, int i) {
-        this.a = (byte) 18;
+        this.a = (byte) 17;
         this.b = i;
-        u06 u06Var = u06.c;
+        q06 q06Var = q06.c;
         if (iArr != null && iArr.length != 0) {
             int[] copyOf = Arrays.copyOf(iArr, iArr.length);
-            u06Var = new u06(copyOf, copyOf.length);
+            q06Var = new q06(copyOf, copyOf.length);
         }
-        this.c = u06Var;
-    }
-
-    @Override
-    public final void m(CharSequence charSequence, String str, uw1 uw1Var) {
+        this.c = q06Var;
     }
 
     public re(byte b, boolean z) {
         this.a = b;
     }
 
-    public re(smd smdVar) {
-        this.a = (byte) 20;
-        this.c = smdVar;
+    public re(g7f g7fVar) {
+        this.a = (byte) 19;
+        this.c = g7fVar;
         this.b = 20;
+    }
+
+    @Override
+    public final void q(CharSequence charSequence, String str, pw1 pw1Var) {
     }
 
     public re(Context context) {
         this.a = (byte) 0;
-        int e = ff.e(context, 0);
-        this.c = new ce(new ContextThemeWrapper(context, ff.e(context, e)));
+        int e = ef.e(context, 0);
+        this.c = new ce(new ContextThemeWrapper(context, ef.e(context, e)));
         this.b = e;
     }
 
@@ -898,10 +898,10 @@ public final class re implements l13, y0d, rzc, md1, tm0, g6b {
     }
 
     @Override
-    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
+    public final void A(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 
     @Override
-    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final void o(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

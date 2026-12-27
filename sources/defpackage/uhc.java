@@ -1,28 +1,29 @@
 package defpackage;
-public final class uhc implements Runnable {
-    public final byte a;
-    public final gic b;
-    public final long c;
 
-    public uhc(gic gicVar, long j, byte b) {
-        this.a = b;
-        this.b = gicVar;
-        this.c = j;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class uhc extends thc {
+    public long hash;
+    public ArrayList<TLRPC.TL_theme> themes;
+
+    @Override
+    public final String getName() {
+        return "account.themes";
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        gic gicVar = this.b;
-        switch (b) {
-            case 0:
-                gicVar.c.put(j, 0);
-                gicVar.getNotificationCenter().k(329, Long.valueOf(j), Boolean.FALSE);
-                return;
-            default:
-                gicVar.o(0, j, false);
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.hash = inputSerializedData.readInt64(z);
+        this.themes = Vector.deserialize(inputSerializedData, new b1c((byte) 17), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1707242387);
+        outputSerializedData.writeInt64(this.hash);
+        Vector.serialize(outputSerializedData, this.themes);
     }
 }

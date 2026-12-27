@@ -1,41 +1,68 @@
 package defpackage;
-public final class bj7 implements Runnable {
-    public final byte a;
-    public final qj7 b;
 
-    public bj7(qj7 qj7Var, byte b) {
-        this.a = b;
-        this.b = qj7Var;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
+public final class bj7 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
+
+    public bj7(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        qj7 qj7Var = this.b;
-        switch (b) {
-            case 0:
-                qj7Var.l();
-                return;
-            case 1:
-                qj7Var.getClass();
-                y7b.f(false);
-                y7b y7bVar = qj7Var.l0;
-                if (y7bVar != null) {
-                    y7bVar.b(qj7Var.I);
-                }
-                cn.g3(new bj7(qj7Var, (byte) 0));
-                return;
-            case 2:
-                y7b.f(false);
-                y7b y7bVar2 = qj7Var.l0;
-                if (y7bVar2 != null) {
-                    y7bVar2.b(qj7Var.I);
-                }
-                cn.g3(new bj7(qj7Var, (byte) 3));
-                return;
-            default:
-                qj7Var.k();
-                return;
+    public final CharSequence a(Context context, krd krdVar) {
+        int M;
+        int M2;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && an.p == this.d) {
+            if (this.b != ord.u0(i, krdVar)) {
+                Drawable drawable = this.c;
+                int u0 = ord.u0(i, krdVar);
+                this.b = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
+        } else if (context == null) {
+            return null;
+        } else {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+            this.d = an.p;
+            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+            this.c = mutate;
+            int u02 = ord.u0(i, krdVar);
+            this.b = u02;
+            mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+            int i2 = this.g;
+            if (i2 <= 0) {
+                M = this.c.getIntrinsicWidth();
+            } else {
+                M = an.M(i2);
+            }
+            int i3 = this.h;
+            if (i3 <= 0) {
+                M2 = this.c.getIntrinsicHeight();
+            } else {
+                M2 = an.M(i3);
+            }
+            int M3 = an.M(this.i);
+            this.c.setBounds(0, M3, M, M2 + M3);
+            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+            spannableStringBuilder2.setSpan(new tl3(an.M(2.0f)), 1, 2, 33);
+            this.a = spannableStringBuilder2;
+            return spannableStringBuilder2;
         }
     }
 }

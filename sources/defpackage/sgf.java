@@ -1,17 +1,18 @@
 package defpackage;
-public final class sgf implements k68 {
-    public static final sgf a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, new j7e(1)));
-    }
-
+import android.os.Process;
+public final class sgf extends Thread {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        Process.setThreadPriority(19);
+        synchronized (this) {
+            while (true) {
+                try {
+                    wait();
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

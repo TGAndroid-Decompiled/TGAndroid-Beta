@@ -1,37 +1,41 @@
 package defpackage;
 
-import java.util.List;
-public final class zv2 implements zpa {
-    public final zpa a;
-    public final x06 b;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class zv2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    public zv2(zpa zpaVar, List list) {
-        this.a = zpaVar;
-        this.b = x06.q(list);
+    public zv2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
+        }
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    @Override
-    public final boolean f() {
-        return this.a.f();
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
+        }
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new xc2(this, (byte) 18));
     }
 
-    @Override
-    public final long h() {
-        return this.a.h();
-    }
-
-    @Override
-    public final boolean t(co6 co6Var) {
-        return this.a.t(co6Var);
-    }
-
-    @Override
-    public final long v() {
-        return this.a.v();
-    }
-
-    @Override
-    public final void w(long j) {
-        this.a.w(j);
+    public final int hashCode() {
+        return this.c;
     }
 }

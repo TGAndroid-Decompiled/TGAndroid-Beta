@@ -1,64 +1,47 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class bw2 {
-    public final byte a = 0;
-    public x06 b;
-    public ntf c;
-    public v14 d;
-    public boolean e;
-    public boolean f;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class bw2 extends qa8 implements Serializable {
+    public final Comparator[] a;
 
-    public bw2(List list, ntf ntfVar, v14 v14Var, boolean z, boolean z2) {
-        boolean z3 = true;
-        Iterator it = list.iterator();
-        if (it.hasNext()) {
-            ((p14) it.next()).getClass();
-        } else {
-            z3 = false;
-        }
-        tjf.e("Composition must have at least one non-looping sequence.", z3);
-        this.b = x06.q(list);
-        this.c = ntfVar;
-        this.d = v14Var;
-        this.e = z;
-        this.f = z2;
+    public bw2(a81 a81Var, a81 a81Var2) {
+        this.a = new Comparator[]{a81Var, a81Var2};
     }
 
-    public final bw2 a() {
-        return new bw2(this.b, this.c, this.d, this.e, this.f);
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
+        }
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof bw2) {
+            return Arrays.equals(this.a, ((bw2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 1:
-                x06 x06Var = this.b;
-                JSONObject jSONObject = new JSONObject();
-                try {
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i = 0; i < x06Var.size(); i++) {
-                        jSONArray.put(((p14) x06Var.get(i)).b());
-                    }
-                    jSONObject.put("sequences", jSONArray);
-                    jSONObject.put("effects", this.d.a());
-                    jSONObject.put("transmuxAudio", false);
-                    jSONObject.put("transmuxVideo", this.e);
-                    jSONObject.put("hdrMode", 0);
-                    jSONObject.put("retainHdrFromUltraHdrImage", this.f);
-                } catch (JSONException e) {
-                    b2e.h("Composition", "JSON conversion failed.", e);
-                    jSONObject = new JSONObject();
-                }
-                return jSONObject.toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    public bw2() {
+        return w50.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

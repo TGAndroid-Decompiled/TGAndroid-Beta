@@ -1,120 +1,168 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
-public abstract class xgf {
-    public static boolean a() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        try {
-            fr4.c();
-            fr4 c = fr4.c();
-            c.a();
-            Context context = c.a;
-            SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
-            if (sharedPreferences.contains("export_to_big_query")) {
-                return sharedPreferences.getBoolean("export_to_big_query", false);
-            }
-            try {
-                PackageManager packageManager = context.getPackageManager();
-                if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("delivery_metrics_exported_to_big_query_enabled")) {
-                    return applicationInfo.metaData.getBoolean("delivery_metrics_exported_to_big_query_enabled", false);
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
+public final class xgf extends dbf {
+    public final byte b = 1;
+    public final Object c;
+
+    public xgf(t55 t55Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = t55Var;
+    }
+
+    @Override
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        byte b = this.b;
+        nhf nhfVar = null;
+        whg whgVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
                 }
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
-            return false;
-        } catch (IllegalStateException unused2) {
-            Log.i("FirebaseMessaging", "FirebaseApp has not being initialized. Device might be in direct boot mode. Skip exporting delivery metrics to Big Query");
-            return false;
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                    if (queryLocalInterface instanceof nhf) {
+                        nhfVar = (nhf) queryLocalInterface;
+                    } else {
+                        nhfVar = new ebf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
+                    }
+                }
+                qsf.a(parcel);
+                vy6 vy6Var = new vy6(nhfVar);
+                HashMap hashMap = ((mc5) ((t55) obj).b).b;
+                if (((lc5) hashMap.get(vy6Var)) == null) {
+                    hashMap.put(vy6Var, new lc5(vy6Var));
+                }
+                parcel2.writeNoException();
+                parcel2.writeInt(1);
+                return true;
+            case 1:
+                kc5 kc5Var = (kc5) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return false;
+                    }
+                    ((sl2) kc5Var.b).Q();
+                } else {
+                    ((sl2) kc5Var.b).Q();
+                }
+                parcel2.writeNoException();
+                return true;
+            case 2:
+                if (i != 1) {
+                    return false;
+                }
+                IBinder readStrongBinder2 = parcel.readStrongBinder();
+                if (readStrongBinder2 != null) {
+                    IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                    if (queryLocalInterface2 instanceof whg) {
+                        whgVar = (whg) queryLocalInterface2;
+                    } else {
+                        whgVar = new ebf(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
+                    }
+                }
+                qsf.a(parcel);
+                oc5 oc5Var = (oc5) obj;
+                us4 us4Var = new us4(whgVar);
+                jq2 jq2Var = oc5Var.a;
+                ?? r6 = oc5Var.b;
+                ?? obj2 = new Object();
+                obj2.b = new HashMap();
+                obj2.c = new HashMap();
+                obj2.a = us4Var;
+                r6.accept(obj2);
+                jq2Var.j((pga) jq2Var.b);
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                if (i != 1) {
+                    return false;
+                }
+                cx5 T = v68.T(parcel.readStrongBinder());
+                qsf.a(parcel);
+                ((u72) ((t55) obj).b).accept((Location) v68.U(T));
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                if (i != 1) {
+                    return false;
+                }
+                ((o72) ((t55) obj).b).run();
+                parcel2.writeNoException();
+                return true;
+            case 5:
+                if (i != 1) {
+                    return false;
+                }
+                int readInt = parcel.readInt();
+                qsf.a(parcel);
+                dw5 dw5Var = (dw5) ((t55) obj).b;
+                if (readInt != 2) {
+                    i2 = 3;
+                    if (readInt != 3) {
+                        i2 = 1;
+                    }
+                }
+                dw5Var.c(i2);
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                if (i != 1) {
+                    return false;
+                }
+                ((gp6) ((t55) obj).b).run();
+                parcel2.writeNoException();
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                ((o72) ((t55) obj).b).run();
+                parcel2.writeNoException();
+                return true;
         }
     }
 
-    public static void b(android.content.Intent r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xgf.b(android.content.Intent):void");
+    public xgf(t55 t55Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = t55Var;
     }
 
-    public static void c(String str, Bundle bundle) {
-        String str2;
-        try {
-            fr4.c();
-            if (bundle == null) {
-                bundle = new Bundle();
-            }
-            Bundle bundle2 = new Bundle();
-            String string = bundle.getString("google.c.a.c_id");
-            if (string != null) {
-                bundle2.putString("_nmid", string);
-            }
-            String string2 = bundle.getString("google.c.a.c_l");
-            if (string2 != null) {
-                bundle2.putString("_nmn", string2);
-            }
-            String string3 = bundle.getString("google.c.a.m_l");
-            if (!TextUtils.isEmpty(string3)) {
-                bundle2.putString("label", string3);
-            }
-            String string4 = bundle.getString("google.c.a.m_c");
-            if (!TextUtils.isEmpty(string4)) {
-                bundle2.putString("message_channel", string4);
-            }
-            String string5 = bundle.getString("from");
-            String str3 = null;
-            if (string5 == null || !string5.startsWith("/topics/")) {
-                string5 = null;
-            }
-            if (string5 != null) {
-                bundle2.putString("_nt", string5);
-            }
-            String string6 = bundle.getString("google.c.a.ts");
-            if (string6 != null) {
-                try {
-                    bundle2.putInt("_nmt", Integer.parseInt(string6));
-                } catch (NumberFormatException e) {
-                    Log.w("FirebaseMessaging", "Error while parsing timestamp in GCM event", e);
-                }
-            }
-            if (bundle.containsKey("google.c.a.udt")) {
-                str3 = bundle.getString("google.c.a.udt");
-            }
-            if (str3 != null) {
-                try {
-                    bundle2.putInt("_ndt", Integer.parseInt(str3));
-                } catch (NumberFormatException e2) {
-                    Log.w("FirebaseMessaging", "Error while parsing use_device_time in GCM event", e2);
-                }
-            }
-            if (jo4.M0(bundle)) {
-                str2 = "display";
-            } else {
-                str2 = "data";
-            }
-            if ("_nr".equals(str) || "_nf".equals(str)) {
-                bundle2.putString("_nmc", str2);
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Logging to scion event=" + str + " scionPayload=" + bundle2);
-            }
-            if (fr4.c().b(ml.class) == null) {
-                Log.w("FirebaseMessaging", "Unable to log event: analytics library is missing");
-            } else {
-                qac.n();
-            }
-        } catch (IllegalStateException unused) {
-            Log.e("FirebaseMessaging", "Default FirebaseApp has not been initialized. Skip logging event to GA.");
-        }
+    public xgf(t55 t55Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = t55Var;
     }
 
-    public static boolean d(Intent intent) {
-        Bundle extras;
-        if (intent == null || "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(intent.getAction()) || (extras = intent.getExtras()) == null) {
-            return false;
-        }
-        return "1".equals(extras.getString("google.c.a.e"));
+    public xgf(t55 t55Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = t55Var;
+    }
+
+    public xgf(t55 t55Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = t55Var;
+    }
+
+    public xgf(t55 t55Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = t55Var;
+    }
+
+    public xgf(kc5 kc5Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = kc5Var;
+    }
+
+    public xgf(oc5 oc5Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = oc5Var;
     }
 }

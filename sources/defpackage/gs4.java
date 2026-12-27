@@ -1,41 +1,19 @@
 package defpackage;
-
-import java.util.concurrent.CountDownLatch;
 public final class gs4 {
-    public final CountDownLatch a;
-    public p33 b = null;
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public short i;
+    public float j;
+    public float k;
+    public final hs4 l;
 
-    public gs4(CountDownLatch countDownLatch) {
-        this.a = countDownLatch;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof gs4) {
-                gs4 gs4Var = (gs4) obj;
-                if (!this.a.equals(gs4Var.a) || !n46.a(this.b, gs4Var.b)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = this.a.hashCode() * 31;
-        p33 p33Var = this.b;
-        if (p33Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = p33Var.hashCode();
-        }
-        return hashCode2 + hashCode;
-    }
-
-    public final String toString() {
-        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
+    public gs4(hs4 hs4Var) {
+        this.l = hs4Var;
     }
 }

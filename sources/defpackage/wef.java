@@ -1,14 +1,23 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class wef {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wef extends c4 {
+    public static final Parcelable.Creator<wef> CREATOR = new bdf((byte) 11);
+    public final int a;
+    public final lff b;
 
-    public static boolean a(defpackage.na6 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wef.a(na6, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    public wef(int i, lff lffVar) {
+        this.a = i;
+        this.b = lffVar;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.k(parcel, 2, this.b, i);
+        g6h.s(parcel, r);
     }
 }

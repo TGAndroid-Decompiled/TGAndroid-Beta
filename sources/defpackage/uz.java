@@ -1,263 +1,174 @@
 package defpackage;
 
 import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.media.MediaFormat;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
 import android.os.HandlerThread;
-import android.os.Trace;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public final class uz implements vz6 {
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
+public final class uz implements e07 {
+    public static final ArrayDeque h = new ArrayDeque();
+    public static final Object n = new Object();
     public final MediaCodec a;
-    public final xz b;
-    public final xz6 c;
-    public final pv6 d;
-    public boolean e;
-    public byte f = 0;
+    public final HandlerThread b;
+    public c1 c;
+    public final AtomicReference d;
+    public final fw2 e;
+    public boolean f;
 
-    public uz(MediaCodec mediaCodec, HandlerThread handlerThread, xz6 xz6Var, pv6 pv6Var) {
+    public uz(MediaCodec mediaCodec, HandlerThread handlerThread) {
+        fw2 fw2Var = new fw2();
         this.a = mediaCodec;
-        this.b = new xz(handlerThread);
-        this.c = xz6Var;
-        this.d = pv6Var;
+        this.b = handlerThread;
+        this.e = fw2Var;
+        this.d = new AtomicReference();
     }
 
-    public static String a(int i, String str) {
-        StringBuilder sb = new StringBuilder(str);
-        if (i == 1) {
-            sb.append("Audio");
-        } else if (i == 2) {
-            sb.append("Video");
-        } else {
-            sb.append("Unknown(");
-            sb.append(i);
-            sb.append(")");
+    public static tz a() {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            if (arrayDeque.isEmpty()) {
+                return new tz();
+            }
+            return (tz) arrayDeque.removeFirst();
         }
-        return sb.toString();
     }
 
-    public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        boolean z;
-        pv6 pv6Var;
-        xz xzVar = this.b;
-        HandlerThread handlerThread = xzVar.b;
-        if (xzVar.c == null) {
-            z = true;
-        } else {
-            z = false;
+    public static void b(tz tzVar) {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            arrayDeque.add(tzVar);
         }
-        tjf.q(z);
-        handlerThread.start();
-        Handler handler = new Handler(handlerThread.getLooper());
-        MediaCodec mediaCodec = this.a;
-        mediaCodec.setCallback(xzVar, handler);
-        xzVar.c = handler;
-        Trace.beginSection("configureCodec");
-        mediaCodec.configure(mediaFormat, surface, mediaCrypto, i);
-        Trace.endSection();
-        this.c.start();
-        Trace.beginSection("startCodec");
-        mediaCodec.start();
-        Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (pv6Var = this.d) != null) {
-            pv6Var.a(mediaCodec);
-        }
-        this.f = (byte) 1;
     }
 
     @Override
-    public final void c(int i, g93 g93Var, long j, int i2) {
-        this.c.c(i, g93Var, j, i2);
+    public final void c(int i, z83 z83Var, long j, int i2) {
+        e1();
+        tz a = a();
+        a.a = i;
+        a.b = 0;
+        a.d = j;
+        a.e = i2;
+        MediaCodec.CryptoInfo cryptoInfo = a.c;
+        cryptoInfo.numSubSamples = z83Var.f;
+        int[] iArr = z83Var.d;
+        int[] iArr2 = cryptoInfo.numBytesOfClearData;
+        if (iArr != null) {
+            if (iArr2 != null && iArr2.length >= iArr.length) {
+                System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+            } else {
+                iArr2 = Arrays.copyOf(iArr, iArr.length);
+            }
+        }
+        cryptoInfo.numBytesOfClearData = iArr2;
+        int[] iArr3 = z83Var.e;
+        int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
+        if (iArr3 != null) {
+            if (iArr4 != null && iArr4.length >= iArr3.length) {
+                System.arraycopy(iArr3, 0, iArr4, 0, iArr3.length);
+            } else {
+                iArr4 = Arrays.copyOf(iArr3, iArr3.length);
+            }
+        }
+        cryptoInfo.numBytesOfEncryptedData = iArr4;
+        byte[] bArr = z83Var.b;
+        byte[] bArr2 = cryptoInfo.key;
+        if (bArr != null) {
+            if (bArr2 != null && bArr2.length >= bArr.length) {
+                System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
+            } else {
+                bArr2 = Arrays.copyOf(bArr, bArr.length);
+            }
+        }
+        bArr2.getClass();
+        cryptoInfo.key = bArr2;
+        byte[] bArr3 = z83Var.a;
+        byte[] bArr4 = cryptoInfo.iv;
+        if (bArr3 != null) {
+            if (bArr4 != null && bArr4.length >= bArr3.length) {
+                System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+            } else {
+                bArr4 = Arrays.copyOf(bArr3, bArr3.length);
+            }
+        }
+        bArr4.getClass();
+        cryptoInfo.iv = bArr4;
+        cryptoInfo.mode = z83Var.c;
+        if (Build.VERSION.SDK_INT >= 24) {
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(z83Var.g, z83Var.h));
+        }
+        c1 c1Var = this.c;
+        String str = ghe.a;
+        c1Var.obtainMessage(2, a).sendToTarget();
     }
 
     @Override
-    public final void e(int i, int i2, int i3, long j) {
-        this.c.e(i, i2, i3, j);
-    }
-
-    @Override
-    public final void f(int i) {
-        this.a.releaseOutputBuffer(i, false);
+    public final void e1() {
+        RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
+        if (runtimeException == null) {
+            return;
+        }
+        throw runtimeException;
     }
 
     @Override
     public final void flush() {
-        this.c.flush();
-        this.a.flush();
-        xz xzVar = this.b;
-        synchronized (xzVar.a) {
-            xzVar.l++;
-            Handler handler = xzVar.c;
-            String str = swc.a;
-            handler.post(new b1(xzVar, (byte) 29));
-        }
-        this.a.start();
-    }
-
-    @Override
-    public final void g() {
-        this.a.detachOutputSurface();
-    }
-
-    @Override
-    public final ByteBuffer getInputBuffer(int i) {
-        return this.a.getInputBuffer(i);
-    }
-
-    @Override
-    public final ByteBuffer getOutputBuffer(int i) {
-        return this.a.getOutputBuffer(i);
-    }
-
-    @Override
-    public final MediaFormat getOutputFormat() {
-        MediaFormat mediaFormat;
-        xz xzVar = this.b;
-        synchronized (xzVar.a) {
-            mediaFormat = xzVar.h;
-            if (mediaFormat == null) {
-                throw new IllegalStateException();
+        if (this.f) {
+            try {
+                c1 c1Var = this.c;
+                c1Var.getClass();
+                c1Var.removeCallbacksAndMessages(null);
+                fw2 fw2Var = this.e;
+                fw2Var.d();
+                c1 c1Var2 = this.c;
+                c1Var2.getClass();
+                c1Var2.obtainMessage(3).sendToTarget();
+                fw2Var.a();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                oga.r(e);
             }
         }
-        return mediaFormat;
     }
 
     @Override
-    public final boolean h(mo4 mo4Var) {
-        xz xzVar = this.b;
-        synchronized (xzVar.a) {
-            xzVar.o = mo4Var;
-        }
-        return true;
-    }
-
-    @Override
-    public final void i(int i, long j) {
-        this.a.releaseOutputBuffer(i, j);
-    }
-
-    @Override
-    public final int j() {
-        boolean z;
-        this.c.h1();
-        xz xzVar = this.b;
-        synchronized (xzVar.a) {
-            xzVar.b();
-            boolean z2 = false;
-            if (xzVar.l <= 0 && !xzVar.m) {
-                z = false;
-            } else {
-                z = true;
-            }
-            int i = -1;
-            if (z) {
-                return -1;
-            }
-            rp rpVar = xzVar.d;
-            int i2 = rpVar.c;
-            int i3 = rpVar.d;
-            if (i2 == i3) {
-                z2 = true;
-            }
-            if (!z2) {
-                if (i2 != i3) {
-                    i = rpVar.b[i2];
-                    rpVar.c = (i2 + 1) & rpVar.e;
-                } else {
-                    throw new ArrayIndexOutOfBoundsException();
-                }
-            }
-            return i;
-        }
-    }
-
-    @Override
-    public final int k(MediaCodec.BufferInfo bufferInfo) {
-        boolean z;
-        this.c.h1();
-        xz xzVar = this.b;
-        synchronized (xzVar.a) {
-            xzVar.b();
-            boolean z2 = false;
-            if (xzVar.l <= 0 && !xzVar.m) {
-                z = false;
-            } else {
-                z = true;
-            }
-            if (z) {
-                return -1;
-            }
-            rp rpVar = xzVar.e;
-            int i = rpVar.c;
-            int i2 = rpVar.d;
-            if (i == i2) {
-                z2 = true;
-            }
-            if (z2) {
-                return -1;
-            }
-            if (i != i2) {
-                int i3 = rpVar.b[i];
-                rpVar.c = (i + 1) & rpVar.e;
-                if (i3 >= 0) {
-                    xzVar.h.getClass();
-                    MediaCodec.BufferInfo bufferInfo2 = (MediaCodec.BufferInfo) xzVar.f.remove();
-                    bufferInfo.set(bufferInfo2.offset, bufferInfo2.size, bufferInfo2.presentationTimeUs, bufferInfo2.flags);
-                } else if (i3 == -2) {
-                    xzVar.h = (MediaFormat) xzVar.g.remove();
-                }
-                return i3;
-            }
-            throw new ArrayIndexOutOfBoundsException();
-        }
-    }
-
-    @Override
-    public final void l(tac tacVar) {
-        xz xzVar = this.b;
-        synchronized (xzVar.a) {
-            xzVar.b();
-            this.c.h1();
-            tacVar.run();
-        }
-    }
-
-    @Override
-    public final void m(int i) {
-        this.a.setVideoScalingMode(i);
-    }
-
-    @Override
-    public final void n(Surface surface) {
-        this.a.setOutputSurface(surface);
-    }
-
-    @Override
-    public final void o(ArrayList arrayList) {
-        this.a.subscribeToVendorParameters(arrayList);
-    }
-
-    @Override
-    public final void p(m07 m07Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new rz(this, m07Var, (byte) 0), handler);
-    }
-
-    @Override
-    public final void q(ArrayList arrayList) {
-        this.a.unsubscribeFromVendorParameters(arrayList);
-    }
-
-    @Override
-    public final void release() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uz.release():void");
+    public final void h(int i, int i2, int i3, long j) {
+        e1();
+        tz a = a();
+        a.a = i;
+        a.b = i2;
+        a.d = j;
+        a.e = i3;
+        c1 c1Var = this.c;
+        String str = ghe.a;
+        c1Var.obtainMessage(1, a).sendToTarget();
     }
 
     @Override
     public final void setParameters(Bundle bundle) {
-        this.c.setParameters(bundle);
+        e1();
+        c1 c1Var = this.c;
+        String str = ghe.a;
+        c1Var.obtainMessage(4, bundle).sendToTarget();
+    }
+
+    @Override
+    public final void shutdown() {
+        if (this.f) {
+            flush();
+            this.b.quit();
+        }
+        this.f = false;
+    }
+
+    @Override
+    public final void start() {
+        if (!this.f) {
+            HandlerThread handlerThread = this.b;
+            handlerThread.start();
+            this.c = new c1(this, handlerThread.getLooper(), (byte) 1);
+            this.f = true;
+        }
     }
 }

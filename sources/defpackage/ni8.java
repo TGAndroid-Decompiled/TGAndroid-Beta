@@ -1,35 +1,65 @@
 package defpackage;
 
-import android.os.AsyncTask;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.p;
-public final class ni8 extends AsyncTask {
-    public final cg1 a;
+public final class ni8 implements RequestDelegate {
+    public final byte a;
     public final p b;
 
-    public ni8(p pVar, cg1 cg1Var) {
+    public ni8(p pVar, byte b) {
+        this.a = b;
         this.b = pVar;
-        this.a = cg1Var;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ni8.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.U0) {
-            return;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final p pVar = this.b;
+        switch (b) {
+            case 0:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b2) {
+                            case 0:
+                                pVar2.y0(tLObject2);
+                                return;
+                            default:
+                                pVar2.A0(tLObject2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                an.h3(new ti8(pVar, tL_error, tLObject, (byte) 0));
+                return;
+            case 2:
+                an.h3(new y18(pVar, tL_error, (byte) 28));
+                return;
+            default:
+                an.h3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b2) {
+                            case 0:
+                                pVar2.y0(tLObject2);
+                                return;
+                            default:
+                                pVar2.A0(tLObject2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        if (str == null) {
-            el.t0(uo6.M0(2131746969, null), pVar);
-        } else {
-            pVar.A0 = str;
-            pVar.p0();
-        }
-        pVar.V0(true, false);
-        pVar.R0(false);
     }
 }

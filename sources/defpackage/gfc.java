@@ -1,29 +1,33 @@
 package defpackage;
-public enum gfc extends hgc {
-    public gfc() {
-        super("Comment", 46);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class gfc extends x9c {
+    public boolean emojis;
+    private int flags;
+    public boolean masks;
+
+    @Override
+    public final String getName() {
+        return "updateStickerSets";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hdc hdcVar = rdcVar.n;
-        char i = mn1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    hdcVar.e.append(mn1Var.g('-', 0));
-                    return;
-                }
-                rdcVar.l(this);
-                rdcVar.i();
-                rdcVar.c = hgc.a;
-                return;
-            }
-            rdcVar.a(hgc.o0);
-            return;
-        }
-        rdcVar.m(this);
-        mn1Var.a();
-        hdcVar.e.append((char) 65533);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.masks = TLObject.hasFlag(readInt32, 1);
+        this.emojis = TLObject.hasFlag(this.flags, 2);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(834816008);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

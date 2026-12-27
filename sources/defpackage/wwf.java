@@ -1,20 +1,17 @@
 package defpackage;
-public final class wwf {
-    public final e4g a;
-    public final uwf b;
-    public final awf c;
-    public final b2g d;
-    public final p2g e;
-    public final m2g f;
-    public final ake g;
+public final class wwf implements t68 {
+    public static final wwf a = new Object();
 
-    public wwf(ehc ehcVar) {
-        this.a = (e4g) ehcVar.b;
-        this.b = (uwf) ehcVar.c;
-        this.c = (awf) ehcVar.d;
-        this.d = (b2g) ehcVar.e;
-        this.e = (p2g) ehcVar.f;
-        this.f = (m2g) ehcVar.g;
-        this.g = (ake) ehcVar.h;
+    static {
+        ayb.w(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, ayb.r(ayb.p(kkf.class, new djf(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

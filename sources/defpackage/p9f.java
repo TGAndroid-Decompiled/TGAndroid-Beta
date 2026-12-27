@@ -1,17 +1,44 @@
 package defpackage;
-public final class p9f implements k68 {
-    public static final p9f a = new Object();
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
+public class p9f extends o9f {
+    public p9f(w9f w9fVar, WindowInsets windowInsets) {
+        super(w9fVar, windowInsets);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public w9f a() {
+        return w9f.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override
+    public sv3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        throw new ClassCastException();
+        return new sv3(displayCutout);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof p9f)) {
+            return false;
+        }
+        p9f p9fVar = (p9f) obj;
+        if (Objects.equals(this.c, p9fVar.c) && Objects.equals(this.g, p9fVar.g) && n9f.B(this.h, p9fVar.h)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

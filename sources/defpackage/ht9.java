@@ -1,12 +1,17 @@
 package defpackage;
-public final class ht9 extends rn {
-    @Override
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
+
+import android.os.Process;
+public final class ht9 extends Thread {
+    public final byte a;
+
+    public ht9(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = (byte) 10;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
     }
 }

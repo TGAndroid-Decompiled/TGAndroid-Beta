@@ -1,23 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r0f extends c4 {
-    public static final Parcelable.Creator<r0f> CREATOR = new xpe((byte) 14);
-    public final int a;
-    public final w5e b;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class r0f implements qhe {
+    public final byte a;
+    public final c1f b;
 
-    public r0f(int i, w5e w5eVar) {
-        this.a = i;
-        this.b = w5eVar;
+    public r0f(c1f c1fVar, byte b) {
+        this.a = b;
+        this.b = c1fVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.k(parcel, 3, this.b, i);
-        nlf.s(parcel, r);
+    public final void a(Object obj) {
+        byte b = this.a;
+        c1f c1fVar = this.b;
+        switch (b) {
+            case 0:
+                c1fVar.z0((String) obj);
+                return;
+            case 1:
+                c1fVar.u0 = (TL_wallet.walletTransaction) obj;
+                return;
+            case 2:
+                c1fVar.u0 = (TL_wallet.walletTransaction) obj;
+                return;
+            default:
+                c1fVar.u0 = (TL_wallet.walletTransaction) obj;
+                return;
+        }
     }
 }

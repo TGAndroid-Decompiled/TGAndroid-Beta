@@ -1,26 +1,26 @@
 package defpackage;
 public final class qg implements Runnable {
     public final byte a;
-    public final hs7 b;
+    public final qhe b;
+    public final long c;
 
-    public qg(hs7 hs7Var, byte b) {
+    public qg(qhe qheVar, long j, byte b) {
         this.a = b;
-        this.b = hs7Var;
+        this.b = qheVar;
+        this.c = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        hs7 hs7Var = this.b;
+        long j = this.c;
+        qhe qheVar = this.b;
         switch (b) {
             case 0:
-                hs7Var.p(false);
-                return;
-            case 1:
-                hs7Var.p(false);
+                qheVar.a(Long.valueOf(j));
                 return;
             default:
-                hs7Var.p(true);
+                qheVar.a(Long.valueOf(j));
                 return;
         }
     }

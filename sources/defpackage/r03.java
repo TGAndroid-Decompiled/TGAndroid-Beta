@@ -1,9 +1,12 @@
 package defpackage;
+public final class r03 {
+    public final q03 a;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public abstract class r03 {
-    public static ContentInfo.Builder a(ClipData clipData, int i) {
-        return new ContentInfo.Builder(clipData, i);
+    public r03(q03 q03Var) {
+        this.a = q03Var;
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

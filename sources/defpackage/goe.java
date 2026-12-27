@@ -1,5 +1,8 @@
 package defpackage;
 
-import java.util.RandomAccess;
-public abstract class goe extends jje implements RandomAccess {
+import java.util.ArrayList;
+public final class goe {
+    public eoe b;
+    public final ArrayList a = new ArrayList();
+    public final foe c = new Object();
 }

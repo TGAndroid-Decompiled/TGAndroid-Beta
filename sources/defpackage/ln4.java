@@ -1,28 +1,113 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class ln4 extends FrameLayout {
-    public ImageView a;
-    public TextView b;
-    public int c;
-    public boolean d;
-    public Boolean e;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class ln4 extends tn4 {
+    public final mn4 I;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextView textView = this.b;
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), d7c.h0);
-        }
+    public ln4(mn4 mn4Var, Context context, int i, int i2) {
+        super(context, null, i, i2);
+        this.I = mn4Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), 1073741824));
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        nn4 nn4Var = this.I.d;
+        nn4Var.T1.remove(tL_exportedChatlistInvite);
+        nn4Var.X0();
+        nn4Var.Y0(true);
+    }
+
+    @Override
+    public final void c() {
+        y66 I = y66.I(this.I.d.c, null, this);
+        I.b(2131232118, qo6.M0(2131751685, null), new Runnable(this) {
+            public final ln4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                ln4 ln4Var = this.b;
+                switch (b) {
+                    case 0:
+                        String str = ln4Var.y;
+                        if (str != null && an.g(str)) {
+                            new x51(ln4Var.I.d.U1, null).k(false).j();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        ln4Var.d();
+                        return;
+                    default:
+                        ln4Var.a();
+                        return;
+                }
+            }
+        }, false);
+        I.b(2131232335, qo6.M0(2131750352, null), new Runnable(this) {
+            public final ln4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                ln4 ln4Var = this.b;
+                switch (b) {
+                    case 0:
+                        String str = ln4Var.y;
+                        if (str != null && an.g(str)) {
+                            new x51(ln4Var.I.d.U1, null).k(false).j();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        ln4Var.d();
+                        return;
+                    default:
+                        ln4Var.a();
+                        return;
+                }
+            }
+        }, false);
+        I.b(2131232123, qo6.M0(2131751457, null), new Runnable(this) {
+            public final ln4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                ln4 ln4Var = this.b;
+                switch (b) {
+                    case 0:
+                        String str = ln4Var.y;
+                        if (str != null && an.g(str)) {
+                            new x51(ln4Var.I.d.U1, null).k(false).j();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        ln4Var.d();
+                        return;
+                    default:
+                        ln4Var.a();
+                        return;
+                }
+            }
+        }, true);
+        if (qo6.a0) {
+            I.i = (byte) 3;
+        }
+        I.c0();
     }
 }

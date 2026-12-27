@@ -1,14 +1,12 @@
 package defpackage;
 
 import android.view.View;
-public interface up4 {
-    boolean b(mp4 mp4Var);
+import android.widget.FrameLayout;
+public final class up4 extends FrameLayout {
+    public tj9 a;
 
-    void c();
-
-    void g(qh7 qh7Var, View view, int i);
-
-    void k(qh7 qh7Var);
-
-    boolean r();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
 }

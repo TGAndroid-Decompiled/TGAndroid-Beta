@@ -1,30 +1,47 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class zie {
-    protected int zza;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zie extends c4 {
+    public static final Parcelable.Creator<zie> CREATOR = new oa7((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public final byte[] a() {
-        try {
-            jte jteVar = (jte) this;
-            int e = jteVar.e();
-            byte[] bArr = new byte[e];
-            jne jneVar = new jne(e, bArr);
-            g2f a = o1f.c.a(jteVar.getClass());
-            mkd mkdVar = jneVar.a;
-            if (mkdVar == null) {
-                mkdVar = new mkd(jneVar);
-            }
-            a.a(jteVar, mkdVar);
-            if (e - jneVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            qac.h(jz6.n("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    public zie(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
-    public abstract int b(g2f g2fVar);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof zie)) {
+            return false;
+        }
+        zie zieVar = (zie) obj;
+        if (this.a == zieVar.a && i46.a(this.b, zieVar.b) && this.c == zieVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return sw2.k(this.a * 31, 31, this.b) + this.c;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = g6h.r(parcel, 20293);
+        g6h.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        g6h.l(parcel, 2, this.b);
+        g6h.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        g6h.s(parcel, r);
+    }
 }

@@ -1,63 +1,98 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 public abstract class zof {
-    public static Bitmap a(h5g h5gVar, int i, int i2) {
-        int ceil = (int) Math.ceil(cn.p * 1.9f);
-        int b = b(h5gVar) << 1;
-        float max = Math.max(1.0f, cn.p * 2.5f);
-        float f = 1.9f * cn.p;
-        float f2 = i;
-        int ceil2 = (int) Math.ceil(f2 / max);
-        int i3 = ceil2 + 1;
-        float[] fArr = new float[i3];
-        int i4 = 0;
-        while (i4 < i3) {
-            int i5 = ((i2 ^ 40503) * 668265263) + (374761393 * i4);
-            int i6 = (i5 ^ (i5 >>> 13)) * 1274126177;
-            int i7 = i4;
-            fArr[i7] = (float) (((((i6 ^ (i6 >>> 16)) >>> 8) / 1.6777216E7d) - 0.5d) * 2.0d * f);
-            i4 = i7 + 1;
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
+
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        if (attributeValue == null) {
+            return xmlResourceParser.getAttributeValue(null, str);
         }
-        Bitmap createBitmap = Bitmap.createBitmap(i, b, Bitmap.Config.ALPHA_8);
-        Canvas canvas = new Canvas(createBitmap);
-        float f3 = ceil;
-        float f4 = b - ceil;
-        float max2 = Math.max(1.0f, 2.5f * cn.p);
-        Path path = new Path();
-        for (int i8 = 0; i8 < i3; i8++) {
-            float min = Math.min(i8 * max2, f2);
-            float f5 = fArr[i8] + f3;
-            if (i8 == 0) {
-                path.moveTo(min, f5);
+        return attributeValue;
+    }
+
+    public static hxa b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next == 2) {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (!name.equals("data")) {
+                        if (name.equals("category")) {
+                            arrayList2.add(a(xmlResourceParser, "name"));
+                        }
+                    } else {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new gxa(a(xmlResourceParser, "mimeType")));
+                    }
+                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                    break;
+                }
             } else {
-                path.lineTo(min, f5);
+                break;
             }
         }
-        while (ceil2 >= 0) {
-            path.lineTo(Math.min(ceil2 * max2, f2), fArr[ceil2] + f4);
-            ceil2--;
+        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
+            return new hxa((gxa[]) arrayList.toArray(new gxa[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
         }
-        path.close();
-        Paint paint = new Paint(1);
-        paint.setColor(-16777216);
-        canvas.drawPath(path, paint);
-        return createBitmap;
+        return null;
     }
 
-    public static int b(h5g h5gVar) {
-        h5gVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * cn.p)) + (((int) Math.ceil(1.9f * cn.p)) << 1);
-    }
-
-    public static void c(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    public static ArrayList c(Context context) {
+        hxa b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            for (ResolveInfo resolveInfo : queryIntentActivities) {
+                ActivityInfo activityInfo = resolveInfo.activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData != null) {
+                        while (true) {
+                            try {
+                                int next = loadXmlMetaData.next();
+                                if (next == 1) {
+                                    break;
+                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                    arrayList2.add(b2);
+                                }
+                            } catch (Exception e) {
+                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
+                            }
+                        }
+                        loadXmlMetaData.close();
+                        arrayList.addAll(arrayList2);
+                    } else {
+                        uz1.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
+                    }
+                }
+            }
+        }
+        return arrayList;
     }
 }

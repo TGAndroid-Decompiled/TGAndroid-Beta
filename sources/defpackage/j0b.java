@@ -1,115 +1,111 @@
 package defpackage;
 
 import android.content.Context;
+import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Calendar;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class j0b extends tn9 {
+public final class j0b extends no9 {
     public final Context c;
-    public final int d;
-    public final z6c e;
-    public final h0b f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public kya r;
-    public final a1b s;
+    public final s1b d;
 
-    public j0b(a1b a1bVar, Context context, int i, z6c z6cVar) {
-        this.s = a1bVar;
+    public j0b(s1b s1bVar, Context context) {
+        this.d = s1bVar;
         this.c = context;
-        this.d = i;
-        this.e = z6cVar;
-        this.f = new h0b(this, i, z6cVar);
-        E();
     }
 
     @Override
-    public final boolean D(vo9 vo9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList arrayList2 = this.s.i1[8].a;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            qh7 qh7Var = (qh7) arrayList2.get(i2);
-            if (qh7Var.X != i) {
-                int i3 = qh7Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = uo6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                qh7 qh7Var2 = new qh7(this.d, tL_message, false, false);
-                qh7Var2.D = 10;
-                qh7Var2.U = ee2.b;
-                qh7Var2.l0 = true;
-                arrayList.add(qh7Var2);
-                i = qh7Var.X;
-            }
-            arrayList.add(qh7Var);
+    public final boolean D(pp9 pp9Var) {
+        h1b[] h1bVarArr = this.d.i1;
+        if (h1bVarArr[5].a.size() == 0 && !h1bVarArr[5].g) {
+            return false;
         }
+        return true;
     }
 
     @Override
     public final int b() {
-        return this.n.size();
+        h1b[] h1bVarArr = this.d.i1;
+        if (h1bVarArr[5].a.size() == 0 && !h1bVarArr[5].g) {
+            return 1;
+        }
+        return h1bVarArr[5].a.size();
+    }
+
+    @Override
+    public final long c(int i) {
+        return i;
     }
 
     @Override
     public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return ee2.c((qh7) arrayList.get(i)).ordinal();
-            }
+        h1b[] h1bVarArr = this.d.i1;
+        if (h1bVarArr[5].a.size() == 0 && !h1bVarArr[5].g) {
+            return 11;
         }
-        ee2 ee2Var = ee2.a;
-        return 0;
+        return 12;
     }
 
     @Override
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override
-    public final void t(vo9 vo9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                qh7 qh7Var = (qh7) arrayList.get(i);
-                ee2 ee2Var = ee2.P[vo9Var.f];
-                ee2 ee2Var2 = ee2.a;
-                View view = vo9Var.a;
-                if (ee2Var == ee2Var2) {
-                    ((dg2) view).L3(qh7Var, null, false, false, false);
-                } else {
-                    ((do1) view).setMessageObject(qh7Var);
+    public final void t(pp9 pp9Var, int i) {
+        char c;
+        if (pp9Var.f == 12) {
+            s1b s1bVar = this.d;
+            vh7 vh7Var = (vh7) s1bVar.i1[5].a.get(i);
+            TLRPC.Document I0 = vh7Var.I0();
+            if (I0 != null) {
+                View view = pp9Var.a;
+                if (view instanceof l13) {
+                    l13 l13Var = (l13) view;
+                    l13Var.d(vh7Var.k.date, vh7Var, I0);
+                    boolean z = false;
+                    if (s1bVar.r1) {
+                        SparseArray[] sparseArrayArr = s1bVar.S0;
+                        if (vh7.E0(vh7Var.k) == s1bVar.c1) {
+                            c = 0;
+                        } else {
+                            c = 1;
+                        }
+                        if (sparseArrayArr[c].indexOfKey(vh7Var.i1()) >= 0) {
+                            z = true;
+                        }
+                        l13Var.c(z, !s1bVar.U0);
+                        return;
+                    }
+                    l13Var.c(false, !s1bVar.U0);
                 }
             }
         }
     }
 
     @Override
-    public final vo9 x(ViewGroup viewGroup, int i) {
-        ee2 ee2Var = ee2.P[i];
-        if (ee2Var == ee2.a) {
-            i0b i0bVar = new i0b(this.c, this.d, false, null, this.e);
-            i0bVar.setDelegate(this.f);
-            return new vo9(i0bVar);
+    public final pp9 x(ViewGroup viewGroup, int i) {
+        s1b s1bVar = this.d;
+        krd krdVar = s1bVar.u1;
+        Context context = this.c;
+        if (i == 11) {
+            wj G = s1b.G(5, s1bVar.c1, krdVar, context);
+            G.setLayoutParams(new bp9(-1, -1));
+            return new pp9(G);
         }
-        return new vo9(do1.z(this.c, ee2Var, false, this.e));
+        l13 l13Var = new l13(krdVar, context, true);
+        l13Var.setCanPreviewGif(true);
+        return new pp9(l13Var);
+    }
+
+    @Override
+    public final void y(pp9 pp9Var) {
+        View view = pp9Var.a;
+        if (view instanceof l13) {
+            ImageReceiver photoImage = ((l13) view).getPhotoImage();
+            if (this.d.b0[0].y == 5) {
+                photoImage.x0 = true;
+                photoImage.v0(false);
+                return;
+            }
+            photoImage.x0 = false;
+            photoImage.w0();
+        }
     }
 }

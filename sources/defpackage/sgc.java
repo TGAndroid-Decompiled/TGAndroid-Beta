@@ -1,36 +1,27 @@
 package defpackage;
 
-import androidx.appcompat.widget.Toolbar;
-public final class sgc implements Runnable {
-    public final byte a;
-    public final Toolbar b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class sgc extends qgc {
+    public String msg_hash;
+    public TLRPC.TL_userWallet wallet;
 
-    public sgc(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+    @Override
+    public final String getName() {
+        return "widgetQueryTypeSentTransaction";
     }
 
     @Override
-    public final void run() {
-        ff7 ff7Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                ugc ugcVar = toolbar.i0;
-                if (ugcVar == null) {
-                    ff7Var = null;
-                } else {
-                    ff7Var = ugcVar.b;
-                }
-                if (ff7Var != null) {
-                    ff7Var.collapseActionView();
-                    return;
-                }
-                return;
-            default:
-                toolbar.m();
-                return;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.wallet = TLRPC.TL_userWallet.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.msg_hash = inputSerializedData.readString(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-12897356);
+        this.wallet.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.msg_hash);
     }
 }

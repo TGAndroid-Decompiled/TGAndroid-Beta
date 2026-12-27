@@ -1,168 +1,98 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
+import android.view.animation.AnimationUtils;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
 public final class oy1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ChatActivityEnterView b;
+    public final byte a = 1;
+    public final float b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public oy1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public oy1(h26 h26Var, rx8 rx8Var, p31 p31Var, float f) {
+        this.c = h26Var;
+        this.d = rx8Var;
+        this.e = p31Var;
+        this.b = f;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        de2 I0;
+        float f;
+        int currentColor;
         byte b = this.a;
-        float f = 1.0f;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f2 = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                float f2 = ChatActivityEnterView.s9;
-                chatActivityEnterView.M7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (chatActivityEnterView.v8 && (I0 = chatActivityEnterView.I0()) != null) {
-                    I0.setInputBubbleExtraAlpha(1.0f);
-                }
-                chatActivityEnterView.invalidate();
-                return;
-            case 1:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                y12 y12Var = (y12) obj2;
+                ChatActivityEnterView.RecordCircle recordCircle = (ChatActivityEnterView.RecordCircle) obj;
                 float f3 = ChatActivityEnterView.s9;
-                chatActivityEnterView.h8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.invalidate();
-                return;
-            case 2:
-                float f4 = ChatActivityEnterView.s9;
-                chatActivityEnterView.I7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.invalidate();
-                return;
-            case 3:
-                float f5 = ChatActivityEnterView.s9;
-                chatActivityEnterView.J7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.invalidate();
-                }
-                chatActivityEnterView.invalidate();
-                return;
-            case 4:
-                float f6 = ChatActivityEnterView.s9;
-                chatActivityEnterView.K7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView.RecordCircle recordCircle2 = chatActivityEnterView.F2;
-                if (recordCircle2 != null) {
-                    recordCircle2.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                float f7 = ChatActivityEnterView.s9;
-                chatActivityEnterView.L7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l lVar = chatActivityEnterView.G2;
-                if (lVar != null) {
-                    lVar.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                float f8 = ChatActivityEnterView.s9;
-                chatActivityEnterView.J5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.r();
-                return;
-            case 7:
-                float f9 = ChatActivityEnterView.s9;
+                int i = (chatActivityEnterView.P5 > 0.0f ? 1 : (chatActivityEnterView.P5 == 0.0f ? 0 : -1));
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.R1 = floatValue;
-                de2 I02 = chatActivityEnterView.I0();
-                if (I02 != null) {
-                    I02.setInputBubbleExtraAlpha(1.0f - floatValue);
-                }
-                rz1 rz1Var = chatActivityEnterView.i1;
-                if (rz1Var != null) {
-                    rz1Var.invalidate();
-                    return;
-                }
-                return;
-            case 8:
-                float f10 = ChatActivityEnterView.s9;
-                d02 d02Var = chatActivityEnterView.B2;
-                if (d02Var != null) {
-                    d02Var.setTranslationX(d02Var.a);
-                    return;
-                }
-                return;
-            case 9:
-                float f11 = ChatActivityEnterView.s9;
-                chatActivityEnterView.e2.invalidate();
-                return;
-            case 10:
-                float f12 = ChatActivityEnterView.s9;
-                chatActivityEnterView.e2.invalidate();
-                return;
-            case 11:
-                float f13 = ChatActivityEnterView.s9;
-                chatActivityEnterView.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o12 o12Var = chatActivityEnterView.Y0;
-                if (o12Var != null) {
-                    o12Var.Y();
-                    return;
-                }
-                return;
-            case 12:
-                float f14 = ChatActivityEnterView.s9;
-                chatActivityEnterView.B2.setTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 13:
-                float f15 = ChatActivityEnterView.s9;
-                d02 d02Var2 = chatActivityEnterView.B2;
-                if (d02Var2 != null) {
-                    d02Var2.setTranslationX(d02Var2.a);
-                    return;
-                }
-                return;
-            case 14:
-                float f16 = ChatActivityEnterView.s9;
-                chatActivityEnterView.U6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l lVar2 = chatActivityEnterView.G2;
-                if (lVar2 != null) {
-                    lVar2.invalidate();
-                }
-                ChatActivityEnterView.RecordCircle recordCircle3 = chatActivityEnterView.F2;
-                if (recordCircle3 != null) {
-                    recordCircle3.invalidate();
-                    return;
-                }
-                return;
-            case 15:
-                float f17 = ChatActivityEnterView.s9;
-                chatActivityEnterView.F2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                if (!chatActivityEnterView.g1) {
-                    pm9 pm9Var = chatActivityEnterView.l1;
-                    if (!chatActivityEnterView.M1) {
-                        f = chatActivityEnterView.F2.getTransformToSeekbarProgressStep3();
+                if (i != 0) {
+                    if (chatActivityEnterView.P5 != 0.0f) {
+                        f = (float) (AnimationUtils.currentAnimationTimeMillis() - chatActivityEnterView.Q5);
+                    } else {
+                        f = chatActivityEnterView.W5;
                     }
-                    pm9Var.setAlpha(f);
-                    chatActivityEnterView.l1.invalidate();
+                    floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
                 }
-                chatActivityEnterView.d1();
-                return;
-            case 16:
-                float f18 = ChatActivityEnterView.s9;
-                chatActivityEnterView.getClass();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.o2.setScaleX(cn.V1(0.6f, 1.0f, floatValue2));
-                chatActivityEnterView.o2.setScaleY(cn.V1(0.6f, 1.0f, floatValue2));
-                chatActivityEnterView.o2.setAlpha(floatValue2);
-                return;
-            case 17:
-                float f19 = ChatActivityEnterView.s9;
-                chatActivityEnterView.x(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                chatActivityEnterView.W5 = floatValue;
+                float interpolation = d93.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float f4 = chatActivityEnterView.X5;
+                float i2 = Utilities.i((floatValue - f4) / Math.max(60.0f, chatActivityEnterView.Y5 - f4), 1.0f, 0.0f);
+                y12Var.w = interpolation;
+                y12Var.x = i2;
+                y12Var.invalidate();
+                double radians = Math.toRadians(y12Var.g());
+                chatActivityEnterView.O5.S = ((float) Math.sin(radians)) * f2;
+                chatActivityEnterView.O5.T = (1.0f - ((float) Math.cos(radians))) * f2;
+                float f5 = chatActivityEnterView.Z5;
+                if (floatValue >= f5) {
+                    float min = Math.min(1.0f, (floatValue - f5) / 260.0f);
+                    y12Var.y = min;
+                    y12Var.invalidate();
+                    chatActivityEnterView.u(min);
+                    if (!chatActivityEnterView.b6) {
+                        chatActivityEnterView.b6 = true;
+                        chatActivityEnterView.O2(true);
+                    }
+                }
+                recordCircle.invalidate();
                 return;
             default:
-                float f20 = ChatActivityEnterView.s9;
-                chatActivityEnterView.X8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.z2();
+                p31 p31Var = (p31) obj;
+                zr9 zr9Var = ((h26) obj3).a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ai8 ai8Var = new ai8(new rx8[]{(rx8) obj2});
+                p31Var.getClass();
+                if (p31Var instanceof l31) {
+                    currentColor = -1;
+                } else {
+                    currentColor = zr9Var.getCurrentColor();
+                }
+                ai8Var.c = currentColor;
+                ai8Var.d = floatValue2 * f2;
+                ai8Var.e = p31Var;
+                ce8 painting = zr9Var.getPainting();
+                if (painting.L == null) {
+                    painting.f.f(new ob7(painting, ai8Var, true, true, null, (byte) 1));
+                    return;
+                }
                 return;
         }
+    }
+
+    public oy1(ChatActivityEnterView chatActivityEnterView, y12 y12Var, float f, ChatActivityEnterView.RecordCircle recordCircle) {
+        this.c = chatActivityEnterView;
+        this.d = y12Var;
+        this.b = f;
+        this.e = recordCircle;
     }
 }

@@ -1,22 +1,50 @@
 package defpackage;
 
-import android.view.TextureView;
-public abstract class bv5 extends TextureView {
-    @Override
-    public void invalidate() {
-        if (zu5.c) {
-            zu5.b.add(this);
-        } else {
-            super.invalidate();
+import android.os.IBinder;
+import android.os.Parcel;
+public final class bv5 implements dv5 {
+    public IBinder a;
+
+    public final boolean a(ia3 ia3Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeStrongBinder(ia3Var);
+            boolean z = false;
+            this.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+            if (obtain2.readInt() != 0) {
+                z = true;
+            }
+            return z;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (zu5.c) {
-            zu5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    public final IBinder asBinder() {
+        return this.a;
+    }
+
+    public final boolean b() {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
+            obtain.writeLong(0L);
+            boolean z = false;
+            this.a.transact(2, obtain, obtain2, 0);
+            obtain2.readException();
+            if (obtain2.readInt() != 0) {
+                z = true;
+            }
+            return z;
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
     }
 }

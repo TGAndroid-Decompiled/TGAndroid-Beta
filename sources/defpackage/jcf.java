@@ -1,17 +1,21 @@
 package defpackage;
-public final class jcf implements k68 {
-    public static final jcf a = new Object();
 
-    static {
-        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jcf extends c4 {
+    public static final Parcelable.Creator<jcf> CREATOR = new oa7((byte) 25);
+    public final String a;
+
+    public jcf(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = g6h.r(parcel, 20293);
+        g6h.l(parcel, 1, this.a);
+        g6h.s(parcel, r);
     }
 }

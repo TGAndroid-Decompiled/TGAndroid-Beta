@@ -1,59 +1,23 @@
 package defpackage;
-public final class w16 implements nga {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final v16 d;
 
-    public w16(long j, long j2, long j3) {
-        this.d = new v16(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = jhf.a(j3 - j2, j);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class w16 extends c4 {
+    public static final Parcelable.Creator<w16> CREATOR = new mag((byte) 7);
 
-    @Override
-    public final long a() {
-        return this.b;
-    }
-
-    @Override
-    public final long b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override
-    public final long d(long j) {
-        v16 v16Var = this.d;
-        re reVar = v16Var.b;
-        if (reVar.b == 0) {
-            return -9223372036854775807L;
+    public final boolean equals(Object obj) {
+        if (this == obj || (obj instanceof w16)) {
+            return true;
         }
-        return reVar.n0(swc.c(v16Var.a, j));
-    }
-
-    @Override
-    public final boolean e() {
         return false;
     }
 
-    @Override
-    public final hga f(long j) {
-        return this.d.f(j);
+    public final int hashCode() {
+        return 0;
     }
 
     @Override
-    public final int g() {
-        return this.c;
-    }
-
-    @Override
-    public final long h() {
-        return this.d.c;
+    public final void writeToParcel(Parcel parcel, int i) {
+        g6h.s(parcel, g6h.r(parcel, 20293));
     }
 }

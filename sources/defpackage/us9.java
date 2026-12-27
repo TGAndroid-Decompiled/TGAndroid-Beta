@@ -1,22 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-public final class us9 implements ybb, axc {
-    public final zt9 a;
+import android.content.Context;
+public final class us9 implements ws9 {
+    public final Runnable a;
+    public final x51 b;
+    public final Context c;
+    public final krd d;
+    public final Runnable e;
 
-    @Override
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.q0(tL_starGiftUnique, j, z);
+    public us9(Runnable runnable, x51 x51Var, Context context, krd krdVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = x51Var;
+        this.c = context;
+        this.d = krdVar;
+        this.e = runnable2;
     }
 
     @Override
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.v0((yrc) obj);
+    public final void f() {
+        an.i3(new ss9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    }
+
+    @Override
+    public final void j() {
+        an.i3(new wg9(this.a, this.b, (byte) 19), 200L);
+    }
+
+    @Override
+    public final void m() {
+        this.e.run();
     }
 }

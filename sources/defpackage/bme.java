@@ -1,24 +1,41 @@
 package defpackage;
+public final class bme implements Runnable {
+    public final byte a = 0;
+    public final l8b b;
+    public final long c;
+    public final int d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-public final class bme extends c4 {
-    public static final Parcelable.Creator<bme> CREATOR = new yge((byte) 22);
-    public final int a;
-    public final ConnectionConfiguration[] b;
-
-    public bme(int i, ConnectionConfiguration[] connectionConfigurationArr) {
-        this.a = i;
-        this.b = connectionConfigurationArr;
+    public bme(l8b l8bVar, int i, long j) {
+        this.b = l8bVar;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = nlf.r(parcel, 20293);
-        nlf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        nlf.o(parcel, 3, this.b, i);
-        nlf.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        l8b l8bVar = this.b;
+        switch (b) {
+            case 0:
+                String str = ghe.a;
+                ff3 ff3Var = ((nd4) ((dme) l8bVar.c)).a.s;
+                nl R = ff3Var.R((xc7) ff3Var.d.e);
+                ff3Var.V(R, 1018, new bf3(R, i, j));
+                return;
+            default:
+                String str2 = ghe.a;
+                ff3 ff3Var2 = ((nd4) ((dme) l8bVar.c)).a.s;
+                nl R2 = ff3Var2.R((xc7) ff3Var2.d.e);
+                ff3Var2.V(R2, 1021, new bf3(R2, j, i));
+                return;
+        }
+    }
+
+    public bme(l8b l8bVar, long j, int i) {
+        this.b = l8bVar;
+        this.c = j;
+        this.d = i;
     }
 }

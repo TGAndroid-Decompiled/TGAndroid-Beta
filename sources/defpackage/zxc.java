@@ -1,10 +1,26 @@
 package defpackage;
-public abstract class zxc {
-    public boolean a() {
-        return false;
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zxc extends TLMethod {
+    public TLRPC.InputChannel channel;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
-    public boolean b(int[] iArr) {
-        return false;
+    @Override
+    public final String getName() {
+        return "channels.convertToGigagroup";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(187239529);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

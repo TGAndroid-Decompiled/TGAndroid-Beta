@@ -1,19 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public abstract class fbf {
-    public abstract void b();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import java.util.ArrayList;
+public final class fbf extends scf {
+    public final IBinder h;
+    public final fra n;
 
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
+    public fbf(fra fraVar, IBinder iBinder) {
+        this.h = iBinder;
+        this.n = fraVar;
     }
 
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    @Override
+    public final void b() {
+        hbf hbfVar = (hbf) this.n.b;
+        hbfVar.n = (IInterface) hbfVar.i.a(this.h);
+        qcf qcfVar = hbfVar.b;
+        int i = 0;
+        qcfVar.b("linkToDeath", new Object[0]);
+        try {
+            hbfVar.n.asBinder().linkToDeath(hbfVar.k, 0);
+        } catch (RemoteException e) {
+            qcfVar.a(e, "linkToDeath failed", new Object[0]);
+        }
+        hbfVar.g = false;
+        ArrayList arrayList = hbfVar.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        hbfVar.d.clear();
     }
 }

@@ -1,26 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-public final class kb6 extends b44 {
-    public final wb6 C1;
+import android.graphics.Bitmap;
+public final class kb6 extends zr9 {
+    public final Bitmap I;
+    public final bt8 J;
 
-    public kb6(wb6 wb6Var, Context context, wa6 wa6Var) {
-        super(wa6Var, context, false, false);
-        this.C1 = wb6Var;
+    public kb6(bt8 bt8Var, Context context, ce8 ce8Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, ce8Var, bitmap, null, null);
+        this.J = bt8Var;
+        this.I = bitmap2;
     }
 
     @Override
-    public final boolean A0(Integer num) {
-        if (num.intValue() == 6) {
-            if1 if1Var = this.C1.E1;
-            if (if1Var != null && if1Var.c()) {
-                return true;
-            }
-            return false;
-        } else if (num.intValue() == 2) {
-            return true;
-        } else {
-            return false;
+    public final void g(p31 p31Var) {
+        int indexOf = p31.a.indexOf(p31Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.I != null) {
+            indexOf = i;
         }
+        bt8 bt8Var = this.J;
+        bt8Var.X0.b(indexOf);
+        bt8Var.s(p31Var);
     }
 }

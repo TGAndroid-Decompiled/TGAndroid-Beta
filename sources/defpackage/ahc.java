@@ -1,41 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class ahc extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public tsb d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class ahc extends TLObject {
+    private int flags;
+    public boolean sensitive_can_change;
+    public boolean sensitive_enabled;
 
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i3 += view2.getTop();
-            i2 += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
-        if (width >= 0) {
-            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
-                i = (view.getMeasuredWidth() - getMeasuredWidth()) - cn.M(16.0f);
-            } else {
-                i = width;
-            }
-        }
-        setTranslationX(i);
-        setTranslationY(i3 - getMeasuredHeight());
+    @Override
+    public final String getName() {
+        return "account.contentSettings";
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.sensitive_enabled = TLObject.hasFlag(readInt32, 1);
+        this.sensitive_can_change = TLObject.hasFlag(this.flags, 2);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1474462241);
+        int flag = TLObject.setFlag(this.flags, 1, this.sensitive_enabled);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.sensitive_can_change);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
     }
 }

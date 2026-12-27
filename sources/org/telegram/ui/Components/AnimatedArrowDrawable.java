@@ -21,7 +21,7 @@ public class AnimatedArrowDrawable extends Drawable {
         Paint paint = new Paint(1);
         this.a = paint;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.O(1.66f));
+        paint.setStrokeWidth(an.O(1.66f));
         paint.setColor(i);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
@@ -48,9 +48,9 @@ public class AnimatedArrowDrawable extends Drawable {
         if (f2 > 0.0f) {
             float f3 = this.h;
             if (f3 > 0.0f) {
-                float O = cn.O(this.i) / 2.0f;
-                float O2 = cn.O(f2) - O;
-                float O3 = cn.O(f3) - O;
+                float O = an.O(this.i) / 2.0f;
+                float O2 = an.O(f2) - O;
+                float O3 = an.O(f3) - O;
                 float f4 = O3 - O;
                 this.b.moveTo(O, O3 - (this.c * f4));
                 this.b.lineTo((O + O2) / 2.0f, (this.c * f4) + O);
@@ -60,14 +60,14 @@ public class AnimatedArrowDrawable extends Drawable {
         }
         Path path = this.b;
         if (this.f) {
-            path.moveTo(cn.M(3.0f), cn.M(6.0f) - (cn.M(2.0f) * f));
-            this.b.lineTo(cn.M(8.0f), (cn.M(2.0f) * f) + cn.M(6.0f));
-            this.b.lineTo(cn.M(13.0f), cn.M(6.0f) - (cn.M(2.0f) * f));
+            path.moveTo(an.M(3.0f), an.M(6.0f) - (an.M(2.0f) * f));
+            this.b.lineTo(an.M(8.0f), (an.M(2.0f) * f) + an.M(6.0f));
+            this.b.lineTo(an.M(13.0f), an.M(6.0f) - (an.M(2.0f) * f));
             return;
         }
-        path.moveTo(cn.M(4.5f), (cn.M(2.0f) * this.c) + (cn.M(12.0f) - (cn.M(4.0f) * f)));
-        this.b.lineTo(cn.M(13.0f), (cn.M(2.0f) * this.c) + (cn.M(4.0f) * f) + cn.M(12.0f));
-        this.b.lineTo(cn.M(21.5f), (cn.M(2.0f) * this.c) + (cn.M(12.0f) - (cn.M(4.0f) * f)));
+        path.moveTo(an.M(4.5f), (an.M(2.0f) * this.c) + (an.M(12.0f) - (an.M(4.0f) * f)));
+        this.b.lineTo(an.M(13.0f), (an.M(2.0f) * this.c) + (an.M(4.0f) * f) + an.M(12.0f));
+        this.b.lineTo(an.M(21.5f), (an.M(2.0f) * this.c) + (an.M(12.0f) - (an.M(4.0f) * f)));
     }
 
     @Override
@@ -105,18 +105,18 @@ public class AnimatedArrowDrawable extends Drawable {
     public final int getIntrinsicHeight() {
         float f = this.h;
         if (f > 0.0f) {
-            return cn.M(f);
+            return an.M(f);
         }
-        return cn.M(26.0f);
+        return an.M(26.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
         float f = this.g;
         if (f > 0.0f) {
-            return cn.M(f);
+            return an.M(f);
         }
-        return cn.M(26.0f);
+        return an.M(26.0f);
     }
 
     @Override
@@ -144,7 +144,7 @@ public class AnimatedArrowDrawable extends Drawable {
         Paint paint = new Paint(1);
         this.a = paint;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(2.0f));
+        paint.setStrokeWidth(an.M(2.0f));
         paint.setColor(i);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);

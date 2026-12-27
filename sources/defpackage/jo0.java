@@ -1,99 +1,101 @@
 package defpackage;
+public class jo0 implements wn0 {
+    public final krd a;
+    public io0 b;
+    public io0 c;
+    public io0 d;
+    public io0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.Iterator;
-public class jo0 {
-    public final ab5 a;
-    public final ab5 b;
-    public final ab5 c;
-    public int d;
-    public int e;
-    public hp9 f;
-    public hp9 g;
-    public r4d h;
-    public ViewGroup i;
-    public ia5 j;
-    public boolean k;
-
-    public jo0(ab5 ab5Var, ab5 ab5Var2, ab5 ab5Var3) {
-        this.a = ab5Var;
-        this.b = ab5Var2;
-        this.c = ab5Var3;
+    public jo0(krd krdVar) {
+        this.a = krdVar;
+        float O = an.O(1.0f);
+        float O2 = an.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = an.O(1.0f);
+        float O4 = an.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
     }
 
-    public final ho0 a(View view) {
-        return c(view, null, false);
+    @Override
+    public int E1() {
+        return a(this.b);
     }
 
-    public final ho0 b(View view, zn0 zn0Var) {
-        return c(view, zn0Var, false);
+    @Override
+    public int G0() {
+        return a(this.d);
     }
 
-    public ho0 c(View view, zn0 zn0Var, boolean z) {
-        ho0 ho0Var;
-        ab5 ab5Var = this.c;
-        ab5 ab5Var2 = this.a;
-        ab5 ab5Var3 = this.b;
-        if (ab5Var2 == ab5Var3 && ab5Var3 == ab5Var) {
-            if (ab5Var2 instanceof io0) {
-                ho0Var = ((io0) ab5Var2).b();
-            } else {
-                ho0Var = new ho0(ab5Var2, ab5Var2, ab5Var2);
-            }
-        } else {
-            ho0 ho0Var2 = new ho0(ab5Var2, ab5Var3, ab5Var);
-            if (ab5Var2 instanceof io0) {
-                ((io0) ab5Var2).c(ho0Var2);
-            }
-            if (ab5Var3 != ab5Var2 && (ab5Var3 instanceof io0)) {
-                ((io0) ab5Var3).c(ho0Var2);
-            }
-            if (ab5Var != ab5Var2 && ab5Var != ab5Var3 && (ab5Var instanceof io0)) {
-                ((io0) ab5Var).c(ho0Var2);
-            }
-            ho0Var = ho0Var2;
-        }
-        if (this.k && !ho0Var.b0) {
-            ho0Var.b0 = true;
-            ho0Var.e0 = true;
-        }
-        ho0Var.q(zn0Var);
-        int i = this.d;
-        int i2 = this.e;
-        ho0Var.O = i;
-        ho0Var.P = i2;
-        hp9 hp9Var = this.g;
-        if (hp9Var != null && view != null) {
-            hp9Var.add(view);
-        }
-        ia5 ia5Var = this.j;
-        if (ia5Var != null && view != null) {
-            ia5Var.c.add(new ha5(view, ho0Var));
-        }
-        if (this.h != null && this.i != null && view != null) {
-            this.h.d(view, this.i, new n(ho0Var, new WeakReference(view), (byte) 17), z);
-        }
-        hp9 hp9Var2 = this.f;
-        if (hp9Var2 != null) {
-            hp9Var2.add(ho0Var);
-        }
-        return ho0Var;
+    @Override
+    public final float J0() {
+        return -1.0f;
     }
 
-    public final void d() {
-        hp9 hp9Var = this.g;
-        if (hp9Var != null) {
-            Iterator it = hp9Var.iterator();
-            while (it.hasNext()) {
-                ((View) it.next()).invalidate();
-            }
-        }
+    @Override
+    public final float K0() {
+        return -1.0f;
     }
 
-    public final void e(r4d r4dVar, ViewGroup viewGroup) {
-        this.h = r4dVar;
-        this.i = viewGroup;
+    public final int a(io0 io0Var) {
+        boolean z = false;
+        if (io0Var == null) {
+            return 0;
+        }
+        krd krdVar = this.a;
+        if ((krdVar instanceof ua3) || (krdVar == null ? ord.I.o() : krdVar.a())) {
+            z = true;
+        }
+        return io0Var.f(krdVar, z);
+    }
+
+    public float b() {
+        return this.r;
+    }
+
+    public float c() {
+        return this.n;
+    }
+
+    public final void d(int i, int i2) {
+        this.b = new ho0(i2, i, (byte) 0);
+    }
+
+    public final void e(int i, int i2) {
+        this.d = new ho0(i2, i, (byte) 0);
+    }
+
+    public final void f(int i, int i2) {
+        this.c = new ho0(i2, i, (byte) 0);
+    }
+
+    @Override
+    public final int l() {
+        return a(this.e);
+    }
+
+    @Override
+    public int m0() {
+        return a(this.c);
+    }
+
+    @Override
+    public float o1() {
+        return 0.0f;
+    }
+
+    @Override
+    public int p1() {
+        return 0;
+    }
+
+    @Override
+    public int z0() {
+        return 0;
     }
 }

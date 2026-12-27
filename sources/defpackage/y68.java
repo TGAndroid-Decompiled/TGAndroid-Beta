@@ -1,8 +1,12 @@
 package defpackage;
-public interface y68 {
-    void Z0(long j);
 
-    iga e0();
+import java.nio.ByteBuffer;
+public final class y68 {
+    public final byte a;
+    public final ByteBuffer b;
 
-    long u(vg3 vg3Var);
+    public y68(int i, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = byteBuffer;
+    }
 }

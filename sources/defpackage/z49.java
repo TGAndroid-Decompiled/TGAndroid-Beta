@@ -1,90 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class z49 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
-    public final ArrayList e;
-    public final String f;
-    public final tad g;
+import android.animation.ValueAnimator;
+public final class z49 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final f59 b;
 
-    public z49(JSONObject jSONObject) {
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        String optString = jSONObject.optString("offerIdToken");
-        tad tadVar = null;
-        this.d = true == optString.isEmpty() ? null : optString;
-        jSONObject.optString("offerId").getClass();
-        jSONObject.optString("purchaseOptionId").getClass();
-        jSONObject.optInt("offerType");
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        this.e = new ArrayList();
-        if (optJSONArray != null) {
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                this.e.add(optJSONArray.getString(i));
-            }
-        }
-        if (jSONObject.has("fullPriceMicros")) {
-            jSONObject.optLong("fullPriceMicros");
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
-        if (optJSONObject != null) {
-            if (optJSONObject.has("percentageDiscount")) {
-                optJSONObject.optInt("percentageDiscount");
-            }
-            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
-            if (optJSONObject2 != null) {
-                optJSONObject2.optString("formattedDiscountAmount");
-                optJSONObject2.optLong("discountAmountMicros");
-                optJSONObject2.optString("discountAmountCurrencyCode");
-            }
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
-        if (optJSONObject3 != null) {
-            if (optJSONObject3.has("startTimeMillis")) {
-                optJSONObject3.optLong("startTimeMillis");
-            }
-            if (optJSONObject3.has("endTimeMillis")) {
-                optJSONObject3.optLong("endTimeMillis");
-            }
-        }
-        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
-        if (optJSONObject4 != null) {
-            optJSONObject4.getInt("maximumQuantity");
-            optJSONObject4.getInt("remainingQuantity");
-        }
-        this.f = jSONObject.optString("serializedDocid");
-        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
-        if (optJSONObject5 != null) {
-            optJSONObject5.getLong("preorderReleaseTimeMillis");
-            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
-        }
-        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
-        if (optJSONObject6 != null) {
-            optJSONObject6.getString("rentalPeriod");
-            optJSONObject6.optString("rentalExpirationPeriod").getClass();
-        }
-        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
-        if (optJSONObject7 != null) {
-            Object obj = new Object();
-            optJSONObject7.getString("type");
-            tadVar = obj;
-        }
-        this.g = tadVar;
-        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
-        if (optJSONArray2 != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
-                if (optJSONObject8 != null) {
-                    arrayList.add(new a59(optJSONObject8));
-                }
-            }
+    public z49(f59 f59Var, byte b) {
+        this.a = b;
+        this.b = f59Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        f59 f59Var = this.b;
+        switch (b) {
+            case 0:
+                f59Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f59Var.invalidate();
+                return;
+            case 1:
+                f59Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = f59Var.M + an.M(28.0f);
+                float M2 = f59Var.N + an.M(52.0f);
+                float f = f59Var.H;
+                f59Var.K = M - (M * f);
+                f59Var.L = M2 - (f * M2);
+                f59Var.invalidate();
+                return;
+            case 2:
+                f59Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M3 = (an.q.x - an.M(36.0f)) - an.M(52.0f);
+                c59 c59Var = f59Var.c;
+                c59Var.getLayoutParams().width = an.M(52.0f) + ((int) (M3 * f59Var.I));
+                c59Var.requestLayout();
+                return;
+            default:
+                f59Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f59Var.e();
+                return;
         }
     }
 }

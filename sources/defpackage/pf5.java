@@ -1,49 +1,50 @@
 package defpackage;
+public final class pf5 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import android.app.AlertDialog;
-import android.hardware.fingerprint.FingerprintManager;
-public final class pf5 extends FingerprintManager.AuthenticationCallback {
-    public final qf5 a;
+    public pf5(int i, int[] iArr, hc6 hc6Var) {
+        this.a = (byte) 5;
+        this.b = i;
+        this.c = iArr;
+        this.d = hc6Var;
+    }
 
-    public pf5(qf5 qf5Var) {
-        this.a = qf5Var;
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf5.a():void");
+    }
+
+    private final void b() {
+        fz8 fz8Var = (fz8) this.c;
+        rx1 rx1Var = ((co1) this.d).b;
+        int i = rx1.Yd;
+        int i2 = this.b;
+        rx1Var.eb(i2);
+        boolean z = true;
+        if (i2 != 1 && i2 != 13) {
+            z = false;
+        }
+        fz8Var.b(z);
     }
 
     @Override
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        if (this.a.f()) {
-            qf5 qf5Var = this.a;
-            if (!qf5Var.f) {
-                if (i == 5) {
-                    qf5Var.c("AUTH_CANCELED");
-                } else {
-                    qf5Var.a();
-                }
-            }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pf5.run():void");
     }
 
-    @Override
-    public final void onAuthenticationFailed() {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(uo6.M0(2131742559, null));
-        }
+    public pf5(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 
-    @Override
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(charSequence);
-        }
-    }
-
-    @Override
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        qf5 qf5Var = this.a;
-        if (!qf5Var.f) {
-            qf5Var.c(null);
-        }
+    public pf5(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

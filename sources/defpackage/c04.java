@@ -1,38 +1,57 @@
 package defpackage;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class c04 extends do9 {
-    public final b04[] a = new b04[4];
-    public final ArrayList b = new ArrayList();
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class c04 implements TextWatcher {
+    public final int a;
+    public final o04 b;
+    public final boolean c;
+    public final e04 d;
 
-    @Override
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        b04[] b04VarArr = this.a;
-        b04 b04Var = b04VarArr[i];
-        if (b04Var != null) {
-            b04Var.c.removeCallbacks(b04Var.d);
-            if (b04Var.e) {
-                b04Var.e = false;
-                a04 a04Var = b04Var.b;
-                if (a04Var != null) {
-                    a04Var.a(b04Var.a, false);
-                }
-            }
-            b04Var.f = true;
-        }
-        b04 b04Var2 = new b04(recyclerView, i, new a04(this, (byte) 0));
-        b04VarArr[i] = b04Var2;
-        return b04Var2;
+    public c04(e04 e04Var, int i, o04 o04Var, boolean z) {
+        this.d = e04Var;
+        this.a = i;
+        this.b = o04Var;
+        this.c = z;
     }
 
-    public final float b(int i) {
-        b04 b04Var = this.a[i];
-        if (Build.VERSION.SDK_INT >= 31 && b04Var != null && !b04Var.isFinished()) {
-            return b04Var.getDistance();
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        e04 e04Var = this.d;
+        boolean z = e04Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                e04Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                o04 o04Var = this.b;
+                o04Var.setText(subSequence);
+                o04Var.setSelection(o04Var.length());
+                e04Var.a = false;
+            }
+            e04Var.b(editable);
         }
-        return 0.0f;
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
+                    break;
+                }
+                editable.delete(indexOf, indexOf + 1);
+            }
+        }
+        hp hpVar = e04Var.y;
+        if (hpVar != null && i > 0) {
+            hpVar.a();
+            e04Var.c();
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

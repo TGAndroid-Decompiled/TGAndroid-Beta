@@ -1,85 +1,19 @@
 package defpackage;
+public enum we0 {
+    d(2131232281, "OPEN_PROFILE", "OpenProfile"),
+    e(2131232103, "OPEN_CHANNEL", "OpenChannel2"),
+    f(2131232128, "OPEN_GROUP", "OpenGroup2"),
+    h(2131232128, "SEND_MESSAGE", "SendMessage"),
+    n(2131232237, "MENTION", "Mention"),
+    r(2131232369, "SEARCH_MESSAGES", "AvatarPreviewSearchMessages");
+    
+    public final String a;
+    public final int b;
+    public final int c;
 
-import org.telegram.tgnet.TLRPC;
-public final class we0 implements my2 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public we0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        String str = null;
-        boolean z = true;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                xe0 xe0Var = (xe0) obj3;
-                se0 se0Var = (se0) obj2;
-                ye0[] ye0VarArr = se0Var.i;
-                ue0 ue0Var = se0Var.j;
-                if (!xe0Var.I) {
-                    if (obj instanceof TLRPC.UserFull) {
-                        xe0Var.a(se0.c((TLRPC.User) ue0Var.c, (TLRPC.UserFull) obj, ye0VarArr));
-                        return;
-                    } else if (obj instanceof TLRPC.ChatFull) {
-                        xe0Var.a(se0.a((TLRPC.Chat) ue0Var.c, (TLRPC.ChatFull) obj, ye0VarArr));
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 1:
-                cxc cxcVar = (cxc) obj2;
-                bl0 bl0Var = (bl0) obj;
-                if (((bl0) obj3).a == 0) {
-                    cn.g3(new hq0(cxcVar, (byte) 0));
-                    return;
-                }
-                return;
-            case 2:
-                rq0 rq0Var = (rq0) obj2;
-                bl0 bl0Var2 = (bl0) obj;
-                if (((bl0) obj3).a == 0) {
-                    cn.g3(new h00(rq0Var, (byte) 19));
-                    return;
-                }
-                return;
-            case 3:
-                ((ytb) obj3).p0((vm8) obj2, (Integer) obj);
-                return;
-            case 4:
-                e55 e55Var = (e55) obj2;
-                bl0 bl0Var3 = (bl0) obj;
-                int i = ((bl0) obj3).a;
-                if (i != 0) {
-                    z = false;
-                }
-                if (!z) {
-                    str = yk0.i(i);
-                }
-                cn.g3(new r47(e55Var, z, str, (byte) 28));
-                return;
-            default:
-                cj2 cj2Var = (cj2) obj2;
-                bl0 bl0Var4 = (bl0) obj;
-                int i2 = ((bl0) obj3).a;
-                if (i2 != 0) {
-                    z = false;
-                }
-                if (!z) {
-                    str = yk0.i(i2);
-                }
-                cn.g3(new r47(cj2Var, z, str, (byte) 29));
-                return;
-        }
+    we0(int i, String str, String str2) {
+        this.a = str2;
+        this.b = r2;
+        this.c = i;
     }
 }

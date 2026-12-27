@@ -1,40 +1,29 @@
 package defpackage;
+public final class qya implements qhe {
+    public final byte a;
+    public final s1b b;
 
-import android.graphics.Point;
-import org.telegram.ui.ActionBar.e;
-public final class qya implements ln9 {
-    public final hya a;
-    public final a1b b;
-
-    public qya(a1b a1bVar, hya hyaVar) {
-        this.b = a1bVar;
-        this.a = hyaVar;
+    public qya(s1b s1bVar, byte b) {
+        this.a = b;
+        this.b = s1bVar;
     }
 
     @Override
-    public final void e() {
-        e eVar = this.b.k1;
-        if (eVar != null) {
-            Point point = cn.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
+    public final void a(Object obj) {
+        tja tjaVar;
+        byte b = this.a;
+        s1b s1bVar = this.b;
+        gpb gpbVar = (gpb) obj;
+        switch (b) {
+            case 0:
+                s1bVar.getClass();
+                tjaVar = new tja(s1bVar, gpbVar, (byte) 15);
+                break;
+            default:
+                int[] iArr = s1b.i2;
+                tjaVar = new tja(s1bVar, gpbVar, (byte) 15);
+                break;
         }
-    }
-
-    @Override
-    public final boolean mo10f(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qya.mo10f(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void j(float f) {
-        e eVar = this.b.k1;
-        if (eVar != null) {
-            Point point = cn.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
-        }
+        an.i3(tjaVar, 100L);
     }
 }

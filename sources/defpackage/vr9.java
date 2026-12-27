@@ -1,48 +1,63 @@
 package defpackage;
-public final class vr9 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final cxc c;
 
-    public vr9(zfb zfbVar, boolean[] zArr, cxc cxcVar) {
-        this.a = (byte) 2;
-        this.b = zArr;
-        this.c = cxcVar;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class vr9 implements TextureView.SurfaceTextureListener {
+    public final po0 a;
+    public final zr9 b;
+
+    public vr9(zr9 zr9Var, po0 po0Var) {
+        this.b = zr9Var;
+        this.a = po0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cxc cxcVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0] && cxcVar != null) {
-                    zArr[0] = true;
-                    cxcVar.a(Boolean.FALSE);
-                    return;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            zr9 zr9Var = this.b;
+            if (zr9Var.d == null) {
+                xr9 xr9Var = new xr9(zr9Var, surfaceTexture, this.a);
+                zr9Var.d = xr9Var;
+                xr9Var.n = i;
+                xr9Var.r = i2;
+                zr9Var.i();
+                zr9Var.post(new ur9(this, (byte) 1));
+                ce8 ce8Var = zr9Var.c;
+                if (ce8Var.v) {
+                    ce8Var.f.f(new ae8(ce8Var, ce8Var.w, (byte) 0));
+                    ce8Var.w = null;
+                    ce8Var.v = false;
                 }
-                return;
-            case 1:
-                if (!zArr[0] && cxcVar != null) {
-                    zArr[0] = true;
-                    cxcVar.a(Boolean.TRUE);
-                }
-                cn.h3(new sy6((byte) 18), 220L);
-                return;
-            default:
-                if (!zArr[0] && cxcVar != null) {
-                    cxcVar.a("cancelled");
-                    zArr[0] = true;
-                    return;
-                }
-                return;
+            }
         }
     }
 
-    public vr9(byte b, cxc cxcVar, boolean[] zArr) {
-        this.a = b;
-        this.b = zArr;
-        this.c = cxcVar;
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        zr9 zr9Var = this.b;
+        if (zr9Var.d != null && !zr9Var.H) {
+            ce8 ce8Var = zr9Var.c;
+            ce8Var.f.f(new y18(ce8Var, new ur9(this, (byte) 2), (byte) 18));
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        zr9 zr9Var = this.b;
+        xr9 xr9Var = zr9Var.d;
+        if (xr9Var == null) {
+            return;
+        }
+        xr9Var.n = i;
+        xr9Var.r = i2;
+        zr9Var.i();
+        xr9 xr9Var2 = zr9Var.d;
+        xr9Var2.postRunnable(xr9Var2.x);
+        zr9Var.d.postRunnable(new ur9(this, (byte) 0));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

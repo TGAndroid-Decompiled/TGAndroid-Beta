@@ -1,56 +1,53 @@
 package defpackage;
 
-import org.telegram.utils.twidget.z;
-public final class ho4 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Object e;
+import android.graphics.RectF;
+import android.view.View;
+public final class ho4 implements do9, eo9 {
+    public final so4 a;
 
-    public ho4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
+    public ho4(so4 so4Var) {
+        this.a = so4Var;
     }
 
     @Override
-    public final void run() {
-        mnd mndVar;
-        rnd rndVar;
-        switch (this.a) {
-            case 0:
-                io4 io4Var = (io4) this.e;
-                boolean z = this.b;
-                boolean z2 = this.c;
-                boolean z3 = this.d;
-                if (z) {
-                    no4 no4Var = io4Var.N;
-                    no4Var.a = true;
-                    no4Var.b = true;
+    public final void d(float f, float f2, int i, View view) {
+        no4 no4Var;
+        so4 so4Var = this.a;
+        if (so4Var.N.b()) {
+            qo4 qo4Var = (qo4) view;
+            if (so4Var.n) {
+                if (i != 0) {
+                    int M = an.M(6.0f);
+                    RectF rectF = qo4Var.f;
+                    float f3 = M;
+                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
+                        so4Var.N.n(qo4Var.b.a);
+                    }
                 }
-                if (z2) {
-                    io4Var.y = true;
-                }
-                long currentTimeMillis = System.currentTimeMillis();
-                if (z3 || Math.abs(io4Var.e0 - currentTimeMillis) > 30) {
-                    io4Var.e0 = currentTimeMillis;
-                    io4Var.h0.run();
-                    return;
-                }
-                return;
-            default:
-                z zVar = (z) this.e;
-                boolean z4 = this.b;
-                boolean z5 = this.c;
-                boolean z6 = this.d;
-                if (!zVar.A && (mndVar = zVar.R) != null && (rndVar = mndVar.g) != null && rndVar.w && !rndVar.x) {
-                    rndVar.l(z4, z5, z6);
-                    return;
-                }
-                return;
+            } else if (i == so4Var.O && (no4Var = so4Var.N) != null) {
+                no4Var.f();
+            } else {
+                so4Var.i(qo4Var.b, i);
+            }
         }
+    }
+
+    @Override
+    public final boolean e(int i, View view) {
+        so4 so4Var = this.a;
+        if (so4Var.N.b() && !so4Var.n && so4Var.N.i((qo4) view)) {
+            so4Var.J.j1(true);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override
+    public final void q(View view, float f, float f2) {
     }
 }

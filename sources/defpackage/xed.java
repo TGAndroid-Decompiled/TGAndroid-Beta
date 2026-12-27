@@ -1,13 +1,31 @@
 package defpackage;
-public final class xed implements Runnable {
-    public final dfd a;
 
-    public xed(dfd dfdVar) {
-        this.a = dfdVar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xed extends TLMethod {
+    private int flags;
+    public t4c stargift;
+    public boolean unsave;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xed.run():void");
+    public final String getName() {
+        return "payments.saveStarGift";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(707422588);
+        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.stargift.serializeToStream(outputSerializedData);
     }
 }

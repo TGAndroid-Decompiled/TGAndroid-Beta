@@ -1,36 +1,17 @@
 package defpackage;
+public final class r3g implements t68 {
+    public static final r3g a = new Object();
 
-import java.util.Arrays;
-public final class r3g {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
-
-    public r3g(pq2 pq2Var) {
-        this.a = (Boolean) pq2Var.b;
-        this.b = (Boolean) pq2Var.c;
-        this.c = (Boolean) pq2Var.d;
-        this.d = (Boolean) pq2Var.e;
-        this.e = (Boolean) pq2Var.f;
+    static {
+        ayb.w(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, ayb.q(ayb.o(ijf.class, new hif(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            u68 u68Var = (u68) obj2;
+            throw null;
         }
-        if (!(obj instanceof r3g)) {
-            return false;
-        }
-        r3g r3gVar = (r3g) obj;
-        if (lif.a(this.a, r3gVar.a) && lif.a(this.b, r3gVar.b) && lif.a(this.c, r3gVar.c) && lif.a(this.d, r3gVar.d) && lif.a(this.e, r3gVar.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+        throw new ClassCastException();
     }
 }

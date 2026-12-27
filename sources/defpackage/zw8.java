@@ -1,95 +1,198 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class zw8 extends View {
-    public final Drawable a;
-    public final ep0 b;
-    public final byte c;
-    public ax8 d;
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
+public interface zw8 {
+    int A();
 
-    public zw8(Context context, int i) {
-        super(context);
-        this.b = new ep0(380L, this, k93.h);
-        this.c = i;
-        Drawable e = y50.e(context, 2131232520);
-        this.a = e;
-        f8c.x(this, e, d7c.i7, null, PorterDuff.Mode.SRC_IN);
-    }
+    void A0(int i, l67 l67Var);
 
-    public final void a(ax8 ax8Var, boolean z) {
-        boolean z2;
-        ax8 ax8Var2;
-        ax8 ax8Var3;
-        if (ax8Var != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.a(z2, z);
-        if (isAttachedToWindow() && (ax8Var3 = this.d) != null) {
-            ax8Var3.b();
-        }
-        this.d = ax8Var;
-        if (isAttachedToWindow() && (ax8Var2 = this.d) != null) {
-            ax8Var2.a(this);
-        }
-    }
+    rme B();
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ax8 ax8Var = this.d;
-        if (ax8Var != null) {
-            ax8Var.a(this);
-        }
-    }
+    Looper B0();
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ax8 ax8Var = this.d;
-        if (ax8Var != null) {
-            ax8Var.b();
-        }
-    }
+    void C();
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.b.e;
-        if (f < 1.0f) {
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.scale(f2, f2, width, height);
-            this.a.draw(canvas);
-            canvas.restore();
-        }
-        if (f > 0.0f) {
-            float f3 = this.c;
-            int M = cn.M(f3);
-            canvas.save();
-            canvas.translate((getWidth() - M) / 2, (getHeight() - M) / 2);
-            canvas.scale(f, f, cn.M(f3) / 2.0f, cn.M(f3) / 2.0f);
-            ax8 ax8Var = this.d;
-            if (ax8Var != null) {
-                ax8Var.c(canvas, cn.M(f3), cn.M(f3));
-            }
-            canvas.restore();
-        }
-    }
+    void C0();
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = cn.M(24.0f);
-        int i5 = (i - M) / 2;
-        int i6 = (i2 - M) / 2;
-        this.a.setBounds(i5, i6, i5 + M, M + i6);
-    }
+    float D();
+
+    void D0(l67 l67Var);
+
+    void E();
+
+    void E0();
+
+    c20 F();
+
+    boolean F0();
+
+    void G(int i, boolean z);
+
+    e6e G0();
+
+    el3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(e6e e6eVar);
+
+    t67 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    cd4 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a(jw8 jw8Var);
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(long j);
+
+    boolean c0();
+
+    void d();
+
+    void d0();
+
+    void e(float f);
+
+    void e0(int i);
+
+    boolean f();
+
+    g6e f0();
+
+    boolean g();
+
+    t67 g0();
+
+    long getDuration();
+
+    int h();
+
+    g93 h0();
+
+    void i();
+
+    void i0(c20 c20Var, boolean z);
+
+    long j();
+
+    void j0(t67 t67Var);
+
+    jw8 k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(xw8 xw8Var);
+
+    vw8 q();
+
+    void q0(l67 l67Var);
+
+    void r(l67 l67Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    l67 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(xw8 xw8Var);
+
+    awd y0();
+
+    long z();
+
+    boolean z0();
 }

@@ -1,59 +1,55 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class ped extends xrc {
-    public static final int b = 0;
+public final class ped extends TLMethod {
+    public boolean ascending;
+    private int flags;
+    public boolean inbound;
+    public int limit;
+    public String offset;
+    public boolean outbound;
+    public TLRPC.InputPeer peer;
+    public String subscription_id;
+    public boolean ton;
 
-    static {
-        xrc.h(new xrc());
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_stars.StarsStatus.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
-        qed qedVar = (qed) view;
-        dfd dfdVar = qedVar.C0;
-        if (dfdVar != null) {
-            dfdVar.h.remove(qedVar);
+    public final String getName() {
+        return "payments.getStarsTransactions";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1775912279);
+        boolean z = true;
+        int flag = TLObject.setFlag(this.flags, 1, this.inbound);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.outbound);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.ascending);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 16, this.ton);
+        this.flags = flag4;
+        if (this.subscription_id == null) {
+            z = false;
         }
-        ValueAnimator valueAnimator = qedVar.F0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        int flag5 = TLObject.setFlag(flag4, 8, z);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.subscription_id);
         }
-        qedVar.D0 = 1.0f;
-        qedVar.H.setAlpha(1.0f);
-        qedVar.B0 = (TL_wallet.nftItem) yrcVar.H;
-        qedVar.C0 = (dfd) yrcVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = qedVar.B0.gift;
-        qedVar.k(false, true, 0.0f);
-        qedVar.i(savedStarGift, true, false);
-        dfd dfdVar2 = qedVar.C0;
-        if (dfdVar2 != null) {
-            dfdVar2.i(qedVar);
-        }
-    }
-
-    @Override
-    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
-        ?? u85Var = new u85(i, z6cVar, context);
-        u85Var.D0 = 1.0f;
-        u85Var.setStateListAnimator(null);
-        u85Var.setWillNotDraw(false);
-        return u85Var;
-    }
-
-    @Override
-    public final boolean e(yrc yrcVar, yrc yrcVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) yrcVar.H).address, ((TL_wallet.nftItem) yrcVar2.H).address);
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

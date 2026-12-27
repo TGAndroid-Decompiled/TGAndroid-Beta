@@ -1,17 +1,30 @@
 package defpackage;
-public final class pve implements k68 {
-    public static final pve a = new Object();
 
-    static {
-        bxb.w(bxb.o(syd.class, new rxd(1)));
+import android.view.View;
+public final class pve implements Runnable {
+    public final byte a;
+    public final tve b;
+
+    public pve(tve tveVar, byte b) {
+        this.a = b;
+        this.b = tveVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
+    public final void run() {
+        byte b = this.a;
+        tve tveVar = this.b;
+        switch (b) {
+            case 0:
+                jk2 jk2Var = tveVar.a;
+                if (jk2Var.getParent() instanceof View) {
+                    ((View) jk2Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                tveVar.v();
+                return;
         }
-        throw new ClassCastException();
     }
 }

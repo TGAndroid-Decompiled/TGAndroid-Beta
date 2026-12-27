@@ -1,11 +1,141 @@
 package defpackage;
 
-import android.media.MediaCodecInfo;
-public final class qg3 extends zl2 {
-    public final dzc r;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+public final class qg3 implements pf4 {
+    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
+    public static final sa7 f = new sa7(new ef3((byte) 17));
+    public static final sa7 h = new sa7(new ef3((byte) 18));
+    public tq9 a;
+    public ceh b = new ceh((byte) 18);
+    public boolean c;
+    public boolean d;
 
-    public qg3(MediaCodecInfo mediaCodecInfo, gx4 gx4Var, dzc dzcVar) {
-        super(mediaCodecInfo, gx4Var, false, (byte) 21);
-        this.r = dzcVar;
+    public final void a(int i, ArrayList arrayList) {
+        switch (i) {
+            case 0:
+                arrayList.add(new f4());
+                return;
+            case 1:
+                arrayList.add(new h4());
+                return;
+            case 2:
+                arrayList.add(new ob(1));
+                return;
+            case 3:
+                arrayList.add(new jl(1));
+                return;
+            case 4:
+                mf4 l = f.l(0);
+                if (l != null) {
+                    arrayList.add(l);
+                    return;
+                } else {
+                    arrayList.add(new ss4());
+                    return;
+                }
+            case 5:
+                arrayList.add(new yv4());
+                return;
+            case 6:
+                arrayList.add(new oz6(this.b, 0));
+                return;
+            case 7:
+                arrayList.add(new fv7(1));
+                return;
+            case 8:
+                ceh cehVar = this.b;
+                int g = 512 | h05.g(3);
+                vv4 vv4Var = t06.b;
+                arrayList.add(new h05(cehVar, g, null, tq9.e, null));
+                arrayList.add(new nv7(this.b, 0 | 160));
+                return;
+            case 9:
+                arrayList.add(new Object());
+                return;
+            case 10:
+                arrayList.add(new gf9());
+                return;
+            case 11:
+                if (this.a == null) {
+                    vv4 vv4Var2 = t06.b;
+                    this.a = tq9.e;
+                }
+                arrayList.add(new tae(1, 0, this.b, new ywd(0L), new re(0, this.a, (byte) 5)));
+                return;
+            case 12:
+                ?? obj = new Object();
+                obj.c = (byte) 0;
+                obj.d = -1L;
+                obj.f = -1;
+                obj.g = -1L;
+                arrayList.add(obj);
+                return;
+            case 13:
+            default:
+                return;
+            case 14:
+                arrayList.add(new zr5(this.c ? 1 : 0, (byte) 1));
+                return;
+            case 15:
+                mf4 l2 = h.l(new Object[0]);
+                if (l2 != null) {
+                    arrayList.add(l2);
+                    return;
+                }
+                return;
+            case 16:
+                arrayList.add(new kf0(0, this.b));
+                return;
+            case 17:
+                arrayList.add(new vo0((byte) 1));
+                return;
+            case 18:
+                arrayList.add(new nf0((byte) 1));
+                return;
+            case 19:
+                arrayList.add(new vo0((byte) 0));
+                return;
+            case 20:
+                arrayList.add(new zr5(this.d ? 1 : 0, (byte) 0));
+                return;
+            case 21:
+                arrayList.add(new nf0((byte) 0));
+                return;
+        }
+    }
+
+    public final synchronized void b() {
+    }
+
+    @Override
+    public final synchronized mf4[] h(Uri uri, Map map) {
+        ArrayList arrayList;
+        String str;
+        int[] iArr = e;
+        arrayList = new ArrayList(21);
+        List list = (List) map.get("Content-Type");
+        if (list != null && !list.isEmpty()) {
+            str = (String) list.get(0);
+        } else {
+            str = null;
+        }
+        int a = cug.a(str);
+        if (a != -1) {
+            a(a, arrayList);
+        }
+        int b = cug.b(uri);
+        if (b != -1 && b != a) {
+            a(b, arrayList);
+        }
+        for (int i = 0; i < 21; i++) {
+            int i2 = iArr[i];
+            if (i2 != a && i2 != b) {
+                a(i2, arrayList);
+            }
+        }
+        return (mf4[]) arrayList.toArray(new mf4[0]);
     }
 }

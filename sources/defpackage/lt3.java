@@ -1,53 +1,42 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.Components.e;
-public final class lt3 implements tt3, v65 {
-    public final byte a;
-    public final st3 b;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.style.ReplacementSpan;
+public final class lt3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
 
-    public lt3(st3 st3Var, byte b) {
-        this.a = b;
-        this.b = st3Var;
-    }
-
-    public final int a(float f, float f2) {
-        st3 st3Var = this.b;
-        RectF rectF = st3Var.y;
-        if (st3Var.p(rectF)) {
-            return st3Var.x.a(f, f2, rectF);
-        }
-        return 0;
+    public lt3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        xr1.r(paint, Paint.Style.STROKE, 1.25f);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
     @Override
-    public final void b(Canvas canvas) {
-        byte b = this.a;
-        st3 st3Var = this.b;
-        switch (b) {
-            case 3:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                e eVar = st3Var.f;
-                eVar.a.e2.getLocationInWindow(iArr);
-                st3Var.w.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
-                eVar.a(canvas);
-                canvas.restore();
-                return;
-            default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                e eVar2 = st3Var.f;
-                eVar2.a.e2.getLocationInWindow(iArr3);
-                st3Var.w.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr3[0] - iArr4[0], iArr3[1] - iArr4[1]);
-                eVar2.a(canvas);
-                canvas.restore();
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + an.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - an.M(f2));
+        this.b.lineTo(an.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + an.M(f2));
+        canvas.drawPath(this.b, paint2);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return an.M(this.c + 3.0f + 1.0f);
     }
 }

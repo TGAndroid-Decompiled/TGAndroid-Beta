@@ -1,22 +1,56 @@
 package defpackage;
-public final class p86 extends a25 implements q15 {
-    public static final p86 a = new a25(3, s86.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class p86 extends LinearLayout {
+    public boolean a;
+    public final v86 b;
+
+    public p86(v86 v86Var, Context context) {
+        super(context);
+        this.b = v86Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        s86 s86Var = (s86) obj;
-        if (obj2 == null) {
-            int i = s86.c;
-            do {
-                v = s86Var.v();
-                if (!(v instanceof r16)) {
-                    throw null;
+    public final void onMeasure(int i, int i2) {
+        int size;
+        v86 v86Var = this.b;
+        ArrayList arrayList = v86Var.r1;
+        if (v86Var.u1 == 0) {
+            int size2 = View.MeasureSpec.getSize(i);
+            int M = an.M(95.0f) * arrayList.size();
+            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) v86Var.o1.getLayoutParams();
+            if (M > size2) {
+                layoutParams.width = -1;
+                layoutParams.gravity = 51;
+                if (!this.a) {
+                    TLRPC.Peer peer = v86Var.v1;
+                    if (peer != null) {
+                        arrayList.remove(peer);
+                        arrayList.add(0, v86Var.v1);
+                    }
+                    this.a = true;
                 }
-            } while (s86Var.K(v) < 0);
-            ief.c(s86Var, true, new m86(s86Var));
-            throw null;
+            } else {
+                layoutParams.width = -2;
+                layoutParams.gravity = 49;
+                if (!this.a) {
+                    if (v86Var.v1 != null) {
+                        if (arrayList.size() % 2 == 0) {
+                            size = Math.max(0, (arrayList.size() / 2) - 1);
+                        } else {
+                            size = arrayList.size() / 2;
+                        }
+                        arrayList.remove(v86Var.v1);
+                        arrayList.add(size, v86Var.v1);
+                    }
+                    this.a = true;
+                }
+            }
         }
-        throw new ClassCastException();
+        super.onMeasure(i, i2);
     }
 }

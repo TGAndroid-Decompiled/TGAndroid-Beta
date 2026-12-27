@@ -1,51 +1,21 @@
 package defpackage;
-public abstract class p8f {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        throw be8.a(str, null);
-    }
+public final class p8f {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final float[][] g;
+    public q8f h;
 
-    public static int b(int i) {
-        if (i != 20) {
-            if (i != 30) {
-                switch (i) {
-                    case 5:
-                        return 80000;
-                    case 6:
-                        return 768000;
-                    case 7:
-                        return 192000;
-                    case 8:
-                        return 2250000;
-                    case 9:
-                        return 40000;
-                    case 10:
-                        return 100000;
-                    case 11:
-                        return 16000;
-                    case 12:
-                        return 7000;
-                    default:
-                        switch (i) {
-                            case 14:
-                                return 3062500;
-                            case 15:
-                                return 8000;
-                            case 16:
-                                return 256000;
-                            case 17:
-                                return 336000;
-                            case 18:
-                                return 768000;
-                            default:
-                                return -2147483647;
-                        }
-                }
-            }
-            return 2250000;
-        }
-        return 63750;
+    public p8f(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = fArr;
     }
 }

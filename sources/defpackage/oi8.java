@@ -1,72 +1,50 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
 import org.telegram.ui.p;
-public final class oi8 extends AnimatorListenerAdapter {
+public final class oi8 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final p c;
+    public final p b;
 
-    public oi8(p pVar, boolean z, byte b) {
+    public oi8(p pVar, byte b) {
         this.a = b;
-        this.c = pVar;
-        this.b = z;
+        this.b = pVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        p pVar = this.c;
+        p pVar = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    pVar.w = null;
+                pVar.f[0].requestFocus();
+                an.J3(pVar.f[0]);
+                return;
+            case 1:
+                if (pVar.h0 != null) {
+                    pVar.I0();
+                    pVar.h0 = null;
                     return;
                 }
                 return;
+            case 2:
+                pVar.q0();
+                return;
             default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    pVar.w = null;
+                pVar.getMessagesController().h4 = null;
+                if (pVar.j1 == 3 && !pVar.isFinishing()) {
+                    pVar.j1 = 4;
+                    sj8 sj8Var = pVar.d1;
+                    if (sj8Var != null) {
+                        sj8Var.c(4);
+                    }
+                    pVar.finishFragment();
+                    return;
+                } else if (pVar.j1 == 1 && !pVar.isFinishing()) {
+                    pVar.finishFragment();
+                    return;
+                } else {
                     return;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        pVar.r.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.n.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        pVar.s.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.Y.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
         }
     }
 }

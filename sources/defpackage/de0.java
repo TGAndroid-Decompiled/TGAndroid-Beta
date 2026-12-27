@@ -1,39 +1,39 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class de0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class de0 extends View {
+    public be0 a;
+    public final go b;
+    public boolean c;
+    public boolean d;
+    public final dd5 e;
+    public Drawable f;
+    public Drawable h;
+    public boolean n;
+    public Paint r;
+    public Paint s;
+    public boolean w;
+    public final ge0 x;
 
-    public final de0 a() {
-        ?? obj = new Object();
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.b = this.b;
-        return obj;
+    public de0(ge0 ge0Var, Context context) {
+        super(context);
+        this.x = ge0Var;
+        go goVar = new go(400L, an.H);
+        this.b = goVar;
+        this.e = new dd5();
+        goVar.a = this;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof de0)) {
-            return false;
-        }
-        de0 de0Var = (de0) obj;
-        if (this.c == de0Var.c && this.d == de0Var.d && this.e == de0Var.e && this.f == de0Var.f) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void onDraw(android.graphics.Canvas r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.de0.onDraw(android.graphics.Canvas):void");
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.S, 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(48.0f), 1073741824));
     }
 }

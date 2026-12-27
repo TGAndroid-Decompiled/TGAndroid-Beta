@@ -29,8 +29,8 @@ public final class j6 implements Runnable {
             case 2:
                 Drawable drawable = ActionBarLayout.z1;
                 if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
-                    boolean z = e41.a;
-                    rk4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.s1)), true);
+                    boolean z = a41.a;
+                    mk4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.s1)), true);
                     actionBarLayout.W(true, true);
                     return;
                 }

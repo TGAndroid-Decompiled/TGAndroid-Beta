@@ -1,50 +1,36 @@
 package defpackage;
-
-import org.telegram.ui.p;
-public final class th8 implements Runnable {
+public final class th8 implements nbe {
     public final byte a;
-    public final p b;
+    public final int b;
+    public final rhe c;
+    public final ex0 d;
+    public final yh8 e;
+    public final lhe f;
+    public final boolean h;
+    public final boolean n;
+    public final x94 r;
 
-    public th8(p pVar, byte b) {
+    public th8(int i, rhe rheVar, ex0 ex0Var, yh8 yh8Var, lhe lheVar, boolean z, boolean z2, x94 x94Var, byte b) {
         this.a = b;
-        this.b = pVar;
+        this.b = i;
+        this.c = rheVar;
+        this.d = ex0Var;
+        this.e = yh8Var;
+        this.f = lheVar;
+        this.h = z;
+        this.n = z2;
+        this.r = x94Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
+    public final void e(d4c d4cVar) {
+        switch (this.a) {
             case 0:
-                pVar.f[0].requestFocus();
-                cn.I3(pVar.f[0]);
-                return;
-            case 1:
-                if (pVar.h0 != null) {
-                    pVar.I0();
-                    pVar.h0 = null;
-                    return;
-                }
-                return;
-            case 2:
-                pVar.p0();
+                zh8.a(this.b, this.c, this.d, d4cVar, this.e, this.f, this.h, this.n, this.r);
                 return;
             default:
-                pVar.getMessagesController().h4 = null;
-                if (pVar.j1 == 3 && !pVar.isFinishing()) {
-                    pVar.j1 = 4;
-                    vi8 vi8Var = pVar.d1;
-                    if (vi8Var != null) {
-                        vi8Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    return;
-                } else if (pVar.j1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    return;
-                } else {
-                    return;
-                }
+                zh8.a(this.b, this.c, this.d, d4cVar, this.e, this.f, this.h, this.n, this.r);
+                return;
         }
     }
 }

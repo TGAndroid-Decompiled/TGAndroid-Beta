@@ -1,18 +1,24 @@
 package defpackage;
+public final class c0a implements ve {
+    public final byte a;
+    public final rz9 b;
 
-import org.telegram.tgnet.TLRPC;
-public interface c0a {
-    void a();
+    public c0a(rz9 rz9Var, byte b) {
+        this.a = b;
+        this.b = rz9Var;
+    }
 
-    void b(int i, int i2);
-
-    void c(TLRPC.Photo photo);
-
-    void d(TLRPC.Document document);
-
-    void e(TLRPC.Document document);
-
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    @Override
+    public final void o(df dfVar, int i) {
+        byte b = this.a;
+        rz9 rz9Var = this.b;
+        switch (b) {
+            case 1:
+                rz9Var.b();
+                return;
+            default:
+                rz9Var.b();
+                return;
+        }
+    }
 }

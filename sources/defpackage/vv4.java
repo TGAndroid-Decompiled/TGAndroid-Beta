@@ -1,24 +1,27 @@
 package defpackage;
-public final class vv4 implements hv4 {
-    public final byte a;
-    public final fp9 b;
+public final class vv4 extends u2 {
+    public final byte d = 1;
+    public final Iterable e;
 
-    public vv4(fp9 fp9Var, byte b) {
-        this.a = b;
-        this.b = fp9Var;
+    public vv4(t06 t06Var, int i) {
+        super(t06Var.size(), i);
+        this.e = t06Var;
     }
 
     @Override
-    public final Object c(Object obj, v13 v13Var) {
-        byte b = this.a;
-        fp9 fp9Var = this.b;
+    public final Object a(int i) {
+        byte b = this.d;
+        Iterable iterable = this.e;
         switch (b) {
             case 0:
-                fp9Var.a = obj;
-                throw new i1(this);
+                return ((wv4) iterable).a[i].iterator();
             default:
-                fp9Var.a = obj;
-                throw new i1(this);
+                return ((t06) iterable).get(i);
         }
+    }
+
+    public vv4(wv4 wv4Var, int i) {
+        super(i, 0);
+        this.e = wv4Var;
     }
 }

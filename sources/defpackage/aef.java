@@ -1,194 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.RemoteException;
 import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import java.nio.FloatBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.atomic.AtomicLong;
-public final class aef extends aw6 {
-    public static final ng4[] w = {s98.c};
-    public static final fo2 x = fo2.c;
-    public final Context d;
-    public final gxb e;
-    public final v5g f;
-    public final t7b h;
-    public boolean n;
-    public boolean r;
-    public o6g s;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+public final class aef implements OnCompleteListener {
+    public final bc5 a;
+    public final char b;
+    public final gq c;
+    public final long d;
+    public final long e;
 
-    public aef(rt7 rt7Var, gxb gxbVar, v5g v5gVar, t7b t7bVar) {
-        super((byte) 1);
-        this.n = true;
-        rjf.i(rt7Var, "MlKitContext can not be null");
-        rjf.i(gxbVar, "SubjectSegmenterOptions can not be null");
-        this.d = rt7Var.b();
-        this.e = gxbVar;
-        this.f = v5gVar;
-        this.h = t7bVar;
+    public aef(bc5 bc5Var, int i, gq gqVar, long j, long j2) {
+        this.a = bc5Var;
+        this.b = i;
+        this.c = gqVar;
+        this.d = j;
+        this.e = j2;
+    }
+
+    public static defpackage.px2 a(defpackage.udf r4, defpackage.aj0 r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aef.a(udf, aj0, int):px2");
     }
 
     @Override
-    public final synchronized void h() {
-        IInterface pqdVar;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = false;
-        try {
-            z = ((cu7) Tasks.await(new yb5(this.d, fj4.p, yp.g, xb5.c).f(new iwf(w, (byte) 1)).addOnFailureListener(new Object()))).a;
-        } catch (InterruptedException | ExecutionException e) {
-            Log.e("OptionalModuleUtils", "Failed to complete the task of features availability check", e);
-        }
-        if (!z) {
-            if (!this.r) {
-                s98.b(this.d, w);
-                this.r = true;
-            }
-            v(rwf.OPTIONAL_MODULE_NOT_AVAILABLE, elapsedRealtime);
-            throw new st7("Waiting for the subject segmentation optional module to be downloaded. Please wait.", 14);
-        }
-        try {
-            o6g o6gVar = this.s;
-            if (o6gVar == null) {
-                IBinder b = pz3.c(this.d, pz3.b, "com.google.android.gms.mlkit_subject_segmentation").b("com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenterCreator");
-                int i = r6g.a;
-                if (b == null) {
-                    pqdVar = null;
-                } else {
-                    IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenterCreator");
-                    if (queryLocalInterface instanceof s6g) {
-                        pqdVar = (s6g) queryLocalInterface;
-                    } else {
-                        pqdVar = new pqd(b, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenterCreator", (byte) 8);
-                    }
-                }
-                m68 m68Var = new m68(this.d);
-                this.e.getClass();
-                gxb gxbVar = this.e;
-                o6gVar = ((q6g) pqdVar).Z(m68Var, new y6g(false, gxbVar.a, gxbVar.b, false, gxbVar.c));
-                this.s = o6gVar;
-            }
-            try {
-                o6gVar.getClass();
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(o6gVar.c);
-                o6gVar.V(obtain, 1);
-                v(rwf.NO_ERROR, elapsedRealtime);
-            } catch (RemoteException e2) {
-                v(rwf.OPTIONAL_MODULE_INIT_ERROR, elapsedRealtime);
-                throw new st7("Failed to init module subject segmenter", e2);
-            }
-        } catch (Exception e3) {
-            v(rwf.OPTIONAL_MODULE_CREATE_ERROR, elapsedRealtime);
-            throw new st7("Failed to load subject segmentation module", e3);
-        }
-    }
-
-    @Override
-    public final synchronized void l() {
-        try {
-            o6g o6gVar = this.s;
-            if (o6gVar != null) {
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(o6gVar.c);
-                o6gVar.V(obtain, 2);
-            }
-            this.s = null;
-        } catch (RemoteException unused) {
-            Log.e("SubjectSegmenterTask", "Failed to release subject segmenter");
-            this.s = null;
-        }
-        this.n = true;
-        v5g v5gVar = this.f;
-        uwf uwfVar = uwf.ON_DEVICE_SUBJECT_SEGMENTATION_CLOSE;
-        v5gVar.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (v5gVar.d(uwfVar, elapsedRealtime)) {
-            v5gVar.i.put(uwfVar, Long.valueOf(elapsedRealtime));
-            ehc ehcVar = new ehc((byte) 4);
-            ehcVar.d = awf.TYPE_THIN;
-            u9e.a(1, new gg1(v5gVar, new tz(ehcVar, 0), uwfVar, v5gVar.c(), (byte) 5));
-        }
-    }
-
-    @Override
-    public final Object u(t26 t26Var) {
-        exb exbVar;
-        synchronized (this) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            o6g o6gVar = this.s;
-            rjf.h(o6gVar);
-            i6g i6gVar = new i6g(-1, t26Var.b, t26Var.c, SystemClock.elapsedRealtime(), xqe.a(t26Var.d));
-            Bitmap bitmap = t26Var.a;
-            rjf.h(bitmap);
-            try {
-                w6g Z = o6gVar.Z(new m68(bitmap), i6gVar);
-                ArrayList arrayList = new ArrayList();
-                if (this.e.b) {
-                    ArrayList arrayList2 = Z.a;
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList2.get(i);
-                        i++;
-                        u6g u6gVar = (u6g) obj;
-                        float[] fArr = u6gVar.a;
-                        if (fArr != null) {
-                            FloatBuffer allocate = FloatBuffer.allocate(fArr.length);
-                            allocate.put(fArr);
-                            allocate.rewind();
+    public final void onComplete(Task task) {
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        long j;
+        long j2;
+        bc5 bc5Var = this.a;
+        if (bc5Var.f()) {
+            h4a h4aVar = (h4a) g4a.C().b;
+            if (h4aVar == null || h4aVar.b) {
+                udf udfVar = (udf) bc5Var.s.get(this.c);
+                if (udfVar != null) {
+                    sb5 sb5Var = udfVar.b;
+                    if (sb5Var instanceof aj0) {
+                        sb5 sb5Var2 = sb5Var;
+                        long j3 = this.d;
+                        int i6 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
+                        boolean z2 = true;
+                        int i7 = 0;
+                        if (i6 > 0) {
+                            z = true;
+                        } else {
+                            z = false;
                         }
-                        arrayList.add(new dxb(u6gVar.b, u6gVar.c, u6gVar.d, u6gVar.e, u6gVar.f));
+                        short s = sb5Var2.v;
+                        if (h4aVar != null) {
+                            z &= h4aVar.c;
+                            i = h4aVar.d;
+                            i3 = h4aVar.e;
+                            i2 = h4aVar.a;
+                            if (sb5Var2.B != null && !sb5Var2.r()) {
+                                px2 a = a(udfVar, sb5Var2, this.b);
+                                if (a != null) {
+                                    if (!a.c || i6 <= 0) {
+                                        z2 = false;
+                                    }
+                                    i3 = a.e;
+                                    z = z2;
+                                } else {
+                                    return;
+                                }
+                            }
+                        } else {
+                            i = 5000;
+                            i2 = 0;
+                            i3 = 100;
+                        }
+                        int i8 = i;
+                        int i9 = -1;
+                        if (task.isSuccessful()) {
+                            i5 = 0;
+                        } else if (task.isCanceled()) {
+                            i7 = -1;
+                            i5 = 100;
+                        } else {
+                            Exception exception = task.getException();
+                            if (exception instanceof aq) {
+                                Status status = ((aq) exception).getStatus();
+                                i4 = status.a;
+                                nx2 nx2Var = status.d;
+                                if (nx2Var != null) {
+                                    i5 = i4;
+                                    i7 = nx2Var.b;
+                                }
+                            } else {
+                                i4 = 101;
+                            }
+                            i5 = i4;
+                            i7 = -1;
+                        }
+                        if (z) {
+                            long j4 = this.e;
+                            long currentTimeMillis = System.currentTimeMillis();
+                            i9 = (int) (SystemClock.elapsedRealtime() - j4);
+                            j2 = currentTimeMillis;
+                            j = j3;
+                        } else {
+                            j = 0;
+                            j2 = 0;
+                        }
+                        bef befVar = new bef(new tt7(this.b, i5, i7, j, j2, null, null, s, i9), i2, i8, i3);
+                        lq9 lq9Var = bc5Var.y;
+                        lq9Var.sendMessage(lq9Var.obtainMessage(18, befVar));
                     }
                 }
-                w(rwf.NO_ERROR, elapsedRealtime, this.n, t26Var, Z);
-                this.n = false;
-                float[] fArr2 = Z.b;
-                if (fArr2 != null) {
-                    FloatBuffer allocate2 = FloatBuffer.allocate(fArr2.length);
-                    allocate2.put(fArr2);
-                    allocate2.rewind();
-                }
-                exbVar = new exb(arrayList);
-            } catch (RemoteException e) {
-                w(rwf.OPTIONAL_MODULE_INFERENCE_ERROR, elapsedRealtime, this.n, t26Var, null);
-                throw new st7("Failed to run thin subject segmenter.", e);
             }
-        }
-        return exbVar;
-    }
-
-    public final void v(rwf rwfVar, long j) {
-        this.f.b(new e50(j, this, rwfVar), uwf.ON_DEVICE_SUBJECT_SEGMENTATION_LOAD);
-    }
-
-    public final void w(rwf rwfVar, long j, boolean z, t26 t26Var, w6g w6gVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
-        this.f.b(new u4d(this, elapsedRealtime, rwfVar, z, t26Var, w6gVar), uwf.ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE);
-        x3e x3eVar = new x3e((byte) 10);
-        x3eVar.d = this.e.a();
-        x3eVar.b = rwfVar;
-        x3eVar.c = Boolean.valueOf(z);
-        qje qjeVar = new qje(x3eVar);
-        uwf uwfVar = uwf.UNKNOWN_EVENT;
-        u9e.a(1, new yuf(this.f, qjeVar, elapsedRealtime));
-        long currentTimeMillis = System.currentTimeMillis();
-        long j2 = currentTimeMillis - elapsedRealtime;
-        t7b t7bVar = this.h;
-        short s = rwfVar.a;
-        synchronized (t7bVar) {
-            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            if (((AtomicLong) t7bVar.c).get() != -1 && elapsedRealtime2 - ((AtomicLong) t7bVar.c).get() <= 1800000) {
-                return;
-            }
-            ((fj4) t7bVar.b).i(new k3c(0, Arrays.asList(new jt7(24336, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new nl2(t7bVar, elapsedRealtime2, (byte) 15));
         }
     }
 }

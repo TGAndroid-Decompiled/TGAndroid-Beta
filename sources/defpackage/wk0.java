@@ -1,44 +1,10 @@
 package defpackage;
+public final class wk0 {
+    public final w59 a;
+    public final String b;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class wk0 implements Runnable {
-    public final byte a;
-    public final AtomicInteger b;
-    public final AtomicInteger c;
-    public final z47 d;
-
-    public wk0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, z47 z47Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = z47Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        z47 z47Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && z47Var != null) {
-                    z47Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && z47Var != null) {
-                    z47Var.run();
-                    return;
-                }
-                return;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && z47Var != null) {
-                    z47Var.run();
-                    return;
-                }
-                return;
-        }
+    public wk0(sl2 sl2Var) {
+        this.a = (w59) sl2Var.b;
+        this.b = (String) sl2Var.c;
     }
 }

@@ -1,18 +1,33 @@
 package defpackage;
-public final class ww2 extends sw2 {
-    public float d;
 
-    public final xw2 u(gx2 gx2Var) {
+import java.util.function.LongSupplier;
+public final class ww2 extends mw2 {
+    public long d;
+    public long e;
+    public long f;
+
+    public final xw2 u(ax2 ax2Var) {
         boolean z;
-        float f = this.d;
-        if (f >= -3.4028235E38f && f <= Float.MAX_VALUE) {
+        long j = this.d;
+        if (j >= this.e && j <= this.f) {
             z = true;
         } else {
             z = false;
         }
-        r(z, Float.valueOf(f));
-        xw2 xw2Var = new xw2(s(), this.a, this.d);
-        q(gx2Var, xw2Var);
-        return xw2Var;
+        r(z, Long.valueOf(j));
+        final long j2 = this.d;
+        ?? gv6Var = new gv6(s(), new LongSupplier() {
+            @Override
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(ax2Var, gv6Var);
+        return gv6Var;
+    }
+
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

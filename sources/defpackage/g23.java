@@ -1,4 +1,19 @@
 package defpackage;
-public interface g23 extends i23 {
-    h23 getKey();
+
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+public abstract class g23 {
+    public static final Collection a;
+
+    static {
+        try {
+            Iterator it = Arrays.asList(new xl()).iterator();
+            it.getClass();
+            a = tqa.a(new cy2(new uqa(it, (byte) 1)));
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
+        }
+    }
 }

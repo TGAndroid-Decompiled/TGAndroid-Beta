@@ -1,199 +1,260 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.v;
-public final class qg6 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
+public final class qg6 extends View {
+    public final LimitPreviewView H;
+    Path a;
+    public final CornerPathEffect b;
+    public final TextPaint c;
+    public StaticLayout d;
+    public float e;
+    public SpannableStringBuilder f;
+    public final ArrayList h;
+    public StaticLayout n;
+    public boolean r;
+    public float s;
+    public boolean w;
+    public final Paint x;
+    public final Paint y;
 
-    public qg6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qg6(LimitPreviewView limitPreviewView, Context context) {
+        super(context);
+        this.H = limitPreviewView;
+        this.a = new Path();
+        this.b = new CornerPathEffect(an.M(6.0f));
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.h = new ArrayList();
+        Paint paint = new Paint();
+        this.x = paint;
+        Paint paint2 = new Paint();
+        this.y = paint2;
+        textPaint.setTypeface(an.o());
+        textPaint.setTextSize(an.M(22.0f));
+        textPaint.setColor(-1);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.OVERLAY));
+    }
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i < arrayList.size()) {
+                if (((pg6) arrayList.get(i)).f != null) {
+                    return;
+                }
+                i++;
+            } else {
+                arrayList.clear();
+                this.r = false;
+                invalidate();
+                return;
+            }
+        }
+    }
+
+    public final void b() {
+        int measuredHeight = getMeasuredHeight() - an.M(8.0f);
+        float measuredWidth = getMeasuredWidth() * this.s;
+        float i = Utilities.i(an.M(8.0f) + measuredWidth, getMeasuredWidth(), 0.0f);
+        float f = 10.0f;
+        float i2 = Utilities.i(an.M(10.0f) + measuredWidth, getMeasuredWidth(), an.M(24.0f));
+        if (this.s >= 0.7f) {
+            f = 24.0f;
+        }
+        float i3 = Utilities.i(measuredWidth - an.M(f), getMeasuredWidth(), 0.0f);
+        float i4 = Utilities.i(measuredWidth - an.M(8.0f), getMeasuredWidth(), 0.0f);
+        this.a.rewind();
+        float f2 = measuredHeight;
+        float f3 = f2 - (f2 / 2.0f);
+        this.a.moveTo(i3, f3 - an.M(2.0f));
+        this.a.lineTo(i3, f2);
+        this.a.lineTo(i4, f2);
+        this.a.lineTo(measuredWidth, an.M(8.0f) + measuredHeight);
+        if (this.s < 0.7f) {
+            this.a.lineTo(i, f2);
+        }
+        this.a.lineTo(i2, f2);
+        this.a.lineTo(i2, f3 - an.M(2.0f));
+        this.a.close();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
-                int i = LimitPreviewView.s0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue < 0.5f) {
-                    f = (floatValue / 0.5f) * (-7.0f);
+    public final void onDraw(Canvas canvas) {
+        Paint e;
+        int measuredHeight = getMeasuredHeight() - an.M(8.0f);
+        LimitPreviewView limitPreviewView = this.H;
+        Paint paint = limitPreviewView.O;
+        if (limitPreviewView.N) {
+            measuredHeight = getMeasuredHeight();
+            a29.d().f(LimitPreviewView.a(limitPreviewView) - getX(), -getTop(), limitPreviewView.getMeasuredWidth(), limitPreviewView.getMeasuredHeight());
+            RectF rectF = an.P;
+            rectF.set(0.0f, an.M(3.0f), getMeasuredWidth(), measuredHeight - an.M(3.0f));
+            float f = measuredHeight / 2.0f;
+            a29 d = a29.d();
+            Paint paint2 = d.c;
+            if (paint2 == null) {
+                paint2 = new Paint(1);
+                d.c = paint2;
+            }
+            paint2.setColor(ord.v0(null, ord.xi, false));
+            canvas.drawRoundRect(rectF, f, f, d.c);
+        } else {
+            if (this.w) {
+                this.w = false;
+                b();
+            }
+            a29.d().f(LimitPreviewView.a(limitPreviewView) - getX(), -getTop(), limitPreviewView.getMeasuredWidth(), limitPreviewView.getMeasuredHeight());
+            RectF rectF2 = an.P;
+            float f2 = measuredHeight;
+            rectF2.set(0.0f, 0.0f, getMeasuredWidth(), f2);
+            float f3 = f2 / 2.0f;
+            boolean z = limitPreviewView.V;
+            TextPaint textPaint = this.c;
+            if (z) {
+                e = paint;
+            } else if (limitPreviewView.e()) {
+                e = textPaint;
+            } else {
+                e = a29.d().e();
+            }
+            canvas.drawRoundRect(rectF2, f3, f3, e);
+            Paint e2 = a29.d().e();
+            CornerPathEffect cornerPathEffect = this.b;
+            e2.setPathEffect(cornerPathEffect);
+            if (limitPreviewView.e()) {
+                textPaint.setPathEffect(cornerPathEffect);
+            }
+            Path path = this.a;
+            if (!limitPreviewView.V) {
+                if (limitPreviewView.e()) {
+                    paint = textPaint;
                 } else {
-                    f = (1.0f - ((floatValue - 0.5f) / 0.5f)) * (-7.0f);
+                    paint = a29.d().e();
                 }
-                limitPreviewView.f0 = f;
-                return;
-            case 1:
-                zl6 zl6Var = (zl6) obj;
-                zl6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zl6Var.invalidateSelf();
-                return;
-            case 2:
-                yk8 yk8Var = (yk8) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk8Var.c.setAlpha(floatValue2);
-                yk8Var.a.setAlpha(cn.V1(0.0f, 0.5f, floatValue2));
-                yk8Var.invalidate();
-                return;
-            case 3:
-                ((um6) obj).invalidate();
-                return;
-            case 4:
-                nm6 nm6Var = (nm6) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                Drawable drawable = nm6Var.e;
-                if (drawable != null) {
-                    drawable.setAlpha((int) (cn.V1(nm6Var.f, 1.0f, floatValue3) * 255.0f));
-                    nm6Var.h.invalidate();
-                    return;
+            }
+            canvas.drawPath(path, paint);
+            a29.d().e().setPathEffect(null);
+            if (limitPreviewView.e()) {
+                textPaint.setPathEffect(null);
+            }
+            if (limitPreviewView.h0) {
+                invalidate();
+            }
+        }
+        int i = measuredHeight;
+        if (limitPreviewView.e()) {
+            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x, 31);
+        }
+        float measuredWidth = (getMeasuredWidth() - this.e) / 2.0f;
+        float height = (i - this.d.getHeight()) / 2.0f;
+        if (!this.r) {
+            if (this.d != null) {
+                canvas.save();
+                canvas.translate(measuredWidth, height);
+                this.d.draw(canvas);
+                canvas.restore();
+            }
+        } else {
+            canvas.save();
+            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight() - an.M(8.0f));
+            if (this.n != null) {
+                canvas.save();
+                canvas.translate(measuredWidth, height);
+                this.n.draw(canvas);
+                canvas.restore();
+            }
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList = this.h;
+                if (i2 >= arrayList.size()) {
+                    break;
                 }
-                return;
-            case 5:
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nm6 nm6Var2 = (nm6) ((qo4) obj).b;
-                Drawable drawable2 = nm6Var2.e;
-                if (drawable2 != null) {
-                    drawable2.setAlpha((int) (cn.V1(1.0f, nm6Var2.f, floatValue4) * 255.0f));
-                    nm6Var2.h.invalidate();
-                    return;
+                pg6 pg6Var = (pg6) arrayList.get(i2);
+                canvas.save();
+                boolean z2 = pg6Var.a;
+                ArrayList arrayList2 = pg6Var.b;
+                if (z2) {
+                    canvas.translate(pg6Var.e + measuredWidth, ((i * pg6Var.c) + height) - ((1 - arrayList2.size()) * i));
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        canvas.translate(0.0f, -i);
+                        ((StaticLayout) arrayList2.get(i3)).draw(canvas);
+                    }
+                } else {
+                    boolean z3 = pg6Var.d;
+                    float f4 = pg6Var.e;
+                    float f5 = pg6Var.c;
+                    float f6 = f4 + measuredWidth;
+                    if (z3) {
+                        canvas.translate(f6, (height - ((i * 10) * f5)) + ((10 - arrayList2.size()) * i));
+                        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                            canvas.translate(0.0f, i);
+                            ((StaticLayout) arrayList2.get(i4)).draw(canvas);
+                        }
+                    } else {
+                        canvas.translate(f6, (((i * 10) * f5) + height) - ((10 - arrayList2.size()) * i));
+                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                            canvas.translate(0.0f, -i);
+                            ((StaticLayout) arrayList2.get(i5)).draw(canvas);
+                        }
+                    }
                 }
+                canvas.restore();
+                i2++;
+            }
+            canvas.restore();
+        }
+        if (limitPreviewView.e()) {
+            canvas.restore();
+            canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.y, 31);
+            canvas.drawRect(an.M(12.0f), an.M(10.0f), getMeasuredWidth() - an.M(12.0f), getMeasuredHeight() - an.M(10.0f), ((fr0) ((tg0) limitPreviewView.i0).b).D0(getX(), getY()));
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        SpannableStringBuilder spannableStringBuilder = this.f;
+        TextPaint textPaint = this.c;
+        this.e = ns5.h(spannableStringBuilder, textPaint);
+        this.d = new StaticLayout(this.f, textPaint, an.M(12.0f) + ((int) this.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = 0.0f;
+        int i3 = 0;
+        while (true) {
+            int lineCount = this.d.getLineCount();
+            float f = this.e;
+            if (i3 < lineCount) {
+                this.e = Math.max(f, this.d.getLineWidth(i3));
+                i3++;
+            } else {
+                setMeasuredDimension((int) (f + getPaddingRight() + getPaddingLeft()), an.M(8.0f) + an.M(44.0f));
+                b();
                 return;
-            case 6:
-                ((bq6) obj).D0();
-                return;
-            case 7:
-                ((es8) obj).O.i0.invalidate();
-                return;
-            case 8:
-                dk7 dk7Var = (dk7) obj;
-                dk7Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dk7Var.invalidate();
-                return;
-            case 9:
-                ((xw7) obj).invalidate();
-                return;
-            case 10:
-                d48 d48Var = (d48) obj;
-                d48Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                d48Var.invalidate();
-                return;
-            case 11:
-                ta8 ta8Var = (ta8) obj;
-                ta8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ta8Var.invalidate();
-                return;
-            case 12:
-                ib8 ib8Var = (ib8) obj;
-                ib8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ib8Var.invalidate();
-                return;
-            case 13:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                passcodeActivity.w.setAlpha(floatValue5);
-                passcodeActivity.w.setTranslationY((1.0f - floatValue5) * cn.M(230.0f) * 0.75f);
-                passcodeActivity.fragmentView.requestLayout();
-                return;
-            case 14:
-                af8 af8Var = ((te8) obj).d;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                af8Var.e0 = floatValue6;
-                af8Var.h(floatValue6);
-                return;
-            case 15:
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                TextView[] textViewArr = ((gm8) obj).c;
-                textViewArr[0].setAlpha(floatValue7);
-                float f2 = 1.0f - floatValue7;
-                textViewArr[0].setTranslationY((-cn.M(4.0f)) * f2);
-                textViewArr[1].setAlpha(f2);
-                textViewArr[1].setTranslationY(floatValue7 * cn.M(4.0f));
-                return;
-            case 16:
-                ((yn8) obj).c();
-                return;
-            case 17:
-                PhotoViewer photoViewer = ((hs8) obj).d;
-                photoViewer.X1.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.X1.invalidate();
-                return;
-            case 18:
-                PhotoViewer photoViewer2 = ((hs8) obj).d;
-                photoViewer2.X1.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer2.X1.invalidate();
-                return;
-            case 19:
-                ((PhotoViewer) ((js8) obj).b).X1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
-                return;
-            case 20:
-                PhotoViewer photoViewer3 = ((v) obj).r;
-                photoViewer3.o6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer3.I0();
-                return;
-            case 21:
-                ((xs8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 22:
-                cu8 cu8Var = (cu8) obj;
-                cu8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cu8Var.f();
-                return;
-            case 23:
-                nu8 nu8Var = (nu8) obj;
-                nu8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nu8Var.invalidate();
-                return;
-            case 24:
-                zq2 zq2Var = (zq2) obj;
-                zq2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zq2Var.invalidate();
-                return;
-            case 25:
-                r09 r09Var = (r09) obj;
-                r09Var.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r09Var.n.invalidate();
-                p09 p09Var = r09Var.r;
-                if (p09Var != null) {
-                    p09Var.invalidate();
-                    return;
-                }
-                return;
-            case 26:
-                n29 n29Var = (n29) obj;
-                n29Var.getClass();
-                n29Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n29Var.e();
-                return;
-            case 27:
-                m29 m29Var = (m29) obj;
-                m29Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m29Var.invalidate();
-                return;
-            case 28:
-                b6d b6dVar = (b6d) obj;
-                b6dVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M = (cn.q.x - cn.M(36.0f)) - cn.M(52.0f);
-                i49 i49Var = b6dVar.c;
-                i49Var.getLayoutParams().width = cn.M(52.0f) + ((int) (M * b6dVar.I));
-                i49Var.requestLayout();
-                return;
-            default:
-                ProfileActivity profileActivity = ((g69) obj).o2;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.g4();
-                return;
+            }
+        }
+    }
+
+    @Override
+    public final void setTranslationX(float f) {
+        if (f != getTranslationX()) {
+            super.setTranslationX(f);
+            invalidate();
         }
     }
 }

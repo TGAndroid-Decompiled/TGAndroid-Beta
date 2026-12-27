@@ -1,53 +1,32 @@
 package defpackage;
-public class gh9 {
-    public static final gh9 d = new gh9(0, 0, (byte) 0);
+
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class gh9 extends ViewOutlineProvider {
     public final byte a;
-    public int b;
-    public int c;
+    public final hh9 b;
 
-    public gh9(int i, int i2, byte b) {
+    public gh9(hh9 hh9Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
+        this.b = hh9Var;
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i != 2) {
-            if (i != 5) {
-                if (i != 29) {
-                    if (i != 42) {
-                        if (i != 22) {
-                            if (i != 23) {
-                                return 0;
-                            }
-                            return 15;
-                        }
-                        return 1073741824;
-                    }
-                    return 16;
-                }
-                return 12;
-            }
-            return 11;
-        }
-        return 10;
-    }
-
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        hh9 hh9Var = this.b;
+        switch (b) {
             case 0:
-                StringBuilder sb = new StringBuilder(gh9.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return bxb.j(sb, this.c, "]");
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(hh9Var.n - translationX), Math.round(hh9Var.r - translationY), Math.round(hh9Var.s - translationX), Math.round(hh9Var.w - translationY), hh9Var.x);
+                return;
             default:
-                return super.toString();
+                int height = view.getHeight();
+                int i = hh9Var.f0;
+                outline.setRoundRect(hh9Var.e0, i, view.getWidth() - hh9Var.e0, view.getHeight() - hh9Var.g0, ((height - i) - hh9Var.g0) / 2.0f);
+                return;
         }
     }
 }

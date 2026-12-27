@@ -1,6 +1,6 @@
 package defpackage;
-public interface qze {
-    a2f zzb(Class cls);
-
-    boolean zzc(Class cls);
+public final class qze {
+    public float a;
+    public float b;
+    public float c;
 }

@@ -1,28 +1,27 @@
 package defpackage;
-public final class vz4 {
-    public int a;
-    public cy4 b;
-    public boolean c = false;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public bg6 h;
-    public bg6 i;
 
-    public vz4(int i, cy4 cy4Var) {
-        this.a = i;
-        this.b = cy4Var;
-        bg6 bg6Var = bg6.e;
-        this.h = bg6Var;
-        this.i = bg6Var;
+import android.app.Activity;
+import org.telegram.tgnet.tl.TL_fragment;
+public final class vz4 implements Runnable {
+    public final byte a;
+    public final Activity b;
+    public final TL_fragment.TL_collectibleInfo c;
+
+    public vz4(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = tL_collectibleInfo;
     }
 
-    public vz4(int i, cy4 cy4Var, int i2) {
-        this.a = i;
-        this.b = cy4Var;
-        bg6 bg6Var = bg6.e;
-        this.h = bg6Var;
-        this.i = bg6Var;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                g31.u(this.b, this.c.url);
+                return;
+            default:
+                g31.u(this.b, this.c.url);
+                return;
+        }
     }
 }

@@ -1,47 +1,79 @@
 package defpackage;
 
-import org.json.JSONException;
-public final class r73 implements Runnable {
-    public final byte a;
-    public final v73 b;
-    public final JSONException c;
+import android.content.Context;
+import android.credentials.CreateCredentialRequest;
+import android.credentials.CredentialManager;
+import android.credentials.CredentialOption;
+import android.credentials.GetCredentialRequest;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.text.TextUtils;
+import java.util.concurrent.Executor;
+public final class r73 implements d73 {
+    public final CredentialManager a;
 
-    public r73(v73 v73Var, JSONException jSONException, byte b) {
-        this.a = b;
-        this.b = v73Var;
-        this.c = jSONException;
+    public r73(Context context) {
+        context.getClass();
+        this.a = (CredentialManager) context.getSystemService("credential");
     }
 
     @Override
-    public final void run() {
-        q63 q63Var;
-        byte b = this.a;
-        JSONException jSONException = this.c;
-        v73 v73Var = this.b;
-        switch (b) {
-            case 0:
-                g73 g73Var = v73Var.f;
-                if (g73Var != null) {
-                    g73Var.b(new q63(new h1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    n46.e("callback");
-                    throw null;
-                }
-            default:
-                g73 g73Var2 = v73Var.f;
-                if (g73Var2 != null) {
-                    String message = jSONException.getMessage();
-                    if (message != null && message.length() > 0) {
-                        q63Var = new q63(new h1((byte) 4), message);
-                    } else {
-                        q63Var = new q63(new h1((byte) 4), "Unknown error");
-                    }
-                    g73Var2.b(q63Var);
-                    return;
-                }
-                n46.e("callback");
-                throw null;
+    public final boolean isAvailableOnDevice() {
+        if (Build.VERSION.SDK_INT >= 34 && this.a != null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void onCreateCredential(Context context, t53 t53Var, CancellationSignal cancellationSignal, Executor executor, a73 a73Var) {
+        context.getClass();
+        kb5 kb5Var = (kb5) a73Var;
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            kb5Var.v(new m53("Your device doesn't support credential manager", (byte) 3));
+            return;
+        }
+        q73 q73Var = new q73(kb5Var, (l63) t53Var, this);
+        credentialManager.getClass();
+        Bundle bundle = t53Var.a;
+        r53 r53Var = t53Var.c;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", r53Var.b);
+        String str = r53Var.c;
+        if (!TextUtils.isEmpty(str)) {
+            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
+        }
+        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, 2131230868));
+        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
+        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, t53Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
+        alwaysSendAppInfoToProvider.getClass();
+        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
+        build.getClass();
+        credentialManager.createCredential(context, build, cancellationSignal, executor, q73Var);
+    }
+
+    @Override
+    public final void onGetCredential(Context context, t45 t45Var, CancellationSignal cancellationSignal, Executor executor, a73 a73Var) {
+        executor.getClass();
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            a73Var.v(new q45("Your device doesn't support credential manager", (byte) 3));
+            return;
+        }
+        q73 q73Var = new q73(a73Var, this);
+        credentialManager.getClass();
+        Bundle m = sw2.m("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
+        m.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", t45Var.b);
+        m.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
+        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(m);
+        for (c73 c73Var : t45Var.a) {
+            builder.addCredentialOption(new CredentialOption.Builder(c73Var.a, c73Var.b, c73Var.c).setIsSystemProviderRequired(false).setAllowedProviders(c73Var.d).build());
+        }
+        GetCredentialRequest build = builder.build();
+        build.getClass();
+        credentialManager.getCredential(context, build, cancellationSignal, executor, q73Var);
     }
 }

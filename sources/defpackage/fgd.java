@@ -1,69 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class fgd extends EditTextBoldCursor {
-    public final io Q1;
-    public final io R1;
-    public float S1;
-    public float T1;
-    public final jgd U1;
-
-    public fgd(jgd jgdVar, Context context) {
-        super(context);
-        this.U1 = jgdVar;
-        this.Q1 = new io(180L, this, k93.h);
-        this.R1 = new io(320L, this, jgd.W);
-        this.S1 = 1.0f;
-    }
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fgd extends TLMethod {
+    private int flags;
+    public boolean live_story;
+    public TLRPC.InputPeer peer;
+    public boolean revoke;
 
     @Override
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(cn.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.S1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.S1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.T1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.T1) + f2);
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tLObject;
+        if (767505458 != i) {
+            tLObject = null;
+        } else {
+            tLObject = new TLObject();
         }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
+        return (ipc) TLObject.TLdeserialize("phone.groupCallStreamRtmpUrl", tLObject, inputSerializedData, i, z);
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fgd.onDraw(android.graphics.Canvas):void");
+    public final String getName() {
+        return "phone.getGroupCallStreamRtmpUrl";
     }
 
     @Override
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.U1.b();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        if (motionEvent.getActionMasked() == 0) {
-            this.U1.b();
-            if (length() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.R1.a(z);
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1525991226);
+        int flag = TLObject.setFlag(this.flags, 1, this.live_story);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.revoke);
     }
 }

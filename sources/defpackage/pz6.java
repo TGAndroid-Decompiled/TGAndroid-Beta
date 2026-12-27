@@ -1,140 +1,153 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class pz6 extends a1b {
-    public final qz6 n2;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public abstract class pz6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public u11 c;
+    public long d;
 
-    public pz6(qz6 qz6Var, Context context, long j, s0b s0bVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, qz6 qz6Var2, oz6 oz6Var, z6c z6cVar, jo0 jo0Var) {
-        super(context, j, s0bVar, 0, null, chatFull, userFull, i, 0, qz6Var2, oz6Var, 0, z6cVar, jo0Var);
-        this.n2 = qz6Var;
-    }
-
-    @Override
-    public final boolean I() {
-        qz6 qz6Var = this.n2;
-        if (!qz6Var.k0() && qz6Var.a != 3) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void P0(SparseArray sparseArray) {
-        boolean z;
-        int size = sparseArray.size();
-        qz6 qz6Var = this.n2;
-        qz6Var.w = sparseArray;
-        d81 d81Var = qz6Var.R;
-        if (d81Var != null) {
-            if (size > 0) {
-                z = true;
+    public final void a(ArrayList arrayList, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = this.b;
+        u11 u11Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        float f5 = 0.5f;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
             } else {
-                z = false;
+                f3 = 0.5f;
             }
-            d81Var.setEnabled(z);
-            qz6Var.R.c(size, true);
-            if (qz6Var.V.getClosestTab() == 8) {
-                qz6Var.R.i(uo6.G(size, "ArchiveStories", new Object[0]), true, true);
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", f3));
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.5f;
             }
-        }
-    }
-
-    @Override
-    public final void X0(boolean z) {
-        qz6 qz6Var = this.n2;
-        cn.C2(qz6Var.getParentActivity(), qz6.h0(qz6Var));
-    }
-
-    @Override
-    public final void Y0() {
-        super.Y0();
-        this.n2.m0();
-    }
-
-    @Override
-    public final void Z0(float f) {
-        int i;
-        qz6 qz6Var = this.n2;
-        if (qz6Var.a != 1) {
+            arrayList.add(ObjectAnimator.ofFloat(u11Var, "alpha", f4));
+            if (z) {
+                f5 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", f5));
             return;
         }
-        if (Math.round(f - 8.0f) > 0) {
-            i = 1;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        textView2.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
+        }
+        u11Var.setAlpha(f2);
+        if (z) {
+            f5 = 1.0f;
+        }
+        textView.setAlpha(f5);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public long getSize() {
+        return this.d;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (qo6.a0) {
+            M = 0.0f;
+        } else {
+            M = an.M(20.0f);
+        }
+        float f = M;
+        float measuredHeight = getMeasuredHeight() - 1;
+        int measuredWidth = getMeasuredWidth();
+        if (qo6.a0) {
+            i = an.M(20.0f);
         } else {
             i = 0;
         }
-        rw6 rw6Var = qz6Var.N;
-        if (rw6Var != null && qz6Var.P != i) {
-            qz6Var.P = i;
-            rw6Var.r(qz6Var.O[i], true);
-        }
-        qz6Var.n0(true);
+        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ord.h0);
     }
 
     @Override
-    public final int getInitialTab() {
-        return this.n2.W;
-    }
-
-    @Override
-    public final String getStoriesHashtag() {
-        return this.n2.h;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.n2.n;
-    }
-
-    @Override
-    public final boolean k0() {
-        qz6 qz6Var = this.n2;
-        if (qz6Var.a == 0 && qz6Var.e == qz6Var.getUserConfig().e() && qz6Var.f == 0) {
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
             return true;
         }
-        return false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean l0() {
-        return this.n2.k0();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(80.0f), 1073741824));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), an.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - an.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(w50.d(8.0f, measuredWidth - textView.getMeasuredWidth(), an.M(10.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), 1073741824));
+        this.c.measure(g19.g(20.0f, getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(an.M(30.0f), 1073741824));
     }
 
     @Override
-    public final boolean n0() {
-        if (this.n2.a == 2) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
             return true;
         }
-        return false;
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override
-    public final boolean q() {
-        return !this.n2.k0();
-    }
-
-    @Override
-    public final void r1(boolean z) {
-        if (this.r1 != z) {
-            super.r1(z);
-            qz6 qz6Var = this.n2;
-            if (qz6Var.k0()) {
-                if (z) {
-                    x1(null);
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(qo6.a0("AutodownloadSizeLimitUpTo", null, 2131753726, an.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, ((float) j2) / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, ((float) j3) / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, ((float) j4) / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
+                } else {
+                    max = Math.max(0.0f, ((float) (j - 104857600)) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
                 }
-                this.C1 = z;
-            }
-            ep0 ep0Var = qz6Var.S;
-            if (ep0Var != null) {
-                ep0Var.a(z, true);
+                f2 = max + f;
             }
         }
+        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    @Override
-    public final boolean y0() {
-        return this.n2.k0();
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

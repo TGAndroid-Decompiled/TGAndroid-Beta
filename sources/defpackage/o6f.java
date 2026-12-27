@@ -1,12 +1,104 @@
 package defpackage;
-public final class o6f {
-    public final Long a;
-    public final g8f b;
-    public final Boolean c;
 
-    public o6f(x3e x3eVar) {
-        this.a = (Long) x3eVar.b;
-        this.b = (g8f) x3eVar.c;
-        this.c = (Boolean) x3eVar.d;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class o6f {
+    public int a;
+    public long b;
+    public long c;
+    public long d;
+    public String e;
+    public String f;
+    public int g;
+    public int h;
+    public long i;
+    public TLRPC.BotApp j;
+    public boolean k;
+    public String l;
+    public TLRPC.User m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public TLObject q;
+    public long r;
+
+    public static o6f b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
+        ?? obj = new Object();
+        obj.a = i;
+        obj.b = j;
+        obj.c = j2;
+        obj.e = str;
+        obj.f = str2;
+        obj.g = i2;
+        obj.h = i3;
+        obj.i = j3;
+        obj.j = botApp;
+        obj.k = z;
+        obj.l = str3;
+        obj.m = user;
+        obj.n = i4;
+        obj.o = z2;
+        obj.p = z3;
+        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
+            try {
+                Uri parse = Uri.parse(str2);
+                obj.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
+                obj.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
+                return obj;
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+        }
+        return obj;
+    }
+
+    public final void a(TLObject tLObject) {
+        this.q = tLObject;
+        this.r = System.currentTimeMillis();
+    }
+
+    public final boolean equals(Object obj) {
+        long j;
+        long j2;
+        long j3;
+        if (obj instanceof o6f) {
+            o6f o6fVar = (o6f) obj;
+            if (this.a == o6fVar.a && this.b == o6fVar.b && this.c == o6fVar.c && TextUtils.equals(this.f, o6fVar.f) && this.g == o6fVar.g && this.h == o6fVar.h) {
+                TLRPC.BotApp botApp = this.j;
+                long j4 = 0;
+                if (botApp == null) {
+                    j = 0;
+                } else {
+                    j = botApp.id;
+                }
+                TLRPC.BotApp botApp2 = o6fVar.j;
+                if (botApp2 == null) {
+                    j2 = 0;
+                } else {
+                    j2 = botApp2.id;
+                }
+                if (j == j2 && this.k == o6fVar.k && TextUtils.equals(this.l, o6fVar.l)) {
+                    TLRPC.User user = this.m;
+                    if (user == null) {
+                        j3 = 0;
+                    } else {
+                        j3 = user.id;
+                    }
+                    TLRPC.User user2 = o6fVar.m;
+                    if (user2 != null) {
+                        j4 = user2.id;
+                    }
+                    if (j3 == j4 && this.n == o6fVar.n) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
     }
 }

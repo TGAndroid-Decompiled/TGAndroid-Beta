@@ -1,5 +1,13 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface fxe extends IInterface {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class fxe extends CharacterStyle implements UpdateAppearance {
+    public int a;
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
+    }
 }

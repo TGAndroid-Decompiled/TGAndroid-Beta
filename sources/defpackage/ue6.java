@@ -1,22 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ue6 implements yh2 {
-    public final eq3 a;
-    public final int b;
-
-    public ue6(eq3 eq3Var, int i) {
-        this.a = eq3Var;
-        this.b = i;
-    }
+import android.view.View;
+public final class ue6 implements View.OnLayoutChangeListener {
+    public boolean a;
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        v28.f(this.b).k(v28.s, new Object[0]);
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z;
+        if (i4 - i2 > i3 - i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.a) {
+            an.h3(new xt3(this, (byte) 20));
+            this.a = z;
+        }
     }
 }

@@ -1,43 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class rk6 implements AdapterView.OnItemSelectedListener {
-    public final byte a;
-    public final Object b;
+import android.widget.AbsListView;
+public final class rk6 implements AbsListView.OnScrollListener {
+    public final sk6 a;
 
-    public rk6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public rk6(sk6 sk6Var) {
+        this.a = sk6Var;
     }
 
     @Override
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        py3 py3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1 && (py3Var = ((wk6) obj).c) != null) {
-                    py3Var.setListSelectionHidden(false);
-                    return;
-                }
-                return;
-            default:
-                ((SearchView) obj).n(i);
-                return;
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        sk6 sk6Var = this.a;
+        qk6 qk6Var = sk6Var.K;
+        mr mrVar = sk6Var.S;
+        if (i == 1 && mrVar.getInputMethodMode() != 2 && mrVar.getContentView() != null) {
+            sk6Var.O.removeCallbacks(qk6Var);
+            qk6Var.run();
         }
     }
 
     @Override
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

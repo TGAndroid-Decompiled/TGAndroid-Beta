@@ -1,73 +1,70 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.b0;
-public final class m19 extends b19 {
-    public final byte r = 0;
-    public final tn9 s;
+import android.text.SpannableStringBuilder;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class m19 extends FrameLayout {
+    public final byte a = 1;
+    public final n19 b;
 
-    public m19(b0 b0Var, Context context) {
-        super(context, null);
-        this.s = b0Var;
+    public m19(Context context, krd krdVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        addView(linearLayout, tzg.e(-1, -2, 80));
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(context);
+        qsd.Y(textView, qsd.g(ord.A6, 100), krdVar);
+        textView.setTextSize(1, 13.0f);
+        de9.p(textView, 17, null, 2131743305);
+        linearLayout.addView(textView, tzg.t(-1, -2, 0, 16, 17, 17, 16));
+        n19 n19Var = new n19(krdVar, context, false);
+        this.b = n19Var;
+        String M0 = qo6.M0(2131743306, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "d ").setSpan(new hr2(0, context.getDrawable(2131232324)), 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) M0);
+        n19Var.n.setText(spannableStringBuilder);
+        linearLayout.addView(n19Var, tzg.t(-1, 48, 0, 16, 0, 16, 16));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        z6c z6cVar;
-        boolean o;
-        z6c z6cVar2;
-        byte b = this.r;
-        tn9 tn9Var = this.s;
-        ImageView imageView = this.c;
-        switch (b) {
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        CharSequence charSequence;
+        l19 l19Var;
+        l19 l19Var2;
+        switch (this.a) {
             case 0:
-                RectF rectF = cn.P;
-                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                n19 n19Var = (n19) ((i01) tn9Var).d;
-                n19Var.j2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, n19Var.Y1);
-                canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), n19Var.j2.f);
-                super.dispatchDraw(canvas);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.Button");
+                n19 n19Var = this.b;
+                if (n19Var.w && (l19Var2 = n19Var.r) != null) {
+                    charSequence = l19Var2.getText();
+                } else {
+                    charSequence = null;
+                }
+                if (charSequence == null && (l19Var = n19Var.n) != null) {
+                    charSequence = l19Var.getText();
+                }
+                if (charSequence != null) {
+                    accessibilityNodeInfo.setText(charSequence);
+                    if (getContentDescription() == null) {
+                        accessibilityNodeInfo.setContentDescription(charSequence);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                float M = cn.M(10.0f);
-                RectF rectF2 = cn.P;
-                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) tn9Var).c;
-                premiumPreviewFragment.W.reset();
-                premiumPreviewFragment.W.postScale(1.0f, premiumPreviewFragment.R / 100.0f, 0.0f, 0.0f);
-                premiumPreviewFragment.W.postTranslate(0.0f, -this.f.e);
-                premiumPreviewFragment.V.setLocalMatrix(premiumPreviewFragment.W);
-                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.X);
-                z6cVar = ((e) premiumPreviewFragment).resourceProvider;
-                if (z6cVar != null) {
-                    z6cVar2 = ((e) premiumPreviewFragment).resourceProvider;
-                    o = z6cVar2.a();
-                } else {
-                    o = d7c.I.o();
-                }
-                if (o) {
-                    float M2 = cn.M(1.0f);
-                    premiumPreviewFragment.U.setStrokeWidth(M2);
-                    canvas.save();
-                    canvas.translate(rectF2.left, rectF2.top);
-                    rectF2.offset(-rectF2.left, -rectF2.top);
-                    float f = M2 / 2.0f;
-                    rectF2.inset(f, f);
-                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
-                    canvas.restore();
-                }
-                super.dispatchDraw(canvas);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 return;
         }
     }
 
-    public m19(i01 i01Var, Context context, z6c z6cVar) {
-        super(context, z6cVar);
-        this.s = i01Var;
+    public m19(n19 n19Var, Context context) {
+        super(context);
+        this.b = n19Var;
     }
 }

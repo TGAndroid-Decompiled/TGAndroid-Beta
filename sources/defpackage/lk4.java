@@ -1,4 +1,3 @@
 package defpackage;
-public final class lk4 {
-    public dk4 a;
+public final class lk4 extends Exception {
 }

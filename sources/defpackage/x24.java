@@ -1,51 +1,50 @@
 package defpackage;
-public final class x24 implements cxc {
-    public final byte a;
-    public final b44 b;
 
-    public x24(b44 b44Var, byte b) {
-        this.a = b;
-        this.b = b44Var;
+import android.content.Context;
+import android.view.View;
+public final class x24 extends xoe {
+    public final boolean a;
+    public final Context b;
+    public final y34 c;
+
+    public x24(y34 y34Var, boolean z, Context context) {
+        this.c = y34Var;
+        this.a = z;
+        this.b = context;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        b44 b44Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                yz0 yz0Var = b44Var.c;
-                boolean z = b44Var.t1;
-                boolean z2 = b44Var.d;
-                if (z != z2) {
-                    b44Var.t1 = z2;
-                    yz0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (b44Var.d) {
-                        int i = cn.q.y;
-                        int i2 = b44Var.e;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - b44Var.w1, (-i2) / 3.0f));
-                    }
-                    yz0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
-                    return;
-                }
-                return;
-            case 1:
-                eu1 eu1Var = b44Var.o1;
-                if (!eu1Var.s() && eu1Var.getCurrentPosition() != num.intValue()) {
-                    eu1Var.E(num.intValue());
-                    a44 a44Var = b44Var.p1;
-                    a44Var.J = num.intValue();
-                    a44Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                int intValue = num.intValue();
-                int i3 = b44.B1;
-                b44Var.D0(intValue);
-                return;
+    public final void b(View view, int i, int i2) {
+        i34 i34Var = (i34) view;
+        if (this.a) {
+            i = 1;
         }
+        i34Var.a(i);
+    }
+
+    @Override
+    public final View d(int i) {
+        Context context = this.b;
+        y34 y34Var = this.c;
+        if (i == 1) {
+            return new h34(y34Var, context);
+        }
+        return new n34(y34Var, context);
+    }
+
+    @Override
+    public final int e() {
+        if (this.a) {
+            return 1;
+        }
+        return 3;
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i != 0 && i != 1) {
+            return 1;
+        }
+        return 0;
     }
 }

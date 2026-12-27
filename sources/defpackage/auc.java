@@ -1,19 +1,30 @@
 package defpackage;
-public final class auc extends be8 {
-    public final x06 c;
 
-    public auc(String str, zp9 zp9Var) {
-        super(str, null, false, 1);
-        this.c = x06.q(zp9Var);
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class auc extends TLMethod {
+    public TLRPC.TL_wallPaperSettings settings;
+    public boolean unsave;
+    public TLRPC.InputWallPaper wallpaper;
+
+    @Override
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final String getMessage() {
-        String message = super.getMessage();
-        x06 x06Var = this.c;
-        if (x06Var.isEmpty()) {
-            return message;
-        }
-        return message + "\nsniff failures: " + x06Var;
+    public final String getName() {
+        return "account.saveWallPaper";
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1817860919);
+        this.wallpaper.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.unsave);
+        this.settings.serializeToStream(outputSerializedData);
     }
 }

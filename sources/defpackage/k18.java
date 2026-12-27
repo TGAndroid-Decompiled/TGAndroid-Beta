@@ -1,38 +1,39 @@
 package defpackage;
-public final class k18 implements cxc {
-    public final boolean[] a;
-    public final int[] b;
-    public final boolean c;
-    public final ci3 d;
-    public final boolean e;
 
-    public k18(boolean[] zArr, int[] iArr, boolean z, ci3 ci3Var, boolean z2) {
-        this.a = zArr;
-        this.b = iArr;
-        this.c = z;
-        this.d = ci3Var;
-        this.e = z2;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
+public final class k18 implements Runnable {
+    public final byte a;
+    public final m18 b;
+    public final long c;
+
+    public k18(m18 m18Var, long j, byte b) {
+        this.a = b;
+        this.b = m18Var;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj) {
-        ci3 ci3Var;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        boolean[] zArr = this.a;
-        if (!booleanValue) {
-            zArr[0] = true;
-        }
-        int[] iArr = this.b;
-        int i = iArr[0] - 1;
-        iArr[0] = i;
-        if (i == 0 && !zArr[0] && this.c && (ci3Var = this.d) != null) {
-            o08 o08Var = (o08) ci3Var.a;
-            if (!o08Var.h) {
-                if (this.e) {
-                    o08Var.y1(1, true);
-                }
-                cn.h3(new oz7(o08Var, (byte) 4), 150L);
-            }
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        m18 m18Var = this.b;
+        switch (b) {
+            case 0:
+                m18Var.a.presentFragment(rx1.ra(j));
+                return;
+            case 1:
+                m18Var.a.presentFragment(ProfileActivity.m3(j));
+                return;
+            default:
+                y08 y08Var = m18Var.a;
+                Activity parentActivity = y08Var.getParentActivity();
+                int i = ord.oj;
+                krd krdVar = m18Var.b;
+                q51 v = x51.v(parentActivity, y08Var, null, 1, this.c, 1, ord.u0(i, krdVar), ord.u0(ord.qj, krdVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                return;
         }
     }
 }

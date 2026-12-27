@@ -1,48 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-public final class pm2 implements Animator.AnimatorListener {
-    public final qm2 a;
-    public final sm2 b;
+import android.content.Context;
+public abstract class pm2 extends poe {
+    public om2 A0;
 
-    public pm2(sm2 sm2Var, qm2 qm2Var) {
-        this.b = sm2Var;
-        this.a = qm2Var;
+    public pm2(Context context) {
+        super(context);
+        b(new nm2((la9) this, (byte) 0));
     }
 
-    @Override
-    public final void onAnimationRepeat(Animator animator) {
-        sm2 sm2Var = this.b;
-        qm2 qm2Var = this.a;
-        sm2Var.a(1.0f, qm2Var, true);
-        qm2Var.k = qm2Var.e;
-        qm2Var.l = qm2Var.f;
-        qm2Var.m = qm2Var.g;
-        qm2Var.a((qm2Var.j + 1) % qm2Var.i.length);
-        if (sm2Var.f) {
-            sm2Var.f = false;
-            animator.cancel();
-            animator.setDuration(1332L);
-            animator.start();
-            if (qm2Var.n) {
-                qm2Var.n = false;
-                return;
-            }
-            return;
+    public void setAdapter(om2 om2Var) {
+        this.A0 = om2Var;
+        super.setAdapter((ib8) om2Var);
+        if (om2Var != null) {
+            x(om2Var.j(), false);
         }
-        sm2Var.e += 1.0f;
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
+    @Deprecated
+    public void setAdapter(ib8 ib8Var) {
+        if (ib8Var instanceof om2) {
+            setAdapter((om2) ib8Var);
+        } else {
+            lf8.d();
+        }
     }
 }

@@ -1,24 +1,44 @@
 package defpackage;
-public final class gc0 extends v43 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final boolean d;
 
-    public gc0(int i, String str, String str2, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = z;
+import android.content.Context;
+public final class gc0 extends s63 {
+    public final Context a;
+    public final xn2 b;
+    public final xn2 c;
+    public final String d;
+
+    public gc0(Context context, xn2 xn2Var, xn2 xn2Var2, String str) {
+        if (context != null) {
+            this.a = context;
+            if (xn2Var != null) {
+                this.b = xn2Var;
+                if (xn2Var2 != null) {
+                    this.c = xn2Var2;
+                    if (str != null) {
+                        this.d = str;
+                        return;
+                    } else {
+                        yaf.i("Null backendName");
+                        throw null;
+                    }
+                }
+                yaf.i("Null monotonicClock");
+                throw null;
+            }
+            yaf.i("Null wallClock");
+            throw null;
+        }
+        yaf.i("Null applicationContext");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof v43) {
-            gc0 gc0Var = (gc0) ((v43) obj);
-            if (this.a == gc0Var.a && this.b.equals(gc0Var.b) && this.c.equals(gc0Var.c) && this.d == gc0Var.d) {
+        if (obj instanceof s63) {
+            gc0 gc0Var = (gc0) ((s63) obj);
+            if (this.a.equals(gc0Var.a) && this.b.equals(gc0Var.b) && this.c.equals(gc0Var.c) && this.d.equals(gc0Var.d)) {
                 return true;
             }
         }
@@ -26,17 +46,17 @@ public final class gc0 extends v43 {
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode ^ i;
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
     }
 
     public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
+        sb.append(this.a);
+        sb.append(", wallClock=");
+        sb.append(this.b);
+        sb.append(", monotonicClock=");
+        sb.append(this.c);
+        sb.append(", backendName=");
+        return w50.k(sb, this.d, "}");
     }
 }

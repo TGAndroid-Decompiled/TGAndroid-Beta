@@ -1,49 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class anc extends lo9 {
-    public final onc a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class anc extends zmc {
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TLRPC.savedDialog> dialogs;
+    public ArrayList<TLRPC.Message> messages;
+    public ArrayList<TLRPC.User> users;
 
-    public anc(onc oncVar) {
-        this.a = oncVar;
+    @Override
+    public final String getName() {
+        return "messages.savedDialogs";
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        onc oncVar = this.a;
-        zmc zmcVar = oncVar.F1;
-        if (i == 0) {
-            oncVar.E1 = false;
-        } else if (i != 2) {
-            return;
-        }
-        if (oncVar.C0(false) > 0.0f && oncVar.C0(false) < cn.M(96.0f) && zmcVar.canScrollVertically(1) && oncVar.F0()) {
-            oncVar.E1 = true;
-            zmcVar.C0(0, (int) oncVar.C0(false), null);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.dialogs = Vector.deserialize(inputSerializedData, new fjc((byte) 15), z);
+        this.messages = Vector.deserialize(inputSerializedData, new ald((byte) 14), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        float f;
-        onc oncVar = this.a;
-        oncVar.b.invalidate();
-        boolean canScrollVertically = oncVar.F1.canScrollVertically(1);
-        View view = oncVar.J1;
-        Boolean bool = oncVar.P1;
-        if (bool != null && bool.booleanValue() == canScrollVertically) {
-            return;
-        }
-        oncVar.P1 = Boolean.valueOf(canScrollVertically);
-        view.animate().cancel();
-        ViewPropertyAnimator animate = view.animate();
-        if (canScrollVertically) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        k09.u(animate.alpha(f), k93.h, 320L);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-130358751);
+        Vector.serialize(outputSerializedData, this.dialogs);
+        Vector.serialize(outputSerializedData, this.messages);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

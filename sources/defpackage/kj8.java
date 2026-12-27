@@ -1,31 +1,35 @@
 package defpackage;
-public final class kj8 implements Runnable {
-    public final byte a;
-    public final vj8 b;
 
-    public kj8(vj8 vj8Var, byte b) {
-        this.a = b;
-        this.b = vj8Var;
+import android.os.AsyncTask;
+import org.telegram.ui.p;
+public final class kj8 extends AsyncTask {
+    public final yf1 a;
+    public final p b;
+
+    public kj8(p pVar, yf1 yf1Var) {
+        this.b = pVar;
+        this.a = yf1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vj8 vj8Var = this.b;
-        switch (b) {
-            case 0:
-                if (vj8Var.K) {
-                    vj8Var.b.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                vj8Var.h();
-                return;
-            default:
-                int i = vj8.u0;
-                vj8Var.h();
-                return;
+    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kj8.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        p pVar = this.b;
+        if (pVar.U0) {
+            return;
         }
+        if (str == null) {
+            dl.t0(qo6.M0(2131746969, null), pVar);
+        } else {
+            pVar.A0 = str;
+            pVar.q0();
+        }
+        pVar.V0(true, false);
+        pVar.R0(false);
     }
 }

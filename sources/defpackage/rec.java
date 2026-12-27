@@ -1,11 +1,14 @@
 package defpackage;
-public enum rec extends hgc {
-    public rec() {
-        super("ScriptDataDoubleEscapeEnd", 32);
+
+import org.telegram.tgnet.OutputSerializedData;
+public final class rec extends x9c {
+    @Override
+    public final String getName() {
+        return "updateRecentStickers";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        hgc.a(rdcVar, mn1Var, hgc.O, hgc.V);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1706939360);
     }
 }

@@ -1,17 +1,11 @@
 package defpackage;
-public final class v6f implements k68 {
-    public static final v6f a = new Object();
+public final class v6f {
+    public static final rfa c = new rfa((byte) 27);
+    public final w6f a;
+    public final int b;
 
-    static {
-        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            l68 l68Var = (l68) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public v6f(w6f w6fVar, int i) {
+        this.a = w6fVar;
+        this.b = i;
     }
 }

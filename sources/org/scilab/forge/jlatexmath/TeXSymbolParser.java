@@ -31,7 +31,7 @@ public class TeXSymbolParser {
         if (!attribute.equals("")) {
             return attribute;
         }
-        kf3.c("TeXSymbols.xml", element.getTagName(), str, null);
+        ef3.b("TeXSymbols.xml", element.getTagName(), str, null);
         return null;
     }
 
@@ -64,7 +64,7 @@ public class TeXSymbolParser {
             if (num != null) {
                 hashMap.put(attrValueAndCheckIfNotNull, new SymbolAtom(attrValueAndCheckIfNotNull, num.intValue(), z));
             } else {
-                kf3.c("TeXSymbols.xml", "Symbol", "type", jz6.n("has an unknown value '", attrValueAndCheckIfNotNull2, "'!"));
+                ef3.b("TeXSymbols.xml", "Symbol", "type", qz6.n("has an unknown value '", attrValueAndCheckIfNotNull2, "'!"));
                 return null;
             }
         }

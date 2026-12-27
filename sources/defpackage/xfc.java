@@ -1,36 +1,24 @@
 package defpackage;
-public enum xfc extends hgc {
-    public xfc() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class xfc extends x9c {
+    public TL_wallet.tonConnectSession session;
+
+    @Override
+    public final String getName() {
+        return "updateWalletTonConnectSession";
     }
 
     @Override
-    public final void c(rdc rdcVar, mn1 mn1Var) {
-        char d = mn1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    cec cecVar = hgc.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            rdcVar.m(this);
-                            rdcVar.c = hgc.G0;
-                            return;
-                        }
-                        rdcVar.l(this);
-                        rdcVar.j();
-                        rdcVar.c = cecVar;
-                        return;
-                    }
-                    rdcVar.m(this);
-                    rdcVar.j();
-                    rdcVar.c = cecVar;
-                    return;
-                }
-                rdcVar.c = hgc.E0;
-                return;
-            }
-            rdcVar.c = hgc.D0;
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.session = TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1352896014);
+        this.session.serializeToStream(outputSerializedData);
     }
 }

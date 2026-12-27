@@ -1,37 +1,26 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-public final class cyc extends Drawable.ConstantState {
-    public int a;
-    public byc b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cyc extends TLMethod {
+    public TLRPC.InputChannel channel;
 
     @Override
-    public int getChangingConfigurations() {
-        return this.a;
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override
-    public final Drawable newDrawable() {
-        return new eyc(this);
+    public final String getName() {
+        return "channels.deleteChannel";
     }
 
     @Override
-    public final Drawable newDrawable(Resources resources) {
-        return new eyc(this);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1072619549);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

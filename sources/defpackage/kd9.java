@@ -1,70 +1,32 @@
 package defpackage;
-
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class kd9 implements ma4 {
+public final class kd9 implements Runnable {
     public final byte a;
-    public final HashMap b;
-    public final HashMap c;
+    public final qd9 b;
 
-    public kd9(byte b) {
+    public kd9(qd9 qd9Var, byte b) {
         this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-        }
-    }
-
-    public final void a(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        jd9 jd9Var = new jd9(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
-        }
-        k68 k68Var = (k68) hashMap2.get(obj.getClass());
-        if (k68Var != null) {
-            k68Var.a(obj, jd9Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
+        this.b = qd9Var;
     }
 
     @Override
-    public final ma4 c(Class cls, k68 k68Var) {
+    public final void run() {
         byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
+        qd9 qd9Var = this.b;
         switch (b) {
+            case 0:
+                qd9Var.h0 = true;
+                return;
             case 1:
-                hashMap2.put(cls, k68Var);
-                hashMap.remove(cls);
-                return this;
-            case 2:
-                hashMap2.put(cls, k68Var);
-                hashMap.remove(cls);
-                return this;
+                qd9Var.w();
+                return;
             default:
-                hashMap2.put(cls, k68Var);
-                hashMap.remove(cls);
-                return this;
+                if (!qd9Var.n0) {
+                    b77 b77Var = qd9Var.M;
+                    b77Var.getClass();
+                    b77Var.b0(qd9Var);
+                    return;
+                }
+                return;
         }
-    }
-
-    public kd9(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
     }
 }

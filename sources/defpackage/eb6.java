@@ -1,42 +1,46 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class eb6 implements DialogInterface.OnDismissListener {
+public final class eb6 implements ud8 {
     public final byte a;
-    public final int b;
-    public final k5b c;
-    public final Object d;
+    public final hpd b;
+    public final float c;
 
-    public eb6(k5b k5bVar, Object obj, int i, byte b) {
+    public eb6(hpd hpdVar, float f, byte b) {
         this.a = b;
-        this.c = k5bVar;
-        this.d = obj;
-        this.b = i;
+        this.b = hpdVar;
+        this.c = f;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void N1(float f) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        k5b k5bVar = this.c;
+        float f2 = this.c;
+        hpd hpdVar = this.b;
         switch (b) {
             case 0:
-                wb6 wb6Var = (wb6) k5bVar;
-                if (wb6Var.F1 == ((kb6) obj)) {
-                    wb6Var.F1 = null;
-                }
-                wb6Var.l0(false);
-                wb6Var.z0(i);
+                hpdVar.E0 = true;
+                hpdVar.setBaseFontSize((int) (f2 * f));
                 return;
             default:
-                xc8 xc8Var = (xc8) k5bVar;
-                xc8Var.U1 = null;
-                if (((boolean[]) obj)[0]) {
-                    xc8Var.s0(false);
-                }
-                xc8Var.L0(i);
+                hpdVar.E0 = true;
+                hpdVar.setBaseFontSize((int) (f2 * f));
                 return;
         }
+    }
+
+    @Override
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

@@ -1,12 +1,9 @@
 package defpackage;
+public final class qr5 extends en0 {
+    public int g;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class qr5 extends ViewOutlineProvider {
     @Override
-    public final void getOutline(View view, Outline outline) {
-        float M = cn.M(12.0f);
-        outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
+    public final void a(wxf wxfVar) {
+        wxfVar.g(this);
     }
 }

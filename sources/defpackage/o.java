@@ -2,21 +2,21 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class o implements vwc {
+public final class o implements jhe {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public o(d18 d18Var, String str, gn7 gn7Var, Activity activity) {
+    public o(m18 m18Var, String str, rn7 rn7Var, Activity activity) {
         this.a = (byte) 23;
-        this.b = d18Var;
+        this.b = m18Var;
         this.c = str;
-        this.d = gn7Var;
+        this.d = rn7Var;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
+    public final void a(java.lang.Object r26, java.lang.Object r27) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.o.a(java.lang.Object, java.lang.Object):void");
     }
 
@@ -27,9 +27,9 @@ public final class o implements vwc {
         this.d = obj3;
     }
 
-    public o(c cVar, ix0 ix0Var, String str, String str2) {
+    public o(c cVar, ex0 ex0Var, String str, String str2) {
         this.a = (byte) 16;
-        this.b = ix0Var;
+        this.b = ex0Var;
         this.c = str;
         this.d = str2;
     }

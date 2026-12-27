@@ -1,22 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public final class nic implements View.OnClickListener {
-    public final gjc a;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class nic extends TLObject {
+    public ArrayList<TLRPC.Chat> chats;
+    public ArrayList<TLRPC.TL_channelAdminLogEvent> events;
+    public ArrayList<TLRPC.User> users;
 
-    public nic(gjc gjcVar) {
-        this.a = gjcVar;
+    @Override
+    public final String getName() {
+        return "channels.adminLogResults";
     }
 
     @Override
-    public final void onClick(View view) {
-        gjc gjcVar = this.a;
-        if (gjcVar.Q) {
-            el.g0(gjcVar, -gjcVar.a, null, gjcVar.e(), null, false, gjcVar.N, new ci1(this, (byte) 7), gjcVar.getResourceProvider());
-            return;
-        }
-        gjcVar.getMessagesController().k(gjcVar.a, gjcVar.getUserConfig().f(), null, gjcVar, false, new lx4(gjcVar, (byte) 3), new iic(gjcVar));
-        v28.e().k(v28.R4, new Object[0]);
-        gjcVar.a1(false);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.events = Vector.deserialize(inputSerializedData, new b1c((byte) 23), z);
+        this.chats = Vector.deserialize(inputSerializedData, new akd((byte) 11), z);
+        this.users = Vector.deserialize(inputSerializedData, new akd((byte) 5), z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-309659827);
+        Vector.serialize(outputSerializedData, this.events);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

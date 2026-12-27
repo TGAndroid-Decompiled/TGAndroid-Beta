@@ -1,58 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class sya extends nt4 {
-    public final hya b0;
-    public final a1b c0;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class sya implements Runnable {
+    public final byte a;
+    public final df[] b;
+    public final int c;
+    public final int d;
 
-    public sya(a1b a1bVar, Context context, z6c z6cVar, hya hyaVar) {
-        super(context, z6cVar);
-        this.c0 = a1bVar;
-        this.b0 = hyaVar;
+    public sya(df[] dfVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = dfVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.c0.f1[a1b.m0(this.b0.y) ? 1 : 0];
-    }
-
-    @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.b0.y;
-        if (i == 0 || i == 5) {
-            return 2;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.c0.z0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (a1b.m0(i)) {
-                    return 27;
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        df[] dfVarArr = this.b;
+        switch (b) {
+            case 0:
+                df dfVar = dfVarArr[0];
+                if (dfVar != null) {
+                    dfVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    dfVarArr[0].show();
+                    return;
                 }
-                return 1;
-            }
+                return;
+            default:
+                df dfVar2 = dfVarArr[0];
+                if (dfVar2 != null) {
+                    dfVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    dfVarArr[0].show();
+                    return;
+                }
+                return;
         }
-        return 6;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        a1b a1bVar = this.c0;
-        Paint paint = a1bVar.K0;
-        paint.setColor(a1bVar.d0(d7c.X5));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
     }
 }

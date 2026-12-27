@@ -1,65 +1,139 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class gs0 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    private final Path d;
-    public boolean e;
-    public int f;
-    public final io g;
-    public final io h;
+import android.app.DownloadManager;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+public final class gs0 {
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public final Context a;
+    public final int b;
+    public final long c;
+    public final DownloadManager d;
+    public final ArrayList e = new ArrayList();
+    public fs0 f;
 
-    public gs0(int i) {
-        Path path = new Path();
-        this.d = path;
-        h00 h00Var = new h00(this, (byte) 22);
-        k93 k93Var = k93.h;
-        this.g = new io(h00Var, 320L, k93Var, 0);
-        this.h = new io(new h00(this, (byte) 22), 320L, k93Var, 0);
-        this.c = i;
-        path.moveTo(-cn.M(6.5f), 0.0f);
-        path.lineTo(cn.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -cn.M(6.16f));
-        path.close();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        rectF.inset(cn.M(8.0f), cn.M(8.0f));
-        float f = this.c;
-        Paint paint = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        float e = this.g.e(this.e);
-        float M = (rectF.right + cn.M(8.0f)) - this.h.f(false, this.f);
-        if (e > 0.0f) {
-            canvas.save();
-            canvas.translate(M, pl4.z(1.0f, e, cn.M(6.16f), cn.M(8.0f)));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
+    public gs0(Context context, int i, long j) {
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        this.d = (DownloadManager) context.getSystemService("download");
+        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
+        if (stringSet != null) {
+            for (String str : stringSet) {
+                try {
+                    fs0 fs0Var = new fs0(this, new JSONObject(str));
+                    File file = fs0Var.d;
+                    if (file != null && file.exists()) {
+                        this.e.add(fs0Var);
+                    }
+                } catch (Exception e) {
+                    mk4.g(e, true);
+                }
+            }
         }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public static void a() {
+        Context context = a.b;
+        if (context == null) {
+            return;
+        }
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
+        }
+        g.clear();
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    public static gs0 c(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        HashMap hashMap = g;
+        gs0 gs0Var = (gs0) hashMap.get(pair);
+        if (gs0Var == null) {
+            gs0 gs0Var2 = new gs0(context, i, j);
+            hashMap.put(pair, gs0Var2);
+            return gs0Var2;
+        }
+        return gs0Var;
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(String str, String str2) {
+        fs0 d = d(str);
+        if (d != null) {
+            this.f = d;
+            d.k = true;
+            e();
+            return;
+        }
+        fs0 fs0Var = new fs0(this, str, str2);
+        this.f = fs0Var;
+        fs0Var.l = false;
+        this.e.add(fs0Var);
+        f();
+        e();
+    }
+
+    public final fs0 d(String str) {
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            fs0 fs0Var = (fs0) obj;
+            if (TextUtils.equals(fs0Var.b, str) && fs0Var.h) {
+                return fs0Var;
+            }
+        }
+        return null;
+    }
+
+    public final void e() {
+        e38.f(this.b).k(e38.Q3, new Object[0]);
+    }
+
+    public final void f() {
+        String absolutePath;
+        int i = 0;
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
+        edit.clear();
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            fs0 fs0Var = (fs0) obj;
+            fs0Var.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", fs0Var.b);
+                jSONObject.put("file_name", fs0Var.c);
+                jSONObject.put("size", fs0Var.g);
+                File file = fs0Var.d;
+                if (file == null) {
+                    absolutePath = null;
+                } else {
+                    absolutePath = file.getAbsolutePath();
+                }
+                jSONObject.put("path", absolutePath);
+                jSONObject.put("done", fs0Var.h);
+                jSONObject.put("mime", fs0Var.e);
+            } catch (Exception e) {
+                mk4.g(e, true);
+            }
+            hashSet.add(jSONObject.toString());
+        }
+        edit.putStringSet(String.valueOf(this.c), hashSet);
+        edit.apply();
     }
 }

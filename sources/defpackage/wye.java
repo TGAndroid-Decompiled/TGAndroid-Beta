@@ -1,129 +1,38 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class wye extends LinkedHashMap {
-    public static final wye b;
-    public boolean a = true;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class wye implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final jhe c;
+    public final lkd d;
+    public final String e;
 
-    static {
-        wye wyeVar = new wye();
-        b = wyeVar;
-        wyeVar.a = false;
+    public wye(WalletEngine2 walletEngine2, jhe jheVar, lkd lkdVar, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = jheVar;
+        this.d = lkdVar;
+        this.e = str;
     }
 
-    public static int b(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = oue.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
-            }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof ibf)) {
-            return obj.hashCode();
-        } else {
-            pod.b();
-            return 0;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        lkd lkdVar = this.d;
+        jhe jheVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$prepareTonConnectTransfer$4(jheVar, lkdVar, str);
+                return;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(jheVar, lkdVar, str);
+                return;
+            default:
+                walletEngine2.lambda$prepareSendNFT$28(jheVar, lkdVar, str);
+                return;
         }
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        pod.b();
-    }
-
-    @Override
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
-        }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = oue.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = oue.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
     }
 }
